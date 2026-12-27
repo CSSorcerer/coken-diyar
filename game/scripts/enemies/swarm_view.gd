@@ -2,9 +2,11 @@ extends Node3D
 ## Sürüyü çizer (MultiMesh) ve her karede yöneticiyi ilerletir.
 
 const Swarm := preload("res://game/scripts/enemies/swarm.gd")
+const DangerView := preload("res://game/scripts/enemies/danger_view.gd")
 const Models := preload("res://game/scripts/map/models.gd")
 ## Köşe rengiyle çarpılır: 1'den büyük değer parlatır.
 const CHAMPION_TINT := Color(7.0, 4.5, 1.0)
+const UNIQUE_TINTS := {"hizli": Color(1.5, 5.0, 9.0), "zirhli": Color(6.0, 6.0, 7.0), "atesli": Color(12.0, 3.0, 1.0)}
 const FLASH_TINT := Color(14.0, 14.0, 14.0)
 
 var swarm := Swarm.new()
@@ -23,6 +25,9 @@ func setup(defs: Dictionary, denge: Dictionary, tiles: Node, target: Node3D) -> 
 	hurt_invuln = denge["dokunulmazlik_sn"]
 	room = tiles
 	player = target
+	var danger := DangerView.new()
+	add_child(danger)
+	danger.setup(swarm)
 	for id: String in defs:
 		_layers[id] = _layer(Models.mesh(defs[id]["model"]))
 
@@ -43,14 +48,16 @@ func _draw_swarm() -> void:
 		var to := player.position - p
 		# Yürürken hafif zıplama ve ezilme.
 		var bob := absf(sin(room.elapsed * 9.0 + p.x + p.z)) if swarm.falling[i] <= 0.0 else 0.0
-		var size := 1.7 if swarm.champion[i] else 1.25
+		var size: float = [1.25, 1.7, 2.2][swarm.champion[i]]
 		var basis := Basis(Vector3.UP, atan2(to.x, to.z)) * Basis.from_scale(Vector3(1.06 - bob * 0.1, 0.92 + bob * 0.14, 1.06 - bob * 0.1) * size)
 		var id := swarm.kind[i]
 		var mm: MultiMesh = _layers[id]
 		var n: int = used[id]
 		used[id] = n + 1
 		mm.set_instance_transform(n, Transform3D(basis, p + Vector3(0, bob * 0.12, 0)))
-		var tint := CHAMPION_TINT if swarm.champion[i] else Color.WHITE
+		var tint := CHAMPION_TINT if swarm.champion[i] == 1 else Color.WHITE
+		if swarm.champion[i] == 2:
+			tint = UNIQUE_TINTS[swarm.traits[i][0]]
 		mm.set_instance_color(n, FLASH_TINT if swarm.flash[i] > 0.0 else tint)
 	for id: String in _layers:
 		(_layers[id] as MultiMesh).visible_instance_count = used[id]

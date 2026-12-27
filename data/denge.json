@@ -48,7 +48,7 @@
  },
  "ganimet": {
   "dusman_sans": 0.12,
-  "sampiyon_adet": 2,
+  "sampiyon_adet": 2, "benzersiz_adet": 4,
   "tomar_sans": 0.04,
   "altin_sans": 0.45,
   "altin": [

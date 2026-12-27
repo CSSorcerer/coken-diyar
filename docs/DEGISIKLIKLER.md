@@ -8,3 +8,4 @@
 - 0.0.7: Tecrübe taşları, seviye, 3 kart ekranı.
 - 0.0.8: Vuruş hissi: hasar yazısı, ölüm patlaması, sarsıntı, geçici sesler.
 - GDD: roguelite → Diablo 2 tarzı aksiyon RPG (yeni kartlar T-R02..R20).
+- 0.0.9: Saldırı düğmesi, can ve mana küreleri (otomatik ateş kalktı).

@@ -1,14 +1,17 @@
 extends Control
-## Sol yarıda yüzen çubuk, sağ altta atılma düğmesi. Yalnız dokunmatik ekranda görünür.
+## Sol yarıda yüzen çubuk, sağ altta saldırı ve atılma düğmeleri. Yalnız dokunmatik ekranda görünür.
 
 const STICK_RADIUS := 110.0
 const BUTTON_RADIUS := 84.0
+const DASH_RADIUS := 56.0
+const DASH_OFFSET := Vector2(-190.0, 40.0)
 const BUTTON_MARGIN := Vector2(150.0, 140.0)
 const MOVES := ["move_left", "move_right", "move_up", "move_down"]
 
 var player: Node3D
 var _stick_finger := -1
 var _dash_finger := -1
+var _attack_finger := -1
 var _origin := Vector2.ZERO
 var _knob := Vector2.ZERO
 
@@ -31,7 +34,10 @@ func _input(event: InputEvent) -> void:
 		_drag(event.position)
 
 func _press(finger: int, pos: Vector2) -> void:
-	if pos.distance_to(button_center()) <= BUTTON_RADIUS * 1.3:
+	if pos.distance_to(button_center()) <= BUTTON_RADIUS * 1.2:
+		_attack_finger = finger
+		Input.action_press("attack")
+	elif pos.distance_to(button_center() + DASH_OFFSET) <= DASH_RADIUS * 1.3:
 		_dash_finger = finger
 		Input.action_press("dash")
 	elif pos.x < size.x * 0.5 and _stick_finger == -1:
@@ -62,12 +68,16 @@ func _release(finger: int) -> void:
 	if finger == _dash_finger:
 		_dash_finger = -1
 		Input.action_release("dash")
+	if finger == _attack_finger:
+		_attack_finger = -1
+		Input.action_release("attack")
 
 ## Uygulama arkaya atılırsa parmak bırakma olayı gelmeyebilir.
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_PAUSED:
 		_release(_stick_finger)
 		_release(_dash_finger)
+		_release(_attack_finger)
 
 func _process(_delta: float) -> void:
 	queue_redraw()
@@ -76,12 +86,17 @@ func _draw() -> void:
 	if _stick_finger != -1:
 		draw_circle(_origin, STICK_RADIUS, Color(1, 1, 1, 0.12))
 		draw_circle(_knob, STICK_RADIUS * 0.4, Color(1, 1, 1, 0.45))
-	var c := button_center()
+	var a := button_center()
+	draw_circle(a, BUTTON_RADIUS, Color(1.0, 0.75, 0.4, 0.75 if _attack_finger != -1 else 0.45))
+	# Kılıç simgesi.
+	draw_line(a + Vector2(-30, 30), a + Vector2(32, -32), Color(1, 1, 1, 0.9), 10.0)
+	draw_line(a + Vector2(-30, 2), a + Vector2(-2, 30), Color(1, 1, 1, 0.9), 9.0)
+	var c := a + DASH_OFFSET
 	var ready: bool = player == null or player.cooldown_left <= 0.0
-	draw_circle(c, BUTTON_RADIUS, Color(1.0, 0.75, 0.4, 0.55 if ready else 0.2))
+	draw_circle(c, DASH_RADIUS, Color(0.6, 0.7, 1.0, 0.55 if ready else 0.2))
 	if not ready:
 		var done: float = 1.0 - player.cooldown_left / player.dash_cooldown
-		draw_arc(c, BUTTON_RADIUS, -PI / 2, -PI / 2 + TAU * done, 48, Color(1, 0.85, 0.6, 0.9), 8.0)
-	for x: float in [-22.0, 14.0]:
-		var tip := c + Vector2(x + 22.0, 0)
-		draw_polyline([tip + Vector2(-26, -28), tip, tip + Vector2(-26, 28)], Color(1, 1, 1, 0.9), 9.0)
+		draw_arc(c, DASH_RADIUS, -PI / 2, -PI / 2 + TAU * done, 48, Color(0.8, 0.85, 1, 0.9), 7.0)
+	for x: float in [-14.0, 10.0]:
+		var tip := c + Vector2(x + 14.0, 0)
+		draw_polyline([tip + Vector2(-17, -19), tip, tip + Vector2(-17, 19)], Color(1, 1, 1, 0.9), 7.0)

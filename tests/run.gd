@@ -330,3 +330,20 @@ func test_boslukta_israr_hemen_oldurmez() -> void:
 		p.step(1.0 / 60.0, Vector2.RIGHT, false)
 	check(is_equal_approx(p.health.hp, p.health.max_hp * 0.8), "1 sn'de birden çok düşme hasarı: %f" % p.health.hp)
 	p.free()
+
+func test_saldiri_dugmesiz_ates_yok() -> void:
+	var s := _swarm()
+	var a := _arsenal(s)
+	s.spawn("ENM_001", Vector3(-3, 0, 0), 0.0)
+	a.tick(1.0, Vector3.ZERO, false, Vector3.FORWARD)
+	check(a.shots.is_empty(), "düğme basılı değilken ateş edildi")
+	var aimed: Vector3 = a.tick(0.01, Vector3.ZERO, true, Vector3.FORWARD)
+	check(aimed.x < -0.9, "en yakına nişan alınmadı: %s" % str(aimed))
+
+func test_mana() -> void:
+	var p := _player()
+	var h: RefCounted = p.health
+	check(h.spend(30.0) and not h.spend(30.0), "mana harcama")
+	h.tick(5.0)
+	check(is_equal_approx(h.mana, 30.0), "mana dolumu: %f" % h.mana)
+	p.free()

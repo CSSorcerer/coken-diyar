@@ -1,5 +1,5 @@
 extends RefCounted
-## Silahlar kendiliğinden ateş eder. Davranış silah verisindeki `tur` ile seçilir.
+## Saldırı düğmesi basılıyken silah vurur. Davranış silah verisindeki `tur` ile seçilir.
 
 const Stats := preload("res://game/scripts/player/stats.gd")
 const HIT_RADIUS := 0.65
@@ -25,21 +25,30 @@ func weapon(id: String) -> Dictionary:
 		out.merge(defs[id]["seviyeler"][i], true)
 	return out
 
-func tick(delta: float, from: Vector3) -> void:
+## `facing` verilirse hedef yokken o yöne atılır. Ateş edilen yönü döndürür.
+func tick(delta: float, from: Vector3, attacking := true, facing := Vector3.ZERO) -> Vector3:
+	var aimed := Vector3.ZERO
 	for id: String in levels:
 		var w := weapon(id)
 		_cooldowns[id] = maxf(float(_cooldowns.get(id, 0.0)) - delta, 0.0)
-		if _cooldowns[id] > 0.0 or w.get("tur", "") != "mermi":
+		if not attacking or _cooldowns[id] > 0.0 or w.get("tur", "") != "mermi":
 			continue
-		if _shoot(w, from):
+		var direction := _shoot(w, from, facing)
+		if direction != Vector3.ZERO:
+			aimed = direction
 			_cooldowns[id] = stats.value("bekleme", w["bekleme"])
 	_move_shots(delta)
+	return aimed
 
 ## En yakın hedeflere birer mermi; hedef azsa hepsi en yakınlara döner.
-func _shoot(w: Dictionary, from: Vector3) -> bool:
+func _shoot(w: Dictionary, from: Vector3, facing: Vector3) -> Vector3:
 	var targets: Array[Vector3] = swarm.nearest(from, stats.value("alan", w["menzil"]), int(w["adet"]))
 	if targets.is_empty():
-		return false
+		if facing == Vector3.ZERO:
+			return Vector3.ZERO
+		targets = [from + facing]
+	var first := targets[0] - from
+	first.y = 0.0
 	for n in int(w["adet"]):
 		var to := targets[n % targets.size()] - from
 		to.y = 0.0
@@ -51,7 +60,7 @@ func _shoot(w: Dictionary, from: Vector3) -> bool:
 			"damage": stats.value("hasar", w["hasar"]),
 			"left": stats.value("alan", w["menzil"]) * 1.3 / float(w["mermi_hizi"]),
 		})
-	return true
+	return first.normalized()
 
 func _move_shots(delta: float) -> void:
 	var i := shots.size() - 1

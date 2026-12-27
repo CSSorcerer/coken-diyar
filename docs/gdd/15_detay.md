@@ -35,5 +35,22 @@ Cevabı olmayan süs eklenmez. Aynı şeyin yan yana iki kopyası aynı görünm
 - Yıkılan yer yıkık kalır (bölge yeniden kurulana kadar).
 - Çökmenin güvenlik kuralı geçerlidir: sağlam yol her zaman kalır (06).
 
+### Yıkım sistemi (T-F05; `game/scripts/wreck/`, sayılar `denge.json: yikim`)
+| Olay | Ne olur, ne anlatır |
+|---|---|
+| Düşen büyük taş | üstten kum ve toz sızar, turuncu halkalı gölge 1 sn büyür, taş iner; atılan kurtulur, canavar da ezilir; kırığı ve çatlağı kalır. Girişe, çıkışa, geçide, ganimetin üstüne düşmez |
+| Sütun | ilk ağır darbede çatlar ve eğik kalır, ikincide kırılır: dibi titrer, düşeceği yer turuncu yanar, darbenin aksine devrilir. Dibi yolu kesmeyi sürdürür |
+| Melek, ağaç, lahit, duvar | melek kaidesinden devrilir, kanadı tanınır; ağaç kökünden yarı sökülür; lahdin kapağı kırılır; duvar yarıya iner ama geçit vermez |
+| Fener | yakındaki darbede sallanır, alevi kısılır; devrilince yerde birkaç kez parlar, söner, yağı yeri yakar. Işığı gerçekten gider |
+| Mum, mezar taşı, vazo, kitabe | kahramanın vuruşu ve yeteneği de kırar; mum dumanla söner |
+| Çöken karo | üstündeki taşlar titrerken zıplar (ilk haberci), karoyla düşer; komşu kenardan taş akar |
+| Boştayken | eski yapıdan ara sıra kum ve çakıl dökülür; koşan kahraman yerdeki taşı iter |
+
+- Kim yıkar: boss küreği, hücum eden Toslayan (duvara çarpınca), tuzak, düşen taş, devrilen sütun. Kahraman yalnız küçükleri kırar.
+- Boss 2. evre: fenerlerin yarısı ve kenardaki dev sütunlar sırayla yıkılır. 3. evre: kenar çökerken taş yağar; Bekçi ölünce durur.
+- Parça takımı: MDL_037 mezarlık ve arena, MDL_038 zindan (`gorunum.json: yikim`). Kasabada yıkım yoktur.
+- Küçük parça, toz, leke ve izlerin üst sınırı kaliteye göredir; en eski iz yere batar. Sabit yıkılan yapı solmaz.
+- Görmek için: `bash tools/vitrin.sh MAP_009 yikim:<sutun|melek|agac|fener|tavan|tuzak|karo> resim.png 40,90,150`, arena için `MAP_008 yikim:<boss|boss3>`.
+
 ## Sınır
 Detay okunurluğu bozamaz: oyuncu, canavar, tehlike ve ganimet her an seçilir. Detay performans bütçesini aşamaz (11): düşük kalitede katman kalkmaz, parça sayısı azalır.

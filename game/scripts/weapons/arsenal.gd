@@ -12,6 +12,7 @@ var levels := {} ## Silah kimliği -> seviye.
 var shots: Array[Dictionary] = []
 var aim := Vector3.INF ## Farenin gösterdiği yer; INF ise en yakına.
 var fired := 0
+var props: Object ## Kırılabilir süsler (wreck/breakables.gd); mermi onları kırıp geçer.
 var _cooldowns := {}
 
 func give(id: String) -> void:
@@ -86,6 +87,8 @@ func _move_shots(delta: float) -> void:
 		var target: int = swarm.first_within(s["pos"], HIT_RADIUS)
 		if target >= 0:
 			swarm.hit(target, s["damage"])
+		if props:
+			props.bolt(s)
 		if target >= 0 or s["left"] <= 0.0:
 			shots.remove_at(i)
 		i -= 1

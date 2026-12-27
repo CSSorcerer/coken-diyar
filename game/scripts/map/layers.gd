@@ -39,18 +39,28 @@ func define(part: String, mesh: Mesh, mat: Material = null, shadow := false) -> 
 	if not shadow:
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)
-	_sets[part] = {"mm": mm, "dolu": 0, "adet": 0, "ak": true, "boy": mesh.get_aabb().size.length() * 0.5}
+	_sets[part] = {"mm": mm, "dolu": 0, "adet": 0, "var": 0, "ak": true, "boy": mesh.get_aabb().size.length() * 0.5}
 
-func add(part: String, at: Vector3, basis: Basis, color := Color.WHITE, cell := Vector2i.MAX) -> void:
+func _known(part: String) -> Dictionary:
 	if not _sets.has(part):
 		define(part, Models.mesh(part if part.contains(":") else kit + ":" + part), null, true)
+	return _sets[part]
+
+## Sonradan eklenecekler için boş yer: ekleme anında takılma olmasın.
+func reserve(part: String, count: int) -> void:
+	_known(part)["adet"] += count
+	_seen.origin = Vector3.INF
+
+func add(part: String, at: Vector3, basis: Basis, color := Color.WHITE, cell := Vector2i.MAX) -> Dictionary:
+	var entry := _known(part)
 	var place := cell if cell != Vector2i.MAX else cell_of(at)
-	var item := {"tur": _sets[part], "durus": basis, "kayma": at - center(place), "yer": Transform3D(basis, at), "renk": color, "sira": -1, "hucre": place}
-	_sets[part]["adet"] += 1
+	var item := {"tur": entry, "durus": basis, "kayma": at - center(place), "yer": Transform3D(basis, at), "renk": color, "sira": -1, "hucre": place}
+	entry["var"] += 1
+	entry["adet"] = maxi(entry["adet"], entry["var"])
 	if color != Color.WHITE:
-		_sets[part]["ak"] = false
-	if _sets[part]["boy"] * basis.get_scale().x > BULKY:
-		item["iri"] = _sets[part]["boy"] * basis.get_scale().x
+		entry["ak"] = false
+	if entry["boy"] * basis.get_scale().x > BULKY:
+		item["iri"] = entry["boy"] * basis.get_scale().x
 		_bulky.append(item)
 	if _cells.has(place):
 		(_cells[place] as Array).append(item)
@@ -58,7 +68,36 @@ func add(part: String, at: Vector3, basis: Basis, color := Color.WHITE, cell := 
 		_cells[place] = [item]
 		_low = Vector2i(mini(_low.x, place.x), mini(_low.y, place.y))
 		_high = Vector2i(maxi(_high.x, place.x), maxi(_high.y, place.y))
-	_seen.origin = Vector3.INF
+	if _seen.origin != Vector3.INF and entry["dolu"] < (entry["mm"] as MultiMesh).instance_count:
+		_show(item) # Boş yer var: bütün ekran yeniden doldurulmaz.
+		(entry["mm"] as MultiMesh).visible_instance_count = entry["dolu"]
+	else:
+		_seen.origin = Vector3.INF
+	return item
+
+## Kırılan ya da solan parçayı kaldırır.
+func remove(item: Dictionary) -> void:
+	if item.has("silik"):
+		return
+	item["silik"] = true
+	if item["sira"] >= 0:
+		(item["tur"]["mm"] as MultiMesh).set_instance_transform(item["sira"], Transform3D(Basis.from_scale(Vector3.ZERO), item["yer"].origin))
+		item["sira"] = -1
+	item["tur"]["var"] -= 1
+	for list: Array in [_cells[item["hucre"]], _bulky]:
+		for n in list.size():
+			if is_same(list[n], item):
+				list.remove_at(n)
+				break
+
+## Parçayı karosuna göre yeniden durdurur (devrilen sütun, sallanan fener).
+func move(item: Dictionary, to: Transform3D) -> void:
+	item["yer"] = to
+	item["durus"] = to.basis
+	item["kayma"] = to.origin - center(item["hucre"])
+	if item["sira"] >= 0:
+		var place: Array = _places.get(item["hucre"], [center(item["hucre"]), true, 0.0])
+		_write(item, place[0], place[2])
 
 ## Hücre sarsılır, düşer ya da yok olur; üstündeki her şey onunla gider.
 func follow(cell: Vector2i, at: Vector3, shown: bool, heat: float) -> void:

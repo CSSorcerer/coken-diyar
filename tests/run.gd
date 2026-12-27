@@ -1038,3 +1038,239 @@ func _view(at: Vector3) -> Array[Plane]:
 	for n in 6:
 		out.append(eye * lens.get_projection_plane(n))
 	return out
+
+# --- Yıkım (T-F05) ---
+
+## Döşenmiş bölge ve yıkım: {"room", "ruin", "player", "swarm"}. `rows` verilirse döşenmez.
+func _ruin(rows: Array, look := "mezarlik", collapse := 0.0, furnish: Array = []) -> Dictionary:
+	var db := _db()
+	var room: Node3D = (load("res://game/scripts/map/tile_room.gd") as GDScript).new()
+	room.build(rows, _karo_cfg(), collapse, 5, look)
+	room.painted.furnish(furnish)
+	var p := _player()
+	p.health.setup(1000.0)
+	var s := _swarm()
+	s.ground = room
+	var ruin: Node3D = (load("res://game/scripts/wreck/ruin.gd") as GDScript).new()
+	ruin.setup(db.read_json("res://data/denge.json")["yikim"], room, p, s)
+	db.free()
+	return {"room": room, "ruin": ruin, "player": p, "swarm": s}
+
+func _end(w: Dictionary) -> void:
+	w["ruin"].free()
+	w["room"].free()
+	w["player"].free()
+
+func _run(ruin: Node3D, seconds: float, each := Callable()) -> void:
+	for n in int(seconds * 60.0):
+		if each.is_valid():
+			each.call()
+		ruin.tick(1.0 / 60.0)
+
+func _field(n: int) -> Array:
+	var rows: Array = []
+	for y in n:
+		rows.append(".".repeat(n))
+	return rows
+
+func test_parcalar_durur_ya_da_duser() -> void:
+	var rows: Array = _field(8)
+	rows[4] = "...__..."
+	var w := _ruin(rows)
+	var d: Node3D = w["ruin"].debris
+	d.scatter(Vector3(0, 1.0, 0), 120, 5.0)
+	check(d.flying.size() > 50, "parça uçmalı")
+	_run(w["ruin"], 7.0)
+	check(d.flying.is_empty(), "7 sn sonra hâlâ uçan var: %d" % d.flying.size())
+	check(d.resting.size() > 5 and d.resting.size() < 120, "kimi yatmalı, kimi boşluğa düşmeli: %d" % d.resting.size())
+	for i: int in d.resting:
+		check(w["room"].is_walkable(d.pos[i]) and absf(d.pos[i].y) < 0.4, "parça havada ya da boşlukta: %s" % d.pos[i])
+	# Karo düşünce üstündekiler de gider.
+	var tile: int = w["room"].tile_at(d.pos[d.resting[0]])
+	var before: int = d.resting.size()
+	d.drop_tile(tile)
+	w["room"].grid.state[tile] = TileGrid.YOK
+	_run(w["ruin"], 3.0)
+	check(d.resting.size() < before, "düşen karonun parçaları gitmeli")
+	for i: int in d.resting:
+		check(w["room"].tile_at(d.pos[i]) != tile, "boşlukta parça kaldı")
+	_end(w)
+
+func test_parca_sinirlari() -> void:
+	var w := _ruin(_field(10))
+	var ruin: Node3D = w["ruin"]
+	var d: Node3D = ruin.debris
+	d.setup(w["room"], _meshes(d), 150, 110)
+	var most := 0
+	for n in 40:
+		d.scatter(Vector3(n % 7 - 3, 1, n % 5 - 2), 60, 5.0)
+		ruin.puffs.dust(Vector3.ZERO, 9, 1.0)
+		ruin.crack(Vector3(n % 9 - 4, 0, 0))
+		ruin.marks.add(ruin.marks.SCORCH, Vector3(n % 9 - 4, 0, 1), Vector2.ONE, 5.0)
+		_run(ruin, 0.4)
+		most = maxi(most, d.flying.size())
+		check(d.resting.size() <= 110, "yatan parça sınırı aşıldı: %d" % d.resting.size())
+	check(most <= 150, "uçan parça sınırı aşıldı: %d" % most)
+	check(ruin.puffs.list.size() <= ruin.puffs.cap, "toz sınırı")
+	check(ruin.traces.size() <= ruin.limit("iz"), "iz sınırı: %d" % ruin.traces.size())
+	check(ruin.marks.list.size() <= ruin.marks.cap + 24, "leke sınırı")
+	var used := 0
+	for list: PackedInt32Array in d._who:
+		used += list.size()
+	check(used == d.flying.size() + d.resting.size() + d.sinking.size(), "havuz sızdırıyor: %d" % used)
+	_end(w)
+
+func _meshes(d: Node3D) -> Array[Mesh]:
+	var out: Array[Mesh] = []
+	for mm: MultiMesh in d._sets:
+		out.append(mm.mesh)
+	return out
+
+func test_dusen_parca_bir_kez_vurur() -> void:
+	var w := _ruin(_field(12))
+	var ruin: Node3D = w["ruin"]
+	var p: Node3D = w["player"]
+	var room: Node3D = w["room"]
+	room.protect(Vector3.ZERO)
+	check(not ruin.fallers.drop(Vector3.ZERO) and not ruin.fallers.drop(Vector3(2, 0, 0)), "geçidin üstüne ve dibine düşmemeli")
+	for n in 200:
+		ruin.fallers.list.clear()
+		if ruin.fallers.drop_near(Vector3.ZERO, [0.0, 6.0]):
+			check(ruin.fallers.list[0]["at"].length() > float(ruin.cfg["iri"]["yaricap"]) + 0.4, "korunan yere düştü")
+	ruin.fallers.list.clear()
+	p.position = Vector3(6, 0, 6)
+	w["swarm"].spawn("ENM_001", Vector3(6.4, 0, 6), 0.0)
+	w["swarm"].hp[0] = 500.0
+	var hits: Array = []
+	var time := [0.0, -1.0]
+	p.health.hurt.connect(func(amount: float) -> void:
+		hits.append(amount)
+		time[1] = time[0])
+	check(ruin.fallers.drop(Vector3(6, 0, 6)), "düşmeli")
+	_run(ruin, 3.0, func() -> void:
+		time[0] += 1.0 / 60.0
+		p.health.tick(1.0 / 60.0))
+	check(hits.size() == 1 and is_equal_approx(hits[0], float(ruin.cfg["iri"]["hasar"])), "tek vuruş olmalı: %s" % str(hits))
+	check(time[1] >= 0.95, "uyarısız düştü: %f" % time[1])
+	check(w["swarm"].hp[0] < 500.0, "canavara da vurmalı")
+	# Atılan kahraman kurtulur.
+	p.health.invulnerable = 0.0
+	ruin.fallers.drop(Vector3(6, 0, 6))
+	_run(ruin, 1.5, func() -> void: p._dash_left = 1.0)
+	check(hits.size() == 1, "atılırken vurmamalı")
+	# Altındaki karo gittiyse boşluğa düşer, kimseye vurmaz.
+	p._dash_left = 0.0
+	ruin.fallers.drop(Vector3(6, 0, 6))
+	room.grid.state[room.tile_at(Vector3(6, 0, 6))] = TileGrid.YOK
+	_run(ruin, 3.0)
+	check(hits.size() == 1 and ruin.fallers.list.is_empty(), "boşluğa düşen taş vurmamalı")
+	_end(w)
+
+func test_sutun_yikilir_yol_acik_kalir() -> void:
+	var rows: Array = _field(9)
+	rows[4] = "....#...."
+	var w := _ruin(rows, "mezarlik", 8.0, [["sutun", 0.0, 0.0, 20.0]])
+	var ruin: Node3D = w["ruin"]
+	var grid: RefCounted = w["room"].grid
+	var prop: Dictionary = w["room"].painted.props.values()[0][0]
+	ruin.breakables.strike(Vector3(-1, 0, 0), 1.0, 60.0, Vector3(-3, 0, 0), true)
+	check(not prop.has("can"), "hafif darbe sütunu yıpratmamalı")
+	ruin.breakables.strike(Vector3(-1, 0, 0), 1.0, 60.0, Vector3(-3, 0, 0))
+	check(prop.has("can") and not prop.has("kirik"), "ilk ağır darbede ayakta kalmalı")
+	w["player"].position = Vector3(1.9, 0, 0)
+	ruin.breakables.strike(Vector3(-1, 0, 0), 1.0, 60.0, Vector3(-3, 0, 0))
+	check(prop.has("kirik"), "ikinci ağır darbede kırılmalı")
+	_run(ruin, 0.8)
+	check(w["player"].health.hp == 1000.0, "uyarı bitmeden vurdu")
+	_run(ruin, 2.0)
+	check(w["player"].health.hp < 1000.0, "darbenin aksine devrilip vurmalı")
+	check(w["room"].is_blocked(Vector3.ZERO), "dibi yolu kesmeyi sürdürmeli")
+	check(grid.is_connected_without([] as Array[int]), "yol kopmamalı")
+	check(ruin.topple.list.is_empty() and ruin.debris.resting.size() + ruin.debris.flying.size() > 5, "parçalar kalmalı")
+	# Bölge yeniden kurulunca iz kalmaz.
+	w["room"].build(rows, _karo_cfg(), 8.0, 6, "mezarlik")
+	check(ruin.debris.resting.is_empty() and ruin.traces.is_empty() and ruin.fallers.list.is_empty() and w["room"].painted.props.is_empty(), "yıkıntı temizlenmeli")
+	# Kasabada yıkım yoktur.
+	w["room"].build(rows, _karo_cfg(), 0.0, 6, "kasaba")
+	check(not ruin.alive, "kasabada yıkım olmamalı")
+	_end(w)
+
+func test_kucuk_susler_ve_isiklar() -> void:
+	var w := _ruin(_field(9), "mezarlik", 0.0, [["mumlar", 1.0, 1.0, 0.0], ["fener", -3.0, 1.0, 0.0], ["mezar_1", 3.0, -3.0, 0.0]])
+	var ruin: Node3D = w["ruin"]
+	var painted: Node3D = w["room"].painted
+	var shot := {"pos": Vector3(1.0, 0.8, 1.0), "vel": Vector3(10, 0, 0)}
+	ruin.breakables.bolt(shot)
+	check(painted.props[painted.layers.cell_of(Vector3(1, 0, 1))][0].has("sonuk"), "mermi mumu söndürmeli")
+	var lamp: Dictionary = painted.lanterns[0]
+	ruin.breakables.strike(Vector3(-3, 0, 1), 1.0, 90.0, Vector3(-5, 0, 1))
+	_run(ruin, 0.4)
+	check(lamp["acik"], "fener düşerken hâlâ yanmalı")
+	_run(ruin, 4.0)
+	check(not lamp["acik"], "devrilen fener sönmeli")
+	painted.draw(w["room"].tile_at(Vector3(-3, 0, 1)), Vector3(-3, 0, 1), true, 0.0)
+	check(not lamp["acik"], "karosu geri gelen kırık fener yanmamalı")
+	ruin.links._skill(Vector3(3, 0, -3), 2.0, "patlama")
+	check(painted.props[painted.layers.cell_of(Vector3(3, 0, -3))][0].has("kirik"), "yetenek mezar taşını kırmalı")
+	_end(w)
+
+func test_yikim_tohumla_ayni() -> void:
+	var seen: Array = []
+	for n in 2:
+		var w := _ruin(_field(10))
+		w["ruin"].reset(42)
+		w["ruin"].links._trap(Vector3.ZERO, "TRP_001", 5)
+		w["ruin"].fallers.drop_near(Vector3.ZERO, [1.0, 4.0])
+		_run(w["ruin"], 3.0)
+		seen.append([w["ruin"].debris.pos.duplicate(), w["ruin"].traces.size()])
+		_end(w)
+	check(str(seen[0]) == str(seen[1]), "aynı tohum aynı yıkım olmalı")
+
+func test_boss_evreleri_arenayi_yikar() -> void:
+	var db := _db()
+	var a := _furnished(db, "MAP_008", 3)
+	var w := _ruin(a["rows"], "arena", 7.0, a["sus"])
+	var ruin: Node3D = w["ruin"]
+	w["swarm"].defs["BOS_001"] = db.get_data("BOS_001")
+	w["swarm"].spawn("BOS_001", Vector3(0, 0, -4), 0.0)
+	var room: Node3D = w["room"]
+	ruin.links._stage(2)
+	_run(ruin, 9.0)
+	var dark: int = room.painted.lanterns.filter(func(l: Dictionary) -> bool: return not l["acik"]).size()
+	check(dark >= 3 and dark < room.painted.lanterns.size(), "2. evrede fenerlerin bir kısmı devrilmeli: %d" % dark)
+	var drops := [0]
+	ruin.fallers.landed.connect(func(_p: Dictionary) -> void: drops[0] += 1)
+	ruin.links._stage(3)
+	_run(ruin, 9.0, func() -> void: room._process(1.0 / 60.0))
+	check(drops[0] >= 5, "3. evrede taş yağmalı: %d" % drops[0])
+	check(room.grid.is_connected_without([] as Array[int]), "arena tek parça kalmalı")
+	a["room"].free()
+	_end(w)
+	db.free()
+
+## Her türün kendi kırılışı çalışır; yol kesen yine keser, yıkıntı bağlantıyı bozmaz.
+func test_her_sus_kirilir() -> void:
+	var db := _db()
+	for id: String in ["MAP_007", "MAP_009"]:
+		var a := _furnished(db, id, 2)
+		var w := _ruin(a["rows"], db.get_data(id)["gorunum"], 0.0, a["sus"])
+		var ruin: Node3D = w["ruin"]
+		var solid: int = Array(w["room"].grid.state).count(TileGrid.SUTUN)
+		var kinds := {}
+		for list: Array in w["room"].painted.props.values().duplicate():
+			for prop: Dictionary in list:
+				var kind: String = ruin.breakables.kind_of(prop)
+				if kind != "" and ruin.inside(prop["at"]):
+					ruin.breakables.hit(prop, 999.0, Vector3.RIGHT)
+					kinds[kind] = kinds.get(kind, []) + [prop]
+		_run(ruin, 5.0)
+		for kind: String in kinds:
+			check(kinds[kind].all(func(p: Dictionary) -> bool: return p.has("kirik")), "%s: %s kırılmadı" % [id, kind])
+		for kind: String in (["duvar", "lahit", "sutun", "vazo", "mumlar", "fener"] if id == "MAP_007" else ["melek", "agac", "sutun_kirik", "mezar"]):
+			check(kinds.has(kind), "%s: %s sınanmadı" % [id, kind])
+		check(Array(w["room"].grid.state).count(TileGrid.SUTUN) == solid, id + ": dolu karolar dolu kalmalı")
+		check(w["room"].grid.is_connected_without([] as Array[int]), id + ": yol kopmamalı")
+		ruin.links._ram(Vector3.ZERO, Vector3.RIGHT)
+		a["room"].free()
+		_end(w)
+	db.free()

@@ -3,6 +3,7 @@ extends Node3D
 
 signal warned
 signal fell
+signal rebuilt(seed_value: int) ## Bölge baştan kuruldu: yıkım izleri de silinir.
 
 const Painted := preload("res://game/scripts/map/painted.gd")
 const TileGrid := preload("res://game/scripts/map/tile_grid.gd")
@@ -32,6 +33,7 @@ func build(rows: Array, karo_cfg: Dictionary, collapse_every: float, seed_value:
 		painted = Painted.new()
 		add_child(painted)
 		painted.setup(self, look)
+	rebuilt.emit(seed_value)
 
 func tile_center(i: int) -> Vector3:
 	var x := (i % grid.width + 0.5 - grid.width * 0.5) * tile_size

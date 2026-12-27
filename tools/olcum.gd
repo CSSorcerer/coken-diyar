@@ -1,12 +1,15 @@
 extends SceneTree
 ## Görüntü bütçesi ölçümü (GDD 11). `tools/olcum.sh <harita> <kalite> [resim]`. Yol boyunca birkaç durağın en ağırını yazar. Gerçek hızı değil, işin miktarını ölçer.
 
-const BUDGET := {"cizim": 150, "ucgen": 150000, "doku_mb": 256.0}
+const BUDGET := {"cizim": 150, "ucgen": 150000, "doku_mb": 256.0, "yikim_ms": 2.0}
+const Wreck := preload("res://tools/vitrin_yikim.gd")
 
 var main: Node
 var n := 0
+var total_ms := 0.0
+var ticks := 0
 var stops: Array[Vector3] = []
-var worst := {"cizim": 0, "ucgen": 0, "doku_mb": 0.0}
+var worst := {"cizim": 0, "ucgen": 0, "doku_mb": 0.0, "yikim_ms": 0.0}
 
 ## Ölçülen yerler: girişten çıkışa yol boyunca altı durak; kasabada beş köşe.
 func _stops(town: bool) -> Array[Vector3]:
@@ -32,6 +35,20 @@ func _stand(at: Vector3, town: bool) -> void:
 		var spot: Vector3 = at + Vector3.RIGHT.rotated(Vector3.UP, i * 0.7) * (3.0 + i * 0.12)
 		main.swarm_view.swarm.spawn("ENM_00%d" % (1 + i % 3), main.room.nearest_safe(spot), 0.0)
 
+## Yıkımın en kalabalık anı: parça sınırı dolu, üç taş inmiş, biri iniyor, sütun devriliyor.
+func _wreck(at: Vector3) -> void:
+	var w := Wreck.ruin(main)
+	w.set_process(false)
+	for k in 3:
+		var piece := {"at": main.room.nearest_safe(at + Vector3(k * 2 - 2, 0, -3)), "tur": "", "y": 0.0}
+		w._warn(piece)
+		w._release(piece)
+		w._land(piece)
+	w.breakables.strike(at, 7.0, 200.0)
+	w.fallers.drop_near(at, [1.0, 4.0])
+	w.puffs.embers(at, 10, 3.0)
+	w.debris.scatter(at + Vector3(0, 1, 0), 150, 7.0)
+
 func _process(_delta: float) -> bool:
 	var args := OS.get_cmdline_user_args()
 	if main == null:
@@ -53,6 +70,15 @@ func _process(_delta: float) -> bool:
 		stops = _stops(args[0] == "kasaba")
 	if n > 2 and n % 30 == 3 and n / 30 < stops.size():
 		_stand(stops[n / 30], args[0] == "kasaba")
+	if args[0] != "kasaba" and n > 5:
+		if n % 30 == 10:
+			_wreck(main.player.position)
+		if n % 30 > 10:
+			var from := Time.get_ticks_usec()
+			Wreck.ruin(main).tick(1.0 / 60.0)
+			total_ms += (Time.get_ticks_usec() - from) / 1000.0
+			ticks += 1
+			worst["yikim_ms"] = total_ms / ticks
 	if n % 30 == 29:
 		worst["cizim"] = maxi(worst["cizim"], RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
 		worst["ucgen"] = maxi(worst["ucgen"], RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
@@ -65,6 +91,6 @@ func _process(_delta: float) -> bool:
 	for key: String in BUDGET:
 		if worst[key] > BUDGET[key] and args[1] == "0":
 			over += " %s AŞTI" % key
-	print("OLCUM %s kalite %s: çizim %d · üçgen %d · doku %.0f MB%s" % [args[0], args[1], worst["cizim"], worst["ucgen"], worst["doku_mb"], over])
+	print("OLCUM %s kalite %s: çizim %d · üçgen %d · doku %.0f MB · yıkım %.2f ms%s" % [args[0], args[1], worst["cizim"], worst["ucgen"], worst["doku_mb"], worst["yikim_ms"], over])
 	quit(1 if over != "" else 0)
 	return true

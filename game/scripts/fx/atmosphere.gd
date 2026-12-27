@@ -8,6 +8,7 @@ const AutoQuality := preload("res://game/scripts/fx/auto_quality.gd")
 var main: Node3D
 var _hero_lamp := OmniLight3D.new()
 var _lamps: Array[OmniLight3D] = []
+var _lit: Array = [] ## Işık verilen fenerler; yıkımda titrer, devrilir, söner.
 var _wait := 0.0
 var _painted: Node3D ## Şu an görünen bölge.
 var _theme: Dictionary
@@ -32,6 +33,7 @@ func setup(main_node: Node3D) -> void:
 ## Bölgenin ışığı ve sisi (data/gorunum.json).
 func _look(painted: Node3D) -> void:
 	_painted = painted
+	_lit = []
 	_theme = painted.theme
 	var env: Environment = (main.get_node("Ortam") as WorldEnvironment).environment
 	var fog: Dictionary = _theme["sis"]
@@ -83,6 +85,9 @@ func _process(delta: float) -> void:
 	if main.town.current_floor().painted != _painted:
 		_look(main.town.current_floor().painted)
 		_wait = 0.0
+	for n in _lit.size():
+		_lamps[n].position = _lit[n]["yer"]
+		_lamps[n].light_energy = float(_theme["fener"]["guc"]) * float(_lit[n]["guc"])
 	_wait -= delta
 	if _wait > 0.0:
 		return
@@ -96,10 +101,9 @@ func _place_lamps() -> void:
 	var near: Array = _painted.lanterns.filter(func(lamp: Dictionary) -> bool: return lamp["acik"])
 	near.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return hero.distance_squared_to(a["yer"]) < hero.distance_squared_to(b["yer"]))
+	_lit = near.slice(0, LAMPS)
 	for n in LAMPS:
-		_lamps[n].visible = n < near.size()
-		if n < near.size():
-			_lamps[n].position = near[n]["yer"]
+		_lamps[n].visible = n < _lit.size()
 
 func _mood() -> String:
 	if main.town.inside:

@@ -58,7 +58,10 @@ static func _charger(s: RefCounted, i: int, delta: float, player_pos: Vector3, d
 				s.timer[i] = float(data["hucum_sure"])
 		HUCUM:
 			var next: Vector3 = s.pos[i] + s.aim[i] * float(data["hucum_hizi"]) * delta
-			if s.timer[i] <= 0.0 or s.ground.is_blocked(next):
+			var wall: bool = s.ground.is_blocked(next)
+			if wall:
+				s.rammed.emit(s.pos[i], s.aim[i])
+			if s.timer[i] <= 0.0 or wall:
 				s.phase[i] = YURU
 				s.timer[i] = float(data["hucum_bekleme"])
 			else:

@@ -4,15 +4,16 @@ extends Node3D
 const Swarm := preload("res://game/scripts/enemies/swarm.gd")
 const COLORS := {"ENM_001": Color(0.13, 0.1, 0.19), "ENM_002": Color(0.1, 0.2, 0.22), "ENM_003": Color(0.24, 0.09, 0.12)}
 
+const CHAMPION_COLOR := Color(0.55, 0.4, 0.08)
+
 var swarm := Swarm.new()
 var room: Node
 var player: Node3D
-var phases: Array = []
 var hurt_invuln := 0.0
 var _bodies: MultiMesh
 var _eyes: MultiMesh
 
-func setup(defs: Dictionary, denge: Dictionary, wave_phases: Array, tiles: Node, target: Node3D) -> void:
+func setup(defs: Dictionary, denge: Dictionary, tiles: Node, target: Node3D) -> void:
 	swarm.defs = defs
 	swarm.limit = denge["en_cok_dusman"]
 	swarm.hp_per_minute = denge["dusman_can_dakika"]
@@ -20,7 +21,6 @@ func setup(defs: Dictionary, denge: Dictionary, wave_phases: Array, tiles: Node,
 	swarm.ground = tiles
 	swarm.rng.randomize()
 	hurt_invuln = denge["dokunulmazlik_sn"]
-	phases = wave_phases
 	room = tiles
 	player = target
 	_bodies = _layer(_body_mesh(), true)
@@ -29,9 +29,7 @@ func setup(defs: Dictionary, denge: Dictionary, wave_phases: Array, tiles: Node,
 func _process(delta: float) -> void:
 	if player == null:
 		return
-	var minutes: float = room.elapsed / 60.0
-	swarm.spawn_wave(delta, room.phase(), player.position, minutes)
-	var hit := swarm.tick(delta, player.position, minutes)
+	var hit := swarm.tick(delta, player.position, 0.0)
 	if hit > 0.0 and not player.is_dashing():
 		player.health.damage(hit, hurt_invuln)
 	_draw_swarm()
@@ -45,10 +43,13 @@ func _draw_swarm() -> void:
 		var basis := Basis(Vector3.UP, atan2(to.x, to.z))
 		# Yürürken hafif zıplama.
 		var bob := absf(sin(room.elapsed * 9.0 + p.x + p.z)) * 0.12 if swarm.falling[i] <= 0.0 else 0.0
-		var t := Transform3D(basis, p + Vector3(0, 0.4 + bob, 0))
+		var size := 1.4 if swarm.champion[i] else 1.0
+		var t := Transform3D(basis.scaled(Vector3.ONE * size), p + Vector3(0, 0.4 * size + bob, 0))
 		_bodies.set_instance_transform(i, t)
 		_eyes.set_instance_transform(i, t)
 		var color: Color = COLORS.get(swarm.kind[i], Color(0.15, 0.12, 0.2))
+		if swarm.champion[i]:
+			color = CHAMPION_COLOR
 		_bodies.set_instance_color(i, Color.WHITE if swarm.flash[i] > 0.0 else color)
 
 func _layer(mesh: Mesh, colored: bool) -> MultiMesh:

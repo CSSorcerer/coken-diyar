@@ -168,3 +168,9 @@ UI_QUEST_DONE,Bitti,Done
 UI_NO_QUESTS,Henüz görevin yok. Kasabadaki kişilerle konuş.,No quests yet. Talk to the villagers.
 UI_STAT_POINTS,Nitelik puanı,Attribute points
 UI_RARE_ITEM,Nadir eşya,Rare item
+UI_UNIQUE_1,Kemik Kıran,Bonecrusher
+UI_UNIQUE_2,Sessiz Kürek,Silent Shovel
+UI_UNIQUE_3,Küflü Hasan,Mouldy Hasan
+UI_UNIQUE_4,Kör Bekçi,The Blind Warden
+UI_UNIQUE_5,Taş Yutan,Stone Eater
+UI_UNIQUE_6,Geç Kalan,The Latecomer

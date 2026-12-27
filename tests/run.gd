@@ -556,3 +556,51 @@ func test_kurye_parcalari() -> void:
 	for part: String in ["govde", "kafa", "kol_sol", "kol_sag", "ayak_sol", "ayak_sag", "koli"]:
 		check(model.find_child(part, true, false) != null, "parça yok: " + part)
 	model.free()
+
+func _kinds() -> RefCounted:
+	var db := _db()
+	var s := _swarm()
+	for id: String in ["ENM_001", "ENM_002", "ENM_003"]:
+		s.defs[id] = db.get_data(id)
+	db.free()
+	s.rng.seed = 5
+	return s
+
+func test_gozcu_mesafe_korur_ve_ates_eder() -> void:
+	var s := _kinds()
+	s.spawn("ENM_002", Vector3(-6, 0, 0), 0.0)
+	var hit := 0.0
+	for n in 360:
+		hit = maxf(hit, s.tick(1.0 / 60.0, Vector3.ZERO, 0.0))
+	check(s.pos[0].length() > 3.0, "Gözcü yaklaştı: %f" % s.pos[0].length())
+	check(is_equal_approx(hit, 10.0), "mermi vurmadı: %f" % hit)
+
+func test_toslayan_hazirlanip_hucum_eder() -> void:
+	var s := _kinds()
+	s.spawn("ENM_003", Vector3(-5, 0, 0), 0.0)
+	var prepared := false
+	var fastest := 0.0
+	for n in 300:
+		var before: Vector3 = s.pos[0]
+		s.tick(1.0 / 60.0, Vector3.ZERO, 0.0)
+		if s.count() == 0:
+			break
+		prepared = prepared or s.phase[0] == 1
+		fastest = maxf(fastest, before.distance_to(s.pos[0]) * 60.0)
+	check(prepared and fastest > 10.0, "hücum: hazırlık %s, hız %f" % [prepared, fastest])
+
+func test_benzersiz_canavar() -> void:
+	var s := _kinds()
+	s.spawn("ENM_001", Vector3.ZERO, 0.0, -1, 2)
+	check(s.hp[0] == 80.0 and s.traits[0].size() == 2 and s.title[0] != "", "benzersiz: %s" % str(s.traits))
+	var got := [{}]
+	s.removed.connect(func(_p: Vector3, d: Dictionary, _f: bool) -> void: got[0] = d)
+	s.traits[0] = ["zirhli", "atesli"]
+	s.hit(0, 10.0)
+	check(is_equal_approx(s.hp[0], 74.0), "zırh: %f" % s.hp[0])
+	s.hit(0, 10000.0)
+	check(s.shots.size() == 8, "ateş halkası: %d" % s.shots.size())
+	check(got[0]["benzersiz"] and got[0]["tecrube"] == 8.0, "ödül verisi")
+	var l := _loot()
+	var items: Array = l.drops(got[0], 0.0).filter(func(d: Dictionary) -> bool: return d["tur"] == "esya")
+	check(items.size() == 4 and items[0]["esya"]["nadirlik"] == "nadir", "benzersiz ganimeti")

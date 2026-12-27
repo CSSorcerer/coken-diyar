@@ -4,6 +4,7 @@ extends RefCounted
 signal struck(pos: Vector3, amount: float)
 signal removed(pos: Vector3, data: Dictionary, fell: bool)
 
+const Brain := preload("res://game/scripts/enemies/brain.gd")
 const CELL := 2.0
 const RADIUS := 0.4
 const TOUCH := 0.85 ## Oyuncuya değme mesafesi (merkezden merkeze).
@@ -11,6 +12,7 @@ const FALL_TIME := 0.6
 const WAKE := 9.0 ## Oyuncu bu kadar yaklaşınca öbek uyanır.
 const LEASH := 16.0 ## Bundan uzaklaşınca yerine döner.
 const CHAMPION := {"can": 3.0, "hasar": 1.5, "tecrube": 3.0}
+const RANKS := [{"can": 1.0, "hasar": 1.0, "tecrube": 1.0}, CHAMPION, {"can": 8.0, "hasar": 1.6, "tecrube": 8.0}]
 
 var defs := {} ## Kimlik -> veri.
 var limit := 150
@@ -27,24 +29,39 @@ var flash := PackedFloat32Array()
 var home: Array[Vector3] = []
 var pack := PackedInt32Array() ## -1: öbeksiz, hep uyanık.
 var awake := PackedByteArray()
-var champion := PackedByteArray()
+var champion := PackedByteArray() ## Rütbe: 0 sıradan, 1 şampiyon, 2 benzersiz.
+var phase := PackedByteArray()
+var timer := PackedFloat32Array()
+var aim: Array[Vector3] = []
+var traits: Array[Array] = []
+var title: Array[String] = [] ## Benzersizin adı; değilse "".
+var shots: Array[Dictionary] = [] ## Canavar mermileri.
 
 var _cells := {}
 
 func count() -> int:
 	return pos.size()
 
-func spawn(id: String, at: Vector3, minutes: float, pack_id := -1, is_champion := false) -> bool:
+func spawn(id: String, at: Vector3, minutes: float, pack_id := -1, rank := 0) -> bool:
 	if count() >= limit:
 		return false
 	pos.append(at)
 	kind.append(id)
-	var strength: float = CHAMPION["can"] if is_champion else 1.0
+	var strength: float = RANKS[rank]["can"]
 	hp.append(float(defs[id]["can"]) * strength * (1.0 + hp_per_minute * minutes))
 	home.append(at)
 	pack.append(pack_id)
 	awake.append(1 if pack_id < 0 else 0)
-	champion.append(1 if is_champion else 0)
+	champion.append(rank)
+	phase.append(0)
+	timer.append(rng.randf_range(0.3, 1.5))
+	aim.append(Vector3.ZERO)
+	var gifts: Array = []
+	if rank == 2:
+		gifts = Brain.TRAITS.duplicate()
+		gifts.remove_at(rng.randi_range(0, 2))
+	traits.append(gifts)
+	title.append(tr("UI_UNIQUE_%d" % rng.randi_range(1, 6)) if rank == 2 else "")
 	falling.append(0.0)
 	flash.append(0.0)
 	return true
@@ -54,13 +71,15 @@ func populate(cfg: Dictionary, types: Array, player_pos: Vector3) -> void:
 	for p in int(cfg["sayi"]):
 		var center: Vector3 = ground.spawn_point(rng, player_pos, cfg["en_az_uzaklik"])
 		var id: String = types[rng.randi_range(0, types.size() - 1)]
-		var champion := rng.randf() < float(cfg["sampiyon_sans"])
+		var rank := 1 if rng.randf() < float(cfg["sampiyon_sans"]) else 0
+		if p < int(cfg.get("benzersiz", 0)):
+			rank = 2
 		for n in rng.randi_range(int(cfg["boyut"][0]), int(cfg["boyut"][1])):
 			var at := center + Vector3(rng.randf_range(-1.6, 1.6), 0, rng.randf_range(-1.6, 1.6))
 			if not ground.is_walkable(at) or ground.is_blocked(at):
 				at = center
-			# Öbeğin ilki şampiyon olabilir.
-			spawn(id, at, 0.0, p, champion and n == 0)
+			# Öbeğin ilki şampiyon ya da benzersiz olabilir.
+			spawn(id, at, 0.0, p, rank if n == 0 else 0)
 
 ## Öbeğin tamamını uyandırır.
 func wake(pack_id: int) -> void:
@@ -74,11 +93,12 @@ func _think(i: int, delta: float, player_pos: Vector3) -> void:
 		if distance <= WAKE:
 			wake(pack[i])
 		else:
-			_walk(i, delta, home[i], 0.6)
+			walk(i, delta, home[i], 0.6)
 	elif distance > LEASH and pack[i] >= 0:
 		awake[i] = 0
+		phase[i] = 0
 	else:
-		_walk(i, delta, player_pos, 1.0)
+		Brain.act(self, i, delta, player_pos)
 
 ## Yürütür, düşürür; oyuncuya değenlerin en yüksek hasarını döndürür.
 func tick(delta: float, player_pos: Vector3, minutes: float) -> float:
@@ -97,17 +117,19 @@ func tick(delta: float, player_pos: Vector3, minutes: float) -> float:
 			if not ground.is_walkable(pos[i]):
 				falling[i] = FALL_TIME
 			elif pos[i].distance_to(player_pos) <= TOUCH:
-				var strength: float = CHAMPION["hasar"] if champion[i] else 1.0
-				hit = maxf(hit, float(defs[kind[i]]["hasar"]) * strength * (1.0 + damage_per_minute * minutes))
+				hit = maxf(hit, damage_of(i) * (1.0 + damage_per_minute * minutes))
 		i -= 1
-	return hit
+	return maxf(hit, Brain.move_shots(self, delta, player_pos))
 
-func _walk(i: int, delta: float, goal: Vector3, pace: float) -> void:
+func damage_of(i: int) -> float:
+	return float(defs[kind[i]]["hasar"]) * float(RANKS[champion[i]]["hasar"])
+
+func walk(i: int, delta: float, goal: Vector3, pace: float) -> void:
 	var to := goal - pos[i]
 	to.y = 0.0
 	var move := Vector3.ZERO
 	if to.length() > RADIUS * 1.5:
-		move = to.normalized() * float(defs[kind[i]]["hiz"]) * pace * delta
+		move = to.normalized() * float(defs[kind[i]]["hiz"]) * (1.5 if traits[i].has("hizli") else 1.0) * pace * delta
 	move += _push(i) * delta * 3.0
 	for axis: Vector3 in [Vector3(move.x, 0, 0), Vector3(0, 0, move.z)]:
 		if not ground.is_blocked(pos[i] + axis):
@@ -158,6 +180,8 @@ func first_within(at: Vector3, radius: float) -> int:
 	return -1
 
 func hit(i: int, amount: float) -> void:
+	if traits[i].has("zirhli"):
+		amount *= 0.6
 	hp[i] -= amount
 	flash[i] = 0.1
 	if pack[i] >= 0:
@@ -188,8 +212,11 @@ func _remove(i: int, fell: bool) -> void:
 	var data: Dictionary = defs[kind[i]]
 	if champion[i]:
 		data = data.duplicate()
-		data["tecrube"] *= CHAMPION["tecrube"]
+		data["tecrube"] *= RANKS[champion[i]]["tecrube"]
 		data["sampiyon"] = true
+		data["benzersiz"] = champion[i] == 2
+		if traits[i].has("atesli") and not fell:
+			Brain.burst(self, i)
 	var last := count() - 1
 	pos[i] = pos[last]
 	kind[i] = kind[last]
@@ -200,6 +227,11 @@ func _remove(i: int, fell: bool) -> void:
 	pack[i] = pack[last]
 	awake[i] = awake[last]
 	champion[i] = champion[last]
+	phase[i] = phase[last]
+	timer[i] = timer[last]
+	aim[i] = aim[last]
+	traits[i] = traits[last]
+	title[i] = title[last]
 	pos.resize(last)
 	kind.resize(last)
 	hp.resize(last)
@@ -209,4 +241,9 @@ func _remove(i: int, fell: bool) -> void:
 	pack.resize(last)
 	awake.resize(last)
 	champion.resize(last)
+	phase.resize(last)
+	timer.resize(last)
+	aim.resize(last)
+	traits.resize(last)
+	title.resize(last)
 	removed.emit(Vector3(at.x, 0.0, at.z), data, fell)

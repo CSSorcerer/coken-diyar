@@ -45,11 +45,13 @@ func drops(monster: Dictionary, luck: float) -> Array[Dictionary]:
 		out.append({"tur": "donus"})
 	if rng.randf() < float(rules["tomar_sans"]):
 		out.append({"tur": "tomar"})
-	var count := int(rules["sampiyon_adet"]) if champion else int(rng.randf() < float(rules["dusman_sans"]))
+	var count := int(rules["benzersiz_adet" if monster.get("benzersiz", false) else "sampiyon_adet"]) if champion else int(rng.randf() < float(rules["dusman_sans"]))
 	for n in count:
 		var rarity := roll_rarity(luck)
 		# Şampiyonun ilk eşyası en az büyülü.
 		if champion and n == 0 and rarity == "siradan":
 			rarity = "buyulu"
+		if n == 0 and monster.get("benzersiz", false):
+			rarity = "nadir"
 		out.append({"tur": "esya", "esya": make_item(rarity)})
 	return out

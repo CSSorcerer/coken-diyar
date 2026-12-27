@@ -6,5 +6,7 @@
  "hasar": 10,
  "tecrube": 2,
  "menzil": 8,
- "model": "MDL_003"
+ "model": "MDL_003",
+ "atis_bekleme": 2.4,
+ "mermi_hizi": 6
 }

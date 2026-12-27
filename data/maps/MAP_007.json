@@ -1,0 +1,37 @@
+{
+ "id": "MAP_007",
+ "ad": "Yeraltı Mezarı",
+ "odalar": [
+  "ROM_009",
+  "ROM_010",
+  "ROM_011",
+  "ROM_012",
+  "ROM_013",
+  "ROM_014"
+ ],
+ "merkez_oda": "ROM_009",
+ "dusmanlar": [
+  "ENM_001",
+  "ENM_002",
+  "ENM_003"
+ ],
+ "coken": false,
+ "cokme_aralik": 0,
+ "guc": 1.6,
+ "renk": [
+  0.62,
+  0.8,
+  0.78
+ ],
+ "cikis": "MAP_008",
+ "obek": {
+  "sayi": 24,
+  "boyut": [
+   3,
+   7
+  ],
+  "sampiyon_sans": 0.35,
+  "benzersiz": 2,
+  "en_az_uzaklik": 11
+ }
+}

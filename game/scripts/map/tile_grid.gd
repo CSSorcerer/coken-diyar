@@ -10,6 +10,7 @@ var state := PackedByteArray()
 var time_left := PackedFloat32Array()
 var cfg: Dictionary
 var protected := {} ## İndeks -> true: hiç çökmeyen karolar.
+var gone := {} ## Düşünce geri gelmeyecek karolar.
 var active := {} ## Çökme döngüsündeki karolar.
 var floor_count := 0
 var rng := RandomNumberGenerator.new()
@@ -23,6 +24,8 @@ func setup(rows: Array, karo_cfg: Dictionary, seed_value: int) -> void:
 	time_left.resize(width * height)
 	floor_count = 0
 	active.clear()
+	gone.clear()
+	protected.clear()
 	for y in height:
 		for x in width:
 			var c: String = (rows[y] as String)[x]
@@ -88,6 +91,17 @@ func crack(tiles: Array[int]) -> Array[int]:
 	group.resize(mini(group.size(), maxi(budget, 0)))
 	return _warn(group, 1)
 
+## Kenardaki `rings` halkayı kalıcı olarak düşürür (boss son evresi).
+func shrink(rings: int) -> void:
+	var group: Array[int] = []
+	for i in state.size():
+		var edge := mini(mini(i % width, width - 1 - i % width), mini(i / width, height - 1 - i / width))
+		if edge < rings:
+			gone[i] = true
+			if _can_collapse(i):
+				group.append(i)
+	_warn(group, 1)
+
 func _warn(group: Array[int], smallest: int) -> Array[int]:
 	# Sondan kırpmak büyütülen grubu bitişik bırakır.
 	while group.size() >= smallest and not is_connected_without(group):
@@ -146,7 +160,10 @@ func tick(delta: float) -> void:
 			DUSUYOR:
 				_start(i, YOK, cfg["yok_sn"])
 			YOK:
-				if _touches_solid(i):
+				if gone.has(i):
+					state[i] = BOSLUK
+					active.erase(i)
+				elif _touches_solid(i):
 					_start(i, INIYOR, cfg["inis_sn"])
 			INIYOR:
 				# Komşusu bu arada çöktüyse ada olmasın diye havada bekler.

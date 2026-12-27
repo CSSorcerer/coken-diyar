@@ -1,12 +1,27 @@
 {
  "id": "BOS_001",
  "ad": "Mezar Bekçisi",
- "can": 6000,
+ "can": 1800,
  "hiz": 2.0,
  "hasar": 25,
  "evre_esikleri": [
   0.66,
   0.33
  ],
- "model": "MDL_005"
+ "model": "MDL_005",
+ "tecrube": 60,
+ "yaricap": 1.1,
+ "olcek": 1.0,
+ "dusmez": true,
+ "sampiyon": true,
+ "benzersiz": true,
+ "darbe_bekleme": [
+  2.8,
+  2.3,
+  2.2
+ ],
+ "darbe_uyari": 0.95,
+ "darbe_yaricap": 2.2,
+ "cagri": 4,
+ "cagri_sinir": 14
 }

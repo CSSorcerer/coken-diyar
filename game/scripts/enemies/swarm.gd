@@ -2,17 +2,20 @@ extends RefCounted
 ## Sürünün tek yöneticisi (GDD 03, 11): diziler + uzaysal ızgara. Fizik gövdesi yok.
 
 signal struck(pos: Vector3, amount: float)
+signal slammed(pos: Vector3, radius: float)
+signal boss_stage(stage: int)
 signal removed(pos: Vector3, data: Dictionary, fell: bool)
 
 const Brain := preload("res://game/scripts/enemies/brain.gd")
+const BossBrain := preload("res://game/scripts/enemies/boss_brain.gd")
+const FIELDS := ["pos", "kind", "hp", "falling", "flash", "home", "pack", "awake", "champion", "phase", "timer", "aim", "traits", "title"]
 const CELL := 2.0
 const RADIUS := 0.4
 const TOUCH := 0.85 ## Oyuncuya değme mesafesi (merkezden merkeze).
 const FALL_TIME := 0.6
 const WAKE := 9.0 ## Oyuncu bu kadar yaklaşınca öbek uyanır.
 const LEASH := 16.0 ## Bundan uzaklaşınca yerine döner.
-const CHAMPION := {"can": 3.0, "hasar": 1.5, "tecrube": 3.0}
-const RANKS := [{"can": 1.0, "hasar": 1.0, "tecrube": 1.0}, CHAMPION, {"can": 8.0, "hasar": 1.6, "tecrube": 8.0}]
+const RANKS := [{"can": 1.0, "hasar": 1.0, "tecrube": 1.0}, {"can": 3.0, "hasar": 1.5, "tecrube": 3.0}, {"can": 8.0, "hasar": 1.6, "tecrube": 8.0}]
 
 var defs := {} ## Kimlik -> veri.
 var limit := 150
@@ -36,6 +39,9 @@ var aim: Array[Vector3] = []
 var traits: Array[Array] = []
 var title: Array[String] = [] ## Benzersizin adı; değilse "".
 var shots: Array[Dictionary] = [] ## Canavar mermileri.
+var slams: Array[Dictionary] = [] ## Boss darbeleri: uyarı süresi dolunca iner.
+var boss_moves := 0
+var power := 1.0 ## Bölge gücü: can, hasar, tecrübe çarpanı.
 
 var _cells := {}
 
@@ -48,7 +54,7 @@ func spawn(id: String, at: Vector3, minutes: float, pack_id := -1, rank := 0) ->
 	pos.append(at)
 	kind.append(id)
 	var strength: float = RANKS[rank]["can"]
-	hp.append(float(defs[id]["can"]) * strength * (1.0 + hp_per_minute * minutes))
+	hp.append(float(defs[id]["can"]) * strength * power * (1.0 + hp_per_minute * minutes))
 	home.append(at)
 	pack.append(pack_id)
 	awake.append(1 if pack_id < 0 else 0)
@@ -114,15 +120,19 @@ func tick(delta: float, player_pos: Vector3, minutes: float) -> float:
 				_remove(i, true)
 		else:
 			_think(i, delta, player_pos)
-			if not ground.is_walkable(pos[i]):
+			if not ground.is_walkable(pos[i]) and not defs[kind[i]].has("dusmez"):
 				falling[i] = FALL_TIME
-			elif pos[i].distance_to(player_pos) <= TOUCH:
+			elif pos[i].distance_to(player_pos) <= TOUCH + girth(i):
 				hit = maxf(hit, damage_of(i) * (1.0 + damage_per_minute * minutes))
 		i -= 1
-	return maxf(hit, Brain.move_shots(self, delta, player_pos))
+	return maxf(hit, maxf(Brain.move_shots(self, delta, player_pos), BossBrain.move_slams(self, delta, player_pos)))
 
 func damage_of(i: int) -> float:
-	return float(defs[kind[i]]["hasar"]) * float(RANKS[champion[i]]["hasar"])
+	return float(defs[kind[i]]["hasar"]) * float(RANKS[champion[i]]["hasar"]) * power
+
+## Gövdenin sıradan canavardan fazlası (boss).
+func girth(i: int) -> float:
+	return maxf(float(defs[kind[i]].get("yaricap", RADIUS)) - RADIUS, 0.0)
 
 func walk(i: int, delta: float, goal: Vector3, pace: float) -> void:
 	var to := goal - pos[i]
@@ -175,7 +185,7 @@ func nearest(from: Vector3, range_m: float, n: int) -> Array[Vector3]:
 ## Yatayda `radius` içindeki ilk düşman; yoksa -1.
 func first_within(at: Vector3, radius: float) -> int:
 	for i in count():
-		if falling[i] <= 0.0 and Vector2(pos[i].x - at.x, pos[i].z - at.z).length() <= radius:
+		if falling[i] <= 0.0 and Vector2(pos[i].x - at.x, pos[i].z - at.z).length() <= radius + girth(i):
 			return i
 	return -1
 
@@ -201,7 +211,7 @@ func damage_points(points: Array[Vector3], radius: float, amount: float) -> void
 	while i >= 0:
 		if falling[i] <= 0.0:
 			for p in points:
-				if Vector2(pos[i].x - p.x, pos[i].z - p.z).length() <= radius:
+				if Vector2(pos[i].x - p.x, pos[i].z - p.z).length() <= radius + girth(i):
 					hit(i, amount)
 					break
 		i -= 1
@@ -209,41 +219,31 @@ func damage_points(points: Array[Vector3], radius: float, amount: float) -> void
 ## Son elemanı boşalan yere taşır; dolaşan kod sondan başa gitmeli.
 func _remove(i: int, fell: bool) -> void:
 	var at := pos[i]
-	var data: Dictionary = defs[kind[i]]
+	var data: Dictionary = defs[kind[i]].duplicate()
+	data["tecrube"] *= RANKS[champion[i]]["tecrube"] * power
 	if champion[i]:
-		data = data.duplicate()
-		data["tecrube"] *= RANKS[champion[i]]["tecrube"]
 		data["sampiyon"] = true
 		data["benzersiz"] = champion[i] == 2
-		if traits[i].has("atesli") and not fell:
-			Brain.burst(self, i)
+	if traits[i].has("atesli") and not fell:
+		Brain.burst(self, i)
 	var last := count() - 1
-	pos[i] = pos[last]
-	kind[i] = kind[last]
-	hp[i] = hp[last]
-	falling[i] = falling[last]
-	flash[i] = flash[last]
-	home[i] = home[last]
-	pack[i] = pack[last]
-	awake[i] = awake[last]
-	champion[i] = champion[last]
-	phase[i] = phase[last]
-	timer[i] = timer[last]
-	aim[i] = aim[last]
-	traits[i] = traits[last]
-	title[i] = title[last]
-	pos.resize(last)
-	kind.resize(last)
-	hp.resize(last)
-	falling.resize(last)
-	flash.resize(last)
-	home.resize(last)
-	pack.resize(last)
-	awake.resize(last)
-	champion.resize(last)
-	phase.resize(last)
-	timer.resize(last)
-	aim.resize(last)
-	traits.resize(last)
-	title.resize(last)
+	for field: String in FIELDS:
+		var values: Variant = get(field)
+		values[i] = values[last]
+		values.resize(last)
+		set(field, values)
 	removed.emit(Vector3(at.x, 0.0, at.z), data, fell)
+
+## Bölge değişince her şey silinir.
+func clear() -> void:
+	for field: String in FIELDS:
+		var values: Variant = get(field)
+		values.clear()
+		set(field, values)
+	shots.clear()
+	slams.clear()
+	boss_moves = 0
+
+## Boss'un sırası; yoksa -1.
+func boss_index() -> int:
+	return kind.find("BOS_001")

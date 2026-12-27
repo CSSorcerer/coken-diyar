@@ -1,5 +1,5 @@
 extends Node3D
-## Deneme sahnesi: 3x3 odalık harita, oyuncu, takip kamerası, dokunmatik.
+## Oyun sahnesi: bölge kurma, kahraman, ganimet, yetenek, kayıt bağlantıları.
 
 const InputSetup := preload("res://game/scripts/core/input_setup.gd")
 const Loot := preload("res://game/scripts/items/loot.gd")
@@ -9,6 +9,7 @@ const Town := preload("res://game/scripts/town/town.gd")
 const Quests := preload("res://game/scripts/quests/quests.gd")
 const Hero := preload("res://game/scripts/core/hero.gd")
 const Feedback := preload("res://game/scripts/fx/feedback.gd")
+const Models := preload("res://game/scripts/map/models.gd")
 const MapBuilder := preload("res://game/scripts/map/map_builder.gd")
 
 @onready var room: MultiMeshInstance3D = $Zemin
@@ -22,6 +23,11 @@ const MapBuilder := preload("res://game/scripts/map/map_builder.gd")
 
 var hero := Hero.new()
 var map_seed := 0
+var map_id := ""
+var start_at := Vector3.ZERO
+var exit_at := Vector3.INF ## Sonraki bölgenin merdiveni; yoksa INF.
+var exit_marker: Node3D
+var karo := {}
 var potion_rules := {}
 var loot := Loot.new()
 var inventory := Inventory.new()
@@ -35,27 +41,19 @@ func _ready() -> void:
 	add_to_group("kayit")
 	InputSetup.ensure()
 	var denge: Dictionary = Db.read_json("res://data/denge.json")
-	var karo: Dictionary = denge["karo"]
-	var map: Dictionary = Db.get_data("MAP_001")
-	map_seed = randi() % 1000000
-	var rooms := {}
-	for id: String in map["odalar"]:
-		rooms[id] = Db.get_data(id)["izgara"]
-	var rows: Array = MapBuilder.build(map, rooms, map_seed)
-	var collapse_every: float = map["cokme_aralik"] if map["coken"] else 0.0
-	var half: float = room.build(rows, karo, collapse_every, map_seed + 1)
-	room.decorate(0.07, map_seed + 2)
-	player.setup(Db.get_data("CHR_001"), half - 0.4)
-	player.is_blocked = room.is_blocked
-	room.target = player
-	player.ground = room
+	karo = denge["karo"]
+	player.setup(Db.get_data("CHR_001"), 10.0)
 	player.fall_ratio = denge["dusme_can_orani"]
 	player.fall_invuln = denge["dusme_dokunulmazlik_sn"]
+	room.target = player
 	var defs := {}
-	for id: String in map["dusmanlar"]:
-		defs[id] = Db.get_data(id)
+	for id: String in Db.registry:
+		if (id.begins_with("ENM_") or id.begins_with("BOS_")) and Db.has_id(id):
+			defs[id] = Db.get_data(id)
 	swarm_view.setup(defs, denge, room, player)
-	swarm_view.swarm.populate(map["obek"], map["dusmanlar"], player.position)
+	exit_marker = Models.instance("MDL_020")
+	add_child(exit_marker)
+	load_map("MAP_001")
 	var weapons := {}
 	for id: String in Db.registry:
 		if id.begins_with("WPN_") and Db.has_id(id):
@@ -72,12 +70,49 @@ func _ready() -> void:
 	Feedback.connect_all(self)
 	$Ui/Hud.player = player
 	$Ui/Hud.hero = hero
+	$Ui/Hud.main = self
 	$Ui/Hud.swarm = swarm_view.swarm
 	camera.follow(player)
 	touch.player = player
 	var v := FileAccess.get_file_as_string("res://version.txt").strip_edges()
 	town.enter()
 	print("HAZIR v%s icerik=%d" % [v, Db.count()])
+
+## Bölgeyi sıfırdan kurar: karolar, süs, canavarlar, merdiven.
+func load_map(id: String) -> void:
+	map_id = id
+	var map: Dictionary = Db.get_data(id)
+	map_seed = randi() % 1000000
+	var rows: Array = map.get("izgara", [])
+	if rows.is_empty():
+		var rooms := {}
+		for room_id: String in map["odalar"]:
+			rooms[room_id] = Db.get_data(room_id)["izgara"]
+		rows = MapBuilder.build(map, rooms, map_seed)
+	var tint: Array = map.get("renk", [1, 1, 1])
+	room.tint = Color(tint[0], tint[1], tint[2])
+	room.build(rows, karo, map["cokme_aralik"] if map["coken"] else 0.0, map_seed + 1)
+	var start: Array = map.get("baslangic", [0, 0])
+	start_at = room.nearest_safe(Vector3(start[0], 0, start[1])) if map.has("baslangic") else Vector3.ZERO
+	room.protect(start_at)
+	exit_at = room.farthest(start_at) if map.has("cikis") else Vector3.INF
+	exit_marker.visible = map.has("cikis")
+	if map.has("cikis"):
+		room.protect(exit_at)
+		exit_marker.position = exit_at
+	if not map.has("izgara"):
+		room.decorate(0.07, map_seed + 2)
+	var swarm: RefCounted = swarm_view.swarm
+	swarm.clear()
+	swarm.power = map["guc"]
+	if map.has("obek"):
+		swarm.populate(map["obek"], map["dusmanlar"], start_at)
+	if map.has("boss") and map.has("izgara"): # Arena
+		swarm.spawn(map["boss"], Vector3(0, 0, -4), 0.0, 0)
+		swarm.title[0] = tr(String(map["boss"]) + "_NAME")
+	ground_loot.clear()
+	arsenal_view.arsenal.shots.clear()
+	skill_view.book.trail.clear()
 
 func _setup_hero(denge: Dictionary) -> void:
 	var arsenal: RefCounted = arsenal_view.arsenal
@@ -115,7 +150,10 @@ func _setup_loot(denge: Dictionary) -> void:
 		ground_loot.radius = player.stats.value("toplama", Db.get_data("CHR_001")["toplama_yaricap"])
 		hero.refresh())
 	swarm_view.swarm.removed.connect(func(at: Vector3, data: Dictionary, fell: bool) -> void:
-		var where: Vector3 = room.nearest_safe(at) if fell else at
+		var where: Vector3 = room.nearest_safe(at) if fell or not room.is_walkable(at) else at
+		# Arenada geçit yok: boss her zaman dönüş tomarı bırakır.
+		if data.has("evre_esikleri"):
+			ground_loot.drop({"tur": "donus"}, where)
 		for entry in loot.drops(data, player.stats.total("sans")):
 			ground_loot.drop(entry, where))
 	$Ui/Envanter.inventory = inventory

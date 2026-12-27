@@ -18,9 +18,13 @@ var tint := Color.WHITE ## Bölge rengi.
 var elapsed := 0.0
 var _next_collapse := 0.0
 var _drawn := {}
-var decor := Decor.new()
+var decor: Node3D
 
 func build(rows: Array, karo_cfg: Dictionary, collapse_every: float, seed_value: int) -> float:
+	for child in get_children():
+		child.free()
+	decor = Decor.new()
+	_drawn.clear()
 	grid.setup(rows, karo_cfg, seed_value)
 	tile_size = karo_cfg["boyut_m"]
 	interval = collapse_every
@@ -62,6 +66,18 @@ func crack(at: Vector3, radius: float) -> void:
 			tiles.append(n)
 	if not grid.crack(tiles).is_empty():
 		warned.emit()
+
+## Hiç çökmeyecek karo (geçit, merdiven).
+func protect(at: Vector3) -> void:
+	grid.protected[tile_at(at)] = true
+
+## `from`a en uzak sağlam karo: bölge çıkışı.
+func farthest(from: Vector3) -> Vector3:
+	var best := from
+	for i in grid.state.size():
+		if grid.state[i] == TileGrid.SAGLAM and tile_center(i).distance_to(from) > best.distance_to(from):
+			best = tile_center(i)
+	return best
 
 func is_walkable(pos: Vector3) -> bool:
 	var s := grid.state[tile_at(pos)]

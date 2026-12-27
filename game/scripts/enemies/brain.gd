@@ -10,7 +10,9 @@ const TRAITS := ["hizli", "zirhli", "atesli"] ## Benzersizlerin özellikleri.
 static func act(s: RefCounted, i: int, delta: float, player_pos: Vector3) -> void:
 	var data: Dictionary = s.defs[s.kind[i]]
 	s.timer[i] = maxf(s.timer[i] - delta, 0.0)
-	if data.has("menzil"):
+	if data.has("evre_esikleri"):
+		load("res://game/scripts/enemies/boss_brain.gd").act(s, i, delta, player_pos, data)
+	elif data.has("menzil"):
 		_shooter(s, i, delta, player_pos, data)
 	elif data.has("hucum_hizi"):
 		_charger(s, i, delta, player_pos, data)

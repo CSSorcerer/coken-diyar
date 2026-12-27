@@ -1,0 +1,12 @@
+{
+ "id": "QST_004",
+ "ad": "Mezar Bekçisi",
+ "veren": "NPC_002",
+ "hedef": "BOS_001",
+ "sayi": 1,
+ "odul": {
+  "altin": 400,
+  "yetenek_puani": 2,
+  "esya": "nadir"
+ }
+}

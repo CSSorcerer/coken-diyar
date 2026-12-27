@@ -118,3 +118,7 @@ func _flat_distance(i: int) -> float:
 func _remove(i: int) -> void:
 	drops[i]["node"].queue_free()
 	drops.remove_at(i)
+
+func clear() -> void:
+	while not drops.is_empty():
+		_remove(0)

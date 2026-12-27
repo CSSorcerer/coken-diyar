@@ -163,6 +163,14 @@
   "ad": "Kül Ocağı",
   "status": "planned"
  },
+ "MAP_007": {
+  "ad": "Yeraltı Mezarı",
+  "status": "active"
+ },
+ "MAP_008": {
+  "ad": "Bekçi Arenası",
+  "status": "active"
+ },
  "MDL_001": {
   "ad": "Kurye",
   "status": "active"
@@ -239,6 +247,10 @@
   "ad": "Eşya çıkını",
   "status": "active"
  },
+ "MDL_020": {
+  "ad": "Merdiven",
+  "status": "active"
+ },
  "MUS_001": {
   "ad": "sakin",
   "status": "active"
@@ -279,6 +291,10 @@
   "ad": "Gözcüleri sustur",
   "status": "active"
  },
+ "QST_004": {
+  "ad": "Mezar Bekçisi",
+  "status": "active"
+ },
  "ROM_001": {
   "ad": "Mezarlık odası 1",
   "status": "active"
@@ -309,6 +325,30 @@
  },
  "ROM_008": {
   "ad": "Mezarlık odası 8",
+  "status": "active"
+ },
+ "ROM_009": {
+  "ad": "Zindan salonu",
+  "status": "active"
+ },
+ "ROM_010": {
+  "ad": "Zindan koridoru",
+  "status": "active"
+ },
+ "ROM_011": {
+  "ad": "Zindan hücreleri",
+  "status": "active"
+ },
+ "ROM_012": {
+  "ad": "Zindan çukuru",
+  "status": "active"
+ },
+ "ROM_013": {
+  "ad": "Zindan sütunlu yol",
+  "status": "active"
+ },
+ "ROM_014": {
+  "ad": "Zindan kapanı",
   "status": "active"
  },
  "SFX_001": {

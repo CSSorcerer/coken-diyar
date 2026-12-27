@@ -117,7 +117,7 @@
  "yikim": {
   "sinir": {
    "ucan": [150, 400, 800],
-   "yatan": [110, 220, 420],
+   "yatan": [110, 200, 320],
    "iz": [36, 70, 130],
    "toz": [40, 90, 160],
    "leke": [24, 40, 64]
@@ -130,7 +130,7 @@
    "yaricap": 1.35,
    "en_cok": 6,
    "catlat_sans": 0.5,
-   "koruma": 2.8
+   "koruma": 3.2
   },
   "tuzak": {
    "yaricap": 2.6,
@@ -151,7 +151,7 @@
    "evre2_sutun": 6,
    "evre2_ara": 0.35,
    "evre3_yagmur_sn": 9.0,
-   "evre3_ara": 0.75,
+   "evre3_ara": 0.9,
    "evre3_sonra_ara": 3.5,
    "evre3_uzaklik": [1.5, 6.0]
   },
@@ -163,6 +163,7 @@
    "lahit": 80,
    "duvar": 140,
    "mezar": 22,
+   "kitabe": 26,
    "vazo": 8,
    "mumlar": 6,
    "fener": 40

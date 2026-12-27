@@ -25,7 +25,7 @@ static func run(w: Node3D, prop: Dictionary, kind: String, way: Vector3) -> void
 			_swap(w, prop, "", Basis.from_scale(Vector3(1, 0.5, 1)))
 			_burst(w, prop["at"] + Vector3(0, 1.0, 0), way, 16, 3.6)
 			w.trace("iri_0_kirik", beside(w, prop["at"], way, 1.5), w.rng.randf() * TAU, 0.9)
-		"mezar":
+		"mezar", "kitabe": # Zindanın takımında `mezar_kirik` ikiye bölünmüş kitabedir.
 			w.topple.stop(prop["parca"])
 			var worn: bool = prop["tur"] == "mezar_4"
 			_swap(w, prop, w.kit.name_of("toz_yigini_0" if worn else "mezar_kirik"), Basis.IDENTITY)
@@ -104,7 +104,7 @@ static func _slam(w: Node3D, at: Vector3, way: Vector3, from: float, to: float) 
 	w.fallers.hurt(line, float(w.cfg["sutun"]["genislik"]), float(w.cfg["sutun"]["hasar"]) * w.swarm.power)
 	for p in line:
 		if w.standing(p):
-			w.puffs.dust(p, 2, 1.1, Vector3.ZERO, 0.55)
+			w.puffs.dust(p + Vector3(0, 0.3, 0), 3, 1.5, Vector3.ZERO, 0.75)
 			w.debris.scatter(p + Vector3(0, 0.3, 0), 6, 3.6, Vector3.ZERO, 1.25)
 		else:
 			w.debris.scatter(p + Vector3(0, 0.3, 0), 2, 1.5)

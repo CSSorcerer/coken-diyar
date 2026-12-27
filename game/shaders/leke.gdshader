@@ -26,7 +26,7 @@ void fragment() {
 		dark = max(dark, rim * 0.5);
 	} else if (d.x < 1.5) {
 		dark = smoothstep(0.95, 0.3, r + n * 0.9) * 0.86;
-		light = vec3(1.0, 0.22, 0.03) * smoothstep(0.42, 0.0, r + n * 1.5) * pow(1.0 - t, 2.0) * 0.7;
+		light = vec3(1.0, 0.22, 0.03) * smoothstep(0.5, 0.1, r + n * 1.2) * smoothstep(0.02, 0.2, abs(n)) * pow(1.0 - t, 4.0) * 0.55;
 	} else if (d.x < 2.5) {
 		float edge = sqrt(t) * 0.86;
 		dark = smoothstep(0.26, 0.0, abs(r - edge)) * (1.0 - t) * (0.6 + n);

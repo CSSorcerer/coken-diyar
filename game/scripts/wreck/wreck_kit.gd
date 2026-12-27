@@ -3,8 +3,8 @@ extends RefCounted
 
 const Models := preload("res://game/scripts/map/models.gd")
 const Settings := preload("res://game/scripts/core/settings.gd")
-## Kaç çeşit çizilir (düşük, orta, yüksek): her çeşit bir çizim çağrısıdır.
-const KINDS := {"parca": [4, 6, 8], "iri": [2, 4, 4], "catlak": [2, 4, 4], "toz_yigini": [1, 2, 2]}
+## Kaç çeşit çizilir (düşük, orta, yüksek): her çeşit bir çizim çağrısıdır. iri_3 düşmez: devrilen heykelindir.
+const KINDS := {"parca": [4, 6, 8], "iri": [2, 3, 3], "catlak": [2, 4, 4], "toz_yigini": [1, 2, 2]}
 ## Oyun sırasında eklenenler için baştan ayrılan yer.
 const SPARE := {"iri": 4, "kirik": 14, "catlak": 24, "toz_yigini": 24, "sutun_ust": 3, "sutun_alt": 8, "sutun_yatik": 8, "mezar_kirik": 10, "fener_kirik": 8}
 

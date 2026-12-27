@@ -17,7 +17,7 @@ func clear() -> void:
 ## Süsün dayanım türü; kırılmıyorsa "".
 static func kind_of(prop: Dictionary) -> String:
 	var part: String = prop["tur"]
-	if part in ["sutun", "sutun_kirik", "melek", "agac", "lahit", "mumlar", "fener"]:
+	if part in ["sutun", "sutun_kirik", "melek", "agac", "lahit", "mumlar", "fener", "kitabe"]:
 		return part
 	var head := part.get_slice("_", 0)
 	return head if head in ["duvar", "mezar", "vazo"] and not part.ends_with("kirik") else ""

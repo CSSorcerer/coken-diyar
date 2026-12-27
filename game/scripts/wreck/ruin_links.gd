@@ -130,12 +130,13 @@ func _props(wanted: Callable) -> Array:
 				out.append(prop)
 	return out
 
-## Arenayı dışarıdan seyreden sütun ve heykeller; kahramana en yakını önce.
+## Arenayı dışarıdan seyreden sütun ve heykeller; ekranda en iyi görülen (arka kenar) önce.
 func _rim() -> Array:
 	var hero: Vector3 = w.player.position
 	var out := _props(func(p: Dictionary) -> bool:
 		return p["tur"] in ["sutun", "sutun_kirik", "melek"] and not w.inside(p["at"]) and not p.has("kirik") and w.breakables.gap(p, hero) < 18.0)
-	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["at"].distance_to(hero) < b["at"].distance_to(hero))
+	var view := hero + Vector3(0, 0, -7)
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["at"].distance_to(view) < b["at"].distance_to(view))
 	return out
 
 ## Kenardaki dev, boşluğa devrilir: gözle görülür, kimseye değmez.

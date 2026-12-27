@@ -50,7 +50,7 @@ static func instance(id: String) -> Node3D:
 	for part: MeshInstance3D in scene.find_children("*", "MeshInstance3D", true, false):
 		for i in part.mesh.get_surface_count():
 			var mat := part.mesh.surface_get_material(i) as StandardMaterial3D
-			if mat and mat.resource_name == "boya":
+			if mat and mat.resource_name.begins_with("boya"):
 				part.mesh.surface_set_material(i, paint(SETS[id]))
 			elif mat and mat.resource_name.begins_with("isik_"):
 				mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED

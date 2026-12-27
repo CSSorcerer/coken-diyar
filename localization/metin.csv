@@ -150,3 +150,21 @@ UI_SCROLL_ID,Tanıma tomarı,Identify scroll
 UI_SCROLL_TP,Dönüş tomarı,Portal scroll
 UI_STASH,Sandık,Stash
 UI_PORTAL_BACK,Sahaya geri dön,Return to field
+QST_001_NAME,Mezarlık temizliği,Graveyard cleanup
+QST_001_DESC,"Mezarlıkta 15 canavar öldür.","Kill 15 monsters in the graveyard."
+QST_002_NAME,Parlayanlar,The shining ones
+QST_002_DESC,"3 şampiyon canavar öldür.","Kill 3 champion monsters."
+QST_003_NAME,Gözcüleri sustur,Silence the watchers
+QST_003_DESC,"10 Gözcü öldür.","Kill 10 Watchers."
+UI_QUESTS,Görevler,Quests
+UI_QUEST,Görev,Quest
+UI_ACCEPT,Kabul et,Accept
+UI_TURN_IN,Teslim et,Turn in
+UI_REWARD,Ödül,Reward
+UI_QUEST_NEW,Yeni,New
+UI_QUEST_ACTIVE,Sürüyor,Active
+UI_QUEST_READY,Teslime hazır,Ready
+UI_QUEST_DONE,Bitti,Done
+UI_NO_QUESTS,Henüz görevin yok. Kasabadaki kişilerle konuş.,No quests yet. Talk to the villagers.
+UI_STAT_POINTS,Nitelik puanı,Attribute points
+UI_RARE_ITEM,Nadir eşya,Rare item

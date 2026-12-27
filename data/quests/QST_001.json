@@ -1,0 +1,11 @@
+{
+ "id": "QST_001",
+ "ad": "Mezarlık temizliği",
+ "veren": "NPC_002",
+ "hedef": "",
+ "sayi": 15,
+ "odul": {
+  "altin": 100,
+  "yetenek_puani": 1
+ }
+}

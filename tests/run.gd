@@ -516,3 +516,29 @@ func test_alisveris_ve_sandik() -> void:
 	var stash2 := _inventory(l)
 	save.apply(data, _book().hero, inv2, _book(), stash2)
 	check(stash2.bag.size() == 1 and inv2.portals == 2, "sandık kaydı")
+
+func test_gorev() -> void:
+	var q: RefCounted = load("res://game/scripts/quests/quests.gd").new()
+	var db := _db()
+	for id: String in db.registry:
+		if id.begins_with("QST_") and db.has_id(id):
+			q.defs[id] = db.get_data(id)
+	db.free()
+	var l := _loot()
+	var inv := _inventory(l)
+	var h := _hero()
+	check(q.offer_of("NPC_002") == "QST_001" and q.mark_of("NPC_002") == "!", "görev teklifi")
+	q.on_kill("ENM_001", false)
+	q.accept("QST_001")
+	q.accept("QST_002")
+	for n in 15:
+		q.on_kill("ENM_001", n < 2)
+	check(q.status("QST_001") == "hazir" and q.progress("QST_002") == 2, "sayım: %s" % str(q.state))
+	check(q.turn_in("QST_001", h, inv, l) and inv.gold == 100 and h.skill_points == 1 and q.offer_of("NPC_002") == "", "teslim")
+	check(not q.turn_in("QST_001", h, inv, l), "iki kez ödül")
+	q.on_kill("ENM_003", true)
+	check(q.turn_in("QST_002", h, inv, l) and inv.bag.size() == 1 and inv.bag[0]["esya"]["nadirlik"] == "nadir", "eşya ödülü")
+	var q2: RefCounted = load("res://game/scripts/quests/quests.gd").new()
+	q2.defs = q.defs
+	q2.restore(JSON.parse_string(JSON.stringify(q.state)))
+	check(q2.status("QST_001") == "bitti" and q2.status("QST_003") == "yok", "kayıttan dönüş")

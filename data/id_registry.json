@@ -235,6 +235,18 @@
   "ad": "Sandık",
   "status": "active"
  },
+ "QST_001": {
+  "ad": "Mezarlık temizliği",
+  "status": "active"
+ },
+ "QST_002": {
+  "ad": "Parlayanlar",
+  "status": "active"
+ },
+ "QST_003": {
+  "ad": "Gözcüleri sustur",
+  "status": "active"
+ },
  "ROM_001": {
   "ad": "Mezarlık odası 1",
   "status": "active"

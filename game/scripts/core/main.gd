@@ -6,6 +6,7 @@ const Loot := preload("res://game/scripts/items/loot.gd")
 const Inventory := preload("res://game/scripts/items/inventory.gd")
 const Save := preload("res://game/scripts/core/save.gd")
 const Town := preload("res://game/scripts/town/town.gd")
+const Quests := preload("res://game/scripts/quests/quests.gd")
 const Hero := preload("res://game/scripts/core/hero.gd")
 const Feedback := preload("res://game/scripts/fx/feedback.gd")
 const MapBuilder := preload("res://game/scripts/map/map_builder.gd")
@@ -26,6 +27,7 @@ var loot := Loot.new()
 var inventory := Inventory.new()
 var stash := Inventory.new()
 var town := Town.new()
+var quests := Quests.new()
 @onready var skill_view: Node3D = $Yetenekler
 @onready var ground_loot: Node3D = $Ganimet
 
@@ -63,6 +65,7 @@ func _ready() -> void:
 	_setup_skills()
 	_setup_belt_and_save(denge)
 	add_child(town)
+	_setup_quests()
 	town.setup(self, denge)
 	numbers.camera = camera
 	Feedback.connect_all(self)
@@ -157,7 +160,7 @@ func _setup_belt_and_save(denge: Dictionary) -> void:
 
 func save_game() -> void:
 	var v := FileAccess.get_file_as_string("res://version.txt").strip_edges()
-	Save.write(Save.snapshot(hero, inventory, skill_view.book, v, stash))
+	Save.write(Save.snapshot(hero, inventory, skill_view.book, v, stash, quests.state))
 
 ## Uygulama arkaya atılınca ya da kapanınca kaydet.
 func _notification(what: int) -> void:
@@ -170,3 +173,11 @@ func _process(_delta: float) -> void:
 		inventory.drink("can", player.health, potion_rules["can"])
 	if Input.is_action_just_pressed("potion_mp"):
 		inventory.drink("mana", player.health, potion_rules["mana"])
+
+func _setup_quests() -> void:
+	for id: String in Db.registry:
+		if id.begins_with("QST_") and Db.has_id(id):
+			quests.defs[id] = Db.get_data(id)
+	quests.restore(Save.read().get("kahraman", {}).get("gorevler", {}))
+	swarm_view.swarm.removed.connect(func(_at: Vector3, data: Dictionary, _fell: bool) -> void:
+		quests.on_kill(data["id"], data.get("sampiyon", false)))

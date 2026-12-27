@@ -4,14 +4,14 @@ extends RefCounted
 const VERSION := 1
 const PATH := "user://save.json"
 
-static func snapshot(hero: RefCounted, inventory: RefCounted, book: RefCounted, game_version: String, stash: RefCounted = null) -> Dictionary:
+static func snapshot(hero: RefCounted, inventory: RefCounted, book: RefCounted, game_version: String, stash: RefCounted = null, quests: Dictionary = {}) -> Dictionary:
 	return {"save_version": VERSION, "game_version": game_version, "kahraman": {
 		"sinif": hero.base["id"], "seviye": hero.level, "tecrube": hero.xp,
 		"puan": hero.points, "yetenek_puani": hero.skill_points, "nitelik": hero.spent,
 		"yetenekler": book.ranks, "yuvalar": book.slots,
 		"canta": inventory.bag, "kusanilan": inventory.equipped,
 		"altin": inventory.gold, "tomar": inventory.scrolls, "kemer": inventory.belt,
-		"donus": inventory.portals, "sandik": stash.bag if stash else [],
+		"donus": inventory.portals, "sandik": stash.bag if stash else [], "gorevler": quests,
 	}}
 
 ## Kaydı yeni kurulmuş nesnelere uygular. Bilinmeyen kimlik atlanır.

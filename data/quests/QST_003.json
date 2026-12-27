@@ -1,0 +1,11 @@
+{
+ "id": "QST_003",
+ "ad": "Gözcüleri sustur",
+ "veren": "NPC_003",
+ "hedef": "ENM_002",
+ "sayi": 10,
+ "odul": {
+  "altin": 120,
+  "nitelik_puani": 5
+ }
+}

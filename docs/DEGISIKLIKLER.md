@@ -16,3 +16,4 @@
 - 0.0.14: Yetenek ağacı (3 ağaç, 9 yetenek), 2 yetenek düğmesi. SKL_010..018 kullanımdan kalktı.
 - 0.0.15: İksir kemeri, kahraman kaydı (yedekli), ölümde altın kaybı.
 - 0.0.16: Fenerli Köy (satıcı, şifacı, bilge, sandık), geçit taşı, dönüş tomarı. Oyun kasabada başlar.
+- 0.0.17: 3 görev, görev günlüğü, ödüller.

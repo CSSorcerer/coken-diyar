@@ -27,39 +27,40 @@ ITM_008_NAME,Eski Pul,Old Stamp
 MAP_001_NAME,Çöken Mezarlık,Crumbling Graveyard
 SKL_001_NAME,Koli Fırlat,Parcel Toss
 SKL_002_NAME,Fren İzi,Skid Trail
-SKL_010_NAME,Güç 1,Power 1
-SKL_011_NAME,Güç 2,Power 2
-SKL_012_NAME,Güç 3,Power 3
-SKL_013_NAME,Hız 1,Speed 1
-SKL_014_NAME,Hız 2,Speed 2
-SKL_015_NAME,Hız 3,Speed 3
-SKL_016_NAME,Hayatta kalma 1,Survival 1
-SKL_017_NAME,Hayatta kalma 2,Survival 2
-SKL_018_NAME,Hayatta kalma 3,Survival 3
+SKL_010_NAME,Güç 1,Power I
+SKL_011_NAME,Güç 2,Power II
+SKL_012_NAME,Güç 3,Power III
+SKL_013_NAME,Hız 1,Speed I
+SKL_014_NAME,Hız 2,Speed II
+SKL_015_NAME,Hız 3,Speed III
+SKL_016_NAME,Hayatta kalma 1,Survival I
+SKL_017_NAME,Hayatta kalma 2,Survival II
+SKL_018_NAME,Hayatta kalma 3,Survival III
 TRP_001_NAME,Dikenli Plaka,Spike Plate
-TRP_002_NAME,Alev Çatlağı,Flame Crack
+TRP_002_NAME,Alev Çatlağı,Flame Fissure
 TRP_003_NAME,Salınan Çan,Swinging Bell
-UPG_001_NAME,Keskin Işık,Sharp Light
+UPG_001_NAME,Keskin Işık,Keen Light
 UPG_002_NAME,Hızlı Ayak,Quick Feet
 UPG_003_NAME,Kalın Pelerin,Thick Cloak
-UPG_004_NAME,Çabuk El,Fast Hands
+UPG_004_NAME,Çabuk El,Quick Hands
 UPG_005_NAME,Mıknatıs,Magnet
 UPG_006_NAME,Geniş Alan,Wide Reach
 UPG_007_NAME,Dönen Koliler,Orbiting Parcels
-UPG_008_NAME,Posta Kuşu,Post Bird
+UPG_008_NAME,Posta Kuşu,Messenger Bird
 UPG_009_NAME,Fener Asası,Lantern Staff
 WPN_001_NAME,Fener Asası,Lantern Staff
 WPN_002_NAME,Dönen Koliler,Orbiting Parcels
-WPN_003_NAME,Posta Kuşu,Post Bird
+WPN_003_NAME,Posta Kuşu,Messenger Bird
 UI_PLAY,Oyna,Play
 UI_SETTINGS,Ayarlar,Settings
+UI_LANGUAGE,Language: Turkish,Language: English
 UI_QUIT,Çıkış,Quit
-UI_RETRY,Kasabada uyan,Wake in town
+UI_RETRY,Kasabada uyan,Awaken in town
 UI_COLLAPSE,Çöküyor!,Collapsing!
-UI_GAME_OVER,Düştün kaldın,You are down
+UI_GAME_OVER,Düştün kaldın,You have fallen
 UI_LEVEL,Seviye,Level
 UI_CHARACTER,Karakter,Character
-UI_POINTS,Dağıtılacak puan,Points to spend
+UI_POINTS,Dağıtılacak puan,Unspent points
 UI_ATTR_GUC,Güç,Strength
 UI_ATTR_GUC_INFO,Savunma +1,Defense +1
 UI_ATTR_CEVIKLIK,Çeviklik,Dexterity
@@ -106,9 +107,10 @@ UI_STAT_SAVUNMA,Savunma,Defense
 UI_STAT_BEKLEME,Saldırı beklemesi,Attack delay
 UI_STAT_TOPLAMA,Toplama alanı,Pickup range
 UI_STAT_ALAN,Menzil,Range
+UI_STAT_YANSITMA,Hasar yansıtma,Damage reflected
 UI_STAT_SANS,Şans,Luck
 SKL_019_NAME,Işık Patlaması,Light Burst
-SKL_020_NAME,Keskin Işık,Sharp Light
+SKL_020_NAME,Keskin Işık,Keen Light
 SKL_021_NAME,Uzun Menzil,Long Reach
 SKL_022_NAME,Ağır Koli,Heavy Parcel
 SKL_023_NAME,Çift Koli,Double Parcel
@@ -125,14 +127,14 @@ UI_REQUIRES,Önce,Requires
 UI_LEARN,Öğren,Learn
 UI_PASSIVE,Pasif,Passive
 UI_ACTIVE,Aktif,Active
-UI_DESC_PATLAMA,Çevrendeki herkese ışık hasarı,Light damage all around you
-UI_DESC_KOLI,En yakına koli atar; alan hasarı ve zemini çatlatır,Throws a parcel; area damage and cracks the floor
-UI_DESC_IZ,Yürürken arkanda yanan iz bırakır,Leave a burning trail as you walk
+UI_DESC_PATLAMA,Çevrendeki herkese ışık hasarı,A burst of light sears every foe around you
+UI_DESC_KOLI,En yakına koli atar; alan hasarı ve zemini çatlatır,Hurls a parcel at the nearest foe. The blast cracks the ground
+UI_DESC_IZ,Yürürken arkanda yanan iz bırakır,Leaves a burning trail behind you
 UI_STAT_KOLI_HASAR,Koli hasarı,Parcel damage
 UI_STAT_KOLI_ADET,Koli sayısı,Parcels
-NPC_001_NAME,Satıcı Hüsnü,Trader Husnu
-NPC_002_NAME,Şifacı Nermin,Healer Nermin
-NPC_003_NAME,Bilge Rıfat,Sage Rifat
+NPC_001_NAME,Satıcı Hüsnü,Husnu the Trader
+NPC_002_NAME,Şifacı Nermin,Nermin the Healer
+NPC_003_NAME,Bilge Rıfat,Rifat the Sage
 NPC_004_NAME,Sandık,Stash
 UI_TOWN,Fenerli Köy,Lantern Village
 UI_PORTAL,Kasabaya dön,Town portal
@@ -142,20 +144,20 @@ UI_HEALED,Canın ve manan doldu,Health and mana restored
 UI_IDENTIFIED,Eşyaların tanımlandı,Items identified
 UI_NOTHING,Tanımlanacak eşya yok,Nothing to identify
 UI_BUY,Satın al,Buy
-UI_SELL_HINT,Satmak için çantadaki eşyaya dokun,Tap a bag item to sell
-UI_STASH_HINT,Taşımak için eşyaya dokun,Tap an item to move it
+UI_SELL_HINT,Satmak için çantadaki eşyaya dokun,Select a bag item to sell it
+UI_STASH_HINT,Taşımak için eşyaya dokun,Select an item to move it
 UI_POTION_HP,Can iksiri,Health potion
 UI_POTION_MP,Mana iksiri,Mana potion
 UI_SCROLL_ID,Tanıma tomarı,Identify scroll
 UI_SCROLL_TP,Dönüş tomarı,Portal scroll
 UI_STASH,Sandık,Stash
-UI_PORTAL_BACK,Sahaya geri dön,Return to field
-QST_001_NAME,Mezarlık temizliği,Graveyard cleanup
-QST_001_DESC,"Mezarlıkta 15 canavar öldür.","Kill 15 monsters in the graveyard."
-QST_002_NAME,Parlayanlar,The shining ones
-QST_002_DESC,"3 şampiyon canavar öldür.","Kill 3 champion monsters."
-QST_003_NAME,Gözcüleri sustur,Silence the watchers
-QST_003_DESC,"10 Gözcü öldür.","Kill 10 Watchers."
+UI_PORTAL_BACK,Sahaya geri dön,Back to the field
+QST_001_NAME,Mezarlık temizliği,Clear the Graveyard
+QST_001_DESC,Mezarlıkta 15 canavar öldür.,Slay 15 monsters in the graveyard.
+QST_002_NAME,Parlayanlar,The Shining Ones
+QST_002_DESC,3 şampiyon canavar öldür.,Slay 3 champion monsters.
+QST_003_NAME,Gözcüleri sustur,Silence the Watchers
+QST_003_DESC,10 Gözcü öldür.,Slay 10 Watchers.
 UI_QUESTS,Görevler,Quests
 UI_QUEST,Görev,Quest
 UI_ACCEPT,Kabul et,Accept
@@ -163,27 +165,27 @@ UI_TURN_IN,Teslim et,Turn in
 UI_REWARD,Ödül,Reward
 UI_QUEST_NEW,Yeni,New
 UI_QUEST_ACTIVE,Sürüyor,Active
-UI_QUEST_READY,Teslime hazır,Ready
+UI_QUEST_READY,Teslime hazır,Ready to turn in
 UI_QUEST_DONE,Bitti,Done
 UI_NO_QUESTS,Henüz görevin yok. Kasabadaki kişilerle konuş.,No quests yet. Talk to the villagers.
 UI_STAT_POINTS,Nitelik puanı,Attribute points
 UI_RARE_ITEM,Nadir eşya,Rare item
 UI_UNIQUE_1,Kemik Kıran,Bonecrusher
 UI_UNIQUE_2,Sessiz Kürek,Silent Shovel
-UI_UNIQUE_3,Küflü Hasan,Mouldy Hasan
+UI_UNIQUE_3,Küflü Hasan,Moldy Hasan
 UI_UNIQUE_4,Kör Bekçi,The Blind Warden
 UI_UNIQUE_5,Taş Yutan,Stone Eater
 UI_UNIQUE_6,Geç Kalan,The Latecomer
 MAP_007_NAME,Yeraltı Mezarı,Buried Crypt
 MAP_008_NAME,Bekçi Arenası,Warden's Arena
 QST_004_NAME,Mezar Bekçisi,The Grave Warden
-QST_004_DESC,Yeraltı Mezarı'ndan geç ve Mezar Bekçisi'ni yen.,Pass through the crypt and defeat the Grave Warden.
+QST_004_DESC,Yeraltı Mezarı'ndan geç ve Mezar Bekçisi'ni yen.,Cross the Buried Crypt and slay the Grave Warden.
 UI_WAYPOINT,Geçit,Waypoint
 UI_DESCEND,İn,Descend
-UI_ACT_DONE,Mezar Bekçisi yenildi!,Grave Warden defeated!
+UI_ACT_DONE,Mezar Bekçisi yenildi!,The Grave Warden is slain!
 UI_MENU,Menü,Menu
 UI_GAME_NAME,Çöken Diyar,Crumbling Realm
-UI_TAGLINE,Son koli teslim edilmeden zemin dayanmayacak.,The ground will not hold until the last parcel lands.
+UI_TAGLINE,Son koli teslim edilmeden zemin dayanmayacak.,The ground will fail before the last delivery.
 UI_CONTINUE,Devam et,Continue
 UI_NEW_HERO,Yeni kahraman,New hero
 UI_NEW_HERO_SURE,Eski kahraman silinsin mi?,Delete the old hero?
@@ -201,7 +203,7 @@ UI_QUALITY_2,Yüksek,High
 UI_RESOLUTION,Çözünürlük,Resolution
 ITM_014_NAME,Son Teslimat,The Last Delivery
 ITM_015_NAME,Bekçinin Küreği,Warden's Shovel
-ITM_016_NAME,Islanmaz Pelerin,The Dry Cloak
+ITM_016_NAME,Islanmaz Pelerin,Everdry Cloak
 ITM_017_NAME,Geç Kalmayan,Never Late
 ITM_018_NAME,Sönmeyen Göz,The Unblinking Eye
 ITM_019_NAME,İadeli Taahhüt,Return to Sender
@@ -214,7 +216,7 @@ UI_BAG_HINT,Sağ tık: kuşan · Sürükle: taşı ya da dışarı at,Right-clic
 UI_SELL_FOR,Satış,Sells for
 MAP_009_NAME,Mezarlık Yolu,Graveyard Road
 UI_MAP,Harita,Map
-UI_UNKNOWN_PLACE,??? (henüz bulunmadı),??? (not found yet)
+UI_UNKNOWN_PLACE,??? (henüz bulunmadı),??? (undiscovered)
 UI_RESET,Puanları sıfırla (1 kez),Reset points (once)
 UI_RESET_SURE,Emin misin? Yeniden bas,Sure? Press again
 UI_RESET_TOWN,Puan sıfırlama yalnız kasabada,Points can only be reset in town

@@ -104,7 +104,7 @@ func _build() -> void:
 	if Settings.has_window():
 		_button(_panel, tr("UI_KEYS"), _next_row(), _open_keys)
 	if _title:
-		_button(_panel, "Türkçe / English", _next_row(), _switch_language)
+		_button(_panel, tr("UI_LANGUAGE"), _next_row(), _switch_language)
 	var main := get_parent().get_parent()
 	_button(_panel, tr("UI_SAMPLE_BACK" if Sample.active(main) else "UI_SAMPLE"), Rect2(90, 504, 380, 64), func() -> void:
 		close()
@@ -139,7 +139,7 @@ func _volume(key: String, title: String) -> void:
 			_rebuild())
 
 func _switch_language() -> void:
-	Settings.change("dil", "en" if TranslationServer.get_locale().begins_with("tr") else "tr")
+	Settings.change("language", "en" if Settings.values["language"] == "tr" else "tr")
 	# Bütün yazılar yeni dille kurulsun.
 	skip = false
 	get_tree().paused = false

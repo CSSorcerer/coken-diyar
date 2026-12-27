@@ -725,6 +725,42 @@ func test_metinler_iki_dilde_tam() -> void:
 		for found in used.search_all(FileAccess.get_file_as_string(path)):
 			check(seen.has(found.get_string(1)), "%s çevirisi yok (%s)" % [found.get_string(1), path])
 
+func test_asil_dil_ingilizce() -> void:
+	var turkish := RegEx.create_from_string("[çğıöşüÇĞİÖŞÜ]")
+	var file := FileAccess.open("res://localization/metin.csv", FileAccess.READ)
+	file.get_csv_line()
+	var seen := {}
+	while not file.eof_reached():
+		var line := file.get_csv_line()
+		if line.size() >= 3:
+			seen[line[0]] = true
+			check(line[2].strip_edges() != "" and turkish.search(line[2]) == null, "İngilizcesi Türkçe ya da boş: %s" % line[0])
+	# "UI_A" if x else "UI_B" gibi dolaylı anahtarlar da sayılır; kodda düz Türkçe yazı olmaz.
+	var keys := RegEx.create_from_string("\"((?:UI_[A-Z0-9_]*[A-Z0-9])|(?:[A-Z]{3}_[0-9]{3}_[A-Z]+))\"")
+	var words := RegEx.create_from_string("\"[^\"]*[çğıöşüÇĞİÖŞÜ][^\"]*\"")
+	for path: String in _scripts("res://game"):
+		for row in FileAccess.get_file_as_string(path).split("\n"):
+			var code := row.get_slice("#", 0) if row.strip_edges().begins_with("#") or row.contains("##") else row
+			for found in keys.search_all(code):
+				check(seen.has(found.get_string(1)), "%s çevirisi yok (%s)" % [found.get_string(1), path])
+			check(words.search(code) == null or code.contains("push_"), "kodda düz Türkçe yazı (%s): %s" % [path, code.strip_edges()])
+	# Türkçe aygıtta da, eski "dil" ayarı olan oyuncuda da İngilizce açılır.
+	var settings: GDScript = load("res://game/scripts/core/settings.gd")
+	check(ProjectSettings.get_setting("internationalization/locale/test") == "en", "proje dili İngilizce olmalı")
+	check(settings.values["language"] == "en" and not settings.values.has("dil"), "varsayılan dil İngilizce olmalı")
+	TranslationServer.set_locale("tr_TR")
+	settings.apply()
+	check(TranslationServer.get_locale() == "en" and tr("UI_PLAY") == "Play", "dil aygıttan alınmamalı: %s" % TranslationServer.get_locale())
+	settings.values["language"] = "tr"
+	settings.apply()
+	check(tr("UI_PLAY") == "Oyna", "Türkçe seçilebilmeli")
+	settings.values["language"] = "en"
+	settings.apply()
+
+## Oyun adı değişse de eski kayıtlar aynı klasörde bulunur.
+func test_kayit_klasoru_degismez() -> void:
+	check(OS.get_user_data_dir().ends_with("godot/app_userdata/Çöken Diyar"), "kayıt klasörü değişti: %s" % OS.get_user_data_dir())
+
 func _scripts(folder: String) -> PackedStringArray:
 	var out := PackedStringArray()
 	for name in DirAccess.get_files_at(folder):

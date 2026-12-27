@@ -44,6 +44,24 @@ func tile_at(pos: Vector3) -> int:
 func is_blocked(pos: Vector3) -> bool:
 	return grid.state[tile_at(pos)] == TileGrid.SUTUN
 
+func is_walkable(pos: Vector3) -> bool:
+	var s := grid.state[tile_at(pos)]
+	return s == TileGrid.SAGLAM or s == TileGrid.UYARI
+
+func is_solid(pos: Vector3) -> bool:
+	return grid.state[tile_at(pos)] == TileGrid.SAGLAM
+
+func nearest_safe(pos: Vector3) -> Vector3:
+	var best := pos
+	var best_distance := INF
+	for i in grid.state.size():
+		if grid.state[i] == TileGrid.SAGLAM:
+			var d := tile_center(i).distance_squared_to(pos)
+			if d < best_distance:
+				best_distance = d
+				best = tile_center(i)
+	return best
+
 func interval() -> float:
 	var value: float = phases[0]["cokme_aralik"]
 	for p: Dictionary in phases:

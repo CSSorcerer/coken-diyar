@@ -65,7 +65,7 @@ func _release(finger: int) -> void:
 
 ## Uygulama arkaya atılırsa parmak bırakma olayı gelmeyebilir.
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_PAUSED:
 		_release(_stick_finger)
 		_release(_dash_finger)
 

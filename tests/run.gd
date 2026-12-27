@@ -135,3 +135,45 @@ func test_sutun_engeller() -> void:
 		p.step(1.0 / 60.0, Vector2.RIGHT, false)
 	check(p.position.x <= 1.0, "sütunun içinden geçildi")
 	p.free()
+
+class FakeGround:
+	## x > 3 boşluk.
+	func is_walkable(pos: Vector3) -> bool:
+		return pos.x <= 3.0
+	func is_solid(pos: Vector3) -> bool:
+		return is_walkable(pos)
+	func nearest_safe(pos: Vector3) -> Vector3:
+		return pos
+
+func test_dusunce_can_gider_geri_donulur() -> void:
+	var p := _player()
+	p.ground = FakeGround.new()
+	p.fall_ratio = 0.2
+	p.fall_invuln = 1.5
+	for i in 60:
+		p.step(1.0 / 60.0, Vector2.RIGHT, false)
+		if p.health.hp < p.health.max_hp:
+			break
+	check(p.health.hp == p.health.max_hp * 0.8, "düşme hasarı yanlış: %f" % p.health.hp)
+	check(p.position.x <= 3.0 and p.position.x > 2.5, "güvenli yere dönülmedi: %f" % p.position.x)
+	p.health.damage(10.0, 0.5)
+	check(p.health.hp == p.health.max_hp * 0.8, "dokunulmazken hasar alındı")
+	p.free()
+
+func test_atilma_boslugu_asar() -> void:
+	var p := _player()
+	p.ground = FakeGround.new()
+	p.fall_ratio = 0.2
+	p.position.x = 2.9
+	p.step(0.05, Vector2.RIGHT, true)
+	check(p.position.x > 3.0 and p.health.hp == p.health.max_hp, "atılırken düşüldü")
+	p.free()
+
+func test_olum_sinyali() -> void:
+	var h: RefCounted = load("res://game/scripts/player/health.gd").new()
+	h.setup(10.0)
+	var dead := [0]
+	h.died.connect(func() -> void: dead[0] += 1)
+	h.damage(30.0, 0.0)
+	h.damage(30.0, 0.0)
+	check(h.hp == 0.0 and dead[0] == 1, "ölüm bir kez bildirilmeli")

@@ -4,6 +4,9 @@
 Hedef: Windows. Test: GitHub Actions → web sürümü (telefon) + Windows exe.
 Kullanıcı Türkçe konuşur, yazılımcı değildir, telefondan çalışır. Kısa ve sade Türkçe yaz.
 
+## Kullanıcının kalıcı talimatı
+Sıradaki kartları sormadan, art arda yap ve ana dala birleştir (bir oturumda birden çok kart olabilir). Yalnız kullanıcının oynayıp karar vermesi gereken kartta (T-D09 gibi) veya büyük tasarım kararında dur.
+
 ## Oturum akışı ("Sıradaki görevi yap" = bu adımlar; bir oturum = bir kart)
 1. `docs/DURUM.md` oku. Sıradaki kartı al: `grep -A9 "^## T-D04" docs/gorevler/DEMO.md` (dosyanın tamamını okuma).
 2. Yalnız kartın "Oku" satırındaki dosyaları oku (sayılar = `docs/gdd/` numarası).

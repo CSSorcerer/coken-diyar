@@ -11,12 +11,18 @@ const TEST_ROOM := "ROM_001" ## T-D10'da 3x3 harita gelecek.
 
 func _ready() -> void:
 	InputSetup.ensure()
-	var karo: Dictionary = Db.read_json("res://data/denge.json")["karo"]
+	var denge: Dictionary = Db.read_json("res://data/denge.json")
+	var karo: Dictionary = denge["karo"]
 	var waves: Array = Db.get_data(Db.get_data("MAP_001")["dalga"])["evreler"]
 	var half: float = room.build(Db.get_data(TEST_ROOM)["izgara"], karo, waves, randi())
 	player.setup(Db.get_data("CHR_001"), half - 0.4)
 	player.is_blocked = room.is_blocked
 	room.target = player
+	player.ground = room
+	player.fall_ratio = denge["dusme_can_orani"]
+	player.fall_invuln = denge["dusme_dokunulmazlik_sn"]
+	player.health.died.connect($Ui/Son.open)
+	$Ui/Hud.player = player
 	camera.follow(player)
 	touch.player = player
 	var v := FileAccess.get_file_as_string("res://version.txt").strip_edges()

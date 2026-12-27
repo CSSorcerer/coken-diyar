@@ -1,10 +1,10 @@
 # DURUM
 Aşama: DEMO
-Sıradaki kart: T-D04 (Sonnet)
-Son yapılan: T-D03: çöken karolar (ROM_001, tek oda), güvenlik kuralı, sütunlar engel.
-Yarım kalan: T-D02 ve T-D03 telefonda denenecek.
+Sıradaki kart: T-D05 (Opus)
+Son yapılan: T-D04: düşme, can barı, ölüm, yeniden başlat.
+Yarım kalan: T-D02..D04 telefonda denenecek.
 Açık hatalar: yok
-Kararlar: Godot 4.7.2'de sabit. Düşme yok (T-D04): boşluğun üstünde yürünür. Dönen karo adaya kalacaksa havada bekler.
+Kararlar: Godot 4.7.2'de sabit. Dönen karo adaya kalacaksa havada bekler.
 Notlar:
 - Geliştiricinin bilgisayarı yok; T-D30'daki "Windows exe gerçek bilgisayarda" şartı APK ile değişebilir (sorulacak).
 - Uzaklık 4-12 karo olduğu için çökmelerin bir kısmı ekran dışında başlıyor.

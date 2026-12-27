@@ -1,10 +1,13 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://game/scripts/core/main.gd" id="1"]
 [ext_resource type="Script" path="res://game/scripts/map/tile_room.gd" id="2"]
 [ext_resource type="Script" path="res://game/scripts/player/player.gd" id="3"]
 [ext_resource type="Script" path="res://game/scripts/player/follow_camera.gd" id="4"]
 [ext_resource type="Script" path="res://game/scripts/ui/touch_controls.gd" id="5"]
+
+[ext_resource type="Script" path="res://game/scripts/ui/hud.gd" id="6"]
+[ext_resource type="Script" path="res://game/scripts/ui/end_screen.gd" id="7"]
 
 [sub_resource type="StandardMaterial3D" id="govde_m"]
 albedo_color = Color(0.95, 0.66, 0.3, 1)
@@ -54,9 +57,20 @@ script = ExtResource("4")
 [node name="Ui" type="CanvasLayer" parent="."]
 
 [node name="Label" type="Label" parent="Ui"]
-offset_left = 32.0
-offset_top = 24.0
-theme_override_font_sizes/font_size = 32
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -56.0
+offset_bottom = -8.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 18
+
+[node name="Hud" type="Control" parent="Ui"]
+script = ExtResource("6")
 
 [node name="Dokunmatik" type="Control" parent="Ui"]
 script = ExtResource("5")
+
+[node name="Son" type="Control" parent="Ui"]
+script = ExtResource("7")

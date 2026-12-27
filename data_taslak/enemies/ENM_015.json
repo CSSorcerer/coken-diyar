@@ -18,9 +18,10 @@
    "bekleme": 7.0,
    "guc": 5.0,
    "etki": {
-    "tur": "yavas",
-    "sure": 1.5,
-    "guc": 0.4
+    "yavas": [
+     0.4,
+     1.5
+    ]
    },
    "klip": "call"
   }

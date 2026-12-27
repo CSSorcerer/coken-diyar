@@ -15,9 +15,11 @@
  "adet": 1,
  "seker": 2,
  "etki": {
-  "tur": "sersem",
-  "sure": 0.3
+  "sersem": [
+   1.0,
+   0.3
+  ]
  },
  "gerekli_seviye": 6,
- "oge": "fizik"
+ "oge": "fiziksel"
 }

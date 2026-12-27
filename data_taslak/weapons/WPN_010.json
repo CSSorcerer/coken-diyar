@@ -9,8 +9,9 @@
  "mermi_hizi": 13,
  "adet": 1,
  "etki": {
-  "tur": "yanma",
-  "sure": 2.0,
-  "guc": 0.15
+  "yanik": [
+   0.15,
+   2.0
+  ]
  }
 }

@@ -13,8 +13,9 @@
  "hasar": 10,
  "yaricap": 0.95,
  "etki": {
-  "tur": "yanma",
-  "sure": 2.0,
-  "guc": 0.25
+  "yanik": [
+   2.5,
+   2.0
+  ]
  }
 }

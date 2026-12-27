@@ -16,9 +16,10 @@
  "atis_bekleme": 1.0,
  "mermi_hizi": 12,
  "etki": {
-  "tur": "yanma",
-  "sure": 2,
-  "guc": 0.15
+  "yanik": [
+   0.15,
+   2
+  ]
  },
  "gerekli_seviye": 6,
  "oge": "isik"

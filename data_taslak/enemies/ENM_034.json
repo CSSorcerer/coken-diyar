@@ -8,10 +8,13 @@
  "model": "MDL_098",
  "davranis": "yuru",
  "iz_birak": {
-  "tur": "yanma",
-  "sure": 3.0,
-  "guc": 0.2,
-  "ara": 0.8
+  "ara": 0.8,
+  "etki": {
+   "yanik": [
+    4.0,
+    3.0
+   ]
+  }
  },
  "olunce_bol": {
   "adet": 2,
@@ -22,7 +25,9 @@
  "yaricap": 0.6,
  "direnc": {
   "ates": 1.0,
-  "buz": -0.5,
+  "buz": -0.5
+ },
+ "etki_direnc": {
   "kanama": 1.0
  },
  "olum": {

@@ -13,9 +13,10 @@
  "yaricap": 2.6,
  "aci": 130,
  "etki": {
-  "tur": "yavas",
-  "sure": 2,
-  "guc": 0.3
+  "yavas": [
+   0.3,
+   2
+  ]
  },
  "sinerji": [
   {

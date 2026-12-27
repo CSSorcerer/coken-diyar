@@ -16,9 +16,10 @@
  "menzil": 7,
  "seker": 1,
  "etki": {
-  "tur": "yavas",
-  "sure": 1.5,
-  "guc": 0.25
+  "yavas": [
+   0.25,
+   1.5
+  ]
  },
  "gerekli_seviye": 6,
  "oge": "buz"

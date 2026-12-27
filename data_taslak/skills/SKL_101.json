@@ -15,9 +15,10 @@
  "vurus_ara": 0.5,
  "menzil": 9,
  "etki": {
-  "tur": "yanma",
-  "sure": 2,
-  "guc": 0.2
+  "yanik": [
+   0.2,
+   2
+  ]
  },
  "sinerji": [
   {

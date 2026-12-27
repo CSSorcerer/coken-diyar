@@ -17,11 +17,12 @@
  "sure": 0,
  "ucar": true,
  "etki": {
-  "tur": "isaret",
-  "sure": 3,
-  "guc": 0.1
+  "isaret": [
+   0.1,
+   3
+  ]
  },
  "gerekli_seviye": 12,
- "oge": "fizik",
+ "oge": "fiziksel",
  "on_kosul": "SKL_230"
 }

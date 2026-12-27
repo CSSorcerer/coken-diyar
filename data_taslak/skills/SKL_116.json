@@ -16,11 +16,12 @@
  "can_seviye": 45,
  "sure": 25,
  "etki": {
-  "tur": "kanama",
-  "sure": 3,
-  "guc": 0.2
+  "kanama": [
+   0.2,
+   3
+  ]
  },
  "gerekli_seviye": 18,
- "oge": "fizik",
+ "oge": "fiziksel",
  "on_kosul": "SKL_114"
 }

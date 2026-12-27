@@ -16,11 +16,12 @@
  "menzil": 7,
  "geri_doner": true,
  "etki": {
-  "tur": "kanama",
-  "sure": 2,
-  "guc": 0.15
+  "kanama": [
+   0.15,
+   2
+  ]
  },
  "gerekli_seviye": 12,
- "oge": "fizik",
+ "oge": "fiziksel",
  "on_kosul": "SKL_231"
 }

@@ -14,9 +14,10 @@
  "menzil": 9,
  "adet": 1,
  "etki": {
-  "tur": "yanma",
-  "sure": 3,
-  "guc": 0.2
+  "yanik": [
+   0.2,
+   3
+  ]
  },
  "sinerji": [
   {

@@ -12,8 +12,10 @@
  "hasar_seviye": 6,
  "yaricap": 5.5,
  "etki": {
-  "tur": "korku",
-  "sure": 2
+  "korku": [
+   1.0,
+   2
+  ]
  },
  "gerekli_seviye": 6,
  "oge": "ates"

@@ -15,9 +15,10 @@
  "sicrama_menzil": 4.5,
  "azalma": 0.88,
  "etki": {
-  "tur": "yavas",
-  "sure": 1,
-  "guc": 0.4
+  "yavas": [
+   0.4,
+   1
+  ]
  },
  "gerekli_seviye": 18,
  "oge": "isik",

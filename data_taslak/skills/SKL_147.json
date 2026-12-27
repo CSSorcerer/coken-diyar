@@ -14,8 +14,10 @@
  "sure": 6,
  "vurus_ara": 1,
  "etki": {
-  "tur": "donma",
-  "sure": 1.2
+  "donma": [
+   1.0,
+   1.2
+  ]
  },
  "gerekli_seviye": 24,
  "oge": "buz",

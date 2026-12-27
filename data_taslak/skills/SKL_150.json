@@ -13,10 +13,12 @@
  "mesafe": 4,
  "sure": 0.2,
  "etki": {
-  "tur": "sersem",
-  "sure": 0.8
+  "sersem": [
+   1.0,
+   0.8
+  ]
  },
  "savur": 3,
  "gerekli_seviye": 2,
- "oge": "fizik"
+ "oge": "fiziksel"
 }

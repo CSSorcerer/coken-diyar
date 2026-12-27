@@ -13,9 +13,11 @@
  "yaricap": 2.5,
  "aci": 110,
  "etki": {
-  "tur": "sersem",
-  "sure": 0.5
+  "sersem": [
+   1.0,
+   0.5
+  ]
  },
  "gerekli_seviye": 2,
- "oge": "fizik"
+ "oge": "fiziksel"
 }

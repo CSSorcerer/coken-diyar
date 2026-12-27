@@ -15,9 +15,10 @@
  "vurus_ara": 0.5,
  "uyari": 1.0,
  "etki": {
-  "tur": "yanma",
-  "sure": 4,
-  "guc": 0.3
+  "yanik": [
+   0.3,
+   4
+  ]
  },
  "aydinlat": true,
  "gerekli_seviye": 24,

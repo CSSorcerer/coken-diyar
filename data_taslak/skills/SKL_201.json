@@ -12,10 +12,12 @@
  "hasar_seviye": 4,
  "yaricap": 5,
  "etki": {
-  "tur": "korku",
-  "sure": 2
+  "korku": [
+   1.0,
+   2
+  ]
  },
  "zayiflat": 0.2,
  "gerekli_seviye": 6,
- "oge": "fizik"
+ "oge": "fiziksel"
 }

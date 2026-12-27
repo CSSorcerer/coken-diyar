@@ -10,9 +10,11 @@
  "bekleme": 14,
  "hasar": 20,
  "hasar_seviye": 8,
+ "mesafe": 0,
+ "sure": 0.1,
  "geri_sar": 3,
  "can_geri": 0.5,
  "gerekli_seviye": 6,
- "oge": "fizik",
+ "oge": "fiziksel",
  "on_kosul": "SKL_240"
 }

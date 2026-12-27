@@ -31,5 +31,13 @@
   "kiler"
  ],
  "toplama_yaricap": 2.0,
- "baslangic_esya": []
+ "baslangic": {
+  "esya": [
+   "ITM_010"
+  ],
+  "iksir": {
+   "can": 4,
+   "mana": 0
+  }
+ }
 }

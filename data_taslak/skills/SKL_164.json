@@ -15,9 +15,10 @@
  "vurus_ara": 0.5,
  "menzil": 8,
  "etki": {
-  "tur": "zehir",
-  "sure": 4,
-  "guc": 0.3
+  "zehir": [
+   0.3,
+   4
+  ]
  },
  "gerekli_seviye": 12,
  "oge": "zehir",

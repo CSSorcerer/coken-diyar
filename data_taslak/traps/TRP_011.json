@@ -12,8 +12,9 @@
  "yaricap": 0.95,
  "dinlen": 4.0,
  "etki": {
-  "tur": "yavas",
-  "sure": 1.6,
-  "guc": 0.8
+  "yavas": [
+   0.8,
+   1.6
+  ]
  }
 }

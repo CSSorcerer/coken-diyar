@@ -15,12 +15,13 @@
  "vurus_ara": 1,
  "menzil": 7,
  "etki": {
-  "tur": "yavas",
-  "sure": 1,
-  "guc": 0.45
+  "yavas": [
+   0.45,
+   1
+  ]
  },
  "kor": 0.4,
  "gerekli_seviye": 12,
- "oge": "fizik",
+ "oge": "fiziksel",
  "on_kosul": "SKL_121"
 }

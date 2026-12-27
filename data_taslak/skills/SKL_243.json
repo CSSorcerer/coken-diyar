@@ -10,9 +10,10 @@
  "bekleme": 8,
  "menzil": 9,
  "etki": {
-  "tur": "isaret",
-  "sure": 4,
-  "guc": 0.1
+  "isaret": [
+   0.1,
+   4
+  ]
  },
  "olunce": {},
  "tekrar": 0.3,

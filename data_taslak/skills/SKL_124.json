@@ -10,9 +10,10 @@
  "bekleme": 6,
  "menzil": 10,
  "etki": {
-  "tur": "isaret",
-  "sure": 8,
-  "guc": 0.2
+  "isaret": [
+   0.2,
+   8
+  ]
  },
  "etki_seviye": 0.02,
  "cagri_hedef": true,

@@ -12,12 +12,14 @@
  "hasar_seviye": 20,
  "yaricap": 9,
  "etki": {
-  "tur": "sersem",
-  "sure": 3
+  "sersem": [
+   1.0,
+   3
+  ]
  },
  "etki_seviye": 0.3,
  "mermi_dondur": true,
  "gerekli_seviye": 24,
- "oge": "fizik",
+ "oge": "fiziksel",
  "on_kosul": "SKL_226"
 }

@@ -14,10 +14,12 @@
  "savur": 3,
  "catlat": true,
  "etki": {
-  "tur": "sersem",
-  "sure": 0.5
+  "sersem": [
+   1.0,
+   0.5
+  ]
  },
  "gerekli_seviye": 18,
- "oge": "fizik",
+ "oge": "fiziksel",
  "on_kosul": "SKL_183"
 }

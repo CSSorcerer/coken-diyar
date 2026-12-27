@@ -12,9 +12,10 @@
  "yaricap": 2.2,
  "dinlen": 6.0,
  "etki": {
-  "tur": "zehir",
-  "sure": 4.0,
-  "guc": 0.3
+  "zehir": [
+   2.7,
+   4.0
+  ]
  },
  "savur": 0
 }

@@ -17,9 +17,10 @@
  "sure": 16,
  "desen": "sira",
  "etki": {
-  "tur": "yanma",
-  "sure": 2,
-  "guc": 0.2
+  "yanik": [
+   0.2,
+   2
+  ]
  },
  "gerekli_seviye": 18,
  "oge": "isik",

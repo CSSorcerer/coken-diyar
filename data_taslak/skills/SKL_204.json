@@ -14,9 +14,10 @@
  "sure": 12,
  "vurus_ara": 0.8,
  "etki": {
-  "tur": "isaret",
-  "sure": 2,
-  "guc": 0.1
+  "isaret": [
+   0.1,
+   2
+  ]
  },
  "gerekli_seviye": 12,
  "oge": "isik",

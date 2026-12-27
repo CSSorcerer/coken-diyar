@@ -22,13 +22,16 @@
    "bekleme": 3.0,
    "hasar": 1.0,
    "etki": {
-    "tur": "sersem",
-    "sure": 0.4
+    "sersem": [
+     1.0,
+     0.4
+    ]
    },
    "klip": "slam"
   }
  ],
- "direnc": {
+ "direnc": {},
+ "etki_direnc": {
   "kanama": 0.5
  },
  "olum": {

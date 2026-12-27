@@ -13,9 +13,10 @@
  "yelpaze": 5,
  "yelpaze_aci": 60,
  "mermi_etki": {
-  "tur": "yanma",
-  "sure": 2.5,
-  "guc": 0.2
+  "yanik": [
+   2.8,
+   2.5
+  ]
  },
  "direnc": {
   "ates": 1.0,

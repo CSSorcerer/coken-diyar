@@ -15,9 +15,10 @@
  "vurus_ara": 0.25,
  "mana_sn": 14,
  "etki": {
-  "tur": "yanma",
-  "sure": 2,
-  "guc": 0.25
+  "yanik": [
+   0.25,
+   2
+  ]
  },
  "sinerji": [
   {

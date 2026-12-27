@@ -15,10 +15,12 @@
  "omur": 30,
  "tetik": 1.2,
  "etki": {
-  "tur": "sersem",
-  "sure": 0.6
+  "sersem": [
+   1.0,
+   0.6
+  ]
  },
  "gerekli_seviye": 12,
- "oge": "fizik",
+ "oge": "fiziksel",
  "on_kosul": "SKL_111"
 }

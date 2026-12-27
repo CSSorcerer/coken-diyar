@@ -58,9 +58,10 @@
    "yaricap": 2.6,
    "sure": 7.0,
    "etki": {
-    "tur": "zehir",
-    "sure": 3.0,
-    "guc": 0.25
+    "zehir": [
+     6.0,
+     3.0
+    ]
    }
   },
   {

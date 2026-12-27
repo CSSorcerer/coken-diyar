@@ -15,10 +15,11 @@
  "mermi_hizi": 17,
  "menzil": 7,
  "etki": {
-  "tur": "kanama",
-  "sure": 3,
-  "guc": 0.15
+  "kanama": [
+   0.15,
+   3
+  ]
  },
  "gerekli_seviye": 2,
- "oge": "fizik"
+ "oge": "fiziksel"
 }

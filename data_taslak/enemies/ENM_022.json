@@ -26,8 +26,10 @@
    "bekleme": 4.5,
    "hasar": 0.8,
    "etki": {
-    "tur": "sersem",
-    "sure": 0.5
+    "sersem": [
+     1.0,
+     0.5
+    ]
    },
    "klip": "attack"
   }

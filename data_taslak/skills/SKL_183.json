@@ -14,11 +14,13 @@
  "uyari": 0.5,
  "menzil": 8,
  "etki": {
-  "tur": "sersem",
-  "sure": 0.8
+  "sersem": [
+   1.0,
+   0.8
+  ]
  },
  "engel": 5,
  "gerekli_seviye": 12,
- "oge": "fizik",
+ "oge": "fiziksel",
  "on_kosul": "SKL_181"
 }

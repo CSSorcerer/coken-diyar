@@ -28,5 +28,13 @@
   "tuy"
  ],
  "toplama_yaricap": 2.0,
- "baslangic_esya": []
+ "baslangic": {
+  "esya": [
+   "ITM_008"
+  ],
+  "iksir": {
+   "can": 2,
+   "mana": 3
+  }
+ }
 }

@@ -48,8 +48,10 @@
    "aci": 60,
    "menzil": 6.0,
    "etki": {
-    "tur": "donma",
-    "sure": 1.0
+    "donma": [
+     1.0,
+     1.0
+    ]
    }
   },
   {

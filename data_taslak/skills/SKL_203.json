@@ -15,9 +15,10 @@
  "vurus_ara": 0.5,
  "menzil": 0,
  "etki": {
-  "tur": "yanma",
-  "sure": 1,
-  "guc": 0.2
+  "yanik": [
+   0.2,
+   1
+  ]
  },
  "giremez": "siradan",
  "gerekli_seviye": 12,

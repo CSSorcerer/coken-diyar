@@ -15,8 +15,10 @@
  "sicrama_menzil": 5,
  "azalma": 0.9,
  "etki": {
-  "tur": "sersem",
-  "sure": 0.25
+  "sersem": [
+   1.0,
+   0.25
+  ]
  },
  "gerekli_seviye": 18,
  "oge": "isik",

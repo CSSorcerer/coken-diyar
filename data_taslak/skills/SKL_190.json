@@ -14,10 +14,11 @@
  "yaricap": 1.1,
  "omur": 20,
  "etki": {
-  "tur": "yavas",
-  "sure": 2.5,
-  "guc": 0.9
+  "yavas": [
+   0.9,
+   2.5
+  ]
  },
  "gerekli_seviye": 2,
- "oge": "fizik"
+ "oge": "fiziksel"
 }

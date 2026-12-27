@@ -12,10 +12,12 @@
  "hasar_seviye": 11,
  "yaricap": 4,
  "etki": {
-  "tur": "sersem",
-  "sure": 1.2
+  "sersem": [
+   1.0,
+   1.2
+  ]
  },
  "gerekli_seviye": 12,
- "oge": "fizik",
+ "oge": "fiziksel",
  "on_kosul": "SKL_221"
 }

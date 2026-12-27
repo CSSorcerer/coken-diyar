@@ -9,8 +9,9 @@
  "aci": 110,
  "adet": 1,
  "etki": {
-  "tur": "yavas",
-  "sure": 1.0,
-  "guc": 0.2
+  "yavas": [
+   0.2,
+   1.0
+  ]
  }
 }

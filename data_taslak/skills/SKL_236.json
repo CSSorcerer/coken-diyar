@@ -10,6 +10,7 @@
  "bekleme": 8,
  "hasar": 80,
  "hasar_seviye": 26,
+ "menzil": 10,
  "kur_sn": 1.6,
  "birak": {
   "desen": "cizgi",
@@ -17,10 +18,12 @@
   "genislik": 1.6
  },
  "etki": {
-  "tur": "sersem",
-  "sure": 0.6
+  "sersem": [
+   1.0,
+   0.6
+  ]
  },
  "gerekli_seviye": 18,
- "oge": "fizik",
+ "oge": "fiziksel",
  "on_kosul": "SKL_233"
 }

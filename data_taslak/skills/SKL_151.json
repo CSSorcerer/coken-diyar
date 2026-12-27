@@ -16,8 +16,10 @@
   "yaricap": 3,
   "hasar": 40,
   "etki": {
-   "tur": "donma",
-   "sure": 1
+   "donma": [
+    1.0,
+    1
+   ]
   }
  },
  "gerekli_seviye": 6,

@@ -22,9 +22,10 @@
    "bekleme": 5.0,
    "hasar": 0.6,
    "etki": {
-    "tur": "zehir",
-    "sure": 3.0,
-    "guc": 0.25
+    "zehir": [
+     3.0,
+     3.0
+    ]
    },
    "klip": "cast"
   }
@@ -40,8 +41,12 @@
   "bulut": {
    "yaricap": 2.0,
    "sure": 4.0,
-   "etki": "zehir",
-   "guc": 0.25
+   "etki": {
+    "zehir": [
+     3.0,
+     2.0
+    ]
+   }
   }
  }
 }

@@ -16,7 +16,9 @@
  "ray_hizi": 1.3,
  "direnc": {
   "buz": 0.5,
-  "zehir": 1.0,
+  "zehir": 1.0
+ },
+ "etki_direnc": {
   "kanama": 1.0
  },
  "olum": {

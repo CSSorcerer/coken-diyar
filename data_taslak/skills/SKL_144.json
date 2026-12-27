@@ -15,9 +15,10 @@
  "vurus_ara": 1,
  "menzil": 0,
  "etki": {
-  "tur": "yavas",
-  "sure": 1,
-  "guc": 0.5
+  "yavas": [
+   0.5,
+   1
+  ]
  },
  "gerekli_seviye": 12,
  "oge": "buz",

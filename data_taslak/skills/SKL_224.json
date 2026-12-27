@@ -14,10 +14,11 @@
  "sure": 0.05,
  "bosluk_gecer": true,
  "iz_etki": {
-  "tur": "yavas",
-  "sure": 1,
-  "guc": 0.4
+  "yavas": [
+   0.4,
+   1
+  ]
  },
  "gerekli_seviye": 6,
- "oge": "fizik"
+ "oge": "fiziksel"
 }

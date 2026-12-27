@@ -9,6 +9,9 @@ keys=[r[0] for r in metin]
 if len(keys)!=len(set(keys)):err.append("metin anahtarı iki kez: "+str({k for k in keys if keys.count(k)>1}))
 for r in metin:
     if len(r)!=3 or not all(r):err.append(f"eksik metin: {r}")
+def oku(tur,i):
+    f=T/tur/f"{i}.json"
+    return json.loads((f if f.exists() else K/"data"/tur/f"{i}.json").read_text(encoding="utf-8"))
 def deger(x):
     if isinstance(x,str):yield x
     elif isinstance(x,(dict,list)):
@@ -28,12 +31,12 @@ for f in sorted(T.glob("*/*.json")):
         if PAT.fullmatch(s) and s not in reg:err.append(f"{i}: bilinmeyen {s}")
 SART={"mermi":["hasar","mermi_hizi","menzil"],"yelpaze":["hasar","adet","aci"],"zincir":["hasar","sicrama","menzil"],"halka":["hasar","yaricap"],"alan":["yaricap"],"kapan":["hasar","adet_en_cok","yaricap","omur"],
  "taret":["hasar","adet_en_cok","omur"],"cagir":["birim","adet","can"],"guclendirme":[],"aura":["sure","yaricap"],"hamle":["mesafe","sure"],"nara":["yaricap"],"kanal":["hasar","menzil"],"isaret":["menzil","etki"]}
-ETKI={"yanma","donma","zehir","sersem","korku","kanama","isaret","yavas"}
+ETKI={"yanik","bagli","donma","zehir","sersem","korku","kanama","isaret","yavas"}
 STAT={"hasar","hiz","can","mana","bekleme","savunma","sans","blok","oldurme_can","ates_yuzde","buz_yuzde","cagri_hasar","cagri_adet","tuzak_hasar","etki_sure","mana_dolum","kacinma"}
 def etkiler(x):
     if isinstance(x,dict):
         for k,v in x.items():
-            if k in("etki","iz_etki","mermi_etki") and isinstance(v,dict):yield v["tur"]
+            if k in("etki","iz_etki","mermi_etki") and isinstance(v,dict):yield from v
             yield from etkiler(v)
     elif isinstance(x,list):
         for v in x:yield from etkiler(v)
@@ -49,14 +52,14 @@ for i,d in D.items():
         o=D.get(d.get("on_kosul"))
         if o and (o["sinif"]!=d["sinif"] or o["agac"]!=d["agac"] or o["gerekli_seviye"]>d["gerekli_seviye"]):err.append(f"{i}: ön koşul uymuyor")
         for s in d.get("sinerji",[]):
-            if D[s["yetenek"]]["sinif"]!=d["sinif"]:err.append(f"{i}: sinerji başka sınıftan")
+            if oku("skills",s["yetenek"])["sinif"]!=d["sinif"]:err.append(f"{i}: sinerji başka sınıftan")
     if i.startswith("BOS"):
-        kl=json.loads((T/"models"/f"{d['model']}.json").read_text(encoding="utf-8"))["klipler"]
+        kl=oku("models",d["model"])["klipler"]
         for h in d["hamleler"]:
             if h["klip"] not in kl:err.append(f"{i}: {h['klip']} klibi modelde yok")
             if h["evre"]>len(d["evre_esikleri"])+1:err.append(f"{i}: evre fazla")
     if i.startswith("ENM"):
-        kl=json.loads((T/"models"/f"{d['model']}.json").read_text(encoding="utf-8"))["klipler"]
+        kl=oku("models",d["model"])["klipler"]
         for h in [h["klip"] for h in d.get("hamleler",[])]+list(d.get("model_klip",{}).values()):
             if h not in kl:err.append(f"{i}: {h} klibi modelde yok")
 # Haritalar: tohumla dizilir, tek parça kalır (map_builder.gd ile aynı kural).

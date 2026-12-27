@@ -24,7 +24,9 @@
   1.5
  ],
  "direnc": {
-  "zehir": 0.5,
+  "zehir": 0.5
+ },
+ "etki_direnc": {
   "kanama": 0.5
  },
  "cagri_sinir": 16,
@@ -50,9 +52,10 @@
    "yaricap": 2.5,
    "adet": 1,
    "etki": {
-    "tur": "isaret",
-    "sure": 6.0,
-    "guc": 0.25
+    "isaret": [
+     0.25,
+     6.0
+    ]
    }
   },
   {

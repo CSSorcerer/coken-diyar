@@ -32,5 +32,13 @@
   "keske"
  ],
  "toplama_yaricap": 2.0,
- "baslangic_esya": []
+ "baslangic": {
+  "esya": [
+   "ITM_001"
+  ],
+  "iksir": {
+   "can": 2,
+   "mana": 2
+  }
+ }
 }

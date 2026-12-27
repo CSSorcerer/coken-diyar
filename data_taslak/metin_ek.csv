@@ -525,6 +525,10 @@ SIGN_11,Bu ağza yalnız okunmamış olanı atın.,This mouth is for unread item
 SIGN_12,Saat bozuk değildir. Siz erken geldiniz.,The clock is not broken. You are early.
 SIGN_13,Lütfen bekleyiniz.,Please wait.
 SIGN_14,Zili çalınız. (Zil sökülmüş; yeri parmaktan parlamış.),Ring for attention. (The bell is gone. The wall is worn bright where it was.)
+SIGN_15,LÜTFEN KAPIYI ÇALINIZ.,PLEASE KNOCK.
+SIGN_16,BOZULABİLİR. DİK TUTUNUZ.,PERISHABLE. KEEP UPRIGHT.
+SIGN_17,SOFRA ON ÜÇ KİŞİLİKTİR.,THE TABLE SEATS THIRTEEN.
+SIGN_18,"YÜZENLER SOLDAN, YÜRÜYENLER SAĞDAN.",SWIMMERS KEEP LEFT. WALKERS KEEP RIGHT.
 ITM_001_LORE,"Bir kapı kolundan dövülmüş. Kapı artık yok, evi hatırlıyor.",Beaten from a door handle. The door is gone. The handle still expects guests.
 ITM_002_LORE,"Karanlıkta kırpmaz. Gündüz de kırpmıyor, ama gündüz yok.","It never blinks in the dark. It wouldn't blink by day either, if there were one."
 ITM_003_LORE,Cebinde kurumuş bir dal ve başkasının bileti.,"In the pocket: a dry twig, and somebody else's ticket."
@@ -577,13 +581,14 @@ UI_RES_BREATH,Nefes,Breath
 UI_RES_MINUTES,Dakika,Minutes
 UI_RES_DEBT,Borç,Owed
 UI_RES_SOIL,Toprak,Soil
-UI_ST_YANMA,Yanıyor,Burning
+UI_ST_YANIK,Yanıyor,Burning
 UI_ST_DONMA,Dondu,Frozen
 UI_ST_ZEHIR,Zehirli,Poisoned
 UI_ST_SERSEM,Sersem,Stunned
 UI_ST_KORKU,Korkmuş,Afraid
 UI_ST_KANAMA,Kanıyor,Bleeding
 UI_ST_ISARET,İşaretli,Marked
+UI_ST_BAGLI,Bağlı,Rooted
 UI_ST_YAVAS,Yavaş,Slowed
 UI_DIFF,Zorluk,Difficulty
 UI_DIFF_NORMAL,Normal,Normal

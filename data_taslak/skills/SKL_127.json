@@ -16,9 +16,10 @@
  "mana_sn": 12,
  "en_cok_sure": 5,
  "etki": {
-  "tur": "yavas",
-  "sure": 1,
-  "guc": 0.4
+  "yavas": [
+   0.4,
+   1
+  ]
  },
  "gerekli_seviye": 24,
  "oge": "buz",

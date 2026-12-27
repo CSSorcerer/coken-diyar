@@ -62,8 +62,10 @@
    "isinma_yaricap": 4.0,
    "dolum": 45,
    "etki": {
-    "tur": "yavas",
-    "guc": 0.25
+    "yavas": [
+     0.25,
+     1.0
+    ]
    }
   }
  ],

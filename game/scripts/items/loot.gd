@@ -21,8 +21,16 @@ func roll_rarity(luck: float) -> String:
 			return key
 	return "siradan"
 
+## Sabit özellikli eşyalar: benzersiz (altın) ya da set (yeşil).
+func fixed_items(rarity: String) -> Array:
+	return items.keys().filter(func(id: String) -> bool:
+		return items[id].has("sabit") and items[id].has("set") == (rarity == "set"))
+
 func make_item(rarity: String) -> Dictionary:
-	var ids: Array = items.keys()
+	if rarity == "benzersiz" or rarity == "set":
+		var named := fixed_items(rarity)
+		return {"item": named[rng.randi_range(0, named.size() - 1)], "nadirlik": rarity, "ekler": [], "tanimli": false}
+	var ids: Array = items.keys().filter(func(id: String) -> bool: return not items[id].has("sabit"))
 	var pool: Array = affixes.keys().filter(func(id: String) -> bool: return not (rules["kapali_ekler"] as Array).has(id))
 	var range_count: Array = rules["ek_sayisi"][rarity]
 	var rolled: Array = []
@@ -52,6 +60,9 @@ func drops(monster: Dictionary, luck: float) -> Array[Dictionary]:
 		if champion and n == 0 and rarity == "siradan":
 			rarity = "buyulu"
 		if n == 0 and monster.get("benzersiz", false):
-			rarity = "nadir"
+			rarity = "benzersiz" if rng.randf() < float(rules.get("benzersiz_sans", 0.0)) else "nadir"
+		# Boss her zaman adlı bir eşya bırakır.
+		if n == 0 and monster.has("evre_esikleri"):
+			rarity = "benzersiz"
 		out.append({"tur": "esya", "esya": make_item(rarity)})
 	return out

@@ -139,6 +139,42 @@
   "ad": "Çanta Kayışı",
   "status": "active"
  },
+ "ITM_014": {
+  "ad": "Son Teslimat",
+  "status": "active"
+ },
+ "ITM_015": {
+  "ad": "Bekçinin Küreği",
+  "status": "active"
+ },
+ "ITM_016": {
+  "ad": "Islanmaz Pelerin",
+  "status": "active"
+ },
+ "ITM_017": {
+  "ad": "Geç Kalmayan",
+  "status": "active"
+ },
+ "ITM_018": {
+  "ad": "Sönmeyen Göz",
+  "status": "active"
+ },
+ "ITM_019": {
+  "ad": "İadeli Taahhüt",
+  "status": "active"
+ },
+ "ITM_020": {
+  "ad": "Gece Kasketi",
+  "status": "active"
+ },
+ "ITM_021": {
+  "ad": "Gece Eldiveni",
+  "status": "active"
+ },
+ "ITM_022": {
+  "ad": "Gece Kemeri",
+  "status": "active"
+ },
  "MAP_001": {
   "ad": "Çöken Mezarlık",
   "status": "active"
@@ -349,6 +385,10 @@
  },
  "ROM_014": {
   "ad": "Zindan kapanı",
+  "status": "active"
+ },
+ "SET_001": {
+  "ad": "Gece Vardiyası",
   "status": "active"
  },
  "SFX_001": {

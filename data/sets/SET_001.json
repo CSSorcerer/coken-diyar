@@ -1,0 +1,18 @@
+{
+ "id": "SET_001",
+ "ad": "Gece Vardiyası",
+ "parcalar": [
+  "ITM_020",
+  "ITM_021",
+  "ITM_022"
+ ],
+ "bonus": {
+  "2": {
+   "can": 0.15
+  },
+  "3": {
+   "hasar": 0.25,
+   "hiz": 0.08
+  }
+ }
+}

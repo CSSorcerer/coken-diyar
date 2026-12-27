@@ -1,0 +1,17 @@
+{
+ "id": "ITM_019",
+ "ad": "İadeli Taahhüt",
+ "yuva": "muska",
+ "temel": {
+  "stat": "sans",
+  "artis": 0.3
+ },
+ "boyut": [
+  1,
+  1
+ ],
+ "sabit": {
+  "toplama": 0.5,
+  "hasar": 0.08
+ }
+}

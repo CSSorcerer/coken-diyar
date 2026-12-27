@@ -1,0 +1,17 @@
+{
+ "id": "ITM_014",
+ "ad": "Son Teslimat",
+ "yuva": "silah",
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 7
+ },
+ "boyut": [
+  1,
+  3
+ ],
+ "sabit": {
+  "hasar": 0.2,
+  "koli_hasar": 0.4
+ }
+}

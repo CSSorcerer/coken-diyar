@@ -1,0 +1,17 @@
+{
+ "id": "ITM_022",
+ "ad": "Gece Kemeri",
+ "yuva": "kemer",
+ "temel": {
+  "stat": "mana",
+  "artis": 0.15
+ },
+ "boyut": [
+  2,
+  1
+ ],
+ "sabit": {
+  "can": 0.08
+ },
+ "set": "SET_001"
+}

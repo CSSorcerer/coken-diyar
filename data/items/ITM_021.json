@@ -1,0 +1,17 @@
+{
+ "id": "ITM_021",
+ "ad": "Gece Eldiveni",
+ "yuva": "eldiven",
+ "temel": {
+  "stat": "savunma",
+  "artis": 2
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "sabit": {
+  "bekleme": -0.05
+ },
+ "set": "SET_001"
+}

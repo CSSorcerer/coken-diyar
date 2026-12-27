@@ -3,6 +3,7 @@ extends Node3D
 
 signal picked(kind: String)
 signal full
+signal precious ## Benzersiz ya da set eşya düştü.
 
 const Models := preload("res://game/scripts/map/models.gd")
 const ItemText := preload("res://game/scripts/items/item_text.gd")
@@ -45,6 +46,9 @@ func drop(entry: Dictionary, at: Vector3) -> void:
 			label.pixel_size = 0.006
 			label.position.y = 0.95
 			node.add_child(label)
+			if entry["esya"]["nadirlik"] in ["benzersiz", "set"]:
+				node.add_child(_beam(tint))
+				precious.emit()
 	var mesh := MeshInstance3D.new()
 	mesh.mesh = Models.mesh(model)
 	mesh.scale = Vector3.ONE * 1.4 # Telefonda seçilsin.
@@ -54,6 +58,23 @@ func drop(entry: Dictionary, at: Vector3) -> void:
 		mesh.material_override = mat
 	node.add_child(mesh)
 	drops.append({"veri": entry, "node": node})
+
+## Uzaktan görünen ışık sütunu.
+func _beam(tint: Color) -> MeshInstance3D:
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = 0.05
+	mesh.bottom_radius = 0.2
+	mesh.height = 6.0
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	mat.albedo_color = Color(tint, 0.55)
+	mesh.material = mat
+	var node := MeshInstance3D.new()
+	node.mesh = mesh
+	node.position.y = 3.0
+	return node
 
 func _process(_delta: float) -> void:
 	if player == null:

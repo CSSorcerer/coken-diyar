@@ -368,10 +368,10 @@ func _inventory(l: RefCounted) -> RefCounted:
 
 func test_esya_uretimi_ve_oranlar() -> void:
 	var l := _loot()
-	var counts := {"siradan": 0, "buyulu": 0, "nadir": 0}
+	var counts := {"siradan": 0, "buyulu": 0, "nadir": 0, "set": 0, "benzersiz": 0}
 	for n in 10000:
 		counts[l.roll_rarity(0.0)] += 1
-	check(absf(counts["siradan"] / 10000.0 - 0.65) < 0.02 and absf(counts["nadir"] / 10000.0 - 0.08) < 0.01, "oranlar: %s" % str(counts))
+	check(absf(counts["siradan"] / 10000.0 - 0.64) < 0.02 and counts["benzersiz"] > 20 and counts["benzersiz"] < 140 and absf(counts["nadir"] / 10000.0 - 0.08) < 0.01, "oranlar: %s" % str(counts))
 	for n in 200:
 		var item: Dictionary = l.make_item("nadir")
 		var seen := {}
@@ -711,3 +711,32 @@ func test_fare_nisani() -> void:
 	a.aim = Vector3(0, 0, 5)
 	var way: Vector3 = a.tick(0.1, Vector3.ZERO)
 	check(way.dot(Vector3(0, 0, 1)) > 0.99 and a.fired == 1, "imlece atmalı, en yakına değil: %s" % way)
+
+func test_benzersiz_ve_set_esya() -> void:
+	var l := _loot()
+	for n in 100:
+		check(not l.items[l.make_item("nadir")["item"]].has("sabit"), "adlı eşya sıradan havuzdan çıktı")
+		check(l.items[l.make_item("set")["item"]].has("set") and not l.items[l.make_item("benzersiz")["item"]].has("set"), "havuzlar karıştı")
+	var boss: Array = l.drops({"tecrube": 60, "sampiyon": true, "benzersiz": true, "evre_esikleri": []}, 0.0).filter(func(d: Dictionary) -> bool: return d["tur"] == "esya")
+	check(boss[0]["esya"]["nadirlik"] == "benzersiz", "boss adlı eşya bırakmalı")
+	var inv := _inventory(l)
+	var db := _db()
+	inv.sets["SET_001"] = db.get_data("SET_001")
+	db.free()
+	for id: String in ["ITM_020", "ITM_021", "ITM_022"]:
+		inv.add({"item": id, "nadirlik": "set", "ekler": [], "tanimli": true})
+	inv.equip(0)
+	check(is_zero_approx(float(inv.totals().get("can", 0.0))), "tek parçada set gücü olmamalı")
+	inv.equip(0)
+	check(is_equal_approx(inv.totals()["can"], 0.15) and not inv.totals().has("hasar"), "2 parça: %s" % str(inv.totals()))
+	inv.equip(0)
+	check(is_equal_approx(inv.totals()["hasar"], 0.25) and is_equal_approx(inv.totals()["can"], 0.23), "3 parça: %s" % str(inv.totals()))
+
+func test_canta_tasima() -> void:
+	var inv := _inventory(_loot())
+	inv.add({"item": "ITM_009", "nadirlik": "siradan", "ekler": [], "tanimli": true})
+	inv.add({"item": "ITM_001", "nadirlik": "siradan", "ekler": [], "tanimli": true})
+	check(inv.place(0, 5, 1) and inv.bag[0]["x"] == 5, "boş yere taşınmalı")
+	check(not inv.place(0, 5, 2) and inv.bag[0]["y"] == 1, "taşan yere konmamalı")
+	check(not inv.place(1, 5, 2) and not inv.place(1, -1, 0) and inv.bag.size() == 2, "dolu yere konmamalı")
+	check(not inv.equip(1, "silah") and inv.equip(0, "silah"), "yanlış yuvaya kuşanılmamalı")

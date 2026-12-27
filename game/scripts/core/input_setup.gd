@@ -70,7 +70,8 @@ static func key_name(action: String) -> String:
 	if code == KEY_SPACE:
 		return TranslationServer.translate("UI_KEY_SPACE")
 	var shown := KEY_NONE
-	if DisplayServer.get_name() != "headless":
+	# Tarayıcı ve telefonda bu sorgu yok.
+	if OS.has_feature("pc") and DisplayServer.get_name() != "headless":
 		shown = DisplayServer.keyboard_get_label_from_physical(code)
 	return OS.get_keycode_string(shown if shown != KEY_NONE else code)
 

@@ -23,3 +23,4 @@
 - 0.0.21: Gözcü ateş eder, Toslayan hücum eder, adlı benzersiz canavarlar.
 - 0.0.22: Yeraltı Mezarı (MAP_007), Bekçi Arenası (MAP_008), 3 evreli Mezar Bekçisi, merdiven ve yön oku, QST_004.
 - 0.0.23: Ana menü, ayarlar (ses, dil, sarsıntı), gece ışığı ve sis, 3 özgün müzik.
+- 0.9.0: Demo. Android APK, uygulama simgesi, geri tuşu menüyü açar.

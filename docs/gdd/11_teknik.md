@@ -23,3 +23,4 @@ game/scenes · game/scripts/{core,player,enemies,weapons,map,ui} · data/<tür>/
 - `.github/workflows/derle.yml`: her push'ta doğrulama + test + derleme. Web sürümü (APK kartından sonra APK da "Artifacts"ta); yalnız ana daldan GitHub Pages'e gider.
 - İlk `--import`ta metin.*.translation bulunamadı hatası normaldir, ikinci çalıştırmada kaybolur.
 - Actions hatasında yalnız kırılan adımın son 30 satırına bak.
+- APK: `tools/build_apk.sh`, telefondan indirme: https://cssorcerer.github.io/coken-diyar/CokenDiyar.apk. İmza `tools/android/debug.keystore` (herkese açık deneme anahtarı; Play mağazası için gizli anahtar gerekir). Anahtar değişirse güncelleme eskisinin üstüne kurulmaz.

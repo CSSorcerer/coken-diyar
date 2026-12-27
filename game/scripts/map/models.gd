@@ -13,11 +13,9 @@ static var _kits := {} ## Takım -> {parça: ağ}.
 static var _spots := {} ## `takım:parça` -> takımdaki duruşu.
 static var _paints := {}
 
-## `MDL_024:kemer` takımın tek parçasıdır; parça adı yoksa modelin ilk ağı.
+## `MDL_024:kemer` takımın tek parçasıdır.
 static func mesh(id: String) -> Mesh:
 	var kit := _open(id.get_slice(":", 0))
-	if not id.contains(":"):
-		return kit.values()[0]
 	var part := id.get_slice(":", 1)
 	if not kit.has(part): # GECICI
 		kit[part] = Gecici.mesh(_open("MDL_024"), part)

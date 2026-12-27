@@ -10,7 +10,7 @@ const BULKY := 3.2 ## Bundan büyük parça tek tek sınanır.
 var kit := "" ## Öneksiz parça adının takımı.
 var tile_size := 2.0
 var origin := Vector3.ZERO ## (0, 0) hücresinin ortası.
-var _sets := {} ## Parça -> {"mm", "dolu", "adet"}.
+var _sets := {} ## Parça -> {"mm", "dolu", "adet", "ak"}; ak: hepsi beyaz, renk yazılmaz.
 var _cells := {} ## Hücre -> parçalar.
 var _places := {} ## Kıpırdayan hücre -> [konum, görünür, ısı].
 var _bulky: Array[Dictionary] = []
@@ -39,14 +39,16 @@ func define(part: String, mesh: Mesh, mat: Material = null, shadow := false) -> 
 	if not shadow:
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)
-	_sets[part] = {"mm": mm, "dolu": 0, "adet": 0, "boy": mesh.get_aabb().size.length() * 0.5}
+	_sets[part] = {"mm": mm, "dolu": 0, "adet": 0, "ak": true, "boy": mesh.get_aabb().size.length() * 0.5}
 
 func add(part: String, at: Vector3, basis: Basis, color := Color.WHITE, cell := Vector2i.MAX) -> void:
 	if not _sets.has(part):
 		define(part, Models.mesh(part if part.contains(":") else kit + ":" + part), null, true)
 	var place := cell if cell != Vector2i.MAX else cell_of(at)
-	var item := {"tur": _sets[part], "durus": basis, "kayma": at - center(place), "renk": color, "sira": -1, "hucre": place}
+	var item := {"tur": _sets[part], "durus": basis, "kayma": at - center(place), "yer": Transform3D(basis, at), "renk": color, "sira": -1, "hucre": place}
 	_sets[part]["adet"] += 1
+	if color != Color.WHITE:
+		_sets[part]["ak"] = false
 	if _sets[part]["boy"] * basis.get_scale().x > BULKY:
 		item["iri"] = _sets[part]["boy"] * basis.get_scale().x
 		_bulky.append(item)
@@ -70,9 +72,13 @@ func follow(cell: Vector2i, at: Vector3, shown: bool, heat: float) -> void:
 			_write(item, at, heat)
 
 func _write(item: Dictionary, at: Vector3, heat: float) -> void:
-	var mm: MultiMesh = item["tur"]["mm"]
+	var entry: Dictionary = item["tur"]
+	var mm: MultiMesh = entry["mm"]
 	mm.set_instance_transform(item["sira"], Transform3D(item["durus"], at + item["kayma"]))
-	mm.set_instance_color(item["sira"], Color(item["renk"], 1.0 - heat))
+	if heat > 0.0 and entry["ak"]:
+		entry["ak"] = false
+	if not entry["ak"]:
+		mm.set_instance_color(item["sira"], Color(item["renk"], 1.0 - heat))
 
 func refresh(camera: Camera3D) -> void:
 	var eye := camera.global_transform
@@ -91,6 +97,8 @@ func fill(planes: Array[Plane]) -> void:
 		entry["dolu"] = 0
 		if (entry["mm"] as MultiMesh).instance_count < entry["adet"]:
 			(entry["mm"] as MultiMesh).instance_count = entry["adet"]
+			for n: int in entry["adet"]:
+				(entry["mm"] as MultiMesh).set_instance_color(n, Color.WHITE)
 	planes.remove_at(1) # Uzak düzlem gerekmez.
 	for y in range(_low.y, _high.y + 1):
 		var span := _row_span(planes, origin.z + y * tile_size)
@@ -125,7 +133,13 @@ func _show(item: Dictionary) -> void:
 	var place: Variant = _places.get(item["hucre"])
 	if place != null and not place[1]:
 		return
-	item["sira"] = item["tur"]["dolu"]
-	item["tur"]["dolu"] += 1
+	var entry: Dictionary = item["tur"]
+	item["sira"] = entry["dolu"]
+	entry["dolu"] += 1
 	_live.append(item)
-	_write(item, center(item["hucre"]) if place == null else place[0], 0.0 if place == null else place[2])
+	if place != null:
+		_write(item, place[0], place[2])
+		return
+	(entry["mm"] as MultiMesh).set_instance_transform(item["sira"], item["yer"])
+	if not entry["ak"]:
+		(entry["mm"] as MultiMesh).set_instance_color(item["sira"], item["renk"])

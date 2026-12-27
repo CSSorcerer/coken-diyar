@@ -1,11 +1,20 @@
 extends SceneTree
-## Modellerin oyun içi resmini çeker: `tools/vitrin.sh <harita> <sahne> <resim> [kareler]`. Harita `kasaba` olabilir. Sahne: sira | dovus | olum | boss | kurye:<klip>:<0-1> | gez:<x>:<z> (oyun kamerası; `gez:yol:0.5` giriş-çıkış yolunun ortası). Birden çok kare virgülle: resim_1.png ...
+## Modellerin oyun içi resmini çeker: `tools/vitrin.sh <harita> <sahne> <resim> [kareler]`. Harita `kasaba` olabilir. Sahne: sira | dovus | olum | boss | kurye:<klip>:<0-1> | gez:<x>:<z> (oyun kamerası; `gez:yol:0.5` giriş-çıkış yolunun ortası) | ganimet | tuzak:<TRP kimliği>. Birden çok kare virgülle: resim_1.png ...
 
 const LINE := {"ENM_001": Vector3(-2.6, 0, 0.6), "ENM_002": Vector3(1.9, 0, -1.7), "ENM_003": Vector3(3.0, 0, 0.9)}
 
 var main: Node
 var n := 0
 var done := 0
+
+## Yerdeki her tür ganimet kahramanın çevresinde, toplanma menzilinin dışında.
+func _drop_all(at: Vector3) -> void:
+	main.ground_loot.radius = 0.0
+	var list: Array = [{"tur": "altin", "miktar": 30}, {"tur": "iksir", "cins": "can"}, {"tur": "iksir", "cins": "mana"}, {"tur": "tomar"}, {"tur": "donus"}]
+	for rarity: String in ["siradan", "buyulu", "nadir", "set", "benzersiz"]:
+		list.append({"tur": "esya", "esya": main.loot.make_item(rarity)})
+	for k in list.size():
+		main.ground_loot.drop(list[k], at + Vector3((k % 5 - 2) * 1.5, 0, -2.4 if k < 5 else 1.8))
 
 func _spot(scene: String) -> Vector3:
 	var a := scene.get_slice(":", 1)
@@ -44,6 +53,13 @@ func _process(_delta: float) -> bool:
 			(layer as CanvasLayer).visible = false
 		if args[1].begins_with("gez:"):
 			main.town._place(_spot(args[1]))
+		if args[1] == "ganimet":
+			_drop_all(hero.position)
+		if args[1].begins_with("tuzak:"):
+			for trap: Dictionary in main.traps.list:
+				if trap["id"] == args[1].get_slice(":", 1):
+					main.town._place(trap["node"].position + Vector3(0, 0, 2.2))
+					break
 		if args[1] == "boss":
 			swarm.spawn("BOS_001", hero.position + Vector3(0.5, 0, -4.2), 0.0)
 		elif args[1] in ["sira", "dovus", "olum"]:

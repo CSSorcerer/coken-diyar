@@ -5,7 +5,7 @@ extends RefCounted
 const TALL := {"mezarlik": ["agac", "melek", "sutun", "sutun_kirik", "sutun_kirik"], "arena": ["melek", "melek", "sutun_kirik", "sutun", "agac"],
 	"zindan": ["sutun", "sutun_kirik", "sutun"], "kasaba": ["agac", "agac", "sutun"]}
 const LOW := {"mezarlik": ["mezar_1", "mezar_2", "mezar_3", "mezar_4"], "arena": ["kemikler", "mezar_4", "sutun_kirik"], "zindan": ["lahit_kirik", "vazo_kirik", "moloz_2"],
-	"kasaba": ["cit", "moloz_1", "odun", "moloz_4"]}
+	"kasaba": ["cit", "moloz_1", "odun", "moloz_2"]}
 
 static func place(f: RefCounted) -> void:
 	var w: int = f.grid.width

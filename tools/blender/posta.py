@@ -43,8 +43,8 @@ def resimler():
         d.polygon(pts, fill=(134, 84, 34, 255)); d.ellipse([74, 74, 310, 310], fill=(98, 56, 22, 255), outline=(206, 150, 72, 255), width=12)
         d.rectangle([128, 140, 256, 250], outline=(224, 172, 92, 255), width=14); d.line([(128, 140), (192, 202), (256, 140)], fill=(224, 172, 92, 255), width=14)
     def levha(d, im): # "LAST POST": oyuk, sol harfi dökülmüş
-        for k, (t, s) in enumerate((("LAST", 176), ("POST", 176))):
-            d.text((198, 14 + k * 166), t, font=F(s), fill=(14, 10, 14, 255), anchor="ma", stroke_width=5, stroke_fill=(14, 10, 14, 255)); d.text((202, 18 + k * 166), t, font=F(s), fill=(226, 210, 170, 255), anchor="ma", stroke_width=2, stroke_fill=(226, 210, 170, 255))
+        for k, (t, s) in enumerate((("LAST", 190), ("POST", 190))):
+            d.text((198, -14 + k * 172), t, font=F(s, SANS), fill=(14, 10, 14, 255), anchor="ma", stroke_width=10, stroke_fill=(14, 10, 14, 255)); d.text((202, -10 + k * 172), t, font=F(s, SANS), fill=(226, 210, 170, 255), anchor="ma", stroke_width=6, stroke_fill=(226, 210, 170, 255))
         for _ in range(12): x, y = rnd.uniform(20, 360), rnd.uniform(20, 360); d.line([(x, y), (x + rnd.uniform(-60, 60), y + rnd.uniform(-12, 12))], fill=(0, 0, 0, 0), width=8)
     def levha2(d, im): # Kazınıp üstüne üç kez yeni ad yazılmış yön levhası
         d.text((192, 60), "HOME?", font=F(140), fill=(18, 13, 16, 255), anchor="ma", stroke_width=5); d.text((195, 63), "HOME?", font=F(140), fill=(214, 196, 156, 255), anchor="ma", stroke_width=2)
@@ -102,6 +102,10 @@ def damga(m, cell, at, n, up, w, h=None, derin=.12, guc=1.0, don=0.0, yuz=.2, te
     worn = d.X(.45, t.outputs[0], d.X(1.0, t.outputs[0], d.n("ShaderNodeVectorMath", "SCALE", i0=c, i3=3.2).outputs[0], "MULTIPLY"))
     return d.bitir(d.X(a, c, worn), d.M("ADD", hgt, d.M("MULTIPLY", a, .35)))
 
+def golgesiz(m):
+    """Dinlenirken kapalı duran iç yüz: pişen köşe gölgesi onu karartmasın."""
+    nt = m.node_tree; e = nt.nodes[m["renk"]]; mix = e.inputs["Color"].links[0].from_node; nt.links.new(mix.inputs[6].links[0].from_socket, e.inputs["Color"]); return m
+
 def levha(pts, mat, front, back):
     """İnce, iki yüzlü yaprak: pts sırayla kenar noktaları (Vector), kalınlık front/back kadar."""
     bm = bmesh.new(); a = [bm.verts.new(V(p) + V(front)) for p in pts]; b = [bm.verts.new(V(p) + V(back)) for p in pts]
@@ -139,6 +143,7 @@ class Beden:
     def kapat(self): self.body = join(self.o, "govde_" + self.mid); return self
 
 def pisir(atlas, bodies, size=1024, budget=1600):
+    print([sum(len(p.vertices) - 2 for o in [b.body] + b.g for p in o.data.polygons) for b in bodies])
     """Bedenler tek atlası paylaşır: iki canavar, bir indirme."""
     bake([b.body for b in bodies], atlas, size // 2 if FAST else size, 6 if FAST else 14)
     for b in bodies:

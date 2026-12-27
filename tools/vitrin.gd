@@ -1,10 +1,11 @@
 extends SceneTree
-## Modellerin oyun içi resmini çeker: `tools/vitrin.sh <harita> <sahne> <resim> [kareler]`. Harita `kasaba` olabilir. Sahne: sira | dovus | olum | boss | kurye:<klip>:<0-1> | gez:<x>:<z> (oyun kamerası; `gez:yol:0.5` giriş-çıkış yolunun ortası) | ganimet | tuzak:<TRP kimliği> | yikim:<sutun|melek|agac|tavan|fener|tuzak|karo|boss|boss3> (vitrin_yikim.gd) | olay:<ad> (vitrin_olay.gd). Birden çok kare virgülle: resim_1.png ...
+## Modellerin oyun içi resmini çeker: `tools/vitrin.sh <harita> <sahne> <resim> [kareler]`. Harita `kasaba` olabilir. Sahne: sira | dovus | olum | boss | kurye:<klip>:<0-1> | gez:<x>:<z> (oyun kamerası; `gez:yol:0.5` giriş-çıkış yolunun ortası) | ganimet | tuzak:<TRP kimliği> | yikim:<sutun|melek|agac|tavan|fener|tuzak|karo|boss|boss3> (vitrin_yikim.gd) | olay:<ad> (vitrin_olay.gd) | canavar:<MDL+MDL>:<klip>:<0-1> (vitrin_canavar.gd; davranışı henüz olmayan model). Birden çok kare virgülle: resim_1.png ...
 
 const LINE := {"ENM_001": Vector3(-2.6, 0, 0.6), "ENM_002": Vector3(1.9, 0, -1.7), "ENM_003": Vector3(3.0, 0, 0.9)}
 
 const Wreck := preload("res://tools/vitrin_yikim.gd")
 const Events := preload("res://tools/vitrin_olay.gd")
+const Beasts := preload("res://tools/vitrin_canavar.gd")
 
 var main: Node
 var n := 0
@@ -60,6 +61,8 @@ func _process(_delta: float) -> bool:
 			Wreck.start(main, args[1].get_slice(":", 1))
 		if args[1].begins_with("olay:"):
 			Events.start(main, args[1].get_slice(":", 1))
+		if args[1].begins_with("canavar:"):
+			Beasts.show(main, args[1])
 		if args[1] == "ganimet":
 			_drop_all(hero.position)
 		if args[1].begins_with("tuzak:"):

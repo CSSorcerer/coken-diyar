@@ -2,6 +2,7 @@ extends RefCounted
 ## Eşya adı, rengi ve özellik satırları.
 
 const COLORS := {"siradan": Color(0.92, 0.92, 0.92), "buyulu": Color(0.45, 0.62, 1.0), "nadir": Color(1.0, 0.88, 0.3), "set": Color(0.35, 0.9, 0.45), "benzersiz": Color(0.9, 0.62, 0.2)}
+const INKS := {"siradan": Color("3a2a1c"), "buyulu": Color("1f3f96"), "nadir": Color("7a5200"), "set": Color("1c6130"), "benzersiz": Color("8a3a08")}
 const FLAT := ["savunma", "silah_hasari"] ## Yüzde değil, düz sayı.
 
 static func title(item: Dictionary) -> String:
@@ -9,6 +10,10 @@ static func title(item: Dictionary) -> String:
 
 static func color(item: Dictionary) -> Color:
 	return COLORS[item["nadirlik"]]
+
+## Kâğıt üstünde okunan koyu hâli.
+static func ink(item: Dictionary) -> Color:
+	return INKS[item["nadirlik"]]
 
 static func lines(item: Dictionary, inventory: RefCounted) -> String:
 	if not item["tanimli"]:

@@ -4,8 +4,11 @@ extends Control
 const Trade := preload("res://game/scripts/items/trade.gd")
 const ItemText := preload("res://game/scripts/items/item_text.gd")
 const ItemTip := preload("res://game/scripts/ui/item_tip.gd")
+const Kit := preload("res://game/scripts/ui/ui_kit.gd")
+const ItemBoard := preload("res://game/scripts/ui/item_board.gd")
 const CELL := 60.0
 const GOODS := {"can": "UI_POTION_HP", "mana": "UI_POTION_MP", "tomar": "UI_SCROLL_ID", "donus": "UI_SCROLL_TP"}
+const GOOD_ICONS := {"can": "iksir_can", "mana": "iksir_mana", "tomar": "tomar", "donus": "tomar_donus"}
 
 var inventory: RefCounted
 var stash: RefCounted
@@ -14,6 +17,7 @@ var stock: Array[Dictionary] = []
 var mode := "" ## "satici" / "sandik"
 var _panel: Control
 var _tip := ItemTip.new()
+var _board: ItemBoard
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -25,10 +29,11 @@ func open(job: String) -> void:
 	mode = job
 	get_tree().paused = true
 	_build()
+	Kit.enter(_panel)
 
 func close() -> void:
 	_tip.close()
-	_panel.queue_free()
+	Kit.leave(_panel)
 	_panel = null
 	get_tree().paused = false
 	get_tree().call_group("kayit", "save_game")
@@ -38,67 +43,90 @@ func _refresh() -> void:
 	_build()
 
 func _build() -> void:
-	_panel = ColorRect.new()
-	_panel.color = Color(0.05, 0.04, 0.03, 0.96)
-	_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(_panel)
+	_panel = Kit.screen(self)
+	var stage := Kit.stage(_panel)
 	_tip.close()
 	_tip.move_to_front()
-	_label("%s: %d" % [tr("UI_GOLD"), inventory.gold], Vector2(32, 24), 28)
-	_button(tr("UI_CLOSE"), Rect2(1040, 12, 200, 68), close)
+	Kit.layer(stage, _paint_shop if mode == "satici" else _paint_stash)
+	Kit.closer(stage, close)
+	_board = ItemBoard.new(inventory)
 	if mode == "satici":
-		_build_shop()
+		_build_shop(stage)
 	else:
-		_build_stash()
+		_build_stash(stage)
 
-func _build_shop() -> void:
-	var y := 90.0
+## Satıcının defteri: sol sayfa satılanlar, sağ sayfa Kurye'nin çantası. Ortada cilt.
+func _paint_shop(ci: Control) -> void:
+	Kit.nine(ci, "panel", Rect2(10, 26, 1260, 684))
+	Kit.nine(ci, "kagit", Rect2(28, 42, 598, 652))
+	Kit.nine(ci, "kagit", Rect2(620, 42, 632, 652))
+	Kit.draw(ci, "sirt", Rect2(586, 54, 74, 626))
+	Kit.draw_fit(ci, "terazi", Rect2(56, 58, 48, 48))
+	Kit.draw_fit(ci, "altin", Rect2(652, 58, 48, 48))
+	for k in 3:
+		Kit.draw_fit(ci, ["iksir_can", "tomar", "tomar_donus"][k], Rect2(656 + k * 196, 440, 46, 52))
+	Kit.draw(ci, "damga", Rect2(1090, 548, 124, 124), Color(Kit.WAX, 0.45))
+
+func _build_shop(stage: Control) -> void:
+	Kit.label(stage, tr("NPC_001_NAME"), Vector2(112, 60), 34, "MurekkepBaslik")
+	var y := 116.0
 	for kind: String in GOODS:
-		var b := _button("%s · %d" % [tr(GOODS[kind]), int(prices[kind])], Rect2(32, y, 440, 64), _buy.bind(kind))
-		b.disabled = inventory.gold < int(prices[kind])
-		y += 70.0
+		_line(stage, Rect2(48, y, 548, 62), GOOD_ICONS[kind], tr(GOODS[kind]), "", int(prices[kind]), Kit.INK, _buy.bind(kind))
+		y += 64.0
+	var space := (684.0 - y) / maxf(stock.size(), 1.0)
 	for i in stock.size():
 		var item := stock[i]
-		var text := "%s · %d\n%s" % [ItemText.title(item), Trade.buy_price(item, prices), ItemText.lines(item, inventory).replace("\n", ", ")]
-		var b := _button(text, Rect2(32, y, 440, 76), _buy_item.bind(i))
-		b.add_theme_color_override("font_color", ItemText.color(item))
-		b.add_theme_font_size_override("font_size", 17)
-		b.disabled = inventory.gold < Trade.buy_price(item, prices)
+		var b := _line(stage, Rect2(48, y, 548, minf(space - 2.0, 78.0)), Kit.item_icon(item["item"], inventory.items[item["item"]]["yuva"]), ItemText.title(item), ItemText.lines(item, inventory).replace("\n", ", "), Trade.buy_price(item, prices), ItemText.ink(item), _buy_item.bind(i))
 		_hook(b, item, "")
-		y += 82.0
-	_label(tr("UI_SELL_HINT"), Vector2(560, 100), 22)
-	_grid(inventory, Vector2(560, 140), _sell)
-	_label("%s: %d/%d · %s: %d · %s: %d" % [tr("UI_POTION_HP"), inventory.potions("can"), inventory.belt_size, tr("UI_SCROLL_ID"), inventory.scrolls, tr("UI_SCROLL_TP"), inventory.portals], Vector2(560, 400), 18)
+		y += minf(space, 80.0)
+	Kit.label(stage, str(inventory.gold), Vector2(708, 60), 34, "MurekkepBaslik")
+	Kit.label(stage, tr("UI_SELL_HINT"), Vector2(652, 112), 19, "Murekkep", Color(Kit.INK, 0.8))
+	_grid(inventory, Vector2(640, 146), _sell)
+	stage.add_child(_board)
+	var held := ["%d + %d / %d" % [inventory.potions("can"), inventory.potions("mana"), inventory.belt_size], str(inventory.scrolls), str(inventory.portals)]
+	for k in 3:
+		Kit.label(stage, held[k], Vector2(708 + k * 196, 442), 22, "Murekkep")
+		Kit.label(stage, tr(["UI_BELT", "UI_SCROLL_ID", "UI_SCROLL_TP"][k]), Vector2(708 + k * 196, 468), 18, "Murekkep", Color(Kit.INK, 0.7), 138.0)
 
-func _build_stash() -> void:
-	_label(tr("UI_STASH_HINT"), Vector2(400, 30), 22)
-	_label(tr("UI_BAG"), Vector2(24, 96), 24)
-	_grid(inventory, Vector2(24, 140), _move.bind(inventory, stash))
-	_label(tr("UI_STASH"), Vector2(656, 96), 24)
-	_grid(stash, Vector2(656, 140), _move.bind(stash, inventory))
+## Defter satırı: simge, ad, noktalar, fiyat.
+func _line(stage: Control, rect: Rect2, icon: String, title: String, note: String, price: int, tint: Color, action: Callable) -> Button:
+	var b := Kit.button(stage, "", rect, action, "Satir")
+	b.disabled = inventory.gold < price
+	var fade := 0.55 if b.disabled else 1.0
+	Kit.layer(b, func(ci: Control) -> void:
+		Kit.draw_fit(ci, icon, Rect2(12, 5, 58, rect.size.y - 12), Color(fade, fade, fade))
+		Kit.draw_fit(ci, "altin", Rect2(rect.size.x - 52, rect.size.y * 0.5 - 18, 34, 34), Color(fade, fade, fade))
+		var mid := rect.size.y * 0.5 + (-4.0 if note != "" else 6.0)
+		Kit.write(ci, Vector2(84, mid), title, 340, 21, Color(tint, fade), HORIZONTAL_ALIGNMENT_LEFT, false, false)
+		Kit.write(ci, Vector2(rect.size.x - 160, rect.size.y * 0.5 + 7), str(price), 100, 21, Color(Kit.INK if inventory.gold >= price else Kit.WAX, 1), HORIZONTAL_ALIGNMENT_RIGHT, false, false)
+		if note != "":
+			Kit.write(ci, Vector2(84, mid + 21), note, 340, 18, Color(Kit.INK, 0.72 * fade), HORIZONTAL_ALIGNMENT_LEFT, false, false))
+	return b
+
+## Açık sandık: sol yanda çanta, sağda demir kuşaklı sandığın içi.
+func _paint_stash(ci: Control) -> void:
+	Kit.nine(ci, "panel", Rect2(8, 84, 624, 340))
+	Kit.nine(ci, "kagit", Rect2(40, 452, 560, 190))
+	Kit.nine(ci, "tahta", Rect2(628, 60, 644, 612))
+	Kit.draw_fit(ci, "canta", Rect2(30, 30, 64, 64))
+	Kit.draw_fit(ci, "sandik", Rect2(654, 6, 92, 76))
+
+func _build_stash(stage: Control) -> void:
+	Kit.label(stage, tr("UI_BAG"), Vector2(104, 38), 34, "Baslik")
+	Kit.label(stage, tr("UI_STASH"), Vector2(756, 14), 34, "Baslik")
+	Kit.label(stage, tr("UI_STASH_HINT"), Vector2(80, 484), 20, "Murekkep", Color.TRANSPARENT, 480.0)
+	Kit.label(stage, tr("UI_STASH_STORY"), Vector2(80, 540), 18, "Murekkep", Color(Kit.INK, 0.7), 480.0)
+	_grid(inventory, Vector2(20, 132), _move.bind(inventory, stash))
+	_grid(stash, Vector2(650, 126), _move.bind(stash, inventory))
+	stage.add_child(_board)
 
 ## Çanta ızgarası; eşyaya dokununca action(sıra).
 func _grid(bag: RefCounted, at: Vector2, action: Callable) -> void:
-	for y: int in bag.height:
-		for x: int in bag.WIDTH:
-			var cell := ColorRect.new()
-			cell.color = Color(1, 1, 1, 0.07)
-			cell.position = at + Vector2(x, y) * CELL
-			cell.size = Vector2(CELL - 2, CELL - 2)
-			_panel.add_child(cell)
+	_board.grid(at, bag.WIDTH, bag.height, CELL)
 	for i in bag.bag.size():
 		var entry: Dictionary = bag.bag[i]
 		var item: Dictionary = entry["esya"]
-		var rect := Rect2(at + Vector2(entry["x"], entry["y"]) * CELL, Vector2(bag.size_of(item)) * CELL - Vector2(2, 2))
-		var b := _button(ItemText.title(item).replace(" ", "\n"), rect, action.bind(i))
-		b.add_theme_color_override("font_color", ItemText.color(item))
-		b.add_theme_font_size_override("font_size", 13 if bag.size_of(item).x == 1 else 17)
-		var box := StyleBoxFlat.new()
-		box.bg_color = Color(ItemText.color(item), 0.14)
-		box.border_color = Color(ItemText.color(item), 0.8)
-		box.set_border_width_all(2)
-		b.add_theme_stylebox_override("normal", box)
-		b.size = rect.size
+		var b := _board.add(item, Rect2(at + Vector2(entry["x"], entry["y"]) * CELL, Vector2(bag.size_of(item)) * CELL - Vector2(1, 1)), action.bind(i))
 		_hook(b, item, "%s: %d" % [tr("UI_SELL_FOR"), Trade.sell_price(item, prices)] if mode == "satici" else "")
 
 func _hook(b: Button, item: Dictionary, extra: String) -> void:
@@ -121,23 +149,3 @@ func _sell(i: int) -> void:
 func _move(i: int, from: RefCounted, to: RefCounted) -> void:
 	Trade.move(from, i, to)
 	_refresh()
-
-func _button(text: String, rect: Rect2, action: Callable) -> Button:
-	var b := Button.new()
-	b.text = text
-	b.position = rect.position
-	b.custom_minimum_size = rect.size
-	b.size = rect.size
-	b.focus_mode = Control.FOCUS_NONE
-	b.clip_text = true
-	b.add_theme_font_size_override("font_size", 22)
-	b.pressed.connect(action)
-	_panel.add_child(b)
-	return b
-
-func _label(text: String, at: Vector2, size_px: int) -> void:
-	var label := Label.new()
-	label.text = text
-	label.position = at
-	label.add_theme_font_size_override("font_size", size_px)
-	_panel.add_child(label)

@@ -1,0 +1,759 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/arayuz/atlas.webp" id="atlas"]
+[ext_resource type="Texture2D" path="res://assets/arayuz/cerceve.webp" id="cerceve"]
+[ext_resource type="FontFile" path="res://assets/arayuz/GrenzeGotisch.ttf" id="gotik"]
+[ext_resource type="FontFile" path="res://assets/arayuz/AlegreyaSans-Medium.ttf" id="duz"]
+
+[sub_resource type="StyleBoxEmpty" id="bos"]
+
+[sub_resource type="FontVariation" id="baslik"]
+base_font = ExtResource("gotik")
+variation_opentype = {
+2003265652: 600
+}
+fallbacks = [ExtResource("duz")]
+
+[sub_resource type="AtlasTexture" id="tut"]
+atlas = ExtResource("atlas")
+region = Rect2(1971, 745, 40, 40)
+
+[sub_resource type="AtlasTexture" id="tut_ust"]
+atlas = ExtResource("atlas")
+region = Rect2(3, 823, 40, 40)
+
+[sub_resource type="StyleBoxTexture" id="k_dugme_normal_0"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(435, 329, 100, 60)
+texture_margin_left = 22.0
+texture_margin_top = 16.0
+texture_margin_right = 22.0
+texture_margin_bottom = 16.0
+content_margin_left = 24.0
+content_margin_top = 8.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_dugme_ust_1"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(647, 329, 100, 60)
+texture_margin_left = 22.0
+texture_margin_top = 16.0
+texture_margin_right = 22.0
+texture_margin_bottom = 16.0
+content_margin_left = 24.0
+content_margin_top = 8.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_dugme_bas_2"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(329, 329, 100, 60)
+texture_margin_left = 22.0
+texture_margin_top = 16.0
+texture_margin_right = 22.0
+texture_margin_bottom = 16.0
+content_margin_left = 24.0
+content_margin_top = 8.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_dugme_soluk_3"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(541, 329, 100, 60)
+texture_margin_left = 22.0
+texture_margin_top = 16.0
+texture_margin_right = 22.0
+texture_margin_bottom = 16.0
+content_margin_left = 24.0
+content_margin_top = 8.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_odak_4"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(189, 329, 64, 64)
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+content_margin_left = 24.0
+content_margin_top = 8.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_satir_normal_5"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(199, 415, 128, 56)
+texture_margin_left = 18.0
+texture_margin_top = 12.0
+texture_margin_right = 18.0
+texture_margin_bottom = 12.0
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_satir_ust_6"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(467, 415, 128, 56)
+texture_margin_left = 18.0
+texture_margin_top = 12.0
+texture_margin_right = 18.0
+texture_margin_bottom = 12.0
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_satir_bas_7"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(65, 415, 128, 56)
+texture_margin_left = 18.0
+texture_margin_top = 12.0
+texture_margin_right = 18.0
+texture_margin_bottom = 12.0
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_satir_soluk_8"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(333, 415, 128, 56)
+texture_margin_left = 18.0
+texture_margin_top = 12.0
+texture_margin_right = 18.0
+texture_margin_bottom = 12.0
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_odak_9"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(189, 329, 64, 64)
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_muhur_normal_10"]
+texture = ExtResource("atlas")
+region_rect = Rect2(1461, 455, 96, 96)
+texture_margin_left = 0.0
+texture_margin_top = 0.0
+texture_margin_right = 0.0
+texture_margin_bottom = 0.0
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_muhur_ust_11"]
+texture = ExtResource("atlas")
+region_rect = Rect2(1665, 455, 96, 96)
+texture_margin_left = 0.0
+texture_margin_top = 0.0
+texture_margin_right = 0.0
+texture_margin_bottom = 0.0
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_muhur_bas_12"]
+texture = ExtResource("atlas")
+region_rect = Rect2(1359, 455, 96, 96)
+texture_margin_left = 0.0
+texture_margin_top = 0.0
+texture_margin_right = 0.0
+texture_margin_bottom = 0.0
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_muhur_soluk_13"]
+texture = ExtResource("atlas")
+region_rect = Rect2(1563, 455, 96, 96)
+texture_margin_left = 0.0
+texture_margin_top = 0.0
+texture_margin_right = 0.0
+texture_margin_bottom = 0.0
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_odak_14"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(189, 329, 64, 64)
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_odak_15"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(189, 329, 64, 64)
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_panel_16"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(329, 3, 320, 320)
+texture_margin_left = 48.0
+texture_margin_top = 48.0
+texture_margin_right = 48.0
+texture_margin_bottom = 48.0
+content_margin_left = 30.0
+content_margin_top = 30.0
+content_margin_right = 30.0
+content_margin_bottom = 30.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_kagit_17"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(3, 3, 320, 320)
+texture_margin_left = 32.0
+texture_margin_top = 32.0
+texture_margin_right = 32.0
+texture_margin_bottom = 32.0
+content_margin_left = 30.0
+content_margin_top = 26.0
+content_margin_right = 30.0
+content_margin_bottom = 28.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_tahta_18"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(655, 3, 248, 248)
+texture_margin_left = 44.0
+texture_margin_top = 44.0
+texture_margin_right = 44.0
+texture_margin_bottom = 44.0
+content_margin_left = 30.0
+content_margin_top = 30.0
+content_margin_right = 30.0
+content_margin_bottom = 30.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_ipucu_19"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(909, 3, 96, 96)
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 14.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_etiket_20"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(805, 415, 72, 36)
+texture_margin_left = 16.0
+texture_margin_top = 10.0
+texture_margin_right = 12.0
+texture_margin_bottom = 10.0
+content_margin_left = 18.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_panel_21"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(329, 3, 320, 320)
+texture_margin_left = 48.0
+texture_margin_top = 48.0
+texture_margin_right = 48.0
+texture_margin_bottom = 48.0
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_ipucu_22"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(909, 3, 96, 96)
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_ipucu_23"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(909, 3, 96, 96)
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_satir_ust_24"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(467, 415, 128, 56)
+texture_margin_left = 18.0
+texture_margin_top = 12.0
+texture_margin_right = 18.0
+texture_margin_bottom = 12.0
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_kaydir_yol_25"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(601, 415, 16, 48)
+texture_margin_left = 0.0
+texture_margin_top = 12.0
+texture_margin_right = 0.0
+texture_margin_bottom = 12.0
+content_margin_left = 9.0
+content_margin_top = 8.0
+content_margin_right = 9.0
+content_margin_bottom = 8.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_kaydir_tut_26"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(781, 415, 18, 40)
+texture_margin_left = 4.0
+texture_margin_top = 12.0
+texture_margin_right = 4.0
+texture_margin_bottom = 12.0
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_kaydir_tut_27"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(781, 415, 18, 40)
+texture_margin_left = 4.0
+texture_margin_top = 12.0
+texture_margin_right = 4.0
+texture_margin_bottom = 12.0
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+modulate_color = Color(1.4, 1.2, 0.9, 1)
+
+[sub_resource type="StyleBoxTexture" id="k_kaydir_tut_28"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(781, 415, 18, 40)
+texture_margin_left = 4.0
+texture_margin_top = 12.0
+texture_margin_right = 4.0
+texture_margin_bottom = 12.0
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+modulate_color = Color(0.8, 0.7, 0.6, 1)
+
+[sub_resource type="StyleBoxTexture" id="k_kaydir_yol_29"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(601, 415, 16, 48)
+texture_margin_left = 0.0
+texture_margin_top = 12.0
+texture_margin_right = 0.0
+texture_margin_bottom = 12.0
+content_margin_left = 9.0
+content_margin_top = 8.0
+content_margin_right = 9.0
+content_margin_bottom = 8.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_kaydir_tut_30"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(781, 415, 18, 40)
+texture_margin_left = 4.0
+texture_margin_top = 12.0
+texture_margin_right = 4.0
+texture_margin_bottom = 12.0
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_kaydir_tut_31"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(781, 415, 18, 40)
+texture_margin_left = 4.0
+texture_margin_top = 12.0
+texture_margin_right = 4.0
+texture_margin_bottom = 12.0
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+modulate_color = Color(1.4, 1.2, 0.9, 1)
+
+[sub_resource type="StyleBoxTexture" id="k_kaydir_tut_32"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(781, 415, 18, 40)
+texture_margin_left = 4.0
+texture_margin_top = 12.0
+texture_margin_right = 4.0
+texture_margin_bottom = 12.0
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+modulate_color = Color(0.8, 0.7, 0.6, 1)
+
+[sub_resource type="StyleBoxTexture" id="k_surgu_yol_33"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(969, 415, 48, 18)
+texture_margin_left = 4.0
+texture_margin_top = 0.0
+texture_margin_right = 4.0
+texture_margin_bottom = 0.0
+content_margin_left = 4.0
+content_margin_top = 9.0
+content_margin_right = 4.0
+content_margin_bottom = 9.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="k_surgu_yol_34"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(969, 415, 48, 18)
+texture_margin_left = 4.0
+texture_margin_top = 0.0
+texture_margin_right = 4.0
+texture_margin_bottom = 0.0
+content_margin_left = 4.0
+content_margin_top = 9.0
+content_margin_right = 4.0
+content_margin_bottom = 9.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(1.5, 1.0, 0.6, 1)
+
+[sub_resource type="StyleBoxTexture" id="k_surgu_yol_35"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(969, 415, 48, 18)
+texture_margin_left = 4.0
+texture_margin_top = 0.0
+texture_margin_right = 4.0
+texture_margin_bottom = 0.0
+content_margin_left = 4.0
+content_margin_top = 9.0
+content_margin_right = 4.0
+content_margin_bottom = 9.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(1.7, 1.2, 0.7, 1)
+
+[sub_resource type="StyleBoxTexture" id="k_satir_normal_36"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(199, 415, 128, 56)
+texture_margin_left = 18.0
+texture_margin_top = 12.0
+texture_margin_right = 18.0
+texture_margin_bottom = 12.0
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_odak_37"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(189, 329, 64, 64)
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_satir_soluk_38"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(333, 415, 128, 56)
+texture_margin_left = 18.0
+texture_margin_top = 12.0
+texture_margin_right = 18.0
+texture_margin_bottom = 12.0
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_cubuk_39"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(883, 415, 80, 32)
+texture_margin_left = 16.0
+texture_margin_top = 8.0
+texture_margin_right = 16.0
+texture_margin_bottom = 8.0
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_cubuk_dolgu_40"]
+texture = ExtResource("atlas")
+region_rect = Rect2(661, 823, 128, 24)
+texture_margin_left = 0.0
+texture_margin_top = 0.0
+texture_margin_right = 0.0
+texture_margin_bottom = 0.0
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="k_surgu_yol_41"]
+texture = ExtResource("cerceve")
+region_rect = Rect2(969, 415, 48, 18)
+texture_margin_left = 4.0
+texture_margin_top = 0.0
+texture_margin_right = 4.0
+texture_margin_bottom = 0.0
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[resource]
+default_font = ExtResource("duz")
+default_font_size = 18
+Baslik/base_type = &"Label"
+Baslik/colors/font_color = Color(0.949, 0.784, 0.471, 1.00)
+Baslik/colors/font_shadow_color = Color(0.020, 0.012, 0.031, 0.90)
+Baslik/font_sizes/font_size = 34
+Baslik/fonts/font = SubResource("baslik")
+Button/colors/font_color = Color(0.918, 0.875, 0.769, 1.00)
+Button/colors/font_disabled_color = Color(0.604, 0.561, 0.502, 0.75)
+Button/colors/font_focus_color = Color(1.000, 0.835, 0.541, 1.00)
+Button/colors/font_hover_color = Color(1.000, 0.835, 0.541, 1.00)
+Button/colors/font_hover_pressed_color = Color(1.000, 0.753, 0.439, 1.00)
+Button/colors/font_pressed_color = Color(1.000, 0.753, 0.439, 1.00)
+Button/constants/align_to_largest_stylebox = 1
+Button/constants/h_separation = 8
+Button/constants/icon_max_width = 0
+Button/constants/outline_size = 0
+Button/styles/disabled = SubResource("k_dugme_soluk_3")
+Button/styles/focus = SubResource("k_odak_4")
+Button/styles/hover = SubResource("k_dugme_ust_1")
+Button/styles/normal = SubResource("k_dugme_normal_0")
+Button/styles/pressed = SubResource("k_dugme_bas_2")
+Duz/base_type = &"Button"
+Duz/styles/disabled = SubResource("bos")
+Duz/styles/focus = SubResource("k_odak_15")
+Duz/styles/hover = SubResource("bos")
+Duz/styles/normal = SubResource("bos")
+Duz/styles/pressed = SubResource("bos")
+Etiket/base_type = &"PanelContainer"
+Etiket/styles/panel = SubResource("k_etiket_20")
+HScrollBar/styles/grabber = SubResource("k_kaydir_tut_30")
+HScrollBar/styles/grabber_highlight = SubResource("k_kaydir_tut_31")
+HScrollBar/styles/grabber_pressed = SubResource("k_kaydir_tut_32")
+HScrollBar/styles/scroll = SubResource("k_kaydir_yol_29")
+HSeparator/constants/separation = 16
+HSeparator/styles/separator = SubResource("k_surgu_yol_41")
+HSlider/icons/grabber = SubResource("tut")
+HSlider/icons/grabber_disabled = SubResource("tut")
+HSlider/icons/grabber_highlight = SubResource("tut_ust")
+HSlider/styles/grabber_area = SubResource("k_surgu_yol_34")
+HSlider/styles/grabber_area_highlight = SubResource("k_surgu_yol_35")
+HSlider/styles/slider = SubResource("k_surgu_yol_33")
+Ipucu/base_type = &"PanelContainer"
+Ipucu/styles/panel = SubResource("k_ipucu_19")
+Kagit/base_type = &"PanelContainer"
+Kagit/styles/panel = SubResource("k_kagit_17")
+Label/colors/font_color = Color(0.918, 0.875, 0.769, 1.00)
+Label/colors/font_shadow_color = Color(0.020, 0.012, 0.031, 0.85)
+Label/constants/line_spacing = 1
+Label/constants/shadow_offset_x = 1
+Label/constants/shadow_offset_y = 2
+LineEdit/colors/caret_color = Color(0.557, 0.122, 0.110, 1.00)
+LineEdit/colors/font_color = Color(0.169, 0.102, 0.071, 1.00)
+LineEdit/colors/font_placeholder_color = Color(0.353, 0.290, 0.220, 0.70)
+LineEdit/colors/selection_color = Color(0.557, 0.122, 0.110, 0.35)
+LineEdit/styles/focus = SubResource("k_odak_37")
+LineEdit/styles/normal = SubResource("k_satir_normal_36")
+LineEdit/styles/read_only = SubResource("k_satir_soluk_38")
+Muhur/base_type = &"Button"
+Muhur/colors/font_color = Color(0.918, 0.875, 0.769, 1.00)
+Muhur/colors/font_disabled_color = Color(0.541, 0.502, 0.471, 1.00)
+Muhur/colors/font_focus_color = Color(1.000, 0.835, 0.541, 1.00)
+Muhur/colors/font_hover_color = Color(1.000, 0.835, 0.541, 1.00)
+Muhur/colors/font_hover_pressed_color = Color(0.918, 0.875, 0.769, 1.00)
+Muhur/colors/font_pressed_color = Color(0.918, 0.875, 0.769, 1.00)
+Muhur/constants/align_to_largest_stylebox = 1
+Muhur/constants/h_separation = 8
+Muhur/constants/icon_max_width = 0
+Muhur/constants/outline_size = 0
+Muhur/styles/disabled = SubResource("k_muhur_soluk_13")
+Muhur/styles/focus = SubResource("k_odak_14")
+Muhur/styles/hover = SubResource("k_muhur_ust_11")
+Muhur/styles/normal = SubResource("k_muhur_normal_10")
+Muhur/styles/pressed = SubResource("k_muhur_bas_12")
+Murekkep/base_type = &"Label"
+Murekkep/colors/font_color = Color(0.169, 0.102, 0.071, 1.00)
+Murekkep/colors/font_shadow_color = Color(0.020, 0.012, 0.031, 0.00)
+Murekkep/font_sizes/font_size = 18
+MurekkepBaslik/base_type = &"Label"
+MurekkepBaslik/colors/font_color = Color(0.290, 0.078, 0.055, 1.00)
+MurekkepBaslik/colors/font_shadow_color = Color(0.020, 0.012, 0.031, 0.00)
+MurekkepBaslik/font_sizes/font_size = 28
+MurekkepBaslik/fonts/font = SubResource("baslik")
+Panel/styles/panel = SubResource("k_panel_21")
+PanelContainer/styles/panel = SubResource("k_panel_16")
+PopupMenu/colors/font_color = Color(0.918, 0.875, 0.769, 1.00)
+PopupMenu/colors/font_hover_color = Color(0.169, 0.102, 0.071, 1.00)
+PopupMenu/styles/hover = SubResource("k_satir_ust_24")
+PopupMenu/styles/panel = SubResource("k_ipucu_23")
+ProgressBar/styles/background = SubResource("k_cubuk_39")
+ProgressBar/styles/fill = SubResource("k_cubuk_dolgu_40")
+Satir/base_type = &"Button"
+Satir/colors/font_color = Color(0.169, 0.102, 0.071, 1.00)
+Satir/colors/font_disabled_color = Color(0.227, 0.188, 0.157, 0.85)
+Satir/colors/font_focus_color = Color(0.353, 0.078, 0.063, 1.00)
+Satir/colors/font_hover_color = Color(0.353, 0.078, 0.063, 1.00)
+Satir/colors/font_hover_pressed_color = Color(0.169, 0.102, 0.071, 1.00)
+Satir/colors/font_pressed_color = Color(0.169, 0.102, 0.071, 1.00)
+Satir/constants/align_to_largest_stylebox = 1
+Satir/constants/h_separation = 8
+Satir/constants/icon_max_width = 0
+Satir/constants/outline_size = 0
+Satir/styles/disabled = SubResource("k_satir_soluk_8")
+Satir/styles/focus = SubResource("k_odak_9")
+Satir/styles/hover = SubResource("k_satir_ust_6")
+Satir/styles/normal = SubResource("k_satir_normal_5")
+Satir/styles/pressed = SubResource("k_satir_bas_7")
+Soluk/base_type = &"Label"
+Soluk/colors/font_color = Color(0.725, 0.671, 0.573, 1.00)
+Soluk/colors/font_shadow_color = Color(0.020, 0.012, 0.031, 0.80)
+Soluk/font_sizes/font_size = 15
+Tahta/base_type = &"PanelContainer"
+Tahta/styles/panel = SubResource("k_tahta_18")
+TooltipLabel/colors/font_color = Color(0.918, 0.875, 0.769, 1.00)
+TooltipLabel/font_sizes/font_size = 17
+TooltipPanel/styles/panel = SubResource("k_ipucu_22")
+VScrollBar/styles/grabber = SubResource("k_kaydir_tut_26")
+VScrollBar/styles/grabber_highlight = SubResource("k_kaydir_tut_27")
+VScrollBar/styles/grabber_pressed = SubResource("k_kaydir_tut_28")
+VScrollBar/styles/scroll = SubResource("k_kaydir_yol_25")

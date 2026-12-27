@@ -212,7 +212,7 @@ ITM_021_NAME,Gece Eldiveni,Night Shift Gloves
 ITM_022_NAME,Gece Kemeri,Night Shift Belt
 SET_001_NAME,Gece Vardiyası,Night Shift
 UI_SET_PIECES,parça,pieces
-UI_BAG_HINT,Sağ tık: kuşan · Sürükle: taşı ya da dışarı at,Right-click: equip · Drag: move or drop outside
+UI_BAG_HINT,"Eşyayı incelemek için tıkla. Sağ tık kuşanır, sürüklemek taşır; çantanın dışına bırakılan yere düşer.","Click an item to read its tag. Right-click equips, dragging moves it; let go outside the bag and it falls to the ground."
 UI_SELL_FOR,Satış,Sells for
 MAP_009_NAME,Mezarlık Yolu,Graveyard Road
 UI_MAP,Harita,Map
@@ -243,3 +243,11 @@ UI_KEYS_DEFAULT,Varsayılana dön,Restore defaults
 UI_KEY_RIGHT_CLICK,Sağ tık,RMB
 UI_PAD_HELP,A: seç · B: kapat · X: kuşan / tanımla,A: select · B: close · X: equip / identify
 MAP_010_NAME,Örnek Köşe,Sample Corner
+UI_BAG_HINT_TOUCH,Etiketini okumak için bir eşyaya dokun.,Tap an item to read its tag.
+UI_LEVEL_UP,Yeni seviye,Level gained
+UI_GATE,Kapı,Portal
+UI_BELT,İksirler (can + mana),Potions (health + mana)
+UI_STASH_STORY,"Kapağın içine kazınmış: Sahibi dönene dek saklanır.","Carved inside the lid: Held until the owner returns."
+UI_SKILL_HINT,"Üç yol da köyden çıkar. Bir durağa dokun, ne öğrettiğini oku.","All three roads leave from the village. Choose a stop to read what it teaches."
+UI_UNDELIVERED,Teslim edilemedi,Undelivered
+UI_DEATH_NOTE,Koli köye geri döndü. Sen de.,The parcel came back to the village. So did you.

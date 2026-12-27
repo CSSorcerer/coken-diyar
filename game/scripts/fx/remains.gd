@@ -5,9 +5,9 @@ extends RefCounted
 const Models := preload("res://game/scripts/map/models.gd")
 ## Ad -> [kemikler, seçim, saplanır mı]. Seçim: "" hepsi, "sol"/"sag" yarısı, "tane:n" ayrık n. parça, "ust" sırt, "isik" yalnız parlayan.
 const CUTS := {
-	"MDL_026": {"kabuk_sol": [["govde", "sirt"], "sol"], "kabuk_sag": [["govde", "sirt"], "sag"], "yuz": [["yuz", "cene"], ""], "diken": [["sirt"], "tane:0"]},
+	"MDL_026": {"kabuk": [["govde", "sirt"], "sol"], "yuz": [["yuz", "cene"], ""], "diken": [["sirt"], "tane:0"]},
 	"MDL_027": {"goz": [["goz"], "isik"], "el": [["el_sag"], ""]},
-	"MDL_028": {"plaka_sol": [["gogus"], "ust_sol"], "plaka_sag": [["govde"], "ust_sag"], "kuyruk": [["kuyruk", "kuyruk2"], ""]},
+	"MDL_028": {"plaka": [["gogus"], "ust_sol"], "kuyruk": [["kuyruk", "kuyruk2"], ""]},
 	"MDL_029": {"kurek": [["kurek"], ""], "fener": [["fener"], ""], "kafa": [["kafa", "cene", "uc"], ""], "etek": [["etek_on"], ""]},
 }
 
@@ -48,11 +48,28 @@ static func _piece(body: MeshInstance3D, bones: Skeleton3D, wanted: Array, pick:
 			box = AABB(spots[v], Vector3.ZERO) if bits.is_empty() and box.size == Vector3.ZERO and box.position == Vector3.ZERO else box.expand(spots[v])
 		bits.append([arrays, tris, mat, glows])
 	var middle := box.get_center()
+	if pick == "isik" and bits.size() > 1: # Göz akı ve bebeği tek yüzeyde, köşe renginde.
+		return {"ag": _glowing(bits, middle), "orta": middle}
 	for bit: Array in bits:
 		var arrays: Array = bit[0]
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, _compact(arrays, bit[1], middle))
 		mesh.surface_set_material(mesh.get_surface_count() - 1, _ember(bit[2]) if bit[3] else bit[2])
 	return {"ag": mesh, "orta": middle}
+
+static func _glowing(bits: Array, middle: Vector3) -> ArrayMesh:
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for bit: Array in bits:
+		var color := Color((bit[2] as Material).resource_name.trim_prefix("isik_").left(6)).srgb_to_linear()
+		for v: int in bit[1]:
+			tool.set_color(color)
+			tool.set_normal(bit[0][Mesh.ARRAY_NORMAL][v])
+			tool.add_vertex(bit[0][Mesh.ARRAY_VERTEX][v] - middle)
+	var mat := _ember(bits[0][2])
+	mat.albedo_color = Color(1.3, 1.3, 1.3)
+	var mesh := tool.commit()
+	mesh.surface_set_material(0, mat)
+	return mesh
 
 ## Köşe -> en ağır kemiğin adı.
 static func _owners(arrays: Array, skin: Skin, bones: Skeleton3D) -> PackedStringArray:

@@ -81,16 +81,16 @@ func _died(at: Vector3, data: Dictionary, fell: bool) -> void:
 			_boss = {"t": 0.0, "at": at, "d": d, "sira": 0}
 
 ## Parçayı gövdedeki yerinden koparır; havuz numarası döner.
-func shed(d: Dictionary, part: String, at: Vector3, power: float, up: float, sticks := false, offset := Vector3.ZERO) -> int:
+func shed(d: Dictionary, part: String, at: Vector3, power: float, up: float, sticks := false, offset := Vector3.ZERO, spun := 0.0) -> int:
 	if not s.wreck.alive:
 		return -1
 	var model: String = s.main.swarm_view.swarm.defs[d["id"]]["model"]
 	var middle: Vector3 = Remains.of(model)[part]["orta"]
-	var turn := Basis(Vector3.UP, d["face"])
+	var turn := Basis(Vector3.UP, d["face"] + spun)
 	var from: Vector3 = at + turn * ((middle + offset) * float(d["size"]))
 	var way := (turn * Vector3(middle.x + offset.x, 0, middle.z + offset.z)).normalized() + (d.get("itme", Vector3.ZERO) as Vector3)
 	way += Vector3(s.rng.randf_range(-0.4, 0.4), 0, s.rng.randf_range(-0.4, 0.4))
-	return s.wreck.debris.throw(_slots["%s:%s" % [model, part]], from, way * power + Vector3(0, up, 0), d["size"], d["tint"], sticks, d["face"])
+	return s.wreck.debris.throw(_slots["%s:%s" % [model, part]], from, way * power + Vector3(0, up, 0), d["size"], d["tint"], sticks, d["face"] + spun)
 
 func _cool(i: int, life: float) -> void:
 	if i >= 0:
@@ -107,8 +107,8 @@ func _leak(at: Vector3, size: float) -> void:
 func _shell_opens(at: Vector3, d: Dictionary) -> void:
 	var out: Sprites = s.sprites
 	var size: float = d["size"]
-	shed(d, "kabuk_sol", at, 1.9, 2.4)
-	shed(d, "kabuk_sag", at, 1.9, 2.4)
+	shed(d, "kabuk", at, 1.9, 2.4)
+	shed(d, "kabuk", at, 1.9, 2.4, false, Vector3.ZERO, PI) # Öbür yarısı
 	shed(d, "yuz", at, 1.6, 1.8)
 	for n in [2, 4, 6][Settings.quality()]:
 		var side := Vector3(cos(n * 1.9), 0.0, sin(n * 1.9)) * 0.3
@@ -129,7 +129,8 @@ func _shroud(at: Vector3, d: Dictionary) -> void:
 	var out: Sprites = s.sprites
 	var size: float = d["size"]
 	_cool(shed(d, "goz", at, 1.5, 2.6), 3.4)
-	shed(d, "el", at, 1.8, 1.6)
+	if Settings.quality() > 0:
+		shed(d, "el", at, 1.8, 1.6)
 	for n in 14: # Kefen içindeki soğuk çıktıkça çöker.
 		s.later(0.25 + n * 0.045, func() -> void: d["basik"] = lerpf(1.0, 0.34, (n + 1) / 14.0))
 	for n in 3:
@@ -145,8 +146,8 @@ func _plates(at: Vector3, d: Dictionary) -> void:
 	var out: Sprites = s.sprites
 	var size: float = d["size"]
 	var high := at + Vector3(0, 0.8 * size, 0)
-	shed(d, "plaka_sol", at, 2.6, 3.6)
-	s.later(0.12, func() -> void: shed(d, "plaka_sag", at, 2.4, 3.2))
+	shed(d, "plaka", at, 2.6, 3.6)
+	s.later(0.12, func() -> void: shed(d, "plaka", at, 2.4, 3.2, false, Vector3.ZERO, PI))
 	if Settings.quality() > 0:
 		shed(d, "kuyruk", at, 2.0, 2.0)
 	out.burst(Sprites.SPARK, Sprites.STREAK, high, 8, 5.4, 0.8, 0.36, Color(EMBER, 1.0), 1.0, 12.0)

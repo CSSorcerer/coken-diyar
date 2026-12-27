@@ -9,6 +9,9 @@ global uniform vec4 bolge_derin : source_color;
 global uniform vec3 kahraman_yer;
 const mat4 NOKTA = mat4(vec4(0.03, 0.53, 0.16, 0.66), vec4(0.78, 0.28, 0.91, 0.41), vec4(0.22, 0.72, 0.09, 0.59), vec4(0.97, 0.47, 0.84, 0.34));
 #endif
+#ifdef ISIKLI
+varying flat vec4 isik; // Parlayan köşe: rengi ve 1.
+#endif
 varying float world_y;
 varying vec3 world_n;
 #ifdef POZLU
@@ -17,6 +20,14 @@ varying flat vec4 yara; // Geldiği yön (xy), derinlik, sıcaklık.
 #endif
 
 void vertex() {
+#ifdef ISIKLI
+	isik = CUSTOM0;
+#ifdef POZLU
+	isik.rgb = pow(isik.rgb, vec3(1.8)) * mix(0.03, 1.25, INSTANCE_CUSTOM.w); // Ölünce söner.
+#else
+	isik.rgb = pow(isik.rgb * 1.6, vec3(2.2));
+#endif
+#endif
 #ifdef POZLU
 	govde = VERTEX;
 	int kod = int(COLOR.a + 0.5);
@@ -75,6 +86,12 @@ void fragment() {
 		float cizgi = smoothstep(0.10 + 0.16 * yara.z, 0.02, iz) * acik;
 		EMISSION += mix(vec3(0.42, 0.13, 0.02), vec3(2.6, 1.7, 0.7), yara.w * yara.w) * cizgi * (0.35 + 0.65 * yara.z);
 		ALBEDO *= 1.0 - 0.7 * smoothstep(0.32 + 0.2 * yara.z, 0.06, iz) * acik;
+	}
+#endif
+#ifdef ISIKLI
+	if (isik.a > 0.5) {
+		ALBEDO = vec3(0.0);
+		EMISSION = isik.rgb;
 	}
 #endif
 }

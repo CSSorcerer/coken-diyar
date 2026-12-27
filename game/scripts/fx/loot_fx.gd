@@ -27,7 +27,7 @@ func start() -> void:
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.use_colors = true
-		mm.mesh = Models.mesh("MDL_035:" + part)
+		mm.mesh = Models.lit("MDL_035:" + part)
 		mm.instance_count = 32
 		mm.visible_instance_count = 0
 		var node := MultiMeshInstance3D.new()

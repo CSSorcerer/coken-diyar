@@ -54,13 +54,14 @@ func _events(at: Vector3) -> void:
 	var swarm: RefCounted = main.swarm_view.swarm
 	for k in 12:
 		swarm.hit(swarm.count() - 1, 1e9)
+	main.numbers.numbers.clear() # Hasar yazısı sayı başına iki çizimdir; arayüzün işi, burada sayılmaz.
 	var stage: Node3D = main.get_node("Olaylar")
 	stage.parts["skill_fx"]._landed(at, 4.0, "patlama")
 	stage.parts["skill_fx"]._landed(at + Vector3(2, 0, -2), 2.5, "koli")
 	main.hero.leveled.emit()
 	main.player.dashed.emit()
 	main.ground_loot.clear()
-	for entry: Dictionary in [{"tur": "altin", "miktar": 20}, {"tur": "iksir", "cins": "can"}, {"tur": "iksir", "cins": "mana"}, {"tur": "tomar"}, {"tur": "donus"}, {"tur": "esya", "esya": main.loot.make_item("benzersiz")}]:
+	for entry: Dictionary in [{"tur": "altin", "miktar": 20}, {"tur": "iksir", "cins": "can"}, {"tur": "tomar"}, {"tur": "esya", "esya": main.loot.make_item("benzersiz")}]:
 		main.ground_loot.drop(entry, at + Vector3(3, 0, -3))
 	for k in 5: # Atılma hayali.
 		stage.parts["dash_fx"]._stamp()

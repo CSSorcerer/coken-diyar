@@ -9,3 +9,4 @@
 | assets/icon | tools/blender/simge.py (Claude yazdı) | 2026-12-27 | proje sahibinin |
 | MDL_025..029 ve dokuları | Blender 5.3 betiği (Claude yazdı) | 2026-12-27 | proje sahibinin |
 | MDL_030 ve dokuları (zindan) | Blender 5.3 betiği (Claude yazdı) | 2026-12-27 | proje sahibinin |
+| MDL_031, kasaba_renk ve kasaba_kabartma dokuları | Blender 5.3 betiği (Claude yazdı) | 2026-12-27 | proje sahibinin |

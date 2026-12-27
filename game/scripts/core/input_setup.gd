@@ -19,6 +19,8 @@ static func ensure() -> void:
 	_action("skills", [_key(KEY_K)])
 	_action("skill_1", [_key(KEY_1), _button(JOY_BUTTON_B)])
 	_action("skill_2", [_key(KEY_2), _button(JOY_BUTTON_Y)])
+	_action("potion_hp", [_key(KEY_Q), _button(JOY_BUTTON_LEFT_SHOULDER)])
+	_action("potion_mp", [_key(KEY_E), _button(JOY_BUTTON_RIGHT_SHOULDER)])
 	_action("dash", [_key(KEY_SPACE), _button(JOY_BUTTON_A)])
 
 static func _action(name: String, events: Array) -> void:

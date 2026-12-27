@@ -23,6 +23,8 @@
  "dusman_hasar_dakika": 0.04,
  "en_cok_dusman": 150,
  "dokunulmazlik_sn": 0.5,
+ "olum_altin_kaybi": 0.2,
+ "iksir": {"kemer": 4, "can": 0.4, "mana": 0.4, "sans": 0.06, "baslangic": 2},
  "dusme_can_orani": 0.2,
  "dusme_dokunulmazlik_sn": 1.5,
  "karo": {

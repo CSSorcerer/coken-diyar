@@ -11,6 +11,14 @@ const BUTTON_MARGIN := Vector2(150.0, 140.0)
 const MOVES := ["move_left", "move_right", "move_up", "move_down"]
 
 var player: Node3D
+var inventory: RefCounted
+const POTIONS := ["potion_hp", "potion_mp"]
+const POTION_RADIUS := 40.0
+var _potion_fingers := [-1, -1]
+
+## Kürelerin üstünde.
+func potion_center(k: int) -> Vector2:
+	return Vector2(size.x * 0.5 + (-130.0 if k == 0 else 130.0), size.y - 170.0)
 var book: RefCounted
 var _skill_fingers := [-1, -1]
 var _stick_finger := -1
@@ -38,6 +46,11 @@ func _input(event: InputEvent) -> void:
 		_drag(event.position)
 
 func _press(finger: int, pos: Vector2) -> void:
+	for k in 2:
+		if pos.distance_to(potion_center(k)) <= POTION_RADIUS * 1.2:
+			_potion_fingers[k] = finger
+			Input.action_press(POTIONS[k])
+			return
 	for slot in 2:
 		if book and book.slots[slot] != "" and pos.distance_to(button_center() + SKILL_OFFSETS[slot]) <= SKILL_RADIUS * 1.1:
 			_skill_fingers[slot] = finger
@@ -80,6 +93,10 @@ func _release(finger: int) -> void:
 	if finger == _attack_finger:
 		_attack_finger = -1
 		Input.action_release("attack")
+	for k in 2:
+		if finger == _potion_fingers[k]:
+			_potion_fingers[k] = -1
+			Input.action_release(POTIONS[k])
 	for slot in 2:
 		if finger == _skill_fingers[slot]:
 			_skill_fingers[slot] = -1
@@ -93,6 +110,8 @@ func _notification(what: int) -> void:
 		_release(_attack_finger)
 		_release(_skill_fingers[0])
 		_release(_skill_fingers[1])
+		_release(_potion_fingers[0])
+		_release(_potion_fingers[1])
 
 func _process(_delta: float) -> void:
 	queue_redraw()
@@ -127,3 +146,11 @@ func _draw() -> void:
 			draw_arc(at, SKILL_RADIUS, -PI / 2, -PI / 2 + TAU * (1.0 - left / float(book.skills[id]["bekleme"])), 40, Color(1, 0.8, 0.5, 0.9), 6.0)
 		var label := tr(id + "_NAME").get_slice(" ", 0)
 		draw_string(ThemeDB.fallback_font, at + Vector2(-SKILL_RADIUS, 7), label, HORIZONTAL_ALIGNMENT_CENTER, SKILL_RADIUS * 2, 20)
+	for k in 2:
+		if inventory == null:
+			break
+		var kind := "can" if k == 0 else "mana"
+		var held: int = inventory.potions(kind)
+		var tint := Color(0.8, 0.2, 0.25) if k == 0 else Color(0.25, 0.4, 0.9)
+		draw_circle(potion_center(k), POTION_RADIUS, Color(tint, 0.75 if held > 0 else 0.2))
+		draw_string(ThemeDB.fallback_font, potion_center(k) + Vector2(-POTION_RADIUS, 9), "x%d" % held, HORIZONTAL_ALIGNMENT_CENTER, POTION_RADIUS * 2, 24)

@@ -1,0 +1,4 @@
+{"save_version":1,"game_version":"0.0.15","kahraman":{"sinif":"CHR_001","seviye":4,"tecrube":3,"puan":10,"yetenek_puani":2,
+"nitelik":{"guc":0,"ceviklik":3,"canlilik":2,"enerji":0},"yetenekler":{"SKL_019":1,"SKL_999":2},"yuvalar":["SKL_019","SKL_999"],
+"canta":[{"esya":{"item":"ITM_007","nadirlik":"buyulu","ekler":[["AFX_005",0.1]],"tanimli":true},"x":0,"y":0},{"esya":{"item":"ITM_999","nadirlik":"siradan","ekler":[],"tanimli":true},"x":1,"y":0}],
+"kusanilan":{},"altin":120,"tomar":1,"kemer":["can","mana"]}}

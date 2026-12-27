@@ -13,6 +13,8 @@ var bag: Array[Dictionary] = [] ## {"esya": örnek, "x": int, "y": int}
 var equipped := {} ## yuva -> örnek
 var gold := 0
 var scrolls := 0
+var belt: Array[String] = [] ## "can" / "mana"
+var belt_size := 4
 
 func size_of(item: Dictionary) -> Vector2i:
 	var s: Array = items[item["item"]]["boyut"]
@@ -96,3 +98,27 @@ func totals() -> Dictionary:
 		for stat: String in one:
 			out[stat] = float(out.get(stat, 0.0)) + one[stat]
 	return out
+
+func add_potion(kind: String) -> bool:
+	if belt.size() >= belt_size:
+		return false
+	belt.append(kind)
+	changed.emit()
+	return true
+
+func potions(kind: String) -> int:
+	return belt.count(kind)
+
+## `ratio`: azaminin ne kadarını doldurur. Doluysa iksir harcanmaz.
+func drink(kind: String, vitals: RefCounted, ratio: float) -> bool:
+	var at := belt.find(kind)
+	var full: bool = vitals.hp >= vitals.max_hp if kind == "can" else vitals.mana >= vitals.max_mana
+	if at < 0 or full or vitals.hp <= 0.0:
+		return false
+	belt.remove_at(at)
+	if kind == "can":
+		vitals.heal(vitals.max_hp * ratio)
+	else:
+		vitals.mana = minf(vitals.mana + vitals.max_mana * ratio, vitals.max_mana)
+	changed.emit()
+	return true

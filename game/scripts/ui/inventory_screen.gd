@@ -38,6 +38,7 @@ func toggle() -> void:
 		_panel.queue_free()
 		_panel = null
 		get_tree().paused = false
+		get_tree().call_group("kayit", "save_game")
 	elif not get_tree().paused:
 		get_tree().paused = true
 		_selected = {}

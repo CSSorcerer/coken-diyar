@@ -113,5 +113,70 @@
   "dakika": 5,
   "boss": 60,
   "oldurme_100": 4
+ },
+ "yikim": {
+  "sinir": {
+   "ucan": [150, 400, 800],
+   "yatan": [110, 220, 420],
+   "iz": [36, 70, 130],
+   "toz": [40, 90, 160],
+   "leke": [24, 40, 64]
+  },
+  "dokunulmazlik_sn": 0.6,
+  "iri": {
+   "uyari_sn": 1.0,
+   "dusme_sn": 0.5,
+   "hasar": 20,
+   "yaricap": 1.35,
+   "en_cok": 6,
+   "catlat_sans": 0.5,
+   "koruma": 2.8
+  },
+  "tuzak": {
+   "yaricap": 2.6,
+   "catlak_en_cok": 4,
+   "tas_sans": 0.4,
+   "tas_en_cok": 3,
+   "tas_uzaklik": [1.4, 4.0]
+  },
+  "sutun": {
+   "uyari_sn": 0.9,
+   "hasar": 26,
+   "genislik": 0.95,
+   "boy": 3.2
+  },
+  "boss": {
+   "darbe_tas_sans": 0.3,
+   "evre2_fener": 4,
+   "evre2_sutun": 6,
+   "evre2_ara": 0.35,
+   "evre3_yagmur_sn": 9.0,
+   "evre3_ara": 0.75,
+   "evre3_sonra_ara": 3.5,
+   "evre3_uzaklik": [1.5, 6.0]
+  },
+  "can": {
+   "sutun": 100,
+   "sutun_kirik": 80,
+   "melek": 100,
+   "agac": 120,
+   "lahit": 80,
+   "duvar": 140,
+   "mezar": 22,
+   "vazo": 8,
+   "mumlar": 6,
+   "fener": 40
+  },
+  "guc": {
+   "boss": 60,
+   "toslayan": 55,
+   "tuzak": 18,
+   "iri": 50,
+   "sutun": 70,
+   "karo": 12,
+   "mermi": 8,
+   "patlama": 30,
+   "koli": 26
+  }
  }
 }

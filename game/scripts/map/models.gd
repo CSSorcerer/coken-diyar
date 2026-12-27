@@ -3,7 +3,7 @@ extends RefCounted
 
 const Paint := preload("res://game/shaders/boya.gdshader")
 const KitPaint := preload("res://game/shaders/boya_takim.gdshader")
-const KITS := ["mezarlik", "zindan", "kasaba"] ## Yer ve süs takımları.
+const KITS := ["mezarlik", "zindan", "kasaba", "kirik_mezarlik", "kirik_zindan"] ## Yer ve süs takımları.
 const SETS := {"MDL_024": "mezarlik", "MDL_025": "kurye", "MDL_026": "tumsek", "MDL_027": "gozcu", "MDL_028": "toslayan", "MDL_029": "bekci",
 	"MDL_030": "zindan", "MDL_031": "kasaba", "MDL_032": "satici", "MDL_033": "sifaci", "MDL_034": "bilge", "MDL_035": "esya", "MDL_036": "tuzak", "MDL_037": "kirik_mezarlik", "MDL_038": "kirik_zindan"} ## Boyanmış modellerin atlası.
 

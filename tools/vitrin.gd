@@ -1,7 +1,9 @@
 extends SceneTree
-## Modellerin oyun içi resmini çeker: `tools/vitrin.sh <harita> <sahne> <resim> [kareler]`. Harita `kasaba` olabilir. Sahne: sira | dovus | olum | boss | kurye:<klip>:<0-1> | gez:<x>:<z> (oyun kamerası; `gez:yol:0.5` giriş-çıkış yolunun ortası) | ganimet | tuzak:<TRP kimliği>. Birden çok kare virgülle: resim_1.png ...
+## Modellerin oyun içi resmini çeker: `tools/vitrin.sh <harita> <sahne> <resim> [kareler]`. Harita `kasaba` olabilir. Sahne: sira | dovus | olum | boss | kurye:<klip>:<0-1> | gez:<x>:<z> (oyun kamerası; `gez:yol:0.5` giriş-çıkış yolunun ortası) | ganimet | tuzak:<TRP kimliği> | yikim:<sutun|melek|agac|tavan|fener|tuzak|karo|boss|boss3> (vitrin_yikim.gd). Birden çok kare virgülle: resim_1.png ...
 
 const LINE := {"ENM_001": Vector3(-2.6, 0, 0.6), "ENM_002": Vector3(1.9, 0, -1.7), "ENM_003": Vector3(3.0, 0, 0.9)}
+
+const Wreck := preload("res://tools/vitrin_yikim.gd")
 
 var main: Node
 var n := 0
@@ -53,6 +55,8 @@ func _process(_delta: float) -> bool:
 			(layer as CanvasLayer).visible = false
 		if args[1].begins_with("gez:"):
 			main.town._place(_spot(args[1]))
+		if args[1].begins_with("yikim:"):
+			Wreck.start(main, args[1].get_slice(":", 1))
 		if args[1] == "ganimet":
 			_drop_all(hero.position)
 		if args[1].begins_with("tuzak:"):
@@ -71,6 +75,8 @@ func _process(_delta: float) -> bool:
 		return false
 	hero.health.invulnerable = 0.0
 	hero.visible = true
+	if args[1].begins_with("yikim:"):
+		Wreck.step(main, args[1].get_slice(":", 1), n)
 	if args[1] == "olum" and n == 30:
 		swarm.damage_area(hero.position, 30.0, 99999.0)
 	if args[1] == "sira":
@@ -86,7 +92,7 @@ func _process(_delta: float) -> bool:
 		rig.anim.play(args[1].get_slice(":", 1), 0.0)
 		rig.anim.seek(rig.anim.current_animation_length * float(args[1].get_slice(":", 2)), true)
 	var cam: Camera3D = main.camera
-	if not args[1] in ["dovus", "olum"] and not args[1].begins_with("gez"):
+	if not args[1] in ["dovus", "olum"] and not args[1].begins_with("gez") and not args[1].begins_with("yikim"):
 		var back := 7.4 if args[1] == "boss" else (4.4 if args[1].begins_with("kurye") else 6.6)
 		cam.set_process(false)
 		cam.global_position = hero.position + Vector3(0, 0.62, 0.78).normalized() * back + Vector3(0, 0.7, -0.6)

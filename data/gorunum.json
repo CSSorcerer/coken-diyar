@@ -1,6 +1,10 @@
 {
  "mezarlik_yolu": {
   "takim": "MDL_024",
+  "yikim": {
+   "takim": "MDL_037",
+   "toz": "8292b0"
+  },
   "duzen": "mezarlik",
   "gok": {
    "alt": "152238",
@@ -97,6 +101,10 @@
  },
  "mezarlik": {
   "takim": "MDL_024",
+  "yikim": {
+   "takim": "MDL_037",
+   "toz": "868aa8"
+  },
   "duzen": "mezarlik",
   "gok": {
    "alt": "171a30",
@@ -193,6 +201,10 @@
  },
  "arena": {
   "takim": "MDL_024",
+  "yikim": {
+   "takim": "MDL_037",
+   "toz": "8c7f9c"
+  },
   "duzen": "arena",
   "gok": {
    "alt": "120c1e",
@@ -289,6 +301,10 @@
  },
  "zindan": {
   "takim": "MDL_030",
+  "yikim": {
+   "takim": "MDL_038",
+   "toz": "7e9a96"
+  },
   "duzen": "zindan",
   "gok": {
    "alt": "050d10",

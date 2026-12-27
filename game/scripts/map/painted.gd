@@ -13,7 +13,8 @@ var room: Node3D
 var look := "" ## Görünümün adı.
 var theme: Dictionary
 var layers := Layers.new()
-var lanterns: Array[Dictionary] = [] ## {"yer": alev, "acik": bool, "hucre": karo}
+var lanterns: Array[Dictionary] = [] ## {"yer": alev, "acik": bool, "hucre": karo, "guc": titreme çarpanı}
+var props := {} ## Hücre -> süs kayıtları (yıkım: wreck/breakables.gd).
 var rng := RandomNumberGenerator.new()
 var _air := Air.new()
 var _lamp_at := {} ## Hücre -> o karodaki fenerler.
@@ -51,7 +52,7 @@ func draw(i: int, pos: Vector3, shown: bool, heat: float) -> void:
 	var at := cell(i)
 	layers.follow(at, pos, shown, heat)
 	for lamp: Dictionary in _lamp_at.get(at, []):
-		lamp["acik"] = shown
+		lamp["acik"] = shown and not lamp.has("sonuk")
 		lamp["yer"] = pos + lamp["kayma"]
 
 ## Sis içinde dev kuleler: kamerayla birlikte ağır ağır kayar, hep ufukta kalır.
@@ -88,20 +89,23 @@ func furnish(list: Array) -> void:
 			basis = basis * Basis(Vector3.BACK, deg_to_rad(entry[6]))
 		basis = basis.scaled(Vector3.ONE * size)
 		var place := layers.cell_of(at)
+		var prop := {"tur": part.get_slice(":", part.get_slice_count(":") - 1), "at": at, "durus": basis, "hucre": place}
 		if part != "isik":
-			layers.add(part, at, basis, Color.WHITE, place)
-		if part == "fener" or part.ends_with(":fener"):
-			_light(at + basis * FLAME, 3.4 * size, place)
+			prop["parca"] = layers.add(part, at, basis, Color.WHITE, place)
+			props[place] = props.get(place, []) + [prop]
+		if prop["tur"] == "fener":
+			prop.merge(_light(at + basis * FLAME, 3.4 * size, place))
 		elif part == "isik":
 			_light(at, 2.6 * size, place)
 		elif part == "mumlar":
-			layers.add("hale", at + basis * CANDLE, Basis.from_scale(Vector3.ONE * 1.5 * size), Color.WHITE, place)
+			prop["hale"] = layers.add("hale", at + basis * CANDLE, Basis.from_scale(Vector3.ONE * 1.5 * size), Color.WHITE, place)
 
-func _light(flame: Vector3, halo: float, place: Vector2i) -> void:
-	layers.add("hale", flame, Basis.from_scale(Vector3.ONE * halo), Color.WHITE, place)
-	var lamp := {"yer": flame, "kayma": flame - layers.center(place), "acik": true, "hucre": place}
+func _light(flame: Vector3, halo: float, place: Vector2i) -> Dictionary:
+	var glow := layers.add("hale", flame, Basis.from_scale(Vector3.ONE * halo), Color.WHITE, place)
+	var lamp := {"yer": flame, "kayma": flame - layers.center(place), "acik": true, "hucre": place, "guc": 1.0}
 	lanterns.append(lamp)
 	_lamp_at[place] = _lamp_at.get(place, []) + [lamp]
+	return {"hale": glow, "lamba": lamp}
 
 func _process(_delta: float) -> void:
 	var camera := get_viewport().get_camera_3d()

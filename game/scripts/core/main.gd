@@ -1,10 +1,10 @@
 extends Node3D
-## Deneme sahnesi: tek çöken oda, oyuncu, takip kamerası, dokunmatik.
+## Deneme sahnesi: 3x3 odalık harita, oyuncu, takip kamerası, dokunmatik.
 
 const InputSetup := preload("res://game/scripts/core/input_setup.gd")
 const Hero := preload("res://game/scripts/core/hero.gd")
 const Feedback := preload("res://game/scripts/fx/feedback.gd")
-const TEST_ROOM := "ROM_001" ## T-R05'te büyük harita gelecek.
+const MapBuilder := preload("res://game/scripts/map/map_builder.gd")
 
 @onready var room: MultiMeshInstance3D = $Zemin
 @onready var player: Node3D = $Oyuncu
@@ -16,13 +16,20 @@ const TEST_ROOM := "ROM_001" ## T-R05'te büyük harita gelecek.
 @onready var numbers: Control = $Ui/Sayilar
 
 var hero := Hero.new()
+var map_seed := 0
 
 func _ready() -> void:
 	InputSetup.ensure()
 	var denge: Dictionary = Db.read_json("res://data/denge.json")
 	var karo: Dictionary = denge["karo"]
 	var map: Dictionary = Db.get_data("MAP_001")
-	var half: float = room.build(Db.get_data(TEST_ROOM)["izgara"], karo, map["cokme_aralik"], randi())
+	map_seed = randi() % 1000000
+	var rooms := {}
+	for id: String in map["odalar"]:
+		rooms[id] = Db.get_data(id)["izgara"]
+	var rows: Array = MapBuilder.build(map, rooms, map_seed)
+	var collapse_every: float = map["cokme_aralik"] if map["coken"] else 0.0
+	var half: float = room.build(rows, karo, collapse_every, map_seed + 1)
 	player.setup(Db.get_data("CHR_001"), half - 0.4)
 	player.is_blocked = room.is_blocked
 	room.target = player
@@ -49,7 +56,7 @@ func _ready() -> void:
 	camera.follow(player)
 	touch.player = player
 	var v := FileAccess.get_file_as_string("res://version.txt").strip_edges()
-	$Ui/Label.text = "%s\nv%s · %d kimlik" % [tr("MAP_001_NAME"), v, Db.count()]
+	$Ui/Label.text = "%s\nv%s · #%06d" % [tr("MAP_001_NAME"), v, map_seed]
 	print("HAZIR v%s icerik=%d" % [v, Db.count()])
 
 func _setup_hero(denge: Dictionary) -> void:

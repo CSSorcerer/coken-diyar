@@ -27,15 +27,16 @@
   "MUS_002",
   "MUS_003"
  ],
+ "coken": true,
  "cokme_aralik": 8,
  "obek": {
-  "sayi": 7,
+  "sayi": 24,
   "boyut": [
    3,
    8
   ],
   "sampiyon_sans": 0.3,
-  "en_az_uzaklik": 8
+  "en_az_uzaklik": 11
  },
  "merkez_oda": "ROM_008"
 }

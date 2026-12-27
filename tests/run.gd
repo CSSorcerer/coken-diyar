@@ -312,3 +312,27 @@ func test_nitelik_gucu_degistirir() -> void:
 	check(is_equal_approx(h.health.max_mana, 52.5), "enerji")
 	h.health.damage(8.0, 0.0)
 	check(is_equal_approx(h.health.hp, 98.0), "savunma: %f" % h.health.hp)
+
+func test_harita_tek_parca_ve_tekrarlanir() -> void:
+	var db := _db()
+	var builder: GDScript = load("res://game/scripts/map/map_builder.gd")
+	var map: Dictionary = db.get_data("MAP_001")
+	var rooms := {}
+	for id: String in map["odalar"]:
+		rooms[id] = db.get_data(id)["izgara"]
+	var cfg := _karo_cfg()
+	var broken := 0
+	var different := {}
+	for seed_value in 200:
+		var rows: Array = builder.build(map, rooms, seed_value)
+		var g := TileGrid.new()
+		g.setup(rows, cfg, 1)
+		if rows.size() != 36 or not g.is_connected_without([]):
+			broken += 1
+		different[str(rows)] = true
+	check(broken == 0, "%d tohumda harita kopuk" % broken)
+	check(different.size() > 190, "haritalar çeşitli değil: %d" % different.size())
+	check(str(builder.build(map, rooms, 5)) == str(builder.build(map, rooms, 5)), "aynı tohum aynı harita olmalı")
+	var turned: Array = builder.transform(["ab", "cd"], 1, false)
+	check(turned == ["ca", "db"], "döndürme: %s" % str(turned))
+	db.free()

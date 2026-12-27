@@ -2,7 +2,8 @@ extends RefCounted
 ## Blender modellerine kimlikle erişim (MDL_xxx).
 
 const Paint := preload("res://game/shaders/boya.gdshader")
-const SETS := {"MDL_024": "mezarlik", "MDL_025": "kurye", "MDL_026": "tumsek", "MDL_027": "gozcu", "MDL_028": "toslayan", "MDL_029": "bekci"} ## Boyanmış modellerin atlası.
+const SETS := {"MDL_024": "mezarlik", "MDL_025": "kurye", "MDL_026": "tumsek", "MDL_027": "gozcu", "MDL_028": "toslayan", "MDL_029": "bekci",
+	"MDL_030": "zindan", "MDL_031": "kasaba", "MDL_032": "satici", "MDL_033": "sifaci", "MDL_034": "bilge", "MDL_035": "esya", "MDL_036": "tuzak"} ## Boyanmış modellerin atlası.
 
 static var _meshes := {}
 static var _paints := {}
@@ -45,8 +46,8 @@ static func paint(atlas: String) -> ShaderMaterial:
 		mat.shader = Paint
 		mat.set_shader_parameter("renk", load("res://assets/textures/%s_renk.jpg" % atlas))
 		mat.set_shader_parameter("kabartma", load("res://assets/textures/%s_kabartma.png" % atlas))
-		mat.set_shader_parameter("kenar", 0.12 if atlas == "mezarlik" else 0.32)
+		mat.set_shader_parameter("kenar", 0.12 if atlas in ["mezarlik", "zindan", "kasaba"] else 0.32)
 		# Kurye hep kendi fenerinin altında: boyası patlamasın.
-		mat.set_shader_parameter("parlak", {"mezarlik": 1.35, "kurye": 0.62}.get(atlas, 1.1))
+		mat.set_shader_parameter("parlak", {"mezarlik": 1.35, "zindan": 1.35, "kasaba": 1.35, "kurye": 0.62}.get(atlas, 1.1))
 		_paints[atlas] = mat
 	return _paints[atlas]

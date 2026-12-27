@@ -1,4 +1,13 @@
 # 15 Detay ve yıkım (kullanıcı kararı, 2026-12-27: "oyun detay manyağı olacak")
+## Ana kural: aşırı detay, her şeyin bir anlamı var (kullanıcı kararı, 2026-12-27)
+Oyuna eklenen her olay, eşya, canavar, yapı, ses ve yazı aşırı detaylı olur. Ölçü Red Dead Redemption 2'nin detay özenidir; içeriği, karakteri ve dünyası kopyalanmaz. İstisna yoktur; "sonra detaylandırırız" diye sade bir şey eklenmez.
+**Her detayın bir anlamı olur.** Yeni bir şey eklemeden önce dört soru cevaplanır ve cevap kartın raporuna yazılır:
+1. **Neden burada?** Kim bıraktı, ne oldu? (Kırık kürek mezarcının yarım kalan işidir.)
+2. **Neye tepki verir?** Oyuncu, canavar, ışık, rüzgâr ve çökme ona dokununca ne değişir?
+3. **Ne iz bırakır?** Olaydan sonra dünya önceki gibi durmaz.
+4. **Zamanla ne olur?** Boştayken de yaşar: titrer, söner, sallanır, ses çıkarır.
+Cevabı olmayan süs eklenmez. Aynı şeyin yan yana iki kopyası aynı görünmez ve aynı davranmaz.
+
 **Kural: hiçbir olay tek parça geçmez.** Her olay beş katmanla yapılır; biri eksikse kart bitmiş sayılmaz.
 | Katman | Örnek: dikenli plaka |
 |---|---|

@@ -10,7 +10,7 @@ kirik._soft.clear(); random.seed(81); noise.seed_set(81)
 def koy(o, *a, **k): return [koy(x, *a, **k) for x in o] if isinstance(o, (list, tuple)) else put(o, *a, **k)
 kirik.put = koy; kirik._ns["OYMA"] = OYMA # Sahne sıfırlandı: oyma resmi yenisidir
 
-FRESH = paint("taze_buz", "2c6a8e", "62a6c2", "b0dae6", scale=1.6, bump=.5, edge=.9) # Yeni kırılmış ağız: soluk, parlak
+FRESH = paint("taze_buz", "1e557a", "4688a8", "88bccf", scale=1.6, bump=.5, edge=.9) # Yeni kırılmış ağız: soluk, parlak
 CHALK = paint("taze_kaya", "39404e", "6e7888", "a8b2bc", scale=2.4, bump=.7, edge=.75)
 HEART = paint("taze_agac", "4c3a28", "93734e", "ccaa78", scale=2.2, stroke=(2.2, 2.2, .35), bump=.8, edge=.5) # Kütüğün içi hâlâ kuru
 GLASS = paint("cam", "4a5a50", "a0a890", "f0ecc8", scale=2.0, bump=.1, edge=.9)
@@ -29,11 +29,11 @@ def kir(o, *cuts, mat=None, jag=.02): [kes(o, p, n, mat or FRESH, jag, 10, sade=
 kar = lambda x, y, rx, ry, h: toz(x, y, rx, ry, h, DUST, 13)
 
 # ================= Uçan ufaklar: 0-2 buz, 3 sarkıt ucu, 4 kaya, 5 demir, 6 kıymık, 7 kar topağı
-dus("parca_0", kir(put(block((.5, .5, .4), ICE, .01, 0, 0), (0, 0, 0)), ((.13, 0, 0), (1, .3, .3)), ((-.12, 0, 0), (-1, .5, -.2)), ((0, .11, 0), (.2, 1, .3)), ((0, -.1, 0), (-.3, -1, .2)), ((0, 0, -.08), (.2, .1, -1)))); merkez("parca_0")
-dus("parca_1", kir(put(block((.6, .5, .3), FROZE, .008, 0, 0), (0, 0, 0)), ((.17, 0, 0), (1, .8, .1)), ((-.15, 0, 0), (-1, .6, 0)), ((0, -.09, 0), (.2, -1, 0)), ((0, 0, .025), (.1, .1, 1)), ((0, 0, -.03), (0, .2, -1)))); merkez("parca_1")
+dus("parca_0", kir(put(block((.5, .5, .4), ICE, .01, 0, 0), (0, 0, 0)), ((.13, 0, 0), (1, .3, .3)), ((-.12, 0, 0), (-1, .5, -.2)), ((0, .11, 0), (.2, 1, .3)), ((0, -.1, 0), (-.3, -1, .2)), ((0, 0, -.08), (.2, .1, -1)))); put(merkez("parca_0"), scale=.68)
+dus("parca_1", kir(put(block((.6, .5, .3), FROZE, .008, 0, 0), (0, 0, 0)), ((.17, 0, 0), (1, .8, .1)), ((-.15, 0, 0), (-1, .6, 0)), ((0, -.09, 0), (.2, -1, 0)), ((0, 0, .025), (.1, .1, 1)), ((0, 0, -.03), (0, .2, -1)))); put(merkez("parca_1"), scale=.68)
 dus("parca_2", crystal((0, 0, -.15), (0, 0, 1), .33, .07, FROZE, 6), crystal((.03, .02, -.12), (.5, .3, 1), .2, .045, ICE, 5)); merkez("parca_2")
 dus("parca_3", kir(icicle((0, 0, .18), .38, .075, FROZE), ((0, 0, .14), (.3, .1, 1)))); koy(merkez("parca_3"), rot=(0, 1.2, 0))
-dus("parca_4", kir(put(block((.5, .5, .4), ROCK, .015, 0, 0), (0, 0, 0)), ((.11, 0, 0), (1, .2, .4)), ((-.13, 0, 0), (-1, .4, -.3)), ((0, .1, 0), (-.2, 1, .2)), ((0, -.12, 0), (.3, -1, -.3)), ((0, 0, -.09), (0, .2, -1)), mat=CHALK)); merkez("parca_4")
+dus("parca_4", kir(put(block((.5, .5, .4), ROCK, .015, 0, 0), (0, 0, 0)), ((.11, 0, 0), (1, .2, .4)), ((-.13, 0, 0), (-1, .4, -.3)), ((0, .1, 0), (-.2, 1, .2)), ((0, -.12, 0), (.3, -1, -.3)), ((0, 0, -.09), (0, .2, -1)), mat=CHALK)); put(merkez("parca_4"), scale=.68)
 dus("parca_5", link((0, 0, 0), (1, 0, 0), (0, 1, 0), .2, .13, .02, RUST, 7), link((.14, 0, 0), (1, .2, 0), (0, 0, 1), .2, .13, .02, RUST, 7), tube([(V((-.07, 0, 0)), .02), (V((-.17, .03, .02)), .017), (V((-.21, .07, .03)), .008)], RUST, 5)); merkez("parca_5")
 w = kir(put(block((.36, .09, .08), TX, .004, 0, 0), (0, 0, 0)), ((0, 0, .015), (.1, .15, 1)), ((.13, 0, 0), (1, .1, .1)), mat=HEART); dus("parca_6", w, kiymik((.12, 0, -.01), (1, .1, .15), .05, 5), rivet((-.12, -.047, -.01), .014)); merkez("parca_6")
 dus("parca_7", put(orb(.1, SNOW, 1, .03, 9, (1.15, 1, .75))), put(orb(.055, SNOW, 1, .015, 9), (.09, .05, -.03)), pebble((-.06, -.05, -.05), .035, ICE)); merkez("parca_7")

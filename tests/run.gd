@@ -68,3 +68,70 @@ func test_zemin_disina_cikilmaz() -> void:
 	p.step(5.0, Vector2.LEFT, false)
 	check(p.position.x == -2.0, "zemin dışına çıkıldı")
 	p.free()
+
+const TileGrid := preload("res://game/scripts/map/tile_grid.gd")
+
+func _karo_cfg() -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string("res://data/denge.json"))["karo"]
+
+func _solid(g: RefCounted) -> Array[int]:
+	var out: Array[int] = []
+	for i in g.state.size():
+		if g.state[i] == TileGrid.SAGLAM:
+			out.append(i)
+	return out
+
+func test_cokmede_zemin_tek_parca() -> void:
+	var db := _db()
+	var cfg := _karo_cfg()
+	var rooms: Array = db.get_data("MAP_001")["odalar"]
+	var collapses := 0
+	var steps := 0
+	var broken := 0
+	var over := 0
+	var no_warning := 0
+	while collapses < 1000 and steps < 100000:
+		var g := TileGrid.new()
+		g.setup(db.get_data(rooms[steps / 500 % rooms.size()])["izgara"], cfg, steps + 1)
+		for n in 500:
+			steps += 1
+			var solid := _solid(g)
+			if g.rng.randf() < 0.3 and not g.try_collapse(solid[g.rng.randi() % solid.size()]).is_empty():
+				collapses += 1
+			var before: PackedByteArray = g.state.duplicate()
+			g.tick(g.rng.randf_range(0.02, 1.0))
+			for i in g.state.size():
+				if before[i] == TileGrid.SAGLAM and g.state[i] != TileGrid.SAGLAM:
+					no_warning += 1
+			if not g.is_connected_without([]):
+				broken += 1
+			if g.active.size() > int(g.floor_count * cfg["en_cok_yok_orani"]):
+				over += 1
+	check(collapses >= 1000, "yeterince çökme olmadı: %d" % collapses)
+	check(broken == 0, "zemin %d kez parçalandı" % broken)
+	check(over == 0, "oran sınırı %d kez aşıldı" % over)
+	check(no_warning == 0, "uyarısız çökme: %d" % no_warning)
+	db.free()
+
+func test_karo_uyarir_duser_geri_gelir() -> void:
+	var db := _db()
+	var cfg := _karo_cfg()
+	var g := TileGrid.new()
+	g.setup(db.get_data("ROM_001")["izgara"], cfg, 7)
+	var group: Array[int] = g.try_collapse(70)
+	check(group.size() >= cfg["grup"][0] and group.size() <= cfg["grup"][1], "grup boyu: %d" % group.size())
+	for expected: int in [TileGrid.UYARI, TileGrid.DUSUYOR, TileGrid.YOK, TileGrid.INIYOR]:
+		check(g.state[group[0]] == expected, "beklenen durum %d, gelen %d" % [expected, g.state[group[0]]])
+		g.tick(g.time_left[group[0]] + 0.001)
+	for n in 100:
+		g.tick(1.0)
+	check(g.active.is_empty() and _solid(g).size() == g.floor_count, "karolar geri gelmedi")
+	db.free()
+
+func test_sutun_engeller() -> void:
+	var p := _player()
+	p.is_blocked = func(pos: Vector3) -> bool: return pos.x > 1.0
+	for i in 60:
+		p.step(1.0 / 60.0, Vector2.RIGHT, false)
+	check(p.position.x <= 1.0, "sütunun içinden geçildi")
+	p.free()

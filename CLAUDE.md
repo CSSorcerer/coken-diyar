@@ -10,7 +10,7 @@ Kullanıcı Türkçe konuşur, yazılımcı değildir, telefondan çalışır. K
 3. `bash tools/setup.sh` ile Godot'yu kur (saniyeler sürer).
 4. Yap. Her çalışan adımda commit: `T-D04: kısa açıklama`.
 5. Doğrula: `python3 tools/validate_ids.py` · `godot --headless --import 2>&1 | tail -5` · `godot --headless --script tests/run.gd | tail -15`. Hata varken "bitti" deme. Çalıştırmadığın şeyi çalıştırdım deme.
-6. `docs/DURUM.md` güncelle (en çok 25 satır), `docs/DEGISIKLIKLER.md`ye bir satır, push. Ana dala birleşmeden web sürümü güncellenmez; birleştirmek için kullanıcının onayını al.
+6. `docs/DURUM.md` güncelle (en çok 25 satır), `docs/DEGISIKLIKLER.md`ye bir satır, push, pull request aç; derleme yeşilse ana dala kendin birleştir (kullanıcı kalıcı onay verdi, sorma).
 7. En çok 6 satır rapor: ne yapıldı, telefonda ne denenecek, sıradaki kart, önerilen model.
 
 ## Kimlik kuralları (ASLA bozma) — ayrıntı `docs/gdd/12_kimlikler.md`

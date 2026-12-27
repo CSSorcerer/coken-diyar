@@ -15,7 +15,11 @@ jobs:
       - run: python3 tools/validate_ids.py
       - run: bash tools/setup.sh
       - run: godot --headless --import 2>&1 | tail -20
-      - run: godot --headless --script tests/run.gd
+      - name: Testler (betik hatası da kırar)
+        shell: bash
+        run: |
+          godot --headless --script tests/run.gd 2>&1 | tee test.log
+          ! grep -q "SCRIPT ERROR" test.log
       - uses: actions/cache@v4
         with:
           path: ~/.local/share/godot/export_templates

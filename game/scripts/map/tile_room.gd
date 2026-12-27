@@ -1,6 +1,9 @@
 extends MultiMeshInstance3D
 ## Bir odanın karoları: çizim (MultiMesh), çökme zamanlaması, dünya <-> karo.
 
+signal warned
+signal fell
+
 const TileGrid := preload("res://game/scripts/map/tile_grid.gd")
 const WARN_COLOR := Color(1.0, 0.55, 0.15)
 const FALL_DEPTH := 7.0
@@ -85,11 +88,20 @@ func spawn_point(rng: RandomNumberGenerator, from: Vector3, min_distance: float)
 
 func _process(delta: float) -> void:
 	elapsed += delta
+	var warning: Array[int] = []
+	for i: int in grid.active:
+		if grid.state[i] == TileGrid.UYARI:
+			warning.append(i)
 	grid.tick(delta)
+	for i in warning:
+		if grid.state[i] == TileGrid.DUSUYOR:
+			fell.emit()
+			break
 	_next_collapse -= delta
 	if _next_collapse <= 0.0 and target:
 		_next_collapse = phase()["cokme_aralik"]
-		grid.try_collapse(tile_at(target.position))
+		if not grid.try_collapse(tile_at(target.position)).is_empty():
+			warned.emit()
 	# Yalnız hareketli karolar (ve az önce yerine oturanlar) güncellenir.
 	for i: int in _drawn.keys():
 		if not grid.active.has(i):

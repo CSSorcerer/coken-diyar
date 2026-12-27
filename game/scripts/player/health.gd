@@ -13,9 +13,9 @@ func setup(value: float) -> void:
 	max_hp = value
 	hp = value
 
-## Dokunulmazlık sürerken hasar yok sayılır (force hariç).
-func damage(amount: float, invuln: float, force := false) -> void:
-	if hp <= 0.0 or (invulnerable > 0.0 and not force):
+## Dokunulmazlık sürerken hasar yok sayılır.
+func damage(amount: float, invuln: float) -> void:
+	if hp <= 0.0 or invulnerable > 0.0:
 		return
 	hp = maxf(hp - amount, 0.0)
 	invulnerable = maxf(invulnerable, invuln)

@@ -1,6 +1,7 @@
 extends RefCounted
 ## Sürünün tek yöneticisi (GDD 03, 11): diziler + uzaysal ızgara. Fizik gövdesi yok.
 
+signal struck(pos: Vector3, amount: float)
 signal removed(pos: Vector3, data: Dictionary, fell: bool)
 
 const CELL := 2.0
@@ -136,6 +137,7 @@ func first_within(at: Vector3, radius: float) -> int:
 func hit(i: int, amount: float) -> void:
 	hp[i] -= amount
 	flash[i] = 0.1
+	struck.emit(pos[i], amount)
 	if hp[i] <= 0.0:
 		_remove(i, false)
 

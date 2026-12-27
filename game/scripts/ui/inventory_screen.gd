@@ -8,7 +8,7 @@ const BAG_AT := Vector2(520, 92)
 
 var inventory: RefCounted
 var on_drop := Callable() ## Atılan eşyayı yere koyar.
-var _open_button: Button
+var open_button: Button
 var _panel: Control
 var _selected := {} ## {"yuva": ad} ya da {"sira": i}
 
@@ -16,18 +16,18 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_open_button = _button(self, "", Rect2(0, 0, 200, 72), toggle)
-	_open_button.anchor_left = 1.0
-	_open_button.anchor_right = 1.0
-	_open_button.offset_left = -224.0
-	_open_button.offset_right = -24.0
-	_open_button.offset_top = 156.0
-	_open_button.offset_bottom = 228.0
-	_open_button.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	open_button = _button(self, "", Rect2(0, 0, 200, 72), toggle)
+	open_button.anchor_left = 1.0
+	open_button.anchor_right = 1.0
+	open_button.offset_left = -224.0
+	open_button.offset_right = -24.0
+	open_button.offset_top = 156.0
+	open_button.offset_bottom = 228.0
+	open_button.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 
 func _process(_delta: float) -> void:
 	if inventory:
-		_open_button.text = tr("UI_BAG")
+		open_button.text = tr("UI_BAG")
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory"):

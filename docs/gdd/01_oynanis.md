@@ -2,18 +2,21 @@
 ## Döngü
 Kasabada görev al → kapıdan çık → canavar öbeklerini kes → ganimet ve altın topla → seviye atla (nitelik + yetenek puanı) → kasabaya dön, sat/al/iyileş → daha derine in → boss → yeni bölge.
 
-## Kontroller (Input Map eylem adı)
-| Eylem | Klavye | Kumanda | Dokunmatik |
+## Kontroller (asıl: fare + klavye)
+| Eylem | Fare / klavye | Kumanda | Dokunmatik (deneme) |
 |---|---|---|---|
-| hareket (move_*) | WASD | sol çubuk | sol yarı, yüzen çubuk |
-| saldırı (attack) | Sol tık / J | X | sağ altta büyük düğme, basılı tutulur |
-| atılma (dash) | Boşluk | A | saldırının yanında |
-| yetenek 1-2 (skill_1/2) | 1 / 2 | B / Y | saldırının üstünde |
-| iksirler (potion_hp/mp) | Q / E | LB / RB | sağ üstte iki düğme |
-| etkileşim (interact) | F | A | hedefin üstüne dokun |
-| envanter / karakter / yetenek | I / C / K | Select | üst köşe düğmeleri |
+| yürü | sol tık yere, basılı tut: imleci izler; WASD de olur | sol çubuk | yüzen çubuk |
+| saldır | sol tık canavara (menzile girip vurur), J | X | büyük düğme |
+| yerinde saldır | Shift + sol tık | - | - |
+| yetenek 1 / 2 | sağ tık ya da 1 / 2 (imlece doğru) | B / Y | iki düğme |
+| al, konuş, geçit, merdiven | sol tık: yanına yürür ve yapar; F | A | üstüne dokun |
+| atılma | Boşluk (imlece doğru) | A | düğme |
+| iksirler | Q / E | LB / RB | iki düğme |
+| çanta / karakter / yetenek / görev | I / C / K / L | Select | köşe düğmeleri |
+| dönüş kapısı | T | - | köşe düğmesi |
+| menü, ekranı kapat / tam ekran | Esc / F11 | Start | düğme |
 
-Saldırı bakılan yöndeki en yakın canavara nişan alır (telefonda tıkla-yürü yerine çubuk).
+Fareyle yürürken yol, boşluk ve sütunların etrafından dolaşır (`map/path_finder.gd`). Son kullanılan aygıta göre düzen değişir. J, kumanda ve dokunmatik en yakın canavara nişan alır.
 
 ## Can ve mana
 Can ve mana iki küre. Mana yavaş dolar, yeteneklerde harcanır. Can kendiliğinden dolmaz: iksir, şifacı veya seviye atlama.

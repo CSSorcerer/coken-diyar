@@ -10,6 +10,8 @@ var swarm: RefCounted
 var defs := {} ## Silah kimliği -> veri.
 var levels := {} ## Silah kimliği -> seviye.
 var shots: Array[Dictionary] = []
+var aim := Vector3.INF ## Farenin gösterdiği yer; INF ise en yakına.
+var fired := 0
 var _cooldowns := {}
 
 func give(id: String) -> void:
@@ -36,13 +38,22 @@ func tick(delta: float, from: Vector3, attacking := true, facing := Vector3.ZERO
 		var direction := _shoot(w, from, facing)
 		if direction != Vector3.ZERO:
 			aimed = direction
+			fired += 1
 			_cooldowns[id] = stats.value("bekleme", w["bekleme"])
 	_move_shots(delta)
 	return aimed
 
+## Hedefe bu mesafeden vurulur.
+func reach() -> float:
+	for id: String in levels:
+		return stats.value("alan", weapon(id)["menzil"])
+	return 0.0
+
 ## En yakın hedeflere birer mermi; hedef azsa hepsi en yakınlara döner.
 func _shoot(w: Dictionary, from: Vector3, facing: Vector3) -> Vector3:
 	var targets: Array[Vector3] = swarm.nearest(from, stats.value("alan", w["menzil"]), int(w["adet"]))
+	if aim != Vector3.INF and Vector2(aim.x - from.x, aim.z - from.z).length() > 0.1:
+		targets = [aim]
 	if targets.is_empty():
 		if facing == Vector3.ZERO:
 			return Vector3.ZERO

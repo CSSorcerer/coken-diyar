@@ -9,6 +9,8 @@ const Town := preload("res://game/scripts/town/town.gd")
 const Quests := preload("res://game/scripts/quests/quests.gd")
 const Atmosphere := preload("res://game/scripts/fx/atmosphere.gd")
 const Menu := preload("res://game/scripts/ui/menu.gd")
+const MouseControl := preload("res://game/scripts/player/mouse_control.gd")
+const DesktopLayout := preload("res://game/scripts/ui/desktop_layout.gd")
 const Hero := preload("res://game/scripts/core/hero.gd")
 const Feedback := preload("res://game/scripts/fx/feedback.gd")
 const Models := preload("res://game/scripts/map/models.gd")
@@ -25,6 +27,7 @@ const MapBuilder := preload("res://game/scripts/map/map_builder.gd")
 
 var hero := Hero.new()
 var map_seed := 0
+var mouse := MouseControl.new()
 var map_id := ""
 var start_at := Vector3.ZERO
 var exit_at := Vector3.INF ## Sonraki bölgenin merdiveni; yoksa INF.
@@ -71,7 +74,15 @@ func _ready() -> void:
 	var atmosphere := Atmosphere.new()
 	add_child(atmosphere)
 	atmosphere.setup(self)
-	$Ui.add_child(Menu.new())
+	add_child(mouse)
+	mouse.setup(self)
+	var menu := Menu.new()
+	$Ui.add_child(menu)
+	var layout := DesktopLayout.new()
+	$Ui.add_child(layout)
+	# Açılan ekranların altında kalsın.
+	$Ui.move_child(layout, $Ui/Hud.get_index() + 1)
+	layout.setup(self, [$Ui/Karakter.open_button, $Ui/Envanter.open_button, $Ui/Agac.open_button], [town.portal_button, town.log_button, menu.open_button])
 	numbers.camera = camera
 	Feedback.connect_all(self)
 	$Ui/Hud.player = player
@@ -214,6 +225,10 @@ func _notification(what: int) -> void:
 			save_game()
 
 func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("portal"):
+		town.use_portal()
+	if Input.is_action_just_pressed("journal"):
+		town.journal.open("")
 	if Input.is_action_just_pressed("potion_hp"):
 		inventory.drink("can", player.health, potion_rules["can"])
 	if Input.is_action_just_pressed("potion_mp"):

@@ -1,4 +1,5 @@
 # DEMO kartları — Diablo 2 tarzı, sırayla
+**Hepsi yapıldı. Sıradaki kartlar: `STEAM.md`.**
 Boy: K küçük, O orta. Kart büyükse böl. "Oku" sayıları docs/gdd/ numarasıdır.
 Tamamlanan temel: T-D01..D08 (depo, hareket, çökme, can, sürü yöneticisi, mermi, tecrübe, vuruş hissi).
 

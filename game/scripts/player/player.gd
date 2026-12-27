@@ -19,6 +19,7 @@ var dash_cooldown := 0.0
 var half_extent := 0.0 ## Odanın yarı genişliği.
 var is_blocked := Callable() ## Sütun denetimi: konum -> bool.
 
+var steer := Vector2.ZERO ## Farenin yürütme yönü; klavye ve çubuk önceliklidir.
 var facing := Vector2.DOWN
 var cooldown_left := 0.0
 var _dash_left := 0.0
@@ -35,6 +36,8 @@ func setup(data: Dictionary, floor_half: float) -> void:
 
 ## Vururken hedefe döner.
 func face(direction: Vector2) -> void:
+	if direction.length() < 0.01:
+		return
 	facing = direction.normalized()
 	rotation.y = atan2(facing.x, facing.y)
 
@@ -43,6 +46,8 @@ func is_dashing() -> bool:
 
 func _process(delta: float) -> void:
 	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if input == Vector2.ZERO:
+		input = steer
 	step(delta, input, Input.is_action_just_pressed("dash"))
 	# Yanıp sönme: dokunulmazlık görünsün.
 	visible = health.invulnerable <= 0.0 or fmod(health.invulnerable, 0.2) > 0.08

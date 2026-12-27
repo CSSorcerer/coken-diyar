@@ -12,7 +12,7 @@ Hedef hava: `docs/referans/konsept.jpg`. Kamera sabit eğik (izometrik hissi).
 | fener | FFD36B | | tehlike | FF7A2E |
 
 - Okunabilirlik: 256 px görüntüde oyuncu, canavar, ganimet ve boşluk ayırt edilmeli.
-- Işık: 1 yönlü + oyuncu feneri + en çok 6 nokta ışık.
+- Işık: 1 yönlü (bilgisayarda gölgeli) + oyuncu feneri + en çok 6 nokta ışık. Bilgisayarda kenar yumuşatma ve parlama; telefonda kapalı.
 
 ## Model üretimi: Blender
 Bütün modeller **Blender** ile Python betiğinden üretilir; elle modelleme ve hazır paket yok.

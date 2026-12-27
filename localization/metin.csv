@@ -192,3 +192,5 @@ UI_SFX,Efektler,Effects
 UI_SHAKE,Ekran sarsıntısı,Screen shake
 UI_ON,Açık,On
 UI_OFF,Kapalı,Off
+UI_FULLSCREEN,Tam ekran,Fullscreen
+UI_KEY_SPACE,Boşluk,Space

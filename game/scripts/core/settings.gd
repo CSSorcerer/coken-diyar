@@ -1,9 +1,9 @@
 extends RefCounted
-## Oyuncu ayarları (user://settings.json): ses, dil, sarsıntı.
+## Oyuncu ayarları (user://settings.json): ses, dil, sarsıntı, tam ekran.
 
 const PATH := "user://settings.json"
 
-static var values := {"muzik": 0.7, "efekt": 0.8, "dil": "", "sarsinti": true}
+static var values := {"muzik": 0.7, "efekt": 0.8, "dil": "", "sarsinti": true, "tam_ekran": true}
 
 static func restore() -> void:
 	if FileAccess.file_exists(PATH):
@@ -12,7 +12,14 @@ static func restore() -> void:
 			for key: String in values:
 				if saved.has(key) and typeof(saved[key]) == typeof(values[key]):
 					values[key] = saved[key]
+	# Tarayıcı tam ekranı yalnız bir dokunuşla açar.
+	if OS.has_feature("web"):
+		values["tam_ekran"] = false
 	apply()
+
+## Penceresi olan aygıt (bilgisayar, bilgisayar tarayıcısı).
+static func has_window() -> bool:
+	return OS.has_feature("pc") or (OS.has_feature("web") and not OS.has_feature("web_android") and not OS.has_feature("web_ios"))
 
 static func change(key: String, value: Variant) -> void:
 	values[key] = value
@@ -22,6 +29,11 @@ static func change(key: String, value: Variant) -> void:
 	apply()
 
 static func apply() -> void:
+	if has_window():
+		var goal := DisplayServer.WINDOW_MODE_FULLSCREEN if values["tam_ekran"] else DisplayServer.WINDOW_MODE_WINDOWED
+		var full: bool = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
+		if full != values["tam_ekran"]:
+			DisplayServer.window_set_mode(goal)
 	for pair: Array in [["Muzik", "muzik"], ["Efekt", "efekt"]]:
 		var bus := AudioServer.get_bus_index(pair[0])
 		if bus >= 0:

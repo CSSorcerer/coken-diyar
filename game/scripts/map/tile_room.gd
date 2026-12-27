@@ -6,6 +6,7 @@ signal fell
 
 const Models := preload("res://game/scripts/map/models.gd")
 const Decor := preload("res://game/scripts/map/decor.gd")
+const Painted := preload("res://game/scripts/map/painted.gd")
 const TileGrid := preload("res://game/scripts/map/tile_grid.gd")
 const WARN_COLOR := Color(1.0, 0.55, 0.15)
 const FALL_DEPTH := 7.0
@@ -19,6 +20,8 @@ var elapsed := 0.0
 var _next_collapse := 0.0
 var _drawn := {}
 var decor: Node3D
+var look := "" ## Boyanmış takım; boşsa eski görünüm.
+var painted: Node3D
 
 func build(rows: Array, karo_cfg: Dictionary, collapse_every: float, seed_value: int) -> float:
 	for child in get_children():
@@ -36,10 +39,16 @@ func build(rows: Array, karo_cfg: Dictionary, collapse_every: float, seed_value:
 	mm.mesh = Models.mesh("MDL_006")
 	mm.instance_count = grid.width * grid.height
 	multimesh = mm
+	painted = null
+	if look != "":
+		painted = Painted.new()
+		add_child(painted)
+		painted.setup(self)
+		mm.instance_count = 0
 	add_child(decor)
 	for i in grid.state.size():
 		_draw_tile(i)
-		if grid.state[i] == TileGrid.SUTUN:
+		if grid.state[i] == TileGrid.SUTUN and painted == null:
 			_add_pillar(i)
 	return grid.width * tile_size * 0.5
 
@@ -140,22 +149,29 @@ func _draw_tile(i: int) -> void:
 	var light := (i % grid.width + i / grid.width) % 2 == 0
 	var color := Color(0.42, 0.46, 0.65) if light else Color(0.34, 0.38, 0.55)
 	var scale_value := 1.0
+	var heat := 0.0 ## Çökmek üzere olan karonun kenar parıltısı.
 	var t := grid.time_left[i]
 	match grid.state[i]:
 		TileGrid.UYARI:
 			var urgency := 1.0 - t / float(grid.cfg["uyari_sn"])
 			color = color.lerp(WARN_COLOR, 0.5 + 0.5 * urgency)
+			heat = 0.45 + 0.55 * urgency
 			pos.x += sin(elapsed * 47.0 + i) * 0.07 * (0.4 + urgency)
 			pos.z += cos(elapsed * 53.0 + i) * 0.07 * (0.4 + urgency)
 		TileGrid.DUSUYOR:
 			var down := 1.0 - t / float(grid.cfg["dusme_sn"])
 			color = WARN_COLOR.darkened(down * 0.7)
 			pos.y -= down * down * FALL_DEPTH
+			heat = 1.0 - down
 		TileGrid.INIYOR:
 			var up := t / float(grid.cfg["inis_sn"])
 			pos.y -= up * up * FALL_DEPTH
 		TileGrid.YOK, TileGrid.BOSLUK:
 			scale_value = 0.0
+	if painted:
+		painted.draw(i, pos, scale_value > 0.0, heat)
+		decor.follow(i, pos, scale_value > 0.0)
+		return
 	multimesh.set_instance_transform(i, Transform3D(Basis(Vector3.UP, (i * 7 % 4) * PI / 2).scaled(Vector3.ONE * scale_value), pos))
 	multimesh.set_instance_color(i, color * tint)
 	decor.follow(i, pos, scale_value > 0.0)

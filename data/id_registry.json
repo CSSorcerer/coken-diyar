@@ -211,6 +211,10 @@
   "ad": "Mezarlık Yolu",
   "status": "active"
  },
+ "MAP_010": {
+  "ad": "Örnek Köşe",
+  "status": "active"
+ },
  "MDL_001": {
   "ad": "Kurye",
   "status": "active"
@@ -301,6 +305,18 @@
  },
  "MDL_023": {
   "ad": "Salınan çan",
+  "status": "active"
+ },
+ "MDL_024": {
+  "ad": "Boyanmış mezarlık takımı",
+  "status": "active"
+ },
+ "MDL_025": {
+  "ad": "Boyanmış Kurye",
+  "status": "active"
+ },
+ "MDL_026": {
+  "ad": "Boyanmış Tümsek",
   "status": "active"
  },
  "MUS_001": {

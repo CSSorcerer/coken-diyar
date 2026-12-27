@@ -17,9 +17,12 @@ static func restore() -> void:
 		values["tam_ekran"] = false
 	apply()
 
-## 0 düşük, 1 orta, 2 yüksek. Seçilmediyse bilgisayarda yüksek, tarayıcı ve telefonda düşük.
+## 0 düşük, 1 orta, 2 yüksek. Seçilmediyse bilgisayarda yüksek, tarayıcı ve telefonda orta; yavaşsa kendiliğinden iner.
 static func quality() -> int:
-	return int(values["kalite"]) if values["kalite"] >= 0.0 else (2 if OS.has_feature("pc") else 0)
+	if values["kalite"] >= 0.0:
+		return int(values["kalite"])
+	var auto: int = load("res://game/scripts/fx/auto_quality.gd").level
+	return auto if auto >= 0 else (2 if OS.has_feature("pc") else 1)
 
 ## Penceresi olan aygıt (bilgisayar, bilgisayar tarayıcısı).
 static func has_window() -> bool:

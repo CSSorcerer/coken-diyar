@@ -1,6 +1,6 @@
 # TAM SÜRÜM YOLU (kullanıcı, 2026-12-27: yaklaşık 6 ay; önce görüntü, detay ve hız)
 Her aşamaya başlarken DEMO.md biçiminde kartlara böl (Oku / Yap / Bitti). Her görsel kartta 08, 11 ve 15 geçerlidir.
-**Kullanıcı özeti görüp onaylamadan T-F01'e başlama.**
+Kullanıcı planı onayladı (2026-12-27). T-F02 örneği beğenilmeden T-F03'e geçme.
 
 ## Aşama 1: Görüntü, detay, hız
 | Kart | İş |

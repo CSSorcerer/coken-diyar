@@ -811,3 +811,43 @@ func test_tus_atama() -> void:
 	check(InputMap.action_get_events("potion_hp").size() == 2, "kol düğmesi kaybolmamalı")
 	setup.restore_defaults()
 	check(setup.keys_of("dash") == [KEY_SPACE] and setup.keys_of("potion_hp") == [KEY_Q], "varsayılana dönmedi")
+
+func test_kendiliginden_kalite() -> void:
+	var auto: GDScript = load("res://game/scripts/fx/auto_quality.gd")
+	var settings: GDScript = load("res://game/scripts/core/settings.gd")
+	var steps := 0
+	while auto.step_down():
+		steps += 1
+	check(settings.quality() == 0 and is_equal_approx(auto.scale, 0.7), "en hafife inmeli")
+	check(steps >= 2 and steps <= 8, "adım sayısı: %d" % steps)
+	auto.level = -1
+	auto.scale = 1.0
+	settings.values["kalite"] = 2.0
+	while auto.step_down():
+		pass
+	check(settings.quality() == 2, "elle seçilen kalite değişmemeli")
+	settings.values["kalite"] = -1.0
+	auto.scale = 1.0
+
+func test_ornek_kose() -> void:
+	var db := _db()
+	var map: Dictionary = db.get_data("MAP_010")
+	var room: Node3D = (load("res://game/scripts/map/tile_room.gd") as GDScript).new()
+	root.add_child(room)
+	room.look = map["gorunum"]
+	room.build(map["izgara"], db.read_json("res://data/denge.json")["karo"], 9.0, 1)
+	room.painted.furnish(map["sus"])
+	check(room.grid.is_connected_without([] as Array[int]), "zemin tek parça olmalı")
+	check(room.is_solid(room.nearest_safe(Vector3(map["baslangic"][0], 0, map["baslangic"][1]))), "başlangıç sağlam olmalı")
+	check(room.decor.lanterns.size() == 4, "dört fener olmalı")
+	# Büyük yapıların içinden geçilmez.
+	for entry: Array in map["sus"]:
+		if entry[0] in ["melek", "agac", "sutun", "sutun_kirik"]:
+			check(room.is_blocked(Vector3(entry[1], 0, entry[2])), "%s yolu kesmeli" % entry[0])
+		check(room.grid.state[room.tile_at(Vector3(entry[1], 0, entry[2]))] != room.TileGrid.BOSLUK, "%s boşlukta" % entry[0])
+	var old: Array = []
+	for part in (load("res://game/scripts/map/models.gd") as GDScript).instance("MDL_001").get_children():
+		old.append(String(part.name))
+	for part in (load("res://game/scripts/map/models.gd") as GDScript).instance("MDL_025").get_children():
+		check(old.has(String(part.name)), "yeni Kurye parçası: %s" % part.name)
+	room.free()

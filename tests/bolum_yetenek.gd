@@ -236,7 +236,7 @@ func test_iade_darbeyi_geri_yollar() -> void:
 	check(p.health.hp == p.health.max_hp and p.fx.is_empty(), "karşılanan darbe can götürmez")
 	for k in 60:
 		b.tick(STEP, p.position)
-	check(s.hp[0] <= 500.0 - 2 * 46.0 + 1.0, "iade hasarı: %f" % s.hp[0])
+	check(s.hp[0] <= 500.0 - 2.0 * (b.damage_of("SKL_043") + 20.0) + 1.0, "iade hasarı: %f" % s.hp[0])
 	p.health.invulnerable = 0.0
 	Harm.strike_hero(p, s, 20.0, 0.5)
 	check(p.health.hp < p.health.max_hp and p.fx.has("kanama"), "hak bitince darbe işler")
@@ -255,6 +255,24 @@ func test_isin_sutunda_durur() -> void:
 	for k in 90:
 		b.tick(STEP, Vector3(0, 0, 0.4))
 	check(s.hp[0] < 480.0 and s.hp[1] == 500.0, "önü yanar, arkası yanmaz: %f %f" % [s.hp[0], s.hp[1]])
+
+## Kurye'nin kullanmadığı türler de veriden çalışır: yelpaze ve güdümlü mermi (sonraki kahramanlar için).
+func test_yelpaze_ve_gudum() -> void:
+	var s := _swarm()
+	var b := _book(s)
+	b.skills["X"] = {"id": "X", "agac": "deneme", "tur": "aktif", "davranis": "mermi", "mana": 1, "bekleme": 1, "hasar": 10, "adet": 5, "yay": 0.3, "hiz": 12, "menzil": 8, "hasar_turu": "buz"}
+	_learn(b, "X")
+	b.use(0, Vector3.ZERO, Vector3.RIGHT)
+	check(b.engine.live.size() == 5 and b.engine.live[0]["vel"].angle_to(b.engine.live[4]["vel"]) > 1.1, "5 mermi yelpaze")
+	b.clear()
+	b.skills["X"].merge({"adet": 1, "gudum": 6}, true)
+	b.cooldowns.clear()
+	s.spawn("ENM_003", Vector3(5, 0, 3), 0.0)
+	b.aim = Vector3(6, 0, 0)
+	b.use(0, Vector3.ZERO, Vector3.RIGHT)
+	for k in 60:
+		b.tick(STEP, Vector3.ZERO)
+	check(s.hp[0] < 40.0, "güdümlü mermi hedefe dönmeli")
 
 func test_yuva_ve_sifirlama() -> void:
 	var b := _book(_swarm())

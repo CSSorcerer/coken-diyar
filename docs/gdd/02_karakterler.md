@@ -16,6 +16,6 @@ Her sınıf `data/characters/<kimlik>.json`. Sayılar orada.
 | Canlılık | azami can |
 | Enerji | azami mana, mana dolumu |
 
-Ayrıca her seviyede 1 yetenek puanı. Demo seviye sınırı 15.
+Ayrıca her seviyede 1 yetenek puanı. Seviye sınırı 36 (yetenek kapıları 30'a kadar uzanır; 1. bölüm 10-12'de biter).
 
 **Kurye görünüşü:** kırmızı pelerin, sırtında koli, elinde fener asası (docs/referans/konsept.jpg). Animasyonlar: idle, run, attack, cast, hit, die.

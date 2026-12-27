@@ -29,7 +29,7 @@ var _layers := {} ## Canavar kimliği -> MultiMesh.
 func setup(defs: Dictionary, denge: Dictionary, tiles: Node, target: Node3D) -> void:
 	swarm.defs = defs
 	swarm.limit = denge["en_cok_dusman"]
-	swarm.hp_per_minute = denge["dusman_can_dakika"]
+	swarm.toughness = denge["dusman_can_carpan"]
 	swarm.ground = tiles
 	swarm.rng.randomize()
 	hurt_invuln = denge["dokunulmazlik_sn"]

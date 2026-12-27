@@ -168,6 +168,8 @@ func clear() -> void:
 	trail.clear()
 	_trail_left = 0.0
 	engine.clear()
+	if player:
+		player.fx.clear()
 
 ## Ölen canavar: "Teslim Alındı" mana verir, kapıda ödemeli paket altın bırakır.
 func _collected(at: Vector3, data: Dictionary, _fell: bool) -> void:

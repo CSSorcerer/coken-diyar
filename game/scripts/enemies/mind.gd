@@ -19,7 +19,7 @@ static func pack_of(s: RefCounted, id: int) -> Dictionary:
 
 ## Kare başında bir kez: öbeklerin sayımı, saldırı sırası, haber zinciri.
 static func survey(s: RefCounted, delta: float, hero: Vector3) -> void:
-	if s.packs.has(-9):
+	if s.packs.has(-9): # -9: kahramanın son yeri.
 		s.hero_way = s.hero_way.lerp((hero - s.packs[-9]["yer"] as Vector3) / maxf(delta, 0.001), minf(delta * 8.0, 1.0)).limit_length(9.0)
 	s.packs[-9] = {"yer": hero, "sag": 0, "uyuyan": 0}
 	for id: int in s.packs:
@@ -197,9 +197,8 @@ static func wake(s: RefCounted, id: int, loud := true) -> void:
 				p["haber"] = float(rules()["haber_sn"]) * s.rng.randf_range(0.8, 1.4)
 
 static func _pick_lamp(s: RefCounted, id: int, first: int) -> void:
-	if s.world == null or s.rng.randf() > float(rules()["fener_sans"]) or s.defs[s.kind[first]].get("taktik", "") != "kusat":
-		return
-	var lamp: Dictionary = s.world.lamp_near(s.pos[first], float(rules()["fener_m"]))
+	var likes: bool = s.world != null and s.defs[s.kind[first]].get("taktik", "") == "kusat" and s.rng.randf() < float(rules()["fener_sans"])
+	var lamp: Dictionary = s.world.lamp_near(s.pos[first], float(rules()["fener_m"])) if likes else {}
 	if lamp.is_empty():
 		return
 	var best := first
@@ -226,9 +225,7 @@ static func _free(s: RefCounted, i: int, way: Vector3) -> bool:
 	var at: Vector3 = s.pos[i] + way * 0.85
 	if not s.ground.is_walkable(at) or not s.ground.is_walkable(s.pos[i] + way * 0.4):
 		return false
-	if s.world == null or s.pack[i] < 0:
-		return true
-	return not s.packs.has(s.pack[i]) or not s.packs[s.pack[i]]["tuzak"].has(s.world.tile_at(at))
+	return s.world == null or not s.packs.has(s.pack[i]) or not s.packs[s.pack[i]]["tuzak"].has(s.world.tile_at(at))
 
 ## Çalıştığını gören öbek o tuzağın yerini öğrenir.
 static func learn_trap(s: RefCounted, tile: int, at: Vector3) -> void:

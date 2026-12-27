@@ -13,8 +13,8 @@
  "bekleme": 9,
  "bekleme_seviye": -0.25,
  "bekleme_tavan": 6,
- "hasar": 6,
- "hasar_seviye": 3,
+ "hasar": 5,
+ "hasar_seviye": 1.8,
  "yaricap": 5,
  "hasar_turu": "isik",
  "etki": {

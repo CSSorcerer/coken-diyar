@@ -26,7 +26,7 @@ const RANKS := [{"can": 1.0, "hasar": 1.0, "tecrube": 1.0}, {"can": 3.0, "hasar"
 
 var defs := {} ## Kimlik -> veri.
 var limit := 150
-var hp_per_minute := 0.0
+var toughness := 1.0 ## Sıradan canavarların genel can çarpanı (denge.json: dusman_can_carpan); boss etkilenmez.
 var ground: Object ## is_walkable / is_blocked / spawn_point.
 var rng := RandomNumberGenerator.new()
 
@@ -61,12 +61,12 @@ var _cells := {}
 
 func count() -> int: return pos.size()
 
-func spawn(id: String, at: Vector3, minutes: float, pack_id := -1, rank := 0) -> bool:
+func spawn(id: String, at: Vector3, _minutes: float, pack_id := -1, rank := 0) -> bool:
 	if count() >= limit:
 		return false
 	pos.append(at)
 	kind.append(id)
-	hp.append(float(defs[id]["can"]) * float(RANKS[rank]["can"]) * power * (1.0 + hp_per_minute * minutes))
+	hp.append(float(defs[id]["can"]) * float(RANKS[rank]["can"]) * power * (1.0 if defs[id].has("evre_esikleri") else toughness))
 	home.append(at)
 	pack.append(pack_id)
 	awake.append(1 if pack_id < 0 else 0)
@@ -130,12 +130,10 @@ func tick(delta: float, player_pos: Vector3, _minutes: float) -> float:
 	hit = Harm.heavier(self, hit, BossBrain.move_slams(self, delta, player_pos), {})
 	return Mind.move_omens(self, delta, player_pos, hit)
 
-func damage_of(i: int) -> float:
-	return float(defs[kind[i]]["hasar"]) * float(RANKS[champion[i]]["hasar"]) * power * (1.25 if mind[i].has("cosku") else 1.0)
+func damage_of(i: int) -> float: return float(defs[kind[i]]["hasar"]) * float(RANKS[champion[i]]["hasar"]) * power * (1.25 if mind[i].has("cosku") else 1.0)
 
 ## Gövdenin sıradan canavardan fazlası (boss).
-func girth(i: int) -> float:
-	return maxf(float(defs[kind[i]].get("yaricap", RADIUS)) - RADIUS, 0.0)
+func girth(i: int) -> float: return maxf(float(defs[kind[i]].get("yaricap", RADIUS)) - RADIUS, 0.0)
 
 func walk(i: int, delta: float, goal: Vector3, pace: float) -> void:
 	var to := goal - pos[i]

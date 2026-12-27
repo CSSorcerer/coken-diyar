@@ -57,3 +57,4 @@ UI_QUIT,Çıkış,Quit
 UI_RETRY,Bir tur daha,One more run
 UI_LEVEL_UP,Seviye atladın,Level up
 UI_COLLAPSE,Çöküyor!,Collapsing!
+UI_GAME_OVER,Düştün kaldın,You are down

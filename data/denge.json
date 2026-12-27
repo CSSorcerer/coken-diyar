@@ -7,6 +7,7 @@
  "en_cok_dusman": 150,
  "dokunulmazlik_sn": 0.5,
  "dusme_can_orani": 0.2,
+ "dusme_dokunulmazlik_sn": 1.5,
  "karo": {
   "boyut_m": 2.0,
   "uyari_sn": 1.5,

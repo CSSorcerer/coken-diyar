@@ -1,5 +1,13 @@
 extends Node3D
-## Hareket ve atılma. Sayılar CHR dosyasından gelir.
+## Hareket, atılma, düşme. Sayılar CHR ve denge dosyalarından gelir.
+
+const Health := preload("res://game/scripts/player/health.gd")
+
+var health := Health.new()
+var ground: Object ## is_walkable / is_solid / nearest_safe veren zemin.
+var fall_ratio := 0.0
+var fall_invuln := 0.0
+var last_solid := Vector3.ZERO
 
 var speed := 0.0
 var dash_distance := 0.0
@@ -19,6 +27,7 @@ func setup(data: Dictionary, floor_half: float) -> void:
 	dash_time = data["atilma"]["sure"]
 	dash_cooldown = data["atilma"]["bekleme"]
 	half_extent = floor_half
+	health.setup(data["can"])
 
 func is_dashing() -> bool:
 	return _dash_left > 0.0
@@ -26,6 +35,8 @@ func is_dashing() -> bool:
 func _process(delta: float) -> void:
 	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	step(delta, input, Input.is_action_just_pressed("dash"))
+	# Yanıp sönme: dokunulmazlık görünsün.
+	visible = health.invulnerable <= 0.0 or fmod(health.invulnerable, 0.2) > 0.08
 
 func step(delta: float, input: Vector2, dash: bool) -> void:
 	cooldown_left = maxf(cooldown_left - delta, 0.0)
@@ -49,6 +60,20 @@ func step(delta: float, input: Vector2, dash: bool) -> void:
 	_try_move(Vector3(move.x, 0, 0))
 	_try_move(Vector3(0, 0, move.y))
 	rotation.y = atan2(facing.x, facing.y)
+	health.tick(delta)
+	_check_ground()
+
+## Atılırken boşluğun üstünden geçilir; bitişte altında karo yoksa düşülür.
+func _check_ground() -> void:
+	if ground == null or is_dashing():
+		return
+	if ground.is_walkable(position):
+		if ground.is_solid(position):
+			last_solid = position
+		return
+	position = ground.nearest_safe(last_solid)
+	last_solid = position
+	health.damage(health.max_hp * fall_ratio, fall_invuln, true)
 
 func _try_move(offset: Vector3) -> void:
 	var next := position + offset

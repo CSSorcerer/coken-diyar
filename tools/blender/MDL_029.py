@@ -37,20 +37,20 @@ def skirt(co):
     return {"kalca": 1 - down, ("etek_on" if co.y < 0 else "etek_ark"): down * min(1, abs(co.y) / .35)} if abs(co.y) > .02 else {"kalca": 1.0}
 o = [bind(robe([(1.12, .22), (1.08, .5), (1.0, .8), (.92, 1.1), (.86, 1.38), (.9, 1.7), (.95, 2.0), (.8, 2.3), (.5, 2.5)], 8, .09, 34, .16), skirt),
     bind(robe([(1.12, 1.92), (1.08, 2.1), (.9, 2.35), (.5, 2.58)], 7, .07, 28, .12), "gogus"),
-    bind(put(lathe([(.8, .3), (.78, .8)], DARK, 14, 0), (0, 0, 0), scale=(1, .85, 1)), skirt),
+    bind(put(lathe([(.62, .32), (.6, .8)], DARK, 14, 0), (0, 0, 0), scale=(1, .85, 1)), skirt),
     bind(put(orb(.6, HOODC, 3, .03, 1.8, scale=(.95, 1, 1)), (0, -.08, 2.72)), "kafa"),
     bind(tube([(Vector((0, .02, 3.05)), .42), (Vector((0, .22, 3.3)), .27), (Vector((.03, .5, 3.45)), .15), (Vector((.06, .8, 3.36)), .06), (Vector((.07, .95, 3.18)), .01)], HOODC, 9), chain(["kafa", "uc"], .15)),
-    bind(put(orb(.45, DARK, 3, 0, scale=(.93, .5, 1.02)), (0, -.45, 2.66)), "kafa")]
+    bind(put(orb(.45, DARK, 3, 0, scale=(.93, .55, 1.02)), (0, -.53, 2.66)), "kafa")]
 rim = [Vector((math.cos(a) * .43, -.52 - .05 * math.sin(a), 2.67 + math.sin(a) * .47)) for a in [math.tau * k / 16 for k in range(17)]]
 o.append(bind(tube([(p, .07) for p in rim], HOODC, 6), "kafa"))
 # Karanlıkta kafatasının altı: dişli çene.
-o.append(bind(put(orb(.24, BONE, 2, .01, scale=(1, .6, .45)), (0, -.62, 2.4)), "cene"))
-for k in range(6): x = (k - 2.5) * .07; o.append(bind(tube([(Vector((x, -.74, 2.43)), .03), (Vector((x, -.77, 2.53)), .006)], BONE, 4), "cene"))
+o.append(bind(put(orb(.24, BONE, 2, .01, scale=(1, .6, .45)), (0, -.66, 2.38)), "cene"))
+for k in range(6): x = (k - 2.5) * .07; o.append(bind(tube([(Vector((x, -.79, 2.42)), .03), (Vector((x, -.82, 2.52)), .006)], BONE, 4), "cene"))
 for s in (-1, 1): # Taş omuzluk ve kırık dikenleri
     o.append(bind(put(orb(.42, STONE, 2, .05, 2, scale=(1.05, 1, .72)), (s * .93, .02, 2.38), (0, s * .3, 0)), "gogus"))
     for a, h in ((-.5, .34), (.1, .5), (.65, .36)): o.append(bind(tube([(Vector((s * 1.0, a * .5, 2.6)), .11), (Vector((s * 1.1, a * .6, 2.6 + h * .6)), .07), (Vector((s * 1.12, a * .75, 2.6 + h)), .008)], STONE, 5), "gogus"))
 for s, n in ((1, "sol"), (-1, "sag")):
-    o.append(bind(tube([(Vector((s * .75, .02, 2.32)), .27), (Vector((s * .98, -.04, 2.02)), .27), (Vector((s * 1.1, -.12, 1.74)), .27), (Vector((s * 1.17, -.3, 1.45)), .32), (Vector((s * 1.18, -.38, 1.34)), .28)], CLOTH, 10, .02), chain(["gogus", "kol_" + n, "dirsek_" + n], .14)))
+    o.append(bind(tube([(Vector((s * .75, .02, 2.32)), .27), (Vector((s * .98, -.04, 2.02)), .27), (Vector((s * 1.1, -.12, 1.74)), .27), (Vector((s * 1.17, -.3, 1.45)), .32), (Vector((s * 1.18, -.38, 1.34)), .28)], CLOTH, 10, .02), chain(["gogus", "kol_" + n, "dirsek_" + n], .14), 10))
     o.append(bind(put(orb(.19, SKIN, 2, .015), (s * 1.18, -.48, 1.25)), "dirsek_" + n))
     for k in range(4): z = 1.33 - k * .055; o.append(bind(tube([(Vector((s * 1.28, -.54, z)), .042), (Vector((s * 1.2, -.68, z - .01)), .042), (Vector((s * 1.07, -.62, z - .02)), .025)], SKIN, 5), "dirsek_" + n))
     o.append(bind(put(block((.42, .74, .3), DARK, .02, 1, .08), (s * .42, -.12, .15)), "bacak_" + n))
@@ -72,7 +72,9 @@ bm.faces.new(f); bm.faces.new(list(reversed(b)))
 for k in range(len(prof)): bm.faces.new((f[k], b[k], b[(k + 1) % len(prof)], f[(k + 1) % len(prof)]))
 o.append(bind(make(bm, STONE, .02, 2, sharp=30, bevel=.045), "gogus"))
 o += [bind(put(block((.13, .08, .72), DARK, .008, 0, .02), (0, 1.12, 2.3)), "gogus"), bind(put(block((.48, .08, .13), DARK, .008, 0, .02), (0, 1.12, 2.45)), "gogus")]
-for z in (1.62, 2.12): o.append(bind(tube([(Vector((math.cos(a) * (1.0 if math.sin(a) < 0 else .72), math.sin(a) * (.92 if math.sin(a) < 0 else 1.16), z + .05 * math.sin(a * 2))), .035) for a in [math.tau * k / 18 for k in range(19)]], ROPE, 5), "gogus"))
+for z, rx, ry in ((1.62, 1.03, .92), (2.1, 1.17, 1.04)):
+    way = [(math.cos(a) * rx, math.sin(a) * ry) for a in [math.pi + math.pi * k / 12 for k in range(13)]] + [(.64, .8), (.6, 1.13), (-.6, 1.13), (-.64, .8), (-rx, 0)]
+    o.append(bind(tube([(Vector((x, y, z + .05 * math.sin(k))), .035) for k, (x, y) in enumerate(way)], ROPE, 5), "gogus"))
 # Kemer, bel feneri ve kemik muskalar
 o.append(bind(put(lathe([(.93, 0), (.95, .08), (.92, .16)], WOOD, 20, .006), (0, 0, 1.3), scale=(1, .88, 1)), "kalca"))
 o.append(bind(put(block((.26, .07, .24), IRON, .008, 0, .03), (0, -.83, 1.38)), "kalca"))
@@ -80,7 +82,7 @@ def lamp(o_): return bind(o_, "fener")
 o += [lamp(tube([(Vector((.55, -.78, 1.36)), .018), (Vector((.55, -.88, 1.14)), .018)], IRON, 4)), lamp(put(lathe([(.18, 0), (.13, .08), (.03, .16)], IRON, 6, 0), (.55, -.9, 1.02))), lamp(put(lathe([(.15, 0), (.16, .05)], IRON, 6, 0), (.55, -.9, .68)))]
 for k in range(6): a = math.tau * k / 6; p = Vector((.55 + math.cos(a) * .135, -.9 + math.sin(a) * .135, .72)); o.append(lamp(tube([(p, .014), (p + Vector((0, 0, .31)), .014)], IRON, 4)))
 for k, x in enumerate((-.62, -.42, -.2)): o.append(bind(put(orb(.09, BONE, 2, .008, scale=(.9, .9, 1.05)), (x, -.84 - .06 * k, 1.14 - .05 * (k % 2))), "etek_on")); o.append(bind(tube([(Vector((x, -.8 - .06 * k, 1.32)), .012), (Vector((x, -.84 - .06 * k, 1.2)), .012)], ROPE, 4), "etek_on"))
-glow = [bind(put(orb(.095, FIRE, 2, 0, scale=(1, 1, 1.4)), (.55, -.9, .86)), "fener")] + [bind(put(orb(.095, EYE, 2, 0, scale=(1.15, .5, .85)), (s * .17, -.68, 2.75), (0, s * .3, 0)), "kafa") for s in (-1, 1)]
+glow = [bind(put(orb(.095, FIRE, 2, 0, scale=(1, 1, 1.4)), (.55, -.9, .86)), "fener")] + [bind(put(orb(.095, EYE, 2, 0, scale=(1.15, .5, .85)), (s * .17, -.75, 2.75), (0, s * .3, 0)), "kafa") for s in (-1, 1)]
 body = join(o, "bekci")
 bake([body], "bekci", 512 if FAST else 1024, 8 if FAST else 12)
 
@@ -105,6 +107,6 @@ def die(t):
     """Küreğe yaslanır, dizleri çözülür, sırtındaki taşın altında yüzüstü yıkılır."""
     k = key(t, (0, 0), (.4, 1)); f = key(t, (.45, 0), (.78, 1)); j = key(t, (.78, 0), (.84, 1), (.95, 0)); p = {}
     p.update({"kalca.p": (0, -.1 * k - .75 * f, -.5 * k - .22 * f + .06 * j), "kalca": (.05 * k + 1.2 * f, 0, .08 * f), "gogus": (.22 * k + .05 * f, 0, .1 * f), "gogus.p": (0, 0, .03 * j), "kafa": (.35 * k - .5 * f + .1 * j, 0, .3 * f), "cene": (.6 * k, 0, 0), "uc": (-.3 * f, 0, .2 * f),
-        "bacak_sol": (.5 * k + .5 * f, 0, 0), "bacak_sag": (.4 * k + .6 * f, 0, 0), "etek_on": (-.5 * k + .5 * f, 0, 0), "etek_ark": (.45 * k - .3 * f, 0, 0), "kol_sol": (-.6 * k - 1.5 * f, -.5 * f, 0), "kol_sag": (-.5 * k - 1.3 * f, .4 * f, 0), "kurek": (.3 * k + 1.3 * f, .5 * f, 0), "fener": (-.3 * k - .8 * f, 0, 0)}); return p
+        "bacak_sol": (.5 * k - .6 * f, 0, 0), "bacak_sag": (.4 * k - .5 * f, 0, 0), "etek_on": (-.5 * k + .5 * f, 0, 0), "etek_ark": (.45 * k - .3 * f, 0, 0), "kol_sol": (-.6 * k - 1.5 * f, -.5 * f, 0), "kol_sag": (-.5 * k - 1.3 * f, .4 * f, 0), "kurek": (.3 * k + 1.3 * f, .5 * f, 0), "fener": (-.3 * k - .8 * f, 0, 0)}); return p
 for n, sec, f in (("idle", 2.4, idle), ("run", 1.2, run), ("slam", 1.35, slam), ("cast", 1.0, cast), ("die", 1.8, die)): clip(arm, n, sec, f)
 export_rig(arm, join([body] + glow, "bekci"), "assets/models/MDL_029.glb", 7000)

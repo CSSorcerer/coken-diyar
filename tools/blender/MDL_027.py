@@ -43,14 +43,14 @@ for s in (-1, 1): # Kukuletadan çıkan kırık boynuz dallar
     o.append(bind(tube([(Vector((s * .2, .02, 1.6)), .05), (Vector((s * .34, .04, 1.76)), .038), (Vector((s * .37, -.02, 1.95)), .024), (Vector((s * .3, -.06, 2.08)), .004)], BONE, 5), "kafa"))
     o.append(bind(tube([(Vector((s * .35, .03, 1.79)), .026), (Vector((s * .47, .05, 1.89)), .003)], BONE, 4), "kafa"))
 for s, n in ((1, "sol"), (-1, "sag")):
-    o.append(bind(tube([(Vector((s * .16, .02, 1.12)), .09), (Vector((s * .34, -.02, 1.04)), .1), (Vector((s * .5, -.06, .92)), .105), (Vector((s * .54, -.15, .8)), .13), (Vector((s * .555, -.2, .74)), .115)], SHROUD, 8, .01), chain(["govde", "kol_" + n, "dirsek_" + n], .07)))
+    o.append(bind(tube([(Vector((s * .16, .02, 1.12)), .09), (Vector((s * .34, -.02, 1.04)), .1), (Vector((s * .5, -.06, .92)), .105), (Vector((s * .54, -.15, .8)), .13), (Vector((s * .555, -.2, .74)), .115)], SHROUD, 8, .01), chain(["govde", "kol_" + n, "dirsek_" + n], .07), 8))
     o.append(bind(put(orb(.06, BONE, 1, .005), (s * .56, -.27, .67)), "el_" + n))
     for k in range(4): # Uzun parmaklar
         x = s * (.56 + (k - 1.5) * .04); o.append(bind(tube([(Vector((x, -.29, .66)), .02), (Vector((x + s * (k - 1.5) * .02, -.38, .56)), .017), (Vector((x + s * (k - 1.5) * .025, -.38, .42)), .003)], BONE, 4), "el_" + n))
 # Boynunda zincir ve asma kilit
 for k in range(9):
-    a = math.pi + math.pi * k / 8; o.append(bind(put(block((.05, .022, .032), IRON, 0, 0, .008), (math.cos(a) * .25, math.sin(a) * .24 - .03, 1.13 - .1 * math.sin(math.pi * k / 8)), (0, 0, a + math.pi / 2)), "govde"))
-o.append(bind(put(block((.1, .045, .1), IRON, .004, 0, .014), (0, -.29, .96)), "govde"))
+    a = math.pi + math.pi * k / 8; o.append(bind(put(block((.05, .022, .032), IRON, 0, 0, .008), (math.cos(a) * .29, math.sin(a) * .3 - .03, 1.12 - .1 * math.sin(math.pi * k / 8)), (0, 0, a + math.pi / 2)), "govde"))
+o.append(bind(put(block((.1, .045, .1), IRON, .004, 0, .014), (0, -.36, .97)), "govde"))
 eye = [bind(put(orb(.125, EYE, 2, 0, scale=(1, .55, 1)), (0, -.25, 1.4)), "goz"), bind(put(orb(.05, PUPIL, 1, 0, scale=(.55, .4, 1.5)), (0, -.312, 1.4)), "goz")]
 body = join(o, "gozcu")
 bake([body], "gozcu", 512, 8 if FAST else 12)

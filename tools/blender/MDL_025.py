@@ -86,7 +86,7 @@ for s, n in ((1, "sol"), (-1, "sag")):
     P["ayak_" + n] = join([bind(put(lathe([(.075, .1), (.083, .22), (.085, .3), (.075, .4), (.07, .5)], LEATHER, 8, .008), (s * .13, 0, 0)), chain(["bacak_" + n, "diz_" + n], .06)),
         bind(put(block((.17, .3, .15), LEATHER, .012, 1, .045), (s * .13, -.05, .08)), "diz_" + n), bind(put(block((.18, .32, .035), INNER, 0, 0, .01), (s * .13, -.05, .02)), "diz_" + n)], "ayak_" + n)
 def arm(s, n):
-    return [bind(tube([(Vector((s * .17, .01, 1.06)), .085), (Vector((s * .24, 0, .98)), .108), (Vector((s * .3, -.02, .9)), .115), (Vector((s * .35, -.035, .82)), .126), (Vector((s * .4, -.06, .72)), .147), (Vector((s * .41, -.07, .69)), .13)], CLOAK, 10, .008), chain(["gogus", "kol_" + n, "dirsek_" + n], .07)),
+    return [bind(tube([(Vector((s * .17, .01, 1.06)), .085), (Vector((s * .24, 0, .98)), .108), (Vector((s * .3, -.02, .9)), .115), (Vector((s * .35, -.035, .82)), .126), (Vector((s * .4, -.06, .72)), .147), (Vector((s * .41, -.07, .69)), .13)], CLOAK, 10, .008), chain(["gogus", "kol_" + n, "dirsek_" + n], .07), 10),
         bind(put(orb(.075, LEATHER, 2, .006), (s * .42, -.09, .65)), "dirsek_" + n)]
 P["kol_sol"] = join(arm(1, "sol"), "kol_sol")
 cage = [put(lathe([(.1, 0), (.11, .02), (.1, .035)], IRON, 6, 0), (-.5, -.3, 1.36)), put(lathe([(.125, 0), (.09, .07), (.03, .13), (.015, .17)], IRON, 6, 0), (-.5, -.3, 1.6)), tube([(Vector((-.5, -.3, 1.92)), .009), (Vector((-.5, -.3, 1.76)), .009)], IRON, 4)]

@@ -6,8 +6,8 @@ from iskelet import *
 
 FAST = "--hizli" in sys.argv
 reset(28)
-HIDE = paint("post", "140d14", "38252f", "755059", scale=2.4, stroke=(2.5, .6, 2.5), bump=.6, edge=.7, stain="4a1c28")
-MANE = paint("yele", "0a0709", "1d1318", "4a2f34", scale=4, stroke=(4, 4, .4), edge=.8)
+HIDE = paint("post", "170e14", "46292f", "8a5a58", scale=2.4, stroke=(2.5, .6, 2.5), bump=.6, edge=.7, stain="4a1c28")
+MANE = paint("yele", "0a0709", "2a171a", "8a4a3c", scale=4, stroke=(4, 4, .4), edge=.8)
 HORN = paint("boynuz", "3a2c2a", "9c8672", "eadcbc", scale=2.6, stroke=(.6, 4, 4), edge=.8, crack=.3)
 STONE = paint("levha", "23222f", "565a70", "9aa3ba", scale=2.2, crack=.9, moss=.5, bump=.6, edge=.9)
 HOOF = paint("toynak", "0b0a0d", "24202a", "5e5866", scale=4, edge=.8)
@@ -33,13 +33,13 @@ for s in (-1, 1): # Yanlara açılıp öne kıvrılan boynuz
 o.append(bind(tube([(Vector((math.cos(a) * .065, -.965 - .02 * abs(math.sin(a)), .47 + math.sin(a) * .065)), .014) for a in [math.tau * k / 8 for k in range(9)]], IRON, 4), "kafa"))
 # Sırt boyunca taş levhalar; aralarından kor sızar.
 glow = []
-for k, (y, z, w, h) in enumerate(((-.38, 1.1, .5, .3), (-.12, 1.17, .62, .36), (.15, 1.1, .54, .32), (.4, .98, .42, .26), (.6, .84, .3, .2))):
+for k, (y, z, w, h) in enumerate(((-.36, 1.21, .46, .34), (-.1, 1.32, .6, .46), (.17, 1.25, .54, .42), (.42, 1.1, .42, .34), (.62, .93, .3, .26))):
     b = "gogus" if y < .1 else "govde"
-    o.append(bind(put(block((w, .15, h), STONE, .03, 1, .035, taper=.35), (R(-.02, .02), y, z), (.55, R(-.06, .06), R(-.1, .1))), b))
-    if k < 4: glow.append(bind(put(orb(.1, EMBER, 1, 0, scale=(1.7, .6, .55)), (0, y + .14, z - .075)), b))
+    o.append(bind(put(block((w, .15, h), STONE, .035, 1, .035, taper=.55), (R(-.02, .02), y, z), (-.45, R(-.06, .06), R(-.1, .1))), b))
+    if k < 4: glow.append(bind(put(orb(.1, EMBER, 1, 0, scale=(2.0, .75, .6)), (0, y + .14, z - .135)), b))
 for k in range(13): # Yele
-    a = math.pi * k / 12; d = Vector((math.cos(a), 0, math.sin(a))); p = Vector((0, -.4, .7)) + d * .36
-    o.append(bind(tube([(p, .075), (p + d * .1 + Vector((0, .12, -.02)), .05), (p + d * R(.12, .2) + Vector((0, .3, -.08)), .003)], MANE, 4), "gogus"))
+    a = math.pi * k / 12; d = Vector((math.cos(a), 0, math.sin(a))); p = Vector((0, -.42, .72)) + d * .38
+    o.append(bind(tube([(p, .1), (p + d * .16 + Vector((0, .04, -.01)), .07), (p + d * R(.24, .36) + Vector((0, .2, -.05)), .003)], MANE, 4), "gogus"))
 for n, (x, y) in LEGS.items():
     front = y < 0; big = 1.12 if front else 1; knee = .03 if y > 0 else -.03
     o.append(bind(tube([(Vector((x * .85, y, .68)), .17 * big), (Vector((x, y, .46)), .145 * big), (Vector((x * 1.05, y + knee, .28)), .1 * big), (Vector((x * 1.05, y, .1)), .085 * big)], HIDE, 7, .008), chain([n, n + "2"], .06)))
@@ -47,7 +47,7 @@ for n, (x, y) in LEGS.items():
     if front: o.append(bind(put(block((.2, .09, .2), STONE, .012, 0, .03), (x * 1.08, y - .15, .42), (.1, 0, 0)), n))
 o.append(bind(tube([(Vector((0, .68, .76)), .06), (Vector((0, .84, .72)), .04), (Vector((0, .95, .6)), .03), (Vector((0, 1.02, .46)), .028)], HIDE, 5), chain(["kuyruk", "kuyruk2"], .06)))
 o.append(bind(tube([(Vector((0, 1.0, .5)), .03), (Vector((0, 1.05, .4)), .07), (Vector((0, 1.06, .24)), .004)], MANE, 5), "kuyruk2"))
-eyes = [bind(put(orb(.05, EYE, 1, 0, scale=(.6, .8, .7)), (s * .175, -.735, .665)), "kafa") for s in (-1, 1)]
+eyes = [bind(put(orb(.07, EYE, 1, 0, scale=(.7, .8, .65)), (s * .185, -.75, .665)), "kafa") for s in (-1, 1)]
 body = join(o, "toslayan")
 bake([body], "toslayan", 512 if FAST else 1024, 8 if FAST else 12)
 

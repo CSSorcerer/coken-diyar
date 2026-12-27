@@ -8,7 +8,7 @@ signal removed(pos: Vector3, data: Dictionary, fell: bool)
 
 const Brain := preload("res://game/scripts/enemies/brain.gd")
 const BossBrain := preload("res://game/scripts/enemies/boss_brain.gd")
-const FIELDS := ["pos", "kind", "hp", "falling", "flash", "home", "pack", "awake", "champion", "phase", "timer", "aim", "traits", "title"]
+const FIELDS := ["pos", "kind", "hp", "falling", "flash", "home", "pack", "awake", "champion", "phase", "timer", "aim", "traits", "title", "look"]
 const CELL := 2.0
 const RADIUS := 0.4
 const TOUCH := 0.85 ## Oyuncuya değme mesafesi (merkezden merkeze).
@@ -38,6 +38,7 @@ var timer := PackedFloat32Array()
 var aim: Array[Vector3] = []
 var traits: Array[Array] = []
 var title: Array[String] = [] ## Benzersizin adı; değilse "".
+var look: Array[Dictionary] = [] ## Görünüm hafızası (swarm_anim.gd): klip, zaman, yön.
 var shots: Array[Dictionary] = [] ## Canavar mermileri.
 var slams: Array[Dictionary] = [] ## Boss darbeleri: uyarı süresi dolunca iner.
 var boss_moves := 0
@@ -62,6 +63,7 @@ func spawn(id: String, at: Vector3, minutes: float, pack_id := -1, rank := 0) ->
 	phase.append(0)
 	timer.append(rng.randf_range(0.3, 1.5))
 	aim.append(Vector3.ZERO)
+	look.append({})
 	var gifts: Array = []
 	if rank == 2:
 		gifts = Brain.TRAITS.duplicate()
@@ -219,7 +221,7 @@ func damage_points(points: Array[Vector3], radius: float, amount: float) -> void
 ## Son elemanı boşalan yere taşır; dolaşan kod sondan başa gitmeli.
 func _remove(i: int, fell: bool) -> void:
 	var at := pos[i]
-	var data: Dictionary = defs[kind[i]].duplicate()
+	var data: Dictionary = defs[kind[i]].merged({"look": look[i]})
 	data["tecrube"] *= RANKS[champion[i]]["tecrube"] * power
 	if champion[i]:
 		data["sampiyon"] = true
@@ -245,5 +247,4 @@ func clear() -> void:
 	boss_moves = 0
 
 ## Boss'un sırası; yoksa -1.
-func boss_index() -> int:
-	return kind.find("BOS_001")
+func boss_index() -> int: return kind.find("BOS_001")

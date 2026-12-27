@@ -2,7 +2,7 @@ extends RefCounted
 ## Blender modellerine kimlikle erişim (MDL_xxx).
 
 const Paint := preload("res://game/shaders/boya.gdshader")
-const SETS := {"MDL_024": "mezarlik", "MDL_025": "kurye", "MDL_026": "tumsek"} ## Boyanmış modellerin atlası.
+const SETS := {"MDL_024": "mezarlik", "MDL_025": "kurye", "MDL_026": "tumsek", "MDL_027": "gozcu", "MDL_028": "toslayan", "MDL_029": "bekci"} ## Boyanmış modellerin atlası.
 
 static var _meshes := {}
 static var _paints := {}
@@ -47,6 +47,6 @@ static func paint(atlas: String) -> ShaderMaterial:
 		mat.set_shader_parameter("kabartma", load("res://assets/textures/%s_kabartma.png" % atlas))
 		mat.set_shader_parameter("kenar", 0.12 if atlas == "mezarlik" else 0.32)
 		# Kurye hep kendi fenerinin altında: boyası patlamasın.
-		mat.set_shader_parameter("parlak", {"kurye": 0.62, "tumsek": 1.1}.get(atlas, 1.35))
+		mat.set_shader_parameter("parlak", {"mezarlik": 1.35, "kurye": 0.62}.get(atlas, 1.1))
 		_paints[atlas] = mat
 	return _paints[atlas]

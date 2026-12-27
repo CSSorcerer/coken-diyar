@@ -7,3 +7,4 @@
 | MDL_005, MDL_020 | Blender 5.3 betiği (Claude yazdı) | 2026-12-27 | proje sahibinin |
 | MUS_001..003 | tools/ses/muzik.py: özgün beste, kodla sentez (Claude yazdı) | 2026-12-27 | proje sahibinin |
 | assets/icon | tools/blender/simge.py (Claude yazdı) | 2026-12-27 | proje sahibinin |
+| MDL_025..029 ve dokuları | Blender 5.3 betiği (Claude yazdı) | 2026-12-27 | proje sahibinin |

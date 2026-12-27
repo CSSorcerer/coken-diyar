@@ -28,19 +28,24 @@ def chain(names, r):
     """Zincir boyunca yumuşak geçiş; bir köşe en çok iki kemiğe bağlanır."""
     def f(co):
         out = {names[0]: 1.0}
-        for a, b in zip(names, names[1:]):
-            d = (co - _heads[b]).dot((_heads[b] - _heads[a]).normalized())
+        for n in range(1, len(names)):
+            a, b = names[n - 1], names[n]
+            # Eklemin yönü: varsa sonraki kemiğe doğru (omuz gövdeden yukarıda olabilir).
+            way = _heads[names[n + 1]] - _heads[b] if n + 1 < len(names) else _heads[b] - _heads[a]
+            d = (co - _heads[b]).dot(way.normalized())
             w = soft((d + r) / (2 * r))
             if w <= 0: break
             out = {a: 1 - w, b: w} if w < 1 else {b: 1.0}
         return out
     return f
 
-def bind(o, how):
-    """how: kemik adı ya da köşe -> {kemik: ağırlık} işlevi."""
+def bind(o, how, ring=0):
+    """how: kemik adı ya da köşe -> {kemik: ağırlık} işlevi. ring: borunun kenar sayısı; halka bütün hâlinde bağlanır, kol ağzı yırtılmaz."""
     f = (lambda co: {how: 1.0}) if isinstance(how, str) else how
-    for v in o.data.vertices:
-        w = sorted(f(v.co).items(), key=lambda p: -p[1])[:2]; total = sum(x for _, x in w)
+    vs = o.data.vertices
+    for v in vs:
+        near = [vs[k].co for k in range(v.index // ring * ring, v.index // ring * ring + ring)] if ring else [v.co]
+        w = sorted(f(sum(near, Vector()) / len(near)).items(), key=lambda p: -p[1])[:2]; total = sum(x for _, x in w)
         for name, x in w:
             if x <= 0.001: continue
             assert name in _heads, name

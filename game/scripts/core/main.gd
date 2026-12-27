@@ -133,7 +133,7 @@ func load_map(id: String) -> void:
 	elif not map.has("izgara"):
 		room.decorate(0.07, map_seed + 2)
 	var swarm: RefCounted = swarm_view.swarm
-	swarm.clear()
+	swarm_view.clear()
 	swarm.power = map["guc"]
 	if map.has("obek"):
 		swarm.populate(map["obek"], map["dusmanlar"], start_at)

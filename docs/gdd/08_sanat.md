@@ -33,7 +33,11 @@ Bütün modeller **Blender** ile Python betiğinden üretilir; elle modelleme ve
 - Üçgen ve doku bütçesi `data/models/`; betik denetler. Ayrıntı üçgenle değil dokuyla verilir.
 - Önizleme kullanıcıya gösterilir ama beklenmez; beğenmezse söyler.
 
-## Animasyon (şimdiki; sanat aşamasında iskelete geçilir)
-Karakter ayrı parçalardır (govde, kafa, kollar, ayaklar, koli, asa), AnimationPlayer ile döndürülür. Canavarlar tek parça; zıplama ve ezilme kodla.
+## Animasyon (iskelet)
+Kemik, ağırlık ve klipler Blender betiğinde kodla verilir: `tools/blender/iskelet.py` (`rig`, `bind`, `clip`). Klip = zaman (0-1) alan işlev.
+- Kurye: Skeleton3D + AnimationPlayer (`hero_rig.gd`). Klipler: idle run attack run_attack cast hit die.
+- Canavar ve boss: kemik pozları dokuya yazılır (`pose_bank.gd`), MultiMesh içinde gölgelendirici okur; köşe başına en çok 2, model başına en çok 32 kemik. Klip seçimi `swarm_anim.gd`.
+- Düşük ve orta kalitede yarı üçgenli hâl kendiliğinden kullanılır; ekran dışındaki canavar çizilmez.
+- Oyun içi resim: `bash tools/vitrin.sh <harita> <sira|dovus|olum|boss|kurye:klip:0.5> resim.png [kareler]`.
 
 Yapay zekâ ile üretilen görsel/ses `assets/KAYNAKLAR.md`ye yazılır.

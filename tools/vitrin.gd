@@ -1,0 +1,74 @@
+extends SceneTree
+## Modellerin oyun içi resmini çeker: `tools/vitrin.sh <harita> <sahne> <resim> [kareler]`. Sahne: sira | dovus | olum | boss | kurye:<klip>:<0-1>. Birden çok kare virgülle: resim_1.png ...
+
+const LINE := {"ENM_001": Vector3(-2.6, 0, 0.6), "ENM_002": Vector3(1.9, 0, -1.7), "ENM_003": Vector3(3.0, 0, 0.9)}
+
+var main: Node
+var n := 0
+var done := 0
+
+func _process(_delta: float) -> bool:
+	var args := OS.get_cmdline_user_args()
+	if main == null:
+		seed(5)
+		(load("res://game/scripts/core/settings.gd") as GDScript).values["kalite"] = 2.0
+		(load("res://game/scripts/ui/menu.gd") as GDScript).skip = true
+		main = (load("res://game/scenes/main.tscn") as PackedScene).instantiate()
+		root.add_child(main)
+		return false
+	n += 1
+	var shots := (args[3] if args.size() > 3 else "60").split(",")
+	var next := int(shots[done])
+	RenderingServer.render_loop_enabled = n >= next - 2
+	var swarm: RefCounted = main.swarm_view.swarm
+	var hero: Node3D = main.player
+	if n == 3:
+		main.load_map(args[0])
+		main.town.return_at = Vector3.INF
+		main.town._set_zone(false)
+		main.town._place(main.start_at)
+		hero.health.setup(100000.0)
+		swarm.clear()
+		for layer in main.find_children("*", "CanvasLayer", true, false):
+			(layer as CanvasLayer).visible = false
+		if args[1] == "boss":
+			swarm.spawn("BOS_001", hero.position + Vector3(0.5, 0, -4.2), 0.0)
+		elif args[1] in ["sira", "dovus", "olum"]:
+			for id: String in LINE:
+				var side := 1 if args[1] == "sira" else 3
+				for k in side:
+					swarm.spawn(id, main.room.nearest_safe(hero.position + LINE[id] * (1.0 if side == 1 else 1.3) + Vector3(k * 1.3 - 1.3 * (side - 1) / 2.0, 0, -k * 1.4)), 0.0)
+	if n < 4:
+		return false
+	hero.health.invulnerable = 0.0
+	hero.visible = true
+	if args[1] == "olum" and n == 30:
+		swarm.damage_area(hero.position, 30.0, 99999.0)
+	if args[1] == "sira":
+		# Dursunlar: yalnız duruş görünsün.
+		for i in swarm.count():
+			swarm.pos[i] = swarm.home[i]
+			swarm.timer[i] = 5.0
+			swarm.phase[i] = 0
+		hero.rotation.y = 0.35
+	if args[1].begins_with("kurye:"):
+		var rig: Node3D = hero.get_node("Model")
+		rig._hold = INF
+		rig.anim.play(args[1].get_slice(":", 1), 0.0)
+		rig.anim.seek(rig.anim.current_animation_length * float(args[1].get_slice(":", 2)), true)
+	var cam: Camera3D = main.camera
+	if not args[1] in ["dovus", "olum"]:
+		var back := 7.4 if args[1] == "boss" else (4.4 if args[1].begins_with("kurye") else 6.6)
+		cam.set_process(false)
+		cam.global_position = hero.position + Vector3(0, 0.62, 0.78).normalized() * back + Vector3(0, 0.7, -0.6)
+		cam.look_at(hero.position + Vector3(0, 1.0 if args[1] != "boss" else 1.6, -0.6 if args[1] != "boss" else -2.0))
+	if n < next:
+		return false
+	done += 1
+	var path := args[2] if shots.size() == 1 else args[2].replace(".png", "_%d.png" % done)
+	root.get_texture().get_image().save_png(path)
+	print("VITRIN " + path)
+	if done < shots.size():
+		return false
+	quit()
+	return true

@@ -560,6 +560,61 @@ func test_modeller_yuklenir() -> void:
 		var mat: StandardMaterial3D = mesh.surface_get_material(0)
 		check(mesh.get_surface_count() >= 1 and mat.vertex_color_use_as_albedo, "köşe rengi yok: MDL_%03d" % n)
 
+func test_iskeletli_modeller() -> void:
+	var bank: GDScript = load("res://game/scripts/enemies/pose_bank.gd")
+	var db := _db()
+	var need := {"ENM_001": ["idle", "run", "attack", "hit", "die"], "ENM_002": ["idle", "run", "attack", "hit", "die"],
+		"ENM_003": ["idle", "run", "ready", "charge", "hit", "die"], "BOS_001": ["idle", "run", "slam", "cast", "die"]}
+	for id: String in need:
+		var set_: Dictionary = bank.of(db.get_data(id)["model"])
+		var image: Image = (set_["texture"] as Texture2D).get_image()
+		for clip: String in need[id]:
+			check(set_["clips"].has(clip), "%s klibi yok: %s" % [id, clip])
+			# Poz gerçekten işlenmiş mi: klibin ortası ilk karesinden farklı olmalı.
+			var row: int = set_["clips"][clip]["row"]
+			var moved := 0.0
+			for x in image.get_width():
+				var a := image.get_pixel(x, row)
+				var b := image.get_pixel(x, row + int(set_["clips"][clip]["frames"] * 0.35))
+				moved += absf(a.r - b.r) + absf(a.g - b.g) + absf(a.b - b.b) + absf(a.a - b.a)
+			check(moved > 0.05, "%s %s kıpırdamıyor" % [id, clip])
+		check(image.get_height() < 1000, "poz satırı yarım duyarlıkta kalmalı")
+	db.free()
+
+func test_canavar_klip_secimi() -> void:
+	var anim: GDScript = load("res://game/scripts/enemies/swarm_anim.gd")
+	var s := _kinds()
+	for id: String in ["ENM_001", "ENM_003"]:
+		s.spawn(id, Vector3(5, 0, 0), 0.0)
+	var far := Vector3(40, 0, 0)
+	anim.advance(s.look[0], s, 0, 0.1, far)
+	check(s.look[0]["clip"] == "idle", "duran canavar")
+	for n in 5:
+		s.pos[0] += Vector3(0.28, 0, 0)
+		anim.advance(s.look[0], s, 0, 0.1, far)
+	check(s.look[0]["clip"] == "run", "yürüyen canavar")
+	s.flash[0] = 0.1
+	anim.advance(s.look[0], s, 0, 0.1, far)
+	check(s.look[0]["clip"] == "hit", "vurulan canavar")
+	s.phase[1] = 1
+	anim.advance(s.look[1], s, 1, 0.1, far)
+	check(s.look[1]["clip"] == "ready", "hücuma hazırlanan")
+	s.phase[1] = 2
+	anim.advance(s.look[1], s, 1, 0.1, far)
+	check(s.look[1]["clip"] == "charge", "hücum eden")
+	var gone: Array = []
+	s.removed.connect(func(_at: Vector3, data: Dictionary, _fell: bool) -> void: gone.append(data))
+	s.hit(0, 99999.0)
+	check(gone.size() == 1 and gone[0]["look"]["clip"] == "hit" and s.look.size() == 1, "ölenin görünümü taşınmalı")
+
+func test_kurye_iskeleti() -> void:
+	var model: Node3D = (load("res://game/scripts/map/models.gd") as GDScript).instance("MDL_025")
+	var anim: AnimationPlayer = model.find_children("*", "AnimationPlayer", true, false)[0]
+	for clip: String in ["idle", "run", "attack", "run_attack", "cast", "hit", "die"]:
+		check(anim.has_animation(clip), "Kurye klibi yok: " + clip)
+	check(model.find_children("*", "Skeleton3D", true, false).size() == 1, "iskelet yok")
+	model.free()
+
 func test_kurye_parcalari() -> void:
 	var models: GDScript = load("res://game/scripts/map/models.gd")
 	var model: Node3D = models.instance("MDL_001")
@@ -845,9 +900,4 @@ func test_ornek_kose() -> void:
 		if entry[0] in ["melek", "agac", "sutun", "sutun_kirik"]:
 			check(room.is_blocked(Vector3(entry[1], 0, entry[2])), "%s yolu kesmeli" % entry[0])
 		check(room.grid.state[room.tile_at(Vector3(entry[1], 0, entry[2]))] != room.TileGrid.BOSLUK, "%s boşlukta" % entry[0])
-	var old: Array = []
-	for part in (load("res://game/scripts/map/models.gd") as GDScript).instance("MDL_001").get_children():
-		old.append(String(part.name))
-	for part in (load("res://game/scripts/map/models.gd") as GDScript).instance("MDL_025").get_children():
-		check(old.has(String(part.name)), "yeni Kurye parçası: %s" % part.name)
 	room.free()

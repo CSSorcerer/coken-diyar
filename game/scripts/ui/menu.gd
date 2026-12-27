@@ -19,6 +19,18 @@ func _ready() -> void:
 		open(true)
 	skip = true
 
+## Android geri tuşu: menüyü açar, kapatır; açılış menüsünde oyundan çıkar.
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_WM_GO_BACK_REQUEST:
+		return
+	if _panel == null:
+		open(false)
+	elif _title:
+		get_tree().call_group("kayit", "save_game")
+		get_tree().quit()
+	else:
+		close()
+
 func open(title: bool) -> void:
 	if _panel or get_tree().paused:
 		return

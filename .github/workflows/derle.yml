@@ -23,8 +23,16 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.local/share/godot/export_templates
-          key: godot-4.7.2
+          key: godot-4.7.2-android
       - run: bash tools/build.sh
+      - run: bash tools/build_apk.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CokenDiyar-Android
+          path: build/android/CokenDiyar.apk
+          retention-days: 14
+      # Telefondan tek dokunuşla insin diye web sayfasının yanına da konur.
+      - run: cp build/android/CokenDiyar.apk build/web/CokenDiyar.apk
       - uses: actions/upload-artifact@v4
         with:
           name: CokenDiyar-Windows

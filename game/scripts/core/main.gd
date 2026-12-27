@@ -209,7 +209,7 @@ func save_game() -> void:
 
 ## Uygulama arkaya atılınca ya da kapanınca kaydet.
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_CLOSE_REQUEST:
+	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_CLOSE_REQUEST:
 		if is_node_ready():
 			save_game()
 

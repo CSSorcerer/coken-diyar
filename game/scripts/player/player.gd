@@ -31,6 +31,12 @@ func setup(data: Dictionary, floor_half: float) -> void:
 	dash_cooldown = data["atilma"]["bekleme"]
 	half_extent = floor_half
 	health.setup(data["can"])
+	health.setup_mana(data["mana"], data["mana_dolum"])
+
+## Vururken hedefe döner.
+func face(direction: Vector2) -> void:
+	facing = direction.normalized()
+	rotation.y = atan2(facing.x, facing.y)
 
 func is_dashing() -> bool:
 	return _dash_left > 0.0

@@ -2,6 +2,8 @@
  "id": "CHR_001",
  "ad": "Kurye",
  "can": 100,
+ "mana": 50,
+ "mana_dolum": 2.0,
  "hiz": 6.0,
  "atilma_bekleme": 2.5,
  "silah": "WPN_001",

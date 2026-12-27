@@ -6,6 +6,13 @@ static func ensure() -> void:
 	_action("move_right", [_key(KEY_D), _axis(JOY_AXIS_LEFT_X, 1.0)])
 	_action("move_up", [_key(KEY_W), _axis(JOY_AXIS_LEFT_Y, -1.0)])
 	_action("move_down", [_key(KEY_S), _axis(JOY_AXIS_LEFT_Y, 1.0)])
+	var attack: Array = [_key(KEY_J), _button(JOY_BUTTON_X)]
+	# Dokunmatikte her parmak fare tıklaması da üretir; o yüzden fare yalnız masaüstünde.
+	if not DisplayServer.is_touchscreen_available():
+		var click := InputEventMouseButton.new()
+		click.button_index = MOUSE_BUTTON_LEFT
+		attack.append(click)
+	_action("attack", attack)
 	_action("dash", [_key(KEY_SPACE), _button(JOY_BUTTON_A)])
 
 static func _action(name: String, events: Array) -> void:

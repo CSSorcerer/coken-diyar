@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#07080f">
+<title>Crumbling Realm</title>
+<!-- Web açılış ekranı (GDD 11, "Web açılışı"). $GODOT_* yerlerini Godot, PAKET ve KAPAK yerlerini tools/web/bitir.py doldurur. -->
+<style>
+html,body,#canvas{margin:0;padding:0;border:0}
+html,body{height:100%;background:#07080f;color:#e9dcc0;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+#canvas{display:block}
+#canvas:focus{outline:none}
+#acilis{position:fixed;inset:0;overflow:hidden;font-family:Georgia,"Noto Serif","Times New Roman",serif;
+ --fx:calc(50% - 9.8vmax);--fy:calc(45% + .5vmax); /* Fenerin resimdeki yeri (kapak.py): kare resim uzun kenara göre büyür. */
+ background:radial-gradient(60% 45% at 50% 42%,#3a2414 0,#15131f 55%,#07080f 100%);transition:opacity .9s ease}
+#acilis.bitti{opacity:0;pointer-events:none}
+#resim{position:absolute;inset:0;background-position:50% 45%;background-size:cover;opacity:0;transition:opacity 1.2s ease}
+#resim.geldi{opacity:1}
+/* Fenerin ışığı: iki katman farklı hızda titrer, hiç aynı ana denk gelmez. Yalnız saydamlık ve boy oynar: oyun kurulurken de akar. */
+.isik{position:absolute;left:var(--fx,50%);top:var(--fy,45%);width:90vmax;height:90vmax;margin:-45vmax 0 0 -45vmax;pointer-events:none;mix-blend-mode:screen;will-change:opacity,transform;
+ background:radial-gradient(closest-side,rgba(255,176,84,.34),rgba(255,122,40,.13) 34%,rgba(255,110,30,0) 72%);animation:nefes 4.7s ease-in-out infinite}
+.isik+.isik{width:26vmax;height:26vmax;margin:-13vmax 0 0 -13vmax;background:radial-gradient(closest-side,rgba(255,226,160,.5),rgba(255,160,70,0));animation:titre 1.9s linear infinite}
+@keyframes nefes{0%,100%{opacity:.72;transform:scale(1)}45%{opacity:1;transform:scale(1.05)}70%{opacity:.82;transform:scale(1.01)}}
+@keyframes titre{0%,100%{opacity:.75}13%{opacity:.95}21%{opacity:.6}34%{opacity:.9}55%{opacity:.7}62%{opacity:1}80%{opacity:.8}}
+#perde{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,12,.86) 0,rgba(5,6,12,.28) 26%,rgba(5,6,12,0) 45%,rgba(5,6,12,.55) 68%,rgba(5,6,12,.95) 100%)}
+/* Fenerden kopan korlar. */
+.kor{position:absolute;left:var(--fx,50%);top:var(--fy,45%);width:3px;height:3px;border-radius:50%;background:#ffb65c;opacity:0;animation:yuksel 7s linear infinite}
+@keyframes yuksel{0%{opacity:0;transform:translate(0,0)}12%{opacity:.9}70%{opacity:.35}100%{opacity:0;transform:translate(var(--x),-34vh) scale(.4)}}
+header,footer{position:absolute;left:0;right:0;text-align:center;padding:0 max(20px,env(safe-area-inset-left))}
+header{top:max(5vh,env(safe-area-inset-top))}
+h1{margin:0;font-weight:400;font-size:clamp(30px,8.4vmin,76px);letter-spacing:.14em;text-indent:.14em;text-transform:uppercase;color:#ffd894;text-shadow:0 0 28px rgba(255,150,50,.45),0 2px 0 #2a1408}
+header p{margin:.5em 0 0;font-style:italic;font-size:clamp(14px,2.6vmin,21px);color:#cbb68f}
+footer{bottom:max(4.5vh,env(safe-area-inset-bottom))}
+#soz{min-height:3.1em;max-width:34em;margin:0 auto 1.1em;font-size:clamp(15px,2.9vmin,21px);line-height:1.5;color:#e9dcc0;text-shadow:0 1px 6px #000;transition:opacity .5s}
+#cubuk{position:relative;height:6px;max-width:560px;margin:0 auto;background:rgba(10,9,14,.8);border:1px solid #6b4a2a;border-radius:4px;box-shadow:0 0 0 3px rgba(0,0,0,.35)}
+#dolu{position:absolute;inset:0;border-radius:3px;transform:scaleX(0);transform-origin:0 50%;transition:transform .35s ease-out;background:linear-gradient(90deg,#7a2b12,#e07a26 70%,#ffd894)}
+#durum{display:flex;justify-content:space-between;max-width:560px;margin:.7em auto 0;font-size:14px;color:#b7a27c;font-variant-numeric:tabular-nums}
+#hata{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-sizing:border-box;width:min(92vw,520px);max-height:88vh;overflow:auto;padding:24px;background:rgba(12,11,18,.94);border:1px solid #8a5a2c;border-radius:6px;text-align:center;line-height:1.55;font-size:17px}
+#hata h2{margin:0 0 .5em;font-weight:400;color:#ffd894;font-size:23px}
+#hata button{margin-top:1em;padding:.7em 1.6em;font:inherit;color:#ffe9c4;background:#5a2412;border:1px solid #c98a45;border-radius:4px}
+@media (max-height:460px){#soz{min-height:1.6em;margin-bottom:.7em}header p{display:none}}
+@media (prefers-reduced-motion:reduce){.isik,.kor{animation:none}.isik{opacity:.85}}
+</style>
+$GODOT_HEAD_INCLUDE
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<div id="acilis">
+ <div id="resim"></div>
+ <div id="perde"></div>
+ <i class="isik"></i><i class="isik"></i>
+ <i class="kor" style="--x:-22px"></i><i class="kor" style="--x:34px;animation-delay:2.3s"></i><i class="kor" style="--x:9px;animation-delay:4.6s"></i>
+ <header><h1>Crumbling Realm</h1><p>The ground will fail before the last delivery.</p></header>
+ <footer>
+  <div id="soz"></div>
+  <div id="cubuk" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><div id="dolu"></div></div>
+  <div id="durum"><span id="sol">Finding the road…</span><span id="sag"></span></div>
+ </footer>
+ <div id="hata" role="alert"></div>
+</div>
+<noscript><p style="position:fixed;left:0;right:0;top:45%;text-align:center">Crumbling Realm needs JavaScript. Please turn it on and reload the page.</p></noscript>
+<script>
+'use strict';
+// Sıkışık motorun adı .bin: sunucu .gz uzantısını kendiliğinden açmaya kalkmasın.
+const PAKET = /*PAKET*/null; // {"index.pck":{b:bayt,h:özet},"index.wasm":{b,h,ham,gz:true}}
+const el = (id) => document.getElementById(id);
+const MB = (b) => (b / 1e6).toFixed(1);
+
+// Her söz ya oyunda işe yarar ya da diyarın bir sırrını açar.
+const SOZLER = [
+ 'The Courier carries one parcel for each name on the list. The list keeps growing. The road keeps shrinking.',
+ 'Cracked slabs were laid over hollow graves. If the floor groans, it is already too late to stand still.',
+ 'A dash carries you over a gap. Walking does not.',
+ 'Lanterns along the graveyard road were lit by earlier couriers. Where the lights stop, so did they.',
+ 'Lure a charging beast toward a broken edge. The abyss asks for no blade.',
+ 'Rifat the Sage reads what is written on old iron. Unread magic still weighs on the hand that holds it.',
+ 'Nermin the Healer never asks how you were hurt. She asks who was still down there.',
+ 'Husnu the Trader buys anything with a story. He pays less when the story is true.',
+ 'When you fall in battle, part of your gold stays below. Spend it, or be ready to lose it.',
+ 'The Grave Warden was set to keep the dead in. Nobody told him when to stop.',
+ 'Health does not mend by itself. Keep one red flask for the way home.',
+ 'A struck pillar falls away from the blow. Put the enemy behind it, and let the stone do the work.'
+];
+let soz = Math.floor(Math.random() * SOZLER.length);
+function sozGec() {
+ el('soz').style.opacity = 0;
+ setTimeout(() => { soz = (soz + 1) % SOZLER.length; el('soz').textContent = SOZLER[soz]; el('soz').style.opacity = 1; }, 450);
+}
+el('soz').textContent = SOZLER[soz];
+let sozSaat = setInterval(sozGec, 7000);
+el('acilis').addEventListener('click', (e) => { if (e.target.tagName !== 'BUTTON') { clearInterval(sozSaat); sozGec(); sozSaat = setInterval(sozGec, 7000); } });
+
+// Çubuğun ilk %85'i indirme, kalanı oyunun kurulması (kendi adımlarını game/scripts/core/boot.gd bildirir).
+let dolu = 0;
+function cubuk(oran, sol, sag) {
+ dolu = Math.max(dolu, Math.min(oran, 1));
+ el('dolu').style.transform = `scaleX(${dolu})`;
+ el('cubuk').setAttribute('aria-valuenow', Math.round(dolu * 100));
+ if (sol !== undefined) el('sol').textContent = sol;
+ if (sag !== undefined) el('sag').textContent = sag;
+}
+
+function hata(baslik, metin, dugme) {
+ const h = el('hata');
+ h.textContent = '';
+ h.append(Object.assign(document.createElement('h2'), { textContent: baslik }), Object.assign(document.createElement('div'), { textContent: metin }));
+ if (dugme) h.append(Object.assign(document.createElement('button'), { textContent: dugme, onclick: () => location.reload() }));
+ h.style.display = 'block';
+ document.querySelector('footer').style.visibility = 'hidden';
+}
+
+// --- İndirme: bağlantı koparsa kaldığı bayttan sürer; ikinci açılışta tarayıcının deposundan gelir. ---
+// Depo anahtarı dosyanın özetidir. Yeni sürümün sayfası yeni özet taşır: eski dosya bulunmaz, silinir. Bayat kalma olmaz.
+const DEPO = 'crumbling-realm';
+const asilFetch = window.fetch.bind(window);
+const inen = {}; // dosya -> inen bayt
+let toplam = 0, basla = 0, agdan = 0, kopuk = false;
+
+function indirmeYaz() {
+ const n = Object.values(inen).reduce((a, b) => a + b, 0);
+ let kalan = '';
+ const sn = (performance.now() - basla) / 1000;
+ if (kopuk) kalan = 'connection lost, retrying…';
+ else if (agdan > 5e5 && sn > 3 && n < toplam) {
+  const s = (toplam - n) / (agdan / sn);
+  kalan = s > 90 ? `about ${Math.round(s / 60)} min left` : `about ${Math.max(5, Math.ceil(s / 5) * 5)} s left`;
+ }
+ cubuk(0.85 * n / toplam, n < toplam ? `${MB(n)} / ${MB(toplam)} MB` : 'Lighting the lantern…', n < toplam ? kalan : '');
+}
+
+const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
+async function depo() { try { return await caches.open(DEPO); } catch (e) { return null; } }
+
+// Dosyanın bütün baytlarını akıtır; `ver` her parçayı alır.
+async function akit(ad, p, ver) {
+ const url = `${ad}${p.gz ? '.bin' : ''}?h=${p.h}`;
+ const d = await depo();
+ const eski = d && await d.match(url).catch(() => null);
+ if (eski) {
+  const b = new Uint8Array(await eski.arrayBuffer());
+  if (b.length === p.b) { inen[ad] = p.b; indirmeYaz(); ver(b); return; }
+  await d.delete(url);
+ }
+ const parcalar = [];
+ let n = 0, deneme = 0, kimlik = '';
+ while (n < p.b) {
+  try {
+   const r = await asilFetch(url, n && kimlik ? { headers: { Range: `bytes=${n}-`, 'If-Range': kimlik } } : {});
+   if (r.status === 404) throw Object.assign(new Error('yok'), { kalici: true });
+   if (!r.ok) throw new Error('HTTP ' + r.status);
+   kimlik = r.headers.get('ETag') || '';
+   let atla = r.status === 206 ? 0 : n; // Sunucu baştan yolladıysa elimizdeki kısmı atla.
+   const oku = r.body.getReader();
+   for (;;) {
+    // Yarım dakika hiç bayt gelmezse bağlantı ölmüştür: kes, kaldığı yerden yeniden iste.
+    let saat;
+    const { done, value } = await Promise.race([oku.read(), new Promise((_, red) => { saat = setTimeout(() => { red(new Error('sustu')); oku.cancel().catch(() => {}); }, 30000); })]).finally(() => clearTimeout(saat));
+    if (done) break;
+    const v = atla ? value.subarray(Math.min(atla, value.length)) : value;
+    atla -= value.length - v.length;
+    if (!v.length) continue;
+    parcalar.push(v); ver(v);
+    n += v.length; agdan += v.length; inen[ad] = n; deneme = 0; kopuk = false;
+    indirmeYaz();
+   }
+   if (n < p.b) throw new Error('eksik');
+  } catch (e) {
+   if (e.kalici || ++deneme > 40) throw e;
+   kopuk = true; indirmeYaz();
+   await bekle(Math.min(8000, 700 * deneme));
+  }
+ }
+ // Sağlamsa sakla; değilse yayın tam bu sırada yenilenmiştir: taze sayfayla bir kez yeniden başla.
+ const blob = new Blob(parcalar);
+ let saglam = n === p.b;
+ if (saglam && window.crypto && crypto.subtle) {
+  const o = new Uint8Array(await crypto.subtle.digest('SHA-256', await blob.arrayBuffer()));
+  saglam = Array.from(o.subarray(0, 8), (x) => x.toString(16).padStart(2, '0')).join('') === p.h;
+ }
+ if (!saglam) return tazele();
+ if (d) {
+  for (const k of await d.keys()) if (new URL(k.url).pathname.endsWith('/' + url.split('?')[0]) && !k.url.endsWith(p.h)) await d.delete(k);
+  await d.put(url, new Response(blob)).catch(() => {}); // Yer yoksa saklanmaz, oyun yine açılır.
+ }
+}
+
+function tazele() {
+ let once = true;
+ try { once = sessionStorage.getItem('taze') === '1'; sessionStorage.setItem('taze', '1'); } catch (e) { /* gizli pencere */ }
+ if (once) return; // İkinci kez de uymadı: saklamadan devam et, oyun yine açılabilir.
+ location.replace(location.pathname + '?t=' + Date.now());
+ return new Promise(() => {});
+}
+
+// Motor dosyalarını kendi isteğiyle ister; araya girip yukarıdaki yoldan veririz.
+if (PAKET && window.ReadableStream) {
+ if (!window.DecompressionStream) for (const p of Object.values(PAKET)) if (p.gz) { delete p.gz; p.b = p.ham; p.h = p.hamh; }
+ for (const [ad, p] of Object.entries(PAKET)) { toplam += p.b; inen[ad] = 0; }
+ window.fetch = (istek, ayar) => {
+  const p = PAKET[istek];
+  if (!p) return asilFetch(istek, ayar);
+  basla = basla || performance.now();
+  let govde = new ReadableStream({
+   start(c) {
+    akit(istek, p, (v) => c.enqueue(v)).then(() => c.close(), (e) => { c.error(e); coktu(e); });
+   }
+  });
+  if (p.gz) govde = govde.pipeThrough(new DecompressionStream('gzip'));
+  return Promise.resolve(new Response(govde, { headers: { 'Content-Type': istek.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream' } }));
+ };
+}
+
+function coktu(e) {
+ console.error(e);
+ const yazi = e && e.message ? e.message : String(e);
+ hata('The road is blocked', /yok|HTTP|eksik|sustu|fetch|network/i.test(yazi) ? 'The download could not be finished. Check your connection; what has arrived is not lost if you try again soon.' : yazi, 'Try again');
+}
+
+// --- Oyunun kendisi bu ikisini çağırır (boot.gd). ---
+let bekci = 0;
+window.diyarAdim = (oran, yazi) => { if (!el('acilis')) return; cubuk(0.85 + 0.15 * oran, yazi, ''); clearTimeout(bekci); bekci = setTimeout(window.diyarHazir, 30000); };
+window.diyarHazir = () => {
+ if (!el('acilis')) return;
+ clearTimeout(bekci); clearInterval(sozSaat);
+ cubuk(1);
+ try { sessionStorage.removeItem('taze'); } catch (e) { /* gizli pencere */ }
+ el('acilis').classList.add('bitti');
+ setTimeout(() => el('acilis') && el('acilis').remove(), 1000);
+ el('canvas').focus();
+};
+</script>
+<script src="$GODOT_URL"></script>
+<script>
+(() => {
+ const AYAR = $GODOT_CONFIG;
+ if (typeof Engine === 'undefined') { coktu(new Error('network')); return; }
+ if (!Engine.isWebGLAvailable(2)) {
+  hata('This lantern needs a newer browser', 'Crumbling Realm draws with WebGL 2, and this browser has it missing or switched off. Update Chrome, Firefox or Safari, turn on hardware acceleration in its settings, or try another device.', 'Try again');
+  return;
+ }
+ const eksik = Engine.getMissingFeatures({ threads: $GODOT_THREADS_ENABLED });
+ if (eksik.length) { hata('Something is missing', eksik.join('\n'), 'Try again'); return; }
+ const motor = new Engine(AYAR);
+ motor.startGame({ onProgress: (n, t) => { if (!PAKET && t > 0) cubuk(0.85 * n / t, `${MB(n)} / ${MB(t)} MB`); } })
+  .then(() => { bekci = bekci || setTimeout(window.diyarHazir, 30000); }, coktu);
+})();
+</script>
+<style>#resim{background-image:url("/*KAPAK*/")}</style>
+<script>el('resim').classList.add('geldi');</script>
+</body>
+</html>

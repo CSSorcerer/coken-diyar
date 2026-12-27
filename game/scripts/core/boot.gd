@@ -1,0 +1,123 @@
+extends CanvasLayer
+## Açılış sahnesi: ağır işleri karelere böler, ilk ekran donmasın. Webde ilerlemeyi sayfaya bildirir
+## (tools/web/kabuk.html: diyarAdim, diyarHazir); bilgisayarda kendi karanlık ekranını çizer.
+
+const Models := preload("res://game/scripts/map/models.gd")
+const PoseBank := preload("res://game/scripts/enemies/pose_bank.gd")
+const MAIN := "res://game/scenes/main.tscn"
+const GOLD := Color("ffd894")
+
+var _kept: Array[Resource] = [] ## Oyun sahnesi kurulana dek bellekten düşmesinler.
+var _screen: ColorRect
+var _bar: ColorRect
+var _line: Label
+
+func _ready() -> void:
+	_draw_screen()
+	await _step(0.0, "UI_BOOT_PAINT")
+	var ids: Array = Models.SETS.keys()
+	for i in ids.size():
+		_kept.append(load("res://assets/models/%s.glb" % ids[i]))
+		Models.paint(Models.SETS[ids[i]])
+		await _step(0.5 * (i + 1) / ids.size(), "UI_BOOT_PAINT")
+	var beasts := Db.all("ENM_")
+	beasts.merge(Db.all("BOS_"))
+	var n := 0
+	for id: String in beasts:
+		PoseBank.of(beasts[id]["model"])
+		n += 1
+		await _step(0.5 + 0.2 * n / beasts.size(), "UI_BOOT_BEASTS")
+	await _step(0.7, "UI_BOOT_TOWN")
+	_open()
+
+func _open() -> void:
+	var tree := get_tree()
+	var main: Node = (load(MAIN) as PackedScene).instantiate()
+	tree.root.add_child(main)
+	tree.current_scene = main
+	_tell(0.9, "UI_BOOT_LANTERNS")
+	await _warm(main)
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("window.diyarHazir && window.diyarHazir()", true)
+		queue_free()
+		return
+	# Önce yazılar gider: menünün başlığıyla üst üste binmesin.
+	var fade := create_tween()
+	for child: CanvasItem in _screen.get_children():
+		fade.parallel().tween_property(child, "modulate:a", 0.0, 0.2)
+	fade.chain()
+	fade.tween_property(_screen, "modulate:a", 0.0, 0.5)
+	fade.tween_callback(queue_free)
+
+## Canavarların gölgelendiricisi ilk çizimde derlenir. Perde arkasında her türden bir tane çizdirilir;
+## yoksa oyun ilk canavarı gördüğü anda takılırdı.
+func _warm(main: Node) -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS # Açılış menüsü oyunu durdurur.
+	var shown: Array[Node3D] = []
+	var hero: Node3D = main.get("player")
+	for layer: MultiMesh in main.get("swarm_view").warm_layers():
+		var one := MultiMesh.new()
+		one.transform_format = layer.transform_format
+		one.use_colors = layer.use_colors
+		one.use_custom_data = layer.use_custom_data
+		one.mesh = layer.mesh
+		one.instance_count = 1
+		one.set_instance_transform(0, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * 0.2), hero.global_position))
+		var node := MultiMeshInstance3D.new()
+		node.multimesh = one
+		main.add_child(node)
+		shown.append(node)
+	for i in 4:
+		await get_tree().process_frame
+	for node in shown:
+		node.queue_free()
+	await get_tree().process_frame
+
+func _step(ratio: float, key: String) -> void:
+	_tell(ratio, key)
+	await get_tree().process_frame
+
+func _tell(ratio: float, key: String) -> void:
+	_bar.scale.x = maxf(ratio, 0.001)
+	_line.text = tr(key)
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("window.diyarAdim && window.diyarAdim(%f, %s)" % [ratio, JSON.stringify(tr(key))], true)
+
+func _draw_screen() -> void:
+	_screen = ColorRect.new()
+	_screen.color = Color("07080f")
+	_screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_screen)
+	var title := _label(tr("UI_GAME_NAME").to_upper(), 64, GOLD, -70.0)
+	title.add_theme_constant_override("outline_size", 12)
+	title.add_theme_color_override("font_outline_color", Color(0.45, 0.18, 0.04, 0.35))
+	_label(tr("UI_TAGLINE"), 22, Color("cbb68f"), 10.0)
+	_line = _label("", 18, Color("b7a27c"), 120.0)
+	var groove := _strip(Color("2a1c12"))
+	groove.name = "Oluk"
+	_bar = _strip(Color("e07a26"))
+
+func _strip(color: Color) -> ColorRect:
+	var r := ColorRect.new()
+	r.color = color
+	r.set_anchors_preset(Control.PRESET_CENTER)
+	r.offset_left = -240.0
+	r.offset_right = 240.0
+	r.offset_top = 96.0
+	r.offset_bottom = 100.0
+	_screen.add_child(r)
+	return r
+
+func _label(text: String, size_px: int, color: Color, y: float) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.set_anchors_preset(Control.PRESET_HCENTER_WIDE)
+	l.anchor_top = 0.5
+	l.anchor_bottom = 0.5
+	l.offset_top = y
+	l.offset_bottom = y
+	l.add_theme_font_size_override("font_size", size_px)
+	l.add_theme_color_override("font_color", color)
+	_screen.add_child(l)
+	return l

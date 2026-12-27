@@ -13,6 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/validate_ids.py
+      - run: python3 tools/doku_ayar.py --denetle
       - run: bash tools/setup.sh
       - run: godot --headless --import 2>&1 | tail -20
       - name: Testler (betik hatası da kırar)
@@ -25,6 +26,9 @@ jobs:
           path: ~/.local/share/godot/export_templates
           key: godot-4.7.2-android
       - run: bash tools/build.sh
+      - name: Web indirme boyu sınırı
+        run: bash tools/boyut.sh
+      - run: node tools/web/dene.mjs build/web
       - run: bash tools/build_apk.sh
       - uses: actions/upload-artifact@v4
         with:

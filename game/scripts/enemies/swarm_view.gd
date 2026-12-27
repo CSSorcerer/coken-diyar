@@ -49,6 +49,10 @@ func apply_quality() -> void:
 		var full: bool = Settings.quality() >= 2 or swarm.defs[id].has("evre_esikleri")
 		(_layers[id] as MultiMesh).mesh = PoseBank.of(swarm.defs[id]["model"])["mesh" if full else "lean"]
 
+## Açılışta gölgelendiricisi önceden derlenecek katmanlar (boot.gd).
+func warm_layers() -> Array:
+	return _layers.values()
+
 ## Ekranın dışındakiler çizilmez. Kenarda birden belirmesin diye nokta oyuncuya doğru çekilip sınanır.
 func _seen(at: Vector3) -> bool:
 	var camera := get_viewport().get_camera_3d()

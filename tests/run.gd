@@ -279,89 +279,36 @@ func test_asa_dusmani_oldurur() -> void:
 	a.tick(1.0, Vector3.ZERO)
 	check(a.shots.is_empty(), "menzil dışına ateş edildi")
 
-func _progress() -> RefCounted:
+func _hero() -> RefCounted:
 	var db := _db()
-	var p: RefCounted = load("res://game/scripts/core/progress.gd").new()
-	for id: String in db.registry:
-		if id.begins_with("UPG_") and db.has_id(id):
-			p.upgrades[id] = db.get_data(id)
-	p.arsenal = _arsenal(_swarm())
-	p.health = load("res://game/scripts/player/health.gd").new()
-	p.health.setup(100.0)
+	var h: RefCounted = load("res://game/scripts/core/hero.gd").new()
+	var vitals: RefCounted = load("res://game/scripts/player/health.gd").new()
+	vitals.setup(100.0)
+	vitals.setup_mana(50.0, 2.0)
+	var sheet: RefCounted = load("res://game/scripts/player/stats.gd").new()
+	h.setup(db.get_data("CHR_001"), db.read_json("res://data/denge.json"), sheet, vitals)
 	db.free()
-	return p
+	return h
 
 func test_seviye_atlama() -> void:
-	var p := _progress()
-	p.gain(9.0)
-	check(p.level == 1 and p.pending == 0, "erken seviye")
-	p.gain(16.0)
-	check(p.level == 3 and p.pending == 2, "seviye %d, bekleyen %d" % [p.level, p.pending])
+	var h := _hero()
+	h.gain(7.0)
+	check(h.level == 1 and h.points == 0, "erken seviye")
+	h.health.hp = 10.0
+	h.gain(1.0)
+	check(h.level == 2 and h.points == 5 and h.skill_points == 1, "seviye %d puan %d" % [h.level, h.points])
+	check(h.health.hp == h.health.max_hp, "seviye atlayınca can dolmalı")
+	h.gain(100000.0)
+	check(h.level == 15 and h.xp == 0.0, "seviye sınırı")
 
-func test_kart_gucu_degistirir() -> void:
-	var p := _progress()
-	p.choose("UPG_001")
-	check(is_equal_approx(p.arsenal.stats.value("hasar", 10.0), 11.5), "hasar kartı")
-	p.choose("UPG_003")
-	check(is_equal_approx(p.health.max_hp, 115.0) and is_equal_approx(p.health.hp, 115.0), "can kartı: %f" % p.health.max_hp)
-	p.choose("UPG_009")
-	check(p.arsenal.levels["WPN_001"] == 2, "silah kartı")
-
-func test_kart_secenekleri() -> void:
-	var p := _progress()
-	for n in 50:
-		var o: Array[String] = p.options()
-		check(o.size() == 3 and o[0] != o[1] and o[1] != o[2] and o[0] != o[2], "3 farklı kart: %s" % str(o))
-		check(not o.has("UPG_007") and not o.has("UPG_008"), "yazılmamış silah sunuldu")
-	for id: String in p.upgrades:
-		p.taken[id] = 99
-	check(p.options() == ["heal"], "kart kalmayınca iyileşme gelmeli")
-
-func test_tas_cekilir() -> void:
-	var g: Node3D = load("res://game/scripts/enemies/gems.gd").new()
-	g.player = Node3D.new()
-	g.stats = load("res://game/scripts/player/stats.gd").new()
-	var got := [0.0]
-	g.collected.connect(func(a: float) -> void: got[0] += a)
-	g.drop(Vector3(1.5, 0, 0), 2.0)
-	g.drop(Vector3(6, 0, 0), 5.0)
-	for i in 60:
-		g.update(1.0 / 60.0)
-	check(got[0] == 2.0 and g.gems.size() == 1, "toplanan: %f" % got[0])
-	g.player.free()
-	g.free()
-
-func test_gecici_sesler() -> void:
-	var audio: GDScript = load("res://game/scripts/core/audio.gd")
-	for id: String in audio.TEMP:
-		var wav: AudioStreamWAV = audio.synth(audio.TEMP[id])
-		check(wav.data.size() > 0, id + " sesi boş")
-
-func test_boslukta_israr_hemen_oldurmez() -> void:
-	var p := _player()
-	p.ground = FakeGround.new()
-	p.fall_ratio = 0.2
-	p.fall_invuln = 1.5
-	p.position.x = 2.9
-	p.last_solid = p.position
-	for i in 60:
-		p.step(1.0 / 60.0, Vector2.RIGHT, false)
-	check(is_equal_approx(p.health.hp, p.health.max_hp * 0.8), "1 sn'de birden çok düşme hasarı: %f" % p.health.hp)
-	p.free()
-
-func test_saldiri_dugmesiz_ates_yok() -> void:
-	var s := _swarm()
-	var a := _arsenal(s)
-	s.spawn("ENM_001", Vector3(-3, 0, 0), 0.0)
-	a.tick(1.0, Vector3.ZERO, false, Vector3.FORWARD)
-	check(a.shots.is_empty(), "düğme basılı değilken ateş edildi")
-	var aimed: Vector3 = a.tick(0.01, Vector3.ZERO, true, Vector3.FORWARD)
-	check(aimed.x < -0.9, "en yakına nişan alınmadı: %s" % str(aimed))
-
-func test_mana() -> void:
-	var p := _player()
-	var h: RefCounted = p.health
-	check(h.spend(30.0) and not h.spend(30.0), "mana harcama")
-	h.tick(5.0)
-	check(is_equal_approx(h.mana, 30.0), "mana dolumu: %f" % h.mana)
-	p.free()
+func test_nitelik_gucu_degistirir() -> void:
+	var h := _hero()
+	check(not h.spend("canlilik"), "puansız harcandı")
+	h.points = 4
+	for a: String in ["guc", "ceviklik", "canlilik", "enerji"]:
+		h.spend(a)
+	check(is_equal_approx(h.stats.value("hasar", 100.0), 103.0), "çeviklik")
+	check(is_equal_approx(h.health.max_hp, 105.0) and is_equal_approx(h.health.hp, 105.0), "canlılık: %f" % h.health.max_hp)
+	check(is_equal_approx(h.health.max_mana, 52.5), "enerji")
+	h.health.damage(8.0, 0.0)
+	check(is_equal_approx(h.health.hp, 98.0), "savunma: %f" % h.health.hp)

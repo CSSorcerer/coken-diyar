@@ -1,0 +1,73 @@
+extends RefCounted
+## Kahramanın seviyesi, tecrübesi ve nitelikleri (GDD 02, 14).
+
+signal leveled
+signal changed
+
+const Stats := preload("res://game/scripts/player/stats.gd")
+const ATTRIBUTES := ["guc", "ceviklik", "canlilik", "enerji"]
+
+var level := 1
+var max_level := 15
+var xp := 0.0
+var points := 0 ## Dağıtılmamış nitelik puanı.
+var skill_points := 0 ## Yetenek ağacı için (T-R08).
+var spent := {"guc": 0, "ceviklik": 0, "canlilik": 0, "enerji": 0}
+
+var rules := {} ## denge.json.
+var stats: RefCounted
+var health: RefCounted
+var base := {} ## Sınıfın taban can, mana, dolum değerleri.
+
+func setup(class_data: Dictionary, denge: Dictionary, stat_sheet: RefCounted, vitals: RefCounted) -> void:
+	base = class_data
+	rules = denge
+	stats = stat_sheet
+	health = vitals
+	max_level = denge["en_cok_seviye"]
+
+func required() -> float:
+	return float(rules["seviye_taban"]) + float(rules["seviye_carpan"]) * level * level
+
+func gain(amount: float) -> void:
+	if level >= max_level:
+		return
+	xp += amount
+	var up := false
+	while level < max_level and xp >= required():
+		xp -= required()
+		level += 1
+		points += int(rules["nitelik_puani"])
+		skill_points += 1
+		up = true
+	if level >= max_level:
+		xp = 0.0
+	if up:
+		# Seviye atlayınca can ve mana dolar.
+		health.heal(health.max_hp)
+		health.mana = health.max_mana
+		leveled.emit()
+	changed.emit()
+
+func spend(attribute: String) -> bool:
+	if points <= 0 or not spent.has(attribute):
+		return false
+	points -= 1
+	spent[attribute] += 1
+	var effects: Dictionary = rules["nitelik"][attribute]
+	for stat: String in effects:
+		stats.add(stat, effects[stat])
+	_refresh()
+	changed.emit()
+	return true
+
+## Azami değerler artınca mevcut can/mana da aynı miktar artar.
+func _refresh() -> void:
+	var hp_gain: float = stats.value("can", base["can"]) - health.max_hp
+	var mana_gain: float = stats.value("mana", base["mana"]) - health.max_mana
+	health.max_hp += hp_gain
+	health.max_mana += mana_gain
+	health.hp += hp_gain
+	health.mana += mana_gain
+	health.mana_regen = stats.value("mana_dolum", base["mana_dolum"])
+	health.armor = float(stats.bonus.get("savunma", 0.0))

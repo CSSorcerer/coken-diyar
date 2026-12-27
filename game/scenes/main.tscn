@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://game/scripts/core/main.gd" id="1"]
 [ext_resource type="Script" path="res://game/scripts/map/tile_room.gd" id="2"]
@@ -13,8 +13,7 @@
 
 [ext_resource type="Script" path="res://game/scripts/weapons/arsenal_view.gd" id="9"]
 
-[ext_resource type="Script" path="res://game/scripts/enemies/gems.gd" id="10"]
-[ext_resource type="Script" path="res://game/scripts/ui/level_screen.gd" id="11"]
+[ext_resource type="Script" path="res://game/scripts/ui/character_screen.gd" id="11"]
 
 [ext_resource type="Script" path="res://game/scripts/fx/bursts.gd" id="12"]
 [ext_resource type="Script" path="res://game/scripts/ui/damage_numbers.gd" id="13"]
@@ -66,9 +65,6 @@ script = ExtResource("8")
 [node name="Silahlar" type="Node3D" parent="."]
 script = ExtResource("9")
 
-[node name="Taslar" type="Node3D" parent="."]
-script = ExtResource("10")
-
 [node name="Patlamalar" type="Node3D" parent="."]
 script = ExtResource("12")
 
@@ -97,7 +93,7 @@ script = ExtResource("6")
 [node name="Dokunmatik" type="Control" parent="Ui"]
 script = ExtResource("5")
 
-[node name="Seviye" type="Control" parent="Ui"]
+[node name="Karakter" type="Control" parent="Ui"]
 script = ExtResource("11")
 
 [node name="Son" type="Control" parent="Ui"]

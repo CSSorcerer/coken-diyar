@@ -1,7 +1,15 @@
 {
- "seviye_tecrube": "5 + 5*seviye",
+ "seviye_tecrube": "taban + carpan*seviye^2",
+ "en_cok_seviye": 15,
+ "nitelik_puani": 5,
+ "nitelik": {
+  "guc": {"savunma": 1},
+  "ceviklik": {"hasar": 0.03},
+  "canlilik": {"can": 0.05},
+  "enerji": {"mana": 0.05, "mana_dolum": 0.03}
+ },
  "seviye_taban": 5,
- "seviye_carpan": 5,
+ "seviye_carpan": 3,
  "dusman_can_dakika": 0.09,
  "dusman_hasar_dakika": 0.04,
  "en_cok_dusman": 150,

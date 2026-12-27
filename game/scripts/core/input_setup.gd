@@ -13,6 +13,7 @@ static func ensure() -> void:
 		click.button_index = MOUSE_BUTTON_LEFT
 		attack.append(click)
 	_action("attack", attack)
+	_action("character", [_key(KEY_C), _button(JOY_BUTTON_BACK)])
 	_action("dash", [_key(KEY_SPACE), _button(JOY_BUTTON_A)])
 
 static func _action(name: String, events: Array) -> void:

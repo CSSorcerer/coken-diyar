@@ -11,8 +11,8 @@ Her sınıf `data/characters/<kimlik>.json`. Sayılar orada.
 ## Nitelikler (seviye başına 5 puan)
 | Nitelik | Etki |
 |---|---|
-| Güç | yakın dövüş hasarı, ağır eşya kuşanma |
-| Çeviklik | uzaktan hasar, savunma |
+| Güç | savunma; ağır eşya kuşanma |
+| Çeviklik | hasar |
 | Canlılık | azami can |
 | Enerji | azami mana, mana dolumu |
 

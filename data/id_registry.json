@@ -337,39 +337,39 @@
  },
  "UPG_001": {
   "ad": "Keskin Işık",
-  "status": "active"
+  "status": "deprecated"
  },
  "UPG_002": {
   "ad": "Hızlı Ayak",
-  "status": "active"
+  "status": "deprecated"
  },
  "UPG_003": {
   "ad": "Kalın Pelerin",
-  "status": "active"
+  "status": "deprecated"
  },
  "UPG_004": {
   "ad": "Çabuk El",
-  "status": "active"
+  "status": "deprecated"
  },
  "UPG_005": {
   "ad": "Mıknatıs",
-  "status": "active"
+  "status": "deprecated"
  },
  "UPG_006": {
   "ad": "Geniş Alan",
-  "status": "active"
+  "status": "deprecated"
  },
  "UPG_007": {
   "ad": "Dönen Koliler",
-  "status": "active"
+  "status": "deprecated"
  },
  "UPG_008": {
   "ad": "Posta Kuşu",
-  "status": "active"
+  "status": "deprecated"
  },
  "UPG_009": {
   "ad": "Fener Asası",
-  "status": "active"
+  "status": "deprecated"
  },
  "WAV_001": {
   "ad": "Mezarlık dalgaları",

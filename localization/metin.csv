@@ -55,14 +55,21 @@ UI_PLAY,Oyna,Play
 UI_SETTINGS,Ayarlar,Settings
 UI_QUIT,Çıkış,Quit
 UI_RETRY,Bir tur daha,One more run
-UI_LEVEL_UP,Seviye atladın,Level up
 UI_COLLAPSE,Çöküyor!,Collapsing!
 UI_GAME_OVER,Düştün kaldın,You are down
 UI_LEVEL,Seviye,Level
-UI_HEAL,Can yenile %20,Heal 20%
-UI_STAT_HASAR,Hasar,Damage
-UI_STAT_HIZ,Hız,Speed
-UI_STAT_CAN,Azami can,Max health
-UI_STAT_BEKLEME,Bekleme,Cooldown
-UI_STAT_TOPLAMA,Toplama alanı,Pickup range
-UI_STAT_ALAN,Menzil,Range
+UI_CHARACTER,Karakter,Character
+UI_POINTS,Dağıtılacak puan,Points to spend
+UI_ATTR_GUC,Güç,Strength
+UI_ATTR_GUC_INFO,Savunma +1,Defense +1
+UI_ATTR_CEVIKLIK,Çeviklik,Dexterity
+UI_ATTR_CEVIKLIK_INFO,Hasar +%3,Damage +3%
+UI_ATTR_CANLILIK,Canlılık,Vitality
+UI_ATTR_CANLILIK_INFO,Azami can +%5,Max health +5%
+UI_ATTR_ENERJI,Enerji,Energy
+UI_ATTR_ENERJI_INFO,Azami mana +%5,Max mana +5%
+UI_DAMAGE,Hasar,Damage
+UI_DEFENSE,Savunma,Defense
+UI_HEALTH,Can,Health
+UI_MANA,Mana,Mana
+UI_CLOSE,Kapat,Close

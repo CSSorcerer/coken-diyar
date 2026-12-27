@@ -11,15 +11,18 @@ var invulnerable := 0.0
 var max_mana := 0.0
 var mana := 0.0
 var mana_regen := 0.0
+var armor := 0.0 ## Darbeden düşülür; en az %25'i geçer.
 
 func setup(value: float) -> void:
 	max_hp = value
 	hp = value
 
 ## Dokunulmazlık sürerken hasar yok sayılır.
-func damage(amount: float, invuln: float) -> void:
+func damage(amount: float, invuln: float, pierce := false) -> void:
 	if hp <= 0.0 or invulnerable > 0.0:
 		return
+	if not pierce:
+		amount = maxf(amount - armor, amount * 0.25)
 	hp = maxf(hp - amount, 0.0)
 	invulnerable = maxf(invulnerable, invuln)
 	hurt.emit(amount)

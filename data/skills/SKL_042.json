@@ -1,0 +1,32 @@
+{
+ "id": "SKL_042",
+ "ad": "Posta Güvercini",
+ "agac": "teslimat",
+ "en_cok": 10,
+ "tur": "aktif",
+ "gerekli_seviye": 12,
+ "satir": 2,
+ "sutun": 1,
+ "on_kosul": "SKL_040",
+ "davranis": "cagir",
+ "mana": 18,
+ "bekleme": 10,
+ "sure": 12,
+ "sure_seviye": 0.6,
+ "adet": 1,
+ "adet_seviye": 0.34,
+ "adet_tavan": 4,
+ "hasar": 16,
+ "hasar_seviye": 7,
+ "ara": 1.3,
+ "ara_seviye": -0.04,
+ "ara_tavan": 0.8,
+ "menzil": 9,
+ "hiz": 13,
+ "silah": "WPN_003",
+ "hasar_turu": "fiziksel",
+ "sinerji": {
+  "SKL_040": 0.05,
+  "SKL_045": 0.04
+ }
+}

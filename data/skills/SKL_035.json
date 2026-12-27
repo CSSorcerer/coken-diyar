@@ -1,0 +1,21 @@
+{
+ "id": "SKL_035",
+ "ad": "Bekçi Halesi",
+ "agac": "fener",
+ "en_cok": 10,
+ "tur": "pasif",
+ "gerekli_seviye": 24,
+ "satir": 4,
+ "sutun": 0,
+ "on_kosul": "SKL_033",
+ "davranis": "aura",
+ "hasar": 7,
+ "hasar_seviye": 4,
+ "yaricap": 2.6,
+ "yaricap_seviye": 0.12,
+ "yaricap_tavan": 3.8,
+ "hasar_turu": "isik",
+ "sinerji": {
+  "SKL_019": 0.03
+ }
+}

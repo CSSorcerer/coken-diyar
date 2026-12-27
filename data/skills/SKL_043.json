@@ -1,0 +1,33 @@
+{
+ "id": "SKL_043",
+ "ad": "Göndericiye İade",
+ "agac": "teslimat",
+ "en_cok": 10,
+ "tur": "aktif",
+ "gerekli_seviye": 18,
+ "satir": 3,
+ "sutun": 0,
+ "on_kosul": "SKL_041",
+ "davranis": "guclen",
+ "mana": 16,
+ "bekleme": 14,
+ "bekleme_seviye": -0.3,
+ "bekleme_tavan": 10,
+ "sure": 8,
+ "kalkan": 2,
+ "kalkan_seviye": 0.35,
+ "kalkan_tavan": 6,
+ "hasar": 26,
+ "hasar_seviye": 11,
+ "geri": 1,
+ "geri_seviye": 0.2,
+ "hiz": 15,
+ "menzil": 9,
+ "delme": 1,
+ "hasar_turu": "fiziksel",
+ "etiket": "koli",
+ "sinerji": {
+  "SKL_001": 0.04,
+  "SKL_022": 0.03
+ }
+}

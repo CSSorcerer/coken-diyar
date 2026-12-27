@@ -9,6 +9,9 @@ func _init() -> void:
 			var before := fails
 			call(m.name)
 			print(("OK   " if fails == before else "HATA ") + str(m.name))
+	for file in DirAccess.get_files_at("res://tests"): # bolum_*.gd: her işin kendi sınamaları.
+		if file.begins_with("bolum_") and file.ends_with(".gd"):
+			(load("res://tests/" + file) as GDScript).new().run(self)
 	print("SONUC: %d hata" % fails)
 	quit(1 if fails > 0 else 0)
 
@@ -299,7 +302,7 @@ func test_seviye_atlama() -> void:
 	check(h.level == 2 and h.points == 5 and h.skill_points == 1, "seviye %d puan %d" % [h.level, h.points])
 	check(h.health.hp == h.health.max_hp, "seviye atlayınca can dolmalı")
 	h.gain(100000.0)
-	check(h.level == 15 and h.xp == 0.0, "seviye sınırı")
+	check(h.level == h.max_level and h.xp == 0.0, "seviye sınırı")
 
 func test_nitelik_gucu_degistirir() -> void:
 	var h := _hero()
@@ -422,14 +425,14 @@ func _book() -> RefCounted:
 
 func test_yetenek_ogrenme() -> void:
 	var b := _book()
-	check(b.blocked("SKL_001") == "seviye", "seviye şartı")
+	check(b.blocked("SKL_030") == "seviye", "seviye şartı")
 	b.hero.level = 6
 	b.hero.skill_points = 3
 	check(b.blocked("SKL_022") == "kosul", "ön koşul")
 	check(b.learn("SKL_019") and b.slots[0] == "SKL_019", "öğrenince yuvaya gelmeli")
 	check(b.learn("SKL_001") and b.slots[1] == "SKL_001", "ikinci yuva")
 	b.assign("SKL_001", 0)
-	check(b.slots == ["SKL_001", "SKL_019"], "yuva değişimi: %s" % str(b.slots))
+	check(b.slots.slice(0, 2) == ["SKL_001", "SKL_019"], "yuva değişimi: %s" % str(b.slots))
 	check(b.learn("SKL_022") and b.hero.skill_points == 0 and not b.learn("SKL_022"), "puan bitti")
 
 func test_yetenek_kullanimi() -> void:

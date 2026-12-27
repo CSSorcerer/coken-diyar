@@ -1,0 +1,18 @@
+{
+ "id": "TRP_004",
+ "ad": "Aç Mezar",
+ "hasar": 7,
+ "gecikme": 0.75,
+ "tutma": 1.4,
+ "tur": "fiziksel",
+ "etki": {
+  "kanama": [
+   2.0,
+   4.0
+  ],
+  "bagli": [
+   1.0,
+   1.4
+  ]
+ }
+}

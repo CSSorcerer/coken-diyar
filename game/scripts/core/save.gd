@@ -36,11 +36,9 @@ static func apply(data: Dictionary, hero: RefCounted, inventory: RefCounted, boo
 	for id: String in k["yetenekler"]:
 		if not book.skills.has(id):
 			continue
-		book.ranks[id] = int(k["yetenekler"][id])
-		var s: Dictionary = book.skills[id]
-		if s["tur"] == "pasif":
-			book.stats.add(s["stat"], float(s["artis"]) * book.ranks[id])
-	for slot in 2:
+		book.raise(id, int(k["yetenekler"][id]))
+	# Eski kayıtta 2 yuva vardı.
+	for slot in mini(book.slots.size(), (k["yuvalar"] as Array).size()):
 		var id: String = k["yuvalar"][slot]
 		book.slots[slot] = id if book.ranks.has(id) else ""
 	_fill(inventory, k["canta"])

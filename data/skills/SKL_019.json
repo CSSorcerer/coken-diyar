@@ -10,5 +10,12 @@
  "hasar": 18,
  "hasar_seviye": 8,
  "yaricap": 3.5,
- "gerekli_seviye": 2
+ "gerekli_seviye": 1,
+ "satir": 0,
+ "sutun": 0,
+ "hasar_turu": "isik",
+ "sinerji": {
+  "SKL_030": 0.05,
+  "SKL_032": 0.04
+ }
 }

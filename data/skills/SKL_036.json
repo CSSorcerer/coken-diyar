@@ -1,0 +1,44 @@
+{
+ "id": "SKL_036",
+ "ad": "Son Işık",
+ "agac": "fener",
+ "en_cok": 10,
+ "tur": "aktif",
+ "gerekli_seviye": 30,
+ "satir": 4,
+ "sutun": 1,
+ "on_kosul": [
+  "SKL_031",
+  "SKL_033"
+ ],
+ "davranis": "nova",
+ "mana": 40,
+ "bekleme": 40,
+ "bekleme_seviye": -1.5,
+ "bekleme_tavan": 25,
+ "hasar": 90,
+ "hasar_seviye": 34,
+ "yaricap": 7,
+ "hasar_turu": "isik",
+ "sifa": 0.15,
+ "sifa_seviye": 0.01,
+ "etki": {
+  "korku": {
+   "guc": 1,
+   "sure": 2
+  },
+  "yanik": {
+   "guc": 8,
+   "sure": 4,
+   "hasarla": true
+  }
+ },
+ "fenerler": {
+  "en_cok": 5,
+  "artis": 0.12
+ },
+ "sinerji": {
+  "SKL_019": 0.05,
+  "SKL_031": 0.05
+ }
+}

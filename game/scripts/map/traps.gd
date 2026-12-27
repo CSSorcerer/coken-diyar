@@ -4,6 +4,9 @@ extends Node3D
 signal sprung ## Diken çıktı, alev parladı ya da çan vurdu.
 signal fired(at: Vector3, id: String, tile: int) ## Aynı an, yeriyle: çevre tepki verir (wreck/ruin.gd).
 
+signal stirred(at: Vector3, id: String, data: Dictionary) ## Uyarı başladı: toprak kabarır, kapak tıkırdar, mektup söner.
+
+const Act1 := preload("res://game/scripts/map/traps_act1.gd")
 const Models := preload("res://game/scripts/map/models.gd")
 const PARTS := {"TRP_001": ["plaka", "diken"], "TRP_002": ["catlak", "alev"], "TRP_003": ["can_direk", "can"]} ## MDL_036; ikincisi oynar.
 const ACTIVE_RANGE := 16.0
@@ -19,11 +22,13 @@ var room: Node3D
 var player: Node3D
 var swarm: RefCounted
 var list: Array[Dictionary] = []
+var letters: Array[Dictionary] = [] ## Uçan yanan mektuplar (TRP_005).
 
 func build(rows: Array, types: Array, seed_value: int) -> void:
 	for trap in list:
 		trap["node"].free()
 	list.clear()
+	letters.clear()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_value
 	for y in rows.size():
@@ -38,15 +43,17 @@ func build(rows: Array, types: Array, seed_value: int) -> void:
 			add(id, tile, turned, rng.randf_range(0.0, 3.0))
 
 func add(id: String, tile: int, turned: bool, offset: float) -> void:
-	var node := Models.build("MDL_036", PARTS[id])
+	var node := Models.build("MDL_036", PARTS[id]) if PARTS.has(id) else Models.build(Act1.MODEL, Act1.PARTS[id])
 	node.position = room.tile_center(tile)
 	node.rotation.y = PI / 2 if turned else 0.0
 	add_child(node)
 	var part: Node3D = node.get_child(1)
 	list.append({"id": id, "tile": tile, "node": node, "part": part, "time": offset, "phase": "", "wait": 0.0})
+	Act1.placed(self, list[-1])
 	_show(list[-1], 0.0)
 
 func _process(delta: float) -> void:
+	Act1.fly(self, delta)
 	for trap in list:
 		var node: Node3D = trap["node"]
 		# Karosu düşen tuzak da gider.
@@ -83,6 +90,8 @@ func _tick(trap: Dictionary, delta: float) -> void:
 		"TRP_003":
 			trap["time"] = fmod(trap["time"] + delta, float(data["periyot"]))
 			_swing(trap, data)
+		_:
+			Act1.tick(self, trap, delta, data, at)
 	_show(trap, delta)
 
 func _fire(trap: Dictionary, at: Vector3) -> void:
@@ -131,6 +140,8 @@ func _show(trap: Dictionary, delta: float) -> void:
 			part.scale = Vector3(1.0, maxf(high, 0.01), 1.0)
 		"TRP_003":
 			part.rotation.z = _angle(trap)
+		_:
+			Act1.show(self, trap, delta, defs[trap["id"]])
 
 func _flat(a: Vector3, b: Vector3) -> float:
 	return Vector2(a.x - b.x, a.z - b.z).length()

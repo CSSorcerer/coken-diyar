@@ -1,0 +1,30 @@
+{
+ "id": "SKL_033",
+ "ad": "Nöbetçi Fener",
+ "agac": "fener",
+ "en_cok": 10,
+ "tur": "aktif",
+ "gerekli_seviye": 18,
+ "satir": 3,
+ "sutun": 0,
+ "on_kosul": "SKL_032",
+ "davranis": "taret",
+ "mana": 20,
+ "bekleme": 6,
+ "sure": 12,
+ "sure_seviye": 0.5,
+ "hasar": 14,
+ "hasar_seviye": 6,
+ "ara": 0.9,
+ "menzil": 7,
+ "menzil_ates": 7,
+ "hiz": 15,
+ "en_cok_kurulu": 1,
+ "en_cok_kurulu_seviye": 0.25,
+ "en_cok_kurulu_tavan": 3,
+ "hasar_turu": "isik",
+ "sinerji": {
+  "SKL_032": 0.05,
+  "SKL_035": 0.05
+ }
+}

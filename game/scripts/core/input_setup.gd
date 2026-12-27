@@ -7,7 +7,7 @@ const Settings := preload("res://game/scripts/core/settings.gd")
 ## Eylem -> varsayılan klavye tuşları. Sıra, tuş atama ekranının sırasıdır.
 const REBINDABLE := {
 	"move_up": [KEY_W], "move_down": [KEY_S], "move_left": [KEY_A], "move_right": [KEY_D],
-	"attack": [KEY_J], "dash": [KEY_SPACE], "skill_1": [KEY_1], "skill_2": [KEY_2],
+	"attack": [KEY_J], "dash": [KEY_SPACE], "skill_1": [KEY_1], "skill_2": [KEY_2], "skill_3": [KEY_3], "skill_4": [KEY_4],
 	"potion_hp": [KEY_Q], "potion_mp": [KEY_E], "interact": [KEY_F], "inventory": [KEY_I],
 	"character": [KEY_C], "skills": [KEY_K], "journal": [KEY_L], "map": [KEY_TAB, KEY_M], "portal": [KEY_T],
 }
@@ -15,11 +15,12 @@ const PAD := {
 	"attack": JOY_BUTTON_X, "skill_1": JOY_BUTTON_B, "skill_2": JOY_BUTTON_Y,
 	"potion_hp": JOY_BUTTON_LEFT_SHOULDER, "potion_mp": JOY_BUTTON_RIGHT_SHOULDER,
 	"character": JOY_BUTTON_DPAD_LEFT, "inventory": JOY_BUTTON_DPAD_RIGHT, "skills": JOY_BUTTON_DPAD_UP,
+	"skill_3": JOY_BUTTON_LEFT_STICK,
 	"journal": JOY_BUTTON_DPAD_DOWN, "map": JOY_BUTTON_BACK, "portal": JOY_BUTTON_RIGHT_STICK,
 }
 const AXES := {
 	"move_left": [JOY_AXIS_LEFT_X, -1.0], "move_right": [JOY_AXIS_LEFT_X, 1.0],
-	"move_up": [JOY_AXIS_LEFT_Y, -1.0], "move_down": [JOY_AXIS_LEFT_Y, 1.0], "attack": [JOY_AXIS_TRIGGER_RIGHT, 1.0],
+	"move_up": [JOY_AXIS_LEFT_Y, -1.0], "move_down": [JOY_AXIS_LEFT_Y, 1.0], "attack": [JOY_AXIS_TRIGGER_RIGHT, 1.0], "skill_4": [JOY_AXIS_TRIGGER_LEFT, 1.0],
 }
 
 static func ensure() -> void:

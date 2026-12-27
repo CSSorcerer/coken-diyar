@@ -1,0 +1,13 @@
+{
+ "id": "SKL_044",
+ "ad": "Teslim Alındı",
+ "agac": "teslimat",
+ "en_cok": 10,
+ "tur": "pasif",
+ "gerekli_seviye": 18,
+ "satir": 3,
+ "sutun": 1,
+ "on_kosul": "SKL_040",
+ "stat": "alindi",
+ "artis": 0.4
+}

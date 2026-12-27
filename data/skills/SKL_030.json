@@ -1,0 +1,28 @@
+{
+ "id": "SKL_030",
+ "ad": "Fener Işını",
+ "agac": "fener",
+ "en_cok": 10,
+ "tur": "aktif",
+ "gerekli_seviye": 6,
+ "satir": 1,
+ "sutun": 0,
+ "on_kosul": "SKL_019",
+ "davranis": "kanal",
+ "mana": 10,
+ "mana_seviye": 0.5,
+ "bekleme": 4,
+ "sure": 1.2,
+ "sure_seviye": 0.05,
+ "sure_tavan": 1.8,
+ "hasar": 34,
+ "hasar_seviye": 13,
+ "menzil": 7,
+ "genislik": 0.6,
+ "agir": 0.5,
+ "hasar_turu": "isik",
+ "sinerji": {
+  "SKL_019": 0.05,
+  "SKL_020": 0.03
+ }
+}

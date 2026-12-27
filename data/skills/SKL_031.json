@@ -1,0 +1,37 @@
+{
+ "id": "SKL_031",
+ "ad": "Kör Eden Parıltı",
+ "agac": "fener",
+ "en_cok": 10,
+ "tur": "aktif",
+ "gerekli_seviye": 12,
+ "satir": 2,
+ "sutun": 0,
+ "on_kosul": "SKL_030",
+ "davranis": "nova",
+ "mana": 14,
+ "bekleme": 9,
+ "bekleme_seviye": -0.25,
+ "bekleme_tavan": 6,
+ "hasar": 6,
+ "hasar_seviye": 3,
+ "yaricap": 5,
+ "hasar_turu": "isik",
+ "etki": {
+  "sersem": {
+   "guc": 1,
+   "sure": 0.8,
+   "sure_seviye": 0.06,
+   "sure_tavan": 1.4
+  },
+  "korku": {
+   "guc": 1,
+   "sure": 2,
+   "sure_seviye": 0.15,
+   "sure_tavan": 3.5
+  }
+ },
+ "sinerji": {
+  "SKL_036": 0.06
+ }
+}

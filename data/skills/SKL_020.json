@@ -6,5 +6,7 @@
  "tur": "pasif",
  "stat": "hasar",
  "artis": 0.06,
- "gerekli_seviye": 2
+ "gerekli_seviye": 1,
+ "satir": 0,
+ "sutun": 1
 }

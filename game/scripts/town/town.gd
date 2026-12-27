@@ -102,7 +102,7 @@ func _set_zone(town: bool) -> void:
 	player.half_extent = ground.grid.width * ground.tile_size * 0.5 - 0.4
 	player.half_depth = ground.grid.height * ground.tile_size * 0.5 - 0.4
 	player.push = Vector3.ZERO
-	main.skill_view.book.trail.clear()
+	main.skill_view.book.clear()
 	var v := FileAccess.get_file_as_string("res://version.txt").strip_edges()
 	main.get_node("Ui/Label").text = "%s\nv%s · #%06d" % [tr("UI_TOWN" if town else main.map_id + "_NAME"), v, main.map_seed]
 

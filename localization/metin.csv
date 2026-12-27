@@ -243,3 +243,121 @@ UI_KEYS_DEFAULT,Varsayılana dön,Restore defaults
 UI_KEY_RIGHT_CLICK,Sağ tık,RMB
 UI_PAD_HELP,A: seç · B: kapat · X: kuşan / tanımla,A: select · B: close · X: equip / identify
 MAP_010_NAME,Örnek Köşe,Sample Corner
+SKL_030_NAME,Fener Işını,Lantern Beam
+SKL_030_DESC,"Fenerin kapağını açıp ışığı tek çizgide toplar. Işın önündeki herkesi deler, sütunda durur; tutarken yavaş yürürsün.",Opens the lantern's shutter and gathers its light into one line. The beam pierces everyone ahead and stops at pillars; you walk slowly while it burns.
+SKL_031_NAME,Kör Eden Parıltı,Blinding Flash
+SKL_031_DESC,"Karanlığa alışmış gözlere tam ışık. Çevrendekiler önce sersemler, sonra senden kaçar.","Full light into eyes used to the dark. Foes around you are stunned, then flee from you."
+SKL_032_NAME,Zincir Işık,Chain Light
+SKL_032_DESC,Alev bir gözden ötekine atlar: canavarların gözündeki yeşil ışığı yol olarak kullanır. Her sıçrayışta biraz söner.,"The flame leaps from eye to eye, using the green light in the monsters as its road. It fades a little with every leap."
+SKL_033_NAME,Nöbetçi Fener,Guardian Lantern
+SKL_033_DESC,Yola bir lonca feneri dikersin; yaklaşana kendiliğinden ateş eder. Işığı güveleri çeker: üstüne üşüşürlerse söner.,"Plants a guild lantern by the road; it fires on whatever comes near. Its light draws moths: if they smother it, it goes out."
+SKL_034_NAME,Ağır Yanan Fitil,Slow Wick
+SKL_034_DESC,Işığın değdiği yer tütmeye devam eder: ışık hasarı 3 saniye boyunca ayrıca yakar.,What your light touches keeps smouldering: light damage also burns for 3 seconds.
+SKL_035_NAME,Bekçi Halesi,Watchman's Glow
+SKL_035_DESC,Fenerin hiç kapanmaz. Yanına sokulan her şey yanar; toprağın altında saklanan bile.,"Your lantern never closes. Whatever creeps up beside you sears, even things hiding under the soil."
+SKL_036_NAME,Son Işık,Last Light
+SKL_036_DESC,"Loncanın son çaresi: çevredeki bütün fenerlerin ışığını bir anlığına ödünç alırsın. Yanan her fener gücü artırır, seni de iyileştirir.","The guild's last resort: you borrow the light of every lantern nearby for one heartbeat. Each lit lantern adds to the blast, and the light heals you."
+SKL_040_NAME,Kapıda Ödeme,Cash on Delivery
+SKL_040_DESC,Alandaki herkesin üstüne ödeme damgası vurur. Damgalı düşman daha çok hasar alır; ölürken borcunu altın ve mana olarak öder.,"Stamps everyone in the area with a bill. Stamped foes take more damage, and pay their debt in gold and mana when they die."
+SKL_041_NAME,Kırılacak Eşya,Handle With Care
+SKL_041_DESC,"Fitili yanan bir paket bırakırsın. Kısa süre sonra patlar, çevresini yakar ve savurur.","Leaves a parcel with a lit fuse. It soon explodes, burning and throwing back everyone around it."
+SKL_042_NAME,Posta Güvercini,Carrier Pigeon
+SKL_042_DESC,"Adresini hiç şaşırmayan lonca güvercinleri başının üstünde döner, sırayla düşmana dalar.",Guild pigeons that never miss an address circle over your head and dive at your foes in turn.
+SKL_043_NAME,Göndericiye İade,Return to Sender
+SKL_043_DESC,Sıradaki darbeler sana ulaşmaz: paketlenip damgalanır ve hasarıyla birlikte en yakın düşmana geri yollanır.,"The next blows never reach you: they are boxed, stamped and sent back at the nearest foe, damage included."
+SKL_044_NAME,Teslim Alındı,Signed For
+SKL_044_DESC,Her ölüm tamamlanmış bir teslimattır; imzası sana mana olarak döner.,Every kill is a completed delivery; the signature comes back to you as mana.
+SKL_045_NAME,Jilet Sicim,Razor Twine
+SKL_045_DESC,"Paketlerini cam tozlu sicimle bağlarsın: paket hasarı alan düşman kanar, yürürse daha çok kanar.","You tie parcels with glass-coated twine: foes hit by parcels bleed, and bleed faster when they move."
+SKL_046_NAME,Paket Fırtınası,Parcel Storm
+SKL_046_DESC,"Yıllardır teslim edilmeyen ne varsa gökten iner. Seçtiğin yere paket yağar, her biri yeri çatlatır.","Everything that went undelivered for years comes down at once. Parcels rain on the chosen ground, each one cracking it."
+SKL_050_NAME,Sapma,Detour
+SKL_050_DESC,"Haritada olmayan bir yoldan gidersin: seçtiğin yerde belirirsin, eski yerinde bir ok levhası kalır. Levhaya bakan düşman bir an şaşırır.",You take a road that is not on the map: you appear at the chosen spot and an arrow sign stands where you were. Foes looking at it are dazed for a moment.
+SKL_051_NAME,Yol Kapalı,Road Closed
+SKL_051_DESC,"Yolun ortasına bariyer kurarsın. Yanından geçmeye çalışan düşman çarpar, savrulur ve sersemler; birkaç çarpmada kırılır.","Sets a barrier across the road. Foes that try to pass slam into it, are thrown back and stunned; it breaks after a few hits."
+SKL_052_NAME,Ekspres Koşu,Express Run
+SKL_052_DESC,"Omzunu öne verip kalabalığın içinden geçersin. Boşluğun üstünden de geçer, önüne çıkanı yana savurur.","Shoulder first, straight through the crowd. It carries you over gaps too and throws aside whoever stands in the way."
+SKL_053_NAME,Paydos Saati,Rush Hour
+SKL_053_DESC,"Günün son teslimatı gibi koşarsın: kısa süre daha hızlı yürür, daha sık vurursun.",You run as if it were the last delivery of the day: for a while you move faster and strike more often.
+SKL_054_NAME,Uzun Yol,Long Haul
+SKL_054_DESC,Nefesini ayarlamayı yolda öğrendin: manan daha hızlı dolar.,The road taught you to pace your breath: mana returns faster.
+SKL_055_NAME,Kara Buz,Black Ice
+SKL_055_DESC,"Geçtiğin yol donar: Yol yeteneklerin düşmanı yavaşlatır, üst üste binince dondurur.","The road freezes behind you: your Road skills slow foes, and freeze them when the cold builds up."
+SKL_056_NAME,Kestirme,Short Cut
+SKL_056_DESC,"İki nokta arasındaki en kısa yol, aradaki herkestir. Düşmandan düşmana sıçrar, her birine ağır bir darbe indirirsin; bu sırada sana dokunulamaz.","The shortest way between two points is through everyone in between. You leap from foe to foe with a heavy blow for each, untouchable while you do."
+SKL_001_DESC,En yakına bir koli atar; indiği yerde patlar ve zemini çatlatır.,Hurls a parcel at the nearest foe. It bursts where it lands and cracks the ground.
+SKL_002_DESC,"Kısa bir süre, yürüdüğün yol arkanda tutuşur.",For a short while the road burns behind you as you walk.
+SKL_019_DESC,Feneri bir an sonuna kadar açar: çevrendeki herkes ışıkla yanar.,Opens the lantern wide for an instant: the light sears every foe around you.
+SKL_020_DESC,Feneri taşa bileyen ustanın sırrı: bütün hasarın artar.,The secret of the smith who honed lanterns on stone: all your damage rises.
+SKL_021_DESC,Fitili uzatırsın: saldırıların ve ışığın daha uzağa erişir.,A longer wick: your attacks and your light reach further.
+SKL_022_DESC,İçinde ne olduğunu sorma. Paketlerin daha sert vurur.,Do not ask what is inside. Your parcels hit harder.
+SKL_023_DESC,Aynı adrese ikinci paket: Koli Fırlat bir paket daha atar.,A second parcel for the same address: Parcel Toss throws one more.
+SKL_024_DESC,Geç kalan ulak bir daha çağrılmaz: daha hızlı yürürsün.,A courier who is late is not called again: you walk faster.
+SKL_025_DESC,Çivili tabanlar her taşı tanır: savunman artar.,Hobnailed soles that know every stone: your defense rises.
+ENM_004_NAME,Geri Dönen,Returned One
+ENM_005_NAME,Yasçı,Bell Mourner
+ENM_006_NAME,Mektup Güveleri,Letter Moths
+TRP_004_NAME,Aç Mezar,Hungry Grave
+TRP_005_NAME,Ölü Mektup Kutusu,Dead Letter Box
+ENM_004_TITLE_1,"Numara 41, Adressiz","Number 41, No Address"
+ENM_004_TITLE_2,Pulsuz Ulak,The Unstamped Courier
+ENM_005_TITLE_1,Son Çanı Çalan,Ringer of the Last Bell
+ENM_005_TITLE_2,Künye Sayan,Counter of Name Tags
+ENM_006_TITLE_1,Mürekkep İçen,Drinker of Ink
+ENM_006_TITLE_2,Mühür Kemiren,Gnawer of Seals
+UI_THRALL,%s'in maiyeti: %s,%s's Thrall: %s
+UI_TRAIT_HIZLI,Hızlı,Swift
+UI_TRAIT_ZIRHLI,Zırhlı,Armored
+UI_TRAIT_ATESLI,Ateşli,Burning
+UI_TRAIT_CAGIRAN,Çağıran,Summoning
+UI_TRAIT_ISINLANAN,Işınlanan,Blinking
+UI_TRAIT_AURA,Coşturan,Rallying
+UI_TRAIT_VAMPIR,Kan Emen,Leeching
+UI_TRAIT_TAS,Taş Derili,Stoneskin
+UI_TRAIT_BOLUNEN,Bölünen,Splitting
+UI_SK_HASAR,Hasar,Damage
+UI_SK_HASAR_SN,Saniyede hasar,Damage per second
+UI_SK_MANA,Mana,Mana
+UI_SK_BEKLEME,Bekleme,Cooldown
+UI_SK_SURE,Süre,Duration
+UI_SK_YARICAP,Yarıçap,Radius
+UI_SK_MENZIL,Menzil,Range
+UI_SK_ADET,Hedef,Targets
+UI_SK_KUS,Güvercin,Pigeons
+UI_SK_ARA,Vuruş aralığı,Time between hits
+UI_SK_KALKAN,Karşılanan darbe,Blows returned
+UI_SK_HAK,Çarpma hakkı,Hits before breaking
+UI_SK_KURULU,Aynı anda,At once
+UI_SK_MESAFE,Mesafe,Distance
+UI_SK_SIFA,İyileşme,Healing
+UI_SK_ODEME,Ölünce altın,Gold on death
+UI_SK_HIZLANMA,Hareket hızı,Movement speed
+UI_SK_ATIS,Saldırı beklemesi,Attack delay
+UI_SK_GERI,İade edilen hasar,Damage sent back
+UI_SK_SERSEM,Sersemletme,Stun
+UI_SK_KORKU,Korku,Fear
+UI_SK_ISARET,Damgalıya ek hasar,Extra damage to stamped foes
+UI_SK_YANIK,"Yanma, saniyede",Burn per second
+UI_SK_ZEHIR,"Zehir, saniyede",Poison per second
+UI_SK_KANAMA,"Kanama, saniyede",Bleed per second
+UI_SK_YAVAS,Yavaşlatma,Slow
+UI_SK_DONMA,Donma,Freeze
+UI_SK_SN,sn,s
+UI_SK_M,m,m
+UI_SK_SIMDI,Şimdi,Now
+UI_SK_SONRA,Sonraki seviye,Next level
+UI_SK_SINERJI,Güç aldığı yetenekler,Grows stronger with
+UI_SK_HERSEVIYE,seviye başına,per level
+UI_TYPE_FIZIKSEL,Fiziksel,Physical
+UI_TYPE_ISIK,Işık,Light
+UI_TYPE_ATES,Ateş,Fire
+UI_TYPE_BUZ,Buz,Cold
+UI_TYPE_ZEHIR,Zehir,Poison
+UI_STAT_ISIK_YAK,Işık hasarının yakan payı,Light damage dealt again as burn
+UI_STAT_ALINDI,Öldürünce mana,Mana per kill
+UI_STAT_SICIM,Paket hasarının kanatan payı,Parcel damage dealt again as bleed
+UI_STAT_MANA_DOLUM,Mana dolumu,Mana regeneration
+UI_STAT_KIS_YOLU,Yol yeteneklerinin yavaşlatması,Slow from Road skills
+UI_ACT_SKILL_3,Yetenek 3,Skill 3
+UI_ACT_SKILL_4,Yetenek 4,Skill 4
+UI_FX_BAGLI,Tutuldun: atılarak kurtul,Held fast: dash to break free

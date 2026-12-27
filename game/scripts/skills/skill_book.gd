@@ -4,10 +4,15 @@ extends RefCounted
 signal cast(behavior: String)
 signal landed(at: Vector3, radius: float, behavior: String) ## Yetenek yere vurdu: çevre kırılır.
 signal burned(at: Vector3) ## Fren İzi yeni bir yeri yaktı.
+signal acted(what: String, at: Vector3, data: Dictionary) ## Motorun olayları: görüntü ve ses bunları dinler (view_cast.gd).
+
+const Engine_ := preload("res://game/scripts/skills/engine.gd")
+const SLOTS := 4
+const OWN := ["patlama", "koli", "iz"] ## Bu dosyada yürüyen ilk üç yetenek; ötekiler engine.gd'de.
 
 var skills := {} ## SKL kimliği -> veri (yalnız `agac` alanı olanlar).
 var ranks := {}
-var slots := ["", ""]
+var slots := ["", "", "", ""]
 var cooldowns := {}
 var hero: RefCounted
 var vitals: RefCounted
@@ -15,10 +20,16 @@ var stats: RefCounted
 var swarm: RefCounted
 var room: Node ## tile_at / crack veren zemin (yoksa çatlatmaz).
 var trail: Array[Dictionary] = [] ## Fren İzi noktaları.
+var player: Node3D ## Işınlanma ve atılma için; testte boş olabilir.
+var engine := Engine_.new()
+var auras := {} ## Öğrenilmiş haleler: SKL kimliği -> sıradaki vuruşa kalan süre.
 var aim := Vector3.INF ## Farenin gösterdiği yer.
 var _trail_left := 0.0
 var _trail_hit := 0.0
-var _trail_rank := 0
+var _listening := false
+
+func _init() -> void:
+	engine.book = self
 
 func rank(id: String) -> int:
 	return int(ranks.get(id, 0))
@@ -30,35 +41,50 @@ func blocked(id: String) -> String:
 		return "dolu"
 	if hero.level < int(s["gerekli_seviye"]):
 		return "seviye"
-	if s.has("on_kosul") and rank(s["on_kosul"]) == 0:
+	if missing(id) != "":
 		return "kosul"
 	return "" if hero.skill_points > 0 else "puan"
+
+## Eksik ön koşulun kimliği; yoksa "". `on_kosul` tek kimlik ya da liste olabilir.
+func missing(id: String) -> String:
+	var needs: Variant = skills[id].get("on_kosul", [])
+	for need: String in ([needs] if needs is String else needs):
+		if rank(need) == 0:
+			return need
+	return ""
 
 func learn(id: String) -> bool:
 	if blocked(id) != "":
 		return false
 	hero.skill_points -= 1
-	ranks[id] = rank(id) + 1
-	var s: Dictionary = skills[id]
-	if s["tur"] == "pasif":
-		stats.add(s["stat"], s["artis"])
+	raise(id, 1)
+	if skills[id]["tur"] == "pasif":
 		hero.refresh()
 	elif not slots.has(id) and slots.has(""):
 		slots[slots.find("")] = id
 	return true
+
+## Seviyeyi değiştirir ve pasifin etkisini yazar (öğrenme, kayıt, sıfırlama).
+func raise(id: String, by: int) -> void:
+	ranks[id] = rank(id) + by
+	var s: Dictionary = skills[id]
+	if s["tur"] == "pasif" and s.has("stat"):
+		stats.add(s["stat"], float(s["artis"]) * by)
+	if s.get("davranis", "") == "aura" and rank(id) > 0:
+		auras[id] = 0.5
 
 ## Bütün yetenek ve nitelik puanlarını geri verir; kahraman başına bir kez.
 func reset() -> bool:
 	if hero.reset_used:
 		return false
 	hero.reset_used = true
-	for id: String in ranks:
-		if skills[id]["tur"] == "pasif":
-			stats.add(skills[id]["stat"], -float(skills[id]["artis"]) * rank(id))
+	for id: String in ranks.keys():
 		hero.skill_points += rank(id)
+		raise(id, -rank(id))
 	ranks.clear()
-	slots = ["", ""]
-	trail.clear()
+	auras.clear()
+	slots = ["", "", "", ""]
+	clear()
 	_trail_left = 0.0
 	hero.reset_attributes()
 	return true
@@ -71,13 +97,28 @@ func assign(id: String, slot: int) -> void:
 		slots[other] = slots[slot]
 	slots[slot] = id
 
-func damage_of(id: String) -> float:
+## Yetenek hasarının tabandan kaç kat olduğu: eşya ve nitelik, sonra sinerji.
+func vigor(id: String) -> float:
 	var s: Dictionary = skills[id]
-	var base := float(s["hasar"]) + float(s["hasar_seviye"]) * (rank(id) - 1)
-	var value: float = stats.value("hasar", base)
-	if s["davranis"] == "koli":
-		value *= 1.0 + stats.total("koli_hasar")
-	return value
+	var out: float = stats.value("hasar", 1.0)
+	if s.get("etiket", "") == "koli":
+		out *= 1.0 + stats.total("koli_hasar")
+	for other: String in s.get("sinerji", {}):
+		out *= 1.0 + float(s["sinerji"][other]) * rank(other)
+	return out
+
+func damage_of(id: String) -> float:
+	return Engine_.num(skills[id], "hasar", maxi(rank(id), 1)) * vigor(id)
+
+## Yarıçap ya da menzil: seviye ve "alan" artışıyla.
+func reach(id: String, key := "yaricap") -> float:
+	return stats.value("alan", Engine_.num(skills[id], key, maxi(rank(id), 1), 1.0))
+
+func mana_of(id: String) -> float:
+	return Engine_.num(skills[id], "mana", maxi(rank(id), 1))
+
+func wait_of(id: String) -> float:
+	return Engine_.num(skills[id], "bekleme", maxi(rank(id), 1))
 
 ## Yuvadaki yeteneği kullanır. Mana ya da bekleme yetmezse false.
 func use(slot: int, from: Vector3, facing: Vector3) -> bool:
@@ -85,18 +126,21 @@ func use(slot: int, from: Vector3, facing: Vector3) -> bool:
 	if id == "" or float(cooldowns.get(id, 0.0)) > 0.0:
 		return false
 	var s: Dictionary = skills[id]
-	if not vitals.spend(float(s["mana"])):
+	if player and (player.carried or Engine_.Harm.Status.stopped(player.fx)):
 		return false
-	cooldowns[id] = float(s["bekleme"])
+	if not vitals.spend(mana_of(id)):
+		return false
+	cooldowns[id] = wait_of(id)
 	match s["davranis"]:
 		"patlama":
-			swarm.damage_area(from, stats.value("alan", s["yaricap"]), damage_of(id))
-			landed.emit(from, stats.value("alan", s["yaricap"]), "patlama")
+			engine.strike(id, from, reach(id), damage_of(id))
+			landed.emit(from, reach(id), "patlama")
 		"koli":
 			_throw(id, s, from, facing)
 		"iz":
 			_trail_left = float(s["sure"])
-			_trail_rank = rank(id)
+		_:
+			engine.cast(id, from, facing)
 	cast.emit(s["davranis"])
 	return true
 
@@ -114,12 +158,30 @@ func _throw(id: String, s: Dictionary, from: Vector3, facing: Vector3) -> void:
 		var at := from + facing.rotated(Vector3.UP, 0.5 * (n - (count - 1) * 0.5)) * 5.0
 		if not targets.is_empty():
 			at = targets[n % targets.size()]
-		swarm.damage_area(at, s["yaricap"], damage_of(id))
+		engine.strike(id, at, s["yaricap"], damage_of(id))
 		landed.emit(at, float(s["yaricap"]), "koli")
 		if room:
 			room.crack(at, s["yaricap"])
 
+## Bölge değişince izler ve kurulanlar gider.
+func clear() -> void:
+	trail.clear()
+	_trail_left = 0.0
+	engine.clear()
+
+## Ölen canavar: "Teslim Alındı" mana verir, kapıda ödemeli paket altın bırakır.
+func _collected(at: Vector3, data: Dictionary, _fell: bool) -> void:
+	vitals.mana = minf(vitals.mana + stats.total("alindi"), vitals.max_mana)
+	if "isaret" in data.get("etkiler", []) and rank("SKL_040") > 0:
+		var pay: float = Engine_.num(skills["SKL_040"], "odeme", rank("SKL_040"))
+		vitals.mana = minf(vitals.mana + Engine_.num(skills["SKL_040"], "geri_mana", rank("SKL_040")), vitals.max_mana)
+		acted.emit("tahsil", at, {"id": "SKL_040", "altin": roundi(pay * swarm.power)})
+
 func tick(delta: float, at: Vector3) -> void:
+	if not _listening and swarm:
+		_listening = true
+		swarm.removed.connect(_collected)
+	engine.tick(delta, at)
 	for id: String in cooldowns:
 		cooldowns[id] = maxf(cooldowns[id] - delta, 0.0)
 	var s: Dictionary = skills.get("SKL_002", {})
@@ -138,8 +200,10 @@ func tick(delta: float, at: Vector3) -> void:
 	if _trail_hit <= 0.0 and not trail.is_empty():
 		_trail_hit = 0.5
 		# Üst üste noktalar aynı canavarı iki kez yakmasın.
-		var damage: float = stats.value("hasar", float(s["hasar"]) + float(s["hasar_seviye"]) * (_trail_rank - 1)) * 0.5
+		var damage: float = damage_of("SKL_002") * 0.5
 		var points: Array[Vector3] = []
 		for p in trail:
 			points.append(p["pos"])
-		swarm.damage_points(points, 0.9, damage)
+		for k in range(swarm.count() - 1, -1, -1):
+			if swarm.falling[k] <= 0.0 and points.any(func(p: Vector3) -> bool: return Vector2(swarm.pos[k].x - p.x, swarm.pos[k].z - p.z).length() <= 0.9 + swarm.girth(i)):
+				engine.touch("SKL_002", k, damage, swarm.pos[k])

@@ -1,0 +1,27 @@
+{
+ "id": "SKL_052",
+ "ad": "Ekspres Koşu",
+ "agac": "yol",
+ "en_cok": 10,
+ "tur": "aktif",
+ "gerekli_seviye": 12,
+ "satir": 2,
+ "sutun": 1,
+ "on_kosul": "SKL_024",
+ "davranis": "atil",
+ "mana": 13,
+ "bekleme": 5,
+ "bekleme_seviye": -0.1,
+ "bekleme_tavan": 3.5,
+ "mesafe": 6,
+ "hiz": 26,
+ "genislik": 1.2,
+ "hasar": 28,
+ "hasar_seviye": 12,
+ "hasar_turu": "fiziksel",
+ "savur": 0.8,
+ "sinerji": {
+  "SKL_050": 0.04,
+  "SKL_051": 0.04
+ }
+}

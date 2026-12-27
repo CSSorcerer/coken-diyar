@@ -1,0 +1,34 @@
+{
+ "id": "SKL_040",
+ "ad": "Kapıda Ödeme",
+ "agac": "teslimat",
+ "en_cok": 10,
+ "tur": "aktif",
+ "gerekli_seviye": 6,
+ "satir": 1,
+ "sutun": 0,
+ "on_kosul": "SKL_001",
+ "davranis": "isaret",
+ "mana": 10,
+ "bekleme": 8,
+ "bekleme_seviye": -0.2,
+ "bekleme_tavan": 6,
+ "hasar": 0,
+ "yaricap": 2.6,
+ "yaricap_seviye": 0.1,
+ "menzil": 9,
+ "odeme": 6,
+ "odeme_seviye": 2,
+ "geri_mana": 3,
+ "geri_mana_seviye": 0.5,
+ "etiket": "koli",
+ "etki": {
+  "isaret": {
+   "guc": 0.2,
+   "guc_seviye": 0.04,
+   "guc_tavan": 0.6,
+   "sure": 8,
+   "sure_seviye": 0.3
+  }
+ }
+}

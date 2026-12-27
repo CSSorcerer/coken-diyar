@@ -1,0 +1,82 @@
+extends RefCounted
+## Yeteneğin sayıları yazı olarak: şimdiki ve sonraki seviye. Arayüz yalnız bunu çağırır; metinler localization/metin.csv.
+## summary() açıklama, lines() satırlar, synergies() güç aldıkları.
+
+const Engine_ := preload("res://game/scripts/skills/engine.gd")
+## Veri alanı -> [metin anahtarı, biçim]. m: metre, sn: saniye, %: yüzde, "": sayı.
+const ROWS := [["mana", "MANA", ""], ["bekleme", "BEKLEME", "sn"], ["sure", "SURE", "sn"], ["yaricap", "YARICAP", "m"], ["mesafe", "MESAFE", "m"],
+	["menzil", "MENZIL", "m"], ["adet", "ADET", "tam"], ["ara", "ARA", "sn"], ["kalkan", "KALKAN", "tam"], ["geri", "GERI", "%"], ["hak", "HAK", "tam"],
+	["en_cok_kurulu", "KURULU", "tam"], ["hizlanma", "HIZLANMA", "%"], ["sifa", "SIFA", "%"], ["odeme", "ODEME", "tam"]]
+const SCALED := ["yaricap"] ## Eşyadaki "alan" artışından etkilenenler.
+
+static func _t(key: String) -> String:
+	return TranslationServer.translate(key)
+
+static func summary(id: String) -> String:
+	return _t(id + "_DESC")
+
+static func _shape(value: float, form: String) -> String:
+	match form:
+		"sn":
+			return "%s %s" % [String.num(value, 1).trim_suffix(".0"), _t("UI_SK_SN")]
+		"m":
+			return "%s %s" % [String.num(value, 1).trim_suffix(".0"), _t("UI_SK_M")]
+		"%":
+			return "%d%%" % roundi(value * 100.0)
+		"tam":
+			return str(int(value))
+	return str(roundi(value))
+
+## Bir seviyenin bütün sayıları, satır satır.
+static func lines(book: RefCounted, id: String, rank: int) -> PackedStringArray:
+	var s: Dictionary = book.skills[id]
+	var out := PackedStringArray()
+	if s.has("stat"):
+		var per := float(s["artis"]) * rank
+		var plain: bool = s["stat"] in ["savunma", "koli_adet", "alindi"]
+		out.append("%s: +%s" % [_t("UI_STAT_" + String(s["stat"]).to_upper()), String.num(per, 1).trim_suffix(".0") if plain else _shape(per, "%")])
+		return out
+	if Engine_.num(s, "hasar", rank) > 0.0:
+		var steady: bool = s["davranis"] in ["kanal", "aura", "iz"]
+		out.append("%s: %d %s" % [_t("UI_SK_HASAR_SN" if steady else "UI_SK_HASAR"), roundi(Engine_.num(s, "hasar", rank) * book.vigor(id)), _t("UI_TYPE_" + String(s.get("hasar_turu", "fiziksel")).to_upper())])
+	for row: Array in ROWS:
+		if not s.has(row[0]):
+			continue
+		var value := Engine_.num(s, row[0], rank)
+		if row[0] in SCALED:
+			value = book.stats.value("alan", value)
+		var name_: String = "KUS" if row[0] == "adet" and s["davranis"] == "cagir" else row[1]
+		out.append("%s: %s" % [_t("UI_SK_" + name_), _shape(value, row[2])])
+	if s.has("statlar"):
+		out.append("%s: %s" % [_t("UI_SK_ATIS"), _shape(Engine_.num(s["statlar"], "bekleme", rank), "%")])
+	for kind: String in s.get("etki", {}):
+		var e: Dictionary = s["etki"][kind]
+		var time := _shape(Engine_.num(e, "sure", rank), "sn")
+		var power := Engine_.num(e, "guc", rank)
+		var label := _t("UI_SK_" + kind.to_upper())
+		match kind:
+			"isaret", "yavas":
+				out.append("%s: %s (%s)" % [label, _shape(power, "%"), time])
+			"yanik", "zehir", "kanama":
+				out.append("%s: %d (%s)" % [label, roundi(power * (book.vigor(id) if e.has("hasarla") else 1.0)), time])
+			_:
+				out.append("%s: %s" % [label, time])
+	return out
+
+## Sonraki seviyede değişecek satırlar "eski > yeni" yerine yalnız yenisi; en üstteyse boş.
+static func next_lines(book: RefCounted, id: String) -> PackedStringArray:
+	var rank: int = book.rank(id)
+	var out := PackedStringArray()
+	if rank >= int(book.skills[id]["en_cok"]):
+		return out
+	var now := lines(book, id, maxi(rank, 1)) if rank > 0 else PackedStringArray()
+	for line in lines(book, id, rank + 1):
+		if not now.has(line):
+			out.append(line)
+	return out
+
+static func synergies(book: RefCounted, id: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	for other: String in book.skills[id].get("sinerji", {}):
+		out.append("%s: +%d%% %s" % [_t(other + "_NAME"), roundi(float(book.skills[id]["sinerji"][other]) * 100.0), _t("UI_SK_HERSEVIYE")])
+	return out

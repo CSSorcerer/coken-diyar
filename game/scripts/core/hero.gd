@@ -85,3 +85,5 @@ func refresh() -> void:
 	health.mana = clampf(health.mana + mana_gain, 0.0, health.max_mana)
 	health.mana_regen = stats.value("mana_dolum", base["mana_dolum"])
 	health.armor = stats.total("savunma")
+	for kind: String in ["fiziksel", "isik", "ates", "buz", "zehir"]:
+		health.resist[kind] = stats.total("direnc_" + kind)

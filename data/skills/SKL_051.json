@@ -1,0 +1,40 @@
+{
+ "id": "SKL_051",
+ "ad": "Yol Kapalı",
+ "agac": "yol",
+ "en_cok": 10,
+ "tur": "aktif",
+ "gerekli_seviye": 12,
+ "satir": 2,
+ "sutun": 0,
+ "on_kosul": "SKL_050",
+ "davranis": "kapan",
+ "mana": 12,
+ "bekleme": 5,
+ "menzil": 6,
+ "sure": 14,
+ "tetik_m": 1.3,
+ "yaricap": 2,
+ "hasar": 24,
+ "hasar_seviye": 10,
+ "hak": 2,
+ "hak_seviye": 0.25,
+ "hak_tavan": 4,
+ "en_cok_kurulu": 2,
+ "en_cok_kurulu_seviye": 0.2,
+ "en_cok_kurulu_tavan": 4,
+ "hasar_turu": "fiziksel",
+ "savur": 0.4,
+ "etki": {
+  "sersem": {
+   "guc": 1,
+   "sure": 1,
+   "sure_seviye": 0.05,
+   "sure_tavan": 1.5
+  }
+ },
+ "sinerji": {
+  "SKL_002": 0.04,
+  "SKL_052": 0.04
+ }
+}

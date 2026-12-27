@@ -1,0 +1,13 @@
+{
+ "id": "SKL_054",
+ "ad": "Uzun Yol",
+ "agac": "yol",
+ "en_cok": 10,
+ "tur": "pasif",
+ "gerekli_seviye": 18,
+ "satir": 3,
+ "sutun": 1,
+ "on_kosul": "SKL_025",
+ "stat": "mana_dolum",
+ "artis": 0.08
+}

@@ -11,5 +11,12 @@
  "hasar_seviye": 4,
  "sure": 3,
  "iz_omru": 2,
- "gerekli_seviye": 2
+ "gerekli_seviye": 1,
+ "satir": 0,
+ "sutun": 0,
+ "hasar_turu": "ates",
+ "sinerji": {
+  "SKL_051": 0.05,
+  "SKL_052": 0.05
+ }
 }

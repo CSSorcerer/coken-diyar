@@ -1,0 +1,56 @@
+{
+ "id": "ENM_006",
+ "ad": "Mektup Güveleri",
+ "can": 14,
+ "hiz": 3.6,
+ "hasar": 5,
+ "tecrube": 2,
+ "model": "MDL_062",
+ "model_olcek": 0.8,
+ "davranis": "guve",
+ "ucar": true,
+ "dusmez": true,
+ "isik_m": 7.0,
+ "bogma_sn": 4.0,
+ "vurus": {
+  "tur": "zehir",
+  "etki": {
+   "zehir": [
+    1.2,
+    4.0
+   ]
+  }
+ },
+ "direnc": {
+  "ates": -0.5,
+  "fiziksel": 0.25,
+  "zehir": 0.75,
+  "isik": -0.15
+ },
+ "etki_direnc": {
+  "kanama": 1.0
+ },
+ "obek_boyut": [
+  3,
+  6
+ ],
+ "adlar": 2,
+ "yasak_ozellik": [
+  "tas"
+ ],
+ "olum": {
+  "tur": "dokul",
+  "parca": 0,
+  "iz": "kagit"
+ },
+ "ses": {
+  "uyan": [
+   "SFX_003",
+   1.6
+  ],
+  "isik_boguldu": [
+   "SFX_010",
+   1.8
+  ]
+ }
+}

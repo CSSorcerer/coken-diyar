@@ -5,13 +5,17 @@ const Swarm := preload("res://game/scripts/enemies/swarm.gd")
 const DangerView := preload("res://game/scripts/enemies/danger_view.gd")
 const PoseBank := preload("res://game/scripts/enemies/pose_bank.gd")
 const Anim := preload("res://game/scripts/enemies/swarm_anim.gd")
+const Harm := preload("res://game/scripts/enemies/harm.gd")
 const Settings := preload("res://game/scripts/core/settings.gd")
 const CORPSES := 24 ## Yerde en çok bu kadar ölü durur; en eskisi gider.
 const LIE := 1.6 ## Yıkıldıktan sonra yerde kalma (sn).
 const SINK := 0.8
 ## Köşe rengiyle çarpılır: 1'den büyük değer parlatır.
 const CHAMPION_TINT := Color(7.0, 4.5, 1.0)
-const UNIQUE_TINTS := {"hizli": Color(1.5, 5.0, 9.0), "zirhli": Color(6.0, 6.0, 7.0), "atesli": Color(12.0, 3.0, 1.0)}
+const UNIQUE_TINTS := {"hizli": Color(1.5, 5.0, 9.0), "zirhli": Color(6.0, 6.0, 7.0), "atesli": Color(12.0, 3.0, 1.0),
+	"cagiran": Color(4.0, 9.0, 3.0), "isinlanan": Color(8.0, 3.0, 10.0), "aura": Color(10.0, 7.0, 2.0), "vampir": Color(9.0, 1.2, 2.5), "tas": Color(4.0, 4.2, 4.6), "bolunen": Color(2.0, 9.0, 6.5)}
+## Durum etkisinin gövdedeki rengi.
+const FX_TINTS := {"donma": Color(4.0, 10.0, 14.0), "yavas": Color(1.6, 3.2, 4.6), "yanik": Color(5.5, 2.4, 1.0), "zehir": Color(2.0, 4.6, 1.2)}
 const FLASH_TINT := Color(14.0, 14.0, 14.0)
 
 var swarm := Swarm.new()
@@ -26,7 +30,6 @@ func setup(defs: Dictionary, denge: Dictionary, tiles: Node, target: Node3D) -> 
 	swarm.defs = defs
 	swarm.limit = denge["en_cok_dusman"]
 	swarm.hp_per_minute = denge["dusman_can_dakika"]
-	swarm.damage_per_minute = denge["dusman_hasar_dakika"]
 	swarm.ground = tiles
 	swarm.rng.randomize()
 	hurt_invuln = denge["dokunulmazlik_sn"]
@@ -87,8 +90,7 @@ func _process(delta: float) -> void:
 	if player == null:
 		return
 	var hit := swarm.tick(delta, player.position, 0.0)
-	if hit > 0.0 and not player.is_dashing():
-		player.health.damage(hit, hurt_invuln)
+	Harm.strike_hero(player, swarm, hit, hurt_invuln)
 	_draw_swarm(delta)
 
 func _draw_swarm(delta: float) -> void:
@@ -105,6 +107,7 @@ func _draw_swarm(delta: float) -> void:
 		var d := swarm.look[i]
 		Anim.advance(d, swarm, i, delta, player.position)
 		d["tint"] = _tint(i)
+		size *= float(swarm.mind[i].get("boy", 1.0))
 		d["size"] = size * float(def.get("model_olcek", 1.0))
 		if not _seen(p):
 			_shade.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ZERO), p))
@@ -121,6 +124,9 @@ func _draw_swarm(delta: float) -> void:
 		(_layers[id] as MultiMesh).visible_instance_count = used[id]
 
 func _tint(i: int) -> Color:
+	for kind: String in FX_TINTS:
+		if swarm.fx[i].has(kind):
+			return FX_TINTS[kind]
 	if swarm.champion[i] == 2:
 		return UNIQUE_TINTS[swarm.traits[i][0]]
 	return CHAMPION_TINT if swarm.champion[i] == 1 else Color.WHITE

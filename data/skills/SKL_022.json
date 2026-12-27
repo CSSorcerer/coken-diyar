@@ -6,6 +6,8 @@
  "tur": "pasif",
  "stat": "koli_hasar",
  "artis": 0.12,
- "gerekli_seviye": 4,
- "on_kosul": "SKL_001"
+ "gerekli_seviye": 1,
+ "on_kosul": "SKL_001",
+ "satir": 0,
+ "sutun": 1
 }

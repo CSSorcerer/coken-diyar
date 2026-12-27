@@ -1,0 +1,34 @@
+{
+ "id": "SKL_046",
+ "ad": "Paket Fırtınası",
+ "agac": "teslimat",
+ "en_cok": 10,
+ "tur": "aktif",
+ "gerekli_seviye": 30,
+ "satir": 4,
+ "sutun": 1,
+ "on_kosul": [
+  "SKL_041",
+  "SKL_042"
+ ],
+ "davranis": "yagmur",
+ "mana": 36,
+ "bekleme": 30,
+ "bekleme_seviye": -1,
+ "bekleme_tavan": 20,
+ "sure": 3.5,
+ "sure_seviye": 0.15,
+ "ara": 0.22,
+ "alan_m": 3.6,
+ "yaricap": 1.7,
+ "hasar": 40,
+ "hasar_seviye": 15,
+ "menzil": 9,
+ "hasar_turu": "fiziksel",
+ "etiket": "koli",
+ "savur": 0.3,
+ "sinerji": {
+  "SKL_001": 0.05,
+  "SKL_041": 0.05
+ }
+}

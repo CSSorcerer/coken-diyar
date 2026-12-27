@@ -1,0 +1,16 @@
+extends Camera3D
+## Sabit eğik açıyla hedefi yumuşak takip eder.
+
+const OFFSET := Vector3(0.0, 13.0, 10.0)
+const SMOOTH := 8.0
+
+var target: Node3D
+
+func follow(node: Node3D) -> void:
+	target = node
+	position = node.position + OFFSET
+	look_at_from_position(position, node.position)
+
+func _process(delta: float) -> void:
+	if target:
+		position = position.lerp(target.position + OFFSET, 1.0 - exp(-SMOOTH * delta))

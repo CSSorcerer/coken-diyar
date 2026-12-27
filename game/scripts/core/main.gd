@@ -21,6 +21,7 @@ var hero := Hero.new()
 var map_seed := 0
 var loot := Loot.new()
 var inventory := Inventory.new()
+@onready var skill_view: Node3D = $Yetenekler
 @onready var ground_loot: Node3D = $Ganimet
 
 func _ready() -> void:
@@ -54,6 +55,7 @@ func _ready() -> void:
 	arsenal_view.setup(weapons, swarm_view.swarm, player, Db.get_data("CHR_001")["silah"])
 	_setup_hero(denge)
 	_setup_loot(denge)
+	_setup_skills()
 	numbers.camera = camera
 	Feedback.connect_all(self)
 	$Ui/Hud.player = player
@@ -102,3 +104,17 @@ func _setup_loot(denge: Dictionary) -> void:
 	$Ui/Envanter.inventory = inventory
 	$Ui/Envanter.on_drop = func(item: Dictionary) -> void:
 		ground_loot.drop({"tur": "esya", "esya": item}, player.position)
+
+func _setup_skills() -> void:
+	var book: RefCounted = skill_view.book
+	for id: String in Db.registry:
+		if id.begins_with("SKL_") and Db.has_id(id) and Db.registry[id]["status"] == "active":
+			book.skills[id] = Db.get_data(id)
+	book.hero = hero
+	book.vitals = player.health
+	book.stats = player.stats
+	book.swarm = swarm_view.swarm
+	book.room = room
+	skill_view.player = player
+	touch.book = book
+	$Ui/Agac.book = book

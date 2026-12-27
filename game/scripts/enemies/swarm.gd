@@ -166,6 +166,22 @@ func hit(i: int, amount: float) -> void:
 	if hp[i] <= 0.0:
 		_remove(i, false)
 
+## Yarıçap içindeki her canavara vurur.
+func damage_area(at: Vector3, radius: float, amount: float) -> void:
+	var points: Array[Vector3] = [at]
+	damage_points(points, radius, amount)
+
+## Noktalardan herhangi birine yakın olan her canavar bir kez hasar alır.
+func damage_points(points: Array[Vector3], radius: float, amount: float) -> void:
+	var i := count() - 1
+	while i >= 0:
+		if falling[i] <= 0.0:
+			for p in points:
+				if Vector2(pos[i].x - p.x, pos[i].z - p.z).length() <= radius:
+					hit(i, amount)
+					break
+		i -= 1
+
 ## Son elemanı boşalan yere taşır; dolaşan kod sondan başa gitmeli.
 func _remove(i: int, fell: bool) -> void:
 	var at := pos[i]

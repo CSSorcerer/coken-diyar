@@ -396,3 +396,51 @@ func test_esya_gucu_degistirir() -> void:
 	h.stats.gear = {}
 	h.refresh()
 	check(is_equal_approx(h.health.max_hp, 100.0) and h.health.armor == 0.0, "çıkarınca geri dönmeli")
+
+func _book() -> RefCounted:
+	var db := _db()
+	var b: RefCounted = load("res://game/scripts/skills/skill_book.gd").new()
+	for id: String in db.registry:
+		if id.begins_with("SKL_") and db.has_id(id) and db.registry[id]["status"] == "active":
+			b.skills[id] = db.get_data(id)
+	db.free()
+	b.hero = _hero()
+	b.vitals = b.hero.health
+	b.stats = b.hero.stats
+	b.swarm = _swarm()
+	return b
+
+func test_yetenek_ogrenme() -> void:
+	var b := _book()
+	check(b.blocked("SKL_001") == "seviye", "seviye şartı")
+	b.hero.level = 6
+	b.hero.skill_points = 3
+	check(b.blocked("SKL_022") == "kosul", "ön koşul")
+	check(b.learn("SKL_019") and b.slots[0] == "SKL_019", "öğrenince yuvaya gelmeli")
+	check(b.learn("SKL_001") and b.slots[1] == "SKL_001", "ikinci yuva")
+	b.assign("SKL_001", 0)
+	check(b.slots == ["SKL_001", "SKL_019"], "yuva değişimi: %s" % str(b.slots))
+	check(b.learn("SKL_022") and b.hero.skill_points == 0 and not b.learn("SKL_022"), "puan bitti")
+
+func test_yetenek_kullanimi() -> void:
+	var b := _book()
+	b.hero.level = 2
+	b.hero.skill_points = 2
+	b.learn("SKL_019")
+	b.swarm.spawn("ENM_001", Vector3(2, 0, 0), 0.0)
+	b.swarm.spawn("ENM_001", Vector3(-2, 0, 0), 0.0)
+	b.swarm.spawn("ENM_001", Vector3(-9, 0, 0), 0.0)
+	check(b.use(0, Vector3.ZERO, Vector3.FORWARD), "kullanılamadı")
+	check(b.swarm.count() == 1 and b.vitals.mana == b.vitals.max_mana - 12.0, "patlama: kalan %d" % b.swarm.count())
+	check(not b.use(0, Vector3.ZERO, Vector3.FORWARD), "beklemeden kullanıldı")
+	b.learn("SKL_002")
+	b.use(1, Vector3(-9, 0, 0), Vector3.FORWARD)
+	for i in 120:
+		b.tick(1.0 / 60.0, Vector3(-9, 0, 0))
+	check(b.swarm.count() == 0, "iz yakmadı")
+
+func test_catlatma_guvenlik_kurali() -> void:
+	var g := TileGrid.new()
+	g.setup(["....."], _karo_cfg(), 1)
+	check(g.crack([2]).is_empty() and g.is_connected_without([]), "koridoru bölen çatlak engellenmeli")
+	check(g.crack([4]) == [4], "uçtaki karo çatlamalı")

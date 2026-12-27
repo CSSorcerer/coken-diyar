@@ -309,38 +309,66 @@
  },
  "SKL_010": {
   "ad": "Güç 1",
-  "status": "active"
+  "status": "deprecated"
  },
  "SKL_011": {
   "ad": "Güç 2",
-  "status": "active"
+  "status": "deprecated"
  },
  "SKL_012": {
   "ad": "Güç 3",
-  "status": "active"
+  "status": "deprecated"
  },
  "SKL_013": {
   "ad": "Hız 1",
-  "status": "active"
+  "status": "deprecated"
  },
  "SKL_014": {
   "ad": "Hız 2",
-  "status": "active"
+  "status": "deprecated"
  },
  "SKL_015": {
   "ad": "Hız 3",
-  "status": "active"
+  "status": "deprecated"
  },
  "SKL_016": {
   "ad": "Hayatta kalma 1",
-  "status": "active"
+  "status": "deprecated"
  },
  "SKL_017": {
   "ad": "Hayatta kalma 2",
-  "status": "active"
+  "status": "deprecated"
  },
  "SKL_018": {
   "ad": "Hayatta kalma 3",
+  "status": "deprecated"
+ },
+ "SKL_019": {
+  "ad": "Işık Patlaması",
+  "status": "active"
+ },
+ "SKL_020": {
+  "ad": "Keskin Işık",
+  "status": "active"
+ },
+ "SKL_021": {
+  "ad": "Uzun Menzil",
+  "status": "active"
+ },
+ "SKL_022": {
+  "ad": "Ağır Koli",
+  "status": "active"
+ },
+ "SKL_023": {
+  "ad": "Çift Koli",
+  "status": "active"
+ },
+ "SKL_024": {
+  "ad": "Hızlı Ayak",
+  "status": "active"
+ },
+ "SKL_025": {
+  "ad": "Sağlam Pabuç",
   "status": "active"
  },
  "TRP_001": {

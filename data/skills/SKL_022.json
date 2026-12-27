@@ -1,0 +1,11 @@
+{
+ "id": "SKL_022",
+ "ad": "Ağır Koli",
+ "agac": "teslimat",
+ "en_cok": 10,
+ "tur": "pasif",
+ "stat": "koli_hasar",
+ "artis": 0.12,
+ "gerekli_seviye": 4,
+ "on_kosul": "SKL_001"
+}

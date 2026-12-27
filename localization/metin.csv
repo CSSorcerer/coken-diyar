@@ -107,3 +107,26 @@ UI_STAT_BEKLEME,Saldırı beklemesi,Attack delay
 UI_STAT_TOPLAMA,Toplama alanı,Pickup range
 UI_STAT_ALAN,Menzil,Range
 UI_STAT_SANS,Şans,Luck
+SKL_019_NAME,Işık Patlaması,Light Burst
+SKL_020_NAME,Keskin Işık,Sharp Light
+SKL_021_NAME,Uzun Menzil,Long Reach
+SKL_022_NAME,Ağır Koli,Heavy Parcel
+SKL_023_NAME,Çift Koli,Double Parcel
+SKL_024_NAME,Hızlı Ayak,Quick Feet
+SKL_025_NAME,Sağlam Pabuç,Sturdy Soles
+UI_SKILLS,Yetenek,Skills
+UI_SKILL_POINTS,Yetenek puanı,Skill points
+UI_TREE_FENER,Fener,Lantern
+UI_TREE_TESLIMAT,Teslimat,Delivery
+UI_TREE_YOL,Yol,Road
+UI_SLOT,Yuva,Slot
+UI_REQUIRES_LEVEL,Gerekli seviye,Requires level
+UI_REQUIRES,Önce,Requires
+UI_LEARN,Öğren,Learn
+UI_PASSIVE,Pasif,Passive
+UI_ACTIVE,Aktif,Active
+UI_DESC_PATLAMA,Çevrendeki herkese ışık hasarı,Light damage all around you
+UI_DESC_KOLI,En yakına koli atar; alan hasarı ve zemini çatlatır,Throws a parcel; area damage and cracks the floor
+UI_DESC_IZ,Yürürken arkanda yanan iz bırakır,Leave a burning trail as you walk
+UI_STAT_KOLI_HASAR,Koli hasarı,Parcel damage
+UI_STAT_KOLI_ADET,Koli sayısı,Parcels

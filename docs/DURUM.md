@@ -1,8 +1,8 @@
 # DURUM
 Aşama: DEMO (Diablo 2 tarzı ARPG; 2026-12-27'de GDD çevrildi)
-Sıradaki kart: T-R08
-Son yapılan: T-R06/R07: altın, tomar, eşya, çanta, kuşanma, tanımlama.
-Yarım kalan: R02-R07 telefonda denenecek.
+Sıradaki kart: T-R09
+Son yapılan: T-R08: yetenek ağacı ve 2 yetenek düğmesi.
+Yarım kalan: R02-R08 telefonda denenecek.
 Açık hatalar: yok
 Kararlar: Godot 4.7.2 + Blender. Telefonda çubukla yürüme (tıkla-yürü değil). Hedef Android; test web.
 Notlar:

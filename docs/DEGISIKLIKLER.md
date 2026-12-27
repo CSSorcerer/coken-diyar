@@ -5,3 +5,4 @@
 - 0.0.4: Düşme, can barı, ölüm ve yeniden başlatma.
 - 0.0.5: Düşman sürüsü, dalgalar, temas hasarı, boşluğa düşme, FPS göstergesi.
 - 0.0.6: Fener Asası: otomatik hedef, mermi, hasar.
+- 0.0.7: Tecrübe taşları, seviye, 3 kart ekranı.

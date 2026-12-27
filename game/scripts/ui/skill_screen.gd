@@ -84,7 +84,7 @@ func _build_detail() -> void:
 	var s: Dictionary = book.skills[_selected]
 	var info: String
 	if s["tur"] == "aktif":
-		info = "%s · %s · Mana %d" % [tr("UI_ACTIVE"), tr("UI_DESC_" + String(s["davranis"]).to_upper()), int(s["mana"])]
+		info = "%s · %s · %s %d" % [tr("UI_ACTIVE"), tr("UI_DESC_" + String(s["davranis"]).to_upper()), tr("UI_MANA"), int(s["mana"])]
 		if book.rank(_selected) > 0:
 			info += " · %s %d" % [tr("UI_DAMAGE"), roundi(book.damage_of(_selected))]
 	else:

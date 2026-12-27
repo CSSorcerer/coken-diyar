@@ -1,7 +1,7 @@
 {
  "id": "MDL_031",
  "ad": "Boyanmış kasaba takımı",
- "sahip": "MAP_010",
+ "sahip": "NPC_001",
  "betik": "tools/blender/MDL_031.py",
  "dosya": "assets/models/MDL_031.glb",
  "ucgen_butce": 45000

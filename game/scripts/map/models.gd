@@ -7,8 +7,6 @@ const KITS := ["mezarlik", "zindan", "kasaba"] ## Yer ve süs takımları.
 const SETS := {"MDL_024": "mezarlik", "MDL_025": "kurye", "MDL_026": "tumsek", "MDL_027": "gozcu", "MDL_028": "toslayan", "MDL_029": "bekci",
 	"MDL_030": "zindan", "MDL_031": "kasaba", "MDL_032": "satici", "MDL_033": "sifaci", "MDL_034": "bilge", "MDL_035": "esya", "MDL_036": "tuzak"} ## Boyanmış modellerin atlası.
 
-const Gecici := preload("res://game/scripts/map/models_gecici.gd") ## GECICI
-
 static var _kits := {} ## Takım -> {parça: ağ}.
 static var _spots := {} ## `takım:parça` -> takımdaki duruşu.
 static var _paints := {}
@@ -17,15 +15,14 @@ static var _paints := {}
 static func mesh(id: String) -> Mesh:
 	var kit := _open(id.get_slice(":", 0))
 	var part := id.get_slice(":", 1)
-	if not kit.has(part): # GECICI
-		kit[part] = Gecici.mesh(_open("MDL_024"), part)
+	if not kit.has(part):
+		push_error("Takımda parça yok: " + id)
+		return ArrayMesh.new()
 	return kit[part]
 
 static func _open(id: String) -> Dictionary:
 	if not _kits.has(id):
 		_kits[id] = {}
-		if not exists(id): # GECICI
-			return _kits[id]
 		var scene := instance(id)
 		for part: MeshInstance3D in scene.find_children("*", "MeshInstance3D", true, false):
 			_kits[id][String(part.name)] = part.mesh
@@ -49,8 +46,6 @@ static func build(id: String, parts: Array) -> Node3D:
 
 ## İskeletli ya da parçalı modelin kopyası.
 static func instance(id: String) -> Node3D:
-	if not exists(id): # GECICI
-		return build(id, ["govde"])
 	var scene: Node3D = (load("res://assets/models/%s.glb" % id) as PackedScene).instantiate()
 	for part: MeshInstance3D in scene.find_children("*", "MeshInstance3D", true, false):
 		for i in part.mesh.get_surface_count():

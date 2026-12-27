@@ -1,6 +1,7 @@
 extends Control
 ## Vurulan düşmanın üstünde yükselen hasar yazısı.
 
+const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const LIFE := 0.6
 const MAX_NUMBERS := 40
 
@@ -23,14 +24,18 @@ func _process(delta: float) -> void:
 	numbers = numbers.filter(func(n: Dictionary) -> bool: return n["left"] > 0.0)
 	queue_redraw()
 
+## Önce bütün konturlar, sonra bütün yazılar: kaç vuruş olursa olsun iki çizim.
 func _draw() -> void:
 	if camera == null:
 		return
-	var font := ThemeDB.fallback_font
-	for n in numbers:
-		if camera.is_position_behind(n["pos"]):
-			continue
-		var at := camera.unproject_position(n["pos"])
-		var alpha := minf(float(n["left"]) / LIFE * 2.0, 1.0)
-		draw_string_outline(font, at, n["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, 24, 6, Color(0, 0, 0, alpha))
-		draw_string(font, at, n["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color(1.0, 0.9, 0.6, alpha))
+	var font := Kit.font(true)
+	for outline: bool in [true, false]:
+		for n in numbers:
+			if camera.is_position_behind(n["pos"]):
+				continue
+			var at := camera.unproject_position(n["pos"]) - Vector2(font.get_string_size(n["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x * 0.5, 0)
+			var alpha := minf(float(n["left"]) / LIFE * 2.0, 1.0)
+			if outline:
+				draw_string_outline(font, at, n["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, 26, 6, Color(0.05, 0.02, 0.04, alpha))
+			else:
+				draw_string(font, at, n["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color(1.0, 0.88, 0.58, alpha))

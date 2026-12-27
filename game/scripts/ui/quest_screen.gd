@@ -1,6 +1,8 @@
 extends Control
 ## Görev günlüğü; kişinin yanında açılınca kabul / teslim düğmesi çıkar.
 
+const Kit := preload("res://game/scripts/ui/ui_kit.gd")
+const SLIP := Vector2(584, 186)
 const STATUS := {"yok": "UI_QUEST_NEW", "aktif": "UI_QUEST_ACTIVE", "hazir": "UI_QUEST_READY", "bitti": "UI_QUEST_DONE"}
 
 var main: Node
@@ -18,9 +20,10 @@ func open(id: String) -> void:
 	offered = id
 	get_tree().paused = true
 	_build()
+	Kit.enter(_panel)
 
 func close() -> void:
-	_panel.queue_free()
+	Kit.leave(_panel)
 	_panel = null
 	get_tree().paused = false
 	get_tree().call_group("kayit", "save_game")
@@ -30,33 +33,69 @@ func act() -> void:
 	if quests.status(offered) == "yok":
 		quests.accept(offered)
 	elif not quests.turn_in(offered, main.hero, main.inventory, main.loot):
-		_label(tr("UI_BAG_FULL"), Vector2(330, 620), 26)
+		Kit.label(Kit.stage(_panel), tr("UI_BAG_FULL"), Vector2(420, 654), 26, "Baslik")
 		return
+	get_node("/root/Audio").play("SFX_006", 0.9)
 	close()
 
+## Teslim fişleri: iple tutturulmuş kâğıtlar; durum damgayla basılır, sayım çentikle tutulur.
 func _build() -> void:
-	_panel = ColorRect.new()
-	_panel.color = Color(0.04, 0.04, 0.06, 0.96)
-	_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(_panel)
-	_label(tr("UI_QUESTS"), Vector2(40, 30), 32)
-	_button(tr("UI_CLOSE"), Rect2(1040, 12, 200, 68), close)
+	_panel = Kit.screen(self)
+	var stage := Kit.stage(_panel)
+	Kit.layer(stage, func(ci: Control) -> void:
+		Kit.nine(ci, "panel", Rect2(8, 20, 1264, 692))
+		Kit.draw_fit(ci, "gorev", Rect2(34, 30, 64, 64)))
+	Kit.label(stage, tr("UI_QUESTS"), Vector2(108, 36), 40, "Baslik")
+	Kit.closer(stage, close)
 	var quests: RefCounted = main.quests
-	var y := 100.0
-	for id: String in quests.defs:
-		if id != offered and quests.status(id) == "yok":
-			continue
-		var status: String = quests.status(id)
-		var head := "%s — %s" % [tr(id + "_NAME"), tr(STATUS[status])]
-		if status == "aktif":
-			head += " %d/%d" % [quests.progress(id), int(quests.defs[id]["sayi"])]
-		_label(head, Vector2(40, y), 28)
-		_label("%s\n%s: %s" % [tr(id + "_DESC"), tr("UI_REWARD"), _reward(quests.defs[id]["odul"])], Vector2(40, y + 40), 22)
-		y += 140.0
-	if y == 100.0:
-		_label(tr("UI_NO_QUESTS"), Vector2(40, y), 24)
+	var list: Array = quests.defs.keys().filter(func(id: String) -> bool: return id == offered or quests.status(id) != "yok")
+	# Sunulan önce, sonra süren işler, en sonda bitenler.
+	var order := ["hazir", "aktif", "yok", "bitti"]
+	list.sort_custom(func(a: String, b: String) -> bool: return (a == offered) or (b != offered and order.find(quests.status(a)) < order.find(quests.status(b))))
+	var scroll := ScrollContainer.new()
+	scroll.position = Vector2(34, 102)
+	scroll.size = Vector2(1212, 508 if offered != "" else 590)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	stage.add_child(scroll)
+	var rows := GridContainer.new()
+	rows.columns = 2
+	rows.add_theme_constant_override("h_separation", 14)
+	rows.add_theme_constant_override("v_separation", 8)
+	scroll.add_child(rows)
+	for id: String in list:
+		_slip(rows, id)
+	if list.is_empty():
+		Kit.label(stage, tr("UI_NO_QUESTS"), Vector2(120, 330), 24)
 	if offered != "":
-		_button(tr("UI_ACCEPT" if quests.status(offered) == "yok" else "UI_TURN_IN"), Rect2(40, 600, 260, 84), act)
+		Kit.button(stage, tr("UI_ACCEPT" if quests.status(offered) == "yok" else "UI_TURN_IN"), Rect2(50, 622, 340, 80), act, "", 28)
+
+func _slip(rows: Control, id: String) -> void:
+	var quests: RefCounted = main.quests
+	var status: String = quests.status(id)
+	var slip := Control.new()
+	slip.custom_minimum_size = SLIP
+	slip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rows.add_child(slip)
+	var goal := int(quests.defs[id]["sayi"])
+	var done: int = quests.progress(id) if status == "aktif" else (goal if status != "yok" else 0)
+	var tint: Color = {"yok": Kit.INK, "aktif": Color("1f3f96"), "hazir": Kit.WAX, "bitti": Color("1c6130")}[status]
+	Kit.layer(slip, func(ci: Control) -> void:
+		Kit.nine(ci, "kagit", Rect2(Vector2.ZERO, SLIP), Color.WHITE if id == offered or status != "bitti" else Color(0.72, 0.72, 0.74))
+		Kit.draw(ci, "fiyonk", Rect2(500, -4, 60, 40))
+		# Çentikler: her beşincisi çapraz.
+		for k in mini(goal, 20):
+			var at := Vector2(44 + k * 13 + (k / 5) * 8, 150)
+			Kit.draw_turned(ci, "murekkep_%d" % (k % 4), at if k % 5 < 4 else at - Vector2(34, 0), Vector2(26 if k % 5 < 4 else 58, 8), PI * 0.5 if k % 5 < 4 else -0.35, Color(Kit.INK if k < done else Color(Kit.INK, 0.22), 0.9 if k < done else 0.22))
+		Kit.draw_turned(ci, "damga_kare", Vector2(484, 136), Vector2(172, 54), -0.13, Color(tint, 0.85)))
+	Kit.label(slip, tr(id + "_NAME"), Vector2(32, 18), 27, "MurekkepBaslik", Color.TRANSPARENT, 520.0)
+	Kit.label(slip, tr(id + "_DESC"), Vector2(32, 54), 19, "Murekkep", Color.TRANSPARENT, 520.0)
+	Kit.label(slip, "%s: %s" % [tr("UI_REWARD"), _reward(quests.defs[id]["odul"])], Vector2(32, 100), 18, "Murekkep", Color(Kit.INK, 0.75), 370.0)
+	if status == "aktif":
+		Kit.label(slip, "%d / %d" % [done, goal], Vector2(330, 138), 20, "Murekkep")
+	var mark := Kit.label(slip, tr(STATUS[status]), Vector2(405, 130), 20, "MurekkepBaslik", tint)
+	mark.size = Vector2(160, 26)
+	mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	mark.rotation = -0.13
 
 func _reward(reward: Dictionary) -> String:
 	var out := PackedStringArray()
@@ -69,20 +108,3 @@ func _reward(reward: Dictionary) -> String:
 	if reward.has("esya"):
 		out.append(tr("UI_RARE_ITEM"))
 	return ", ".join(out)
-
-func _button(text: String, rect: Rect2, action: Callable) -> void:
-	var b := Button.new()
-	b.text = text
-	b.position = rect.position
-	b.custom_minimum_size = rect.size
-	b.focus_mode = Control.FOCUS_NONE
-	b.add_theme_font_size_override("font_size", 26)
-	b.pressed.connect(action)
-	_panel.add_child(b)
-
-func _label(text: String, at: Vector2, size_px: int) -> void:
-	var label := Label.new()
-	label.text = text
-	label.position = at
-	label.add_theme_font_size_override("font_size", size_px)
-	_panel.add_child(label)

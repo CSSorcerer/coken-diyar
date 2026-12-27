@@ -1,5 +1,9 @@
 extends Control
-## Ölünce çıkan ekran: oyunu durdurur, "Bir tur daha" ile yeniden başlatır.
+## Ölünce çıkan ekran: teslim edilemeyen koli geri döner. Düğme kasabada uyandırır.
+
+const Kit := preload("res://game/scripts/ui/ui_kit.gd")
+
+var _root: Control
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -9,27 +13,36 @@ func _ready() -> void:
 func open() -> void:
 	get_tree().paused = true
 	visible = true
-	var dim := ColorRect.new()
-	dim.color = Color(0, 0, 0, 0.65)
-	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(dim)
-	var box := VBoxContainer.new()
-	box.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	box.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	box.grow_vertical = Control.GROW_DIRECTION_BOTH
-	box.add_theme_constant_override("separation", 32)
-	add_child(box)
-	var title := Label.new()
-	title.text = tr("UI_GAME_OVER")
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 56)
-	box.add_child(title)
-	var retry := Button.new()
-	retry.text = tr("UI_RETRY")
-	retry.custom_minimum_size = Vector2(360, 96)
-	retry.add_theme_font_size_override("font_size", 36)
-	retry.pressed.connect(_retry)
-	box.add_child(retry)
+	_root = Kit.screen(self, 0.72)
+	var stage := Kit.stage(_root)
+	var art := Kit.layer(stage, _paint)
+	Kit.button(stage, tr("UI_RETRY"), Rect2(450, 560, 380, 96), _retry, "", 30, "kapi")
+	Kit.enter(_root, "SFX_005")
+	# Damga en son, sertçe basılır.
+	art.set_meta("damga", 0.0)
+	var press := create_tween()
+	press.tween_interval(0.55)
+	press.tween_method(func(t: float) -> void:
+		art.set_meta("damga", t)
+		art.queue_redraw(), 0.0, 1.0, 0.16)
+	press.tween_callback(func() -> void: get_node("/root/Audio").play("SFX_002", 0.7))
+
+func _paint(ci: Control) -> void:
+	Kit.draw(ci, "serit", Rect2(140, 20, 1000, 200), Color(1, 1, 1, 0.95))
+	Kit.nine(ci, "kagit", Rect2(380, 206, 520, 330))
+	Kit.draw_fit(ci, "koli", Rect2(410, 236, 220, 200), Color(0.72, 0.66, 0.68))
+	for k in 8:
+		Kit.draw(ci, "ip", Rect2(400 + k * 60, 452, 60, 14))
+	var t: float = ci.get_meta("damga", 0.0)
+	if t > 0.0:
+		var grow := 1.0 + (1.0 - t) * 1.2
+		Kit.draw_turned(ci, "damga", Vector2(752, 338), Vector2(196, 196) * grow, -0.3, Color(Kit.WAX, 0.9 * t))
+	Kit.write(ci, Vector2(0, 142), tr("UI_GAME_OVER"), 1280, 72, Color("d8543c"), HORIZONTAL_ALIGNMENT_CENTER, true)
+	if t > 0.0:
+		ci.draw_set_transform(Vector2(752, 338), -0.3)
+		Kit.write(ci, Vector2(-110, 12), tr("UI_UNDELIVERED"), 220, 34, Color(Kit.WAX, t), HORIZONTAL_ALIGNMENT_CENTER, true, false)
+		ci.draw_set_transform(Vector2.ZERO)
+	Kit.write(ci, Vector2(400, 502), tr("UI_DEATH_NOTE"), 480, 20, Kit.INK, HORIZONTAL_ALIGNMENT_CENTER, false, false)
 
 func _retry() -> void:
 	get_tree().paused = false

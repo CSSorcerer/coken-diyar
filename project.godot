@@ -26,6 +26,10 @@ window/handheld/orientation=4
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[gui]
+
+theme/custom="res://assets/arayuz/tema.tres"
+
 [internationalization]
 
 locale/translations=PackedStringArray("res://localization/metin.tr.translation", "res://localization/metin.en.translation")
@@ -36,6 +40,7 @@ locale/test="en"
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=2
 textures/vram_compression/import_etc2_astc=true
 
 [shader_globals]

@@ -5,6 +5,7 @@ extends Node3D
 const TileRoom := preload("res://game/scripts/map/tile_room.gd")
 const Trade := preload("res://game/scripts/items/trade.gd")
 const QuestScreen := preload("res://game/scripts/ui/quest_screen.gd")
+const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const TownScreen := preload("res://game/scripts/ui/town_screen.gd")
 const TravelScreen := preload("res://game/scripts/ui/travel_screen.gd")
 const Props := preload("res://game/scripts/town/town_props.gd")
@@ -52,13 +53,13 @@ func setup(main_node: Node3D, denge: Dictionary) -> void:
 		item["tanimli"] = true
 		screen.stock.append(item)
 	var ui: Node = main.get_node("Ui")
-	portal_button = _button(ui, Rect2(24, 24, 260, 72), use_portal)
-	talk_button = _button(ui, Rect2(490, 24, 300, 84), interact)
-	quest_button = _button(ui, Rect2(490, 120, 300, 72), func() -> void: journal.open(main.quests.offer_of(near)))
+	# Köşe düğmelerinin simgesi ve yeri: ui/desktop_layout.gd.
+	portal_button = Kit.button(ui, "", Rect2(24, 24, 72, 72), use_portal, "Duz")
+	talk_button = Kit.button(ui, "", Rect2(490, 84, 300, 78), interact, "", 24)
+	quest_button = Kit.button(ui, "", Rect2(490, 172, 300, 78), func() -> void: journal.open(main.quests.offer_of(near)), "Satir", 24)
 	journal.main = main
 	ui.add_child(screen)
-	log_button = _button(ui, Rect2(24, 108, 260, 72), func() -> void: journal.open(""))
-	log_button.text = tr("UI_QUESTS")
+	log_button = Kit.button(ui, "", Rect2(24, 108, 72, 72), func() -> void: journal.open(""), "Duz")
 	ui.add_child(journal)
 	travel_screen.main = main
 	ui.add_child(travel_screen)
@@ -69,16 +70,6 @@ func _add_person(data: Dictionary) -> void:
 	node.is_open = func() -> bool: return screen._panel != null and screen.mode == "sandik"
 	add_child(node)
 	people.append({"veri": data, "konum": node.position, "etiket": node.label, "dugum": node})
-
-func _button(parent: Node, rect: Rect2, action: Callable) -> Button:
-	var b := Button.new()
-	b.position = rect.position
-	b.custom_minimum_size = rect.size
-	b.focus_mode = Control.FOCUS_NONE
-	b.add_theme_font_size_override("font_size", 24)
-	b.pressed.connect(action)
-	parent.add_child(b)
-	return b
 
 func _field_nodes() -> Array:
 	return [main.room, main.swarm_view, main.arsenal_view, main.ground_loot, main.skill_view, main.bursts, main.numbers, _field_marker, main.exit_marker, main.traps]
@@ -224,11 +215,6 @@ func _process(delta: float) -> void:
 		talk_button.text = "%s: %s" % [tr("UI_DESCEND"), tr(String(Db.get_data(main.map_id)["cikis"]) + "_NAME")]
 	elif near != "":
 		talk_button.text = tr(near + "_NAME")
-	# Kasabada çıkış hep görünür; kapıyla gelindiyse aynı yere döner.
-	if inside:
-		portal_button.text = _waypoint_text() if return_at == Vector3.INF else tr("UI_PORTAL_BACK")
-	else:
-		portal_button.text = "%s (%d)" % [tr("UI_PORTAL"), main.inventory.portals]
 	portal_button.disabled = not inside and main.inventory.portals <= 0
 	if Input.is_action_just_pressed("portal"):
 		use_portal()

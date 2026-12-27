@@ -77,10 +77,11 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 16.0
-offset_top = -56.0
-offset_bottom = -8.0
+offset_top = -44.0
+offset_bottom = -6.0
 grow_vertical = 0
-theme_override_font_sizes/font_size = 18
+theme_type_variation = &"Soluk"
+theme_override_font_sizes/font_size = 13
 
 [node name="Sayilar" type="Control" parent="Ui"]
 script = ExtResource("13")

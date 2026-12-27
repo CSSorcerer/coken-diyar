@@ -1,6 +1,7 @@
 extends Control
 ## Oyun kolu: ekranlarda düğmeden düğmeye gezinme, oyunda duruma göre A ve X (GDD 01).
 
+const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const ItemTip := preload("res://game/scripts/ui/item_tip.gd")
 const DIRECTIONS := {JOY_BUTTON_DPAD_LEFT: Vector2.LEFT, JOY_BUTTON_DPAD_RIGHT: Vector2.RIGHT, JOY_BUTTON_DPAD_UP: Vector2.UP, JOY_BUTTON_DPAD_DOWN: Vector2.DOWN}
 const REACH := 2.5 ## Yerdeki eşyaya uzanma.
@@ -163,7 +164,7 @@ func _pick(before: Node) -> void:
 		for b in list:
 			if b.get_global_rect().get_center().distance_to(_rect.get_center()) < best.get_global_rect().get_center().distance_to(_rect.get_center()):
 				best = b
-	elif list.size() > 1 and best.text == tr("UI_CLOSE"):
+	elif list.size() > 1 and best.has_meta("kapat"):
 		best = list[1]
 	_enter(best)
 
@@ -211,5 +212,6 @@ func _leave() -> void:
 
 func _draw() -> void:
 	if active and get_tree().paused and _valid():
-		draw_rect(focus.get_global_rect().grow(3), Color("ffd36b"), false, 4.0)
-		draw_string(ThemeDB.fallback_font, Vector2(24, size.y - 14), tr("UI_PAD_HELP"), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1, 1, 1, 0.6))
+		var beat := 4.0 + sin(Time.get_ticks_msec() * 0.006) * 2.0
+		Kit.nine(self, "odak", focus.get_global_rect().grow(beat))
+		Kit.write(self, Vector2(24, size.y - 6), tr("UI_PAD_HELP"), -1, 16, Kit.FADED, HORIZONTAL_ALIGNMENT_LEFT)

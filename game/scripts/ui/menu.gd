@@ -1,9 +1,12 @@
 extends Control
-## Ana menü ve duraklatma: oyna, yeni kahraman, ses, sarsıntı, dil.
+## Ana menü ve duraklatma. Açılışta arkada gece köyü yaşar (menu_scene.gd); ayarlar açılan bir mektuptur.
 
 const Settings := preload("res://game/scripts/core/settings.gd")
 const KeysScreen := preload("res://game/scripts/ui/keys_screen.gd")
 const Save := preload("res://game/scripts/core/save.gd")
+const Kit := preload("res://game/scripts/ui/ui_kit.gd")
+const MenuScene := preload("res://game/scripts/ui/menu_scene.gd")
+const LETTER := Rect2(700, 96, 548, 604)
 
 static var skip := false ## Oyun bir kez açıldıysa (ölüm, yeni kahraman) menü çıkmaz.
 
@@ -11,15 +14,18 @@ var open_button: Button
 var _panel: Control
 var _title := false ## Açılış menüsü mü, duraklatma mı.
 var _sure := false
+var _letter := false ## Ayar mektubu açık mı.
 var _row := 0
 var _keys := KeysScreen.new()
+var _scene := MenuScene.new()
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	open_button = _button(self, tr("UI_MENU"), Rect2(24, 192, 260, 72), open.bind(false))
+	open_button = Kit.button(self, "", Rect2(24, 192, 72, 72), open.bind(false), "Duz")
 	get_parent().add_child.call_deferred(_keys)
+	add_child(_scene)
 	if not skip and DisplayServer.get_name() != "headless":
 		open(true)
 	skip = true
@@ -44,7 +50,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 ## Açık ekranı kapatır; hiçbiri açık değilse menüyü açar.
 func back() -> void:
 	if _panel:
-		if not _title:
+		if _letter:
+			_toggle_letter()
+		elif not _title:
 			close()
 		return
 	for screen in get_parent().get_children():
@@ -62,11 +70,16 @@ func open(title: bool) -> void:
 		return
 	_title = title
 	_sure = false
+	_letter = false
 	get_tree().paused = true
 	_build()
+	Kit.enter(_panel)
+	if title:
+		_scene.start(get_tree().root)
 
 func close() -> void:
-	_panel.queue_free()
+	_scene.stop()
+	Kit.leave(_panel)
 	_panel = null
 	get_tree().paused = false
 
@@ -74,38 +87,71 @@ func _rebuild() -> void:
 	_panel.queue_free()
 	_build()
 
+func _toggle_letter() -> void:
+	_letter = not _letter
+	_sure = false
+	_rebuild()
+	get_node("/root/Audio").play("SFX_012", 0.8)
+
 func _build() -> void:
-	_panel = ColorRect.new()
-	_panel.color = Color(0.03, 0.03, 0.08, 0.82)
-	_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(_panel)
-	var name_label := _label(tr("UI_GAME_NAME"), Vector2(90, 100), 70)
-	name_label.add_theme_color_override("font_color", Color("ffd36b"))
-	_label(tr("UI_TAGLINE"), Vector2(94, 200), 24)
+	_panel = Kit.screen(self, 0.0 if _title else 0.62)
+	var stage := Kit.stage(_panel)
+	Kit.layer(stage, _paint)
+	var art := TextureRect.new()
+	art.texture = load("res://assets/arayuz/baslik_%s.webp" % ("tr" if Settings.values["language"] == "tr" else "en"))
+	art.position = Vector2(24, 4) if _title else Vector2(40, 14)
+	art.scale = Vector2.ONE * (0.86 if _title else 0.62)
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stage.add_child(art)
 	var saved := not Save.read().is_empty()
-	_button(_panel, tr("UI_CONTINUE" if saved or not _title else "UI_PLAY"), Rect2(90, 280, 380, 100), close)
+	var y := 322.0 if _title else 262.0
+	if _title:
+		Kit.label(stage, tr("UI_TAGLINE"), Vector2(92, y - 6), 21, "", Kit.CREAM)
+		y += 38.0
+	var rows := [[tr("UI_CONTINUE" if saved or not _title else "UI_PLAY"), close, "kapi"]]
 	if _title and saved:
-		_button(_panel, tr("UI_NEW_HERO_SURE" if _sure else "UI_NEW_HERO"), Rect2(90, 400, 380, 84), _new_hero)
-	_label(FileAccess.get_file_as_string("res://version.txt").strip_edges(), Vector2(94, 650), 18)
-	_label(tr("UI_SETTINGS"), Vector2(720, 110), 34)
+		rows.append([tr("UI_NEW_HERO_SURE" if _sure else "UI_NEW_HERO"), _new_hero, "karakter"])
+	rows.append([tr("UI_SETTINGS"), _toggle_letter, "gorev"])
+	if OS.has_feature("pc"):
+		rows.append([tr("UI_QUIT"), _quit, "kapat"])
+	for n in rows.size():
+		var high := 86.0 if n == 0 else 74.0
+		Kit.button(stage, rows[n][0], Rect2(88, y, 380, high), rows[n][1], "", 30 if n == 0 else 23, rows[n][2])
+		y += high + 10.0
+	Kit.label(stage, "v" + FileAccess.get_file_as_string("res://version.txt").strip_edges(), Vector2(24, 688), 15, "Soluk")
+	if _letter:
+		_build_letter(stage)
+
+func _paint(ci: Control) -> void:
+	if _title:
+		# Yazıların arkasında karanlık: köy sağda açık kalır.
+		for k in 3:
+			Kit.draw(ci, "serit", Rect2(-460 - k * 60, -170 + k * 40, 1260, 1050), Color(1, 1, 1, 0.42))
+	if _letter:
+		Kit.nine(ci, "kagit", LETTER)
+		Kit.draw(ci, "ip", Rect2(LETTER.position.x + 30, LETTER.position.y + 74, 60, 14), Color(1, 1, 1, 0.9))
+		for k in range(1, 8):
+			Kit.draw(ci, "ip", Rect2(LETTER.position.x + 30 + k * 60, LETTER.position.y + 74, 60, 14), Color(1, 1, 1, 0.9))
+
+## Ayarlar: açılmış mektup. Satırlar mürekkep, düğmeler kâğıt şerit.
+func _build_letter(stage: Control) -> void:
+	Kit.label(stage, tr("UI_SETTINGS"), LETTER.position + Vector2(36, 26), 38, "MurekkepBaslik")
+	Kit.closer(stage, _toggle_letter, Vector2(LETTER.end.x - 88, LETTER.position.y + 6))
 	_row = 0
-	_volume("muzik", tr("UI_MUSIC"))
-	_volume("efekt", tr("UI_SFX"))
-	_option("%s: %s" % [tr("UI_QUALITY"), tr("UI_QUALITY_%d" % Settings.quality())], func() -> void:
+	_volume(stage, "muzik", tr("UI_MUSIC"))
+	_volume(stage, "efekt", tr("UI_SFX"))
+	_option(stage, "UI_QUALITY", tr("UI_QUALITY_%d" % Settings.quality()), func() -> void:
 		Settings.change("kalite", float((Settings.quality() + 1) % 3)))
-	_option("%s: %d%%" % [tr("UI_RESOLUTION"), roundi(Settings.values["cozunurluk"] * 100.0)], func() -> void:
+	_option(stage, "UI_RESOLUTION", "%d%%" % roundi(Settings.values["cozunurluk"] * 100.0), func() -> void:
 		Settings.change("cozunurluk", 1.0 if Settings.values["cozunurluk"] <= 0.5 else Settings.values["cozunurluk"] - 0.25))
-	_option("%s: %s" % [tr("UI_SHAKE"), tr("UI_ON" if Settings.values["sarsinti"] else "UI_OFF")], func() -> void:
+	_option(stage, "UI_SHAKE", tr("UI_ON" if Settings.values["sarsinti"] else "UI_OFF"), func() -> void:
 		Settings.change("sarsinti", not Settings.values["sarsinti"]))
 	if Settings.has_window():
-		_option("%s: %s" % [tr("UI_FULLSCREEN"), tr("UI_ON" if Settings.values["tam_ekran"] else "UI_OFF")], func() -> void:
+		_option(stage, "UI_FULLSCREEN", tr("UI_ON" if Settings.values["tam_ekran"] else "UI_OFF"), func() -> void:
 			Settings.change("tam_ekran", not Settings.values["tam_ekran"]))
-	if Settings.has_window():
-		_button(_panel, tr("UI_KEYS"), _next_row(), _open_keys)
+		Kit.button(stage, tr("UI_KEYS"), _next_row(), _open_keys, "Satir", 22)
 	if _title:
-		_button(_panel, tr("UI_LANGUAGE"), _next_row(), _switch_language)
-	if OS.has_feature("pc"):
-		_button(_panel, tr("UI_QUIT"), Rect2(90, 504, 380, 64), _quit)
+		Kit.button(stage, tr("UI_LANGUAGE"), _next_row(), _switch_language, "Satir", 22)
 
 func _open_keys() -> void:
 	close()
@@ -114,24 +160,28 @@ func _open_keys() -> void:
 
 ## Ayar satırının yeri; dokunmatikte satırlar daha yüksek.
 func _next_row() -> Rect2:
-	var pitch := 66.0 if Settings.has_window() else 84.0
+	var pitch := 60.0 if Settings.has_window() else 80.0
 	_row += 1
-	return Rect2(720, 110.0 + _row * pitch, 440, pitch - 8.0)
+	return Rect2(LETTER.position.x + 34, LETTER.position.y + 34.0 + _row * pitch, 480, pitch - 4.0)
 
-func _option(text: String, change: Callable) -> void:
-	_button(_panel, text, _next_row(), func() -> void:
+func _option(stage: Control, title: String, value: String, change: Callable) -> void:
+	Kit.button(stage, "%s:  %s" % [tr(title), value], _next_row(), func() -> void:
 		change.call()
 		get_tree().call_group("goruntu", "apply_quality")
-		_rebuild())
+		_rebuild(), "Satir", 22)
 
-func _volume(key: String, title: String) -> void:
+## Ses düzeyi: on ayak izi, basılanlar kırmızı.
+func _volume(stage: Control, key: String, title: String) -> void:
 	var rect := _next_row()
-	_label("%s  %d%%" % [title, roundi(Settings.values[key] * 100.0)], rect.position + Vector2(0, 18), 26)
-	for step: float in [-0.1, 0.1]:
-		_button(_panel, "−" if step < 0.0 else "+", Rect2(976 if step < 0.0 else 1072, rect.position.y, 88, rect.size.y), func() -> void:
-			Settings.change(key, snappedf(clampf(Settings.values[key] + step, 0.0, 1.0), 0.1))
-			Audio.play("SFX_012")
-			_rebuild())
+	var steps := roundi(Settings.values[key] * 10.0)
+	Kit.label(stage, title, rect.position + Vector2(18, rect.size.y * 0.5 - 14), 22, "Murekkep")
+	Kit.layer(stage, func(ci: Control) -> void:
+		for k in 10:
+			Kit.draw_turned(ci, "adim", rect.position + Vector2(158 + k * 17, rect.size.y * 0.5), Vector2(19, 19), 0.0, Kit.WAX if k < steps else Color(Kit.INK, 0.25)))
+	for side in 2:
+		Kit.button(stage, ["−", "+"][side], Rect2(rect.end.x - 144 + side * 74, rect.position.y, 70, rect.size.y), func() -> void:
+			Settings.change(key, snappedf(clampf(Settings.values[key] + (0.1 if side == 1 else -0.1), 0.0, 1.0), 0.1))
+			_rebuild(), "", 26)
 
 func _switch_language() -> void:
 	Settings.change("language", "en" if Settings.values["language"] == "tr" else "tr")
@@ -149,22 +199,3 @@ func _new_hero() -> void:
 	Save.erase()
 	get_tree().paused = false
 	get_tree().reload_current_scene()
-
-func _button(parent: Control, text: String, rect: Rect2, action: Callable) -> Button:
-	var b := Button.new()
-	b.text = text
-	b.position = rect.position
-	b.custom_minimum_size = rect.size
-	b.focus_mode = Control.FOCUS_NONE
-	b.add_theme_font_size_override("font_size", 24)
-	b.pressed.connect(action)
-	parent.add_child(b)
-	return b
-
-func _label(text: String, at: Vector2, size_px: int) -> Label:
-	var label := Label.new()
-	label.text = text
-	label.position = at
-	label.add_theme_font_size_override("font_size", size_px)
-	_panel.add_child(label)
-	return label

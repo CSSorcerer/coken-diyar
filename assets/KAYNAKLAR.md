@@ -13,3 +13,6 @@
 | MDL_032..034 (Satıcı, Şifacı, Bilge) ve dokuları | Blender 5.3 betiği, `tools/blender/koylu.py` (Claude yazdı) | 2026-12-27 | proje sahibinin |
 | MDL_035, MDL_036 ve dokuları (esya, tuzak) | Blender 5.3 betiği (Claude yazdı) | 2026-12-27 | proje sahibinin |
 | MDL_037, MDL_038 ve dokuları (kirik_mezarlik, kirik_zindan) | Blender 5.3 betiği, `tools/blender/kirik.py` (Claude yazdı) | 2026-12-27 | proje sahibinin |
+| assets/arayuz (atlas, cerceve, cam, baslik_*), data/arayuz.json | tools/arayuz betikleri: numpy + PIL çizimi, Blender 5.3 simgeleri (Claude yazdı) | 2026-12-27 | proje sahibinin |
+| assets/arayuz/GrenzeGotisch.ttf (başlık yazısı) | github.com/google/fonts, ofl/grenzegotisch; Grenze Gotisch Project Authors, değiştirilmedi | 2026-12-27 | SIL OFL 1.1: assets/arayuz/GrenzeGotisch_OFL.txt |
+| assets/arayuz/AlegreyaSans-Medium.ttf (metin yazısı) | github.com/google/fonts, ofl/alegreyasans; Alegreya Sans Project Authors, değiştirilmedi | 2026-12-27 | SIL OFL 1.1: assets/arayuz/AlegreyaSans_OFL.txt |

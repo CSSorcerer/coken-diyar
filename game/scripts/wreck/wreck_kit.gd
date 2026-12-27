@@ -17,7 +17,7 @@ static func variety(kind: String) -> int:
 	return KINDS[kind][Settings.quality()]
 
 func mesh(part: String) -> Mesh:
-	return Models.mesh("%s:%s" % [id, part]) if Models.exists(id) else _gecici(part)
+	return Models.mesh("%s:%s" % [id, part])
 
 ## Büyük parçaları bölgenin çizim katmanına tanıtır; dönen ad orada geçerlidir.
 func name_of(part: String) -> String:
@@ -41,36 +41,3 @@ func lies_toward(part: String) -> float:
 func _define(layers: Node3D, part: String, spare: int, shadow: bool) -> void:
 	layers.define(name_of(part), mesh(part), null, shadow)
 	layers.reserve(name_of(part), spare)
-
-## GECICI: takımlar gelince bu işlev ve mesh() içindeki koşul silinecek. Eldeki molozdan benzer boyda parça kurar.
-static func _gecici(part: String) -> Mesh:
-	var kind := part.get_slice("_", 0)
-	var n := int(part.get_slice("_", 1))
-	var source := "MDL_024:moloz_%d" % (n % 5)
-	var to := Transform3D(Basis.from_scale(Vector3.ONE * (0.22 + 0.04 * (n % 4))), Vector3.ZERO)
-	match kind:
-		"iri":
-			to = Transform3D(Basis.from_scale(Vector3.ONE * 1.5 if not part.ends_with("kirik") else Vector3(2.0, 0.9, 2.0)), Vector3.ZERO)
-		"toz":
-			to = Transform3D(Basis.from_scale(Vector3(1.6, 0.35, 1.6)), Vector3.ZERO)
-		"catlak":
-			to = Transform3D(Basis.from_scale(Vector3(1.6, 0.04, 0.5)), Vector3(0, 0.02, 0))
-		"mezar":
-			source = "MDL_024:mezar_4"
-			to = Transform3D(Basis.from_scale(Vector3(0.9, 0.5, 0.9)), Vector3.ZERO)
-		"fener":
-			source = "MDL_024:fener"
-			to = Transform3D(Basis(Vector3.BACK, -PI / 2).scaled(Vector3.ONE * 0.8), Vector3(-0.8, 0.15, 0))
-		"sutun":
-			source = "MDL_024:sutun_kirik"
-			to = Transform3D(Basis.from_scale(Vector3(1, 0.65, 1)), Vector3.ZERO)
-			if part == "sutun_ust":
-				source = "MDL_024:sutun"
-				to = Transform3D(Basis.from_scale(Vector3(0.9, 0.66, 0.9)), Vector3.ZERO)
-			elif part == "sutun_yatik":
-				source = "MDL_024:sutun"
-				to = Transform3D(Basis(Vector3.BACK, PI / 2).scaled(Vector3(0.56, 0.85, 0.85)), Vector3(1.1, 0.5, 0))
-	var tool := SurfaceTool.new()
-	tool.append_from(Models.mesh(source), 0, to)
-	tool.set_material(Models.paint("mezarlik"))
-	return tool.commit()

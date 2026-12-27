@@ -27,7 +27,7 @@ Oku: 06, 07, 04
 Yap: Tuzaklar, Mezarlık Yolu, yetenek sıfırlama, harita ekranı.
 Bitti: dördü de oyunda.
 
-## T-S07 Oyun kolu ve Steam Deck
+## T-S07 Oyun kolu ve Steam Deck (YAPILDI)
 Oku: 01, 10
 Yap: Menülerde kolla gezinme, tuş simgeleri, tuş atama.
 Bitti: oyun yalnız kolla baştan sona oynanıyor.

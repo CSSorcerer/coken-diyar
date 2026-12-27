@@ -241,5 +241,9 @@ func _process(delta: float) -> void:
 	else:
 		portal_button.text = "%s (%d)" % [tr("UI_PORTAL"), main.inventory.portals]
 	portal_button.disabled = not inside and main.inventory.portals <= 0
+	if Input.is_action_just_pressed("portal"):
+		use_portal()
+	if Input.is_action_just_pressed("journal"):
+		journal.open("")
 	if Input.is_action_just_pressed("interact") and near != "":
 		interact()

@@ -5,7 +5,8 @@ var speed := 0.0
 var dash_distance := 0.0
 var dash_time := 0.0
 var dash_cooldown := 0.0
-var half_extent := 0.0 ## Zeminin yarı genişliği; T-D04'te düşme ile değişecek.
+var half_extent := 0.0 ## Odanın yarı genişliği.
+var is_blocked := Callable() ## Sütun denetimi: konum -> bool.
 
 var facing := Vector2.DOWN
 var cooldown_left := 0.0
@@ -44,6 +45,15 @@ func step(delta: float, input: Vector2, dash: bool) -> void:
 		walk_time = delta - t
 	move += input.limit_length(1.0) * speed * walk_time
 
-	position.x = clampf(position.x + move.x, -half_extent, half_extent)
-	position.z = clampf(position.z + move.y, -half_extent, half_extent)
+	# Eksenler ayrı denenir: sütuna sürtünürken kayılabilsin.
+	_try_move(Vector3(move.x, 0, 0))
+	_try_move(Vector3(0, 0, move.y))
 	rotation.y = atan2(facing.x, facing.y)
+
+func _try_move(offset: Vector3) -> void:
+	var next := position + offset
+	next.x = clampf(next.x, -half_extent, half_extent)
+	next.z = clampf(next.z, -half_extent, half_extent)
+	if is_blocked.is_valid() and is_blocked.call(next):
+		return
+	position = next

@@ -11,6 +11,13 @@
   "boyut_m": 2.0,
   "uyari_sn": 1.5,
   "yok_sn": 8.0,
+  "dusme_sn": 0.4,
+  "inis_sn": 0.6,
+  "oyuncu_alti_sans": 0.3,
+  "uzaklik": [
+   4,
+   12
+  ],
   "en_cok_yok_orani": 0.25,
   "grup": [
    4,

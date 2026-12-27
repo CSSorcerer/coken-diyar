@@ -1,0 +1,111 @@
+extends MultiMeshInstance3D
+## Bir odanın karoları: çizim (MultiMesh), çökme zamanlaması, dünya <-> karo.
+
+const TileGrid := preload("res://game/scripts/map/tile_grid.gd")
+const WARN_COLOR := Color(1.0, 0.55, 0.15)
+const FALL_DEPTH := 7.0
+
+var grid := TileGrid.new()
+var tile_size := 2.0
+var phases: Array = []
+var target: Node3D
+var elapsed := 0.0
+var _next_collapse := 0.0
+var _drawn := {}
+
+func build(rows: Array, karo_cfg: Dictionary, wave_phases: Array, seed_value: int) -> float:
+	grid.setup(rows, karo_cfg, seed_value)
+	tile_size = karo_cfg["boyut_m"]
+	phases = wave_phases
+	_next_collapse = phases[0]["cokme_aralik"]
+
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true
+	mm.mesh = _box(Vector3(tile_size * 0.96, 0.4, tile_size * 0.96))
+	mm.instance_count = grid.width * grid.height
+	multimesh = mm
+	for i in grid.state.size():
+		_draw_tile(i)
+		if grid.state[i] == TileGrid.SUTUN:
+			_add_pillar(i)
+	return grid.width * tile_size * 0.5
+
+func tile_center(i: int) -> Vector3:
+	var x := (i % grid.width + 0.5 - grid.width * 0.5) * tile_size
+	var z := (i / grid.width + 0.5 - grid.height * 0.5) * tile_size
+	return Vector3(x, 0.0, z)
+
+func tile_at(pos: Vector3) -> int:
+	var x := clampi(floori(pos.x / tile_size + grid.width * 0.5), 0, grid.width - 1)
+	var y := clampi(floori(pos.z / tile_size + grid.height * 0.5), 0, grid.height - 1)
+	return y * grid.width + x
+
+func is_blocked(pos: Vector3) -> bool:
+	return grid.state[tile_at(pos)] == TileGrid.SUTUN
+
+func interval() -> float:
+	var value: float = phases[0]["cokme_aralik"]
+	for p: Dictionary in phases:
+		if elapsed >= p["bas"]:
+			value = p["cokme_aralik"]
+	return value
+
+func _process(delta: float) -> void:
+	elapsed += delta
+	grid.tick(delta)
+	_next_collapse -= delta
+	if _next_collapse <= 0.0 and target:
+		_next_collapse = interval()
+		grid.try_collapse(tile_at(target.position))
+	# Yalnız hareketli karolar (ve az önce yerine oturanlar) güncellenir.
+	for i: int in _drawn.keys():
+		if not grid.active.has(i):
+			_draw_tile(i)
+			_drawn.erase(i)
+	for i: int in grid.active:
+		_draw_tile(i)
+		_drawn[i] = true
+
+func _draw_tile(i: int) -> void:
+	var pos := tile_center(i) + Vector3(0, -0.2, 0)
+	var light := (i % grid.width + i / grid.width) % 2 == 0
+	var color := Color(0.42, 0.46, 0.65) if light else Color(0.34, 0.38, 0.55)
+	var scale_value := 1.0
+	var t := grid.time_left[i]
+	match grid.state[i]:
+		TileGrid.UYARI:
+			var urgency := 1.0 - t / float(grid.cfg["uyari_sn"])
+			color = color.lerp(WARN_COLOR, 0.5 + 0.5 * urgency)
+			pos.x += sin(elapsed * 47.0 + i) * 0.07 * (0.4 + urgency)
+			pos.z += cos(elapsed * 53.0 + i) * 0.07 * (0.4 + urgency)
+		TileGrid.DUSUYOR:
+			var down := 1.0 - t / float(grid.cfg["dusme_sn"])
+			color = WARN_COLOR.darkened(down * 0.7)
+			pos.y -= down * down * FALL_DEPTH
+		TileGrid.INIYOR:
+			var up := t / float(grid.cfg["inis_sn"])
+			pos.y -= up * up * FALL_DEPTH
+		TileGrid.YOK, TileGrid.BOSLUK:
+			scale_value = 0.0
+	multimesh.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * scale_value), pos))
+	multimesh.set_instance_color(i, color)
+
+func _box(size: Vector3) -> BoxMesh:
+	var box := BoxMesh.new()
+	box.size = size
+	var mat := StandardMaterial3D.new()
+	mat.vertex_color_use_as_albedo = true
+	box.material = mat
+	return box
+
+func _add_pillar(i: int) -> void:
+	var pillar := MeshInstance3D.new()
+	var mesh := BoxMesh.new()
+	mesh.size = Vector3(tile_size * 0.7, 2.6, tile_size * 0.7)
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.22, 0.24, 0.38)
+	mesh.material = mat
+	pillar.mesh = mesh
+	pillar.position = tile_center(i) + Vector3(0, 1.3, 0)
+	add_child(pillar)

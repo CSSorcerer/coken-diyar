@@ -1,0 +1,11 @@
+{
+ "id": "QST_002",
+ "ad": "Parlayanlar",
+ "veren": "NPC_001",
+ "hedef": "sampiyon",
+ "sayi": 3,
+ "odul": {
+  "altin": 150,
+  "esya": "nadir"
+ }
+}

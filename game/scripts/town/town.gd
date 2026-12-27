@@ -4,6 +4,7 @@ extends Node3D
 
 const TileRoom := preload("res://game/scripts/map/tile_room.gd")
 const Trade := preload("res://game/scripts/items/trade.gd")
+const QuestScreen := preload("res://game/scripts/ui/quest_screen.gd")
 const TownScreen := preload("res://game/scripts/ui/town_screen.gd")
 const NEAR := 2.6
 const SIZE := 12
@@ -15,6 +16,8 @@ var inside := false
 var return_at := FIELD_WAYPOINT
 var people: Array[Dictionary] = []
 var screen := TownScreen.new()
+var journal := QuestScreen.new()
+var _quest: Button
 var near := "" ## Yakındaki: NPC kimliği ya da "gecit".
 var _floor := TileRoom.new()
 var _field_marker: Node3D
@@ -49,7 +52,12 @@ func setup(main_node: Node3D, denge: Dictionary) -> void:
 	var ui: Node = main.get_node("Ui")
 	_portal = _button(ui, Rect2(24, 24, 260, 72), use_portal)
 	_talk = _button(ui, Rect2(490, 24, 300, 84), interact)
+	_quest = _button(ui, Rect2(490, 120, 300, 72), func() -> void: journal.open(main.quests.offer_of(near)))
+	journal.main = main
 	ui.add_child(screen)
+	var log_button := _button(ui, Rect2(24, 108, 260, 72), func() -> void: journal.open(""))
+	log_button.text = tr("UI_QUESTS")
+	ui.add_child(journal)
 
 func _add_person(data: Dictionary) -> void:
 	var at := Vector3(data["konum"][0], 0, data["konum"][1])
@@ -77,7 +85,7 @@ func _add_person(data: Dictionary) -> void:
 	label.position.y = 1.4
 	node.add_child(label)
 	add_child(node)
-	people.append({"veri": data, "konum": at})
+	people.append({"veri": data, "konum": at, "etiket": label})
 
 func _disc(at: Vector3) -> MeshInstance3D:
 	var mesh := CylinderMesh.new()
@@ -191,6 +199,12 @@ func _process(delta: float) -> void:
 	if main == null:
 		return
 	near = _find_near()
+	_quest.visible = inside and main.quests.offer_of(near) != ""
+	_quest.text = tr("UI_QUEST")
+	for person in people:
+		var id: String = person["veri"]["id"]
+		var mark: String = main.quests.mark_of(id)
+		person["etiket"].text = (mark + " " if mark != "" else "") + tr(id + "_NAME")
 	_message_left -= delta
 	_talk.visible = near != "" or _message_left > 0.0
 	if _message_left > 0.0:

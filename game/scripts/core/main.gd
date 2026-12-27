@@ -16,6 +16,7 @@ const Traps := preload("res://game/scripts/map/traps.gd")
 const Automap := preload("res://game/scripts/ui/automap.gd")
 const Hero := preload("res://game/scripts/core/hero.gd")
 const Feedback := preload("res://game/scripts/fx/feedback.gd")
+const SoundEvents := preload("res://game/scripts/fx/sound_events.gd")
 const Models := preload("res://game/scripts/map/models.gd")
 const Furnisher := preload("res://game/scripts/map/furnisher.gd")
 const MapBuilder := preload("res://game/scripts/map/map_builder.gd")
@@ -95,6 +96,7 @@ func _ready() -> void:
 	$Ui.add_child(pad)
 	pad.setup(self)
 	numbers.camera = camera
+	SoundEvents.hook(self, Audio) # Feedback'den önce: eski çağrıları susturur.
 	Feedback.connect_all(self)
 	$Ui/Hud.player = player
 	$Ui/Hud.hero = hero

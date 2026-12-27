@@ -1274,3 +1274,8 @@ func test_her_sus_kirilir() -> void:
 		a["room"].free()
 		_end(w)
 	db.free()
+
+func test_sesler() -> void:
+	var part: RefCounted = load("res://tests/bolum_ses.gd").new()
+	part.check = check
+	part.run()

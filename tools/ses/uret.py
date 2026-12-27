@@ -1,0 +1,46 @@
+"""Ses dosyalarını üretir: python3 tools/ses/uret.py [SFX_013 ...]  (kimlik verilmezse hepsi)
+Yazar: assets/audio/<kimlik>[_n].ogg, data/audio/<kimlik>.json, registry kaydı. Aynı girdi aynı sesi verir."""
+import json, sys, pathlib
+from concurrent.futures import ProcessPoolExecutor
+import sentez as s
+import sesler_dunya, sesler_varlik, sesler_esya
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+OUT, DATA = ROOT / "assets/audio", ROOT / "data/audio"
+SES = sesler_dunya.SES
+
+
+def name(kimlik, n):
+    return f"{kimlik}.ogg" if n == 0 else f"{kimlik}_{n + 1}.ogg"
+
+
+def make(kimlik):
+    ad, count, level, recipe, extra = SES[kimlik]
+    size, loud = 0, []
+    for n in range(count):
+        s.seed(int(kimlik[4:]) * 100 + n + int(extra.get("tohum", 0)))
+        wave = s.finish(recipe(), hp=extra.get("hp", 38))
+        loud.append(s.loudness(wave))
+        path = OUT / name(kimlik, n)
+        s.save(path, wave)
+        size += path.stat().st_size
+    for old in OUT.glob(f"{kimlik}_*.ogg"):
+        if int(old.stem.split("_")[2]) > count:
+            old.unlink()
+    # Dosyalar dolu düzeyde durur; oyundaki yerini `db` belirler.
+    db = round(min(level - sum(loud) / count, 3.0), 1)
+    (DATA / f"{kimlik}.json").write_text(json.dumps({"id": kimlik, "ad": ad, "dosya": f"assets/audio/{kimlik}.ogg", "cesit": count, "db": db}, ensure_ascii=False, indent=1), encoding="utf-8")
+    return kimlik, ad, count, size, db
+
+
+if __name__ == "__main__":
+    wanted = sys.argv[1:] or sorted(SES)
+    with ProcessPoolExecutor(2) as pool:
+        rows = list(pool.map(make, wanted))
+    path = ROOT / "data/id_registry.json"
+    reg = json.loads(path.read_text(encoding="utf-8"))
+    for kimlik, ad, *_ in rows:
+        reg[kimlik] = {"ad": ad, "status": "active"}
+    path.write_text(json.dumps(dict(sorted(reg.items())), ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{len(rows)} ses, {sum(r[2] for r in rows)} dosya, {sum(r[3] for r in rows) / 1024:.0f} KB")
+    print("en büyük:", sorted(((r[3] // r[2], r[0], r[1]) for r in rows), reverse=True)[:8])

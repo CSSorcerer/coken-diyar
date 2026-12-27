@@ -1,5 +1,6 @@
 {
  "id": "MUS_003",
- "ad": "boss",
- "dosya": "assets/audio/MUS_003.ogg"
+ "ad": "boss: ezgi hızlı ve koroda",
+ "dosya": "assets/audio/MUS_003.ogg",
+ "dongu": true
 }

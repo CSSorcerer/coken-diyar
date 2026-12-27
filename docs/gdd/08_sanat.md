@@ -1,7 +1,7 @@
 # 08 Sanat kılavuzu
-Hedef hava: `docs/referans/konsept.jpg` (oyun içi daha sade olur; yalnız modelleme kartlarında bak).
+Hedef hava: `docs/referans/konsept.jpg`. Kamera sabit eğik (izometrik hissi).
 - Stylized low-poly, pahlı kenar, düz renk + köşe rengi. Büyük doku yok.
-- Ortam soğuk ve karanlık. Kırmızı yalnız oyuncunun, yeşil yalnız düşman gözünün, turuncu yalnız tehlike ve efsane ganimetin rengi. Fenerler sıcak sarıdır.
+- Ortam soğuk ve karanlık. Kırmızı yalnız oyuncunun, yeşil canavar gözünün, turuncu tehlikenin rengi. Fenerler sıcak sarı. Eşya nadirlik renkleri yalnız ganimette.
 
 | Renk | Hex | | Renk | Hex |
 |---|---|---|---|---|
@@ -11,18 +11,17 @@ Hedef hava: `docs/referans/konsept.jpg` (oyun içi daha sade olur; yalnız model
 | yosun | 2F6B52 | | düşman göz | 3DFF9A |
 | fener | FFD36B | | tehlike | FF7A2E |
 
-- Okunabilirlik testi: 256 px ekran görüntüsünde oyuncu, düşman ve boşluk hemen ayırt ediliyor mu?
-- Işık: 1 yönlü (gölgeli) + oyuncu feneri + ekranda en çok 6 nokta ışık. Gerisi emissive, glow, sis.
+- Okunabilirlik: 256 px görüntüde oyuncu, canavar, ganimet ve boşluk ayırt edilmeli.
+- Işık: 1 yönlü + oyuncu feneri + en çok 6 nokta ışık.
 
-## Model üretimi
-- `bash tools/setup_blender.sh`, sonra `python3 tools/blender/MDL_001.py`. Betik → `assets/models/MDL_001.glb` + `/tmp/MDL_001.png` önizleme (256 px, düşük örnek).
-- Ortak yardımcılar `tools/blender/common.py` (malzeme, pah, dışa aktarma, önizleme). Sabit seed. 1 birim = 1 m, orijin ayak altı, ileri yön -Z (Godot).
-- Üçgen bütçesi `data/models/` dosyasında; betik sonunda sayıyı yazdırıp bütçeyi denetler.
-- Önizlemeyi kullanıcıya göster, onay al. En çok 2 düzeltme turu; sonra devam et.
+## Model üretimi: Blender
+Bütün modeller **Blender** ile Python betiğinden üretilir; elle modelleme ve hazır paket yok.
+- `bash tools/setup_blender.sh`, sonra `python3 tools/blender/MDL_001.py` → `assets/models/MDL_001.glb` + `/tmp/MDL_001.png` önizleme.
+- Ortak yardımcılar `tools/blender/common.py`. Sabit seed. 1 birim = 1 m, orijin ayak altı, ileri -Z.
+- Üçgen bütçesi `data/models/`; betik denetler.
+- Önizleme kullanıcıya gösterilir ama beklenmez; beğenmezse söyler.
 
 ## Animasyon (iskelet yok)
-Karakter ayrı parçalardır: govde, kafa, kol_sol, kol_sag, ayak_sol, ayak_sag, koli, asa; her parçanın orijini eklem yerinde. Godot'da AnimationPlayer ile döndürülür: idle, run, dash, hit, die.
-Düşmanlar tek parçadır; zıplama ve ezilme kodla/shader ile. Bu yöntem ucuzdur ve tarza uyar.
+Karakter ayrı parçalardır (govde, kafa, kollar, ayaklar, koli, asa), AnimationPlayer ile döndürülür. Canavarlar tek parça; zıplama ve ezilme kodla.
 
-Yapay zekâ ile üretilen her görsel/ses `assets/KAYNAKLAR.md`ye yazılır.
-`tools/blender/ref_sahne.py` konsept görselin betiğidir; yalnız malzeme örneği gerekirse grep ile bak.
+Yapay zekâ ile üretilen görsel/ses `assets/KAYNAKLAR.md`ye yazılır.

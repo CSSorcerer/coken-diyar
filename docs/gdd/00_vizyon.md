@@ -1,24 +1,26 @@
 # 00 Vizyon
-**Tek cümle:** Ayağının altı çökerken yaratık sürülerine karşı savaş, ganimet topla, güçlen.
+**Tek cümle:** Çöken bir diyarda kendi kahramanını büyüt: canavar kes, ganimet topla, yetenek aç, görevleri bitir.
 
-**İlham (kopya değil):** eski usul aksiyon-RPG ganimet ve yetenek ağacı; sürü hayatta kalma oyunlarının kaosu; elle çizilmiş karanlık oyunların atmosferi. Hiçbir oyunun adı, karakteri, görseli veya müziği kullanılmaz.
+**Tür:** Diablo 2 tarzı karanlık aksiyon RPG (2026-12-27'de roguelite'tan çevrildi). Yalnız tür ve oynanış mantığı örnek alınır; hiçbir oyunun adı, karakteri, görseli, müziği veya metni kullanılmaz.
 
-## Dört direk (her karar bunlara göre)
-1. **Çöken zemin** silahtır: düşmanı çukura çek, sen düşme.
-2. **Her giriş yeni harita** (tohum = seed ile).
-3. **Ganimet heyecanı:** nadir eşya ışıkla ve sesle belli olur.
-4. **Atmosfer:** karanlık, az ama güçlü ışık, absürt mizah.
+**Araçlar:** Oyun **Godot 4.7.2**, modeller **Blender** (Python betiğiyle, GLB). **Hedef:** Android telefon (yatay). Deneme: web sürümü, sonra APK.
+
+## Dört direk
+1. **Kalıcı kahraman:** seviye, nitelik, yetenek ağacı ve eşyalar kayıtta kalır.
+2. **Ganimet heyecanı:** rastgele özellikli eşyalar; nadir olan ışıkla ve sesle belli olur.
+3. **Karanlık atmosfer:** kasaba güvenli, dışarısı tekinsiz; az ama güçlü ışık. Absürt mizah seyrek.
+4. **Çöken diyar:** bazı bölgelerde ve boss dövüşlerinde zemin çöker. Tehlike ve silahtır, ana oyun değildir.
 
 ## Aşamalar
 | | DEMO | TAM SÜRÜM |
 |---|---|---|
-| Karakter | 1 | 5 |
-| Harita teması | 1 | 6 |
-| Düşman / boss | 3 / 1 | 20+ / 6 |
-| Silah | 3 | 15 |
-| Tur süresi | 12 dk | 20-30 dk |
-| Dil | TR, EN | TR, EN + |
+| Sınıf | 1 | 5 |
+| Perde (bölüm) | 1 | 4 |
+| Canavar / boss | 3 türü / 1 | 20+ / 4+ |
+| Görev | 3 | 20+ |
+| Zorluk | Normal | Normal, Kâbus, Cehennem |
+| Oynama süresi | 1-2 saat | 15+ saat |
 
-**Demo başarı ölçütü:** Tanımadık biri bir turu bitirince "bir tur daha" diyor. Demiyorsa içerik ekleme, çökme ve dövüş hissini düzelt.
+**Demo başarı ölçütü:** oyuncu boss'u kestikten sonra "daha iyi eşya için devam edeyim" diyor.
 
-Çok oyunculu yok (ilk sürümde planlanmaz).
+Çok oyunculu yok.

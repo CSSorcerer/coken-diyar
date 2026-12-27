@@ -1,14 +1,14 @@
 # ÇÖKEN DİYAR (çalışma adı) — her oturumda geçerli kurallar
 
-3D, sabit eğik kameralı aksiyon roguelite. Godot 4.7.2 (GDScript, Compatibility). Modeller Blender Python ile kodla üretilir (GLB).
-Hedef: Windows. Test: GitHub Actions → web sürümü (telefon) + Windows exe.
+3D, sabit eğik kameralı, Diablo 2 tarzı karanlık aksiyon RPG. Godot 4.7.2 (GDScript, Compatibility). Modeller Blender Python ile kodla üretilir (GLB).
+Hedef: Android telefon (yatay). Test: GitHub Actions → web sürümü, sonra APK. Kullanıcının bilgisayarı yok.
 Kullanıcı Türkçe konuşur, yazılımcı değildir, telefondan çalışır. Kısa ve sade Türkçe yaz.
 
 ## Kullanıcının kalıcı talimatı
 Sıradaki kartları sormadan, art arda yap ve ana dala birleştir (bir oturumda birden çok kart olabilir). Yalnız kullanıcının oynayıp karar vermesi gereken kartta (T-D09 gibi) veya büyük tasarım kararında dur.
 
 ## Oturum akışı ("Sıradaki görevi yap" = bu adımlar; bir oturum = bir kart)
-1. `docs/DURUM.md` oku. Sıradaki kartı al: `grep -A9 "^## T-D04" docs/gorevler/DEMO.md` (dosyanın tamamını okuma).
+1. `docs/DURUM.md` oku. Sıradaki kartı al: `grep -A9 "^## T-R02" docs/gorevler/DEMO.md` (dosyanın tamamını okuma).
 2. Yalnız kartın "Oku" satırındaki dosyaları oku (sayılar = `docs/gdd/` numarası).
 3. `bash tools/setup.sh` ile Godot'yu kur (saniyeler sürer).
 4. Yap. Her çalışan adımda commit: `T-D04: kısa açıklama`.

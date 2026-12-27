@@ -1,16 +1,16 @@
-# 03 Düşmanlar ve bosslar
-Veri: `data/enemies/`, `data/bosses/`. Koyu gövde, parlayan yeşil göz; tehlike bildirimi turuncu.
+# 03 Canavarlar ve bosslar
+Veri: `data/enemies/`, `data/bosses/`. Koyu gövde, parlayan yeşil göz; tehlike turuncu.
 | Kimlik | Ad | Davranış |
 |---|---|---|
-| ENM_001 | Tümsek | sürü halinde üstüne yürür, tek vuruşluk |
+| ENM_001 | Tümsek | öbek halinde yaklaşır, yakından vurur |
 | ENM_002 | Gözcü | mesafe korur, yavaş mermi atar |
-| ENM_003 | Toslayan | hazırlanır (turuncu çizgi), düz hücum eder; boşluğa uçabilir |
-| BOS_001 | Mezar Bekçisi | evre 1: kürek darbesi hattaki karoları kırar · evre 2: + Tümsek çağırır · evre 3: + dış karolar geri gelmez, arena daralır |
+| ENM_003 | Toslayan | hazırlanır (turuncu çizgi), düz hücum eder |
+| BOS_001 | Mezar Bekçisi | kürek darbesi karo kırar · Tümsek çağırır · son evrede arena daralır |
 
 ## Kurallar
-- Doğum: görüş alanının hemen dışındaki sağlam karolarda. Üst sınır `denge.json: en_cok_dusman`; dolunca yeni doğum olmaz.
-- Can ve hasar dakika başına `denge.json` oranında artar (boss hariç).
-- Hareket: oyuncuya yönelme + ızgara hücresine göre itişme. Düşman başına fizik gövdesi veya NavigationAgent YOK.
-- Yürüyen düşmanlar uyarı veren karodan kaçmaz (oyunun esprisi bu); Gözcü kaçar.
-- Boşluğa düşen düşman tam tecrübe, yarı ganimet şansı verir. Boss düşmez.
-- Tam sürüm: her temaya 3-4 düşman + 1 boss (BOS_002..006).
+- Sonsuz dalga YOK. Canavarlar bölgeye tohumla öbek öbek yerleştirilir (3-8 tane); öldürülen geri gelmez, yeni girişte harita ve öbekler yenilenir.
+- Uyanma: oyuncu görüş yarıçapına girince veya öbekten biri vurulunca. Uzaklaşınca yerine döner.
+- **Şampiyon:** daha güçlü, parlak çerçeveli. **Benzersiz:** adlı, 1-2 özel özellik (hızlı, zırhlı, ateşli). İkisi de iyi ganimet verir.
+- Can, hasar ve tecrübe bölge seviyesine göre artar.
+- Aynı anda uyanık canavar hedefi 40-60. Hareket: yönelme + itişme; canavar başına fizik gövdesi yok.
+- Çöken bölgede canavar da boşluğa düşer (tam tecrübe verir). Boss düşmez.

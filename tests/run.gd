@@ -1274,3 +1274,6 @@ func test_her_sus_kirilir() -> void:
 		a["room"].free()
 		_end(w)
 	db.free()
+
+func test_arayuz() -> void:
+	load("res://tests/bolum_arayuz.gd").new().run(check)

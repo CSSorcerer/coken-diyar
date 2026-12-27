@@ -69,16 +69,17 @@ func _paint_shop(ci: Control) -> void:
 
 func _build_shop(stage: Control) -> void:
 	Kit.label(stage, tr("NPC_001_NAME"), Vector2(112, 60), 34, "MurekkepBaslik")
-	var y := 116.0
+	# Satırlar sayfayı doldurur; sekiz satırda parmakla basılacak kadar yüksektir (72 px).
+	var y := 106.0
+	var pitch := minf((690.0 - y) / (GOODS.size() + stock.size()), 80.0)
 	for kind: String in GOODS:
-		_line(stage, Rect2(48, y, 548, 62), GOOD_ICONS[kind], tr(GOODS[kind]), "", int(prices[kind]), Kit.INK, _buy.bind(kind))
-		y += 64.0
-	var space := (684.0 - y) / maxf(stock.size(), 1.0)
+		_line(stage, Rect2(48, y, 548, pitch - 1.0), GOOD_ICONS[kind], tr(GOODS[kind]), "", int(prices[kind]), Kit.INK, _buy.bind(kind))
+		y += pitch
 	for i in stock.size():
 		var item := stock[i]
-		var b := _line(stage, Rect2(48, y, 548, minf(space - 2.0, 78.0)), Kit.item_icon(item["item"], inventory.items[item["item"]]["yuva"]), ItemText.title(item), ItemText.lines(item, inventory).replace("\n", ", "), Trade.buy_price(item, prices), ItemText.ink(item), _buy_item.bind(i))
+		var b := _line(stage, Rect2(48, y, 548, pitch - 1.0), Kit.item_icon(item["item"], inventory.items[item["item"]]["yuva"]), ItemText.title(item), ItemText.lines(item, inventory).replace("\n", ", "), Trade.buy_price(item, prices), ItemText.ink(item), _buy_item.bind(i))
 		_hook(b, item, "")
-		y += minf(space, 80.0)
+		y += pitch
 	Kit.label(stage, str(inventory.gold), Vector2(708, 60), 34, "MurekkepBaslik")
 	Kit.label(stage, tr("UI_SELL_HINT"), Vector2(652, 112), 19, "Murekkep", Color(Kit.INK, 0.8))
 	_grid(inventory, Vector2(640, 146), _sell)
@@ -97,10 +98,10 @@ func _line(stage: Control, rect: Rect2, icon: String, title: String, note: Strin
 		Kit.draw_fit(ci, icon, Rect2(12, 5, 58, rect.size.y - 12), Color(fade, fade, fade))
 		Kit.draw_fit(ci, "altin", Rect2(rect.size.x - 52, rect.size.y * 0.5 - 18, 34, 34), Color(fade, fade, fade))
 		var mid := rect.size.y * 0.5 + (-4.0 if note != "" else 6.0)
-		Kit.write(ci, Vector2(84, mid), title, 340, 21, Color(tint, fade), HORIZONTAL_ALIGNMENT_LEFT, false, false)
+		Kit.write(ci, Vector2(84, mid), title, 300, 21, Color(tint, fade), HORIZONTAL_ALIGNMENT_LEFT, false, false)
 		Kit.write(ci, Vector2(rect.size.x - 160, rect.size.y * 0.5 + 7), str(price), 100, 21, Color(Kit.INK if inventory.gold >= price else Kit.WAX, 1), HORIZONTAL_ALIGNMENT_RIGHT, false, false)
 		if note != "":
-			Kit.write(ci, Vector2(84, mid + 21), note, 340, 18, Color(Kit.INK, 0.72 * fade), HORIZONTAL_ALIGNMENT_LEFT, false, false))
+			Kit.write(ci, Vector2(84, mid + 21), note, 392, 18, Color(Kit.INK, 0.72 * fade), HORIZONTAL_ALIGNMENT_LEFT, false, false))
 	return b
 
 ## Açık sandık: sol yanda çanta, sağda demir kuşaklı sandığın içi.

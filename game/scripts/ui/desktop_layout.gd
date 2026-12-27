@@ -5,6 +5,7 @@ extends Control
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const HudBelt := preload("res://game/scripts/ui/hud_belt.gd")
 const Pad := preload("res://game/scripts/ui/pad.gd")
+const Banner := preload("res://game/scripts/ui/banner.gd")
 const RIGHT := [["character", "karakter", "UI_CHARACTER"], ["inventory", "canta", "UI_BAG"], ["skills", "yetenek", "UI_SKILLS"]]
 const LEFT := [["portal", "kapi", "UI_PORTAL"], ["journal", "gorev", "UI_QUESTS"], ["menu", "menu", "UI_MENU"], ["map", "harita", "UI_MAP"]]
 
@@ -26,6 +27,11 @@ func setup(main_node: Node, right: Array[Button], left: Array[Button]) -> void:
 			list[n].text = ""
 			_tabs.append({"dugme": list[n], "eylem": row[0], "simge": row[1], "ad": row[2], "sag": side == 0, "sira": n})
 	_apply(not main.touch.visible)
+	# Duyurular bu katmanın üstünde, açılan ekranların altında.
+	var banner := Banner.new()
+	get_parent().add_child(banner)
+	get_parent().move_child(banner, get_index() + 1)
+	banner.setup(main)
 
 func _apply(desktop: bool) -> void:
 	_desktop = desktop
@@ -48,7 +54,7 @@ func _apply_talk() -> void:
 		var wide := Kit.font().get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 18 if _desktop else 24).x + 72.0
 		b.custom_minimum_size = Vector2(maxf(wide, 220.0), 46) if _desktop else Vector2(maxf(wide, 300.0), 78)
 		b.size = b.custom_minimum_size
-		b.position = Vector2(size.x * 0.5 - b.size.x * 0.5, 84.0 + n * (54.0 if _desktop else 88.0))
+		b.position = Vector2(size.x * 0.5 - b.size.x * 0.5, (84.0 if _desktop else 72.0) + n * (54.0 if _desktop else 88.0))
 
 func _process(_delta: float) -> void:
 	if main == null:

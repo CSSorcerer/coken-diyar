@@ -9,8 +9,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]; FONT = str(ROOT / "assets/ar
 
 def letters(lines, w, h):
     im = Image.new("L", (w * 2, h * 2)); d = ImageDraw.Draw(im)
-    for text, size, x, y in lines:
-        f = ImageFont.truetype(FONT, size * 2); f.set_variation_by_axes([720]); d.text((x * 2, y * 2), text, font=f, fill=255)
+    for text, size, x, y, plain in lines:
+        f = ImageFont.truetype(FONT, size * 2); f.set_variation_by_axes([720]); d.text((x * 2, y * 2), text, font=f, fill=255, features=["ss01"] if plain else None) # plain: okunaklı büyük harf
     return np.asarray(im.resize((w, h), Image.LANCZOS)).astype(float) / 255
 
 def title(lines, w, h, seed):
@@ -47,6 +47,6 @@ def title(lines, w, h, seed):
     return over(halo, over(under, shadow(img, 3, 1, 4, 0.9)))
 
 if __name__ == "__main__":
-    for lang, lines in (("en", [("Crumbling", 178, 24, -22), ("Realm", 178, 214, 122)]), ("tr", [("Çöken", 186, 40, -30), ("Diyar", 186, 236, 116)])):
+    for lang, lines in (("en", [("Crumbling", 178, 24, -22, False), ("Realm", 178, 214, 122, False)]), ("tr", [("Çöken", 186, 40, -30, False), ("Diyar", 186, 236, 116, True)])):
         to_image(title(lines, 760, 356, 11)).save(ROOT / f"assets/arayuz/baslik_{lang}.webp", quality=82, method=6)
         print("BASLIK", lang, (ROOT / f"assets/arayuz/baslik_{lang}.webp").stat().st_size // 1024, "KB")

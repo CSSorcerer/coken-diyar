@@ -35,7 +35,7 @@ void fragment() {
 	vec2 id = floor(cell);
 	float seed = fract(sin(dot(id, vec2(12.99, 78.23)) + orb.g) * 43758.5);
 	float bubble = length(fract(cell) - vec2(0.3 + 0.4 * seed, 0.5)) / (0.10 + 0.13 * seed);
-	liquid += hot * (smoothstep(1.0, 0.8, bubble) - 0.75 * smoothstep(0.8, 0.45, bubble)) * step(0.80 - slosh * 0.4, seed) * 0.34 * z;
+	liquid += hot * (smoothstep(1.0, 0.8, bubble) - 0.75 * smoothstep(0.8, 0.45, bubble)) * step(0.87 - slosh * 0.4, seed) * 0.34 * z;
 	liquid += hot * smoothstep(0.075, 0.0, abs(depth)) * 0.65;
 	// Az kalınca kalp gibi atar ve kararır.
 	float low = smoothstep(0.32, 0.12, orb.r);
@@ -52,7 +52,7 @@ void fragment() {
 	col += vec3(1.0, 0.72, 0.38) * smoothstep(0.17, 0.0, abs(r - 0.86)) * smoothstep(0.35, 1.0, dot(normalize(p + 1e-4), normalize(vec2(0.55, 0.8)))) * 0.42;
 	// Çatlak: can azaldıkça merkezden kenara yürür.
 	float line = texture(TEXTURE, UV).g;
-	float reach = orb.a * 0.9;
+	float reach = sqrt(orb.a) * 0.85;
 	float crack = (1.0 - smoothstep(0.02, 0.07, line)) * step(length(UV - vec2(0.62, 0.36)), reach) * step(0.01, orb.a);
 	col = mix(col, vec3(0.93, 0.90, 0.98), crack * 0.75);
 	col *= 1.0 - 0.6 * (1.0 - smoothstep(0.07, 0.16, line)) * step(length(UV - vec2(0.62, 0.36)), reach) * step(0.01, orb.a) * (1.0 - crack);

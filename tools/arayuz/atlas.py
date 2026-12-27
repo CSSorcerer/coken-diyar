@@ -56,9 +56,9 @@ def glass(n=256):
     x, y = grid(n, n); rng = np.random.default_rng(4); d = np.full((n, n), 1e9); cx, cy = n * 0.62, n * 0.36
     for k in range(11):
         a, px, py = k * 2 * np.pi / 11 + rng.random() * 0.4, cx, cy
-        for s in range(9):
-            a += (rng.random() - 0.5) * 0.7; L = n * (0.05 + 0.05 * rng.random()); qx, qy = px + np.cos(a) * L, py + np.sin(a) * L; d = np.minimum(d, seg(x, y, (px, py), (qx, qy)) + s * 1.5)
-            if rng.random() < 0.4: b = a + rng.choice([-1, 1]) * 0.9; d = np.minimum(d, seg(x, y, (qx, qy), (qx + np.cos(b) * L * 0.9, qy + np.sin(b) * L * 0.9)) + s * 1.5 + 4)
+        for s in range(10):
+            a += (rng.random() - 0.5) * 0.7; L = n * (0.05 + 0.05 * rng.random()); qx, qy = px + np.cos(a) * L, py + np.sin(a) * L; d = np.minimum(d, seg(x, y, (px, py), (qx, qy)) + s * 0.3)
+            if rng.random() < 0.4: b = a + rng.choice([-1, 1]) * 0.9; d = np.minimum(d, seg(x, y, (qx, qy), (qx + np.cos(b) * L * 0.9, qy + np.sin(b) * L * 0.9)) + s * 0.3 + 0.8)
             px, py = qx, qy
     to_image(np.dstack([noise(n, n, 90, 5, 5), np.clip(d / 24, 0, 1), noise(n, n, 22, 6, 3), np.ones((n, n))])).convert("RGB").save(OUT / "cam.webp", lossless=True)
 
@@ -96,20 +96,20 @@ def theme(spots, margin):
     for name, c, size, font, sh in (("Baslik", col("f2c878"), 34, "baslik", .9), ("Murekkep", ink, 18, None, 0), ("MurekkepBaslik", col("4a140e"), 28, "baslik", 0), ("Soluk", col("b9ab92"), 15, None, .8)):
         put(name, "", base_type='&"Label"'); put(name, "colors", font_color=c, font_shadow_color=col("050308", sh)); put(name, "font_sizes", font_size=size)
         if font: put(name, "fonts", font='SubResource("baslik")')
-    for name, art, pad in (("PanelContainer", "panel", (30,) * 4), ("Kagit", "kagit", (30, 26, 30, 28)), ("Tahta", "tahta", (30,) * 4), ("Ipucu", "ipucu", (16, 12, 16, 14)), ("Etiket", "etiket", (18, 4, 10, 6))):
+    for name, art, pad in (("PanelContainer", "panel", (30,) * 4), ("Kagit", "kagit", (30, 26, 30, 28)), ("Tahta", "tahta", (30,) * 4), ("Ipucu", "ipucu", (22, 16, 22, 18)), ("Etiket", "etiket", (18, 4, 10, 6))):
         put(name, "styles", panel=box(art, pad))
         if name != "PanelContainer": put(name, "", base_type='&"PanelContainer"')
-    put("Panel", "styles", panel=box("panel", (0,) * 4)); put("TooltipPanel", "styles", panel=box("ipucu", (14, 8, 14, 10))); put("TooltipLabel", "colors", font_color=cream); put("TooltipLabel", "font_sizes", font_size=17)
+    put("Panel", "styles", panel=box("panel", (0,) * 4)); put("TooltipPanel", "styles", panel=box("ipucu", (16, 9, 16, 11))); put("TooltipLabel", "colors", font_color=cream); put("TooltipLabel", "font_sizes", font_size=17)
     put("PopupMenu", "styles", panel=box("ipucu", (14, 10, 14, 10)), hover=box("satir_ust", (8, 4, 8, 4))); put("PopupMenu", "colors", font_color=cream, font_hover_color=ink)
     for bar, a in (("VScrollBar", 0), ("HScrollBar", 0)): put(bar, "styles", scroll=box("kaydir_yol", (9, 8, 9, 8)), grabber=box("kaydir_tut", (0,) * 4), grabber_highlight=box("kaydir_tut", (0,) * 4, 0, "1.4, 1.2, 0.9, 1"), grabber_pressed=box("kaydir_tut", (0,) * 4, 0, "0.8, 0.7, 0.6, 1"))
     put("HSlider", "styles", slider=box("surgu_yol", (4, 9, 4, 9), 0, None, 1), grabber_area=box("surgu_yol", (4, 9, 4, 9), 0, "1.5, 1.0, 0.6, 1", 1), grabber_area_highlight=box("surgu_yol", (4, 9, 4, 9), 0, "1.7, 1.2, 0.7, 1", 1)); put("HSlider", "icons", grabber='SubResource("tut")', grabber_highlight='SubResource("tut_ust")', grabber_disabled='SubResource("tut")')
     put("LineEdit", "styles", normal=box("satir_normal", (18, 8, 18, 8)), focus=box("odak", (18, 8, 18, 8), 3), read_only=box("satir_soluk", (18, 8, 18, 8))); put("LineEdit", "colors", font_color=ink, caret_color=col("8e1f1c"), font_placeholder_color=col("5a4a38", .7), selection_color=col("8e1f1c", .35))
     put("ProgressBar", "styles", background=box("cubuk", (0,) * 4), fill=box("cubuk_dolgu", (0,) * 4)); put("HSeparator", "styles", separator=box("surgu_yol", (0,) * 4, 0, None, 1)); put("HSeparator", "constants", separation=16)
     head = ['[gd_resource type="Theme" format=3]', "", '[ext_resource type="Texture2D" path="res://assets/arayuz/atlas.webp" id="atlas"]', '[ext_resource type="Texture2D" path="res://assets/arayuz/cerceve.webp" id="cerceve"]', '[ext_resource type="FontFile" path="res://assets/arayuz/GrenzeGotisch.ttf" id="gotik"]', '[ext_resource type="FontFile" path="res://assets/arayuz/AlegreyaSans-Medium.ttf" id="duz"]', "",
-        '[sub_resource type="StyleBoxEmpty" id="bos"]', "", '[sub_resource type="FontVariation" id="baslik"]', 'base_font = ExtResource("gotik")', "variation_opentype = {\n2003265652: 600\n}", 'fallbacks = [ExtResource("duz")]', ""]
+        '[sub_resource type="StyleBoxEmpty" id="bos"]', "", '[sub_resource type="FontVariation" id="baslik"]', 'base_font = ExtResource("gotik")', "variation_opentype = {\n2003265652: 600\n}", "opentype_features = {\n1819178349: 1,\n1936928817: 1\n}", 'fallbacks = [ExtResource("duz")]', "", '[sub_resource type="FontVariation" id="yazi"]', 'base_font = ExtResource("duz")', "opentype_features = {\n1819178349: 1\n}", ""] # lnum: düz rakam, ss01: okunaklı büyük harf
     for key, name in (("tut", "surgu_tut"), ("tut_ust", "surgu_ust")): head += ['[sub_resource type="AtlasTexture" id="%s"]' % key, 'atlas = ExtResource("atlas")', "region = Rect2(%d, %d, %d, %d)" % tuple(spots[name]), ""]
     body = "\n\n".join(boxes.values()); rows = sorted(l.replace("//base_type", "/base_type") for l in lines)
-    (OUT / "tema.tres").write_text("\n".join(head) + "\n" + body + '\n\n[resource]\ndefault_font = ExtResource("duz")\ndefault_font_size = 18\n' + "\n".join(rows) + "\n")
+    (OUT / "tema.tres").write_text("\n".join(head) + "\n" + body + '\n\n[resource]\ndefault_font = SubResource("yazi")\ndefault_font_size = 18\n' + "\n".join(rows) + "\n")
 
 if __name__ == "__main__":
     if "--simgesiz" not in sys.argv:

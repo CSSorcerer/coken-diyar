@@ -44,7 +44,7 @@ func _draw() -> void:
 	elif _place_left > 0.0:
 		var a := fade(_place_left, PLACE_TIME)
 		var grow := (PLACE_TIME - _place_left) * 5.0
-		var y := size.y * 0.27
+		var y := size.y * 0.3
 		Kit.draw(self, "serit", Rect2(size.x * 0.5 - 330 - grow, y - 58, 660 + grow * 2, 96), Color(1, 1, 1, a))
 		Kit.draw(self, "ip", Rect2(size.x * 0.5 - 90, y + 20, 60, 14), Color(1, 1, 1, a))
 		Kit.draw(self, "ip", Rect2(size.x * 0.5 + 30, y + 20, 60, 14), Color(1, 1, 1, a))

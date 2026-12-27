@@ -1,8 +1,8 @@
 extends SceneTree
 ## Arayüz ekranlarının oyun içi resimleri: `bash tools/vitrin_arayuz.sh <ekran,ekran|hepsi> <klasör> [dokun] [tr] [MAP_xxx]`.
-## Ekranlar: baslik ayar hud canta canta2 karakter yetenek yetenek2 gorev gorev2 satici sandik gecit tus harita harita2 olum seviye bolge boss. Her resimde o andaki çizim çağrısını da yazar.
+## Ekranlar: baslik ayar hud canta canta2 karakter yetenek yetenek2 gorev gorev2 satici sandik gecit tus ipucu kol yok (arayüzsüz: çizim farkı için) harita harita2 olum seviye bolge boss. Her resimde o andaki çizim çağrısını da yazar.
 
-const ALL := ["hud", "bolge", "seviye", "canta", "canta2", "karakter", "yetenek", "yetenek2", "gorev", "gorev2", "satici", "sandik", "gecit", "tus", "ayar", "harita", "harita2", "boss", "olum"]
+const ALL := ["hud", "bolge", "seviye", "canta", "canta2", "karakter", "yetenek", "yetenek2", "gorev", "gorev2", "satici", "sandik", "gecit", "tus", "ayar", "harita", "harita2", "boss", "ipucu", "kol", "olum"]
 
 var main: Node
 var n := 0
@@ -55,6 +55,14 @@ func _open(what: String) -> void:
 			main.menu.open(false)
 			main.menu._toggle_letter()
 		"baslik": pass
+		"yok": ui.visible = false
+		"ipucu":
+			ui.get_node("Envanter").toggle()
+			ui.get_node("Envanter")._tip.point = Vector2(560, 180)
+			ui.get_node("Envanter")._tip.open(main.inventory.bag[0]["esya"], main.inventory)
+		"kol":
+			main.town.screen.open("satici")
+			(load("res://game/scripts/ui/pad.gd") as GDScript).active = true
 		"harita", "harita2":
 			for map in ui.get_children():
 				if map.get("seen") != null:
@@ -71,6 +79,8 @@ func _open(what: String) -> void:
 			main.player.health.hp *= 0.2
 
 func _close(what: String) -> void:
+	main.get_node("Ui").visible = true
+	(load("res://game/scripts/ui/pad.gd") as GDScript).active = false
 	for map in main.get_node("Ui").get_children():
 		if map.get("seen") != null:
 			map.visible = false
@@ -114,13 +124,6 @@ func _process(_delta: float) -> bool:
 		at += 1
 		wait = n
 		if at >= list.size():
-			if args[0] == "hud":
-				main.get_node("Ui").visible = false
-				await process_frame
-				RenderingServer.render_loop_enabled = true
-				await process_frame
-				await process_frame
-				print("VITRIN arayüzsüz çizim %d" % RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
 			quit()
 			return true
 		_open(list[at])

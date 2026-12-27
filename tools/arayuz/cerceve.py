@@ -109,7 +109,7 @@ def row(state):
     d = rect(x, y, 3, 3, w - 3, h - 4, 3) + (n[iy][:, ix] - 0.5) * 4
     c = c * (1 - 0.45 * step(-9, 0, d)[..., None])
     img = shade(hg * 0.5 + bump(d, 3, 1.5), c, cover(d), 0, 0.7, wear=0.2)
-    b, s, tint = {"normal": (0.93, 0.9, (1, 1, 1)), "ust": (1.16, 1.1, (1, 0.97, 0.86)), "bas": (0.74, 1, (1, 0.9, 0.75)), "soluk": (0.70, 0.35, (0.97, 0.97, 1.02))}[state]
+    b, s, tint = {"normal": (1.22, 0.92, (1, 1, 1)), "ust": (1.42, 1.1, (1, 0.97, 0.86)), "bas": (0.92, 1, (1, 0.9, 0.75)), "soluk": (0.92, 0.40, (0.97, 0.97, 1.02))}[state]
     return shadow(grade(img, b, s, tint), 2, 0, 2, 0.7), m
 
 def slot(kind):

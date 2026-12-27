@@ -39,6 +39,8 @@ func drops(monster: Dictionary, luck: float) -> Array[Dictionary]:
 	if champion or rng.randf() < float(rules["altin_sans"]):
 		var amount := rng.randi_range(int(rules["altin"][0]), int(rules["altin"][1]))
 		out.append({"tur": "altin", "miktar": amount * int(monster["tecrube"])})
+	if rng.randf() < float(rules.get("iksir_sans", 0.0)):
+		out.append({"tur": "iksir", "cins": "can" if rng.randf() < 0.6 else "mana"})
 	if rng.randf() < float(rules["tomar_sans"]):
 		out.append({"tur": "tomar"})
 	var count := int(rules["sampiyon_adet"]) if champion else int(rng.randf() < float(rules["dusman_sans"]))

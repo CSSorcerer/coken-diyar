@@ -4,6 +4,7 @@ extends Node3D
 const InputSetup := preload("res://game/scripts/core/input_setup.gd")
 const Loot := preload("res://game/scripts/items/loot.gd")
 const Inventory := preload("res://game/scripts/items/inventory.gd")
+const Save := preload("res://game/scripts/core/save.gd")
 const Hero := preload("res://game/scripts/core/hero.gd")
 const Feedback := preload("res://game/scripts/fx/feedback.gd")
 const MapBuilder := preload("res://game/scripts/map/map_builder.gd")
@@ -19,12 +20,14 @@ const MapBuilder := preload("res://game/scripts/map/map_builder.gd")
 
 var hero := Hero.new()
 var map_seed := 0
+var potion_rules := {}
 var loot := Loot.new()
 var inventory := Inventory.new()
 @onready var skill_view: Node3D = $Yetenekler
 @onready var ground_loot: Node3D = $Ganimet
 
 func _ready() -> void:
+	add_to_group("kayit")
 	InputSetup.ensure()
 	var denge: Dictionary = Db.read_json("res://data/denge.json")
 	var karo: Dictionary = denge["karo"]
@@ -42,7 +45,6 @@ func _ready() -> void:
 	player.ground = room
 	player.fall_ratio = denge["dusme_can_orani"]
 	player.fall_invuln = denge["dusme_dokunulmazlik_sn"]
-	player.health.died.connect($Ui/Son.open)
 	var defs := {}
 	for id: String in map["dusmanlar"]:
 		defs[id] = Db.get_data(id)
@@ -56,6 +58,7 @@ func _ready() -> void:
 	_setup_hero(denge)
 	_setup_loot(denge)
 	_setup_skills()
+	_setup_belt_and_save(denge)
 	numbers.camera = camera
 	Feedback.connect_all(self)
 	$Ui/Hud.player = player
@@ -118,3 +121,42 @@ func _setup_skills() -> void:
 	skill_view.player = player
 	touch.book = book
 	$Ui/Agac.book = book
+
+func _setup_belt_and_save(denge: Dictionary) -> void:
+	var potion: Dictionary = denge["iksir"]
+	inventory.belt_size = potion["kemer"]
+	loot.rules["iksir_sans"] = potion["sans"]
+	potion_rules = potion
+	touch.inventory = inventory
+	var data := Save.read()
+	if data.is_empty():
+		for n in int(potion["baslangic"]):
+			inventory.add_potion("can")
+	else:
+		Save.apply(data, hero, inventory, skill_view.book)
+	player.health.died.connect(func() -> void:
+		inventory.gold -= int(inventory.gold * float(denge["olum_altin_kaybi"]))
+		save_game()
+		$Ui/Son.open())
+	hero.leveled.connect(save_game)
+	var timer := Timer.new()
+	timer.wait_time = 10.0
+	timer.autostart = true
+	timer.timeout.connect(save_game)
+	add_child(timer)
+
+func save_game() -> void:
+	var v := FileAccess.get_file_as_string("res://version.txt").strip_edges()
+	Save.write(Save.snapshot(hero, inventory, skill_view.book, v))
+
+## Uygulama arkaya atılınca ya da kapanınca kaydet.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_WM_CLOSE_REQUEST:
+		if is_node_ready():
+			save_game()
+
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("potion_hp"):
+		inventory.drink("can", player.health, potion_rules["can"])
+	if Input.is_action_just_pressed("potion_mp"):
+		inventory.drink("mana", player.health, potion_rules["mana"])

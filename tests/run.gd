@@ -444,3 +444,48 @@ func test_catlatma_guvenlik_kurali() -> void:
 	g.setup(["....."], _karo_cfg(), 1)
 	check(g.crack([2]).is_empty() and g.is_connected_without([]), "koridoru bölen çatlak engellenmeli")
 	check(g.crack([4]) == [4], "uçtaki karo çatlamalı")
+
+func test_iksir() -> void:
+	var inv := _inventory(_loot())
+	var h := _hero()
+	for n in 4:
+		check(inv.add_potion("can"), "kemere sığmalı")
+	check(not inv.add_potion("mana"), "kemer 4 yuvalı")
+	check(not inv.drink("can", h.health, 0.4), "can doluyken harcanmamalı")
+	h.health.hp = 10.0
+	check(inv.drink("can", h.health, 0.4) and h.health.hp == 50.0 and inv.potions("can") == 3, "iksir: %f" % h.health.hp)
+
+func test_kayit_gidis_donus_ve_bozuk_dosya() -> void:
+	var save: GDScript = load("res://game/scripts/core/save.gd")
+	var path := "user://test_save.json"
+	for suffix: String in ["", ".bak", ".tmp"]:
+		DirAccess.remove_absolute(path + suffix)
+	var b := _book()
+	var inv := _inventory(_loot())
+	b.hero.gain(200.0)
+	b.hero.spend("canlilik")
+	b.learn("SKL_024")
+	b.learn("SKL_019")
+	inv.gold = 57
+	inv.add_potion("mana")
+	inv.add({"item": "ITM_009", "nadirlik": "buyulu", "ekler": [["AFX_001", 0.1]], "tanimli": true})
+	inv.equip(0)
+	inv.add({"item": "ITM_003", "nadirlik": "siradan", "ekler": [], "tanimli": true})
+	check(save.write(save.snapshot(b.hero, inv, b, "t"), path), "yazılamadı")
+	var b2 := _book()
+	var inv2 := _inventory(_loot())
+	save.apply(save.read(path), b2.hero, inv2, b2)
+	check(b2.hero.level == b.hero.level and b2.hero.points == b.hero.points and b2.hero.skill_points == b.hero.skill_points, "seviye/puan")
+	check(is_equal_approx(b2.hero.health.max_hp, b.hero.health.max_hp) and is_equal_approx(b2.stats.total("hiz"), 0.04), "nitelik/pasif")
+	check(b2.slots == b.slots and inv2.gold == 57 and inv2.potions("mana") == 1 and inv2.bag.size() == 1 and inv2.equipped.has("silah"), "yuva/eşya")
+	save.write(save.snapshot(b.hero, inv, b, "t"), path)
+	FileAccess.open(path, FileAccess.WRITE).store_string("{bozuk")
+	check(not save.read(path).is_empty(), "bozuk dosyada yedek açılmalı")
+
+func test_eski_kayit_acilir() -> void:
+	var save: GDScript = load("res://game/scripts/core/save.gd")
+	var data: Dictionary = save.read("res://tests/kayitlar/v1.json")
+	var b := _book()
+	var inv := _inventory(_loot())
+	save.apply(data, b.hero, inv, b)
+	check(b.hero.level == 4 and inv.gold == 120 and inv.bag.size() == 1, "v1 kaydı: seviye %d, eşya %d" % [b.hero.level, inv.bag.size()])

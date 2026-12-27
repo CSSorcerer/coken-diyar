@@ -14,3 +14,4 @@
 - 0.0.12: 3x3 odalık büyük harita (döndürme, aynalama, tohum), 24 canavar öbeği.
 - 0.0.13: Ganimet (altın, tomar, eşya), çanta ızgarası, kuşanma, tanımlama. ITM_009..013 eklendi.
 - 0.0.14: Yetenek ağacı (3 ağaç, 9 yetenek), 2 yetenek düğmesi. SKL_010..018 kullanımdan kalktı.
+- 0.0.15: İksir kemeri, kahraman kaydı (yedekli), ölümde altın kaybı.

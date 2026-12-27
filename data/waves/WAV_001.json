@@ -1,0 +1,51 @@
+{
+ "id": "WAV_001",
+ "ad": "Mezarlık dalgaları",
+ "sure_sn": 720,
+ "boss_sn": 600,
+ "evreler": [
+  {
+   "bas": 0,
+   "dogum_sn": 0.8,
+   "agirlik": {
+    "ENM_001": 1
+   },
+   "cokme_aralik": 8
+  },
+  {
+   "bas": 60,
+   "dogum_sn": 1.4,
+   "agirlik": {
+    "ENM_001": 1
+   },
+   "cokme_aralik": 7
+  },
+  {
+   "bas": 180,
+   "dogum_sn": 1.5,
+   "agirlik": {
+    "ENM_001": 75,
+    "ENM_002": 25
+   },
+   "cokme_aralik": 6
+  },
+  {
+   "bas": 360,
+   "dogum_sn": 2.1,
+   "agirlik": {
+    "ENM_001": 60,
+    "ENM_002": 25,
+    "ENM_003": 15
+   },
+   "cokme_aralik": 4
+  },
+  {
+   "bas": 600,
+   "dogum_sn": 0.8,
+   "agirlik": {
+    "ENM_001": 1
+   },
+   "cokme_aralik": 3
+  }
+ ]
+}

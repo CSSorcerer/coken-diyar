@@ -1,0 +1,32 @@
+{
+ "id": "MAP_001",
+ "ad": "Çöken Mezarlık",
+ "odalar": [
+  "ROM_001",
+  "ROM_002",
+  "ROM_003",
+  "ROM_004",
+  "ROM_005",
+  "ROM_006",
+  "ROM_007",
+  "ROM_008"
+ ],
+ "dusmanlar": [
+  "ENM_001",
+  "ENM_002",
+  "ENM_003"
+ ],
+ "boss": "BOS_001",
+ "tuzaklar": [
+  "TRP_001",
+  "TRP_002",
+  "TRP_003"
+ ],
+ "muzik": [
+  "MUS_001",
+  "MUS_002",
+  "MUS_003"
+ ],
+ "dalga": "WAV_001",
+ "merkez_oda": "ROM_008"
+}

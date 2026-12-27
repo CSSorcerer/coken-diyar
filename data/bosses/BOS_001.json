@@ -1,0 +1,12 @@
+{
+ "id": "BOS_001",
+ "ad": "Mezar Bekçisi",
+ "can": 6000,
+ "hiz": 2.0,
+ "hasar": 25,
+ "evre_esikleri": [
+  0.66,
+  0.33
+ ],
+ "model": "MDL_005"
+}

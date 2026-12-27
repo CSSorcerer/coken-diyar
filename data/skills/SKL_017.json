@@ -1,0 +1,11 @@
+{
+ "id": "SKL_017",
+ "ad": "Hayatta kalma 2",
+ "tip": "agac",
+ "stat": "can",
+ "artis": 0.08,
+ "bedel": 100,
+ "on_kosul": [
+  "SKL_016"
+ ]
+}

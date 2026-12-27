@@ -1,0 +1,30 @@
+# ÇÖKEN DİYAR (çalışma adı) — her oturumda geçerli kurallar
+
+3D, sabit eğik kameralı aksiyon roguelite. Godot 4.7.2 (GDScript, Compatibility). Modeller Blender Python ile kodla üretilir (GLB).
+Hedef: Windows. Test: GitHub Actions → web sürümü (telefon) + Windows exe.
+Kullanıcı Türkçe konuşur, yazılımcı değildir, telefondan çalışır. Kısa ve sade Türkçe yaz.
+
+## Oturum akışı ("Sıradaki görevi yap" = bu adımlar; bir oturum = bir kart)
+1. `docs/DURUM.md` oku. Sıradaki kartı al: `grep -A9 "^## T-D04" docs/gorevler/DEMO.md` (dosyanın tamamını okuma).
+2. Yalnız kartın "Oku" satırındaki dosyaları oku (sayılar = `docs/gdd/` numarası).
+3. `bash tools/setup.sh` ile Godot'yu kur (saniyeler sürer).
+4. Yap. Her çalışan adımda commit: `T-D04: kısa açıklama`.
+5. Doğrula: `python3 tools/validate_ids.py` · `godot --headless --import 2>&1 | tail -5` · `godot --headless --script tests/run.gd | tail -15`. Hata varken "bitti" deme. Çalıştırmadığın şeyi çalıştırdım deme.
+6. `docs/DURUM.md` güncelle (en çok 25 satır), `docs/DEGISIKLIKLER.md`ye bir satır, push. Ana dala birleşmeden web sürümü güncellenmez; birleştirmek için kullanıcının onayını al.
+7. En çok 6 satır rapor: ne yapıldı, telefonda ne denenecek, sıradaki kart, önerilen model.
+
+## Kimlik kuralları (ASLA bozma) — ayrıntı `docs/gdd/12_kimlikler.md`
+- Her içeriğin benzersiz kimliği var (CHR_001). Tek liste: `data/id_registry.json`.
+- Kimlik değişmez, silinmez, yeniden kullanılmaz. Kaldırılan içerik `deprecated` olur.
+- Kod ve kayıt içeriğe yalnız kimlikle başvurur. Can, hasar, süre gibi sayılar kodda değil `data/`dadır.
+
+## Token tasarrufu
+- Depoyu tarama; `grep` ile hedefli ara. `.glb .png .import .translation .godot/ build/` okuma. Çıktıları `| tail` ile kısalt.
+- `tools/build.sh` oturumda çalıştırma; derleme Actions'ın işi.
+- Kart dışında iyileştirme yapma; fikri DURUM.md "Notlar"a tek satır yaz.
+- Aynı hatayı 3 denemede çözemezsen dur, bulguyu DURUM.md'ye yaz, kullanıcıya söyle.
+- Kart sığmayacaksa: çalışan hali commit et, kalan adımları DURUM.md'ye yaz, dur.
+
+## Karar gerektiğinde
+- Godot API'sinden emin değilsen 4.7 belgesine bak. Motor sürümünü kendiliğinden yükseltme.
+- GDD'de cevabı olmayan büyük tasarım kararında tek soru sor; küçükse sade olanı seç ve DURUM.md'ye yaz.

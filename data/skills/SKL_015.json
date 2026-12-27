@@ -1,0 +1,11 @@
+{
+ "id": "SKL_015",
+ "ad": "Hız 3",
+ "tip": "agac",
+ "stat": "hiz",
+ "artis": 0.04,
+ "bedel": 150,
+ "on_kosul": [
+  "SKL_014"
+ ]
+}

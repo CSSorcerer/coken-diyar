@@ -1,0 +1,22 @@
+{
+ "id": "WPN_003",
+ "ad": "Posta Kuşu",
+ "hasar": 18,
+ "bekleme": 2.0,
+ "menzil": 12,
+ "seviyeler": [
+  {
+   "bekleme": 1.6
+  },
+  {
+   "adet": 2
+  },
+  {
+   "hasar": 30
+  },
+  {
+   "adet": 3
+  }
+ ],
+ "adet": 1
+}

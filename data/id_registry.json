@@ -1,0 +1,390 @@
+{
+ "AFX_001": {
+  "ad": "Güçlü",
+  "status": "active"
+ },
+ "AFX_002": {
+  "ad": "Çevik",
+  "status": "active"
+ },
+ "AFX_003": {
+  "ad": "Sağlam",
+  "status": "active"
+ },
+ "AFX_004": {
+  "ad": "Aceleci",
+  "status": "active"
+ },
+ "AFX_005": {
+  "ad": "Şanslı",
+  "status": "active"
+ },
+ "AFX_006": {
+  "ad": "Geniş",
+  "status": "active"
+ },
+ "AFX_007": {
+  "ad": "Çekici",
+  "status": "active"
+ },
+ "AFX_008": {
+  "ad": "Dikenli",
+  "status": "active"
+ },
+ "BOS_001": {
+  "ad": "Mezar Bekçisi",
+  "status": "active"
+ },
+ "BOS_002": {
+  "ad": "Boss 2",
+  "status": "planned"
+ },
+ "BOS_003": {
+  "ad": "Boss 3",
+  "status": "planned"
+ },
+ "BOS_004": {
+  "ad": "Boss 4",
+  "status": "planned"
+ },
+ "BOS_005": {
+  "ad": "Boss 5",
+  "status": "planned"
+ },
+ "BOS_006": {
+  "ad": "Boss 6",
+  "status": "planned"
+ },
+ "CHR_001": {
+  "ad": "Kurye",
+  "status": "active"
+ },
+ "CHR_002": {
+  "ad": "Tavuk Büyücüsü",
+  "status": "planned"
+ },
+ "CHR_003": {
+  "ad": "Buzdolabı Şövalyesi",
+  "status": "planned"
+ },
+ "CHR_004": {
+  "ad": "Mezarcı Nine",
+  "status": "planned"
+ },
+ "CHR_005": {
+  "ad": "Saatçi",
+  "status": "planned"
+ },
+ "ENM_001": {
+  "ad": "Tümsek",
+  "status": "active"
+ },
+ "ENM_002": {
+  "ad": "Gözcü",
+  "status": "active"
+ },
+ "ENM_003": {
+  "ad": "Toslayan",
+  "status": "active"
+ },
+ "ITM_001": {
+  "ad": "Pirinç Tılsım",
+  "status": "active"
+ },
+ "ITM_002": {
+  "ad": "Cam Göz",
+  "status": "active"
+ },
+ "ITM_003": {
+  "ad": "Yağmurluk",
+  "status": "active"
+ },
+ "ITM_004": {
+  "ad": "Yamalı Yelek",
+  "status": "active"
+ },
+ "ITM_005": {
+  "ad": "Kurye Botu",
+  "status": "active"
+ },
+ "ITM_006": {
+  "ad": "Terlik",
+  "status": "active"
+ },
+ "ITM_007": {
+  "ad": "Nazar Boncuğu",
+  "status": "active"
+ },
+ "ITM_008": {
+  "ad": "Eski Pul",
+  "status": "active"
+ },
+ "MAP_001": {
+  "ad": "Çöken Mezarlık",
+  "status": "active"
+ },
+ "MAP_002": {
+  "ad": "Mantar Ormanı",
+  "status": "planned"
+ },
+ "MAP_003": {
+  "ad": "Buz Madeni",
+  "status": "planned"
+ },
+ "MAP_004": {
+  "ad": "Batık Şehir",
+  "status": "planned"
+ },
+ "MAP_005": {
+  "ad": "Saat Kulesi",
+  "status": "planned"
+ },
+ "MAP_006": {
+  "ad": "Kül Ocağı",
+  "status": "planned"
+ },
+ "MDL_001": {
+  "ad": "Kurye",
+  "status": "active"
+ },
+ "MDL_002": {
+  "ad": "Tümsek",
+  "status": "active"
+ },
+ "MDL_003": {
+  "ad": "Gözcü",
+  "status": "active"
+ },
+ "MDL_004": {
+  "ad": "Toslayan",
+  "status": "active"
+ },
+ "MDL_005": {
+  "ad": "Mezar Bekçisi",
+  "status": "active"
+ },
+ "MDL_006": {
+  "ad": "Mezarlık karosu",
+  "status": "active"
+ },
+ "MDL_007": {
+  "ad": "Sütun",
+  "status": "active"
+ },
+ "MDL_008": {
+  "ad": "Fener",
+  "status": "active"
+ },
+ "MDL_009": {
+  "ad": "Mezar taşı",
+  "status": "active"
+ },
+ "MDL_010": {
+  "ad": "Kırık çit",
+  "status": "active"
+ },
+ "MDL_011": {
+  "ad": "Koli",
+  "status": "active"
+ },
+ "MUS_001": {
+  "ad": "sakin",
+  "status": "active"
+ },
+ "MUS_002": {
+  "ad": "savaş",
+  "status": "active"
+ },
+ "MUS_003": {
+  "ad": "boss",
+  "status": "active"
+ },
+ "ROM_001": {
+  "ad": "Mezarlık odası 1",
+  "status": "active"
+ },
+ "ROM_002": {
+  "ad": "Mezarlık odası 2",
+  "status": "active"
+ },
+ "ROM_003": {
+  "ad": "Mezarlık odası 3",
+  "status": "active"
+ },
+ "ROM_004": {
+  "ad": "Mezarlık odası 4",
+  "status": "active"
+ },
+ "ROM_005": {
+  "ad": "Mezarlık odası 5",
+  "status": "active"
+ },
+ "ROM_006": {
+  "ad": "Mezarlık odası 6",
+  "status": "active"
+ },
+ "ROM_007": {
+  "ad": "Mezarlık odası 7",
+  "status": "active"
+ },
+ "ROM_008": {
+  "ad": "Mezarlık odası 8",
+  "status": "active"
+ },
+ "SFX_001": {
+  "ad": "vuruş",
+  "status": "active"
+ },
+ "SFX_002": {
+  "ad": "hasar",
+  "status": "active"
+ },
+ "SFX_003": {
+  "ad": "atılma",
+  "status": "active"
+ },
+ "SFX_004": {
+  "ad": "karo uyarı",
+  "status": "active"
+ },
+ "SFX_005": {
+  "ad": "karo düşüş",
+  "status": "active"
+ },
+ "SFX_006": {
+  "ad": "seviye",
+  "status": "active"
+ },
+ "SFX_007": {
+  "ad": "toplama",
+  "status": "active"
+ },
+ "SFX_008": {
+  "ad": "efsane düşüş",
+  "status": "active"
+ },
+ "SFX_009": {
+  "ad": "tuzak",
+  "status": "active"
+ },
+ "SFX_010": {
+  "ad": "düşman ölüm",
+  "status": "active"
+ },
+ "SFX_011": {
+  "ad": "boss kükreme",
+  "status": "active"
+ },
+ "SFX_012": {
+  "ad": "menü tık",
+  "status": "active"
+ },
+ "SKL_001": {
+  "ad": "Koli Fırlat",
+  "status": "active"
+ },
+ "SKL_002": {
+  "ad": "Fren İzi",
+  "status": "active"
+ },
+ "SKL_010": {
+  "ad": "Güç 1",
+  "status": "active"
+ },
+ "SKL_011": {
+  "ad": "Güç 2",
+  "status": "active"
+ },
+ "SKL_012": {
+  "ad": "Güç 3",
+  "status": "active"
+ },
+ "SKL_013": {
+  "ad": "Hız 1",
+  "status": "active"
+ },
+ "SKL_014": {
+  "ad": "Hız 2",
+  "status": "active"
+ },
+ "SKL_015": {
+  "ad": "Hız 3",
+  "status": "active"
+ },
+ "SKL_016": {
+  "ad": "Hayatta kalma 1",
+  "status": "active"
+ },
+ "SKL_017": {
+  "ad": "Hayatta kalma 2",
+  "status": "active"
+ },
+ "SKL_018": {
+  "ad": "Hayatta kalma 3",
+  "status": "active"
+ },
+ "TRP_001": {
+  "ad": "Dikenli Plaka",
+  "status": "active"
+ },
+ "TRP_002": {
+  "ad": "Alev Çatlağı",
+  "status": "active"
+ },
+ "TRP_003": {
+  "ad": "Salınan Çan",
+  "status": "active"
+ },
+ "UPG_001": {
+  "ad": "Keskin Işık",
+  "status": "active"
+ },
+ "UPG_002": {
+  "ad": "Hızlı Ayak",
+  "status": "active"
+ },
+ "UPG_003": {
+  "ad": "Kalın Pelerin",
+  "status": "active"
+ },
+ "UPG_004": {
+  "ad": "Çabuk El",
+  "status": "active"
+ },
+ "UPG_005": {
+  "ad": "Mıknatıs",
+  "status": "active"
+ },
+ "UPG_006": {
+  "ad": "Geniş Alan",
+  "status": "active"
+ },
+ "UPG_007": {
+  "ad": "Dönen Koliler",
+  "status": "active"
+ },
+ "UPG_008": {
+  "ad": "Posta Kuşu",
+  "status": "active"
+ },
+ "UPG_009": {
+  "ad": "Fener Asası",
+  "status": "active"
+ },
+ "WAV_001": {
+  "ad": "Mezarlık dalgaları",
+  "status": "active"
+ },
+ "WPN_001": {
+  "ad": "Fener Asası",
+  "status": "active"
+ },
+ "WPN_002": {
+  "ad": "Dönen Koliler",
+  "status": "active"
+ },
+ "WPN_003": {
+  "ad": "Posta Kuşu",
+  "status": "active"
+ }
+}

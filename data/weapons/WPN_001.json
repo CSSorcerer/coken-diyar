@@ -1,0 +1,22 @@
+{
+ "id": "WPN_001",
+ "ad": "Fener Asası",
+ "hasar": 10,
+ "bekleme": 0.8,
+ "menzil": 8,
+ "seviyeler": [
+  {
+   "hasar": 13
+  },
+  {
+   "adet": 2
+  },
+  {
+   "hasar": 18
+  },
+  {
+   "adet": 3
+  }
+ ],
+ "adet": 1
+}

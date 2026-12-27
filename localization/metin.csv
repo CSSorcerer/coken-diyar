@@ -1,0 +1,59 @@
+keys,tr,en
+AFX_001_NAME,Güçlü,Mighty
+AFX_002_NAME,Çevik,Nimble
+AFX_003_NAME,Sağlam,Sturdy
+AFX_004_NAME,Aceleci,Hasty
+AFX_005_NAME,Şanslı,Lucky
+AFX_006_NAME,Geniş,Broad
+AFX_007_NAME,Çekici,Magnetic
+AFX_008_NAME,Dikenli,Thorny
+BOS_001_NAME,Mezar Bekçisi,Grave Warden
+CHR_001_NAME,Kurye,Courier
+CHR_002_NAME,Tavuk Büyücüsü,Chicken Mage
+CHR_003_NAME,Buzdolabı Şövalyesi,Fridge Knight
+CHR_004_NAME,Mezarcı Nine,Granny Gravedigger
+CHR_005_NAME,Saatçi,Clockmaker
+ENM_001_NAME,Tümsek,Lump
+ENM_002_NAME,Gözcü,Watcher
+ENM_003_NAME,Toslayan,Rammer
+ITM_001_NAME,Pirinç Tılsım,Brass Charm
+ITM_002_NAME,Cam Göz,Glass Eye
+ITM_003_NAME,Yağmurluk,Raincoat
+ITM_004_NAME,Yamalı Yelek,Patched Vest
+ITM_005_NAME,Kurye Botu,Courier Boots
+ITM_006_NAME,Terlik,Slippers
+ITM_007_NAME,Nazar Boncuğu,Evil Eye Bead
+ITM_008_NAME,Eski Pul,Old Stamp
+MAP_001_NAME,Çöken Mezarlık,Crumbling Graveyard
+SKL_001_NAME,Koli Fırlat,Parcel Toss
+SKL_002_NAME,Fren İzi,Skid Trail
+SKL_010_NAME,Güç 1,Power 1
+SKL_011_NAME,Güç 2,Power 2
+SKL_012_NAME,Güç 3,Power 3
+SKL_013_NAME,Hız 1,Speed 1
+SKL_014_NAME,Hız 2,Speed 2
+SKL_015_NAME,Hız 3,Speed 3
+SKL_016_NAME,Hayatta kalma 1,Survival 1
+SKL_017_NAME,Hayatta kalma 2,Survival 2
+SKL_018_NAME,Hayatta kalma 3,Survival 3
+TRP_001_NAME,Dikenli Plaka,Spike Plate
+TRP_002_NAME,Alev Çatlağı,Flame Crack
+TRP_003_NAME,Salınan Çan,Swinging Bell
+UPG_001_NAME,Keskin Işık,Sharp Light
+UPG_002_NAME,Hızlı Ayak,Quick Feet
+UPG_003_NAME,Kalın Pelerin,Thick Cloak
+UPG_004_NAME,Çabuk El,Fast Hands
+UPG_005_NAME,Mıknatıs,Magnet
+UPG_006_NAME,Geniş Alan,Wide Reach
+UPG_007_NAME,Dönen Koliler,Orbiting Parcels
+UPG_008_NAME,Posta Kuşu,Post Bird
+UPG_009_NAME,Fener Asası,Lantern Staff
+WPN_001_NAME,Fener Asası,Lantern Staff
+WPN_002_NAME,Dönen Koliler,Orbiting Parcels
+WPN_003_NAME,Posta Kuşu,Post Bird
+UI_PLAY,Oyna,Play
+UI_SETTINGS,Ayarlar,Settings
+UI_QUIT,Çıkış,Quit
+UI_RETRY,Bir tur daha,One more run
+UI_LEVEL_UP,Seviye atladın,Level up
+UI_COLLAPSE,Çöküyor!,Collapsing!

@@ -1,0 +1,53 @@
+{
+ "seviye_tecrube": "5 + 5*seviye",
+ "seviye_taban": 5,
+ "seviye_carpan": 5,
+ "dusman_can_dakika": 0.09,
+ "dusman_hasar_dakika": 0.04,
+ "en_cok_dusman": 150,
+ "dokunulmazlik_sn": 0.5,
+ "dusme_can_orani": 0.2,
+ "karo": {
+  "boyut_m": 2.0,
+  "uyari_sn": 1.5,
+  "yok_sn": 8.0,
+  "en_cok_yok_orani": 0.25,
+  "grup": [
+   4,
+   10
+  ]
+ },
+ "ganimet": {
+  "dusman_sans": 0.012,
+  "boss_adet": 3,
+  "agirlik": {
+   "siradan": 70,
+   "buyulu": 22,
+   "nadir": 7,
+   "efsane": 1
+  },
+  "ek_sayisi": {
+   "siradan": [
+    0,
+    0
+   ],
+   "buyulu": [
+    1,
+    1
+   ],
+   "nadir": [
+    2,
+    3
+   ],
+   "efsane": [
+    3,
+    3
+   ]
+  }
+ },
+ "ruh_parasi": {
+  "dakika": 5,
+  "boss": 60,
+  "oldurme_100": 4
+ }
+}

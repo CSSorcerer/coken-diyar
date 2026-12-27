@@ -1,0 +1,22 @@
+{
+ "id": "WPN_002",
+ "ad": "Dönen Koliler",
+ "hasar": 7,
+ "adet": 2,
+ "yaricap": 2.0,
+ "seviyeler": [
+  {
+   "adet": 3
+  },
+  {
+   "hasar": 11
+  },
+  {
+   "yaricap": 2.6
+  },
+  {
+   "adet": 5
+  }
+ ],
+ "vurus_araligi": 0.5
+}

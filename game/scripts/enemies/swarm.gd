@@ -53,8 +53,7 @@ var power := 1.0 ## Bölge gücü: can, hasar, tecrübe çarpanı.
 
 var _cells := {}
 
-func count() -> int:
-	return pos.size()
+func count() -> int: return pos.size()
 
 func spawn(id: String, at: Vector3, minutes: float, pack_id := -1, rank := 0) -> bool:
 	if count() >= limit:
@@ -140,11 +139,12 @@ func walk(i: int, delta: float, goal: Vector3, pace: float) -> void:
 	if to.length() > RADIUS * 1.5:
 		move = to.normalized() * float(defs[kind[i]]["hiz"]) * (1.5 if traits[i].has("hizli") else 1.0) * pace * delta * Ailments.pace(ail[i], rules, girth(i) > 0.0)
 	move += _push(i) * delta * 3.0
+	var before := pos[i]
 	for axis: Vector3 in [Vector3(move.x, 0, 0), Vector3(0, 0, move.z)]:
 		if not ground.is_blocked(pos[i] + axis):
 			pos[i] += axis
 	if solids and girth(i) <= 0.0: # Bekçi süsü ezip geçer.
-		pos[i] = solids.slide(pos[i], move, RADIUS)
+		pos[i] = solids.climb(before, pos[i])
 
 ## Komşu hücrelerdekilerden uzaklaşma.
 func _push(i: int) -> Vector3:
@@ -221,7 +221,7 @@ func damage_points(points: Array[Vector3], radius: float, amount: float) -> void
 ## Son elemanı boşalan yere taşır; dolaşan kod sondan başa gitmeli.
 func _remove(i: int, fell: bool) -> void:
 	var at := pos[i]
-	var data: Dictionary = defs[kind[i]].merged({"look": look[i]})
+	var data: Dictionary = defs[kind[i]].merged({"look": look[i], "ail": ail[i]})
 	data["tecrube"] *= RANKS[champion[i]]["tecrube"] * power
 	if champion[i]:
 		data["sampiyon"] = true

@@ -1,6 +1,6 @@
 {
  "id": "AFX_002",
- "ad": "Çevik",
+ "ad": "Tavşanın",
  "stat": "hiz",
  "min": 0.03,
  "max": 0.08,
@@ -11,5 +11,5 @@
   "ayakkabi",
   "muska"
  ],
- "agirlik": 10
+ "siklik": 10
 }

@@ -2,6 +2,8 @@ extends Node3D
 ## Fenerli Köy ve bölge geçişi. Kasabadayken saha durdurulup gizlenir;
 ## dönünce canavarlar ve ganimet bıraktığın gibidir.
 
+signal entered
+
 const TileRoom := preload("res://game/scripts/map/tile_room.gd")
 const Trade := preload("res://game/scripts/items/trade.gd")
 const QuestScreen := preload("res://game/scripts/ui/quest_screen.gd")
@@ -16,6 +18,7 @@ const TOWN_WAYPOINT := Vector3(0, 0, 6)
 
 var main: Node3D
 var inside := false
+var fallen := "" ## Kahramanın düştüğü bölge: geçidi olmasa da oraya dönülebilir.
 var return_at := Vector3.INF ## Kapıyla gelindiyse dönülecek yer.
 var people: Array[Dictionary] = []
 var screen := TownScreen.new()
@@ -47,10 +50,6 @@ func setup(main_node: Node3D, denge: Dictionary) -> void:
 	screen.inventory = main.inventory
 	screen.stash = main.stash
 	screen.prices = denge["fiyat"]
-	for rarity: String in denge["fiyat"]["stok"]:
-		var item: Dictionary = main.loot.make_item(rarity)
-		item["tanimli"] = true
-		screen.stock.append(item)
 	var ui: Node = main.get_node("Ui")
 	portal_button = _button(ui, Rect2(24, 24, 260, 72), use_portal)
 	talk_button = _button(ui, Rect2(490, 24, 300, 84), interact)
@@ -113,13 +112,15 @@ func enter(back := Vector3.INF) -> void:
 	return_at = back
 	_set_zone(true)
 	_place(Vector3.ZERO)
+	entered.emit()
 
 func leave() -> void:
 	# Geçidi olmayan bölgeye (arena) yalnız kapıyla dönülür.
-	if return_at == Vector3.INF and not _has_waypoint():
+	if return_at == Vector3.INF and not _has_waypoint() and fallen != main.map_id:
 		main.load_map(FIRST_MAP)
 	_set_zone(false)
 	_place(main.start_at if return_at == Vector3.INF else return_at)
+	fallen = ""
 	# Döner dönmez vurulma olmasın.
 	main.player.health.invulnerable = 1.5
 

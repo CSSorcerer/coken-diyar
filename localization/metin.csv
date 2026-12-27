@@ -1,10 +1,10 @@
 keys,tr,en
 AFX_001_NAME,Güçlü,Mighty
-AFX_002_NAME,Çevik,Nimble
-AFX_003_NAME,Sağlam,Sturdy
-AFX_004_NAME,Aceleci,Hasty
-AFX_005_NAME,Şanslı,Lucky
-AFX_006_NAME,Geniş,Broad
+AFX_002_NAME,Tavşanın,of the Hare
+AFX_003_NAME,Öküzün,of the Ox
+AFX_004_NAME,Telaşın,of Haste
+AFX_005_NAME,Şansın,of Good Fortune
+AFX_006_NAME,Uzağın,of the Far Side
 AFX_007_NAME,Çekici,Magnetic
 AFX_008_NAME,Dikenli,Thorny
 BOS_001_NAME,Mezar Bekçisi,Grave Warden
@@ -243,3 +243,462 @@ UI_KEYS_DEFAULT,Varsayılana dön,Restore defaults
 UI_KEY_RIGHT_CLICK,Sağ tık,RMB
 UI_PAD_HELP,A: seç · B: kapat · X: kuşan / tanımla,A: select · B: close · X: equip / identify
 MAP_010_NAME,Örnek Köşe,Sample Corner
+AFX_009_NAME,Heybetli,Dire
+AFX_010_NAME,Yıkıcı,Ruinous
+AFX_011_NAME,Bilenmiş,Honed
+AFX_012_NAME,Uğursuz,Baleful
+AFX_013_NAME,Mezar Yaran,Gravebreaking
+AFX_014_NAME,Kalın,Stout
+AFX_015_NAME,Zırhlı,Plated
+AFX_016_NAME,Aşılmaz,Unyielding
+AFX_017_NAME,Dingin,Calm
+AFX_018_NAME,Derin,Deep
+AFX_019_NAME,Dipsiz,Fathomless
+AFX_020_NAME,Közlü,Smouldering
+AFX_021_NAME,Alevli,Burning
+AFX_022_NAME,Kırağılı,Rimed
+AFX_023_NAME,Donuk,Frozen
+AFX_024_NAME,Işıltılı,Gleaming
+AFX_025_NAME,Göz Alan,Blinding
+AFX_026_NAME,Küflü,Mouldering
+AFX_027_NAME,Vebalı,Plagued
+AFX_028_NAME,Bilgili,Learned
+AFX_029_NAME,Bilge,Sage's
+AFX_030_NAME,Ağır Yüklü,Overladen
+AFX_031_NAME,Muhafız,Guardian's
+AFX_032_NAME,Kapı Tutan,Gatekeeper's
+AFX_033_NAME,Posta Atının,of the Post Horse
+AFX_034_NAME,Meşenin,of the Oak
+AFX_035_NAME,Dağın,of the Mountain
+AFX_036_NAME,Çalar Saatin,of the Alarm Clock
+AFX_037_NAME,Son Dakikanın,of the Last Minute
+AFX_038_NAME,Define Avcısının,of the Treasure Seeker
+AFX_039_NAME,Ufkun,of the Horizon
+AFX_040_NAME,Keskin Gözün,of the Keen Eye
+AFX_041_NAME,Celladın,of the Headsman
+AFX_042_NAME,Balyozun,of the Sledge
+AFX_043_NAME,Yıkımın,of Collapse
+AFX_044_NAME,Sülüğün,of the Leech
+AFX_045_NAME,Mezar Kurdunun,of the Grave Wolf
+AFX_046_NAME,Kuyunun,of the Well
+AFX_047_NAME,Hasatçının,of the Reaper
+AFX_048_NAME,Mahşerin,of Reckoning
+AFX_049_NAME,Semenderin,of the Salamander
+AFX_050_NAME,Kışlığın,of Winter Stores
+AFX_051_NAME,Kapalı Gözün,of Shut Eyes
+AFX_052_NAME,Acı Otun,of Bitter Herbs
+AFX_053_NAME,Dört Rüzgârın,of the Four Winds
+AFX_054_NAME,Kesenin,of the Purse
+AFX_055_NAME,Hazinenin,of the Hoard
+AFX_056_NAME,Dizginin,of Steadiness
+AFX_057_NAME,Sıçrayışın,of the Leap
+AFX_058_NAME,Sargının,of Mending
+AFX_059_NAME,Tellalın,of the Town Crier
+AFX_060_NAME,Dikenliğin,of the Briar
+ITM_001_LORE,"Kopçası, her karanlık yolda birinin sıkı sıkı tutmasından incelmiş.",The clasp is worn thin where someone held it on every dark road.
+ITM_002_LORE,Bir gece bekçisinindi. Hâlâ almaya değer olana bakar.,It belonged to a watchman. It still looks toward what is worth taking.
+ITM_003_LORE,"Altmış kış yağmur gördü, bir damla geçirmedi.",Sixty winters of rain and it has not let one drop through.
+ITM_004_LORE,"Her yama başka bir ceketten, her ceket başka bir mezardan.",Every patch is from a different coat. Every coat is from a different grave.
+ITM_005_LORE,Sol topuğu daha aşınmış. Kuryeler kaçarken hep aynı yana döner.,The left heel is lower. Couriers always turn the same way when they run.
+ITM_006_LORE,Bunları giyen evden aceleyle çıkmış.,Whoever wore these left the house in a hurry.
+ITM_007_LORE,Senin yerine bir laneti alınca çatlar. Bu hâlâ sağlam.,It cracks when it has taken a curse for you. This one is still whole.
+ITM_008_LORE,Artık hiçbir haritada olmayan bir kasabanın pulu.,Postage for a town that is no longer on any map.
+ITM_009_LORE,Alevi eve doğru eğilir. Hiç yanılmadı.,The flame leans toward home. It has never been wrong.
+ITM_010_LORE,İki yüzünde de KIRILIR damgası var.,Stamped FRAGILE on both sides.
+ITM_011_LORE,Rozet numarası kazınmış ama taşıyan baş onu unutmaz.,"The badge number has been scratched off, but the head remembers it."
+ITM_012_LORE,Avuç içleri ip yanığı ve mum yağından sertleşmiş.,The palms are stiff with rope burns and candle wax.
+ITM_013_LORE,Köyde ondan çok kötü haber taşıyan kayış yok.,It has carried more bad news than any other strap in the village.
+ITM_014_LORE,"Çaldı, bekledi, yazdı: evde yok. Haklıydı.","He knocked, waited, and wrote: nobody home. He was right."
+ITM_015_LORE,Onu kaldırmaya kalkan herkesi gömdü.,It has buried everyone who ever tried to lift it.
+ITM_016_LORE,"Yağmur bir kez denedi, mahcup oldu.",The rain tried once and was embarrassed.
+ITM_017_LORE,Saat bunları bekler. Başka hiçbir şey beklemez.,The clock waits for these. Nothing else does.
+ITM_018_LORE,Gözlerini kapa. Biriniz hâlâ bakıyor.,Close your eyes. One of you is still watching.
+ITM_019_LORE,"Sana gönderilen, faiziyle geri gider.",Whatever was sent to you goes back with interest.
+ITM_020_LORE,Vardiya bir geceydi. Uzun bir gece.,The shift was one night long. It was a long night.
+ITM_021_LORE,Son ellerden kalan sıcaklık hâlâ içinde.,Still warm from the last pair of hands.
+ITM_022_LORE,Üstünde dört anahtar asılı. Kapıları çöktü.,Four keys hang from it. The doors have fallen in.
+ITM_023_NAME,Gümüş Tılsım,Silver Charm
+ITM_023_LORE,Yalnız bir yüzü parlak: tabuta bakan yüzü.,Polished on one side only: the side that faced the coffin.
+ITM_024_NAME,Cenaze Altını Tılsım,Funeral Gold Charm
+ITM_024_LORE,Kimsenin gelip istemediği yüzüklerden dökülmüş.,Melted from the rings nobody came to claim.
+ITM_025_NAME,Buğulu Göz,Clouded Eye
+ITM_025_LORE,Gömülü bir şeyin yanından geçince buğulanır.,It clouds over when you walk past something buried.
+ITM_026_NAME,Gören Mercek,The Seeing Lens
+ITM_026_LORE,Bir deniz feneri için yontuldu. Hiç yakılmadı.,Ground for a lighthouse. It was never lit.
+ITM_027_NAME,Fırtına Kabanı,Storm Mantle
+ITM_027_LORE,"Uzun kesilmiş ki giyen, eteğinden bulunabilsin.","Cut long, so the wearer could be found by the hem."
+ITM_028_NAME,Yedi Yağmur Kefeni,Shroud of Seven Rains
+ITM_028_LORE,İçine yedi fırtına gömüldü. Gök gürleyince biraz aralanır.,Seven storms were buried in it. It opens a little when it thunders.
+ITM_029_NAME,Kapitone Yelek,Quilted Vest
+ITM_029_LORE,Katların arasına mektuplar dikilmiş. Soğuğu yünden iyi keser.,Letters are sewn between the layers. They keep out the cold better than wool.
+ITM_030_NAME,Yasçı Ceketi,Mourner's Doublet
+ITM_030_LORE,"Dışı kara, içi parlak. Bunu yalnız giyen bilir.","Black outside, bright within. Only the wearer knows."
+ITM_031_NAME,Uzun Yol Botu,Longroad Boots
+ITM_031_LORE,On bir kez pençe yenilenmiş. Yolun hâlâ bir borcu var.,Resoled eleven times. The road still owes them one.
+ITM_032_NAME,Son Menzil Botu,Lastmile Boots
+ITM_032_LORE,Kapıya yaklaştıkça hafifler.,They get lighter the closer you are to the door.
+ITM_033_NAME,Gece Terliği,Night Slippers
+ITM_033_LORE,Hasta odasından kimseyi uyandırmadan çıkacak kadar yumuşak.,Soft enough to leave a sickroom without waking anyone.
+ITM_034_NAME,Uyurgezer Terliği,Sleepwalker's Slippers
+ITM_034_LORE,Tabanı tertemiz. Kenarları mezarlık toprağı dolu.,The soles are clean. The hems are full of graveyard dirt.
+ITM_035_NAME,Mavi Muhafız,Blue Ward
+ITM_035_LORE,Göz bebeğinin çevresinde üç halka: geri çevirdiği her ölüm için bir tane.,"Three rings around the pupil, one for each death it has turned away."
+ITM_036_NAME,Bakmayan Göz,The Unlooking Eye
+ITM_036_LORE,Kapalıdır. İşe yaradığı böyle anlaşılır.,It is shut. That is how you know it is working.
+ITM_037_NAME,Mühürlü Pul,Sealed Stamp
+ITM_037_LORE,Mumuna izi olmayan bir başparmak basmış.,The wax was pressed by a thumb with no print.
+ITM_038_NAME,Kraliyet Damgası,Royal Postmark
+ITM_038_LORE,Döşemeden aşağı düşen bir tacın emriyle.,By order of a crown that fell through the floor.
+ITM_039_NAME,Bekçi Feneri,Watchman's Lantern
+ITM_039_LORE,Sapına saatler çentilmiş. Çentikler üçte bitiyor.,Hours are notched along the shaft. The notches stop at three.
+ITM_040_NAME,Deniz Feneri Asası,Lighthouse Staff
+ITM_040_LORE,"Işığı, senin henüz gitmediğin yerlere çoktan vardı.",Its light has already reached places you have not been yet.
+ITM_041_NAME,Tabut Kapağı Kalkan,Coffin-Lid Shield
+ITM_041_LORE,Çivileri dışarı doğru eğilmiş. Sormamak en iyisi.,The nails are bent outward. Best not to ask.
+ITM_042_NAME,Kasa Dairesi Kapısı,Strongroom Door
+ITM_042_LORE,Kilidi gece yarısından az sonra hâlâ kendiliğinden döner.,"The lock still turns by itself, a little after midnight."
+ITM_043_NAME,Postabaşı Kasketi,Postmaster's Cap
+ITM_043_LORE,Siperliği kemirilmiş. Tedirgin bir adamdı.,The brim is chewed. He was a nervous man.
+ITM_044_NAME,Gece Postası Başlığı,Nightmail Hood
+ITM_044_LORE,Kukuleta takılıyken mektuplar daha az fısıldar.,Letters whisper less when the hood is up.
+ITM_045_NAME,Takviyeli Eldiven,Reinforced Gloves
+ITM_045_LORE,Eklem yerleri tabut çivisidir.,The knuckles are coffin studs.
+ITM_046_NAME,Tahnitçi Eldiveni,Embalmer's Gauntlets
+ITM_046_LORE,"Karanfil kokar, hiç ısınmaz.",They smell of cloves and never warm up.
+ITM_047_NAME,Koli Koşumu,Parcel Harness
+ITM_047_LORE,"Dört toka. Dördüncüsü, dönmezsen diye.",Four buckles. The fourth is there in case you do not come back.
+ITM_048_NAME,Sahipsiz Mektup Fişekliği,Dead-Letter Bandolier
+ITM_048_LORE,"Her gözünde, okuyacak kişisi ölmüş bir mektup durur.",Each loop holds a letter whose reader has died.
+ITM_049_NAME,Mezar Küreği,Grave Spade
+ITM_049_LORE,Ağzındaki toprak hâlâ nemli.,The earth on the blade is still damp.
+ITM_050_NAME,Zangoç Küreği,Sexton's Spade
+ITM_050_LORE,Sessiz kazar. Zangoca bunun için para verilirdi.,It digs quietly. That is what the sexton was paid for.
+ITM_051_NAME,Yer Yaran,Earthsplitter
+ITM_051_LORE,Bu diyardaki ilk çukur bununla açıldı.,The first hole in this realm was dug with it.
+ITM_052_NAME,Mum Çubuğu,Candle Rod
+ITM_052_LORE,Çubuğa takılmış bir kilise mumu. Çabuksan yeter.,"A church candle on a stick. It is enough, if you are quick."
+ITM_053_NAME,Nöbet Mumu,Taper of Vigils
+ITM_053_LORE,Yalnız seni bekleyen biri varken yanar.,It burns only while someone is waiting for you.
+ITM_054_NAME,Bitmeyen Fitil,The Everwick
+ITM_054_LORE,Fitilinin ucunu bulan olmadı.,No one has found the end of the wick.
+ITM_055_NAME,Fenerci Sırığı,Lamplighter's Pole
+ITM_055_LORE,Sokak fenerini yakacak ya da araya bir fener koyacak kadar uzun.,"Long enough to light a street lamp, or to keep one between you and them."
+ITM_056_NAME,Ölçümcü Sırığı,Surveyor's Pole
+ITM_056_LORE,"Son işaretleri, yerin ne kadar çöktüğünü ölçer.",The last marks measure how far the ground has sunk.
+ITM_057_NAME,Ufuk Mızrağı,Horizon Pike
+ITM_057_LORE,Dünyanın kenarına doğrultursan kenar geri çekilir.,Point it at the edge of the world and the edge steps back.
+ITM_058_NAME,Yol Defteri,Route Ledger
+ITM_058_LORE,Seninki dışında bütün adreslerin üstü çizili.,Every address is crossed out except yours.
+ITM_059_NAME,Borç Defteri,Ledger of Debts
+ITM_059_LORE,Hesaplar doğru. Adlar yer değiştirmiş.,The sums are right. The names have moved.
+ITM_060_NAME,Son Adresler Kitabı,Book of Last Addresses
+ITM_060_LORE,Sıradaki mezarın sayfası kendiliğinden açılır.,It opens by itself to the next grave.
+ITM_061_NAME,El Lambası,Hand Lamp
+ITM_061_LORE,Bir camı karaya boyalı; uyuyanların yanından geçmek için.,"One pane is painted black, for walking past the sleeping."
+ITM_062_NAME,Madenci Lambası,Miner's Lamp
+ITM_062_LORE,Bir kez maviye döndü. Madenci ikincisini beklemedi.,It turned blue once. The miner did not wait to see it twice.
+ITM_063_NAME,Tutsak Şafak,Captive Dawn
+ITM_063_LORE,Bunun yüzünden bir yerde sabah gecikiyor.,Somewhere a morning is late because of this.
+ITM_064_NAME,Çan Miğfer,Bell Helm
+ITM_064_LORE,Çatlak bir çandan dökülmüş. Yalan söyleyince çalar.,Cast from a cracked bell. It rings when you lie.
+ITM_065_NAME,Ölüm Çanı Miğferi,Toll Helm
+ITM_065_LORE,Darbe inmeden hemen önce hep aynı tek notayı mırıldanır.,"It hums one note, always the same, just before a blow lands."
+ITM_066_NAME,Katedral Tacı,Cathedral Crown
+ITM_066_LORE,Koro çökünce kulesi kırıldı.,The spire snapped off when the choir fell.
+ITM_067_NAME,Tabut Zırhı,Coffin Plate
+ITM_067_LORE,Ölçüye göre yapıldı. Ölçü yatarken alındı.,Made to measure. The measure was taken lying down.
+ITM_068_NAME,Anıt Mezar Zırhı,Mausoleum Plate
+ITM_068_LORE,İç yüzüne bir aile adı kazınmış; yalnız giyen okur.,"A family name is carved inside, where only the wearer reads it."
+ITM_069_NAME,Bekçi Siperi,Warden's Bulwark
+ITM_069_LORE,"Mezarda ayakta duruyordu, emir bekliyordu.","It stood upright in the tomb, waiting for orders."
+ITM_070_NAME,Keten Sargı,Linen Wraps
+ITM_070_LORE,Birinden büyük saygıyla çözülmüş.,Unwound from someone with great respect.
+ITM_071_NAME,Kırıkçı Sargısı,Bonesetter's Wraps
+ITM_071_LORE,Altındaki ellerin titremesi yıllar önce kesildi.,The hands under them stopped shaking years ago.
+ITM_072_NAME,Sessiz Eller Sargısı,Wraps of Quiet Hands
+ITM_072_LORE,Uzandığın şeyi senden bir an önce bitirirler.,They finish what you reach for a moment before you do.
+ITM_073_NAME,Çan Zinciri,Toll Chain
+ITM_073_LORE,Yedi halkası eksik. Gerisiyle biri aşağı inmiş.,Seven links short. Someone climbed down with the rest.
+ITM_074_NAME,Çapa Zinciri,Anchor Chain
+ITM_074_LORE,Diyar bir zamanlar buraya bağlıydı.,The realm was moored here once.
+ITM_075_NAME,Diyarın Son Halkası,The Realm's Last Link
+ITM_075_LORE,Bu da koparsa bir adım geri çekil.,"If this one breaks, take one step back."
+ITM_076_NAME,Demir Taban,Iron Treads
+ITM_076_LORE,"Yer seni duyar, nefesini tutar.",The ground hears you and holds its breath.
+ITM_077_NAME,Kor Yürüyen,Emberwalk Treads
+ITM_077_LORE,Tabanları bir sokağın biçiminde yanmış.,The soles are burned in the shape of a street.
+ITM_078_NAME,Fay Hattı Tozluğu,Faultline Greaves
+ITM_078_LORE,Çatlaklar kenarında durur. Kimse nedenini sormadı.,Cracks stop at their edge. No one has asked why.
+ITM_079_NAME,Halka Yüzük,Coil Ring
+ITM_079_LORE,Bekleyen birinin sabırla büktüğü bir yatak yayı.,"A bedspring, bent with patience by someone who waited."
+ITM_080_NAME,Kuyu Suyu Yüzüğü,Wellwater Ring
+ITM_080_LORE,Kulağına tut: bir kova iner.,Hold it to your ear and a bucket goes down.
+ITM_081_NAME,Derin Pınar Yüzüğü,Ring of the Deep Spring
+ITM_081_LORE,Pınar kurudu. Yüzük kurumadı.,The spring dried up. The ring did not.
+ITM_082_NAME,Kor Kırığı,Ember Chip
+ITM_082_LORE,En soğuk gecede bile ılık. Yanında uyuma.,Warm on the coldest night. Do not sleep with it.
+ITM_083_NAME,Kor Taşı,Ember Stone
+ITM_083_LORE,Evini unutmuş bir ocak.,A hearth that forgot its house.
+ITM_084_NAME,Kor Yüreği,Heart Ember
+ITM_084_LORE,Tutanın yüreğiyle birlikte ağır ağır atar.,"It beats, slowly, at the pace of whoever holds it."
+ITM_085_NAME,Kırağı Kırığı,Rime Chip
+ITM_085_LORE,"Üstünde nefes donar, yarım bir sözcük yazar.",Breath freezes on it and spells half a word.
+ITM_086_NAME,Kırağı Taşı,Rime Stone
+ITM_086_LORE,Çıktığı göl hiç çözülmedi.,The lake it came from never thawed.
+ITM_087_NAME,Kırağı Yüreği,Heart of Rime
+ITM_087_LORE,Kış hâlâ onu arıyor.,Winter keeps looking for it.
+ITM_088_NAME,Parıltı Kırığı,Glint Chip
+ITM_088_LORE,Denize bakan bir pencerenin kıymığı.,A splinter of a window that faced the sea.
+ITM_089_NAME,Parıltı Taşı,Glint Stone
+ITM_089_LORE,Gölgesi ters yana düşer.,It throws a shadow that points the wrong way.
+ITM_090_NAME,Parıltı Yüreği,Heart Glint
+ITM_090_LORE,Sonraya saklanmış son öğle vakti.,"The last noon, kept for later."
+ITM_091_NAME,Balçık Kırığı,Mire Chip
+ITM_091_LORE,Terler. Ellerini sil.,It sweats. Wipe your hands.
+ITM_092_NAME,Balçık Taşı,Mire Stone
+ITM_092_LORE,İçinde küçük bir şey yaşardı; belki hâlâ yaşıyor.,"Something small lived in it, and may still."
+ITM_093_NAME,Balçık Yüreği,Heart of Mire
+ITM_093_LORE,Bataklık bundan başka hiçbir şeyi geri vermez.,The bog gives nothing back except this.
+ITM_094_NAME,Kemik Kırığı,Bone Chip
+ITM_094_LORE,Bir parmak eklemi. Hâlâ kapı çalar.,A knuckle. It still knocks.
+ITM_095_NAME,Kemik Boncuk,Bone Bead
+ITM_095_LORE,Kırklık bir dizinin teki. Kalanlarını biri takıyor.,One of a string of forty. The others are worn by someone.
+ITM_096_NAME,Yürek Kemiği,Heart Bone
+ITM_096_LORE,İnsanda bu kemik yoktur. Birinde vardı.,People do not have this bone. Someone did.
+ITM_097_NAME,Alaca Kırığı,Dusk Chip
+ITM_097_LORE,Odadan hep biraz daha karanlıktır.,It is always a little darker than the room.
+ITM_098_NAME,Alaca Taşı,Dusk Stone
+ITM_098_LORE,Havaya kaldır; bir yıldız fazla sayarsın.,Hold it up and count one star too many.
+ITM_099_NAME,Alaca Yüreği,Heart of Dusk
+ITM_099_LORE,İki çan arasındaki saattir.,It is the hour between two bells.
+ITM_100_NAME,Eşik Rünü,Doorstep Rune
+ITM_100_LORE,Kuryenin öğrendiği ilk rün: burada durdum.,The first rune a courier learns: here I stood.
+ITM_101_NAME,Tıkla Rünü,Knock Rune
+ITM_101_LORE,Üç vuruş. Asla dört değil.,Three strokes. Never four.
+ITM_102_NAME,Mühür Rünü,Wax Rune
+ITM_102_LORE,"Bas, bekle; okuyacak olandan başkası okumasın.","Press, wait, and let no one read it but the reader."
+ITM_103_NAME,İp Rünü,Rope Rune
+ITM_103_LORE,Birbirini tutan iki çizgi.,Two lines that hold each other up.
+ITM_104_NAME,Fener Rünü,Lantern Rune
+ITM_104_LORE,Işık nerede duracağını bilsin diye her kapıya kazınır.,"Carved on every gate, so the light knows where to stop."
+ITM_105_NAME,Çan Rünü,Bell Rune
+ITM_105_LORE,Yüksek sesle yalnız bir kez oku.,Read it aloud only once.
+ITM_106_NAME,Kürek Rünü,Spade Rune
+ITM_106_LORE,Her rünün altındaki rün.,The rune under every other rune.
+ITM_107_NAME,Tuz Rünü,Salt Rune
+ITM_107_LORE,Kapı ağzına tek nefeste çizilir.,Drawn across a doorway in one breath.
+ITM_108_NAME,Ocak Rünü,Hearth Rune
+ITM_108_LORE,Ortadaki çizgi bir insandır.,The stroke in the middle is a person.
+ITM_109_NAME,Buzcam Rünü,Frostpane Rune
+ITM_109_LORE,Yalnız pencerelerin iç yüzünde bulunur.,Found only on the inside of windows.
+ITM_110_NAME,Çöküş Rünü,Fall Rune
+ITM_110_LORE,Onu çizen kâtip sayfayı bitiremedi.,The scribe who drew it did not finish the page.
+ITM_111_NAME,Yuva Rünü,Home Rune
+ITM_111_LORE,"Eşik rününün aynısıdır, içeriden bakılınca.","It is the same as Doorstep, seen from inside."
+ITM_112_NAME,Tabut Taşıyanın Meşalesi,The Pallbearer's Torch
+ITM_112_LORE,Ölüler gidişini görsün diye yaktı.,He lit it so the dead could see him leave.
+ITM_113_NAME,Dedikodu,Gossip
+ITM_113_LORE,"Birine söyle, az sonra hepsi bilir.","Tell one, and soon they all know."
+ITM_114_NAME,Üçüncü Kürek,Third Shovelful
+ITM_114_LORE,İlk ikisi nezaket içindir.,The first two are for manners.
+ITM_115_NAME,Uzun Veda,The Long Goodbye
+ITM_115_LORE,Seni uğurlamaya gelen herkesin içinden geçer.,It goes through everyone who came to see you off.
+ITM_116_NAME,Yola İki Lamba,Two Lamps for the Road
+ITM_116_LORE,"Biri kuryeye, biri yanında görünmeden yürüyene.","One for the courier, one for whoever walks beside them unseen."
+ITM_117_NAME,Mezarcının Lambası,The Gravedigger's Lamp
+ITM_117_LORE,Bulunduğunda hâlâ yanıyordu. Yanında kendisi yoktu.,It was still burning when it was found. He was not beside it.
+ITM_118_NAME,Evde Yok,Not At Home
+ITM_118_LORE,İstediğin kadar çal.,Knock as long as you like.
+ITM_119_NAME,Birikmiş İşler,Backlog
+ITM_119_LORE,"Her şey bir anda gelir, birinin üstüne.","Everything arrives at once, on somebody."
+ITM_120_NAME,Ölü Kâtibin Sabrı,Patience of the Dead Clerk
+ITM_120_LORE,Numara al. Kıpırdama. Sıran gelir.,Take a number. Stand still. Your turn comes.
+ITM_121_NAME,Bir Çan Daha,One More Bell
+ITM_121_LORE,Senin için çaldı bile. Yanılmış olmaya razı.,It has rung for you already. It is willing to be mistaken.
+ITM_122_NAME,Gönderilmemiş Mektuplar Paltosu,Coat of Unsent Letters
+ITM_122_LORE,Hiç söylenmemiş olan da bıçağı durdurur.,What was never said still stops a blade.
+ITM_123_NAME,Cimrinin Tabutu,The Miser's Coffin
+ITM_123_LORE,Yanında götürdü. İşe yaradı.,He took it with him. It worked.
+ITM_124_NAME,Meşgul Eller,Busy Hands
+ITM_124_LORE,Yalnız yapacak iş kalmayınca titrerler.,They only shake when there is nothing left to do.
+ITM_125_NAME,Soğuk Karşılama,Cold Shoulder
+ITM_125_LORE,Kimsenin sıkmadığı bir el.,A handshake nobody accepted.
+ITM_126_NAME,İpin Ucu,End of the Rope
+ITM_126_LORE,Çoğu kişi tırmanmaya burada başlar.,This is where most people start climbing.
+ITM_127_NAME,Kapıya Bırakıldı,Left on the Doorstep
+ITM_127_LORE,Az önce durduğun yerde bir şey tıklıyor.,Something is ticking where you just were.
+ITM_128_NAME,Kırmızı İmzalı,Signed in Red
+ITM_128_LORE,Mürekkep senden.,The ink is on you. In every sense.
+ITM_129_NAME,Bulanın Hakkı,Finder's Fee
+ITM_129_LORE,Yüzde on; peşin alınır.,"Ten parts in a hundred, taken in advance."
+ITM_130_NAME,Yönlendirme Adresi,Forwarding Address
+ITM_130_LORE,Ölüm eski evine iki kez uğradı.,Death has been to your old house twice.
+ITM_131_NAME,Mezarcının Küreği,Digger's Due: Spade
+ITM_131_LORE,Sapında iki aşınmış yer var; ellerinin arası kadar.,"The handle has two worn places, as wide apart as his hands."
+ITM_132_NAME,Mezarcının Paltosu,Digger's Due: Coat
+ITM_132_LORE,Cepleri tabut çivisi dolu; bir de badem şekeri var.,Pockets full of coffin nails and one sugared almond.
+ITM_133_NAME,Mezarcının Çizmesi,Digger's Due: Boots
+ITM_133_LORE,"Kat kat, özenle birikmiş iki metre çamur.","Six feet of mud, one careful layer at a time."
+ITM_134_NAME,Çan,The Bell
+ITM_134_LORE,Bir kez sorar.,It asks once.
+ITM_135_NAME,Kitap,The Book
+ITM_135_LORE,Cevabı yazar.,It writes down the answer.
+ITM_136_NAME,Mum,The Candle
+ITM_136_LORE,İş bitince söner.,It goes out when the matter is settled.
+ITM_137_NAME,Kış Turu Botu,Winter Round Boots
+ITM_137_LORE,Karda tek bir iz var. O da senin değil.,The snow shows only one set of prints. Yours are not among them.
+ITM_138_NAME,Kış Turu Eldiveni,Winter Round Mittens
+ITM_138_LORE,"Ören, günleri ilmek ilmek saymış.",Knitted by someone who counted the days on them.
+ITM_139_NAME,Kış Turu Heybesi,Winter Round Satchel
+ITM_139_LORE,İçindeki mektuplar hâlâ sıcak.,The letters inside are still warm.
+ITM_140_NAME,Kış Turu Düdüğü,Winter Round Whistle
+ITM_140_LORE,Bir öttürüş: kapıdayım. İki: sakın açma.,One blast: I am at the door. Two: do not open it.
+SET_002_NAME,Mezarcının Hakkı,The Gravedigger's Due
+SET_003_NAME,"Çan, Kitap ve Mum","Bell, Book and Candle"
+SET_004_NAME,Kış Turu,The Winter Round
+UI_RW_COURTESY,Nezaket Ziyareti,Courtesy Call
+UI_RW_NIGHTMAIL,Gece Postası,Night Mail
+UI_RW_BARRED,Sürgülü Kapı,Barred Door
+UI_RW_VIGIL,Mum Nöbeti,Candle Vigil
+UI_RW_TOLL,Ölüm Çanı,The Toll
+UI_RW_SALTLINE,Tuz Çizgisi,Line of Salt
+UI_RW_HOUSEFIRE,Ev Yangını,Housefire
+UI_RW_HOMEWARD,Eve Doğru,Homeward
+UI_RARE_A_1,Kasvetli,Bleak
+UI_RARE_A_2,Kara,Black
+UI_RARE_A_3,Son,Final
+UI_RARE_A_4,Sessiz,Silent
+UI_RARE_A_5,Çürük,Rotten
+UI_RARE_A_6,Solgun,Pallid
+UI_RARE_A_7,Acı,Bitter
+UI_RARE_A_8,Gömülü,Buried
+UI_RARE_A_9,Yitik,Lost
+UI_RARE_A_10,Demir,Iron
+UI_RARE_A_11,Kül,Ashen
+UI_RARE_A_12,Gece,Night
+UI_RARE_A_13,Kırık,Broken
+UI_RARE_A_14,Yetim,Orphan
+UI_RARE_A_15,Aç,Hungry
+UI_RARE_A_16,Yeminli,Sworn
+UI_RARE_B_1,Uğrak,Errand
+UI_RARE_B_2,Nöbet,Vigil
+UI_RARE_B_3,Ağıt,Dirge
+UI_RARE_B_4,Eşik,Threshold
+UI_RARE_B_5,Miras,Inheritance
+UI_RARE_B_6,Tanık,Witness
+UI_RARE_B_7,Borç,Debt
+UI_RARE_B_8,Yas,Mourning
+UI_RARE_B_9,Dönemeç,Crossing
+UI_RARE_B_10,Kilit,Lock
+UI_RARE_B_11,Fısıltı,Whisper
+UI_RARE_B_12,Haber,Tidings
+UI_RARE_B_13,Yemin,Oath
+UI_RARE_B_14,Uyku,Slumber
+UI_RARE_B_15,İz,Trace
+UI_RARE_B_16,Çağrı,Summons
+UI_STAT_KRITIK,Kritik vuruş şansı,Critical hit chance
+UI_STAT_KRITIK_HASAR,Kritik hasarı,Critical damage
+UI_STAT_ATES_HASAR,Ateş hasarı,Fire damage
+UI_STAT_BUZ_HASAR,Buz hasarı,Frost damage
+UI_STAT_ISIK_HASAR,Işık hasarı,Light damage
+UI_STAT_ZEHIR_HASAR,5 sn'de zehir hasarı,Poison damage over 5 s
+UI_STAT_DIREN_ATES,Ateş direnci,Fire resistance
+UI_STAT_DIREN_BUZ,Buz direnci,Frost resistance
+UI_STAT_DIREN_ISIK,Işık direnci,Light resistance
+UI_STAT_DIREN_ZEHIR,Zehir direnci,Poison resistance
+UI_STAT_DIREN_HEPSI,Bütün dirençler,All resistances
+UI_STAT_CAN_CALMA,Vuruşta can çalma,Life stolen per hit
+UI_STAT_MANA_CALMA,Vuruşta mana çalma,Mana stolen per hit
+UI_STAT_OLDURME_CAN,Öldürünce can,Life per kill
+UI_STAT_CAN_DOLUM,Saniyede can,Life per second
+UI_STAT_ALTIN_BULMA,Bulunan altın,Gold found
+UI_STAT_BLOK,Kalkanla tutma şansı,Chance to block
+UI_STAT_TOPARLANMA,Darbeden sonra korunma süresi,Protection after a hit
+UI_STAT_ATILMA,Atılma dolumu,Dash recovery
+UI_STAT_YETENEK_HASAR,Yetenek hasarı,Skill damage
+UI_STAT_YETENEK_BEKLEME,Yetenek beklemesi,Skill cooldown
+UI_STAT_MERMI_ADET,Atılan ışık,Bolts per shot
+UI_STAT_DELME,Delinen canavar,Monsters pierced
+UI_POWER_PATLAYAN_OLU,"Öldürdüklerin {sans} şansla patlar, canlarının {oran} kadarını çevreye ateş olarak saçar","{sans} chance for the slain to burst, dealing {oran} of their life as fire nearby"
+UI_POWER_ZINCIR,Vuruşlar {sans} şansla {adet} canavara daha sıçrar ({oran} hasar),{sans} chance for hits to arc to {adet} more monsters for {oran} damage
+UI_POWER_HER_UCUNCU,Her üçüncü atış {kat} kat vurur,Every third shot strikes for {kat} times the damage
+UI_POWER_DURGUN,{sure} sn kıpırdamadan durunca silah hasarı +{hasar},Weapon damage +{hasar} after standing still for {sure} s
+UI_POWER_SON_GAYRET,Can {esik} altındayken silah hasarı +{hasar},Weapon damage +{hasar} while below {esik} life
+UI_POWER_HASAT,"Her ölüm {sure} sn boyunca silah hasarına +{basamak} ekler, en çok {en_cok} kez","Each kill adds +{basamak} weapon damage for {sure} s, up to {en_cok} times"
+UI_POWER_KAN_BEDELI,Silah hasarı +{hasar}; her atış {can} can götürür,"Weapon damage +{hasar}, but every shot costs {can} life"
+UI_POWER_DONDURAN,Vuruşlar {sans} şansla {sure} sn dondurur,{sans} chance for hits to freeze for {sure} s
+UI_POWER_SOLGUN_CEVRE,{yaricap} m içindeki canavarlar {yavas} yavaşlar,Monsters within {yaricap} m are slowed by {yavas}
+UI_POWER_BLOK_DALGASI,Tutulan her darbe çevreye {hasar} hasar yayar,Every blocked blow sends out a shock for {hasar} damage
+UI_POWER_KOLI_YAGMURU,Her {her} ölümde bir canavarın üstüne koli düşer: {hasar} hasar,Every {her} kills a parcel falls on a monster for {hasar} damage
+UI_POWER_SON_NEFES,Öldüren darbede {can} canla ayakta kalırsın ({bekleme} sn'de bir),"A killing blow leaves you standing with {can} life, once every {bekleme} s"
+UI_POWER_MANA_KALKANI,Hasarın {oran} kadarı manadan ödenir,{oran} of damage taken is paid with mana
+UI_POWER_ALTIN_ZIRH,"Taşınan her {her} altın +{savunma} savunma, en çok +{en_cok}","+{savunma} defense for every {her} gold carried, up to +{en_cok}"
+UI_POWER_ATILMA_KOLISI,Atılınca geride patlayan bir koli kalır: {hasar} hasar,Dashing leaves a parcel behind that bursts for {hasar} damage
+UI_SLOT_TAS,Taş,Gem
+UI_SLOT_RUN,Rün,Rune
+UI_QUALITY_USTUN,Üstün,Exceptional
+UI_QUALITY_SECKIN,Seçkin,Elite
+UI_NEEDS_LEVEL,Gereken seviye,Requires level
+UI_NEEDS_STRENGTH,Gereken güç,Requires strength
+UI_SOCKETS,Yuvalar,Sockets
+UI_SOCKET_EMPTY,boş,empty
+UI_IF_WORN,Kuşanırsan:,If equipped:
+UI_SORT,Topla,Sort
+UI_BENCH,Tezgâh,Workbench
+UI_GAMBLE,Kapalı çıkın,Sealed bundles
+UI_BENCH_HINT,"Yuva aç, taş ya da rün tak. Takılan geri çıkmaz.","Cut sockets, set gems and runes. What is set stays set."
+UI_BENCH_EMPTY,Yuva açılabilecek eşyan yok.,You carry nothing that can hold a socket.
+UI_OPEN_SOCKET,Yuva aç,Cut a socket
+UI_SET_GEM_HINT,Boş yuvaya tak:,Set into the empty socket:
+UI_COMBINE,Üçünü birleştir,Combine three
+UI_COMBINE_HINT,"Aynı taştan ya da rünün aynısından
+üç tane gerekir.","Needs three of the same gem
+or three of the same rune."
+UI_RUNE_WORDS,Rün sözleri,Rune words
+UI_RUNE_WORDS_HINT,"Bir rün bulduğunda, geçtiği sözler
+burada belirir. Yalnız sıradan eşyada uyanır.","Find a rune, and the words it belongs to
+appear here. They wake only in common items."
+UI_SOCKET_OPENED,Hüsnü'nün matkabı durdu. Yuva açık.,Husnu's drill stops. The socket is open.
+UI_GEM_SET,Yerine oturdu.,It clicks into place.
+UI_WORD_WAKES,Rünler bir söz oldu,The runes become a word
+UI_COMBINED,Birleşti,They become
+UI_GAMBLE_HINT,Hüsnü içinde ne olduğunu söylemez. Kendisi de bilmez.,Husnu will not say what is inside. He does not know either.
+UI_GAMBLE_GOT,Çıkından çıkan,Out of the bundle
+UI_BLOCKED,Tuttu,Blocked
+UI_LAST_BREATH,Henüz değil.,Not yet.
+UI_WHERE_FELL,Düştüğün yer,Where you fell
+UI_MAGIC_ITEM,Büyülü eşya,Magic item
+UI_HEROES,Kahramanlar,Heroes
+UI_BACK,Geri,Back
+UI_TIME_PLAYED,Oynanan süre,Time played
+UI_FARTHEST,En uzak yer,Farthest place
+UI_WORN,Kuşanılan,Items worn
+UI_DELETE,Kahramanı sil,Delete hero
+UI_DELETE_SURE,Kesin silinsin mi? Yeniden bas,Delete for good? Press again
+UI_CHOOSE_CLASS,Kim yola çıkıyor?,Who takes to the road?
+UI_NOT_YET,henüz değil,not yet
+UI_NAME,Ad,Name
+UI_ANOTHER_NAME,Başka ad,Another name
+UI_BEGIN,Yola çık,Begin
+CHR_001_ROLE,"Fener asasıyla uzaktan vurur, koli fırlatır, ardında iz bırakır. Çeviktir, zor yakalanır.","Strikes from afar with a lantern staff, throws parcels, leaves a trail. Hard to catch."
+CHR_002_ROLE,"Büyü yapar, kümesinden yardım çağırır.",Casts spells and calls on the henhouse.
+CHR_003_ROLE,"Yakın dövüşür, çok dayanır, soğuk taşır.","Fights up close, endures much, carries the cold."
+CHR_004_ROLE,"Kürekle vurur, ayağının altındaki yeri kırar.",Swings a shovel and breaks the ground itself.
+CHR_005_ROLE,"Zamanı yavaşlatır, düşmanın önüne geçer.",Slows time and is always a moment ahead.
+QST_005_NAME,Sahibine ulaşmayan mektup,An Undelivered Letter
+QST_005_DESC,"Senden önceki kurye fazladan bir mektupla çıktı, dönmedi. Mezarlık Yolu'ndaki mezarların önüne bak.",The courier before you left with one letter too many and never came back. Search by the graves on Graveyard Road.
+QST_005_FOUND,"Mührü bozulmamış. Arkasında kurşun kalemle: ""Nermin'e. Yağmur için özür dilerim.""","The seal is unbroken. On the back, in pencil: ""For Nermin. Sorry about the rain."""
+QST_005_DONE,"Nermin mektubu iki kez okudu, koluna soktu ve kazan kaynayana kadar konuşmadı.","Nermin reads it twice, tucks it into a sleeve, and says nothing until the kettle boils."
+QST_006_NAME,Mezarcının lambası,The Gravedigger's Lamp
+QST_006_DESC,Yaşlı mezarcı son çukurunu kazmaya gitti. Rıfat geceleri mezarlıkta hâlâ onun ışığını görüyor. Lambayı getir.,The old gravedigger went to dig one last grave. At night Rifat still sees that light in the Crumbling Graveyard. Bring the lamp back.
+QST_006_FOUND,"Lamba hâlâ yanıyor. Kürek toprağa saplı, çukur boş. Işığa toplananlar başını kaldırıyor.","The lamp still burns. The spade stands in the earth, the grave is empty. Those who gathered at the light look up."
+QST_006_DONE,"Rıfat alevi söndürmedi. ""Kendi mezarını kazmış,"" dedi. ""Sonra vazgeçmiş. Al, sen taşı.""","Rifat does not blow it out. ""The grave was for the digger,"" he says. ""Then the digger changed their mind. You carry it."""
+QST_007_NAME,Taşlardaki adlar,Names on the Stones
+QST_007_DESC,Mezarlık Yolu'nda üç taşın adı silinmiş. Nermin her birine bir mum yakmanı istiyor.,Three stones on Graveyard Road have lost their names. Nermin asks you to light a candle at each.
+QST_007_FOUND_1,İlk mum. Taşta yalnız bir harf seçiliyor: N.,The first candle. Only one letter can still be read on the stone: N.
+QST_007_FOUND_2,İkinci mum. Buraya senden önce de biri çiçek bırakmış; daha kurumamış.,The second candle. Someone left flowers here before you. They have not dried yet.
+QST_007_FOUND_3,Üçüncü mum. Rüzgâr esiyor ama hiçbiri sönmüyor.,"The third candle. The wind is blowing, and none of them go out."
+QST_007_DONE,"""Ablalarım,"" dedi Nermin. ""Adlarını ben biliyorum, yeter.""","""My sisters,"" says Nermin. ""I know their names. That is enough."""
+QST_008_NAME,Artık çalma,Knock No More
+QST_008_DESC,"Toslayanlar geceleri mezarlığın kapısını dövüyor, Hüsnü uyuyamıyor. Çöken Mezarlık'ta 8 Toslayan öldür.",Rammers batter the graveyard gate all night and Husnu cannot sleep. Slay 8 Rammers in the Crumbling Graveyard.
+QST_008_DONE,"""Sessizlik,"" dedi Hüsnü. ""Meğer onlar kapıyı kırmaya değil, içeri kaçmaya çalışıyormuş.""","""Quiet at last,"" says Husnu. ""They were not trying to break in, you know. They were trying to hide."""

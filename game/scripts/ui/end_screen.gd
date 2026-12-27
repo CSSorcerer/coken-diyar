@@ -1,5 +1,5 @@
 extends Control
-## Ölünce çıkan ekran: oyunu durdurur, "Bir tur daha" ile yeniden başlatır.
+## Ölünce çıkan ekran: oyunu durdurur; düğme kasabada uyandırır.
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -33,4 +33,8 @@ func open() -> void:
 
 func _retry() -> void:
 	get_tree().paused = false
-	get_tree().reload_current_scene()
+	visible = false
+	for child in get_children():
+		child.queue_free()
+	# Bölge silinmez: kasabada uyanılır (core/fall.gd).
+	get_tree().call_group("olum", "revive")

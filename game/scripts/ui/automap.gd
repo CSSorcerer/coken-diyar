@@ -81,6 +81,8 @@ func _draw() -> void:
 			_mark(to_map.call(person["konum"]), Color(0.5, 1.0, 0.5))
 			draw_string(ThemeDB.fallback_font, to_map.call(person["konum"]) + Vector2(8, 5), tr(person["veri"]["id"] + "_NAME"), HORIZONTAL_ALIGNMENT_LEFT, -1, 14)
 	else:
+		for thing: Dictionary in main.get_node("Emanetler").things: # Aranan görev nesnesi.
+			_mark(to_map.call(thing["at"]), Color(1.0, 0.83, 0.42))
 		if main.town._has_waypoint() and seen.has(ground.tile_at(main.start_at)):
 			_mark(to_map.call(main.start_at), Color(0.35, 0.8, 1.0))
 		if main.exit_at != Vector3.INF and seen.has(ground.tile_at(main.exit_at)):

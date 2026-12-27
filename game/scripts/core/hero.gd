@@ -7,6 +7,7 @@ signal changed
 const Stats := preload("res://game/scripts/player/stats.gd")
 const ATTRIBUTES := ["guc", "ceviklik", "canlilik", "enerji"]
 
+var title := "" ## Oyuncunun verdiği ad.
 var level := 1
 var max_level := 15
 var xp := 0.0

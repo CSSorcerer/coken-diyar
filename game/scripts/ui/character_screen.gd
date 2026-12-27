@@ -58,7 +58,7 @@ func _build() -> void:
 	box.grow_vertical = Control.GROW_DIRECTION_BOTH
 	box.add_theme_constant_override("separation", 12)
 	_panel.add_child(box)
-	_label(box, "%s · %s %d · %d / %d" % [tr("CHR_001_NAME"), tr("UI_LEVEL"), hero.level, int(hero.xp), int(hero.required())], 30)
+	_label(box, "%s · %s %d · %d / %d" % [(hero.title + ", " if hero.title != "" else "") + tr(String(hero.base["id"]) + "_NAME"), tr("UI_LEVEL"), hero.level, int(hero.xp), int(hero.required())], 30)
 	_label(box, "%s: %d" % [tr("UI_POINTS"), hero.points], 26)
 	for attribute: String in Hero.ATTRIBUTES:
 		var row := HBoxContainer.new()

@@ -1,6 +1,6 @@
 {
  "id": "AFX_003",
- "ad": "Sağlam",
+ "ad": "Öküzün",
  "stat": "can",
  "min": 0.1,
  "max": 0.25,
@@ -17,5 +17,5 @@
   "yuzuk",
   "muska"
  ],
- "agirlik": 10
+ "siklik": 10
 }

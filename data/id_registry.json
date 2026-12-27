@@ -4,23 +4,23 @@
   "status": "active"
  },
  "AFX_002": {
-  "ad": "Çevik",
+  "ad": "Tavşanın",
   "status": "active"
  },
  "AFX_003": {
-  "ad": "Sağlam",
+  "ad": "Öküzün",
   "status": "active"
  },
  "AFX_004": {
-  "ad": "Aceleci",
+  "ad": "Telaşın",
   "status": "active"
  },
  "AFX_005": {
-  "ad": "Şanslı",
+  "ad": "Şansın",
   "status": "active"
  },
  "AFX_006": {
-  "ad": "Geniş",
+  "ad": "Uzağın",
   "status": "active"
  },
  "AFX_007": {
@@ -1112,6 +1112,22 @@
  },
  "QST_004": {
   "ad": "Mezar Bekçisi",
+  "status": "active"
+ },
+ "QST_005": {
+  "ad": "Sahibine ulaşmayan mektup",
+  "status": "active"
+ },
+ "QST_006": {
+  "ad": "Mezarcının lambası",
+  "status": "active"
+ },
+ "QST_007": {
+  "ad": "Taşlardaki adlar",
+  "status": "active"
+ },
+ "QST_008": {
+  "ad": "Artık çalma",
   "status": "active"
  },
  "ROM_001": {

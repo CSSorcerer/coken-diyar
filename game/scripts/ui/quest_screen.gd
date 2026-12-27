@@ -32,6 +32,8 @@ func act() -> void:
 	elif not quests.turn_in(offered, main.hero, main.inventory, main.loot):
 		_label(tr("UI_BAG_FULL"), Vector2(330, 620), 26)
 		return
+	if quests.status(offered) == "bitti" and tr(offered + "_DONE") != offered + "_DONE":
+		main.get_node("Emanetler").tell(tr(offered + "_DONE"))
 	close()
 
 func _build() -> void:
@@ -43,20 +45,26 @@ func _build() -> void:
 	_button(tr("UI_CLOSE"), Rect2(1040, 12, 200, 68), close)
 	var quests: RefCounted = main.quests
 	var y := 100.0
-	for id: String in quests.defs:
-		if id != offered and quests.status(id) == "yok":
-			continue
+	# Önce konuşulan ve süren görevler; bitenler yer kalırsa.
+	var order: Array = quests.defs.keys().filter(func(id: String) -> bool: return id == offered or quests.status(id) != "yok")
+	order.sort_custom(func(a: String, b: String) -> bool: return _rank(a) + a < _rank(b) + b)
+	for id: String in order.slice(0, 4):
 		var status: String = quests.status(id)
 		var head := "%s — %s" % [tr(id + "_NAME"), tr(STATUS[status])]
 		if status == "aktif":
 			head += " %d/%d" % [quests.progress(id), int(quests.defs[id]["sayi"])]
+		elif status == "hazir":
+			head += " (%s)" % tr(quests.receiver(id) + "_NAME")
 		_label(head, Vector2(40, y), 28)
 		_label("%s\n%s: %s" % [tr(id + "_DESC"), tr("UI_REWARD"), _reward(quests.defs[id]["odul"])], Vector2(40, y + 40), 22)
-		y += 140.0
+		y += 124.0
 	if y == 100.0:
 		_label(tr("UI_NO_QUESTS"), Vector2(40, y), 24)
 	if offered != "":
 		_button(tr("UI_ACCEPT" if quests.status(offered) == "yok" else "UI_TURN_IN"), Rect2(40, 600, 260, 84), act)
+
+func _rank(id: String) -> String:
+	return "0" if id == offered else ("2" if main.quests.status(id) == "bitti" else "1")
 
 func _reward(reward: Dictionary) -> String:
 	var out := PackedStringArray()
@@ -67,7 +75,11 @@ func _reward(reward: Dictionary) -> String:
 	if reward.has("nitelik_puani"):
 		out.append("%s +%d" % [tr("UI_STAT_POINTS"), int(reward["nitelik_puani"])])
 	if reward.has("esya"):
-		out.append(tr("UI_RARE_ITEM"))
+		out.append(tr("UI_RARE_ITEM" if reward["esya"] == "nadir" else "UI_MAGIC_ITEM"))
+	if reward.has("esya_kimlik"):
+		out.append(tr(reward["esya_kimlik"] + "_NAME"))
+	if reward.has("tas"):
+		out.append(tr("UI_SLOT_TAS"))
 	return ", ".join(out)
 
 func _button(text: String, rect: Rect2, action: Callable) -> void:

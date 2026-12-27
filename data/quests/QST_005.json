@@ -1,0 +1,22 @@
+{
+ "id": "QST_005",
+ "ad": "Sahibine ulaşmayan mektup",
+ "veren": "NPC_001",
+ "teslim": "NPC_002",
+ "hedef": "bul",
+ "sayi": 1,
+ "bolge": "MAP_009",
+ "nesne": {
+  "yer": "mezar",
+  "parca": [
+   "MDL_035",
+   "tomar"
+  ],
+  "olcek": 1.5,
+  "renk": "ffd9a0"
+ },
+ "odul": {
+  "altin": 120,
+  "esya": "buyulu"
+ }
+}

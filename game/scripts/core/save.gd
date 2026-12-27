@@ -1,8 +1,12 @@
 extends RefCounted
-## Kahraman kaydı (GDD 11): geçici dosya -> yedek -> ad değiştirme. Bozuksa yedek açılır.
+## Kahramanın kayda dönüşmesi ve geri kurulması (GDD 11). Dosya ve kahraman listesi roster.gd'dedir.
 
-const VERSION := 1
+const Roster := preload("res://game/scripts/core/roster.gd")
+const VERSION := Roster.Migrations.VERSION
 const PATH := "user://save.json"
+
+static var hold := false ## Kahraman seçilmeden (ilk açılış) kendiliğinden kayıt yapılmaz.
+static var _clock := 0.0
 
 static func snapshot(hero: RefCounted, inventory: RefCounted, book: RefCounted, game_version: String, stash: RefCounted = null, quests: Dictionary = {}) -> Dictionary:
 	return {"save_version": VERSION, "game_version": game_version, "kahraman": {
@@ -18,6 +22,7 @@ static func snapshot(hero: RefCounted, inventory: RefCounted, book: RefCounted, 
 ## Kaydı yeni kurulmuş nesnelere uygular. Bilinmeyen kimlik atlanır.
 static func apply(data: Dictionary, hero: RefCounted, inventory: RefCounted, book: RefCounted, stash: RefCounted = null) -> void:
 	var k: Dictionary = data["kahraman"]
+	hero.title = k.get("ad", "")
 	hero.level = int(k["seviye"])
 	hero.xp = float(k["tecrube"])
 	hero.skill_points = int(k["yetenek_puani"])
@@ -68,35 +73,52 @@ static func _known(item: Dictionary, inventory: RefCounted) -> bool:
 		push_warning("Kayıtta bilinmeyen eşya: %s" % str(item))
 		return false
 	item["ekler"] = (item["ekler"] as Array).filter(func(e: Array) -> bool: return inventory.affixes.has(e[0]))
+	if item.has("yuvalar"):
+		item["yuvalar"] = (item["yuvalar"] as Array).map(func(id: String) -> String: return id if inventory.items.has(id) else "")
+	if item.has("seviye"):
+		item["seviye"] = int(item["seviye"])
 	return true
 
+## Seçili kahramanı dosyadaki yerine yazar; kahraman yoksa açar. Sandık bütün kahramanların ortak malıdır.
 static func write(data: Dictionary, path := PATH) -> bool:
-	var temp := path + ".tmp"
-	var file := FileAccess.open(temp, FileAccess.WRITE)
-	if file == null:
+	if hold:
 		return false
-	file.store_string(JSON.stringify(data))
-	file.close()
-	if FileAccess.file_exists(path) and not read_file(path).is_empty():
-		DirAccess.rename_absolute(path, path + ".bak")
-	return DirAccess.rename_absolute(temp, path) == OK
+	var all := Roster.open(path)
+	var hero := Roster.current(all)
+	if hero.is_empty():
+		Roster.create("Courier", data["kahraman"]["sinif"], path)
+		hero = Roster.current(all)
+	hero.erase("yeni")
+	hero.merge(data["kahraman"], true)
+	all["sandik"] = hero.get("sandik", [])
+	hero.erase("sandik")
+	var now := Time.get_unix_time_from_system()
+	var gap: float = now - _clock
+	hero["oynama_sn"] = float(hero.get("oynama_sn", 0.0)) + (gap if gap > 0.0 and gap < 30.0 else 0.0)
+	hero["son"] = now
+	_clock = now
+	all["save_version"] = VERSION
+	all["game_version"] = data.get("game_version", "")
+	return Roster.store(all, path)
 
-## Kahramanı siler (yeni kahraman).
+## Bütün kahramanları siler.
 static func erase(path := PATH) -> void:
-	for suffix: String in ["", ".bak", ".tmp"]:
-		if FileAccess.file_exists(path + suffix):
-			DirAccess.remove_absolute(path + suffix)
+	Roster.erase(path)
 
-## Geçerli kayıt yoksa {}.
+## Seçili kahramanın kaydı: {"kahraman": ...}; hiç oynanmamışsa ya da yoksa {}.
 static func read(path := PATH) -> Dictionary:
-	var data := read_file(path)
-	return data if not data.is_empty() else read_file(path + ".bak")
+	var all := Roster.read(path)
+	var hero := Roster.current(all)
+	if hero.is_empty() or hero.has("yeni"):
+		return {}
+	var copy := hero.duplicate(true)
+	copy["sandik"] = (all["sandik"] as Array).duplicate(true)
+	return {"save_version": VERSION, "game_version": all["game_version"], "kahraman": copy}
 
-static func read_file(path: String) -> Dictionary:
-	if not FileAccess.file_exists(path):
-		return {}
-	var json := JSON.new()
-	if json.parse(FileAccess.get_file_as_string(path)) != OK or not (json.data is Dictionary):
-		return {}
-	var data: Dictionary = json.data
-	return data if data.has("kahraman") else {}
+## Seçili kahramanın sınıfı; verisi henüz olmayan sınıf Kurye olarak açılır.
+static func active_class(path := PATH) -> String:
+	var id: String = Roster.current(Roster.open(path)).get("sinif", "CHR_001")
+	return id if FileAccess.file_exists("res://data/characters/%s.json" % id) else "CHR_001"
+
+static func active_name(path := PATH) -> String:
+	return Roster.current(Roster.open(path)).get("ad", "")

@@ -6,6 +6,7 @@ const MAX_NUMBERS := 40
 
 var camera: Camera3D
 var numbers: Array[Dictionary] = []
+var next := {} ## Sıradaki sayının rengi ve boyu (kritik, öğe); bir kez kullanılır.
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -14,7 +15,8 @@ func _ready() -> void:
 func add(at: Vector3, amount: float) -> void:
 	if numbers.size() >= MAX_NUMBERS:
 		numbers.pop_front()
-	numbers.append({"pos": at + Vector3(0, 1.1, 0), "text": str(roundi(amount)), "left": LIFE})
+	numbers.append({"pos": at + Vector3(0, 1.1, 0), "text": str(roundi(amount)), "left": LIFE, "renk": next.get("renk", Color(1.0, 0.9, 0.6)), "boy": next.get("boy", 24)})
+	next = {}
 
 func _process(delta: float) -> void:
 	for n in numbers:
@@ -32,5 +34,5 @@ func _draw() -> void:
 			continue
 		var at := camera.unproject_position(n["pos"])
 		var alpha := minf(float(n["left"]) / LIFE * 2.0, 1.0)
-		draw_string_outline(font, at, n["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, 24, 6, Color(0, 0, 0, alpha))
-		draw_string(font, at, n["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color(1.0, 0.9, 0.6, alpha))
+		draw_string_outline(font, at, n["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, n["boy"], 6, Color(0, 0, 0, alpha))
+		draw_string(font, at, n["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, n["boy"], Color(n["renk"], alpha))

@@ -11,6 +11,7 @@ var inventory: RefCounted
 var stash: RefCounted
 var prices := {}
 var stock: Array[Dictionary] = []
+var bench: Control ## Tezgâh ekranı (bench_screen.gd).
 var mode := "" ## "satici" / "sandik"
 var _panel: Control
 var _tip := ItemTip.new()
@@ -66,6 +67,10 @@ func _build_shop() -> void:
 		b.disabled = inventory.gold < Trade.buy_price(item, prices)
 		_hook(b, item, "")
 		y += 82.0
+	if bench:
+		_button("%s · %s" % [tr("UI_BENCH"), tr("UI_GAMBLE")], Rect2(560, 450, 460, 72), func() -> void:
+			close()
+			bench.open())
 	_label(tr("UI_SELL_HINT"), Vector2(560, 100), 22)
 	_grid(inventory, Vector2(560, 140), _sell)
 	_label("%s: %d/%d · %s: %d · %s: %d" % [tr("UI_POTION_HP"), inventory.potions("can"), inventory.belt_size, tr("UI_SCROLL_ID"), inventory.scrolls, tr("UI_SCROLL_TP"), inventory.portals], Vector2(560, 400), 18)

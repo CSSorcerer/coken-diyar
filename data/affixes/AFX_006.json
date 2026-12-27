@@ -1,6 +1,6 @@
 {
  "id": "AFX_006",
- "ad": "Geniş",
+ "ad": "Uzağın",
  "stat": "alan",
  "min": 0.08,
  "max": 0.2,
@@ -12,5 +12,5 @@
   "muska",
   "baslik"
  ],
- "agirlik": 10
+ "siklik": 10
 }

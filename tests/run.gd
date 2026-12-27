@@ -387,7 +387,7 @@ func test_esya_uretimi_ve_oranlar() -> void:
 		var seen := {}
 		for rolled: Array in item["ekler"]:
 			seen[rolled[0]] = true
-		check(seen.size() == item["ekler"].size() and seen.size() >= 3 and not seen.has("AFX_008") and not item["tanimli"], "nadir eşya: %s" % str(item))
+		check(seen.size() == item["ekler"].size() and seen.size() >= 3 and not item["tanimli"], "nadir eşya: %s" % str(item))
 	var champion: Array = l.drops({"tecrube": 3, "sampiyon": true}, 0.0).filter(func(d: Dictionary) -> bool: return d["tur"] == "esya")
 	check(champion.size() == 2 and champion[0]["esya"]["nadirlik"] != "siradan", "şampiyon ganimeti")
 

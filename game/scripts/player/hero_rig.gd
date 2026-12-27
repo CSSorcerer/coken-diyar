@@ -2,16 +2,19 @@ extends Node3D
 ## Kurye modeli ve iskelet animasyonları: idle, run, attack, run_attack, cast, hit, die (klipler Blender'dan gelir).
 
 const Models := preload("res://game/scripts/map/models.gd")
+const Save := preload("res://game/scripts/core/save.gd")
 const LOOPS := ["idle", "run", "attack", "run_attack"]
 const BLEND := 0.12
 
-@export var model_id := "MDL_025"
+@export var model_id := "" ## Boşsa seçili kahramanın modeli.
 
 var anim: AnimationPlayer
 var _last := Vector3.ZERO
 var _hold := 0.0 ## Tek seferlik animasyon sürerken başkasına geçilmez.
 
 func _ready() -> void:
+	if model_id == "":
+		model_id = Db.get_data(Save.active_class())["model"]
 	var model := Models.instance(model_id)
 	add_child(model)
 	anim = model.find_children("*", "AnimationPlayer", true, false)[0]
@@ -36,6 +39,13 @@ func die() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_once("die")
 	_hold = INF
+
+## Kasabada uyanınca ayağa kalkar.
+func revive() -> void:
+	process_mode = Node.PROCESS_MODE_INHERIT
+	_hold = 0.0
+	anim.stop()
+	anim.play("idle")
 
 func _process(delta: float) -> void:
 	_hold -= delta

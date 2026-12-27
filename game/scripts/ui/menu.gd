@@ -3,6 +3,7 @@ extends Control
 
 const Settings := preload("res://game/scripts/core/settings.gd")
 const KeysScreen := preload("res://game/scripts/ui/keys_screen.gd")
+const HeroSelect := preload("res://game/scripts/ui/hero_select.gd")
 const Save := preload("res://game/scripts/core/save.gd")
 
 static var skip := false ## Oyun bir kez açıldıysa (ölüm, yeni kahraman) menü çıkmaz.
@@ -10,9 +11,9 @@ static var skip := false ## Oyun bir kez açıldıysa (ölüm, yeni kahraman) me
 var open_button: Button
 var _panel: Control
 var _title := false ## Açılış menüsü mü, duraklatma mı.
-var _sure := false
 var _row := 0
 var _keys := KeysScreen.new()
+var _heroes := HeroSelect.new()
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -20,6 +21,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	open_button = _button(self, tr("UI_MENU"), Rect2(24, 192, 260, 72), open.bind(false))
 	get_parent().add_child.call_deferred(_keys)
+	get_parent().add_child.call_deferred(_heroes)
 	if not skip and DisplayServer.get_name() != "headless":
 		open(true)
 	skip = true
@@ -61,7 +63,6 @@ func open(title: bool) -> void:
 	if _panel or get_tree().paused:
 		return
 	_title = title
-	_sure = false
 	get_tree().paused = true
 	_build()
 
@@ -83,9 +84,10 @@ func _build() -> void:
 	name_label.add_theme_color_override("font_color", Color("ffd36b"))
 	_label(tr("UI_TAGLINE"), Vector2(94, 200), 24)
 	var saved := not Save.read().is_empty()
-	_button(_panel, tr("UI_CONTINUE" if saved or not _title else "UI_PLAY"), Rect2(90, 280, 380, 100), close)
-	if _title and saved:
-		_button(_panel, tr("UI_NEW_HERO_SURE" if _sure else "UI_NEW_HERO"), Rect2(90, 400, 380, 84), _new_hero)
+	Save.hold = _title and not saved # Kahraman seçilmeden kayıt açılmasın.
+	_button(_panel, tr("UI_CONTINUE" if saved or not _title else "UI_PLAY"), Rect2(90, 280, 380, 100), close if saved or not _title else _open_heroes)
+	if saved:
+		_button(_panel, tr("UI_HEROES"), Rect2(90, 400, 380, 84), _open_heroes)
 	_label(FileAccess.get_file_as_string("res://version.txt").strip_edges(), Vector2(94, 650), 18)
 	_label(tr("UI_SETTINGS"), Vector2(720, 110), 34)
 	_row = 0
@@ -140,15 +142,13 @@ func _switch_language() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 
-## İkinci dokunuşta kahramanı siler.
-func _new_hero() -> void:
-	if not _sure:
-		_sure = true
-		_rebuild()
-		return
-	Save.erase()
-	get_tree().paused = false
-	get_tree().reload_current_scene()
+func _open_heroes() -> void:
+	close()
+	_heroes.on_close = open.bind(_title)
+	_heroes.on_lost = func() -> void:
+		skip = false
+		get_tree().reload_current_scene()
+	_heroes.open()
 
 func _button(parent: Control, text: String, rect: Rect2, action: Callable) -> Button:
 	var b := Button.new()

@@ -75,6 +75,7 @@ func _build() -> void:
 		_label(tr("UI_BAG_HINT"), Vector2(BAG_AT.x, 70), 15, Color(1, 1, 1, 0.55))
 	_label("%s: %d   %s: %d" % [tr("UI_GOLD"), inventory.gold, tr("UI_SCROLLS"), inventory.scrolls], Vector2(BAG_AT.x, 32), 24)
 	_button(_panel, tr("UI_CLOSE"), Rect2(1040, 12, 200, 68), toggle)
+	_button(_panel, tr("UI_SORT"), Rect2(880, 12, 150, 68), _act.bind("topla"))
 	for i in Inventory.SLOTS.size():
 		var slot: String = Inventory.SLOTS[i]
 		var rect := Rect2(32 + (i % 2) * 232, 40 + (i / 2) * 100, 224, 92)
@@ -177,21 +178,24 @@ func _build_detail() -> void:
 		return
 	var at := Vector2(BAG_AT.x, 384)
 	_label(ItemText.title(item), at, 28, ItemText.color(item))
-	_label(ItemText.lines(item, inventory), at + Vector2(0, 40), 20)
+	_label(ItemText.lines(item, inventory), at + Vector2(0, 40), 16)
 	if _selected.has("yuva"):
 		_button(_panel, tr("UI_UNEQUIP"), Rect2(at.x, 624, 210, 72), _act.bind("cikar"))
 		return
 	var worn: Dictionary = inventory.equipped.get(inventory.slot_for(item), {})
 	if not worn.is_empty():
 		_label("%s: %s" % [tr("UI_EQUIPPED"), ItemText.title(worn)], at + Vector2(360, 0), 22, ItemText.color(worn))
-		_label(ItemText.lines(worn, inventory), at + Vector2(360, 40), 20)
+		_label(ItemText.lines(worn, inventory), at + Vector2(360, 40), 16)
 	var first := "kusan" if item["tanimli"] else "tanimla"
 	var b := _button(_panel, tr("UI_EQUIP") if item["tanimli"] else tr("UI_IDENTIFY"), Rect2(at.x, 624, 210, 72), _act.bind(first))
-	b.disabled = not item["tanimli"] and inventory.scrolls <= 0
+	b.disabled = inventory.scrolls <= 0 if not item["tanimli"] else not inventory.usable(item) or not inventory.items[item["item"]].has("temel")
 	_button(_panel, tr("UI_DROP"), Rect2(at.x + 230, 624, 210, 72), _act.bind("at"))
 
 func _act(what: String) -> void:
 	match what:
+		"topla":
+			_selected = {}
+			inventory.sort()
 		"cikar":
 			inventory.unequip(_selected["yuva"])
 			_selected = {}

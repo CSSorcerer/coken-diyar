@@ -8,6 +8,8 @@ const PATH := "res://data/carpisma.json"
 const CELL := 1.0 ## Arama ızgarası (m).
 const SUB := 5 ## Bir karo, kenar başına bu kadar noktayla sınanır.
 const LOOK := 3.5 ## Yürürken bu kadar ilerideki süsün yanından dolaşılır.
+const FINE := 0.35 ## Dolaşma ızgarası.
+const MARGIN := 2.4
 
 static var _table := {}
 
@@ -80,7 +82,7 @@ func _open(at: Vector3) -> bool:
 # --- Çarpma ---
 
 ## Adımdan sonraki yer: dairenin içine giren dışarı itilir ve yanından kayar. Boşluğa ya da sütuna asla itmez.
-func slide(at: Vector3, move: Vector3, _width := 0.3) -> Vector3:
+func slide(at: Vector3, move: Vector3) -> Vector3:
 	var out := at
 	for circle: Dictionary in _around(at.x, at.z):
 		if circle["prop"].has("kirik"):
@@ -108,6 +110,11 @@ func slide(at: Vector3, move: Vector3, _width := 0.3) -> Vector3:
 			out += _flat(away)
 	return out
 
+## Canavar yol bulmaz: iki taşın arasına sıkışırsa ağır ağır üstünden aşar, arkasında takılı kalmaz.
+func climb(before: Vector3, after: Vector3) -> Vector3:
+	var out := slide(after, after - before)
+	return out if out.distance_to(before) > after.distance_to(before) * 0.3 else before.lerp(after, 0.5)
+
 func _flat(v: Vector2) -> Vector3:
 	return Vector3(v.x, 0, v.y)
 
@@ -128,38 +135,44 @@ func rest(goal: Vector3, from: Vector3) -> Vector3:
 			return spot
 	return goal
 
-## `from`dan `to`ya giderken önüne çıkan ilk süsün yanındaki nokta; yol açıksa `to`.
+## `from`dan `to`ya giderken önüne süs çıkıyorsa onun çevresinden dolaşan ilk durak; yol açıksa `to`.
 func around(from: Vector3, to: Vector3) -> Vector3:
-	var way := Vector2(to.x - from.x, to.z - from.z)
-	var length := way.length()
-	if length < 0.05:
+	var way := Vector3(to.x - from.x, 0, to.z - from.z)
+	var ahead := from + way.limit_length(LOOK)
+	if way.length() < 0.05 or free_line(from, ahead):
 		return to
-	way /= length
-	var side := Vector2(-way.y, way.x)
-	var first := {}
-	var first_at := minf(length, LOOK)
-	var seen: Array = []
-	for n in range(0, ceili(first_at / (CELL * 0.5)) + 1):
-		var x := from.x + way.x * n * CELL * 0.5
-		var z := from.z + way.y * n * CELL * 0.5
-		for circle: Dictionary in _around(x, z):
-			if circle["prop"].has("kirik") or seen.has(circle["x"] + circle["z"] * 1000.0):
-				continue
-			seen.append(circle["x"] + circle["z"] * 1000.0)
-			var to_circle := Vector2(circle["x"] - from.x, circle["z"] - from.z)
-			var ahead := to_circle.dot(way)
-			if ahead > 0.0 and ahead < first_at and absf(to_circle.dot(side)) < circle["r"] + body - 0.01:
-				first = circle
-				first_at = ahead
-	if first.is_empty():
-		return to
-	var center := Vector3(first["x"], 0, first["z"])
-	var lean := signf((Vector2(from.x - first["x"], from.z - first["z"])).dot(side))
-	for turn: float in ([lean, -lean] if lean != 0.0 else [1.0, -1.0]):
-		var spot: Vector3 = center + _flat(side * turn) * (first["r"] + body + 0.12)
-		if _open(spot) and hit(spot, -0.04).is_empty():
-			return spot
+	# Yakın çevrede ince ızgara: yalnız önü kapalıyken kurulur.
+	var star := AStarGrid2D.new()
+	var low := Vector2i(floori((minf(from.x, ahead.x) - MARGIN) / FINE), floori((minf(from.z, ahead.z) - MARGIN) / FINE))
+	var high := Vector2i(ceili((maxf(from.x, ahead.x) + MARGIN) / FINE), ceili((maxf(from.z, ahead.z) + MARGIN) / FINE))
+	star.region = Rect2i(low, high - low + Vector2i.ONE)
+	star.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	star.update()
+	for y in range(low.y, high.y + 1):
+		for x in range(low.x, high.x + 1):
+			var at := Vector3(x * FINE, 0, y * FINE)
+			if not _roomy(at) or not hit(at, -0.02).is_empty():
+				star.set_point_solid(Vector2i(x, y))
+	var start := Vector2i(roundi(from.x / FINE), roundi(from.z / FINE))
+	star.set_point_solid(start, false)
+	var steps := star.get_id_path(start, Vector2i(roundi(ahead.x / FINE), roundi(ahead.z / FINE)), true)
+	for n in range(steps.size() - 1, 0, -1):
+		var at := Vector3(steps[n].x * FINE, 0, steps[n].y * FINE)
+		if n == 1 or free_line(from, at):
+			return at
 	return to
+
+## Gövde genişliğinde boşluk ve sütundan uzak mı?
+func _roomy(at: Vector3) -> bool:
+	return _open(at + Vector3(0.2, 0, 0.2)) and _open(at + Vector3(-0.2, 0, 0.2)) and _open(at + Vector3(0.2, 0, -0.2)) and _open(at + Vector3(-0.2, 0, -0.2))
+
+func free_line(from: Vector3, to: Vector3) -> bool:
+	var steps := maxi(ceili(from.distance_to(to) / 0.2), 1)
+	for n in range(1, steps + 1):
+		var at := from.lerp(to, float(n) / steps)
+		if not _open(at) or not hit(at, -0.05).is_empty():
+			return false
+	return true
 
 # --- Kapanan yolu açma ---
 

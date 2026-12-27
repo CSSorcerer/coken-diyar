@@ -1,6 +1,6 @@
 {
  "id": "AFX_005",
- "ad": "Şanslı",
+ "ad": "Şansın",
  "stat": "sans",
  "min": 0.05,
  "max": 0.15,
@@ -14,5 +14,5 @@
   "yuzuk",
   "muska"
  ],
- "agirlik": 10
+ "siklik": 10
 }

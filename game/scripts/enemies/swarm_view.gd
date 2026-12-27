@@ -2,16 +2,16 @@ extends Node3D
 ## Sürüyü çizer (MultiMesh) ve her karede yöneticiyi ilerletir.
 
 const Swarm := preload("res://game/scripts/enemies/swarm.gd")
-const COLORS := {"ENM_001": Color(0.13, 0.1, 0.19), "ENM_002": Color(0.1, 0.2, 0.22), "ENM_003": Color(0.24, 0.09, 0.12)}
-
-const CHAMPION_COLOR := Color(0.55, 0.4, 0.08)
+const Models := preload("res://game/scripts/map/models.gd")
+## Köşe rengiyle çarpılır: 1'den büyük değer parlatır.
+const CHAMPION_TINT := Color(7.0, 4.5, 1.0)
+const FLASH_TINT := Color(14.0, 14.0, 14.0)
 
 var swarm := Swarm.new()
 var room: Node
 var player: Node3D
 var hurt_invuln := 0.0
-var _bodies: MultiMesh
-var _eyes: MultiMesh
+var _layers := {} ## Canavar kimliği -> MultiMesh.
 
 func setup(defs: Dictionary, denge: Dictionary, tiles: Node, target: Node3D) -> void:
 	swarm.defs = defs
@@ -23,8 +23,8 @@ func setup(defs: Dictionary, denge: Dictionary, tiles: Node, target: Node3D) -> 
 	hurt_invuln = denge["dokunulmazlik_sn"]
 	room = tiles
 	player = target
-	_bodies = _layer(_body_mesh(), true)
-	_eyes = _layer(_eye_mesh(), false)
+	for id: String in defs:
+		_layers[id] = _layer(Models.mesh(defs[id]["model"]))
 
 func _process(delta: float) -> void:
 	if player == null:
@@ -35,56 +35,39 @@ func _process(delta: float) -> void:
 	_draw_swarm()
 
 func _draw_swarm() -> void:
-	_bodies.visible_instance_count = swarm.count()
-	_eyes.visible_instance_count = swarm.count()
+	var used := {}
+	for id: String in _layers:
+		used[id] = 0
 	for i in swarm.count():
 		var p := swarm.pos[i]
 		var to := player.position - p
-		var basis := Basis(Vector3.UP, atan2(to.x, to.z))
-		# Yürürken hafif zıplama.
-		var bob := absf(sin(room.elapsed * 9.0 + p.x + p.z)) * 0.12 if swarm.falling[i] <= 0.0 else 0.0
-		var size := 1.4 if swarm.champion[i] else 1.0
-		var t := Transform3D(basis.scaled(Vector3.ONE * size), p + Vector3(0, 0.4 * size + bob, 0))
-		_bodies.set_instance_transform(i, t)
-		_eyes.set_instance_transform(i, t)
-		var color: Color = COLORS.get(swarm.kind[i], Color(0.15, 0.12, 0.2))
-		if swarm.champion[i]:
-			color = CHAMPION_COLOR
-		_bodies.set_instance_color(i, Color.WHITE if swarm.flash[i] > 0.0 else color)
+		# Yürürken hafif zıplama ve ezilme.
+		var bob := absf(sin(room.elapsed * 9.0 + p.x + p.z)) if swarm.falling[i] <= 0.0 else 0.0
+		var size := 1.7 if swarm.champion[i] else 1.25
+		var basis := Basis(Vector3.UP, atan2(to.x, to.z)) * Basis.from_scale(Vector3(1.06 - bob * 0.1, 0.92 + bob * 0.14, 1.06 - bob * 0.1) * size)
+		var id := swarm.kind[i]
+		var mm: MultiMesh = _layers[id]
+		var n: int = used[id]
+		used[id] = n + 1
+		mm.set_instance_transform(n, Transform3D(basis, p + Vector3(0, bob * 0.12, 0)))
+		var tint := CHAMPION_TINT if swarm.champion[i] else Color.WHITE
+		mm.set_instance_color(n, FLASH_TINT if swarm.flash[i] > 0.0 else tint)
+	for id: String in _layers:
+		(_layers[id] as MultiMesh).visible_instance_count = used[id]
 
-func _layer(mesh: Mesh, colored: bool) -> MultiMesh:
+func _layer(mesh: Mesh) -> MultiMesh:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.use_colors = colored
+	mm.use_colors = true
 	mm.mesh = mesh
+	# Koyu gövde koyu zeminde seçilsin.
+	var body := mesh.surface_get_material(0) as StandardMaterial3D
+	body.rim_enabled = true
+	body.rim = 1.0
+	body.rim_tint = 0.3
 	mm.instance_count = swarm.limit
 	mm.visible_instance_count = 0
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = mm
 	add_child(node)
 	return mm
-
-func _body_mesh() -> Mesh:
-	var mesh := SphereMesh.new()
-	mesh.radius = 0.45
-	mesh.height = 0.75
-	mesh.radial_segments = 10
-	mesh.rings = 5
-	var mat := StandardMaterial3D.new()
-	mat.vertex_color_use_as_albedo = true
-	mat.rim_enabled = true
-	mesh.material = mat
-	return mesh
-
-func _eye_mesh() -> Mesh:
-	var eye := BoxMesh.new()
-	eye.size = Vector3(0.13, 0.13, 0.06)
-	var tool := SurfaceTool.new()
-	for x: float in [-0.15, 0.15]:
-		tool.append_from(eye, 0, Transform3D(Basis.IDENTITY, Vector3(x, 0.08, 0.42)))
-	var mesh := tool.commit()
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.albedo_color = Color(0.45, 1.0, 0.4)
-	mesh.surface_set_material(0, mat)
-	return mesh

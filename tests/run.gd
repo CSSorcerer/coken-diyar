@@ -545,7 +545,7 @@ func test_gorev() -> void:
 
 func test_modeller_yuklenir() -> void:
 	var models: GDScript = load("res://game/scripts/map/models.gd")
-	for n in range(6, 12):
+	for n: int in [2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]:
 		var mesh: Mesh = models.mesh("MDL_%03d" % n)
 		var mat: StandardMaterial3D = mesh.surface_get_material(0)
 		check(mesh.get_surface_count() >= 1 and mat.vertex_color_use_as_albedo, "köşe rengi yok: MDL_%03d" % n)

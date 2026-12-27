@@ -4,6 +4,7 @@ extends Node3D
 signal picked(kind: String)
 signal full
 
+const Models := preload("res://game/scripts/map/models.gd")
 const ItemText := preload("res://game/scripts/items/item_text.gd")
 const REACH := 4.0 ## Dokunarak alma mesafesi.
 const TAP_PIXELS := 70.0
@@ -19,39 +20,38 @@ func drop(entry: Dictionary, at: Vector3) -> void:
 	var node := Node3D.new()
 	node.position = at + spread
 	add_child(node)
-	var mesh := MeshInstance3D.new()
-	var box := BoxMesh.new()
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var tint := Color.WHITE
+	var model := "MDL_016"
 	match entry["tur"]:
-		"altin":
-			box.size = Vector3(0.3, 0.12, 0.3)
-			mat.albedo_color = Color(1.0, 0.82, 0.25)
 		"iksir":
-			box.size = Vector3(0.22, 0.38, 0.22)
-			mat.albedo_color = Color(0.85, 0.2, 0.25) if entry["cins"] == "can" else Color(0.25, 0.4, 0.95)
+			model = "MDL_017"
+			tint = Color(0.85, 0.15, 0.2) if entry["cins"] == "can" else Color(0.2, 0.35, 0.95)
 		"donus":
-			box.size = Vector3(0.45, 0.16, 0.16)
-			mat.albedo_color = Color(0.45, 0.8, 1.0)
+			model = "MDL_018"
+			tint = Color(0.45, 0.8, 1.0)
 		"tomar":
-			box.size = Vector3(0.45, 0.16, 0.16)
-			mat.albedo_color = Color(0.85, 0.75, 0.55)
-		_:
-			box.size = Vector3(0.45, 0.25, 0.45)
-			mat.albedo_color = ItemText.color(entry["esya"])
+			model = "MDL_018"
+			tint = Color(0.85, 0.75, 0.55)
+		"esya":
+			model = "MDL_019"
+			tint = ItemText.color(entry["esya"])
 			var label := Label3D.new()
 			label.text = ItemText.title(entry["esya"])
-			label.modulate = mat.albedo_color
+			label.modulate = tint
 			label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 			label.no_depth_test = true
 			label.font_size = 56
 			label.outline_size = 16
 			label.pixel_size = 0.006
-			label.position.y = 0.9
+			label.position.y = 0.95
 			node.add_child(label)
-	box.material = mat
-	mesh.mesh = box
-	mesh.position.y = 0.2
+	var mesh := MeshInstance3D.new()
+	mesh.mesh = Models.mesh(model)
+	mesh.scale = Vector3.ONE * 1.4 # Telefonda seçilsin.
+	if tint != Color.WHITE:
+		var mat: StandardMaterial3D = mesh.mesh.surface_get_material(0).duplicate()
+		mat.albedo_color = tint
+		mesh.material_override = mat
 	node.add_child(mesh)
 	drops.append({"veri": entry, "node": node})
 

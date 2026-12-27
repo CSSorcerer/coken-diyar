@@ -4,7 +4,7 @@ extends Node3D
 signal sprung ## Diken çıktı, alev parladı ya da çan vurdu.
 
 const Models := preload("res://game/scripts/map/models.gd")
-const MODELS := {"TRP_001": "MDL_021", "TRP_002": "MDL_022", "TRP_003": "MDL_023"}
+const PARTS := {"TRP_001": ["plaka", "diken"], "TRP_002": ["catlak", "alev"], "TRP_003": ["can_direk", "can"]} ## MDL_036; ikincisi oynar.
 const ACTIVE_RANGE := 16.0
 const HALF := 0.95 ## Tuzak karosunun yarısı.
 const INVULN := 0.6
@@ -37,11 +37,11 @@ func build(rows: Array, types: Array, seed_value: int) -> void:
 			add(id, tile, turned, rng.randf_range(0.0, 3.0))
 
 func add(id: String, tile: int, turned: bool, offset: float) -> void:
-	var node := Models.instance(MODELS[id])
+	var node := Models.build("MDL_036", PARTS[id])
 	node.position = room.tile_center(tile)
 	node.rotation.y = PI / 2 if turned else 0.0
 	add_child(node)
-	var part: Node3D = node.find_child({"TRP_001": "diken", "TRP_002": "alev", "TRP_003": "can"}[id], true, false)
+	var part: Node3D = node.get_child(1)
 	list.append({"id": id, "tile": tile, "node": node, "part": part, "time": offset, "phase": "", "wait": 0.0})
 	_show(list[-1], 0.0)
 

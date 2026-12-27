@@ -7,6 +7,8 @@ signal precious ## Benzersiz ya da set eşya düştü.
 
 const Models := preload("res://game/scripts/map/models.gd")
 const ItemText := preload("res://game/scripts/items/item_text.gd")
+const Glow := preload("res://game/scripts/fx/glow.gd")
+const PARTS := {"altin": "altin", "donus": "tomar_donus", "tomar": "tomar", "esya": "cikin"} ## MDL_035 parçaları.
 const REACH := 4.0 ## Dokunarak alma mesafesi.
 const TAP_PIXELS := 70.0
 
@@ -21,21 +23,15 @@ func drop(entry: Dictionary, at: Vector3) -> void:
 	var node := Node3D.new()
 	node.position = at + spread
 	add_child(node)
-	var tint := Color.WHITE
-	var model := "MDL_016"
+	var part: String = PARTS.get(entry["tur"], "iksir")
 	match entry["tur"]:
 		"iksir":
-			model = "MDL_017"
-			tint = Color(0.85, 0.15, 0.2) if entry["cins"] == "can" else Color(0.2, 0.35, 0.95)
-		"donus":
-			model = "MDL_018"
-			tint = Color(0.45, 0.8, 1.0)
-		"tomar":
-			model = "MDL_018"
-			tint = Color(0.85, 0.75, 0.55)
+			if entry["cins"] == "mana":
+				part = "iksir_mana"
 		"esya":
-			model = "MDL_019"
-			tint = ItemText.color(entry["esya"])
+			var tint := ItemText.color(entry["esya"])
+			# Çıkının altına nadirlik rengi vurur.
+			node.add_child(Glow.disc(Color(tint, 0.30 if entry["esya"]["nadirlik"] == "siradan" else 0.75), 1.9))
 			var label := Label3D.new()
 			label.text = ItemText.title(entry["esya"])
 			label.modulate = tint
@@ -49,14 +45,10 @@ func drop(entry: Dictionary, at: Vector3) -> void:
 			if entry["esya"]["nadirlik"] in ["benzersiz", "set"]:
 				node.add_child(_beam(tint))
 				precious.emit()
-	var mesh := MeshInstance3D.new()
-	mesh.mesh = Models.mesh(model)
-	mesh.scale = Vector3.ONE * 1.4 # Telefonda seçilsin.
-	if tint != Color.WHITE:
-		var mat: StandardMaterial3D = mesh.mesh.surface_get_material(0).duplicate()
-		mat.albedo_color = tint
-		mesh.material_override = mat
-	node.add_child(mesh)
+	var piece := Models.build("MDL_035", [part])
+	piece.scale = Vector3.ONE * 1.4 # Telefonda seçilsin.
+	piece.rotation.y = randf() * TAU
+	node.add_child(piece)
 	drops.append({"veri": entry, "node": node})
 
 ## Uzaktan görünen ışık sütunu.

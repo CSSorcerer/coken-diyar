@@ -1,11 +1,36 @@
 extends SceneTree
-## Görüntü bütçesi ölçümü (GDD 11). `tools/olcum.sh <harita> <kalite> [resim]`. Gerçek hızı değil, işin miktarını ölçer.
+## Görüntü bütçesi ölçümü (GDD 11). `tools/olcum.sh <harita> <kalite> [resim]`. Yol boyunca birkaç durağın en ağırını yazar. Gerçek hızı değil, işin miktarını ölçer.
 
 const BUDGET := {"cizim": 150, "ucgen": 150000, "doku_mb": 256.0}
 
 var main: Node
 var n := 0
+var stops: Array[Vector3] = []
 var worst := {"cizim": 0, "ucgen": 0, "doku_mb": 0.0}
+
+## Ölçülen yerler: girişten çıkışa yol boyunca altı durak; kasabada beş köşe.
+func _stops(town: bool) -> Array[Vector3]:
+	if town:
+		return [Vector3.ZERO, Vector3(0, 0, 7), Vector3(-9, 0, -1), Vector3(9, 0, 5), Vector3(0, 0, 11)]
+	var out: Array[Vector3] = [main.start_at]
+	if main.exit_at == Vector3.INF:
+		return [main.start_at, Vector3.ZERO, main.room.nearest_safe(Vector3(9, 0, 9))]
+	var f: RefCounted = (load("res://game/scripts/map/furnisher.gd") as GDScript).new()
+	f.grid = main.room.grid
+	f._find_path(main.room.tile_at(main.start_at), main.room.tile_at(main.exit_at))
+	for k in range(1, 6):
+		out.append(f.center(f.walk[(f.walk.size() - 1) * k / 5]))
+	return out
+
+## En kalabalık an: çevrede uyanık 50 canavar.
+func _stand(at: Vector3, town: bool) -> void:
+	main.town._place(at)
+	if town:
+		return
+	main.swarm_view.clear()
+	for i in 50:
+		var spot: Vector3 = at + Vector3.RIGHT.rotated(Vector3.UP, i * 0.7) * (3.0 + i * 0.12)
+		main.swarm_view.swarm.spawn("ENM_00%d" % (1 + i % 3), main.room.nearest_safe(spot), 0.0)
 
 func _process(_delta: float) -> bool:
 	var args := OS.get_cmdline_user_args()
@@ -19,21 +44,20 @@ func _process(_delta: float) -> bool:
 	n += 1
 	# --fixed-fps gerekir: yalnız ölçülen kareler çizilir.
 	RenderingServer.render_loop_enabled = n % 30 > 26
-	if n == 3 and args[0] != "kasaba":
-		main.load_map(args[0])
-		main.town.return_at = Vector3.INF
-		main.town._set_zone(false)
-		main.town._place(main.start_at)
+	if n == 3:
 		main.player.health.setup(100000.0)
-		# En kalabalık an: çevrede uyanık 50 canavar.
-		for i in 50:
-			var at: Vector3 = main.player.position + Vector3.RIGHT.rotated(Vector3.UP, i * 0.7) * (3.0 + i * 0.12)
-			main.swarm_view.swarm.spawn("ENM_00%d" % (1 + i % 3), main.room.nearest_safe(at), 0.0)
-	if n > 20 and n % 30 == 29:
+		if args[0] != "kasaba":
+			main.load_map(args[0])
+			main.town.return_at = Vector3.INF
+			main.town._set_zone(false)
+		stops = _stops(args[0] == "kasaba")
+	if n > 2 and n % 30 == 3 and n / 30 < stops.size():
+		_stand(stops[n / 30], args[0] == "kasaba")
+	if n % 30 == 29:
 		worst["cizim"] = maxi(worst["cizim"], RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
 		worst["ucgen"] = maxi(worst["ucgen"], RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
 		worst["doku_mb"] = maxf(worst["doku_mb"], RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TEXTURE_MEM_USED) / 1048576.0)
-	if n < 210:
+	if n < 30 * stops.size() or n < 30:
 		return false
 	if args.size() > 2:
 		root.get_texture().get_image().save_png(args[2])

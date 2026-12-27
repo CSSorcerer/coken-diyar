@@ -2,15 +2,15 @@ extends Node3D
 ## Fenerli Köy ve bölge geçişi. Kasabadayken saha durdurulup gizlenir;
 ## dönünce canavarlar ve ganimet bıraktığın gibidir.
 
-const Models := preload("res://game/scripts/map/models.gd")
 const TileRoom := preload("res://game/scripts/map/tile_room.gd")
 const Trade := preload("res://game/scripts/items/trade.gd")
 const QuestScreen := preload("res://game/scripts/ui/quest_screen.gd")
 const TownScreen := preload("res://game/scripts/ui/town_screen.gd")
 const TravelScreen := preload("res://game/scripts/ui/travel_screen.gd")
 const Props := preload("res://game/scripts/town/town_props.gd")
+const Villager := preload("res://game/scripts/town/villager.gd")
+const Furnisher := preload("res://game/scripts/map/furnisher.gd")
 const NEAR := 2.6
-const SIZE := 12
 const FIRST_MAP := "MAP_009"
 const TOWN_WAYPOINT := Vector3(0, 0, 6)
 
@@ -33,25 +33,16 @@ var _message_left := 0.0
 
 func setup(main_node: Node3D, denge: Dictionary) -> void:
 	main = main_node
-	var rows: Array = []
-	for y in SIZE:
-		rows.append(".".repeat(SIZE))
-	rows[1] = ".#........#."
-	rows[10] = ".#........#."
+	var plan: Dictionary = Db.read_json("res://data/kasaba.json")
 	add_child(_floor)
-	_floor.tint = Color(1.15, 0.95, 0.75)
-	_floor.build(rows, denge["karo"], 0.0, 1)
-	for at: Vector3 in [Vector3(-8, 0, -6), Vector3(8, 0, -6), Vector3(-8, 0, 6), Vector3(8, 0, 6), Vector3(-2, 0, -8), Vector3(2, 0, -8)]:
-		var tile: int = _floor.tile_at(at)
-		_floor.decor.place(tile, "MDL_008", _floor.tile_center(tile), Vector3.ZERO, 0.0)
-	for at: Vector3 in [Vector3(-7, 0, -3), Vector3(-7, 0, -1), Vector3(7, 0, 1), Vector3(-1, 0, -10)]:
-		var tile: int = _floor.tile_at(at)
-		_floor.decor.place(tile, "MDL_011", _floor.tile_center(tile), Vector3(0.3, 0, 0.2), 0.4)
+	_floor.target = main.player
+	_floor.build(plan["izgara"], denge["karo"], 0.0, 1, plan["gorunum"])
+	_floor.painted.furnish(Furnisher.surround(_floor.grid, _floor.tile_size, plan["gorunum"], 7) + plan["sus"])
 	for id: String in Db.registry:
 		if id.begins_with("NPC_") and Db.has_id(id):
 			_add_person(Db.get_data(id))
-	add_child(Props.disc(TOWN_WAYPOINT))
-	_field_marker = Props.disc(Vector3.ZERO)
+	add_child(Props.waypoint(TOWN_WAYPOINT))
+	_field_marker = Props.waypoint(Vector3.ZERO)
 	main.add_child(_field_marker)
 	screen.inventory = main.inventory
 	screen.stash = main.stash
@@ -73,15 +64,11 @@ func setup(main_node: Node3D, denge: Dictionary) -> void:
 	ui.add_child(travel_screen)
 
 func _add_person(data: Dictionary) -> void:
-	var at := Vector3(data["konum"][0], 0, data["konum"][1])
-	var node := Models.instance(data["model"])
-	node.position = at
-	# Merkeze baksınlar.
-	node.rotation.y = 0.0 if data["gorev"] == "sandik" else atan2(-at.x, -at.z) * 0.6
-	var label := Props.name_label(tr(data["id"] + "_NAME"), 1.4 if data["gorev"] == "sandik" else 2.5)
-	node.add_child(label)
+	var node := Villager.new()
+	node.setup(data)
+	node.is_open = func() -> bool: return screen._panel != null and screen.mode == "sandik"
 	add_child(node)
-	people.append({"veri": data, "konum": at, "etiket": label})
+	people.append({"veri": data, "konum": node.position, "etiket": node.label, "dugum": node})
 
 func _button(parent: Node, rect: Rect2, action: Callable) -> Button:
 	var b := Button.new()
@@ -104,7 +91,7 @@ func _set_zone(town: bool) -> void:
 		node.process_mode = Node.PROCESS_MODE_DISABLED if town else Node.PROCESS_MODE_INHERIT
 		node.visible = not town
 	_field_marker.visible = not town and _has_waypoint()
-	_field_marker.position = main.start_at + Vector3(0, 0.04, 0)
+	_field_marker.position = main.start_at
 	main.exit_marker.visible = not town and main.exit_at != Vector3.INF
 	if not town and _has_waypoint() and not main.hero.waypoints.has(main.map_id):
 		main.hero.waypoints.append(main.map_id)
@@ -223,6 +210,8 @@ func _process(delta: float) -> void:
 	quest_button.text = tr("UI_QUEST")
 	for person in people:
 		var id: String = person["veri"]["id"]
+		if inside:
+			person["dugum"].watch(main.player.position, delta)
 		var mark: String = main.quests.mark_of(id)
 		person["etiket"].text = (mark + " " if mark != "" else "") + tr(id + "_NAME")
 	_message_left -= delta

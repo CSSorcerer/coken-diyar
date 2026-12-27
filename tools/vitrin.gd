@@ -1,11 +1,30 @@
 extends SceneTree
-## Modellerin oyun içi resmini çeker: `tools/vitrin.sh <harita> <sahne> <resim> [kareler]`. Sahne: sira | dovus | olum | boss | kurye:<klip>:<0-1>. Birden çok kare virgülle: resim_1.png ...
+## Modellerin oyun içi resmini çeker: `tools/vitrin.sh <harita> <sahne> <resim> [kareler]`. Harita `kasaba` olabilir. Sahne: sira | dovus | olum | boss | kurye:<klip>:<0-1> | gez:<x>:<z> (oyun kamerası; `gez:yol:0.5` giriş-çıkış yolunun ortası) | ganimet | tuzak:<TRP kimliği>. Birden çok kare virgülle: resim_1.png ...
 
 const LINE := {"ENM_001": Vector3(-2.6, 0, 0.6), "ENM_002": Vector3(1.9, 0, -1.7), "ENM_003": Vector3(3.0, 0, 0.9)}
 
 var main: Node
 var n := 0
 var done := 0
+
+## Yerdeki her tür ganimet kahramanın çevresinde, toplanma menzilinin dışında.
+func _drop_all(at: Vector3) -> void:
+	main.ground_loot.radius = 0.0
+	var list: Array = [{"tur": "altin", "miktar": 30}, {"tur": "iksir", "cins": "can"}, {"tur": "iksir", "cins": "mana"}, {"tur": "tomar"}, {"tur": "donus"}]
+	for rarity: String in ["siradan", "buyulu", "nadir", "set", "benzersiz"]:
+		list.append({"tur": "esya", "esya": main.loot.make_item(rarity)})
+	for k in list.size():
+		main.ground_loot.drop(list[k], at + Vector3((k % 5 - 2) * 1.5, 0, -2.4 if k < 5 else 1.8))
+
+func _spot(scene: String) -> Vector3:
+	var a := scene.get_slice(":", 1)
+	var b := float(scene.get_slice(":", 2))
+	if a != "yol":
+		return Vector3(float(a), 0, b)
+	var f: RefCounted = (load("res://game/scripts/map/furnisher.gd") as GDScript).new()
+	f.grid = main.room.grid
+	f._find_path(main.room.tile_at(main.start_at), main.room.tile_at(main.exit_at))
+	return f.center(f.walk[int((f.walk.size() - 1) * b)])
 
 func _process(_delta: float) -> bool:
 	var args := OS.get_cmdline_user_args()
@@ -23,14 +42,24 @@ func _process(_delta: float) -> bool:
 	var swarm: RefCounted = main.swarm_view.swarm
 	var hero: Node3D = main.player
 	if n == 3:
-		main.load_map(args[0])
-		main.town.return_at = Vector3.INF
-		main.town._set_zone(false)
-		main.town._place(main.start_at)
+		if args[0] != "kasaba":
+			main.load_map(args[0])
+			main.town.return_at = Vector3.INF
+			main.town._set_zone(false)
+			main.town._place(main.start_at)
 		hero.health.setup(100000.0)
 		swarm.clear()
 		for layer in main.find_children("*", "CanvasLayer", true, false):
 			(layer as CanvasLayer).visible = false
+		if args[1].begins_with("gez:"):
+			main.town._place(_spot(args[1]))
+		if args[1] == "ganimet":
+			_drop_all(hero.position)
+		if args[1].begins_with("tuzak:"):
+			for trap: Dictionary in main.traps.list:
+				if trap["id"] == args[1].get_slice(":", 1):
+					main.town._place(trap["node"].position + Vector3(0, 0, 2.2))
+					break
 		if args[1] == "boss":
 			swarm.spawn("BOS_001", hero.position + Vector3(0.5, 0, -4.2), 0.0)
 		elif args[1] in ["sira", "dovus", "olum"]:
@@ -57,7 +86,7 @@ func _process(_delta: float) -> bool:
 		rig.anim.play(args[1].get_slice(":", 1), 0.0)
 		rig.anim.seek(rig.anim.current_animation_length * float(args[1].get_slice(":", 2)), true)
 	var cam: Camera3D = main.camera
-	if not args[1] in ["dovus", "olum"]:
+	if not args[1] in ["dovus", "olum"] and not args[1].begins_with("gez"):
 		var back := 7.4 if args[1] == "boss" else (4.4 if args[1].begins_with("kurye") else 6.6)
 		cam.set_process(false)
 		cam.global_position = hero.position + Vector3(0, 0.62, 0.78).normalized() * back + Vector3(0, 0.7, -0.6)

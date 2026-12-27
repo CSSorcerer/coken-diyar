@@ -2,9 +2,17 @@ shader_type spatial;
 render_mode unshaded, fog_disabled, cull_disabled, shadows_disabled;
 // Kameranın arkasındaki boyanmış gökyüzü: ay, hale, bulut şeritleri, uzak şehir silüeti, yıldız.
 uniform sampler2D gurultu : filter_linear_mipmap, repeat_enable;
-uniform vec2 kayma; // Kameranın dünya konumu: uzak katman yavaş kayar.
-const vec3 LOW = vec3(0.010, 0.020, 0.048);
-const vec3 HIGH = vec3(0.050, 0.105, 0.185);
+uniform vec2 kayma; // Kameranın bölgedeki yeri: uzak katman yavaş kayar.
+uniform vec3 alt : source_color;
+uniform vec3 ust : source_color;
+uniform float ay = 0.15; // Yarıçap; 0: ay yok (yeraltı).
+uniform vec2 ay_yer = vec2(-0.16, 0.34);
+uniform vec3 ay_renk : source_color;
+uniform vec3 isilti : source_color;
+uniform vec3 bulut : source_color;
+uniform float yildiz = 0.45;
+uniform vec3 yakin : source_color; // Uzak yıkıntı sıraları.
+uniform vec3 uzak : source_color;
 
 float ridge(float x, float seed, float s) { return texture(gurultu, vec2(x * s + seed, seed)).r; }
 
@@ -13,17 +21,17 @@ void fragment() {
 	vec2 q = p + vec2(kayma.x, -kayma.y) * 0.0045;
 	float n1 = texture(gurultu, q * vec2(0.55, 1.3) + vec2(TIME * 0.004, 0.0)).r;
 	float n2 = texture(gurultu, q * vec2(1.3, 2.6) - vec2(TIME * 0.006, 0.2)).r;
-	vec3 c = mix(LOW, HIGH, smoothstep(-0.35, 0.5, p.y + (n1 - 0.5) * 0.35));
-	vec2 m = q - vec2(-0.16, 0.34);
+	vec3 c = mix(alt, ust, smoothstep(-0.35, 0.5, p.y + (n1 - 0.5) * 0.35));
+	vec2 m = q - ay_yer;
 	float d = length(m);
 	float cloud = smoothstep(0.42, 0.7, n1 * 0.6 + n2 * 0.4);
-	float moon = smoothstep(0.150, 0.146, d);
+	float moon = smoothstep(ay, ay - 0.004, d) * step(0.001, ay);
 	float face = 0.78 + 0.3 * texture(gurultu, m * 1.8 + 0.3).r - 0.25 * smoothstep(0.55, 0.62, texture(gurultu, m * 3.1).r);
-	c += vec3(0.16, 0.25, 0.42) * exp(-d * 5.0);
-	c = mix(c, vec3(0.80, 0.88, 0.96) * face, moon * 0.92);
-	c = mix(c, vec3(0.10, 0.155, 0.27), cloud * (0.45 + 0.35 * moon));
+	c += isilti * exp(-d * 5.0);
+	c = mix(c, ay_renk * face, moon * 0.92);
+	c = mix(c, bulut, cloud * (0.45 + 0.35 * moon));
 	float star = step(0.9965, fract(sin(dot(floor(q * 190.0), vec2(12.99, 78.23))) * 43758.5));
-	c += star * (1.0 - moon) * (1.0 - cloud) * 0.45 * smoothstep(-0.1, 0.4, p.y);
+	c += star * (1.0 - moon) * (1.0 - cloud) * yildiz * smoothstep(-0.1, 0.4, p.y);
 	// İki sıra uzak yıkıntı: yakını koyu, uzağı sisli.
 	for (int k = 0; k < 2; k++) {
 		float f = float(k);
@@ -37,7 +45,7 @@ void fragment() {
 		float body = step(in_cell, width) * smoothstep(spire + 0.003, spire, p.y);
 		float hill = smoothstep(0.02, 0.0, p.y - (0.10 - f * 0.13 + ridge(x, f * 0.37, 0.4) * 0.14 - kayma.y * 0.003));
 		float fade = smoothstep(-0.15 - f * 0.12, 0.30 - f * 0.12, p.y);
-		c = mix(c, mix(vec3(0.075, 0.12, 0.215), vec3(0.030, 0.050, 0.105) * (1.0 + (1.0 - f) * 0.7), fade), max(body, hill) * 0.9);
+		c = mix(c, mix(uzak, yakin * (1.0 + (1.0 - f) * 0.7), fade), max(body, hill) * 0.9);
 	}
 	ALBEDO = c;
 }

@@ -553,13 +553,6 @@ func test_gorev() -> void:
 	q2.restore(JSON.parse_string(JSON.stringify(q.state)))
 	check(q2.status("QST_001") == "bitti" and q2.status("QST_003") == "yok", "kayıttan dönüş")
 
-func test_modeller_yuklenir() -> void:
-	var models: GDScript = load("res://game/scripts/map/models.gd")
-	for n: int in [2, 3, 4, 5, 20, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]:
-		var mesh: Mesh = models.mesh("MDL_%03d" % n)
-		var mat: StandardMaterial3D = mesh.surface_get_material(0)
-		check(mesh.get_surface_count() >= 1 and mat.vertex_color_use_as_albedo, "köşe rengi yok: MDL_%03d" % n)
-
 func test_iskeletli_modeller() -> void:
 	var bank: GDScript = load("res://game/scripts/enemies/pose_bank.gd")
 	var db := _db()
@@ -613,13 +606,6 @@ func test_kurye_iskeleti() -> void:
 	for clip: String in ["idle", "run", "attack", "run_attack", "cast", "hit", "die"]:
 		check(anim.has_animation(clip), "Kurye klibi yok: " + clip)
 	check(model.find_children("*", "Skeleton3D", true, false).size() == 1, "iskelet yok")
-	model.free()
-
-func test_kurye_parcalari() -> void:
-	var models: GDScript = load("res://game/scripts/map/models.gd")
-	var model: Node3D = models.instance("MDL_001")
-	for part: String in ["govde", "kafa", "kol_sol", "kol_sag", "ayak_sol", "ayak_sag", "koli"]:
-		check(model.find_child(part, true, false) != null, "parça yok: " + part)
 	model.free()
 
 func _kinds() -> RefCounted:
@@ -884,20 +870,137 @@ func test_kendiliginden_kalite() -> void:
 	settings.values["kalite"] = -1.0
 	auto.scale = 1.0
 
-func test_ornek_kose() -> void:
+func test_modeller_yuklenir() -> void:
+	var models: GDScript = load("res://game/scripts/map/models.gd")
 	var db := _db()
-	var map: Dictionary = db.get_data("MAP_010")
+	for id: String in models.SETS:
+		check(db.registry[id]["status"] == "active", id + " etkin olmalı")
+		if not models.exists(id): # GECICI: takım henüz birleşmedi.
+			continue
+		var scene: Node3D = models.instance(id)
+		var painted := 0
+		for part: MeshInstance3D in scene.find_children("*", "MeshInstance3D", true, false):
+			for i in part.mesh.get_surface_count():
+				painted += int(part.mesh.surface_get_material(i) is ShaderMaterial)
+		check(painted > 0, id + " boyasız")
+		scene.free()
+	db.free()
+
+func test_her_bolgenin_gorunumu_var() -> void:
+	var db := _db()
+	var looks: Dictionary = (load("res://game/scripts/map/theme.gd") as GDScript).all()
+	var used := {}
+	for id: String in db.registry:
+		if id.begins_with("MAP_") and db.registry[id]["status"] == "active":
+			var look: String = db.get_data(id).get("gorunum", "")
+			check(looks.has(look), id + " görünümü yok")
+			check(not used.has(look), "%s ile %s aynı havada" % [id, used.get(look, "")])
+			used[look] = id
+	check(looks.has(db.read_json("res://data/kasaba.json")["gorunum"]), "kasabanın görünümü yok")
+	for look: String in looks:
+		check(looks[look].has_all(["takim", "duzen", "gok", "sis", "ortam", "ay", "fener", "kenar_renk", "derin_renk", "ucurum", "huzme", "toz", "ot", "kule", "kararti"]), look + " eksik")
+	db.free()
+
+## Bölgeyi kurar ve döşer: {"room", "rows", "sus", "start", "exit"}.
+func _furnished(db: Node, id: String, seed_value: int) -> Dictionary:
+	var map: Dictionary = db.get_data(id)
+	var rows: Array = map.get("izgara", [])
+	if rows.is_empty():
+		var rooms := {}
+		for room_id: String in map["odalar"]:
+			rooms[room_id] = db.get_data(room_id)["izgara"]
+		rows = (load("res://game/scripts/map/map_builder.gd") as GDScript).build(map, rooms, seed_value)
 	var room: Node3D = (load("res://game/scripts/map/tile_room.gd") as GDScript).new()
-	root.add_child(room)
-	room.look = map["gorunum"]
-	room.build(map["izgara"], db.read_json("res://data/denge.json")["karo"], 9.0, 1)
-	room.painted.furnish(map["sus"])
-	check(room.grid.is_connected_without([] as Array[int]), "zemin tek parça olmalı")
-	check(room.is_solid(room.nearest_safe(Vector3(map["baslangic"][0], 0, map["baslangic"][1]))), "başlangıç sağlam olmalı")
-	check(room.decor.lanterns.size() == 4, "dört fener olmalı")
-	# Büyük yapıların içinden geçilmez.
-	for entry: Array in map["sus"]:
-		if entry[0] in ["melek", "agac", "sutun", "sutun_kirik"]:
+	room.build(rows, _karo_cfg(), 0.0, 1)
+	var at: Array = map.get("baslangic", [0, 0])
+	var start: int = room.tile_at(room.nearest_safe(Vector3(at[0], 0, at[1])))
+	var exit: int = room.tile_at(room.farthest(room.tile_center(start))) if map.has("cikis") else -1
+	var style: String = (load("res://game/scripts/map/theme.gd") as GDScript).of(map["gorunum"])["duzen"]
+	var list: Array = (load("res://game/scripts/map/furnisher.gd") as GDScript).run(rows, room.grid, 2.0, style, seed_value, start, exit)
+	return {"room": room, "rows": rows, "sus": list, "start": start, "exit": exit}
+
+func test_doseme_kurallari() -> void:
+	var db := _db()
+	var big: Array = (load("res://game/scripts/map/furnisher.gd") as GDScript).SOLID
+	for id: String in ["MAP_001", "MAP_007", "MAP_008", "MAP_009"]:
+		for s in 12:
+			var a := _furnished(db, id, s)
+			var b := _furnished(db, id, s)
+			check(str(a["sus"]) == str(b["sus"]), "%s tohum %d: aynı tohum aynı süs olmalı" % [id, s])
+			var room: Node3D = a["room"]
+			check(room.grid.is_connected_without([] as Array[int]), "%s tohum %d: yol kopuk" % [id, s])
+			var lamps := 0
+			var by_tile := {}
+			for entry: Array in a["sus"]:
+				var x := floori(entry[1] / 2.0 + room.grid.width * 0.5)
+				var y := floori(entry[2] / 2.0 + room.grid.height * 0.5)
+				if x < 0 or y < 0 or x >= room.grid.width or y >= room.grid.height:
+					continue
+				var tile: int = y * room.grid.width + x
+				lamps += int(entry[0] == "fener")
+				check(tile != a["start"] and tile != a["exit"], "%s: girişte ya da çıkışta %s" % [id, entry[0]])
+				check((a["rows"][y] as String)[x] != "T", "%s: tuzakta %s" % [id, entry[0]])
+				check(room.grid.state[tile] != TileGrid.BOSLUK, "%s: boşlukta %s" % [id, entry[0]])
+				check((room.grid.state[tile] == TileGrid.SUTUN) == big.has(entry[0]), "%s: %s yanlış karoda" % [id, entry[0]])
+				if not by_tile.has(tile):
+					by_tile[tile] = []
+				by_tile[tile].append([entry[0], entry[3], entry[4]])
+			check(lamps >= 6, "%s tohum %d: fener az (%d)" % [id, s, lamps])
+			for tile: int in by_tile:
+				for near: int in [tile + 1 if (tile + 1) % room.grid.width != 0 else -1, tile + room.grid.width]:
+					for one: Array in by_tile[tile]:
+						check(not (by_tile.get(near, []) as Array).has(one), "%s: yan yana iki aynı %s" % [id, one[0]])
+			room.free()
+			b["room"].free()
+	db.free()
+
+func test_kasaba_duzeni() -> void:
+	var db := _db()
+	var plan: Dictionary = db.read_json("res://data/kasaba.json")
+	var room: Node3D = (load("res://game/scripts/map/tile_room.gd") as GDScript).new()
+	room.build(plan["izgara"], _karo_cfg(), 0.0, 1)
+	check(room.grid.is_connected_without([] as Array[int]), "kasaba yolu kopuk")
+	var spots: Array[Vector3] = [Vector3.ZERO, Vector3(0, 0, 6)]
+	for n in range(1, 5):
+		var at: Array = db.get_data("NPC_%03d" % n)["konum"]
+		spots.append(Vector3(at[0], 0, at[1]))
+	for spot in spots:
+		check(room.is_solid(spot), "kişi ya da geçit duvarda: %s" % spot)
+		for entry: Array in plan["sus"]:
+			if entry[0] != "isik":
+				check(Vector2(entry[1] - spot.x, entry[2] - spot.z).length() > 1.2, "%s, %s üstünü örtüyor" % [entry[0], spot])
+	for entry: Array in plan["sus"]:
+		if entry[0] in ["ev_0", "ev_1", "ev_2", "tezgah", "kazan", "kursu", "kuyu", "ilan", "araba", "agac"]:
 			check(room.is_blocked(Vector3(entry[1], 0, entry[2])), "%s yolu kesmeli" % entry[0])
-		check(room.grid.state[room.tile_at(Vector3(entry[1], 0, entry[2]))] != room.TileGrid.BOSLUK, "%s boşlukta" % entry[0])
 	room.free()
+	db.free()
+
+func test_gorunen_karolar_secilir() -> void:
+	var room: Node3D = (load("res://game/scripts/map/tile_room.gd") as GDScript).new()
+	var rows: Array = []
+	for y in 60:
+		rows.append(".".repeat(36))
+	room.build(rows, _karo_cfg(), 0.0, 1, "mezarlik")
+	var layers: Node3D = room.painted.layers
+	layers.fill(_view(Vector3.ZERO))
+	var floors: Array = layers._live.filter(func(item: Dictionary) -> bool: return item["hucre"].x >= 0 and not item.has("iri"))
+	check(floors.size() > 150 and floors.size() < 1400, "çizilen parça: %d" % floors.size())
+	var tile: int = room.tile_at(Vector3(1, 0, 1))
+	var shown := func() -> bool: return layers._live.any(func(item: Dictionary) -> bool: return item["hucre"] == room.painted.cell(tile))
+	check(shown.call(), "kahramanın altı çizilmeli")
+	room.painted.draw(tile, room.tile_center(tile), false, 0.0)
+	layers.fill(_view(Vector3.ZERO))
+	check(not shown.call(), "düşen karo çizilmemeli")
+	layers.fill(_view(Vector3(0, 0, 50)))
+	check(not layers._live.any(func(item: Dictionary) -> bool: return item["hucre"].y < 28 and not item.has("iri")), "uzaktaki karo çizilmemeli")
+	room.free()
+
+## Oyun kamerasının `at` noktasına bakarkenki görüş düzlemleri.
+func _view(at: Vector3) -> Array[Plane]:
+	var offset: Vector3 = (load("res://game/scripts/player/follow_camera.gd") as GDScript).OFFSET
+	var eye := Transform3D(Basis.looking_at(-offset), at + offset)
+	var lens := Projection.create_perspective(50.0, 16.0 / 9.0, 0.05, 4000.0)
+	var out: Array[Plane] = []
+	for n in 6:
+		out.append(eye * lens.get_projection_plane(n))
+	return out

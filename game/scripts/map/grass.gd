@@ -1,34 +1,33 @@
 extends RefCounted
-## Boyanmış bölgenin otları: karo aralarında öbekler, tek çizim.
+## Boyanmış bölgenin otları: karo aralarında öbek öbek biter ve karosuyla birlikte düşer. Bölge başına tek çizim.
 
-const COUNT := 260
+const TileGrid := preload("res://game/scripts/map/tile_grid.gd")
 
-static func build(room: Node3D, mat: Material, rng: RandomNumberGenerator) -> MultiMeshInstance3D:
-	var mm := MultiMesh.new()
-	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.use_colors = true
-	mm.mesh = _tuft()
-	mm.instance_count = COUNT
-	var solid: Array[int] = []
-	for i: int in room.grid.state.size():
-		if room.grid.state[i] == room.TileGrid.SAGLAM or room.grid.state[i] == room.TileGrid.SUTUN:
-			solid.append(i)
-	for n in COUNT:
-		# Ot karo aralarında ve öbek öbek biter.
-		var tile := solid[(n / 9 * 37 + n % 3) % solid.size()]
-		var side := (1.0 if rng.randf() < 0.5 else -1.0) * rng.randf_range(0.82, 1.0)
-		var along := rng.randf_range(-1.0, 1.0)
-		var at: Vector3 = room.tile_center(tile) + (Vector3(side, -0.04, along) if rng.randf() < 0.5 else Vector3(along, -0.04, side))
-		mm.set_instance_transform(n, Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * rng.randf_range(0.6, 1.25)), at))
-		mm.set_instance_color(n, Color(0.30, 0.52, 0.42).lerp(Color(0.62, 0.58, 0.36), rng.randf() * rng.randf()))
-	var node := MultiMeshInstance3D.new()
-	node.multimesh = mm
-	node.material_override = mat
-	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	return node
+## Otlu karoların oranı görünümde yazılıdır; boşluk kenarında ve sütun dibinde daha sık.
+static func plant(painted: Node3D) -> void:
+	var rng: RandomNumberGenerator = painted.rng
+	var grid: RefCounted = painted.room.grid
+	var rate: float = painted.theme["ot"]["oran"]
+	var low := Color(painted.theme["ot"]["renk"][0] as String)
+	var dry := Color(painted.theme["ot"]["renk"][1] as String)
+	for i: int in grid.state.size():
+		if grid.state[i] == TileGrid.BOSLUK:
+			continue
+		var wild := rate
+		for n: int in grid.neighbors(i):
+			if grid.state[n] != TileGrid.SAGLAM:
+				wild += 0.2
+		if rng.randf() > wild:
+			continue
+		var center: Vector3 = painted.room.tile_center(i)
+		for n in rng.randi_range(1, 5):
+			var side := (1.0 if rng.randf() < 0.5 else -1.0) * rng.randf_range(0.82, 1.0)
+			var along := rng.randf_range(-1.0, 1.0)
+			var at := center + (Vector3(side, -0.04, along) if rng.randf() < 0.5 else Vector3(along, -0.04, side))
+			painted.layers.add("ot", at, Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * rng.randf_range(0.6, 1.25)), low.lerp(dry, rng.randf() * rng.randf()), painted.cell(i))
 
 ## Yedi yapraklı ot öbeği.
-static func _tuft() -> ArrayMesh:
+static func tuft() -> ArrayMesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for n in 7:

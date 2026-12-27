@@ -1,6 +1,7 @@
 {
  "id": "MAP_008",
  "ad": "Bekçi Arenası",
+ "gorunum": "arena",
  "izgara": [
   "___........___",
   "_............_",
@@ -24,11 +25,6 @@
  "coken": true,
  "cokme_aralik": 7,
  "guc": 1.0,
- "renk": [
-  0.95,
-  0.75,
-  0.8
- ],
  "baslangic": [
   0,
   10

@@ -1,6 +1,7 @@
 {
  "id": "MAP_001",
  "ad": "Çöken Mezarlık",
+ "gorunum": "mezarlik",
  "odalar": [
   "ROM_001",
   "ROM_002",

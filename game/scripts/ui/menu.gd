@@ -3,7 +3,6 @@ extends Control
 
 const Settings := preload("res://game/scripts/core/settings.gd")
 const KeysScreen := preload("res://game/scripts/ui/keys_screen.gd")
-const Sample := preload("res://game/scripts/map/sample.gd")
 const Save := preload("res://game/scripts/core/save.gd")
 
 static var skip := false ## Oyun bir kez açıldıysa (ölüm, yeni kahraman) menü çıkmaz.
@@ -105,12 +104,8 @@ func _build() -> void:
 		_button(_panel, tr("UI_KEYS"), _next_row(), _open_keys)
 	if _title:
 		_button(_panel, "Türkçe / English", _next_row(), _switch_language)
-	var main := get_parent().get_parent()
-	_button(_panel, tr("UI_SAMPLE_BACK" if Sample.active(main) else "UI_SAMPLE"), Rect2(90, 504, 380, 64), func() -> void:
-		close()
-		Sample.toggle(main))
 	if OS.has_feature("pc"):
-		_button(_panel, tr("UI_QUIT"), Rect2(90, 580, 380, 60), _quit)
+		_button(_panel, tr("UI_QUIT"), Rect2(90, 504, 380, 64), _quit)
 
 func _open_keys() -> void:
 	close()

@@ -18,8 +18,7 @@ var swarm := Swarm.new()
 var room: Node
 var player: Node3D
 var hurt_invuln := 0.0
-var _shaded := false
-var _shade: MultiMesh ## Ayak altı koyuluğu; yalnız boyanmış bölgede.
+var _shade: MultiMesh ## Ayak altı koyuluğu.
 var _corpses: Array[Dictionary] = []
 var _layers := {} ## Canavar kimliği -> MultiMesh.
 
@@ -38,6 +37,7 @@ func setup(defs: Dictionary, denge: Dictionary, tiles: Node, target: Node3D) -> 
 	danger.setup(swarm)
 	for id: String in defs:
 		_layers[id] = _layer(PoseBank.of(defs[id]["model"])["mesh"])
+	_build_shade()
 	swarm.removed.connect(_fall_down)
 	add_to_group("goruntu")
 	apply_quality()
@@ -52,13 +52,6 @@ func apply_quality() -> void:
 func _seen(at: Vector3) -> bool:
 	var camera := get_viewport().get_camera_3d()
 	return camera == null or camera.is_position_in_frustum(at.move_toward(player.position, 3.0) + Vector3.UP)
-
-## Boyanmış bölgede ayak altı koyuluğu açılır.
-func dress(painted: bool) -> void:
-	if _shade == null:
-		_build_shade()
-	_shade.visible_instance_count = 0
-	_shaded = painted
 
 ## Ölen canavar yerinde yıkılır (boşluğa düşen hariç).
 func _fall_down(at: Vector3, data: Dictionary, fell: bool) -> void:
@@ -100,9 +93,8 @@ func _process(delta: float) -> void:
 
 func _draw_swarm(delta: float) -> void:
 	var used := {}
-	if _shaded:
-		_shade.visible_instance_count = swarm.count() + 1
-		_shade.set_instance_transform(swarm.count(), Transform3D(Basis.IDENTITY, player.position + Vector3(0, 0.05, 0)))
+	_shade.visible_instance_count = swarm.count() + 1
+	_shade.set_instance_transform(swarm.count(), Transform3D(Basis.IDENTITY, player.position + Vector3(0, 0.05, 0)))
 	for id: String in _layers:
 		used[id] = 0
 	for i in swarm.count():
@@ -115,11 +107,9 @@ func _draw_swarm(delta: float) -> void:
 		d["tint"] = _tint(i)
 		d["size"] = size * float(def.get("model_olcek", 1.0))
 		if not _seen(p):
-			if _shaded:
-				_shade.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ZERO), p))
+			_shade.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ZERO), p))
 			continue
-		if _shaded:
-			_shade.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * size * 0.8), p + Vector3(0, 0.05, 0)))
+		_shade.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * size * 0.8), p + Vector3(0, 0.05, 0)))
 		var mm: MultiMesh = _layers[id]
 		var n: int = used[id]
 		used[id] = n + 1

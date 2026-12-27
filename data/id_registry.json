@@ -391,11 +391,11 @@
   "status": "active"
  },
  "MDL_070": {
-  "ad": "Boyanmış Mantar Ormanı takımı",
+  "ad": "Boyanmış orman takımı",
   "status": "active"
  },
  "MDL_071": {
-  "ad": "Kırık parçalar: Mantar Ormanı",
+  "ad": "Kırık parçalar: orman",
   "status": "active"
  },
  "MUS_001": {
@@ -1558,14 +1558,6 @@
   "ad": "Bir Dakika Önce",
   "status": "planned"
  },
- "MDL_070": {
-  "ad": "Boyanmış orman takımı",
-  "status": "planned"
- },
- "MDL_071": {
-  "ad": "Kırık parçalar: orman",
-  "status": "planned"
- },
  "MDL_072": {
   "ad": "Orman tuzakları ve geçişleri",
   "status": "planned"
@@ -1600,11 +1592,11 @@
  },
  "MDL_080": {
   "ad": "Boyanmış buz madeni takımı",
-  "status": "planned"
+  "status": "active"
  },
  "MDL_081": {
   "ad": "Kırık parçalar: maden",
-  "status": "planned"
+  "status": "active"
  },
  "MDL_082": {
   "ad": "Maden tuzakları ve geçişleri",

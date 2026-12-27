@@ -3,6 +3,7 @@ extends Node3D
 
 const InputSetup := preload("res://game/scripts/core/input_setup.gd")
 const Progress := preload("res://game/scripts/core/progress.gd")
+const Feedback := preload("res://game/scripts/fx/feedback.gd")
 const TEST_ROOM := "ROM_001" ## T-D10'da 3x3 harita gelecek.
 
 @onready var room: MultiMeshInstance3D = $Zemin
@@ -12,6 +13,9 @@ const TEST_ROOM := "ROM_001" ## T-D10'da 3x3 harita gelecek.
 @onready var swarm_view: Node3D = $Dusmanlar
 @onready var arsenal_view: Node3D = $Silahlar
 @onready var gems: Node3D = $Taslar
+@onready var bursts: Node3D = $Patlamalar
+@onready var numbers: Control = $Ui/Sayilar
+@onready var level_screen: Control = $Ui/Seviye
 
 var progress := Progress.new()
 
@@ -38,6 +42,8 @@ func _ready() -> void:
 			weapons[id] = Db.get_data(id)
 	arsenal_view.setup(weapons, swarm_view.swarm, player, Db.get_data("CHR_001")["silah"])
 	_setup_progress(denge)
+	numbers.camera = camera
+	Feedback.connect_all(self)
 	$Ui/Hud.player = player
 	$Ui/Hud.progress = progress
 	$Ui/Hud.swarm = swarm_view.swarm

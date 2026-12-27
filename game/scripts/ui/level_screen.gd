@@ -1,6 +1,8 @@
 extends Control
 ## Seviye atlayınca oyun durur, kartlardan biri seçilir.
 
+signal opened
+
 const Progress := preload("res://game/scripts/core/progress.gd")
 const DELAY := 0.4 ## Kazara dokunmayı önler.
 
@@ -18,6 +20,7 @@ func _process(_delta: float) -> void:
 func _open() -> void:
 	get_tree().paused = true
 	visible = true
+	opened.emit()
 	for child in get_children():
 		child.queue_free()
 	var dim := ColorRect.new()

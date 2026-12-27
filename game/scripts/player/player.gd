@@ -3,6 +3,8 @@ extends Node3D
 
 const Health := preload("res://game/scripts/player/health.gd")
 
+signal dashed
+
 var health := Health.new()
 var stats: RefCounted ## Seviye kartlarının artışları.
 var ground: Object ## is_walkable / is_solid / nearest_safe veren zemin.
@@ -47,6 +49,7 @@ func step(delta: float, input: Vector2, dash: bool) -> void:
 		_dash_left = dash_time
 		cooldown_left = dash_cooldown
 		_dash_direction = facing
+		dashed.emit()
 
 	var move := Vector2.ZERO
 	var walk_time := delta
@@ -75,7 +78,8 @@ func _check_ground() -> void:
 		return
 	position = ground.nearest_safe(last_solid)
 	last_solid = position
-	health.damage(health.max_hp * fall_ratio, fall_invuln, true)
+	# Dokunulmazlık sürerken tekrar düşmek can götürmez.
+	health.damage(health.max_hp * fall_ratio, fall_invuln)
 
 func _try_move(offset: Vector3) -> void:
 	var next := position + offset

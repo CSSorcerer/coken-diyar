@@ -1,0 +1,22 @@
+extends Node
+## Oyun olaylarını sese, sarsıntıya, yazıya ve patlamaya bağlar.
+
+static func connect_all(main: Node) -> void:
+	var swarm: RefCounted = main.swarm_view.swarm
+	swarm.struck.connect(func(at: Vector3, amount: float) -> void:
+		main.numbers.add(at, amount)
+		Audio.play("SFX_001"))
+	swarm.removed.connect(func(at: Vector3, _data: Dictionary, fell: bool) -> void:
+		if not fell:
+			main.bursts.burst(at)
+		Audio.play("SFX_010"))
+	main.player.health.hurt.connect(func(_amount: float) -> void:
+		main.camera.shake(0.35)
+		Audio.play("SFX_002"))
+	main.player.dashed.connect(Audio.play.bind("SFX_003"))
+	main.room.warned.connect(Audio.play.bind("SFX_004"))
+	main.room.fell.connect(func() -> void:
+		main.camera.shake(0.12)
+		Audio.play("SFX_005"))
+	main.gems.collected.connect(func(_amount: float) -> void: Audio.play("SFX_007"))
+	main.level_screen.opened.connect(Audio.play.bind("SFX_006"))

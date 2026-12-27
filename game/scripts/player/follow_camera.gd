@@ -5,6 +5,10 @@ const OFFSET := Vector3(0.0, 13.0, 10.0)
 const SMOOTH := 8.0
 
 var target: Node3D
+var _shake := 0.0
+
+func shake(strength: float) -> void:
+	_shake = maxf(_shake, strength)
 
 func follow(node: Node3D) -> void:
 	target = node
@@ -14,3 +18,6 @@ func follow(node: Node3D) -> void:
 func _process(delta: float) -> void:
 	if target:
 		position = position.lerp(target.position + OFFSET, 1.0 - exp(-SMOOTH * delta))
+	_shake = maxf(_shake - delta * 1.8, 0.0)
+	h_offset = randf_range(-_shake, _shake)
+	v_offset = randf_range(-_shake, _shake)

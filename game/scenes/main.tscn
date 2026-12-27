@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://game/scripts/core/main.gd" id="1"]
 [ext_resource type="Script" path="res://game/scripts/map/tile_room.gd" id="2"]
@@ -15,6 +15,9 @@
 
 [ext_resource type="Script" path="res://game/scripts/enemies/gems.gd" id="10"]
 [ext_resource type="Script" path="res://game/scripts/ui/level_screen.gd" id="11"]
+
+[ext_resource type="Script" path="res://game/scripts/fx/bursts.gd" id="12"]
+[ext_resource type="Script" path="res://game/scripts/ui/damage_numbers.gd" id="13"]
 
 [sub_resource type="StandardMaterial3D" id="govde_m"]
 albedo_color = Color(0.95, 0.66, 0.3, 1)
@@ -66,6 +69,9 @@ script = ExtResource("9")
 [node name="Taslar" type="Node3D" parent="."]
 script = ExtResource("10")
 
+[node name="Patlamalar" type="Node3D" parent="."]
+script = ExtResource("12")
+
 [node name="Kamera" type="Camera3D" parent="."]
 fov = 50.0
 script = ExtResource("4")
@@ -81,6 +87,9 @@ offset_top = -56.0
 offset_bottom = -8.0
 grow_vertical = 0
 theme_override_font_sizes/font_size = 18
+
+[node name="Sayilar" type="Control" parent="Ui"]
+script = ExtResource("13")
 
 [node name="Hud" type="Control" parent="Ui"]
 script = ExtResource("6")

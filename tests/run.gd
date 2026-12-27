@@ -312,3 +312,21 @@ func test_tas_cekilir() -> void:
 	check(got[0] == 2.0 and g.gems.size() == 1, "toplanan: %f" % got[0])
 	g.player.free()
 	g.free()
+
+func test_gecici_sesler() -> void:
+	var audio: GDScript = load("res://game/scripts/core/audio.gd")
+	for id: String in audio.TEMP:
+		var wav: AudioStreamWAV = audio.synth(audio.TEMP[id])
+		check(wav.data.size() > 0, id + " sesi boş")
+
+func test_boslukta_israr_hemen_oldurmez() -> void:
+	var p := _player()
+	p.ground = FakeGround.new()
+	p.fall_ratio = 0.2
+	p.fall_invuln = 1.5
+	p.position.x = 2.9
+	p.last_solid = p.position
+	for i in 60:
+		p.step(1.0 / 60.0, Vector2.RIGHT, false)
+	check(is_equal_approx(p.health.hp, p.health.max_hp * 0.8), "1 sn'de birden çok düşme hasarı: %f" % p.health.hp)
+	p.free()

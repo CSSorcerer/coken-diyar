@@ -9,6 +9,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 [autoload]
 
 Db="*res://game/scripts/core/db.gd"
+Audio="*res://game/scripts/core/audio.gd"
 
 [display]
 

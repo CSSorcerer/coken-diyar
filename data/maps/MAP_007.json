@@ -1,6 +1,7 @@
 {
  "id": "MAP_007",
  "ad": "Yeraltı Mezarı",
+ "gorunum": "zindan",
  "odalar": [
   "ROM_009",
   "ROM_010",
@@ -18,11 +19,6 @@
  "coken": false,
  "cokme_aralik": 0,
  "guc": 1.6,
- "renk": [
-  0.62,
-  0.8,
-  0.78
- ],
  "cikis": "MAP_008",
  "obek": {
   "sayi": 24,

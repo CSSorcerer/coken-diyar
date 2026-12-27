@@ -2,7 +2,7 @@ shader_type spatial;
 render_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
 // Akan sis tabakası.
 uniform sampler2D gurultu : filter_linear_mipmap, repeat_enable;
-uniform vec3 renk : source_color = vec3(0.25, 0.35, 0.55);
+uniform vec3 renk : source_color;
 uniform float guc = 0.5;
 uniform float olcek = 0.03;
 varying vec3 w;

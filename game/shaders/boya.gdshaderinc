@@ -3,8 +3,12 @@ uniform sampler2D renk : source_color, filter_linear_mipmap_anisotropic;
 uniform sampler2D kabartma : hint_normal, filter_linear_mipmap;
 uniform float kenar = 0.12;
 uniform float parlak = 1.35;
-uniform vec3 kenar_renk : source_color = vec3(0.55, 0.72, 1.0);
-uniform vec3 derin_renk : source_color = vec3(0.035, 0.075, 0.14);
+global uniform vec4 bolge_kenar : source_color; // Bölgenin kenar ışığı ve derinlik rengi (data/gorunum.json).
+global uniform vec4 bolge_derin : source_color;
+#ifdef PENCERE
+global uniform vec3 kahraman_yer;
+const mat4 NOKTA = mat4(vec4(0.03, 0.53, 0.16, 0.66), vec4(0.78, 0.28, 0.91, 0.41), vec4(0.22, 0.72, 0.09, 0.59), vec4(0.97, 0.47, 0.84, 0.34));
+#endif
 varying float world_y;
 varying vec3 world_n;
 
@@ -23,6 +27,16 @@ void vertex() {
 }
 
 void fragment() {
+#ifdef PENCERE
+	if (world_y > 0.4) {
+		vec3 hero = (VIEW_MATRIX * vec4(kahraman_yer + vec3(0.0, 0.9, 0.0), 1.0)).xyz;
+		if (VERTEX.z > hero.z + 0.9) {
+			float near = smoothstep(0.7, 1.7, length(VERTEX.xy * (hero.z / VERTEX.z) - hero.xy));
+			ivec2 dot_at = ivec2(FRAGCOORD.xy) % 4;
+			if (0.18 + near < NOKTA[dot_at.x][dot_at.y]) discard;
+		}
+	}
+#endif
 	vec3 base = texture(renk, UV).rgb * parlak;
 	NORMAL_MAP = texture(kabartma, UV).rgb;
 	NORMAL_MAP_DEPTH = 1.1;
@@ -37,7 +51,7 @@ void fragment() {
 	ROUGHNESS = 1.0;
 	float heat = 1.0 - COLOR.a;
 	float gap = smoothstep(0.0, -0.12, world_y) * smoothstep(-6.0, -0.3, world_y);
-	EMISSION = derin_renk * down + kenar_renk * fres * back * kenar * (1.0 - down);
+	EMISSION = bolge_derin.rgb * down + bolge_kenar.rgb * fres * back * kenar * (1.0 - down);
 	EMISSION += COLOR.rgb / top * event * (0.25 + fres) + vec3(0.9) * step(0.95, event);
 	EMISSION += vec3(1.0, 0.36, 0.06) * heat * (gap * 2.4 + 0.10);
 }

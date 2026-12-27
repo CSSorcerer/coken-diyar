@@ -17,9 +17,10 @@ const Automap := preload("res://game/scripts/ui/automap.gd")
 const Hero := preload("res://game/scripts/core/hero.gd")
 const Feedback := preload("res://game/scripts/fx/feedback.gd")
 const Models := preload("res://game/scripts/map/models.gd")
+const Furnisher := preload("res://game/scripts/map/furnisher.gd")
 const MapBuilder := preload("res://game/scripts/map/map_builder.gd")
 
-@onready var room: MultiMeshInstance3D = $Zemin
+@onready var room: Node3D = $Zemin
 @onready var player: Node3D = $Oyuncu
 @onready var camera: Camera3D = $Kamera
 @onready var touch: Control = $Ui/Dokunmatik
@@ -59,7 +60,7 @@ func _ready() -> void:
 	var defs: Dictionary = Db.all("ENM_")
 	defs.merge(Db.all("BOS_"))
 	swarm_view.setup(defs, denge, room, player)
-	exit_marker = Models.instance("MDL_020")
+	exit_marker = Models.build("MDL_036", ["merdiven"])
 	add_child(exit_marker)
 	traps.defs = Db.all("TRP_")
 	traps.room = room
@@ -115,10 +116,7 @@ func load_map(id: String) -> void:
 		for room_id: String in map["odalar"]:
 			rooms[room_id] = Db.get_data(room_id)["izgara"]
 		rows = MapBuilder.build(map, rooms, map_seed)
-	var tint: Array = map.get("renk", [1, 1, 1])
-	room.tint = Color(tint[0], tint[1], tint[2])
-	room.look = map.get("gorunum", "")
-	room.build(rows, karo, map["cokme_aralik"] if map["coken"] else 0.0, map_seed + 1)
+	room.build(rows, karo, map["cokme_aralik"] if map["coken"] else 0.0, map_seed + 1, map["gorunum"])
 	var start: Array = map.get("baslangic", [0, 0])
 	start_at = room.nearest_safe(Vector3(start[0], 0, start[1])) if map.has("baslangic") else Vector3.ZERO
 	room.protect(start_at)
@@ -128,10 +126,8 @@ func load_map(id: String) -> void:
 		room.protect(exit_at)
 		exit_marker.position = exit_at
 	traps.build(rows, map.get("tuzaklar", []), map_seed + 3)
-	if room.painted:
-		room.painted.furnish(map["sus"])
-	elif not map.has("izgara"):
-		room.decorate(0.07, map_seed + 2)
+	var last: int = -1 if exit_at == Vector3.INF else room.tile_at(exit_at)
+	room.painted.furnish(Furnisher.run(rows, room.grid, room.tile_size, room.painted.theme["duzen"], map_seed + 2, room.tile_at(start_at), last))
 	var swarm: RefCounted = swarm_view.swarm
 	swarm_view.clear()
 	swarm.power = map["guc"]

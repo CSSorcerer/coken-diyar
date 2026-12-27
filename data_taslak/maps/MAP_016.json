@@ -1,0 +1,66 @@
+{
+ "id": "MAP_016",
+ "ad": "Ayaz Yolu",
+ "perde": 3,
+ "gorunum": "ayaz_yolu",
+ "odalar": [
+  "ROM_030",
+  "ROM_031",
+  "ROM_032",
+  "ROM_033"
+ ],
+ "boyut": [
+  2,
+  4
+ ],
+ "baslangic": [
+  -12,
+  42
+ ],
+ "dusmanlar": [
+  "ENM_020",
+  "ENM_022",
+  "ENM_024"
+ ],
+ "tuzaklar": [
+  "TRP_012"
+ ],
+ "coken": false,
+ "cokme_aralik": 0,
+ "guc": 3.0,
+ "cikis": "MAP_003",
+ "obek": {
+  "sayi": 20,
+  "boyut": [
+   3,
+   7
+  ],
+  "sampiyon_sans": 0.28,
+  "benzersiz": 1,
+  "en_az_uzaklik": 12
+ },
+ "mekanik": [
+  {
+   "tur": "kaygan_buz",
+   "oran": 0.22,
+   "leke": [
+    5,
+    12
+   ],
+   "ivme": 0.35
+  },
+  {
+   "tur": "ruzgar",
+   "aralik": [
+    9,
+    14
+   ],
+   "sure": 2.5,
+   "guc": 2.2
+  }
+ ],
+ "hedef_seviye": [
+  15,
+  16
+ ]
+}

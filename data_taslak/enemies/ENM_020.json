@@ -1,0 +1,27 @@
+{
+ "id": "ENM_020",
+ "ad": "Vardiyacı",
+ "can": 21,
+ "hiz": 2.5,
+ "hasar": 12,
+ "tecrube": 1,
+ "model": "MDL_083",
+ "davranis": "yuru",
+ "yeniden_kalk": {
+  "sans": 0.6,
+  "bekle": 3.5,
+  "can": 0.4,
+  "kir_yaricap": 1.0
+ },
+ "direnc": {
+  "buz": 0.75,
+  "ates": -0.25
+ },
+ "olum": {
+  "tur": "heykel",
+  "parca": 8,
+  "iz": "kiragi"
+ },
+ "taktik": "kusat",
+ "adlar": 2
+}

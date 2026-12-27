@@ -1,0 +1,25 @@
+{
+ "id": "SKL_117",
+ "ad": "Her Şey Çıkar",
+ "sinif": "CHR_002",
+ "agac": "kulucka",
+ "en_cok": 5,
+ "tur": "aktif",
+ "davranis": "nova",
+ "mana": 45,
+ "bekleme": 45,
+ "hasar": 130,
+ "hasar_seviye": 38,
+ "yaricap": 6.5,
+ "iyilestir": 0.3,
+ "cikar": {
+  "birim": "civciv",
+  "adet": 6,
+  "sure": 12
+ },
+ "gerekli_seviye": 24,
+ "on_kosul": "SKL_116",
+ "satir": 4,
+ "sutun": 0,
+ "hasar_turu": "isik"
+}

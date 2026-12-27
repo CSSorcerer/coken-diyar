@@ -3,6 +3,7 @@ uniform sampler2D renk : source_color, filter_linear_mipmap_anisotropic;
 uniform sampler2D kabartma : hint_normal, filter_linear_mipmap;
 uniform float kenar = 0.12;
 uniform float parlak = 1.35;
+uniform float nur = 0.0; // Kendi ışığı olan boya (Mantar Ormanı): doygun mavi ve kehribar yerler ışır; ayrı çizim istemez.
 global uniform vec4 bolge_kenar : source_color; // Bölgenin kenar ışığı ve derinlik rengi (data/gorunum.json).
 global uniform vec4 bolge_derin : source_color;
 #ifdef PENCERE
@@ -18,6 +19,7 @@ varying vec3 world_n;
 varying vec3 govde; // Pozdan önceki yer: yara gövdede sabit kalır.
 varying flat vec4 yara; // Geldiği yön (xy), derinlik, sıcaklık.
 #endif
+varying vec2 world_at;
 
 void vertex() {
 #ifdef ISIKLI
@@ -42,6 +44,7 @@ void vertex() {
 	TANGENT = t;
 #endif
 	world_y = (MODEL_MATRIX * vec4(VERTEX, 1.0)).y;
+	world_at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
 	world_n = normalize(mat3(MODEL_MATRIX) * NORMAL);
 }
 
@@ -75,6 +78,15 @@ void fragment() {
 #endif
 	float gap = smoothstep(0.0, -0.12, world_y) * smoothstep(-6.0, -0.3, world_y);
 	EMISSION = bolge_derin.rgb * down + bolge_kenar.rgb * fres * back * kenar * (1.0 - down);
+	if (nur > 0.0) {
+		float cold = smoothstep(0.16, 0.55, min(base.g, base.b) - base.r);
+		float warm = smoothstep(0.62, 1.0, base.r - base.b * 2.0);
+		float beat = 0.82 + 0.18 * sin(TIME * 0.9 + world_at.x * 0.55 + world_at.y * 0.8); // Orman ağır ağır soluk alır.
+#ifdef PENCERE
+		beat += 0.55 * smoothstep(3.6, 0.8, distance(world_at, kahraman_yer.xz)); // Mektup taşıyan yaklaşınca uyanır.
+#endif
+		EMISSION += base * nur * (cold * beat + warm * (0.94 + 0.06 * sin(TIME * 7.0 + world_at.x * 3.0))) * (1.0 - 0.7 * down);
+	}
 	EMISSION += COLOR.rgb / top * event * (0.25 + fres) + vec3(0.9) * step(0.95, event);
 	EMISSION += vec3(1.0, 0.36, 0.06) * heat * (gap * 2.4 + 0.10);
 #ifdef POZLU

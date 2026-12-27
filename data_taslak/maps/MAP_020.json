@@ -1,0 +1,71 @@
+{
+ "id": "MAP_020",
+ "ad": "Ölü Mektuplar Dairesi",
+ "perde": 5,
+ "gorunum": "olu_mektuplar",
+ "odalar": [
+  "ROM_050",
+  "ROM_051",
+  "ROM_052",
+  "ROM_053",
+  "ROM_054",
+  "ROM_055",
+  "ROM_056",
+  "ROM_057",
+  "ROM_058",
+  "ROM_059",
+  "ROM_060"
+ ],
+ "boyut": [
+  3,
+  3
+ ],
+ "baslangic": [
+  0,
+  30
+ ],
+ "dusmanlar": [
+  "ENM_015",
+  "ENM_022",
+  "ENM_030",
+  "ENM_033",
+  "ENM_036"
+ ],
+ "tuzaklar": [
+  "TRP_015",
+  "TRP_017"
+ ],
+ "coken": true,
+ "cokme_aralik": 8,
+ "guc": 7.0,
+ "cikis": "MAP_020",
+ "obek": {
+  "sayi": 26,
+  "boyut": [
+   4,
+   8
+  ],
+  "sampiyon_sans": 0.45,
+  "benzersiz": 3,
+  "en_az_uzaklik": 12
+ },
+ "mekanik": [
+  {
+   "tur": "durus",
+   "aralik": [
+    14,
+    20
+   ],
+   "sure": 2.0,
+   "uyari": 1.0
+  }
+ ],
+ "kademe": {
+  "guc_artis": 0.12,
+  "nitelik_her": 3
+ },
+ "hedef_seviye": [
+  25,
+  60
+ ]
+}

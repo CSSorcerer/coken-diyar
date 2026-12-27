@@ -1,0 +1,13 @@
+{
+ "id": "QST_019",
+ "ad": "Aşağıdaki Ustabaşı",
+ "veren": "NPC_007",
+ "tur": "oldur",
+ "hedef": "BOS_003",
+ "sayi": 1,
+ "odul": {
+  "altin": 1500,
+  "yetenek_puani": 2,
+  "esya": "nadir"
+ }
+}

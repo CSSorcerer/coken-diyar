@@ -125,5 +125,8 @@ static func _posed(mat: Material, texture: Texture2D) -> ShaderMaterial:
 	out.shader = load("res://game/shaders/boya_poz.gdshader")
 	for key: String in ["renk", "kabartma", "kenar", "parlak"]:
 		out.set_shader_parameter(key, (mat as ShaderMaterial).get_shader_parameter(key))
+	var glow: Variant = (mat as ShaderMaterial).get_shader_parameter("nur") # Boyasının mavi ve kehribar yeri ışıyan canavarlar (2. perde).
+	if glow != null:
+		out.set_shader_parameter("nur", glow)
 	out.set_shader_parameter("pozlar", texture)
 	return out

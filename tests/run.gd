@@ -800,3 +800,14 @@ func test_tuzaklar() -> void:
 	room.free()
 	p.free()
 	db.free()
+
+func test_tus_atama() -> void:
+	var setup: GDScript = load("res://game/scripts/core/input_setup.gd")
+	setup.ensure()
+	check(setup.keys_of("dash") == [KEY_SPACE] and setup.keys_of("map").size() == 2, "varsayılan tuşlar yanlış")
+	var changed: Dictionary = setup.rebind("dash", KEY_Q)
+	check(setup.keys_of("dash") == [KEY_Q] and setup.keys_of("potion_hp") == [KEY_SPACE], "tuşlar yer değiştirmeli")
+	check(changed.size() == 2, "iki değişiklik kaydedilmeli: %s" % str(changed))
+	check(InputMap.action_get_events("potion_hp").size() == 2, "kol düğmesi kaybolmamalı")
+	setup.restore_defaults()
+	check(setup.keys_of("dash") == [KEY_SPACE] and setup.keys_of("potion_hp") == [KEY_Q], "varsayılana dönmedi")

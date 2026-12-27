@@ -110,12 +110,16 @@ func pick(i: int) -> bool:
 	picked.emit("esya")
 	return true
 
-func pick_nearest(reach: float) -> void:
+func nearest_item(reach: float) -> int:
 	var best := -1
 	for i in drops.size():
 		if drops[i]["veri"]["tur"] == "esya" and _flat_distance(i) <= reach:
 			if best < 0 or _flat_distance(i) < _flat_distance(best):
 				best = i
+	return best
+
+func pick_nearest(reach: float) -> void:
+	var best := nearest_item(reach)
 	if best >= 0:
 		pick(best)
 

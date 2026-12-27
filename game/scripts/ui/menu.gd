@@ -2,6 +2,7 @@ extends Control
 ## Ana menü ve duraklatma: oyna, yeni kahraman, ses, sarsıntı, dil.
 
 const Settings := preload("res://game/scripts/core/settings.gd")
+const KeysScreen := preload("res://game/scripts/ui/keys_screen.gd")
 const Save := preload("res://game/scripts/core/save.gd")
 
 static var skip := false ## Oyun bir kez açıldıysa (ölüm, yeni kahraman) menü çıkmaz.
@@ -11,12 +12,14 @@ var _panel: Control
 var _title := false ## Açılış menüsü mü, duraklatma mı.
 var _sure := false
 var _row := 0
+var _keys := KeysScreen.new()
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	open_button = _button(self, tr("UI_MENU"), Rect2(24, 192, 260, 72), open.bind(false))
+	get_parent().add_child.call_deferred(_keys)
 	if not skip and DisplayServer.get_name() != "headless":
 		open(true)
 	skip = true
@@ -97,14 +100,21 @@ func _build() -> void:
 	if Settings.has_window():
 		_option("%s: %s" % [tr("UI_FULLSCREEN"), tr("UI_ON" if Settings.values["tam_ekran"] else "UI_OFF")], func() -> void:
 			Settings.change("tam_ekran", not Settings.values["tam_ekran"]))
+	if Settings.has_window():
+		_button(_panel, tr("UI_KEYS"), _next_row(), _open_keys)
 	if _title:
 		_button(_panel, "Türkçe / English", _next_row(), _switch_language)
 	if OS.has_feature("pc"):
 		_button(_panel, tr("UI_QUIT"), Rect2(90, 504, 380, 84), _quit)
 
+func _open_keys() -> void:
+	close()
+	_keys.on_close = open.bind(_title)
+	_keys.open()
+
 ## Ayar satırının yeri; dokunmatikte satırlar daha yüksek.
 func _next_row() -> Rect2:
-	var pitch := 74.0 if Settings.has_window() else 84.0
+	var pitch := 66.0 if Settings.has_window() else 84.0
 	_row += 1
 	return Rect2(720, 110.0 + _row * pitch, 440, pitch - 8.0)
 

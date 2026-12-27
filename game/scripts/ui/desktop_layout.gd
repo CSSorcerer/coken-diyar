@@ -1,13 +1,16 @@
 extends Control
 ## Fareyle oynarken küçük köşe düğmeleri, tuş harfleri, alt çubuk ve hedef adı. Dokunmatikte büyük düzene döner.
 
+const InputSetup := preload("res://game/scripts/core/input_setup.gd")
+const Pad := preload("res://game/scripts/ui/pad.gd")
 const SLOT := 52.0
+const PAD_NAMES := {"character": "◀", "inventory": "▶", "skills": "▲", "journal": "▼", "map": "Back", "portal": "R3", "menu": "Start", "dash": "A", "interact": "A", "quest": "X", "potion_hp": "LB", "potion_mp": "RB", "skill_1": "B", "skill_2": "Y"}
 
 var main: Node
 var _desktop := false
 var _right: Array[Button] = []
 var _left: Array[Button] = []
-var _keys := {} ## Düğme -> tuş harfi.
+var _keys := {} ## Düğme -> eylem.
 
 func setup(main_node: Node, right: Array[Button], left: Array[Button]) -> void:
 	main = main_node
@@ -15,9 +18,9 @@ func setup(main_node: Node, right: Array[Button], left: Array[Button]) -> void:
 	_left = left
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	for n in right.size():
-		_keys[right[n]] = ["C", "I", "K"][n]
+		_keys[right[n]] = ["character", "inventory", "skills"][n]
 	for n in left.size():
-		_keys[left[n]] = ["T", "L", "Esc", "Tab"][n]
+		_keys[left[n]] = ["portal", "journal", "menu", "map"][n]
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_apply(not main.touch.visible)
@@ -58,6 +61,7 @@ func _process(_delta: float) -> void:
 	# Bir ekran açıkken köşe düğmeleri onun üstüne binmesin.
 	for b: Button in _keys:
 		b.visible = not get_tree().paused
+	main.get_node("Ui/Label").visible = not get_tree().paused
 	if get_tree().paused:
 		main.town.talk_button.hide()
 		main.town.quest_button.hide()
@@ -69,24 +73,36 @@ func _draw() -> void:
 	for b: Button in _keys:
 		var right := _right.has(b)
 		var at := b.position + Vector2(-44.0 if right else b.size.x + 6.0, 25.0)
-		_text(at, _keys[b], 38.0, 15, Color(1, 1, 1, 0.55), HORIZONTAL_ALIGNMENT_RIGHT if right else HORIZONTAL_ALIGNMENT_LEFT)
+		_text(at, _name(_keys[b]), 38.0, 15, Color(1, 1, 1, 0.55), HORIZONTAL_ALIGNMENT_RIGHT if right else HORIZONTAL_ALIGNMENT_LEFT)
 	var y := size.y - 66.0 - SLOT * 0.5
 	var x := size.x * 0.5
 	var bag: RefCounted = main.inventory
-	_slot(Vector2(x - 262, y), "Q", "x%d" % bag.potions("can"), Color(0.8, 0.2, 0.25), bag.potions("can") > 0, 0.0)
-	_slot(Vector2(x + 210, y), "E", "x%d" % bag.potions("mana"), Color(0.25, 0.4, 0.9), bag.potions("mana") > 0, 0.0)
+	_slot(Vector2(x - 262, y), _name("potion_hp"), "x%d" % bag.potions("can"), Color(0.8, 0.2, 0.25), bag.potions("can") > 0, 0.0)
+	_slot(Vector2(x + 210, y), _name("potion_mp"), "x%d" % bag.potions("mana"), Color(0.25, 0.4, 0.9), bag.potions("mana") > 0, 0.0)
 	var book: RefCounted = main.skill_view.book
 	for n in 2:
 		var id: String = book.slots[n]
 		var at := Vector2(x + 276 + n * 62, y)
 		if id == "":
-			_slot(at, ["RMB", "2"][n], "", Color(0.4, 0.4, 0.45), false, 0.0)
+			_slot(at, _name("skill_%d" % (n + 1)), "", Color(0.4, 0.4, 0.45), false, 0.0)
 			continue
 		var wait: float = book.cooldowns.get(id, 0.0) / float(book.skills[id]["bekleme"])
-		_slot(at, ["RMB", "2"][n], tr(id + "_NAME").get_slice(" ", 0), Color(0.95, 0.5, 0.25), book.vitals.mana >= float(book.skills[id]["mana"]), wait)
+		_slot(at, _name("skill_%d" % (n + 1)), tr(id + "_NAME").get_slice(" ", 0), Color(0.95, 0.5, 0.25), book.vitals.mana >= float(book.skills[id]["mana"]), wait)
 	var dash: float = main.player.cooldown_left / main.player.dash_cooldown
-	_slot(Vector2(x - 324, y), tr("UI_KEY_SPACE"), ">>", Color(0.6, 0.7, 1.0), dash <= 0.0, dash)
+	_slot(Vector2(x - 324, y), _name("dash"), ">>", Color(0.6, 0.7, 1.0), dash <= 0.0, dash)
+	for row: Array in [[main.town.talk_button, "interact"], [main.town.quest_button, "quest"]]:
+		var b: Button = row[0]
+		if b.visible and (main.town.near != "") and (Pad.active or row[1] != "quest"):
+			_text(b.position + Vector2(-46, 27), _name(row[1]), 40.0, 17, Color("ffd36b"), HORIZONTAL_ALIGNMENT_RIGHT)
 	_draw_target()
+
+## Kullanılan aygıta göre tuşun adı.
+func _name(action: String) -> String:
+	if Pad.active:
+		return PAD_NAMES[action]
+	if action == "skill_1":
+		return tr("UI_KEY_RIGHT_CLICK")
+	return "Esc" if action == "menu" else InputSetup.key_name(action)
 
 func _slot(at: Vector2, key: String, text: String, tint: Color, ready: bool, wait: float) -> void:
 	var rect := Rect2(at, Vector2(SLOT, SLOT))

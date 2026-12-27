@@ -36,7 +36,7 @@ func setup(main_node: Node3D) -> void:
 	add_child(_marker)
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventScreenTouch or event is InputEventJoypadButton:
+	if event is InputEventScreenTouch or event is InputEventJoypadButton or (event is InputEventJoypadMotion and absf(event.axis_value) > 0.4):
 		_last_touch = Time.get_ticks_msec()
 		active = false
 		stop()

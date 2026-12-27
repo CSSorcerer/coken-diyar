@@ -1,9 +1,9 @@
 extends RefCounted
-## Oyuncu ayarları (user://settings.json): ses, dil, sarsıntı, tam ekran.
+## Oyuncu ayarları (user://settings.json): ses, dil, sarsıntı, tam ekran, görüntü, tuşlar.
 
 const PATH := "user://settings.json"
 
-static var values := {"muzik": 0.7, "efekt": 0.8, "dil": "", "sarsinti": true, "tam_ekran": true, "kalite": -1.0, "cozunurluk": 1.0}
+static var values := {"muzik": 0.7, "efekt": 0.8, "dil": "", "sarsinti": true, "tam_ekran": true, "kalite": -1.0, "cozunurluk": 1.0, "tuslar": {}}
 
 static func restore() -> void:
 	if FileAccess.file_exists(PATH):

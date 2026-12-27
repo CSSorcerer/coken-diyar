@@ -3,9 +3,9 @@ extends PanelContainer
 
 const ItemText := preload("res://game/scripts/items/item_text.gd")
 
-static var enabled := false ## Gerçek fare kullanılıyor mu?
+static var enabled := false ## Fare ya da kol kullanılıyor mu?
+static var point := Vector2.ZERO ## Kutunun yanında duracağı yer.
 
-var _mouse := Vector2.ZERO
 var _row := HBoxContainer.new()
 
 func _ready() -> void:
@@ -29,7 +29,7 @@ func _input(event: InputEvent) -> void:
 		visible = false
 	elif event is InputEventMouseMotion and event.device != InputEvent.DEVICE_ID_EMULATION:
 		enabled = true
-		_mouse = event.position
+		point = event.position
 		if visible:
 			_place()
 
@@ -52,10 +52,10 @@ func close() -> void:
 
 func _place() -> void:
 	var room := get_viewport_rect().size - size - Vector2(8, 8)
-	var at := _mouse + Vector2(22, 18)
+	var at := point + Vector2(22, 18)
 	# Sağa sığmazsa imlecin soluna.
 	if at.x > room.x:
-		at.x = _mouse.x - size.x - 18.0
+		at.x = point.x - size.x - 18.0
 	global_position = Vector2(maxf(at.x, 8.0), clampf(at.y, 8.0, maxf(room.y, 8.0)))
 
 func _column(item: Dictionary, inventory: RefCounted, head: String, extra: String) -> void:

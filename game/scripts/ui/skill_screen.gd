@@ -7,6 +7,8 @@ var book: RefCounted
 var open_button: Button
 var _panel: Control
 var _selected := ""
+var in_town := func() -> bool: return true ## Sıfırlama yalnız kasabada.
+var _sure := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -39,6 +41,7 @@ func toggle() -> void:
 	elif not get_tree().paused:
 		get_tree().paused = true
 		_selected = ""
+		_sure = false
 		_build()
 
 func select(id: String) -> void:
@@ -68,6 +71,12 @@ func _build() -> void:
 			if book.rank(id) == 0:
 				b.add_theme_color_override("font_color", Color(0.6, 0.6, 0.65))
 			row += 1
+	if not book.hero.reset_used:
+		var reset := _button(_panel, tr("UI_RESET_SURE" if _sure else "UI_RESET"), Rect2(660, 12, 360, 68), _reset)
+		reset.disabled = not in_town.call()
+		if reset.disabled:
+			reset.text = tr("UI_RESET_TOWN")
+			reset.add_theme_font_size_override("font_size", 18)
 	if _selected != "":
 		_build_detail()
 
@@ -94,6 +103,13 @@ func _build_detail() -> void:
 	if s["tur"] == "aktif" and book.rank(_selected) > 0:
 		for slot in 2:
 			_button(_panel, "%s %d" % [tr("UI_SLOT"), slot + 1], Rect2(290 + slot * 240, 580, 220, 80), _assign.bind(slot))
+
+## İki kez basınca sıfırlar.
+func _reset() -> void:
+	if _sure:
+		book.reset()
+	_sure = not _sure
+	select("")
 
 func _learn() -> void:
 	book.learn(_selected)

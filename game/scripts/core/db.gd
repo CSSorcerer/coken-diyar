@@ -31,3 +31,11 @@ func count() -> int:
 static func read_json(path: String) -> Dictionary:
 	var v: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	return v if v is Dictionary else {}
+
+## Ön eki tutan bütün veriler: kimlik -> veri.
+func all(prefix: String) -> Dictionary:
+	var out := {}
+	for id: String in registry:
+		if id.begins_with(prefix) and has_id(id):
+			out[id] = get_data(id)
+	return out

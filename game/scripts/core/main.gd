@@ -11,6 +11,8 @@ const Atmosphere := preload("res://game/scripts/fx/atmosphere.gd")
 const Menu := preload("res://game/scripts/ui/menu.gd")
 const MouseControl := preload("res://game/scripts/player/mouse_control.gd")
 const DesktopLayout := preload("res://game/scripts/ui/desktop_layout.gd")
+const Traps := preload("res://game/scripts/map/traps.gd")
+const Automap := preload("res://game/scripts/ui/automap.gd")
 const Hero := preload("res://game/scripts/core/hero.gd")
 const Feedback := preload("res://game/scripts/fx/feedback.gd")
 const Models := preload("res://game/scripts/map/models.gd")
@@ -33,6 +35,7 @@ var start_at := Vector3.ZERO
 var exit_at := Vector3.INF ## Sonraki bölgenin merdiveni; yoksa INF.
 var exit_marker: Node3D
 var karo := {}
+var traps := Traps.new()
 var potion_rules := {}
 var loot := Loot.new()
 var inventory := Inventory.new()
@@ -51,19 +54,18 @@ func _ready() -> void:
 	player.fall_ratio = denge["dusme_can_orani"]
 	player.fall_invuln = denge["dusme_dokunulmazlik_sn"]
 	room.target = player
-	var defs := {}
-	for id: String in Db.registry:
-		if (id.begins_with("ENM_") or id.begins_with("BOS_")) and Db.has_id(id):
-			defs[id] = Db.get_data(id)
+	var defs: Dictionary = Db.all("ENM_")
+	defs.merge(Db.all("BOS_"))
 	swarm_view.setup(defs, denge, room, player)
 	exit_marker = Models.instance("MDL_020")
 	add_child(exit_marker)
-	load_map("MAP_001")
-	var weapons := {}
-	for id: String in Db.registry:
-		if id.begins_with("WPN_") and Db.has_id(id):
-			weapons[id] = Db.get_data(id)
-	arsenal_view.setup(weapons, swarm_view.swarm, player, Db.get_data("CHR_001")["silah"])
+	traps.defs = Db.all("TRP_")
+	traps.room = room
+	traps.player = player
+	traps.swarm = swarm_view.swarm
+	add_child(traps)
+	load_map(Town.FIRST_MAP)
+	arsenal_view.setup(Db.all("WPN_"), swarm_view.swarm, player, Db.get_data("CHR_001")["silah"])
 	_setup_hero(denge)
 	_setup_loot(denge)
 	_setup_skills()
@@ -78,11 +80,15 @@ func _ready() -> void:
 	mouse.setup(self)
 	var menu := Menu.new()
 	$Ui.add_child(menu)
+	var automap := Automap.new()
+	$Ui.add_child(automap)
+	$Ui.move_child(automap, $Ui/Hud.get_index())
+	automap.setup(self)
 	var layout := DesktopLayout.new()
 	$Ui.add_child(layout)
 	# Açılan ekranların altında kalsın.
 	$Ui.move_child(layout, $Ui/Hud.get_index() + 1)
-	layout.setup(self, [$Ui/Karakter.open_button, $Ui/Envanter.open_button, $Ui/Agac.open_button], [town.portal_button, town.log_button, menu.open_button])
+	layout.setup(self, [$Ui/Karakter.open_button, $Ui/Envanter.open_button, $Ui/Agac.open_button], [town.portal_button, town.log_button, menu.open_button, automap.open_button])
 	numbers.camera = camera
 	Feedback.connect_all(self)
 	$Ui/Hud.player = player
@@ -117,6 +123,7 @@ func load_map(id: String) -> void:
 	if map.has("cikis"):
 		room.protect(exit_at)
 		exit_marker.position = exit_at
+	traps.build(rows, map.get("tuzaklar", []), map_seed + 3)
 	if not map.has("izgara"):
 		room.decorate(0.07, map_seed + 2)
 	var swarm: RefCounted = swarm_view.swarm
@@ -142,13 +149,9 @@ func _setup_hero(denge: Dictionary) -> void:
 		return arsenal.damage(arsenal.weapon(Db.get_data("CHR_001")["silah"]))
 
 func _setup_loot(denge: Dictionary) -> void:
-	for id: String in Db.registry:
-		if id.begins_with("ITM_") and Db.has_id(id):
-			loot.items[id] = Db.get_data(id)
-		elif id.begins_with("AFX_") and Db.has_id(id):
-			loot.affixes[id] = Db.get_data(id)
-		elif id.begins_with("SET_"):
-			inventory.sets[id] = Db.get_data(id)
+	loot.items = Db.all("ITM_")
+	loot.affixes = Db.all("AFX_")
+	inventory.sets = Db.all("SET_")
 	loot.rules = denge["ganimet"]
 	loot.rng.randomize()
 	inventory.items = loot.items
@@ -193,6 +196,7 @@ func _setup_skills() -> void:
 	skill_view.player = player
 	touch.book = book
 	$Ui/Agac.book = book
+	$Ui/Agac.in_town = func() -> bool: return town.inside
 
 func _setup_belt_and_save(denge: Dictionary) -> void:
 	var potion: Dictionary = denge["iksir"]
@@ -238,9 +242,7 @@ func _process(_delta: float) -> void:
 		inventory.drink("mana", player.health, potion_rules["mana"])
 
 func _setup_quests() -> void:
-	for id: String in Db.registry:
-		if id.begins_with("QST_") and Db.has_id(id):
-			quests.defs[id] = Db.get_data(id)
+	quests.defs = Db.all("QST_")
 	quests.restore(Save.read().get("kahraman", {}).get("gorevler", {}))
 	swarm_view.swarm.removed.connect(func(_at: Vector3, data: Dictionary, _fell: bool) -> void:
 		quests.on_kill(data["id"], data.get("sampiyon", false)))

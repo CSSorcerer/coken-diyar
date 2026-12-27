@@ -33,5 +33,10 @@
   "sampiyon_sans": 0.35,
   "benzersiz": 2,
   "en_az_uzaklik": 11
- }
+ },
+ "tuzaklar": [
+  "TRP_001",
+  "TRP_002",
+  "TRP_003"
+ ]
 }

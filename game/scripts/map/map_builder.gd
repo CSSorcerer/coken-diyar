@@ -1,5 +1,5 @@
 extends RefCounted
-## Odaları tohumla 3x3 dizer (GDD 06). Merkezde merkez oda; diğerleri döner ve aynalanır.
+## Odaları tohumla dizer (GDD 06): `boyut` yoksa 3x3 ve ortada merkez oda. Diğerleri döner ve aynalanır.
 
 const SIDE := 3
 const MAX_REPEAT := 2
@@ -8,14 +8,15 @@ const MAX_REPEAT := 2
 static func build(map: Dictionary, rooms: Dictionary, seed_value: int) -> Array:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_value
-	var center: String = map["merkez_oda"]
+	var center: String = map.get("merkez_oda", "")
+	var size: Array = map.get("boyut", [SIDE, SIDE])
 	var pool: Array = (map["odalar"] as Array).filter(func(id: String) -> bool: return id != center)
 	var used := {}
 	var rows: Array = []
-	for ry in SIDE:
+	for ry in int(size[1]):
 		var line: Array = []
-		for rx in SIDE:
-			if rx == 1 and ry == 1:
+		for rx in int(size[0]):
+			if center != "" and rx == 1 and ry == 1:
 				line.append(rooms[center])
 				continue
 			var id: String = pool[rng.randi_range(0, pool.size() - 1)]

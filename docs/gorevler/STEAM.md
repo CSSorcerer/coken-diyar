@@ -22,7 +22,7 @@ Oku: 05
 Yap: Altın renkli adlı eşyalar, ışık sütunu, 1 set.
 Bitti: boss ve benzersiz canavar bunlardan düşürüyor.
 
-## T-S06 GDD'de kalan eksikler
+## T-S06 GDD'de kalan eksikler (YAPILDI)
 Oku: 06, 07, 04
 Yap: Tuzaklar, Mezarlık Yolu, yetenek sıfırlama, harita ekranı.
 Bitti: dördü de oyunda.

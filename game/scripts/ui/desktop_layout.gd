@@ -14,9 +14,10 @@ func setup(main_node: Node, right: Array[Button], left: Array[Button]) -> void:
 	_right = right
 	_left = left
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	for n in 3:
+	for n in right.size():
 		_keys[right[n]] = ["C", "I", "K"][n]
-		_keys[left[n]] = ["T", "L", "Esc"][n]
+	for n in left.size():
+		_keys[left[n]] = ["T", "L", "Esc", "Tab"][n]
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_apply(not main.touch.visible)
@@ -57,6 +58,9 @@ func _process(_delta: float) -> void:
 	# Bir ekran açıkken köşe düğmeleri onun üstüne binmesin.
 	for b: Button in _keys:
 		b.visible = not get_tree().paused
+	if get_tree().paused:
+		main.town.talk_button.hide()
+		main.town.quest_button.hide()
 	queue_redraw()
 
 func _draw() -> void:

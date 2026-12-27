@@ -212,3 +212,9 @@ SET_001_NAME,Gece Vardiyası,Night Shift
 UI_SET_PIECES,parça,pieces
 UI_BAG_HINT,Sağ tık: kuşan · Sürükle: taşı ya da dışarı at,Right-click: equip · Drag: move or drop outside
 UI_SELL_FOR,Satış,Sells for
+MAP_009_NAME,Mezarlık Yolu,Graveyard Road
+UI_MAP,Harita,Map
+UI_UNKNOWN_PLACE,??? (henüz bulunmadı),??? (not found yet)
+UI_RESET,Puanları sıfırla (1 kez),Reset points (once)
+UI_RESET_SURE,Emin misin? Yeniden bas,Sure? Press again
+UI_RESET_TOWN,Puan sıfırlama yalnız kasabada,Points can only be reset in town

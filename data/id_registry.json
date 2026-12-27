@@ -207,6 +207,10 @@
   "ad": "Bekçi Arenası",
   "status": "active"
  },
+ "MAP_009": {
+  "ad": "Mezarlık Yolu",
+  "status": "active"
+ },
  "MDL_001": {
   "ad": "Kurye",
   "status": "active"
@@ -285,6 +289,18 @@
  },
  "MDL_020": {
   "ad": "Merdiven",
+  "status": "active"
+ },
+ "MDL_021": {
+  "ad": "Dikenli plaka",
+  "status": "active"
+ },
+ "MDL_022": {
+  "ad": "Alev çatlağı",
+  "status": "active"
+ },
+ "MDL_023": {
+  "ad": "Salınan çan",
   "status": "active"
  },
  "MUS_001": {

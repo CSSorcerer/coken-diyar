@@ -8,6 +8,7 @@ const TEST_ROOM := "ROM_001" ## T-D10'da 3x3 harita gelecek.
 @onready var player: Node3D = $Oyuncu
 @onready var camera: Camera3D = $Kamera
 @onready var touch: Control = $Ui/Dokunmatik
+@onready var swarm_view: Node3D = $Dusmanlar
 
 func _ready() -> void:
 	InputSetup.ensure()
@@ -22,7 +23,12 @@ func _ready() -> void:
 	player.fall_ratio = denge["dusme_can_orani"]
 	player.fall_invuln = denge["dusme_dokunulmazlik_sn"]
 	player.health.died.connect($Ui/Son.open)
+	var defs := {}
+	for id: String in Db.get_data("MAP_001")["dusmanlar"]:
+		defs[id] = Db.get_data(id)
+	swarm_view.setup(defs, denge, waves, room, player)
 	$Ui/Hud.player = player
+	$Ui/Hud.swarm = swarm_view.swarm
 	camera.follow(player)
 	touch.player = player
 	var v := FileAccess.get_file_as_string("res://version.txt").strip_edges()

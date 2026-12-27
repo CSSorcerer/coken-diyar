@@ -62,19 +62,33 @@ func nearest_safe(pos: Vector3) -> Vector3:
 				best = tile_center(i)
 	return best
 
-func interval() -> float:
-	var value: float = phases[0]["cokme_aralik"]
+## Şu anki dalga evresi.
+func phase() -> Dictionary:
+	var current: Dictionary = phases[0]
 	for p: Dictionary in phases:
 		if elapsed >= p["bas"]:
-			value = p["cokme_aralik"]
-	return value
+			current = p
+	return current
+
+## Oyuncudan en az `min_distance` uzakta sağlam bir karo; yoksa en uzağı.
+func spawn_point(rng: RandomNumberGenerator, from: Vector3, min_distance: float) -> Vector3:
+	var far: Array[Vector3] = []
+	var best := from
+	for i in grid.state.size():
+		if grid.state[i] == TileGrid.SAGLAM:
+			var at := tile_center(i)
+			if at.distance_to(from) >= min_distance:
+				far.append(at)
+			elif at.distance_to(from) > best.distance_to(from):
+				best = at
+	return far[rng.randi_range(0, far.size() - 1)] if not far.is_empty() else best
 
 func _process(delta: float) -> void:
 	elapsed += delta
 	grid.tick(delta)
 	_next_collapse -= delta
 	if _next_collapse <= 0.0 and target:
-		_next_collapse = interval()
+		_next_collapse = phase()["cokme_aralik"]
 		grid.try_collapse(tile_at(target.position))
 	# Yalnız hareketli karolar (ve az önce yerine oturanlar) güncellenir.
 	for i: int in _drawn.keys():

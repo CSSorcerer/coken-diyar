@@ -1,8 +1,8 @@
 # DURUM
 Aşama: DEMO
-Sıradaki kart: T-D05 (Opus)
-Son yapılan: T-D04: düşme, can barı, ölüm, yeniden başlat.
-Yarım kalan: T-D02..D04 telefonda denenecek.
+Sıradaki kart: T-D06
+Son yapılan: T-D05: düşman sürüsü, dalgalar, temas hasarı, boşluğa düşme.
+Yarım kalan: T-D02..D05 telefonda denenecek.
 Açık hatalar: yok
 Kararlar: Godot 4.7.2'de sabit. Dönen karo adaya kalacaksa havada bekler.
 Notlar:

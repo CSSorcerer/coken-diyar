@@ -69,18 +69,18 @@ func _step() -> void:
 			s.say("adim_tas")
 			if _wet > 0.0:
 				_wet -= 1.0
-				out.mark(Sprites.SOLE, at, 0.42, life * 0.6, Color(0.02, 0.06, 0.07, 0.16 * _wet), yaw)
+				out.mark(Sprites.SOLE, at, 0.5, life * 0.6, Color(0.01, 0.05, 0.06, 0.18 * _wet), yaw)
 				return
 			s.puff(at, 1, 0.3, 0.2)
 		"saman":
-			out.mark(Sprites.SOLE, at, 0.42, life, Color(0.12, 0.07, 0.04, 0.42), yaw)
-			s.puff(at, 1, 0.4, 0.22, Color.TRANSPARENT, -way * 0.4)
+			out.mark(Sprites.SOLE, at, 0.5, life, Color(0.1, 0.06, 0.03, 0.75), yaw)
+			s.puff(at, 2, 0.45, 0.38, Color.TRANSPARENT, -way * 0.4)
 			if out.rng.randf() < 0.4:
 				out.fly(Sprites.STRAW, Sprites.TUMBLE, at, -way * 0.8 + Vector3(out.rng.randf_range(-0.5, 0.5), 1.3, 0), 2.6, 0.2, 0.2, Color.WHITE, 0.0, 7.0, 1.0, 6.0)
 			s.say("adim_saman")
 		_:
-			out.mark(Sprites.SOLE, at, 0.42, life, Color(0.03, 0.035, 0.06, 0.36), yaw)
-			s.puff(at, 1, 0.4, 0.26, Color.TRANSPARENT, -way * 0.5)
+			out.mark(Sprites.SOLE, at, 0.5, life, Color(0.02, 0.025, 0.04, 0.8), yaw)
+			s.puff(at, 2, 0.45, 0.42, Color.TRANSPARENT, -way * 0.5)
 			var green: bool = float(s.ground().painted.theme["ot"]["oran"]) > 0.0
 			if green and out.rng.randf() < 0.18: # Basılan ot kopar.
 				out.fly(Sprites.LEAF_B, Sprites.TUMBLE, at, -way * 0.7 + Vector3(0, 1.5, 0), 2.0, 0.16, 0.16, Color(0.6, 0.85, 0.7), 0.0, 5.0, 1.4, 5.0)
@@ -93,7 +93,7 @@ func _monsters() -> void:
 	var far: float = s.cfg["yurume"]["canavar_uzaklik"]
 	for i: int in swarm.count():
 		var d: Dictionary = swarm.look[i]
-		if d.is_empty() or swarm.falling[i] > 0.0 or not d["clip"] in ["run", "charge"] or not s.seen(swarm.pos[i], far):
+		if not d.has("size") or swarm.falling[i] > 0.0 or not d["clip"] in ["run", "charge"] or not s.seen(swarm.pos[i], far):
 			continue
 		var body: String = s.cfg["beden"].get(swarm.kind[i], "kabuk")
 		var clip: float = {"kabuk": 0.5, "kefen": 1.0, "plaka": 0.4 if d["clip"] == "charge" else 0.8, "mezar": 1.2}[body]

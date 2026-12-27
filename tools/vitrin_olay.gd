@@ -20,7 +20,7 @@ static func start(main: Node, scene: String) -> void:
 			break
 	if KINDS.has(scene):
 		var far := 4.6 if scene in ["ates", "uyari", "mermi", "bekci"] else 2.6
-		main.swarm_view.swarm.spawn(KINDS[scene], main.player.position + Vector3(far * 0.6, 0, -far * 0.8), 0.0)
+		main.swarm_view.swarm.spawn(KINDS[scene], main.room.nearest_safe(main.player.position + Vector3(far * 0.6, 0, -far * 0.8)), 0.0)
 	if scene == "vurus":
 		main.swarm_view.swarm.spawn("ENM_002", main.player.position + Vector3(-1.8, 0, -2.4), 0.0)
 		main.swarm_view.swarm.spawn("ENM_003", main.player.position + Vector3(3.2, 0, 0.4), 0.0)
@@ -51,6 +51,8 @@ static func step(main: Node, scene: String, n: int) -> void:
 		for id: String in ["SKL_001", "SKL_002"] + book.skills.keys():
 			if book.skills[id]["tur"] == "aktif":
 				book.ranks[id] = 3
+	if scene == "topla" and n > 100:
+		main.ground_loot.radius = 5.0
 	if n != START:
 		return
 	var fire := func(behavior: String) -> void:
@@ -87,8 +89,8 @@ static func step(main: Node, scene: String, n: int) -> void:
 			main.hero.leveled.emit()
 		"iksir":
 			main.inventory.add_potion("can")
-			hero.health.hp = 1000.0
-			main.get_tree().create_timer(0.1).timeout.connect(func() -> void: main.inventory.drink("can", hero.health, 0.001))
+			hero.health.hp = hero.health.max_hp * 0.3
+			main.get_tree().create_timer(0.1).timeout.connect(func() -> void: main.inventory.drink("can", hero.health, 0.4))
 		"dusukcan":
 			hero.health.hp = hero.health.max_hp * 0.06
 		"oldu":

@@ -32,7 +32,7 @@ func rattle(tile: int) -> void:
 			_wake(i, Vector3(rng.randf_range(-0.4, 0.4), rng.randf_range(0.7, 1.5), rng.randf_range(-0.4, 0.4)))
 
 func _wake(i: int, speed: Vector3) -> void:
-	if flying.size() + guest >= fly_cap:
+	if _full():
 		return
 	resting.remove_at(resting.find(i))
 	_leave_tile(i)

@@ -21,9 +21,8 @@ var drops: Array[Dictionary] = []
 
 ## `at`: çıktığı yer (ölen canavar, açılan sandık); birkaç karış ötesine düşer.
 func drop(entry: Dictionary, at: Vector3) -> void:
-	var spread := Vector3(randf_range(-0.6, 0.6), 0, randf_range(-0.6, 0.6))
 	var node := Node3D.new()
-	node.position = at + spread
+	node.position = _free_spot(at)
 	add_child(node)
 	var part: String = PARTS.get(entry["tur"], "iksir")
 	if entry["tur"] == "iksir" and entry["cins"] == "mana":
@@ -38,6 +37,22 @@ func drop(entry: Dictionary, at: Vector3) -> void:
 		if record["sinif"] >= 3:
 			precious.emit()
 	drops.append(record)
+
+## Birkaç yer dener, en boşunu seçer: yığılan ganimetin adları üst üste binmesin.
+func _free_spot(at: Vector3) -> Vector3:
+	var best := at
+	var best_gap := -1.0
+	for n in 8:
+		var spot := at + Vector3(randf_range(-0.6, 0.6), 0, randf_range(-0.6, 0.6)) * (1.0 + n * 0.12)
+		var gap := 1.1
+		for other in drops:
+			gap = minf(gap, (other["node"].position as Vector3).distance_to(spot))
+		if gap > best_gap:
+			best = spot
+			best_gap = gap
+		if gap >= 1.1:
+			break
+	return best
 
 ## Adı, yere değince görünür.
 func _label(item: Dictionary, tint: Color) -> Label3D:

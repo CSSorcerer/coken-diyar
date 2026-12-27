@@ -13,7 +13,7 @@ const HIDDEN := Transform3D(Basis(Vector3.ZERO, Vector3.ZERO, Vector3.ZERO), Vec
 var clock := 0.0
 var live := 0 ## Havadaki parça sayısı (yıkımla ortak bütçe).
 var budget := 150 ## Yıkımın ve olayların toplam uçan parçası (GDD 11).
-var others := 0 ## Yıkımın şu an uçan parçaları.
+var rival: Node3D ## Yıkımın parçaları (wreck/debris.gd): aynı bütçeden harcar.
 var ground_cap := 40
 var now_cap := 96
 var fly_cap := 90
@@ -94,7 +94,7 @@ func mark(cell: int, at: Vector3, size: float, life: float, color: Color, yaw :=
 
 ## Tek resim uçurur. Ortak bütçe doluysa false. `light` 1: ışık, 0: boyalı eşya.
 func fly(cell: int, mode: int, at: Vector3, speed: Vector3, life: float, from: float, to: float, color := Color.WHITE, light := 0.0, gravity := 0.0, drag := 0.0, spin := 0.0, angle := INF) -> bool:
-	if live + others >= budget or live >= fly_cap:
+	if live + (rival.flying.size() if rival else 0) >= budget or live >= fly_cap:
 		return false
 	# Halkada sıradaki boş yer; bütçe dolmadığı için hep vardır.
 	while _ends[_next_fly] > clock:

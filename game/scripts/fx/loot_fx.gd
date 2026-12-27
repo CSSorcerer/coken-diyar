@@ -123,13 +123,13 @@ func _shine(drop: Dictionary, at: Vector3, t: float) -> void:
 		if fmod(t + drop["yon"], 3.0) < 0.35: # Arada bir parlar: gözden kaçmasın.
 			out.now(Sprites.SPARK, Sprites.FACE, at + Vector3(0.05, 0.32, 0), 0.5, 0.5, Color(tint.lightened(0.4), sin(fmod(t + drop["yon"], 3.0) / 0.35 * PI)), 1.0, t)
 		return
-	out.now(Sprites.GLOW, Sprites.FLAT, at + Vector3(0, 0.13, 0), 1.7, 1.7, Color(tint, [0.16, 0.5, 0.55, 0.65, 0.75][rank] * breath * rise), 1.0)
+	out.now(Sprites.GLOW, Sprites.FLAT, at + Vector3(0, 0.1, 0), 1.9, 1.9, Color(tint, [0.16, 0.8, 0.6, 0.75, 0.75][rank] * breath * rise), 1.0)
 	if rank >= 2:
 		out.now(Sprites.RAYS, Sprites.FLAT, at + Vector3(0, 0.14, 0), 2.1, 2.1, Color(tint, 0.6 * breath * rise), 1.0, t * 0.35)
 	if rank >= 3:
 		var tall := 4.6 * rise
-		out.now(Sprites.BEAM, Sprites.STAND, at, 0.85, tall, Color(tint, 0.62 * breath), 1.0)
-		out.now(Sprites.BEAM, Sprites.STAND, at, 0.4 + 0.08 * sin(t * 3.1), tall * 0.75, Color(tint.lightened(0.5), 0.5), 1.0)
+		out.now(Sprites.BEAM, Sprites.STAND, at, 1.0, tall, Color(tint, 1.0 * breath), 1.0)
+		out.now(Sprites.BEAM, Sprites.STAND, at, 0.4 + 0.08 * sin(t * 3.1), tall * 0.75, Color(tint.lightened(0.5), 0.8), 1.0)
 		if s.rng.randf() < 0.05:
 			out.fly(Sprites.SPARK, Sprites.FACE, at + Vector3(s.rng.randf_range(-0.3, 0.3), 0.2, 0), Vector3(0, 1.1, 0), 1.8, 0.24, 0.06, Color(tint.lightened(0.3), 1.0), 1.0, 0.0, 0.2, 2.0)
 

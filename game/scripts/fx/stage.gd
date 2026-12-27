@@ -16,7 +16,9 @@ var wreck: Node3D ## Yıkım (wreck/ruin.gd): parça, toz ve yanık ondan isteni
 var sprites := Sprites.new()
 var parts := {} ## Ad -> olay parçası.
 var rng := RandomNumberGenerator.new()
+var lamp_out := 0.0 ## 1: kahraman öldü, fenerin ışığı çekilir.
 var lamp_boost := 0.0 ## Kahramanın fenerine eklenen parlaklık; olay geçince söner.
+var lamp: OmniLight3D ## Kahramanın feneri (atmosphere.gd).
 var _lights: Array[OmniLight3D] = []
 var _later: Array[Dictionary] = []
 var _wave := {"at": Vector3.ZERO, "t": 1.0, "life": 1.0, "wide": 1.0, "power": 0.0}
@@ -27,6 +29,7 @@ func setup(main_node: Node3D, ruin: Node3D) -> void:
 	wreck = ruin
 	cfg = JSON.parse_string(FileAccess.get_file_as_string("res://data/olay.json"))
 	add_child(sprites)
+	wreck.debris.guests = sprites
 	for n in LIGHTS:
 		var light := OmniLight3D.new()
 		light.visible = false
@@ -75,9 +78,8 @@ func _process(delta: float) -> void:
 func tick(delta: float) -> void:
 	if ground().painted != _floor:
 		_enter()
-	sprites.others = wreck.debris.flying.size() if wreck.alive else 0
+	sprites.rival = wreck.debris if wreck.alive and field() else null
 	sprites.begin(delta)
-	wreck.debris.guest = sprites.live
 	for n in range(_later.size() - 1, -1, -1):
 		_later[n]["wait"] -= delta
 		if _later[n]["wait"] <= 0.0:
@@ -92,6 +94,8 @@ func tick(delta: float) -> void:
 			light.light_energy = move_toward(light.light_energy, 0.0, delta * float(light.get_meta("sonme")))
 			light.visible = light.light_energy > 0.01
 	_blow(delta)
+	if lamp_out > 0.0:
+		lamp.light_energy = move_toward(lamp.light_energy, 0.5, delta * 0.9)
 
 # --- Ortak araçlar ---
 
@@ -131,7 +135,7 @@ func puff(at: Vector3, count: int, wide: float, alpha := 0.35, tone := Color(0, 
 		sprites.fly(Sprites.MIST + rng.randi_range(0, 1), Sprites.FACE, at + out * 0.12 + Vector3(0, 0.12, 0), out + way + Vector3(0, rng.randf_range(0.2, 0.7), 0), rng.randf_range(0.5, 1.0), wide * 0.5, wide * rng.randf_range(1.1, 1.7), Color(color, alpha * rng.randf_range(0.7, 1.0)), 0.0, 0.0, 2.6, rng.randf_range(-0.8, 0.8))
 
 func dust_tone() -> Color:
-	var theme: Dictionary = _floor.theme
+	var theme: Dictionary = ground().painted.theme
 	return Color(theme["yikim"]["toz"] as String).lightened(0.15) if theme.has("yikim") else Color("b8a184")
 
 func standing(at: Vector3) -> bool:

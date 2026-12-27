@@ -118,9 +118,9 @@ func _eye_fire() -> void:
 		var side := way.cross(Vector3.UP) * sin(out.clock * 7.0 + shot["tohum"]) * 0.09 # Süzülür gibi salınır.
 		var at: Vector3 = shot["pos"] + side
 		var beat := sin(out.clock * 19.0 + shot["tohum"])
-		out.now(Sprites.TRAIL, Sprites.STREAK, at - way * 0.5, 1.5, 1.5, Color(DANGER, 0.85), 1.0, 0.0, way)
-		out.now(Sprites.GLOW, Sprites.FACE, at, 1.25, 1.25, Color(DANGER, 0.5), 1.0)
-		out.now(Sprites.WISP if beat > 0.0 else Sprites.WISP_B, Sprites.STREAK, at - way * 0.2, 1.15, 1.15, Color(EYE, 1.3), 1.0, 0.0, way)
+		out.now(Sprites.TRAIL, Sprites.STREAK, at - way * 0.6, 1.9, 1.9, Color(DANGER, 1.0), 1.0, 0.0, way)
+		out.now(Sprites.GLOW, Sprites.FACE, at, 1.5, 1.5, Color(DANGER, 0.34), 1.0)
+		out.now(Sprites.WISP if beat > 0.0 else Sprites.WISP_B, Sprites.STREAK, at - way * 0.25, 1.6, 1.6, Color(EYE, 1.1), 1.0, 0.0, way)
 		out.now(Sprites.GLOW, Sprites.FLAT, Vector3(at.x, 0.12, at.z), 1.5, 1.5, Color(DANGER, 0.32), 1.0)
 		if at.distance_to(shot["iz"]) > 0.7:
 			shot["iz"] = at

@@ -16,7 +16,7 @@ void vertex() {
 void fragment() {
 	float kenar = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 1.6);
 	float lif = texture(gurultu, vec2(boy * 1.6, UV.x * 2.0)).r;
-	float kalan = smoothstep(1.0 - COLOR.a - 0.12, 1.0 - COLOR.a + 0.25, lif);
+	float kalan = smoothstep(0.55 - COLOR.a, 0.85 - COLOR.a, lif);
 	ALBEDO = COLOR.rgb;
-	ALPHA = (0.12 + kenar * 0.75) * COLOR.a * kalan;
+	ALPHA = (0.22 + kenar * 0.75) * COLOR.a * kalan;
 }

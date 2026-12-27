@@ -4,7 +4,7 @@ extends RefCounted
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
 const RED := Color(1.0, 0.25, 0.18) ## Kırmızı yalnız kahramanın (GDD 08).
 const BLUE := Color(0.35, 0.62, 1.0)
-const GOLD := Color(1.0, 0.82, 0.45)
+const GOLD := Color(1.0, 0.74, 0.38)
 
 static var fell := false ## Son oyun ölümle bitti: bu açılış uyanıştır.
 
@@ -85,7 +85,7 @@ func _potion(kind: String) -> void:
 func _hurt(amount: float) -> void:
 	var out: Sprites = s.sprites
 	var share := clampf(amount / s.main.player.health.max_hp, 0.05, 0.6)
-	out.fly(Sprites.FLASH, Sprites.FACE, _hero(1.0), Vector3.ZERO, 0.14, 0.8, 1.6 + share, Color(RED, 0.9), 1.0)
+	out.fly(Sprites.FLASH, Sprites.FACE, _hero(1.0), Vector3.ZERO, 0.13, 0.6, 1.2 + share, Color(RED, 0.8), 1.0)
 	out.burst(Sprites.CLOTH, Sprites.TUMBLE, _hero(1.0), 2 + int(share * 6.0), 2.8, 3.0, 0.22, Color(3.4, 0.55, 0.4), 0.0, 5.0, Vector3.ZERO, 1.5)
 	out.burst(Sprites.STRAW, Sprites.TUMBLE, _hero(1.1), 2, 2.2, 3.0, 0.24, Color.WHITE, 0.0, 6.0) # Sırttaki kolinin samanı.
 	s.lamp_boost = -0.9 # Fener sarsılır, ışık kısılır.
@@ -114,6 +114,7 @@ func _low(delta: float) -> void:
 
 func _died() -> void:
 	fell = true
+	s.lamp_out = 1.0 # Fener ağır ağır kısılır.
 	s.process_mode = Node.PROCESS_MODE_ALWAYS # Oyun dursa da son mektuplar yere insin.
 	var out: Sprites = s.sprites
 	s.later(0.5, func() -> void: # Koli açılır: teslim edilemeyenler saçılır.
@@ -221,9 +222,9 @@ func _gate(at: Vector3, size: float) -> void:
 	var out: Sprites = s.sprites
 	var t: float = out.clock
 	var middle := at + Vector3(0, 1.35, -0.5)
-	out.now(Sprites.GLOW, Sprites.FACE, middle, 3.6 * size, 3.6 * size, Color(BLUE, 0.4), 1.0)
-	out.now(Sprites.PORTAL, Sprites.FACE, middle, 2.4 * size, 2.4 * size, Color(BLUE, 0.95), 1.0, -t * 1.7)
-	out.now(Sprites.PORTAL, Sprites.FACE, middle, 1.5 * size, 1.5 * size, Color(BLUE.lightened(0.5), 0.7), 1.0, t * 2.6)
+	out.now(Sprites.GLOW, Sprites.FACE, middle, 3.8 * size, 3.8 * size, Color(0.12, 0.3, 0.8, 0.35), 1.0)
+	out.now(Sprites.PORTAL, Sprites.FACE, middle, 2.7 * size, 2.7 * size, Color(0.16, 0.36, 0.85, 0.75), 1.0, -t * 1.7)
+	out.now(Sprites.PORTAL, Sprites.FACE, middle, 1.6 * size, 1.6 * size, Color(0.3, 0.6, 1.0, 0.5), 1.0, t * 2.6)
 	out.now(Sprites.GLOW, Sprites.FLAT, at + Vector3(0, 0.13, 0), 3.0 * size, 3.0 * size, Color(BLUE, 0.4), 1.0)
 	for n in 4:
 		var a := t * 0.9 + n * PI / 2.0

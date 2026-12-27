@@ -26,7 +26,7 @@ var left := PackedFloat32Array()
 var kind := PackedByteArray()
 var slot := PackedInt32Array()
 var _colors := PackedColorArray()
-var guest := 0 ## Olay resimlerinin uçanları (fx/sprites.gd): bütçe ortaktır.
+var guests: Node3D ## Olay resimleri (fx/sprites.gd): uçan parça bütçesi ortaktır.
 var extra: Array[Mesh] = [] ## Canavardan kopanlar (fx/deaths.gd); taş saçarken seçilmezler.
 var _own := 0 ## Taş çeşidi sayısı; `extra` bunların arkasında durur.
 var on_tile := {} ## Karo -> üstünde yatan parçalar.
@@ -82,16 +82,19 @@ func clear() -> void:
 	_h = room.grid.height
 	_tile = room.tile_size
 
+func _full() -> bool:
+	return flying.size() + (guests.live if guests else 0) >= fly_cap
+
 ## Tek parça fırlatır; sınır doluysa false (en eski iz bekletilmez, yalnız yeni parça eksilir).
 func launch(at: Vector3, speed: Vector3, scale_by := 1.0) -> bool:
-	if flying.size() + guest >= fly_cap or _free.is_empty() or _sets.is_empty():
+	if _full() or _free.is_empty() or _sets.is_empty():
 		return false
 	_start(at, speed, rng.randi_range(0, _own - 1), scale_by * rng.randf_range(0.8, 1.6))
 	return true
 
 ## Canavardan kopan parça: `extra` sırası, kendi boyu ve rengiyle. `sticks`: düşünce yere saplanır. Dönen sıra renk vermek içindir; -1: yer yok.
 func throw(part: int, at: Vector3, speed: Vector3, scale_by: float, color := Color.WHITE, sticks := false, yaw := INF) -> int:
-	if flying.size() + guest >= fly_cap or _free.is_empty() or _own + part >= _sets.size():
+	if _full() or _free.is_empty() or _own + part >= _sets.size():
 		return -1
 	var i := _start(at, speed, _own + part, scale_by)
 	left[i] = -1.0 if sticks else 0.0

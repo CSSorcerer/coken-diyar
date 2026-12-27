@@ -9,6 +9,14 @@ func _init() -> void:
 			var before := fails
 			call(m.name)
 			print(("OK   " if fails == before else "HATA ") + str(m.name))
+	for file in DirAccess.get_files_at("res://tests"): # Ayrı dosyadaki bölümler: tests/bolum_*.gd
+		if file.begins_with("bolum_") and file.ends_with(".gd"):
+			var part: RefCounted = load("res://tests/" + file).new(self)
+			for m in part.get_method_list():
+				if str(m.name).begins_with("test_"):
+					var before := fails
+					part.call(m.name)
+					print(("OK   " if fails == before else "HATA ") + str(m.name))
 	print("SONUC: %d hata" % fails)
 	quit(1 if fails > 0 else 0)
 

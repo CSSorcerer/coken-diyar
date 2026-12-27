@@ -3,7 +3,7 @@ extends RefCounted
 ## Çevre: yıkım mumu kısar ve küçük süsü kırar (ruin_links.gd), hava dalgası otu yatırır.
 
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
-const GOLD := Color(1.0, 0.8, 0.42)
+const GOLD := Color(1.0, 0.74, 0.36)
 const FIRE := Color(1.0, 0.5, 0.16)
 const FLIGHT := 0.13 ## Kolinin uçuşu; hasardan gözle seçilmeyecek kadar geç.
 
@@ -77,12 +77,12 @@ func _open(at: Vector3, radius: float) -> void:
 	out.fly(Sprites.FLASH, Sprites.FACE, high, Vector3.ZERO, 0.16, 0.9, radius * 1.3, Color(1.0, 0.86, 0.6, 0.9), 1.0)
 	out.mark(Sprites.PUFFRING, at, 0.8, 0.7, Color(s.dust_tone(), 0.75), 0.0, 0.0, radius * 2.4)
 	out.mark(Sprites.CRACK, at, radius * 1.1, 10.0, Color(0, 0, 0, 0.75), s.rng.randf() * TAU)
-	out.burst(Sprites.BOARD, Sprites.TUMBLE, high, 5, 5.2, 9.0, 0.46, Color.WHITE, 0.0, 13.0)
-	out.burst(Sprites.STRING, Sprites.TUMBLE, high, 2, 3.0, 7.0, 0.36, Color.WHITE, 0.0, 8.0, Vector3.ZERO, 1.6)
+	out.burst(Sprites.BOARD, Sprites.TUMBLE, high, 6, 4.6, 9.0, 0.66, Color.WHITE, 0.0, 13.0)
+	out.burst(Sprites.STRING, Sprites.TUMBLE, high, 2, 3.0, 7.0, 0.5, Color.WHITE, 0.0, 8.0, Vector3.ZERO, 1.6)
 	for n in (stories[_story] as Array).size(): # İçindekiler: önce eşya, sonra kâğıt; kâğıt geç iner.
 		var thing: int = cell_of(stories[_story][n])
-		out.burst(thing, Sprites.TUMBLE, high, 1 if n == 0 else 2, 2.6, 14.0, 0.52 if n == 0 else 0.4, Color.WHITE, 0.0, 10.0 if n == 0 else 3.4, Vector3.ZERO, 1.2 if n == 0 else 2.4)
-	out.burst(Sprites.LETTER, Sprites.TUMBLE, high, 3, 3.4, 8.0, 0.3, Color.WHITE, 0.0, 2.6, Vector3.ZERO, 2.2)
+		out.burst(thing, Sprites.TUMBLE, high, 1 if n == 0 else 2, 2.6, 14.0, 0.8 if n == 0 else 0.62, Color.WHITE, 0.0, 10.0 if n == 0 else 3.4, Vector3.ZERO, 1.2 if n == 0 else 2.4)
+	out.burst(Sprites.LETTER, Sprites.TUMBLE, high, 3, 3.4, 8.0, 0.46, Color.WHITE, 0.0, 2.6, Vector3.ZERO, 2.2)
 	s.flash(high, Color(1.0, 0.8, 0.5), 3.4, 0.3, 5.5)
 	s.gust(at, radius * 1.7, 0.9)
 	s.shaken.emit(0.14)

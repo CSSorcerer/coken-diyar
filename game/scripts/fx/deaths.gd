@@ -56,7 +56,7 @@ func _died(at: Vector3, data: Dictionary, fell: bool) -> void:
 		s.puff(at + Vector3(0, -0.3, 0), 3, 0.9, 0.4)
 		return
 	var d: Dictionary = data["look"]
-	if d.is_empty() or not s.seen(at, 17.0):
+	if not d.has("size") or not s.seen(at, 17.0):
 		return
 	d["sicak"] = 1.0
 	d["yara"] = 1.0

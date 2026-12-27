@@ -17,6 +17,7 @@ var _stage: Node3D ## Olaylar (stage.gd): fenerin parlaması ve kısılması.
 ## Fener ışığı asadaki fenerin kemiğini izler.
 func follow_lantern(stage: Node3D) -> void:
 	_stage = stage
+	stage.lamp = _hero_lamp
 
 func setup(main_node: Node3D) -> void:
 	main = main_node

@@ -60,7 +60,7 @@ func _seen(at: Vector3) -> bool:
 ## Ölen canavar yerinde yıkılır (boşluğa düşen hariç).
 func _fall_down(at: Vector3, data: Dictionary, fell: bool) -> void:
 	var d: Dictionary = data["look"]
-	if fell or d.is_empty():
+	if fell or not d.has("size"):
 		return
 	d["from"] = Anim.row(d, PoseBank.of(data["model"])["clips"])
 	d.merge({"id": data["id"], "at": at, "clip": "die", "t": 0.0, "mix": 0.0}, true)

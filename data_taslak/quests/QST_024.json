@@ -1,0 +1,13 @@
+{
+ "id": "QST_024",
+ "ad": "Son Teslimat",
+ "veren": "NPC_009",
+ "tur": "oldur",
+ "hedef": "BOS_004",
+ "sayi": 1,
+ "odul": {
+  "altin": 3000,
+  "yetenek_puani": 3,
+  "esya": "benzersiz"
+ }
+}

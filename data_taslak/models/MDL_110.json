@@ -1,0 +1,22 @@
+{
+ "id": "MDL_110",
+ "ad": "Boyanmış Tavuk Büyücüsü",
+ "sahip": "CHR_002",
+ "betik": "tools/blender/MDL_110.py",
+ "dosya": "assets/models/MDL_110.glb",
+ "ucgen_butce": 9000,
+ "klipler": [
+  "idle",
+  "run",
+  "attack",
+  "run_attack",
+  "cast",
+  "hit",
+  "die",
+  "glide",
+  "call",
+  "channel",
+  "rest"
+ ],
+ "kemik_en_cok": 48
+}

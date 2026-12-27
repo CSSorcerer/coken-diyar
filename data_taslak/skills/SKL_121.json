@@ -1,0 +1,27 @@
+{
+ "id": "SKL_121",
+ "ad": "Pırpır",
+ "sinif": "CHR_002",
+ "agac": "tuy",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "atil",
+ "mana": 12,
+ "bekleme": 5,
+ "hasar": 16,
+ "hasar_seviye": 6,
+ "mesafe": 6.5,
+ "bosluk_gecer": true,
+ "iz_etki": {
+  "yavas": {
+   "guc": 0.3,
+   "sure": 1.5
+  }
+ },
+ "gerekli_seviye": 6,
+ "satir": 1,
+ "sutun": 0,
+ "hasar_turu": "fiziksel",
+ "hiz": 16,
+ "genislik": 1.2
+}

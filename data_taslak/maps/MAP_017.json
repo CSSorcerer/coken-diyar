@@ -1,0 +1,76 @@
+{
+ "id": "MAP_017",
+ "ad": "Durgun Damar",
+ "perde": 3,
+ "gorunum": "durgun_damar",
+ "odalar": [
+  "ROM_040",
+  "ROM_041",
+  "ROM_042",
+  "ROM_043",
+  "ROM_044"
+ ],
+ "merkez_oda": "ROM_041",
+ "boyut": [
+  3,
+  3
+ ],
+ "baslangic": [
+  0,
+  30
+ ],
+ "dusmanlar": [
+  "ENM_020",
+  "ENM_021",
+  "ENM_023",
+  "ENM_024",
+  "ENM_025"
+ ],
+ "tuzaklar": [
+  "TRP_012",
+  "TRP_013"
+ ],
+ "coken": true,
+ "cokme_aralik": 9,
+ "cokme_gorunum": "buz",
+ "guc": 4.1,
+ "cikis": "MAP_018",
+ "obek": {
+  "sayi": 26,
+  "boyut": [
+   3,
+   7
+  ],
+  "sampiyon_sans": 0.36,
+  "benzersiz": 2,
+  "en_az_uzaklik": 11
+ },
+ "mekanik": [
+  {
+   "tur": "durgun_balon",
+   "sayi": 9,
+   "yaricap": 2.6,
+   "yavas": 0.55,
+   "mermi": 0.25
+  },
+  {
+   "tur": "karanlik",
+   "fener_oran": 0.45
+  },
+  {
+   "tur": "soguk",
+   "isinma_yaricap": 4.0,
+   "dolum": 45,
+   "etki": {
+    "yavas": [
+     0.25,
+     1.0
+    ]
+   }
+  }
+ ],
+ "hedef_seviye": [
+  17,
+  19
+ ]
+}

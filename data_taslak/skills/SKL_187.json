@@ -1,0 +1,23 @@
+{
+ "id": "SKL_187",
+ "ad": "Altı Ayak",
+ "sinif": "CHR_004",
+ "agac": "kurek",
+ "en_cok": 5,
+ "tur": "aktif",
+ "davranis": "alan",
+ "mana": 45,
+ "bekleme": 45,
+ "hasar": 140,
+ "hasar_seviye": 40,
+ "yaricap": 3.5,
+ "uyari": 0.8,
+ "menzil": 7,
+ "gom": 0.2,
+ "gom_seviye": 0.02,
+ "gerekli_seviye": 24,
+ "on_kosul": "SKL_186",
+ "satir": 4,
+ "sutun": 0,
+ "hasar_turu": "fiziksel"
+}

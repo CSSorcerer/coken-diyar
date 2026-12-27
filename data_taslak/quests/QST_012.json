@@ -1,0 +1,12 @@
+{
+ "id": "QST_012",
+ "ad": "Yosun Altındaki Çanlar",
+ "veren": "NPC_006",
+ "tur": "oldur",
+ "hedef": "ENM_011",
+ "sayi": 8,
+ "odul": {
+  "altin": 550,
+  "nitelik_puani": 5
+ }
+}

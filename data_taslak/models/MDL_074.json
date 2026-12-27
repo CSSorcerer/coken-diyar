@@ -1,0 +1,18 @@
+{
+ "id": "MDL_074",
+ "ad": "Boyanmış Çan Mantarı",
+ "sahip": "ENM_011",
+ "betik": "tools/blender/MDL_074.py",
+ "dosya": "assets/models/MDL_074.glb",
+ "ucgen_butce": 2800,
+ "klipler": [
+  "idle",
+  "run",
+  "attack",
+  "hit",
+  "die",
+  "cast",
+  "heal"
+ ],
+ "kemik_en_cok": 32
+}

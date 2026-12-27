@@ -7,6 +7,8 @@ Veri: `data/enemies/`, `data/bosses/`. Koyu gövde, parlayan yeşil göz; tehlik
 | ENM_003 | Toslayan | hazırlanır (turuncu çizgi), düz hücum eder |
 | BOS_001 | Mezar Bekçisi | kürek darbesi karo kırar · Tümsek çağırır · son evrede arena daralır |
 
+Perde 2-4 canavarları (ENM_010..037) ve bossları (BOS_002..004): 17. Yeşil göz "yolda kalmış" demektir (16).
+
 ## Kurallar
 - Sonsuz dalga YOK. Canavarlar bölgeye tohumla öbek öbek yerleştirilir (3-8 tane); öldürülen geri gelmez, yeni girişte harita ve öbekler yenilenir.
 - Uyanma: oyuncu görüş yarıçapına girince veya öbekten biri vurulunca. Uzaklaşınca yerine döner.

@@ -1,0 +1,64 @@
+{
+ "id": "MAP_012",
+ "ad": "Spor Patikası",
+ "perde": 2,
+ "gorunum": "spor_patikasi",
+ "odalar": [
+  "ROM_015",
+  "ROM_016",
+  "ROM_017",
+  "ROM_018",
+  "ROM_019"
+ ],
+ "boyut": [
+  2,
+  4
+ ],
+ "baslangic": [
+  -12,
+  42
+ ],
+ "dusmanlar": [
+  "ENM_010",
+  "ENM_011",
+  "ENM_012"
+ ],
+ "tuzaklar": [
+  "TRP_010"
+ ],
+ "coken": false,
+ "cokme_aralik": 0,
+ "guc": 1.9,
+ "cikis": "MAP_002",
+ "obek": {
+  "sayi": 20,
+  "boyut": [
+   3,
+   6
+  ],
+  "sampiyon_sans": 0.25,
+  "benzersiz": 1,
+  "en_az_uzaklik": 12
+ },
+ "mekanik": [
+  {
+   "tur": "spor_bulutu",
+   "sayi": 10,
+   "yaricap": 2.2,
+   "sure": 5.0,
+   "aralik": [
+    7,
+    12
+   ]
+  },
+  {
+   "tur": "parlak_mantar",
+   "sayi": 18,
+   "kisilma_yaricap": 3.0
+  }
+ ],
+ "hedef_seviye": [
+  9,
+  10
+ ]
+}

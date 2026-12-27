@@ -1,0 +1,14 @@
+{
+ "id": "SKL_195",
+ "ad": "İsimleri Hatırla",
+ "sinif": "CHR_004",
+ "agac": "gomu",
+ "en_cok": 10,
+ "tur": "pasif",
+ "stat": "etki_sure",
+ "artis": 0.06,
+ "gerekli_seviye": 8,
+ "on_kosul": "SKL_193",
+ "satir": 2,
+ "sutun": 1
+}

@@ -1,0 +1,22 @@
+{
+ "id": "MDL_113",
+ "ad": "Boyanmış Saatçi",
+ "sahip": "CHR_005",
+ "betik": "tools/blender/MDL_113.py",
+ "dosya": "assets/models/MDL_113.glb",
+ "ucgen_butce": 9000,
+ "klipler": [
+  "idle",
+  "run",
+  "attack",
+  "run_attack",
+  "cast",
+  "hit",
+  "die",
+  "blink",
+  "wind",
+  "rewind",
+  "rest"
+ ],
+ "kemik_en_cok": 48
+}

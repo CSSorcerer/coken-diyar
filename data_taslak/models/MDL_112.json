@@ -1,0 +1,22 @@
+{
+ "id": "MDL_112",
+ "ad": "Boyanmış Mezarcı Nine",
+ "sahip": "CHR_004",
+ "betik": "tools/blender/MDL_112.py",
+ "dosya": "assets/models/MDL_112.glb",
+ "ucgen_butce": 9000,
+ "klipler": [
+  "idle",
+  "run",
+  "attack",
+  "run_attack",
+  "cast",
+  "hit",
+  "die",
+  "dig",
+  "emerge",
+  "scold",
+  "rest"
+ ],
+ "kemik_en_cok": 48
+}

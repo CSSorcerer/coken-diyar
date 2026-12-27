@@ -1,0 +1,13 @@
+{
+ "id": "NPC_010",
+ "ad": "Ateşçi Yusuf",
+ "gorev": "sifaci",
+ "harita": "MAP_019",
+ "konum": [
+  5,
+  -3
+ ],
+ "renk": "d07848",
+ "model": "MDL_103",
+ "parca": "yusuf"
+}

@@ -1,0 +1,19 @@
+{
+ "id": "SKL_166",
+ "ad": "Sofra Kur",
+ "sinif": "CHR_003",
+ "agac": "kiler",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "alan",
+ "mana": 24,
+ "bekleme": 24,
+ "yaricap": 3.5,
+ "sure": 7,
+ "iyilestir_sn": 0.03,
+ "savunma": 4,
+ "gerekli_seviye": 18,
+ "on_kosul": "SKL_163",
+ "satir": 3,
+ "sutun": 0
+}

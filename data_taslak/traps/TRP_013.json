@@ -1,0 +1,15 @@
+{
+ "id": "TRP_013",
+ "ad": "Kaçak Vagon",
+ "model": "MDL_082",
+ "parca": [
+  "makas",
+  "vagon"
+ ],
+ "davranis": "ray",
+ "aralik": 7.0,
+ "uyari": 1.2,
+ "hiz": 12.0,
+ "hasar": 24,
+ "savurma": 7
+}

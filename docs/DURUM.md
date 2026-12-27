@@ -1,7 +1,7 @@
 # DURUM
 Aşama: TAM SÜRÜM, Aşama 1 (Diablo 2 tarzı ARPG; 2026-12-27'de GDD çevrildi)
-Sıradaki kart: T-F05 yıkım sistemi
-Son yapılan: T-F04 bütün bölgeler, köylüler, eşya ve tuzaklar boyanmış; eski görüntü silindi; ana dil İngilizce (0.12.0).
+Sıradaki kart: T-F06..T-F11 (alt ajanlarda, ayrı kopyalarda)
+Son yapılan: T-F05 yıkım sistemi (ana dala eklenmesi kullanıcı onayını bekler).
 Yarım kalan: yok
 Açık hatalar: yok
 Kararlar: Godot 4.7.2 + Blender. Hedef Windows (en zayıfında da akıcı), kontrol fare + klavye (kullanıcı, 2026-12-27). Kullanıcı telefondan web linkiyle dener; dokunmatik deneme için kalır.

@@ -11,16 +11,17 @@
  "mermi_hizi": 7.5,
  "davranis": "nisan",
  "ucar": true,
- "isik_ceker": {
-  "yaricap": 7.0,
-  "fener_ye_sn": 4.0
- },
  "model_olcek": 0.7,
  "direnc": {
   "ates": -0.5
  },
  "olum": {
-  "stil": "tuy_sac",
+  "tur": "dokul",
+  "parca": 4,
   "iz": "tuy_ve_zarf"
- }
+ },
+ "dusmez": true,
+ "isik_m": 7.0,
+ "bogma_sn": 4.0,
+ "adlar": 1
 }

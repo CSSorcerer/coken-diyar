@@ -5,20 +5,23 @@
  "agac": "tuy",
  "en_cok": 10,
  "tur": "aktif",
- "davranis": "hamle",
+ "davranis": "atil",
  "mana": 12,
  "bekleme": 5,
  "hasar": 16,
  "hasar_seviye": 6,
  "mesafe": 6.5,
- "sure": 0.4,
  "bosluk_gecer": true,
  "iz_etki": {
-  "yavas": [
-   0.3,
-   1.5
-  ]
+  "yavas": {
+   "guc": 0.3,
+   "sure": 1.5
+  }
  },
  "gerekli_seviye": 6,
- "oge": "fiziksel"
+ "satir": 1,
+ "sutun": 0,
+ "hasar_turu": "fiziksel",
+ "hiz": 16,
+ "genislik": 1.2
 }

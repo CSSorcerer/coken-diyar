@@ -6,8 +6,9 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 - **Koli** her kahramanda görünür: Tavuk kanadının altında, Buzdolabı'nın üstüne kayışla bağlı, Nine'nin sırt sepetinde, Saatçi'nin askılı tezgâhında. Karanlıkta ipinden ışık sızar.
 - **Fener** herkeste vardır (oyuncu ışığı): ibikteki alev · kapak ışığı · kürek sapındaki fener · göğüsteki lamba-saat.
 - **Klipler:** `idle run attack run_attack cast hit die` + sınıfa özel. `rest`: 20 sn boş durunca. Soluma, göz kırpma, kumaş ve tüy hareketi her klipte. Vuruş anı saldırı klibinin %45'idir.
-- **Yetenek alanları:** `davranis` = mermi, yelpaze, zincir, halka (`aci` varsa koni), alan (`desen: cizgi`, `uyari`), kapan, taret, cagir, guclendirme, aura, hamle, nara, kanal, isaret. `etki: {ad: [güç, süre]}`; süreli hasarın gücü burada **vuruş hasarının oranıdır**. Hasar türleri ve etki adları T-F11'in motoruyla aynıdır (`skills/status.gd`): yanik, yavas, donma, zehir, sersem, korku, kanama, isaret, bagli · fiziksel, isik, ates, buz, zehir. T-F11 bir alanı farklı adlandırırsa taşıyan işçi veriyi çevirir, motoru değiştirmez.
-- Yetenek seviye kapıları 2 / 4 / 6 / 8 / 12 / 18 / 24; en çok 10 puan, son yetenek 5. **Sinerji:** `sinerji` listesindeki yeteneğe konan her puan bu yeteneğe %5 hasar verir.
+- **Yetenek alanları T-F11 motorununkidir** (`skills/engine.gd`): `davranis` = mermi (`adet` + `yay` = yelpaze, `delme`), zincir, nova (`koni` varsa yarım açı, radyan; `nara` = yalnız etki), kapan, taret, kanal, guclen (`statlar`), atil, isinlan, isaret; `etki: {ad: {guc, sure, guc_seviye, hasarla}}`, `x_seviye` puanla büyür, `satir/sutun` ağaçtaki yeridir. Hasar türleri: fiziksel, isik, ates, buz, zehir. Etkiler: yanik, yavas, donma, zehir, sersem, korku, kanama, isaret, bagli.
+- **Motora eklenecek üç yeni tür:** `alan` (yerde kalan bölge: `yaricap, sure, ara`, `uyari`, `desen: cizgi`), `yoldas` (yürüyen yandaş: `birim, adet, can, sure 0 = kalıcı`), `aura` (kahramanla gelen halka). Yeni **ek alanlar:** `geri_doner, seker, patla_yaricap, cikar, bosluga_iter, donmusa_carpan, iyilestir, iyilestir_sn, kalkan_oran, azalt, olmez, dirilt, yansit_mermi, yanki, geri_sar, can_geri, tekrar, gom, giremez, catlat, kiskirt, bitince, bosluk_gecer`. Her birinin anlamı yeteneğin İngilizce açıklamasında ve tabloda; sayılar veride. Motoru büyütmeden önce kahramanı yapan işçi bunları `skills/kinds/<tür>.gd` olarak ekler.
+- Yetenek seviye kapıları 1 / 4 / 6 / 8 / 12 / 18 / 24; en çok 10 puan, son yetenek 5. **Sinerji:** `sinerji` listesindeki yeteneğe konan her puan bu yeteneğe %5 hasar verir.
 - Eşya: silahlar `sinif` ile kısıtlıdır, diğer her şey ortaktır. Sandık bütün kahramanlarca paylaşılır.
 - **Açılma:** beş kahraman da baştan seçilebilir (kilit yok; oyuncu denemek için on saat beklemesin). Kahraman seçiminde `CHR_nnn_INTRO` okunur.
 
@@ -31,38 +32,38 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 **Dawn** (Şafak, `safak`)
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
 |---|---|---|---|---|---|
-| SKL_100 | First Light | mermi | 2 | Yakan bir ışık kıvılcımı atar. | 9 kaynak, 0.9 sn, 16+7, yanik 3 sn |
+| SKL_100 | First Light | mermi | 1 | Yakan bir ışık kıvılcımı atar. | 9 kaynak, 0.9 sn, 16+7, yanik 3 sn |
 | SKL_101 | Sunseed | yer alanı | 6 | Yere sarısı yanan bir yumurta kırar. | 16 kaynak, 4 sn, 24+10, yanik 2 sn |
 | SKL_102 | Warm Hands | pasif | 4 | Ateş hasarı artar. | +0.08 ates_yuzde/puan |
 | SKL_103 | Cockcrow | nara | 6 | Güneşi çağırır; karanlıkta doğanlar kaçar. | 14 kaynak, 9 sn, 14+6, korku 2 sn |
 | SKL_104 | Daybreak Ring | halka | 12 | Çevrene genişleyen bir şafak halkası yayar. | 20 kaynak, 5 sn, 40+15, yanik 3 sn |
 | SKL_105 | Early Riser | pasif | 8 | Sıcaklık daha çabuk dolar. | +0.1 mana_dolum/puan |
-| SKL_106 | Sunbeam | kanal (basılı tut) | 18 | Tuttuğun sürece yakan bir ışık huzmesi. | 6 kaynak, 0 sn, 34+12, yanik 2 sn |
+| SKL_106 | Sunbeam | kanal | 18 | Tuttuğun sürece yakan bir ışık huzmesi. | 28 kaynak, 3 sn, 34+12, yanik 2 sn |
 | SKL_107 | The Sun, Briefly | yer alanı | 24 | Küçük bir güneş doğar, beş saniye kalır. | 45 kaynak, 40 sn, 120+35, yanik 4 sn |
 
 **Brood** (Kuluçka, `kulucka`)
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
 |---|---|---|---|---|---|
-| SKL_110 | Hatchlings | çağırma | 2 | Yanında savaşan civcivler çıkarır. | 18 kaynak, 6 sn, 7+3 |
+| SKL_110 | Hatchlings | yoldaş | 1 | Yanında savaşan civcivler çıkarır. | 18 kaynak, 6 sn, 7+3 |
 | SKL_111 | Thrown Egg | mermi | 6 | Patlayan yumurta; bazen içinden civciv çıkar. | 12 kaynak, 2.5 sn, 26+10 |
 | SKL_112 | Brooding Heat | pasif | 4 | Çağırdıkların daha sert vurur. | +0.1 cagri_hasar/puan |
 | SKL_113 | Buried Egg | kapan | 12 | Basınca patlayan bir yumurta gömer. | 16 kaynak, 5 sn, 48+16, sersem 0.6 sn |
 | SKL_114 | Mother's Wing | güçlenme | 12 | Sana ve civcivlerine kalkan verir. | 22 kaynak, 16 sn |
 | SKL_115 | Full Clutch | pasif | 8 | Bir civciv daha. | +1 cagri_adet/puan |
-| SKL_116 | Old Redcomb | çağırma | 18 | Dev bir horoz ruhu iner ve seni korur. | 40 kaynak, 30 sn, 30+11, kanama 3 sn |
+| SKL_116 | Old Redcomb | yoldaş | 18 | Dev bir horoz ruhu iner ve seni korur. | 40 kaynak, 30 sn, 30+11, kanama 3 sn |
 | SKL_117 | Everything Hatches | halka | 24 | Bütün yumurtalar aynı anda çatlar. | 45 kaynak, 45 sn, 130+38 |
 
 **Feather** (Tüy, `tuy`)
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
 |---|---|---|---|---|---|
-| SKL_120 | Quill Fan | yelpaze | 2 | Kanatan tüyler savurur. | 9 kaynak, 1.2 sn, 9+4, kanama 3 sn |
+| SKL_120 | Quill Fan | yelpaze | 1 | Kanatan tüyler savurur. | 9 kaynak, 1.2 sn, 9+4, kanama 3 sn |
 | SKL_121 | Flutter | atılma vuruşu | 6 | Boşluğun üstünden süzülür, ardında ağır tüyler bırakır. | 12 kaynak, 5 sn, 16+6 |
 | SKL_122 | Hollow Bones | pasif | 4 | Daha hızlı yürürsün. | +0.04 hiz/puan |
 | SKL_123 | Moulting Cloud | yer alanı | 12 | Canavarların göremediği bir tüy bulutu. | 18 kaynak, 8 sn, 14+5, yavas 1 sn |
 | SKL_124 | Pecking Order | işaret | 12 | Hedefi işaretler: herkes ona saldırır. | 10 kaynak, 6 sn, isaret 8 sn |
 | SKL_125 | Down Coat | pasif | 8 | Savunman artar. | +1 savunma/puan |
 | SKL_126 | Updraft | halka | 18 | Çevreni geri iter; kenardakiler düşer. | 20 kaynak, 7 sn, 60+20 |
-| SKL_127 | The Long Migration | kanal (basılı tut) | 24 | Hayalet sürü ekranı boydan boya geçer. | 12 kaynak, 35 sn, 60+18, yavas 1 sn |
+| SKL_127 | The Long Migration | kanal | 24 | Hayalet sürü ekranı boydan boya geçer. | 72 kaynak, 35 sn, 60+18, yavas 1 sn |
 
 **Kurulumlar:** *Dawn* yakıp patlatma (spor bulutlarını zincirler) · *Brood* işaretle ve sürüyü sal: `SKL_124` + 110 + 116 · *Feather* uçurumdan itme (126) ve kanama. Karma: `SKL_113` gömülü yumurta + `SKL_103` korku: kaçan canavar yumurtaya basar.
 
@@ -77,8 +78,8 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 **Cold** (Soğuk, `soguk`)
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
 |---|---|---|---|---|---|
-| SKL_140 | Frost Swing | halka | 2 | Önündekileri biçer ve yavaşlatır. | 8 kaynak, 1.2 sn, 20+8, yavas 2 sn |
-| SKL_141 | Open a Crack | kanal (basılı tut) | 6 | Tuttukça soğuk üfler; üçüncü nefeste dondurur. | 5 kaynak, 0 sn, 16+6, donma 0.8 sn |
+| SKL_140 | Frost Swing | koni | 1 | Önündekileri biçer ve yavaşlatır. | 8 kaynak, 1.2 sn, 20+8, yavas 2 sn |
+| SKL_141 | Open a Crack | kanal | 6 | Tuttukça soğuk üfler; üçüncü nefeste dondurur. | 23 kaynak, 3 sn, 16+6, donma 0.8 sn |
 | SKL_142 | Thicker Ice | pasif | 4 | Soğuk hasarı artar. | +0.08 buz_yuzde/puan |
 | SKL_143 | Ice Cubes | yelpaze | 6 | Seken buz küpleri savurur. | 12 kaynak, 3 sn, 12+5, yavas 1.5 sn |
 | SKL_144 | Cold Floor | yer alanı | 12 | Durduğun yeri buza keser. | 18 kaynak, 8 sn, 14+5, yavas 1 sn |
@@ -89,7 +90,7 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 **Door** (Kapak, `kapak`)
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
 |---|---|---|---|---|---|
-| SKL_150 | Door Slam | atılma vuruşu | 2 | Atılır ve kapıyı çarparsın. | 10 kaynak, 4 sn, 22+8, sersem 0.8 sn |
+| SKL_150 | Door Slam | atılma vuruşu | 1 | Atılır ve kapıyı çarparsın. | 10 kaynak, 4 sn, 22+8, sersem 0.8 sn |
 | SKL_151 | Shut Tight | güçlenme | 6 | Kapanırsın; açılınca soğuk patlar. | 14 kaynak, 12 sn |
 | SKL_152 | Enamel Plate | pasif | 4 | Savunman artar. | +2 savunma/puan |
 | SKL_153 | Rattle | nara | 6 | Düşmanları kendine çeker, savunman artar. | 12 kaynak, 10 sn |
@@ -101,7 +102,7 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 **Larder** (Kiler, `kiler`)
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
 |---|---|---|---|---|---|
-| SKL_160 | Warm Plate | güçlenme | 2 | Canını zamanla doldurur. | 16 kaynak, 10 sn |
+| SKL_160 | Warm Plate | güçlenme | 1 | Canını zamanla doldurur. | 16 kaynak, 10 sn |
 | SKL_161 | Tinned Goods | mermi | 6 | Seken ağır bir konserve atar. | 9 kaynak, 1.5 sn, 28+11, sersem 0.3 sn |
 | SKL_162 | Well Stocked | pasif | 4 | Azami canın artar. | +0.06 can/puan |
 | SKL_163 | Milk of Courage | güçlenme | 12 | Hız ve hasar verir. | 18 kaynak, 18 sn |
@@ -110,7 +111,7 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 | SKL_166 | Set the Table | yer alanı | 18 | İyileştiren bir sofra kurar. | 24 kaynak, 24 sn |
 | SKL_167 | The Kept Meal | güçlenme | 24 | Saklanan yemeği açarsın: tam can ve büyük güç. | 40 kaynak, 120 sn |
 
-**Kurulumlar:** *Shatter* 141 ile dondur, 146 ile kır (donmuşa 2,5 kat) · *Door* 153 ile topla, 151 ile kapan, açılınca patla · *Larder* 164 zehir + 166 sofrada dur. `SKL_167` hikâyesi: 16, "On ikinci ulak ve saklanan yemek".
+**Kurulumlar:** *Shatter* 141 ile dondur, 146 ile kır (donmuşa 2,5 kat; donma T-F11'in kuralıyla `yavas` birikince de olur) · *Door* 153 ile topla, 151 ile kapan, açılınca patla · *Larder* 164 zehir + 166 sofrada dur. `SKL_167` hikâyesi: 16, "On ikinci ulak ve saklanan yemek".
 
 ---
 ## CHR_004 Granny Gravedigger (`MDL_112`, ruhlar `MDL_115`)
@@ -123,7 +124,7 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 **Spade** (Kürek, `kurek`)
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
 |---|---|---|---|---|---|
-| SKL_180 | Flat of the Spade | halka | 2 | Küreğin düzüyle vurur, sersemletir. | 8 kaynak, 1.4 sn, 22+9, sersem 0.5 sn |
+| SKL_180 | Flat of the Spade | koni | 1 | Küreğin düzüyle vurur, sersemletir. | 8 kaynak, 1.4 sn, 22+9, sersem 0.5 sn |
 | SKL_181 | Break Ground | yer alanı | 6 | Önünde bir çizgi boyunca yeri yarar. | 14 kaynak, 3.5 sn, 28+11 |
 | SKL_182 | Strong Back | pasif | 4 | Hasarın artar. | +0.06 hasar/puan |
 | SKL_183 | Headstone | yer alanı | 12 | Mezar taşı düşürür; taş bir süre yolu keser. | 18 kaynak, 6 sn, 56+19, sersem 0.8 sn |
@@ -135,19 +136,19 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 **Burial** (Gömü, `gomu`)
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
 |---|---|---|---|---|---|
-| SKL_190 | Open Grave | kapan | 2 | Düşeni tutan bir çukur kazar. | 12 kaynak, 4 sn, 26+10, yavas 2.5 sn |
+| SKL_190 | Open Grave | kapan | 1 | Düşeni tutan bir çukur kazar. | 12 kaynak, 4 sn, 26+10, bagli 2.5 sn |
 | SKL_191 | Grave Candle | kule | 6 | Işık atan bir mum diker. | 16 kaynak, 6 sn, 10+4, yanik 2 sn |
 | SKL_192 | Good Soil | pasif | 4 | Çukur ve mumların güçlenir. | +0.09 tuzak_hasar/puan |
 | SKL_193 | Rest Now | işaret | 6 | İşaretler; ölünce sana can ve toprak verir. | 8 kaynak, 5 sn, isaret 7 sn |
 | SKL_194 | Borrowed Hands | yer alanı | 12 | Topraktan çıkan eller düşmanı tutar. | 18 kaynak, 8 sn, 16+6, yavas 1 sn |
 | SKL_195 | Keep the Names | pasif | 8 | İşaret ve yavaşlatma uzar. | +0.06 etki_sure/puan |
-| SKL_196 | Procession | çağırma | 18 | Dört fenerci ruh sıra olup yürür. | 32 kaynak, 24 sn, 22+8, yanik 2 sn |
-| SKL_197 | Everyone I Buried | çağırma | 24 | Gömdüğün herkes on saniye yanında durur. | 50 kaynak, 60 sn, 34+10 |
+| SKL_196 | Procession | yoldaş | 18 | Dört fenerci ruh sıra olup yürür. | 32 kaynak, 24 sn, 22+8, yanik 2 sn |
+| SKL_197 | Everyone I Buried | yoldaş | 24 | Gömdüğün herkes on saniye yanında durur. | 50 kaynak, 60 sn, 34+10 |
 
 **Old Ways** (Eski Usul, `eski`)
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
 |---|---|---|---|---|---|
-| SKL_200 | Strong Tea | güçlenme | 2 | Can ve nefes yeniler. | 14 kaynak, 14 sn |
+| SKL_200 | Strong Tea | güçlenme | 1 | Can ve nefes yeniler. | 14 kaynak, 14 sn |
 | SKL_201 | Scolding | nara | 6 | Düşmanı kaçırır ve zayıflatır. | 12 kaynak, 9 sn, 10+4, korku 2 sn |
 | SKL_202 | Stubborn | pasif | 4 | Azami canın artar. | +0.06 can/puan |
 | SKL_203 | Salt Circle | yer alanı | 12 | Sıradan canavarların giremediği bir çember. | 20 kaynak, 14 sn, 12+5, yanik 1 sn |
@@ -169,32 +170,32 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 **Seconds** (Saniye, `saniye`)
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
 |---|---|---|---|---|---|
-| SKL_220 | Tick | mermi | 2 | Delip geri dönen bir saniye ibresi atar. | 8 kaynak, 0.9 sn, 15+6 |
+| SKL_220 | Tick | mermi | 1 | Delip geri dönen bir saniye ibresi atar. | 8 kaynak, 0.9 sn, 15+6 |
 | SKL_221 | Slow Minute | yer alanı | 6 | İçinde her şey ağır akar. | 16 kaynak, 8 sn, 10+4, yavas 1 sn |
 | SKL_222 | Steady Hands | pasif | 4 | Daha hızlı vurursun. | +-0.03 bekleme/puan |
 | SKL_223 | Stopwatch | halka | 12 | Çevrendekileri bir an durdurur. | 20 kaynak, 9 sn, 30+11, sersem 1.2 sn |
-| SKL_224 | Skip | atılma vuruşu | 6 | Bir saniyeyi atlar, ileride belirirsin. | 12 kaynak, 5 sn, 18+7 |
+| SKL_224 | Skip | ışınlanma | 6 | Bir saniyeyi atlar, ileride belirirsin. | 12 kaynak, 5 sn, 18+7 |
 | SKL_225 | Extra Second | pasif | 8 | Yavaşlatma ve durdurma uzar. | +0.07 etki_sure/puan |
 | SKL_226 | Borrowed Time | güçlenme | 18 | Çok hızlanırsın; sonunda bedelini ödersin. | 26 kaynak, 22 sn |
-| SKL_227 | The Stopped Hour | halka | 24 | Her şey üç saniye durur. | 48 kaynak, 55 sn, 60+20, sersem 3 sn |
+| SKL_227 | The Stopped Hour | halka | 24 | Her şey bir an durur. | 48 kaynak, 55 sn, 60+20, sersem 2.5 sn |
 
 **Springs** (Zemberek, `zemberek`)
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
 |---|---|---|---|---|---|
-| SKL_230 | Wind-up Turret | kule | 2 | Dişli atan kurmalı bir kule kurar. | 14 kaynak, 5 sn, 8+3 |
+| SKL_230 | Wind-up Turret | kule | 1 | Dişli atan kurmalı bir kule kurar. | 14 kaynak, 5 sn, 8+3 |
 | SKL_231 | Spring Trap | kapan | 6 | Basanı fırlatan yaylı plaka. | 12 kaynak, 4 sn, 34+12, sersem 0.4 sn |
 | SKL_232 | Oiled Gears | pasif | 4 | Kurduğun her şey daha sert vurur. | +0.1 cagri_hasar/puan |
 | SKL_233 | Cog Scatter | yelpaze | 12 | Geri dönen dişliler saçar. | 15 kaynak, 3 sn, 16+6, kanama 2 sn |
-| SKL_234 | Tin Sparrow | çağırma | 12 | İşaretleyen iki teneke serçe. | 20 kaynak, 10 sn, 12+4, isaret 3 sn |
+| SKL_234 | Tin Sparrow | yoldaş | 12 | İşaretleyen iki teneke serçe. | 20 kaynak, 10 sn, 12+4, isaret 3 sn |
 | SKL_235 | Spare Parts | pasif | 8 | Bir kule ve bir kapan daha. | +1 cagri_adet/puan |
-| SKL_236 | Mainspring | kanal (basılı tut) | 18 | Kurdukça güçlenen, bırakınca boşalan yay. | 24 kaynak, 8 sn, 80+26, sersem 0.6 sn |
+| SKL_236 | Mainspring | kanal | 18 | Kurdukça güçlenen, bırakınca boşalan yay. | 24 kaynak, 8 sn, 80+26, sersem 0.6 sn |
 | SKL_237 | The Great Escapement | kule | 24 | Dev bir çark kurar; her salınımda biçer. | 48 kaynak, 60 sn, 90+28, kanama 2 sn |
 
 **Regret** (Keşke, `keske`)
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
 |---|---|---|---|---|---|
-| SKL_240 | Echo | güçlenme | 2 | Bir gölgen vuruşlarını tekrar eder. | 14 kaynak, 14 sn |
-| SKL_241 | Take It Back | atılma vuruşu | 6 | Üç saniye önceki yerine döner, canının bir kısmını geri alır. | 18 kaynak, 14 sn, 20+8 |
+| SKL_240 | Echo | güçlenme | 1 | Bir gölgen vuruşlarını tekrar eder. | 14 kaynak, 14 sn |
+| SKL_241 | Take It Back | ışınlanma | 6 | Üç saniye önceki yerine döner, canının bir kısmını geri alır. | 18 kaynak, 14 sn, 20+8 |
 | SKL_242 | Old Letters | pasif | 4 | Azami dakikan artar. | +0.07 mana/puan |
 | SKL_243 | Second Thoughts | işaret | 12 | İşaret bitince aldığı hasarın bir kısmı yeniden iner. | 12 kaynak, 8 sn, isaret 4 sn |
 | SKL_244 | What If | yelpaze | 12 | Aynı atışın üç olasılığı. | 14 kaynak, 2.5 sn, 26+9 |

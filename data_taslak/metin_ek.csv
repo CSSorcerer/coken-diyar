@@ -259,7 +259,7 @@ SKL_225_DESC,Yavaşlatma ve durdurma uzar.,Your slows and stops last longer.
 SKL_226_NAME,Ödünç Zaman,Borrowed Time
 SKL_226_DESC,Çok hızlanırsın; sonunda bedelini ödersin.,Move fast now. Pay it back in a moment.
 SKL_227_NAME,Duran Saat,The Stopped Hour
-SKL_227_DESC,Her şey üç saniye durur.,"You did it once before, and it broke the world. This time, only three seconds."
+SKL_227_DESC,Her şey bir an durur.,"You did it once before, and it broke the world. This time, only a breath."
 SKL_230_NAME,Kurma Oyuncak,Wind-up Turret
 SKL_230_DESC,Dişli atan kurmalı bir kule kurar.,A small brass fellow who throws cogs until he runs down.
 SKL_231_NAME,Yaylı Kapan,Spring Trap
@@ -551,30 +551,32 @@ ITM_019_LORE,"Sana ne gönderirlerse, imzalarsın, geri yollarsın.","Whatever t
 ITM_020_LORE,Gece ulağının kepi. İçinde sabaha dair hiçbir şey yazmaz.,Cap of the night runner. Nothing inside it mentions morning.
 ITM_021_LORE,Parmak uçları kesik: mühürler karanlıkta parmakla okunur.,"The fingertips are cut away. At night, seals are read by touch."
 ITM_022_LORE,Yedi halka. Her halkaya bir köy. Üçü boş.,"Seven loops, a village to each. Three hang empty."
-UI_UNIQUE_7,Okunaksız,Illegible
-UI_UNIQUE_8,Küf Hanım,Lady Mildew
-UI_UNIQUE_9,Üçüncü Mektup,The Third Letter
-UI_UNIQUE_10,Kök Yutan,Rootgullet
-UI_UNIQUE_11,Yankı Emine,Echo Emine
-UI_UNIQUE_12,Çürük Mühür,Rotten Seal
-UI_UNIQUE_13,Öbür Osman,The Other Osman
-UI_UNIQUE_14,Kırağı Baba,Old Hoarfrost
-UI_UNIQUE_15,Fazla Mesai,Overtime
-UI_UNIQUE_16,Kör Kanarya,The Blind Canary
-UI_UNIQUE_17,Yedinci Damar,Seventh Seam
-UI_UNIQUE_18,Paydossuz,No-Whistle
-UI_UNIQUE_19,Alıcı Balık,Addressee: Fish
-UI_UNIQUE_20,Tuzlu Rıza,Brine Riza
-UI_UNIQUE_21,Kısmet'in Kaptanı,Captain of the Fortune
-UI_UNIQUE_22,Emir On Üç,Order Thirteen
-UI_UNIQUE_23,Közün Kızı,Ember's Daughter
-UI_UNIQUE_24,Yanmayan,The One That Wouldn't Burn
-UI_UNIQUE_25,Çeyrek Kala,Quarter To
-UI_UNIQUE_26,Eksik Diş,Missing Tooth
-UI_UNIQUE_27,Sabırlı,The Patient One
-UI_UNIQUE_28,Numara Bir,Now Serving One
-UI_UNIQUE_29,Teyzenin Saati,Auntie's Clock
-UI_UNIQUE_30,Son Çorap,The Last Sock
+ENM_013_TITLE_1,Okunaksız,Illegible
+ENM_011_TITLE_1,Küf Hanım,Lady Mildew
+ENM_010_TITLE_1,Üçüncü Mektup,The Third Letter
+ENM_012_TITLE_1,Kök Yutan,Rootgullet
+ENM_015_TITLE_1,Yankı Emine,Echo Emine
+ENM_010_TITLE_2,Çürük Mühür,Rotten Seal
+ENM_020_TITLE_1,Öbür Osman,The Other Osman
+ENM_024_TITLE_1,Kırağı Baba,Old Hoarfrost
+ENM_023_TITLE_1,Fazla Mesai,Overtime
+ENM_022_TITLE_1,Kör Kanarya,The Blind Canary
+ENM_025_TITLE_1,Yedinci Damar,Seventh Seam
+ENM_020_TITLE_2,Paydossuz,No-Whistle
+ENM_030_TITLE_1,Alıcı Balık,Addressee: Fish
+ENM_031_TITLE_1,Tuzlu Rıza,Brine Riza
+ENM_032_TITLE_1,Kısmet'in Kaptanı,Captain of the Fortune
+ENM_033_TITLE_1,Emir On Üç,Order Thirteen
+ENM_034_TITLE_1,Közün Kızı,Ember's Daughter
+ENM_034_TITLE_2,Yanmayan,The One That Wouldn't Burn
+ENM_036_TITLE_1,Çeyrek Kala,Quarter To
+ENM_035_TITLE_1,Eksik Diş,Missing Tooth
+ENM_036_TITLE_2,Sabırlı,The Patient One
+ENM_036_TITLE_3,Numara Bir,Now Serving One
+ENM_035_TITLE_2,Teyzenin Saati,Auntie's Clock
+UI_UNIQUE_SOCK,Son Çorap,The Last Sock
+ENM_014_TITLE_1,Kopuk Dingil,Dead Axle
+ENM_021_TITLE_1,Fitil Sonu,Wick's End
 UI_RES_WARMTH,Sıcaklık,Warmth
 UI_RES_COLD,Soğuk,Cold
 UI_RES_BREATH,Nefes,Breath
@@ -611,15 +613,10 @@ UI_LETTER_FOUND,Mektup bulundu,Letter found
 UI_ST_WARM_SELF,Isın,Warm yourself
 UI_COLD_GAUGE,Ayaz,Chill
 UI_SOUP,Çorba soğuyor,The soup is cooling
-UI_TRAIT_HIZLI,Aceleci,Hurried
-UI_TRAIT_ZIRHLI,Mühürlü,Sealed
-UI_TRAIT_ATESLI,Yanıcı,Flammable
 UI_TRAIT_BUZLU,Buz tutmuş,Frostbound
 UI_TRAIT_ZEHIRLI,Küflenmiş,Mouldered
-UI_TRAIT_ISINLANAN,Yanlış adres,Misaddressed
 UI_TRAIT_YANSITAN,Göndericiye iade,Return to sender
 UI_TRAIT_KALKANLI,Taahhütlü,Registered
-UI_TRAIT_CAGIRAN,Toplu gönderi,Bulk mail
 UI_TRAIT_GOLGELI,Karartılmış,Redacted
 UI_TRAIT_ZAMANSIZ,Tarihsiz,Undated
 UI_TRAIT_IKIZ,İki nüsha,In duplicate

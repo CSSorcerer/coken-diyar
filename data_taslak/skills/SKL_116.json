@@ -5,7 +5,7 @@
  "agac": "kulucka",
  "en_cok": 10,
  "tur": "aktif",
- "davranis": "cagir",
+ "davranis": "yoldas",
  "mana": 40,
  "bekleme": 30,
  "hasar": 30,
@@ -16,12 +16,16 @@
  "can_seviye": 45,
  "sure": 25,
  "etki": {
-  "kanama": [
-   0.2,
-   3
-  ]
+  "kanama": {
+   "guc": 6.0,
+   "sure": 3,
+   "guc_seviye": 2.2,
+   "hasarla": true
+  }
  },
  "gerekli_seviye": 18,
- "oge": "fiziksel",
- "on_kosul": "SKL_114"
+ "on_kosul": "SKL_114",
+ "satir": 3,
+ "sutun": 0,
+ "hasar_turu": "fiziksel"
 }

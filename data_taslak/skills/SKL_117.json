@@ -5,7 +5,7 @@
  "agac": "kulucka",
  "en_cok": 5,
  "tur": "aktif",
- "davranis": "halka",
+ "davranis": "nova",
  "mana": 45,
  "bekleme": 45,
  "hasar": 130,
@@ -18,6 +18,8 @@
   "sure": 12
  },
  "gerekli_seviye": 24,
- "oge": "isik",
- "on_kosul": "SKL_116"
+ "on_kosul": "SKL_116",
+ "satir": 4,
+ "sutun": 0,
+ "hasar_turu": "isik"
 }

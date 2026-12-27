@@ -21,7 +21,9 @@
   "kanama": 1.0
  },
  "olum": {
-  "stil": "kok_cozul",
+  "tur": "cozul",
+  "parca": 6,
   "iz": "kok_deligi"
- }
+ },
+ "adlar": 1
 }

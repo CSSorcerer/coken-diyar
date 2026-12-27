@@ -78,7 +78,7 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 | ENM_015 | Borrowed Voice (Ödünç Ses) | 45 | 2.4 | 16 | 4 | tuzakçı nişancı | arkadan kapüşonlu bir insan; önden boş, içi mantar | okuduğu mektubun sahibinin sesini takınır, çağırır ve çeker | ses dağılır, boş pelerin yere iner |
 | ENM_016 | Sporeling (Spor Yavrusu) | 6 | 3.8 | 5 | 0.3 | çağrılan sürü | bir karış | bosun harfleri | küçük puf |
 
-**Şampiyon ve benzersizler:** şampiyonun gözü değil *mührü* parlar (alnında pul). Adlar UI_UNIQUE_7..12. Bölgeye özgü: Lady Mildew (Bellcap) öldüğünde bulutları iyileştirir, Echo Emine (Borrowed Voice) iki yanıltıcı kopya bırakır.
+**Şampiyon ve benzersizler:** şampiyonun gözü değil *mührü* parlar (alnında pul). Adlar `ENM_nnn_TITLE_n` (T-F11 düzeni). Bölgeye özgü: Lady Mildew (Bellcap) öldüğünde bulutları iyileştirir, Echo Emine (Borrowed Voice) iki yanıltıcı kopya bırakır.
 
 ### Mother Vellum (BOS_002)
 **Silüet:** 4 m, eğik dev şapka; altında binlerce solungaç-sayfa, ortasında açılıp kapanan cilt; gövdesinden mühür mumları sızar. Yürümez, *kayar* (0,9). **Ne anlatır:** kendisine yazılmış tek satırı arıyor.
@@ -118,7 +118,7 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 | ENM_025 | Hanging Sister (Sarkıt) | 42 | 0.0 | 17 | 3 | tavandan inen kule | baş aşağı rahibe gibi sarkıt, elleri kavuşuk | tavanda dua eden buz; gölgesi büyür, iner, orada kalıp üçlü atar | boyuna çatlar, düşer |
 | ENM_026 | Half-Shift (Yarım Vardiyacı) | 10 | 2.0 | 9 | 0.5 | çağrılan | belden yukarısı | asansörden yarısı çıkan | ufalanır |
 
-**Şampiyonlar:** göğüs plakası parlar. Adlar UI_UNIQUE_13..18. The Other Osman (Shiftman): iki kez kalkar; öldüğünde yalnız bir plaka bırakır, üstünde ad yok. Overtime (Runaway Tub): hücumu duvarda biter bitmez yeniden başlar.
+**Şampiyonlar:** göğüs plakası parlar.  The Other Osman (Shiftman): iki kez kalkar; öldüğünde yalnız bir plaka bırakır, üstünde ad yok. Overtime (Runaway Tub): hücumu duvarda biter bitmez yeniden başlar.
 
 ### The Foreman Below (BOS_003)
 **Silüet:** 3,5 m, gövdesi asansör kafesi; içinde yanan lamba (zayıf yeri, ışığı görünür), bir kolu buz kırma balyozu, omzunda düdüksüz zincir. Sakalı sarkıt.
@@ -159,7 +159,7 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 | ENM_036 | Second Hand (Saniye Kolu) | 68 | 2.6 | 23 | 5 | düellocu | saat ibresinden bacaklar, tek kılıç | kaybolan saniyelerin kolu. Durduğu an vurursan savuşturur; sersemletme savuşturmayı bozar | ibre yere saplanır, titrer |
 | ENM_037 | The Unsigned (İmzasız) | 31 | 3.6 | 16 | 1.5 | çağrılan, atılır | içi boş gri ulak üniforması | henüz işe alınmamış ulaklar | üniforma çöker, düğmeler yuvarlanır |
 
-**Şampiyonlar:** göz ışığının çevresinde pirinç çember. Adlar UI_UNIQUE_19..30. Addressee: Fish (Drowned Clerk): her vuruşta bir balık düşürür, balık yere değmez. Quarter To (Ticker): dört saniyede bir üç adım birden atar.
+**Şampiyonlar:** göz ışığının çevresinde pirinç çember.  Addressee: Fish (Drowned Clerk): her vuruşta bir balık düşürür, balık yere değmez. Quarter To (Ticker): dört saniyede bir üç adım birden atar.
 
 ### The Last Postmaster (BOS_004)
 **Silüet:** 2,6 m, ince uzun; kuyruklu üniforma, sırtında boş çanta, elinde damga çekici, öbür elinde yelkovan. Yüzü mektup kâğıdı kadar beyaz; gözü **yeşil**: o da yolda kalmış. Koli'ye bakmamaya çalışır (başı hep ters yöne döner; anlamlı bir animasyon ayrıntısı).
@@ -175,7 +175,7 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 
 **Görevler:** 020 gemi çanları · 021 sahte fenerler · 022 gönderen adresi · 023 üç regülatör (`durus` kapanır, tuzaklar yarı hızlanır: kule nefes alır) · 024 son teslimat · 025 Elif'in dört pulu (perde başına bir: P1 melek kutusu, P2 on ikinci ulağın çizmesi, P3 yemek masası, P4 bekleme salonu) · 026 ölü mektuplar (tekrarlı).
 
-**Gizli bölge MAP_022 Lost Property:** Sunken City'de bir çamaşır ipinden düşen **tek çorap** (`UI_UNIQUE_30`'un eşi) çantadayken posta sarayındaki dolap açılır. İçerisi diyarın kaybettiği her şeydir: çoraplar, tek küpeler, şemsiyeler, bir köy. Canavarlar kaybolmuş eşyaya bağlıdır; bol ganimet; nadir absürt mizahın tek yoğun yeri. Girişte tek yazı: *Please wait.*
+**Gizli bölge MAP_022 Lost Property:** Sunken City'de bir çamaşır ipinden düşen **tek çorap** (`UI_UNIQUE_SOCK`'un eşi) çantadayken posta sarayındaki dolap açılır. İçerisi diyarın kaybettiği her şeydir: çoraplar, tek küpeler, şemsiyeler, bir köy. Canavarlar kaybolmuş eşyaya bağlıdır; bol ganimet; nadir absürt mizahın tek yoğun yeri. Girişte tek yazı: *Please wait.*
 
 ---
 

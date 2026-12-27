@@ -38,30 +38,26 @@ Hikâyesi 16: üç zorluk koliyi teslim etmenin üç denemesidir. Sayılar `data
 | Elif | bir basamak daha yakın durur | elini koliye değdirir |
 | son konak | Night Clerk "number two" der | askı boştur: üniforma işe çıkmış |
 
-## Canavar özellikleri (`UI_TRAIT_*`; şampiyon 1, benzersiz 2, zorluk ekler)
+## Canavar özellikleri
+T-F11'in dokuzu her zorlukta vardır: `hizli zirhli atesli cagiran isinlanan aura vampir tas bolunen` (`enemies/traits.gd`). Zorlukla gelen yedi yeni (`UI_TRAIT_*`):
 | Kimlik | Ad | Etki | En erken |
 |---|---|---|---|
-| hizli | Hurried | hız x1,5; arkasında kâğıt uçuşur | Normal |
-| zirhli | Sealed | hasarın %60'ı; üstünde mühür mumu, her %25 canda bir parça düşer | Normal |
-| atesli | Flammable | ölünce 8 ateş | Normal |
-| buzlu | Frostbound | vurunca yavaşlatır, ölünce 1,2 sn sonra donduran halka | perde 3, Kâbus |
-| zehirli | Mouldered | ardında zehir izi | perde 2, Kâbus |
-| isinlanan | Misaddressed | canı %66 ve %33'te rastgele yere atlar | Kâbus |
-| yansitan | Return to sender | 4 sn'de bir 1 sn mermi yansıtır (parlak yüzey, önceden belli) | Kâbus |
-| kalkanli | Registered | öbek arkadaşları ölmeden %50 az hasar; aralarında kırmızı ip görünür | Kâbus |
-| cagiran | Bulk mail | 8 sn'de 2 küçük yandaş | Cehennem |
-| golgeli | Redacted | adı ve can çubuğu siyah şeritli, yakınındaki fenerler kısılır | Cehennem |
-| zamansiz | Undated | yavaşlatma ve sersemletme yarı süre | Cehennem |
-| ikiz | In duplicate | iki tane; canları ortak | Cehennem |
-Aynı canavarda `yansitan + atesli` ve `isinlanan + ikiz` birlikte gelmez (haksız ölüm olmasın).
+| buzlu | Frostbound | vurunca yavaşlatır, ölünce 1,2 sn sonra donduran halka (önceden belli) | Nightmare |
+| zehirli | Mouldered | ardında zehir izi | Nightmare |
+| yansitan | Return to sender | 4 sn'de bir 1 sn mermi yansıtır (yüzeyi parlar) | Nightmare |
+| kalkanli | Registered | öbek arkadaşları ölmeden %50 az hasar; aralarında kırmızı ip görünür | Nightmare |
+| golgeli | Redacted | adı ve can çubuğu siyah şeritli, yakınındaki fenerler kısılır | Hell |
+| zamansiz | Undated | yavaşlatma ve sersemletme yarı süre | Hell |
+| ikiz | In duplicate | iki tane; canları ortak | Hell |
+Birlikte gelmez: `yansitan + atesli`, `isinlanan + ikiz`, `kalkanli + tas` (haksız ölüm olmasın); `traits.gd: CLASH`a eklenir.
 
 ## Ganimet
-- Kâbus: büyülü x1,25, nadir x1,5, set ve benzersiz x2, altın x3. Cehennem: x1,3 / x2 / x3,5 / x7.
+- Nightmare: büyülü x1,25, nadir x1,5, set ve benzersiz x2, altın x3. Hell: x1,3 / x2 / x3,5 / x7.
 - Eşya seviyesi bölge gücünden: `s = canavar bölgesinin hedef seviyesi + 1` (şampiyon +2, benzersiz ve boss +3).
 - **Akıllı düşüş:** silahların %60'ı oynanan sınıfın silahıdır.
 - Boss ilk kesişte zorluk başına bir garanti benzersiz; tekrar kesişte %35.
 - Üst sürüm benzersizler yok: her benzersiz her zorlukta düşebilir, seviyesi düştüğü yere göre atılır; böylece sevilen eşya eskimez.
-- Kahraman setleri (17) Kâbus'tan, "Final Notice" adlı 6 benzersiz yalnız Cehennem'den.
+- Kahraman setleri (17) Nightmare'tan, "Final Notice" adlı 6 benzersiz yalnız Hell'den.
 
 ## Oyun sonu
 1. **Dead Letter Office (MAP_020):** Night Clerk'ten görev (QST_026, tekrarlı). Rastgele odalı katlar, ocak ve kule takımıyla. Her kat bir öncekinden %12 güçlü; 3 katta bir bütün katı etkileyen **şerh** eklenir ("Handle with Care": kırılan her şey patlar · "Do Not Bend": ışınlanan yok ama hepsi zırhlı · "Postage Due": altın düşmez, eşya iki kat). Kat bitince kahraman ya iner ya ödülünü alıp çıkar; ölürse yalnız o katın ödülü gider. En derin kat kayıtta ve kahraman ekranında durur.

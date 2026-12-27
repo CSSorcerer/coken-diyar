@@ -10,15 +10,17 @@
  "bekleme": 4,
  "hasar": 26,
  "hasar_seviye": 10,
- "adet_en_cok": 2,
  "yaricap": 1.1,
- "omur": 20,
  "etki": {
-  "yavas": [
-   0.9,
-   2.5
-  ]
+  "bagli": {
+   "guc": 1.0,
+   "sure": 2.5
+  }
  },
- "gerekli_seviye": 2,
- "oge": "fiziksel"
+ "gerekli_seviye": 1,
+ "satir": 0,
+ "sutun": 0,
+ "hasar_turu": "fiziksel",
+ "en_cok_kurulu": 2,
+ "sure": 20
 }

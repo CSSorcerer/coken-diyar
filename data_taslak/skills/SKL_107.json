@@ -12,16 +12,20 @@
  "hasar_seviye": 35,
  "yaricap": 6,
  "sure": 5,
- "vurus_ara": 0.5,
  "uyari": 1.0,
  "etki": {
-  "yanik": [
-   0.3,
-   4
-  ]
+  "yanik": {
+   "guc": 36.0,
+   "sure": 4,
+   "guc_seviye": 10.5,
+   "hasarla": true
+  }
  },
  "aydinlat": true,
  "gerekli_seviye": 24,
- "oge": "ates",
- "on_kosul": "SKL_106"
+ "on_kosul": "SKL_106",
+ "satir": 4,
+ "sutun": 0,
+ "hasar_turu": "ates",
+ "ara": 0.5
 }

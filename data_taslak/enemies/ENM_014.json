@@ -19,7 +19,9 @@
   "ates": -0.25
  },
  "olum": {
-  "stil": "kutuk_yaril",
+  "tur": "yaril",
+  "parca": 7,
   "iz": "talas"
- }
+ },
+ "adlar": 1
 }

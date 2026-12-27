@@ -18,12 +18,17 @@
   "genislik": 1.6
  },
  "etki": {
-  "sersem": [
-   1.0,
-   0.6
-  ]
+  "sersem": {
+   "guc": 1.0,
+   "sure": 0.6
+  }
  },
  "gerekli_seviye": 18,
- "oge": "fiziksel",
- "on_kosul": "SKL_233"
+ "on_kosul": "SKL_233",
+ "satir": 3,
+ "sutun": 0,
+ "hasar_turu": "fiziksel",
+ "sure": 1.6,
+ "genislik": 0.8,
+ "agir": 0.5
 }

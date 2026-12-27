@@ -4,6 +4,8 @@ Biçim `ÖNEK_NNN`. CHR karakter · ENM düşman · BOS boss · WPN silah · SKL
 `data/id_registry.json` tek doğru listedir: `"CHR_001": {"ad": "Kurye", "status": "planned|active|deprecated"}`.
 - planned: henüz veri dosyası yok. active: `data/` dosyası var. deprecated: kaldırıldı, `replaced_by` olabilir.
 
+Tasarlanmış ama yapılmamış içerik `data_taslak/`dadır (kaydı planned). `python3 tools/taslak_denetle.py` denetler, `python3 tools/taslak_tasi.py <kimlik>` oyuna taşır.
+
 ## Yeni içerik ekleme
 1. Registry'de o önekin en büyük numarasını bul, +1 al.
 2. Registry'ye ekle → veri dosyası `data/<tür>/<kimlik>.json` (içinde aynı `id`) → metin.csv → model/ses.

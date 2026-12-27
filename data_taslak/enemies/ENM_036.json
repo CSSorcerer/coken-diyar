@@ -31,7 +31,9 @@
   "kanama": 1.0
  },
  "olum": {
-  "stil": "ibre_dus",
+  "tur": "saplan",
+  "parca": 4,
   "iz": "ibre"
- }
+ },
+ "adlar": 3
 }

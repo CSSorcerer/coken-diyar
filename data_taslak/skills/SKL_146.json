@@ -5,7 +5,7 @@
  "agac": "soguk",
  "en_cok": 10,
  "tur": "aktif",
- "davranis": "halka",
+ "davranis": "nova",
  "mana": 20,
  "bekleme": 5,
  "hasar": 60,
@@ -13,6 +13,8 @@
  "yaricap": 3.4,
  "donmusa_carpan": 2.5,
  "gerekli_seviye": 18,
- "oge": "buz",
- "on_kosul": "SKL_141"
+ "on_kosul": "SKL_141",
+ "satir": 3,
+ "sutun": 0,
+ "hasar_turu": "buz"
 }

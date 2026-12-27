@@ -12,16 +12,20 @@
  "hasar_seviye": 5,
  "yaricap": 3,
  "sure": 7,
- "vurus_ara": 0.5,
  "menzil": 0,
  "etki": {
-  "yanik": [
-   0.2,
-   1
-  ]
+  "yanik": {
+   "guc": 2.4,
+   "sure": 1,
+   "guc_seviye": 1.0,
+   "hasarla": true
+  }
  },
  "giremez": "siradan",
  "gerekli_seviye": 12,
- "oge": "isik",
- "on_kosul": "SKL_201"
+ "on_kosul": "SKL_201",
+ "satir": 2,
+ "sutun": 0,
+ "hasar_turu": "isik",
+ "ara": 0.5
 }

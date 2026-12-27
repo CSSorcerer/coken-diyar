@@ -8,5 +8,7 @@
  "stat": "mana_dolum",
  "artis": 0.1,
  "gerekli_seviye": 8,
- "on_kosul": "SKL_102"
+ "on_kosul": "SKL_102",
+ "satir": 2,
+ "sutun": 1
 }

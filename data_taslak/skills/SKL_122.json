@@ -8,5 +8,7 @@
  "stat": "hiz",
  "artis": 0.04,
  "gerekli_seviye": 4,
- "on_kosul": "SKL_120"
+ "on_kosul": "SKL_120",
+ "satir": 1,
+ "sutun": 1
 }

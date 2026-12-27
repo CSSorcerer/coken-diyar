@@ -8,5 +8,7 @@
  "stat": "can",
  "artis": 0.06,
  "gerekli_seviye": 4,
- "on_kosul": "SKL_160"
+ "on_kosul": "SKL_160",
+ "satir": 1,
+ "sutun": 1
 }

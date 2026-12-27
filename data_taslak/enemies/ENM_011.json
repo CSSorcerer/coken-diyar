@@ -36,7 +36,8 @@
   "ates": -0.25
  },
  "olum": {
-  "stil": "can_devril",
+  "tur": "devril",
+  "parca": 5,
   "iz": "spor_leke",
   "bulut": {
    "yaricap": 2.0,
@@ -48,5 +49,6 @@
     ]
    }
   }
- }
+ },
+ "adlar": 1
 }

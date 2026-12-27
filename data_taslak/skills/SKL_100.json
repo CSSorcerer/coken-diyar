@@ -10,22 +10,22 @@
  "bekleme": 0.9,
  "hasar": 16,
  "hasar_seviye": 7,
- "mermi_hizi": 15,
  "menzil": 9,
  "adet": 1,
  "etki": {
-  "yanik": [
-   0.2,
-   3
-  ]
- },
- "sinerji": [
-  {
-   "yetenek": "SKL_104",
-   "stat": "hasar",
-   "artis": 0.05
+  "yanik": {
+   "guc": 3.2,
+   "sure": 3,
+   "guc_seviye": 1.4,
+   "hasarla": true
   }
- ],
- "gerekli_seviye": 2,
- "oge": "ates"
+ },
+ "sinerji": {
+  "SKL_104": 0.05
+ },
+ "gerekli_seviye": 1,
+ "satir": 0,
+ "sutun": 0,
+ "hasar_turu": "ates",
+ "hiz": 15
 }

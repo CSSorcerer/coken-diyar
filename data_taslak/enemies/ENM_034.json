@@ -31,7 +31,10 @@
   "kanama": 1.0
  },
  "olum": {
-  "stil": "cekirdek_sogur",
+  "tur": "sogu",
+  "parca": 5,
   "iz": "cam_leke"
- }
+ },
+ "taktik": "kusat",
+ "adlar": 2
 }

@@ -5,20 +5,23 @@
  "agac": "kapak",
  "en_cok": 10,
  "tur": "aktif",
- "davranis": "hamle",
+ "davranis": "atil",
  "mana": 10,
  "bekleme": 4,
  "hasar": 22,
  "hasar_seviye": 8,
  "mesafe": 4,
- "sure": 0.2,
  "etki": {
-  "sersem": [
-   1.0,
-   0.8
-  ]
+  "sersem": {
+   "guc": 1.0,
+   "sure": 0.8
+  }
  },
- "savur": 3,
- "gerekli_seviye": 2,
- "oge": "fiziksel"
+ "savur": 1.0,
+ "gerekli_seviye": 1,
+ "satir": 0,
+ "sutun": 0,
+ "hasar_turu": "fiziksel",
+ "hiz": 20,
+ "genislik": 1.2
 }

@@ -18,7 +18,10 @@
   "ates": -0.25
  },
  "olum": {
-  "stil": "buz_heykel",
+  "tur": "heykel",
+  "parca": 8,
   "iz": "kiragi"
- }
+ },
+ "taktik": "kusat",
+ "adlar": 2
 }

@@ -8,5 +8,7 @@
  "stat": "cagri_adet",
  "artis": 1,
  "gerekli_seviye": 8,
- "on_kosul": "SKL_232"
+ "on_kosul": "SKL_232",
+ "satir": 2,
+ "sutun": 2
 }

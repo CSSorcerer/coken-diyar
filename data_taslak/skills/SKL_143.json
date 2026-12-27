@@ -5,22 +5,24 @@
  "agac": "soguk",
  "en_cok": 10,
  "tur": "aktif",
- "davranis": "yelpaze",
+ "davranis": "mermi",
  "mana": 12,
  "bekleme": 3,
  "hasar": 12,
  "hasar_seviye": 5,
  "adet": 6,
- "aci": 70,
- "mermi_hizi": 13,
  "menzil": 7,
  "seker": 1,
  "etki": {
-  "yavas": [
-   0.25,
-   1.5
-  ]
+  "yavas": {
+   "guc": 0.25,
+   "sure": 1.5
+  }
  },
  "gerekli_seviye": 6,
- "oge": "buz"
+ "satir": 1,
+ "sutun": 2,
+ "hasar_turu": "buz",
+ "hiz": 13,
+ "yay": 0.24
 }

@@ -9,7 +9,6 @@
  "davranis": "pusu",
  "pusu": {
   "kilik": "karanlik",
-  "uyan": 4.5,
   "hazirlik": 0.4
  },
  "fener_ye": {
@@ -22,7 +21,11 @@
   "isik": -0.5
  },
  "olum": {
-  "stil": "fener_kus",
+  "tur": "patla",
+  "parca": 3,
   "iz": "yag_lekesi"
- }
+ },
+ "taktik": "kusat",
+ "uyanma_m": 4.5,
+ "adlar": 1
 }

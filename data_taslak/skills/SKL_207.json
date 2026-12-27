@@ -5,12 +5,14 @@
  "agac": "eski",
  "en_cok": 5,
  "tur": "aktif",
- "davranis": "guclendirme",
+ "davranis": "guclen",
  "mana": 40,
  "bekleme": 90,
  "sure": 12,
  "sure_seviye": 2,
  "dirilt": 0.4,
  "gerekli_seviye": 24,
- "on_kosul": "SKL_206"
+ "on_kosul": "SKL_206",
+ "satir": 4,
+ "sutun": 0
 }

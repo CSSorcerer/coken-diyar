@@ -5,26 +5,26 @@
  "agac": "safak",
  "en_cok": 10,
  "tur": "aktif",
- "davranis": "halka",
+ "davranis": "nova",
  "mana": 20,
  "bekleme": 5,
  "hasar": 40,
  "hasar_seviye": 15,
  "yaricap": 4.2,
  "etki": {
-  "yanik": [
-   0.2,
-   3
-  ]
- },
- "sinerji": [
-  {
-   "yetenek": "SKL_100",
-   "stat": "hasar",
-   "artis": 0.05
+  "yanik": {
+   "guc": 8.0,
+   "sure": 3,
+   "guc_seviye": 3.0,
+   "hasarla": true
   }
- ],
+ },
+ "sinerji": {
+  "SKL_100": 0.05
+ },
  "gerekli_seviye": 12,
- "oge": "ates",
- "on_kosul": "SKL_101"
+ "on_kosul": "SKL_101",
+ "satir": 2,
+ "sutun": 0,
+ "hasar_turu": "ates"
 }

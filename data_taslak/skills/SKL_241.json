@@ -5,16 +5,18 @@
  "agac": "keske",
  "en_cok": 10,
  "tur": "aktif",
- "davranis": "hamle",
+ "davranis": "isinlan",
  "mana": 18,
  "bekleme": 14,
  "hasar": 20,
  "hasar_seviye": 8,
- "mesafe": 0,
- "sure": 0.1,
  "geri_sar": 3,
  "can_geri": 0.5,
  "gerekli_seviye": 6,
- "oge": "fiziksel",
- "on_kosul": "SKL_240"
+ "on_kosul": "SKL_240",
+ "satir": 1,
+ "sutun": 0,
+ "hasar_turu": "fiziksel",
+ "menzil": 0,
+ "yaricap": 1.6
 }

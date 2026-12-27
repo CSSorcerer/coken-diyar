@@ -12,15 +12,19 @@
  "hasar_seviye": 7,
  "yaricap": 2.8,
  "sure": 5,
- "vurus_ara": 0.5,
  "menzil": 8,
  "etki": {
-  "zehir": [
-   0.3,
-   4
-  ]
+  "zehir": {
+   "guc": 5.4,
+   "sure": 4,
+   "guc_seviye": 2.1,
+   "hasarla": true
+  }
  },
  "gerekli_seviye": 12,
- "oge": "zehir",
- "on_kosul": "SKL_161"
+ "on_kosul": "SKL_161",
+ "satir": 2,
+ "sutun": 1,
+ "hasar_turu": "zehir",
+ "ara": 0.5
 }

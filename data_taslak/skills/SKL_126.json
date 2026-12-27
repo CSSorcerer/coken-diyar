@@ -5,15 +5,17 @@
  "agac": "tuy",
  "en_cok": 10,
  "tur": "aktif",
- "davranis": "halka",
+ "davranis": "nova",
  "mana": 20,
  "bekleme": 7,
  "hasar": 60,
  "hasar_seviye": 20,
  "yaricap": 3.8,
- "savur": 5,
+ "savur": 1.8,
  "bosluga_iter": true,
  "gerekli_seviye": 18,
- "oge": "fiziksel",
- "on_kosul": "SKL_123"
+ "on_kosul": "SKL_123",
+ "satir": 3,
+ "sutun": 0,
+ "hasar_turu": "fiziksel"
 }

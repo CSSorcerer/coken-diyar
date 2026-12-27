@@ -8,5 +8,7 @@
  "stat": "ates_yuzde",
  "artis": 0.08,
  "gerekli_seviye": 4,
- "on_kosul": "SKL_100"
+ "on_kosul": "SKL_100",
+ "satir": 1,
+ "sutun": 1
 }

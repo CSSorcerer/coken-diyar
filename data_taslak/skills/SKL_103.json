@@ -5,18 +5,21 @@
  "agac": "safak",
  "en_cok": 10,
  "tur": "aktif",
- "davranis": "nara",
+ "davranis": "nova",
  "mana": 14,
  "bekleme": 9,
  "hasar": 14,
  "hasar_seviye": 6,
  "yaricap": 5.5,
  "etki": {
-  "korku": [
-   1.0,
-   2
-  ]
+  "korku": {
+   "guc": 1.0,
+   "sure": 2
+  }
  },
  "gerekli_seviye": 6,
- "oge": "ates"
+ "satir": 1,
+ "sutun": 2,
+ "hasar_turu": "ates",
+ "nara": true
 }

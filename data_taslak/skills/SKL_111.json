@@ -10,7 +10,6 @@
  "bekleme": 2.5,
  "hasar": 26,
  "hasar_seviye": 10,
- "mermi_hizi": 11,
  "menzil": 8,
  "adet": 1,
  "patla_yaricap": 1.8,
@@ -18,13 +17,12 @@
   "birim": "civciv",
   "sans": 0.25
  },
- "sinerji": [
-  {
-   "yetenek": "SKL_110",
-   "stat": "hasar",
-   "artis": 0.05
-  }
- ],
+ "sinerji": {
+  "SKL_110": 0.05
+ },
  "gerekli_seviye": 6,
- "oge": "fiziksel"
+ "satir": 1,
+ "sutun": 0,
+ "hasar_turu": "fiziksel",
+ "hiz": 11
 }

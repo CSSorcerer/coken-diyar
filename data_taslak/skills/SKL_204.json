@@ -12,14 +12,16 @@
  "hasar_seviye": 4,
  "yaricap": 3.6,
  "sure": 12,
- "vurus_ara": 0.8,
  "etki": {
-  "isaret": [
-   0.1,
-   2
-  ]
+  "isaret": {
+   "guc": 0.1,
+   "sure": 2
+  }
  },
  "gerekli_seviye": 12,
- "oge": "isik",
- "on_kosul": "SKL_200"
+ "on_kosul": "SKL_200",
+ "satir": 2,
+ "sutun": 1,
+ "hasar_turu": "isik",
+ "ara": 0.8
 }

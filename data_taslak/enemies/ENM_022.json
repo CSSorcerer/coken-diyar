@@ -38,7 +38,9 @@
   "buz": 0.5
  },
  "olum": {
-  "stil": "kafes_acil",
+  "tur": "acil",
+  "parca": 3,
   "iz": "kafes"
- }
+ },
+ "adlar": 1
 }

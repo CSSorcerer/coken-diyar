@@ -16,6 +16,8 @@ Her sınıf `data/characters/<kimlik>.json`. Sayılar orada.
 | Canlılık | azami can |
 | Enerji | azami mana, mana dolumu |
 
+CHR_002..005 ayrıntısı, ağaçları ve ölçüleri: 18.
+
 Ayrıca her seviyede 1 yetenek puanı. Demo seviye sınırı 15.
 
 **Kurye görünüşü:** kırmızı pelerin, sırtında koli, elinde fener asası (docs/referans/konsept.jpg). Animasyonlar: idle, run, attack, cast, hit, die.

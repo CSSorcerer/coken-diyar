@@ -6,22 +6,26 @@
  "en_cok": 10,
  "tur": "aktif",
  "davranis": "kanal",
- "mana": 5,
- "bekleme": 0,
+ "mana": 23,
+ "bekleme": 3,
  "hasar": 16,
  "hasar_seviye": 6,
  "menzil": 5,
- "aci": 50,
- "vurus_ara": 0.25,
- "mana_sn": 11,
  "etki": {
-  "donma": [
-   1.0,
-   0.8
-  ]
+  "donma": {
+   "guc": 1.0,
+   "sure": 0.8
+  }
  },
  "biriktir": 3,
  "gerekli_seviye": 6,
- "oge": "buz",
- "on_kosul": "SKL_140"
+ "on_kosul": "SKL_140",
+ "satir": 1,
+ "sutun": 0,
+ "hasar_turu": "buz",
+ "ara": 0.25,
+ "sure": 1.6,
+ "genislik": 0.8,
+ "agir": 0.5,
+ "koni": 0.44
 }

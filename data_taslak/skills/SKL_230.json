@@ -10,11 +10,13 @@
  "bekleme": 5,
  "hasar": 8,
  "hasar_seviye": 3,
- "adet_en_cok": 2,
- "omur": 16,
  "menzil": 7,
- "atis_bekleme": 0.7,
- "mermi_hizi": 16,
- "gerekli_seviye": 2,
- "oge": "fiziksel"
+ "gerekli_seviye": 1,
+ "satir": 0,
+ "sutun": 0,
+ "hasar_turu": "fiziksel",
+ "hiz": 16,
+ "ara": 0.7,
+ "en_cok_kurulu": 2,
+ "sure": 16
 }

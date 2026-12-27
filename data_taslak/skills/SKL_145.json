@@ -8,5 +8,7 @@
  "stat": "etki_sure",
  "artis": 0.06,
  "gerekli_seviye": 8,
- "on_kosul": "SKL_142"
+ "on_kosul": "SKL_142",
+ "satir": 2,
+ "sutun": 1
 }

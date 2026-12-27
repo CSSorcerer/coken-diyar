@@ -8,5 +8,7 @@
  "stat": "savunma",
  "artis": 2,
  "gerekli_seviye": 4,
- "on_kosul": "SKL_150"
+ "on_kosul": "SKL_150",
+ "satir": 1,
+ "sutun": 1
 }

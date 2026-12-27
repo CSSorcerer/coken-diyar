@@ -6,28 +6,29 @@
  "en_cok": 10,
  "tur": "aktif",
  "davranis": "kanal",
- "mana": 6,
- "bekleme": 0,
+ "mana": 28,
+ "bekleme": 3,
  "hasar": 34,
  "hasar_seviye": 12,
  "menzil": 9,
  "genislik": 0.8,
- "vurus_ara": 0.25,
- "mana_sn": 14,
  "etki": {
-  "yanik": [
-   0.25,
-   2
-  ]
- },
- "sinerji": [
-  {
-   "yetenek": "SKL_101",
-   "stat": "hasar",
-   "artis": 0.05
+  "yanik": {
+   "guc": 8.5,
+   "sure": 2,
+   "guc_seviye": 3.0,
+   "hasarla": true
   }
- ],
+ },
+ "sinerji": {
+  "SKL_101": 0.05
+ },
  "gerekli_seviye": 18,
- "oge": "ates",
- "on_kosul": "SKL_104"
+ "on_kosul": "SKL_104",
+ "satir": 3,
+ "sutun": 0,
+ "hasar_turu": "ates",
+ "ara": 0.25,
+ "sure": 1.6,
+ "agir": 0.5
 }

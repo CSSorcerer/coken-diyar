@@ -12,22 +12,22 @@
  "hasar_seviye": 10,
  "yaricap": 2.2,
  "sure": 4,
- "vurus_ara": 0.5,
  "menzil": 9,
  "etki": {
-  "yanik": [
-   0.2,
-   2
-  ]
- },
- "sinerji": [
-  {
-   "yetenek": "SKL_100",
-   "stat": "hasar",
-   "artis": 0.05
+  "yanik": {
+   "guc": 4.8,
+   "sure": 2,
+   "guc_seviye": 2.0,
+   "hasarla": true
   }
- ],
+ },
+ "sinerji": {
+  "SKL_100": 0.05
+ },
  "gerekli_seviye": 6,
- "oge": "ates",
- "on_kosul": "SKL_100"
+ "on_kosul": "SKL_100",
+ "satir": 1,
+ "sutun": 0,
+ "hasar_turu": "ates",
+ "ara": 0.5
 }

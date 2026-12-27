@@ -29,8 +29,8 @@ for f in sorted(T.glob("*/*.json")):
     if i[:3] in("SKL","QST") and i+"_DESC" not in keys:err.append(f"{i}: açıklaması yok")
     for s in deger(d):
         if PAT.fullmatch(s) and s not in reg:err.append(f"{i}: bilinmeyen {s}")
-SART={"mermi":["hasar","mermi_hizi","menzil"],"yelpaze":["hasar","adet","aci"],"zincir":["hasar","sicrama","menzil"],"halka":["hasar","yaricap"],"alan":["yaricap"],"kapan":["hasar","adet_en_cok","yaricap","omur"],
- "taret":["hasar","adet_en_cok","omur"],"cagir":["birim","adet","can"],"guclendirme":[],"aura":["sure","yaricap"],"hamle":["mesafe","sure"],"nara":["yaricap"],"kanal":["hasar","menzil"],"isaret":["menzil","etki"]}
+SART={"mermi":["hasar","hiz","menzil"],"zincir":["hasar","adet","menzil","sicrama_m"],"nova":["hasar","yaricap"],"alan":["yaricap"],"kapan":["hasar","en_cok_kurulu","yaricap","sure"],"taret":["hasar","en_cok_kurulu","sure"],
+ "yoldas":["birim","adet","can"],"guclen":["sure"],"aura":["sure","yaricap"],"atil":["mesafe","hiz","genislik"],"isinlan":["menzil","yaricap"],"kanal":["hasar","menzil","sure","genislik"],"isaret":["menzil","yaricap","etki"]}
 ETKI={"yanik","bagli","donma","zehir","sersem","korku","kanama","isaret","yavas"}
 STAT={"hasar","hiz","can","mana","bekleme","savunma","sans","blok","oldurme_can","ates_yuzde","buz_yuzde","cagri_hasar","cagri_adet","tuzak_hasar","etki_sure","mana_dolum","kacinma"}
 def etkiler(x):
@@ -51,14 +51,16 @@ for i,d in D.items():
                 if a not in d:err.append(f"{i}: {a} yok")
         o=D.get(d.get("on_kosul"))
         if o and (o["sinif"]!=d["sinif"] or o["agac"]!=d["agac"] or o["gerekli_seviye"]>d["gerekli_seviye"]):err.append(f"{i}: ön koşul uymuyor")
-        for s in d.get("sinerji",[]):
-            if oku("skills",s["yetenek"])["sinif"]!=d["sinif"]:err.append(f"{i}: sinerji başka sınıftan")
+        for s in d.get("sinerji",{}):
+            if oku("skills",s)["sinif"]!=d["sinif"]:err.append(f"{i}: sinerji başka sınıftan")
     if i.startswith("BOS"):
         kl=oku("models",d["model"])["klipler"]
         for h in d["hamleler"]:
             if h["klip"] not in kl:err.append(f"{i}: {h['klip']} klibi modelde yok")
             if h["evre"]>len(d["evre_esikleri"])+1:err.append(f"{i}: evre fazla")
     if i.startswith("ENM"):
+        for n in range(1,d.get("adlar",0)+1):
+            if f"{i}_TITLE_{n}" not in keys:err.append(f"{i}: {n}. adı yok")
         kl=oku("models",d["model"])["klipler"]
         for h in [h["klip"] for h in d.get("hamleler",[])]+list(d.get("model_klip",{}).values()):
             if h not in kl:err.append(f"{i}: {h} klibi modelde yok")

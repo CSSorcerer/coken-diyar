@@ -10,18 +10,22 @@
  "bekleme": 60,
  "hasar": 90,
  "hasar_seviye": 28,
- "adet_en_cok": 1,
- "omur": 12,
  "yaricap": 5,
  "desen": "sarkac",
- "vurus_ara": 0.7,
  "etki": {
-  "kanama": [
-   0.2,
-   2
-  ]
+  "kanama": {
+   "guc": 18.0,
+   "sure": 2,
+   "guc_seviye": 5.6,
+   "hasarla": true
+  }
  },
  "gerekli_seviye": 24,
- "oge": "fiziksel",
- "on_kosul": "SKL_236"
+ "on_kosul": "SKL_236",
+ "satir": 4,
+ "sutun": 0,
+ "hasar_turu": "fiziksel",
+ "ara": 0.7,
+ "en_cok_kurulu": 1,
+ "sure": 12
 }

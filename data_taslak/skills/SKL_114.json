@@ -5,13 +5,15 @@
  "agac": "kulucka",
  "en_cok": 10,
  "tur": "aktif",
- "davranis": "guclendirme",
+ "davranis": "guclen",
  "mana": 22,
  "bekleme": 16,
  "sure": 8,
- "kalkan": 0.25,
- "kalkan_seviye": 0.03,
  "cagrilara": true,
  "gerekli_seviye": 12,
- "on_kosul": "SKL_112"
+ "on_kosul": "SKL_112",
+ "satir": 2,
+ "sutun": 1,
+ "kalkan_oran": 0.25,
+ "kalkan_oran_seviye": 0.03
 }

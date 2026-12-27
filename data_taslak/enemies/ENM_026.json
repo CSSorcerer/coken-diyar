@@ -16,7 +16,9 @@
   "buz": 0.75
  },
  "olum": {
-  "stil": "buz_kucuk",
+  "tur": "heykel",
+  "parca": 3,
   "iz": "kiragi"
- }
+ },
+ "taktik": "kusat"
 }

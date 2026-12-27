@@ -12,15 +12,17 @@
  "hasar_seviye": 5,
  "yaricap": 3.2,
  "sure": 6,
- "vurus_ara": 1,
  "menzil": 0,
  "etki": {
-  "yavas": [
-   0.5,
-   1
-  ]
+  "yavas": {
+   "guc": 0.5,
+   "sure": 1
+  }
  },
  "gerekli_seviye": 12,
- "oge": "buz",
- "on_kosul": "SKL_143"
+ "on_kosul": "SKL_143",
+ "satir": 2,
+ "sutun": 0,
+ "hasar_turu": "buz",
+ "ara": 1
 }

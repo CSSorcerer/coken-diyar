@@ -12,8 +12,8 @@
  "yaricap": 0.95,
  "dinlen": 4.0,
  "etki": {
-  "yavas": [
-   0.8,
+  "bagli": [
+   1.0,
    1.6
   ]
  }

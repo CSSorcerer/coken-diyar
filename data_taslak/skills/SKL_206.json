@@ -10,17 +10,19 @@
  "bekleme": 4,
  "hasar": 54,
  "hasar_seviye": 18,
- "sicrama": 5,
  "menzil": 8,
- "sicrama_menzil": 4.5,
  "azalma": 0.88,
  "etki": {
-  "yavas": [
-   0.4,
-   1
-  ]
+  "yavas": {
+   "guc": 0.4,
+   "sure": 1
+  }
  },
  "gerekli_seviye": 18,
- "oge": "isik",
- "on_kosul": "SKL_204"
+ "on_kosul": "SKL_204",
+ "satir": 3,
+ "sutun": 0,
+ "hasar_turu": "isik",
+ "adet": 5,
+ "sicrama_m": 4.5
 }

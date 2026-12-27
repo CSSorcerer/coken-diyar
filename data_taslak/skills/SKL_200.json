@@ -5,12 +5,14 @@
  "agac": "eski",
  "en_cok": 10,
  "tur": "aktif",
- "davranis": "guclendirme",
+ "davranis": "guclen",
  "mana": 14,
  "bekleme": 14,
  "sure": 8,
  "iyilestir_sn": 0.012,
  "iyilestir_sn_seviye": 0.0015,
  "mana_sn": 1.5,
- "gerekli_seviye": 2
+ "gerekli_seviye": 1,
+ "satir": 0,
+ "sutun": 0
 }

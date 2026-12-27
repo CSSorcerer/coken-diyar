@@ -23,7 +23,9 @@
   "buz": -0.5
  },
  "olum": {
-  "stil": "mektup_yan",
+  "tur": "yan",
+  "parca": 2,
   "iz": "kul"
- }
+ },
+ "adlar": 1
 }

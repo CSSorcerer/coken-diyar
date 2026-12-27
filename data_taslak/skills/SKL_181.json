@@ -16,6 +16,8 @@
  "uyari": 0.15,
  "catlat": true,
  "gerekli_seviye": 6,
- "oge": "fiziksel",
- "on_kosul": "SKL_180"
+ "on_kosul": "SKL_180",
+ "satir": 1,
+ "sutun": 0,
+ "hasar_turu": "fiziksel"
 }

@@ -5,21 +5,23 @@
  "agac": "saniye",
  "en_cok": 5,
  "tur": "aktif",
- "davranis": "halka",
+ "davranis": "nova",
  "mana": 48,
  "bekleme": 55,
  "hasar": 60,
  "hasar_seviye": 20,
  "yaricap": 9,
  "etki": {
-  "sersem": [
-   1.0,
-   3
-  ]
+  "sersem": {
+   "guc": 1.0,
+   "sure": 2.5
+  }
  },
- "etki_seviye": 0.3,
+ "yaricap_seviye": 0.4,
  "mermi_dondur": true,
  "gerekli_seviye": 24,
- "oge": "fiziksel",
- "on_kosul": "SKL_226"
+ "on_kosul": "SKL_226",
+ "satir": 4,
+ "sutun": 0,
+ "hasar_turu": "fiziksel"
 }

@@ -10,17 +10,21 @@
  "bekleme": 6,
  "hasar": 10,
  "hasar_seviye": 4,
- "adet_en_cok": 2,
- "omur": 14,
  "menzil": 7,
- "atis_bekleme": 1.0,
- "mermi_hizi": 12,
  "etki": {
-  "yanik": [
-   0.15,
-   2
-  ]
+  "yanik": {
+   "guc": 1.5,
+   "sure": 2,
+   "guc_seviye": 0.6,
+   "hasarla": true
+  }
  },
  "gerekli_seviye": 6,
- "oge": "isik"
+ "satir": 1,
+ "sutun": 0,
+ "hasar_turu": "isik",
+ "hiz": 12,
+ "ara": 1.0,
+ "en_cok_kurulu": 2,
+ "sure": 14
 }

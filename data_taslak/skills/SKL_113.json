@@ -10,17 +10,19 @@
  "bekleme": 5,
  "hasar": 48,
  "hasar_seviye": 16,
- "adet_en_cok": 3,
  "yaricap": 2.4,
- "omur": 30,
- "tetik": 1.2,
  "etki": {
-  "sersem": [
-   1.0,
-   0.6
-  ]
+  "sersem": {
+   "guc": 1.0,
+   "sure": 0.6
+  }
  },
  "gerekli_seviye": 12,
- "oge": "fiziksel",
- "on_kosul": "SKL_111"
+ "on_kosul": "SKL_111",
+ "satir": 2,
+ "sutun": 0,
+ "hasar_turu": "fiziksel",
+ "en_cok_kurulu": 3,
+ "sure": 30,
+ "tetik_m": 1.2
 }

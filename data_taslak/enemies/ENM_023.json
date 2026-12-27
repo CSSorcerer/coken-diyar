@@ -22,8 +22,10 @@
   "kanama": 1.0
  },
  "olum": {
-  "stil": "vagon_devril",
+  "tur": "devril",
+  "parca": 8,
   "iz": "komur_izi",
   "kir": "mermi"
- }
+ },
+ "adlar": 1
 }

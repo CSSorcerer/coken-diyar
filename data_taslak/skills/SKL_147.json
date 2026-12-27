@@ -12,14 +12,16 @@
  "hasar_seviye": 32,
  "yaricap": 6.5,
  "sure": 6,
- "vurus_ara": 1,
  "etki": {
-  "donma": [
-   1.0,
-   1.2
-  ]
+  "donma": {
+   "guc": 1.0,
+   "sure": 1.2
+  }
  },
  "gerekli_seviye": 24,
- "oge": "buz",
- "on_kosul": "SKL_146"
+ "on_kosul": "SKL_146",
+ "satir": 4,
+ "sutun": 0,
+ "hasar_turu": "buz",
+ "ara": 1
 }

@@ -35,7 +35,10 @@
   "kanama": 0.5
  },
  "olum": {
-  "stil": "kabuk_sac",
+  "tur": "yikil",
+  "parca": 9,
   "iz": "midye"
- }
+ },
+ "taktik": "kusat",
+ "adlar": 1
 }

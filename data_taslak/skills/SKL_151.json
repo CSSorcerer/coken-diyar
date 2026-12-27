@@ -5,7 +5,7 @@
  "agac": "kapak",
  "en_cok": 10,
  "tur": "aktif",
- "davranis": "guclendirme",
+ "davranis": "guclen",
  "mana": 14,
  "bekleme": 12,
  "sure": 2.5,
@@ -16,12 +16,14 @@
   "yaricap": 3,
   "hasar": 40,
   "etki": {
-   "donma": [
-    1.0,
-    1
-   ]
+   "donma": {
+    "guc": 1.0,
+    "sure": 1
+   }
   }
  },
  "gerekli_seviye": 6,
- "on_kosul": "SKL_150"
+ "on_kosul": "SKL_150",
+ "satir": 1,
+ "sutun": 0
 }

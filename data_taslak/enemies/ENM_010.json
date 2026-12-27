@@ -9,7 +9,6 @@
  "davranis": "pusu",
  "pusu": {
   "kilik": "sapka_kucuk",
-  "uyan": 3.5,
   "hazirlik": 0.35
  },
  "model_olcek": 0.75,
@@ -18,7 +17,8 @@
   "ates": -0.25
  },
  "olum": {
-  "stil": "puf",
+  "tur": "puf",
+  "parca": 0,
   "iz": "spor_leke",
   "bulut": {
    "yaricap": 0.9,
@@ -30,5 +30,8 @@
     ]
    }
   }
- }
+ },
+ "taktik": "kusat",
+ "uyanma_m": 3.5,
+ "adlar": 2
 }

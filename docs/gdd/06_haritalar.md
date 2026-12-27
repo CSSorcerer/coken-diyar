@@ -8,7 +8,7 @@
 | Yeraltı Mezarı | zindan, benzersiz canavar |
 | Bekçi Arenası | BOS_001, çöken zemin |
 
-Perde 2-4 (TAM): MAP_002..006 temaları kullanılır.
+Perde 2-4: 17 (MAP_002..006, MAP_011..022; odalar ROM_015..060, konaklar, bölge mekanikleri).
 
 - **Geçit taşı:** bulunan taşlar arasında ışınlanma; taş, bölgeye ilk girişte bulunur ve kayda yazılır. **Harita** (Tab / M): gezilen yerleri oyunun üstüne yarı saydam çizer. **Dönüş tomarı:** kasabaya kapı açar.
 - Karo 2x2 m, oda 12x12. Bölge, tohumla dizilen odalardan kurulur (3x3 ile 5x5). Oda simgeleri: `.` zemin, `#` sütun, `T` tuzak, `_` boşluk. `#` zindanda bitişikse duvar, tekse sütun ya da lahit olur; mezarlıkta melek, ağaç ya da sütun. Kapılar kenar ortasında; odalar döndürülüp aynalanabilir.

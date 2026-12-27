@@ -5,13 +5,17 @@
  "agac": "kapak",
  "en_cok": 10,
  "tur": "aktif",
- "davranis": "guclendirme",
+ "davranis": "guclen",
  "mana": 20,
  "bekleme": 14,
  "sure": 5,
  "sure_seviye": 0.2,
  "yansit_mermi": true,
- "yansitma": 0.4,
  "gerekli_seviye": 18,
- "on_kosul": "SKL_154"
+ "on_kosul": "SKL_154",
+ "satir": 3,
+ "sutun": 0,
+ "statlar": {
+  "yansitma": 0.4
+ }
 }

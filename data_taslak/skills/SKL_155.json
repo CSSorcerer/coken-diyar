@@ -8,5 +8,7 @@
  "stat": "blok",
  "artis": 0.03,
  "gerekli_seviye": 8,
- "on_kosul": "SKL_152"
+ "on_kosul": "SKL_152",
+ "satir": 2,
+ "sutun": 1
 }

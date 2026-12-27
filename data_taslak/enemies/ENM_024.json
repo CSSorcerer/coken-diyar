@@ -22,7 +22,9 @@
   "buz": 0.75
  },
  "olum": {
-  "stil": "at_diz_cok",
+  "tur": "cok",
+  "parca": 4,
   "iz": "nal_izi"
- }
+ },
+ "adlar": 1
 }

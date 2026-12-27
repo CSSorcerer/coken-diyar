@@ -28,7 +28,10 @@
   "zehir": 0.5
  },
  "olum": {
-  "stil": "su_bosal",
+  "tur": "cok",
+  "parca": 0,
   "iz": "su_birikintisi"
- }
+ },
+ "taktik": "kusat",
+ "adlar": 1
 }

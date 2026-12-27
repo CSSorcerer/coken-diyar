@@ -5,7 +5,7 @@
  "agac": "gomu",
  "en_cok": 10,
  "tur": "aktif",
- "davranis": "cagir",
+ "davranis": "yoldas",
  "mana": 32,
  "bekleme": 24,
  "hasar": 22,
@@ -17,12 +17,16 @@
  "sure": 16,
  "desen": "sira",
  "etki": {
-  "yanik": [
-   0.2,
-   2
-  ]
+  "yanik": {
+   "guc": 4.4,
+   "sure": 2,
+   "guc_seviye": 1.6,
+   "hasarla": true
+  }
  },
  "gerekli_seviye": 18,
- "oge": "isik",
- "on_kosul": "SKL_194"
+ "on_kosul": "SKL_194",
+ "satir": 3,
+ "sutun": 0,
+ "hasar_turu": "isik"
 }

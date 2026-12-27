@@ -5,23 +5,27 @@
  "agac": "zemberek",
  "en_cok": 10,
  "tur": "aktif",
- "davranis": "yelpaze",
+ "davranis": "mermi",
  "mana": 15,
  "bekleme": 3,
  "hasar": 16,
  "hasar_seviye": 6,
  "adet": 7,
- "aci": 60,
- "mermi_hizi": 15,
  "menzil": 7,
  "geri_doner": true,
  "etki": {
-  "kanama": [
-   0.15,
-   2
-  ]
+  "kanama": {
+   "guc": 2.4,
+   "sure": 2,
+   "guc_seviye": 0.9,
+   "hasarla": true
+  }
  },
  "gerekli_seviye": 12,
- "oge": "fiziksel",
- "on_kosul": "SKL_231"
+ "on_kosul": "SKL_231",
+ "satir": 2,
+ "sutun": 0,
+ "hasar_turu": "fiziksel",
+ "hiz": 15,
+ "yay": 0.17
 }

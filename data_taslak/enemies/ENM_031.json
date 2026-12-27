@@ -9,7 +9,6 @@
  "davranis": "pusu",
  "pusu": {
   "kilik": "fener",
-  "uyan": 2.8,
   "hazirlik": 0.5
  },
  "yaricap": 0.55,
@@ -18,7 +17,11 @@
   "ates": 0.25
  },
  "olum": {
-  "stil": "fener_sonsun",
+  "tur": "devril",
+  "parca": 3,
   "iz": "su_birikintisi"
- }
+ },
+ "taktik": "kusat",
+ "uyanma_m": 2.8,
+ "adlar": 1
 }

@@ -20,7 +20,9 @@
  ],
  "direnc": {},
  "olum": {
-  "stil": "uniforma_cok",
+  "tur": "cok",
+  "parca": 3,
   "iz": "bos_uniforma"
- }
+ },
+ "taktik": "kusat"
 }

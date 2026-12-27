@@ -8,5 +8,7 @@
  "stat": "tuzak_hasar",
  "artis": 0.09,
  "gerekli_seviye": 4,
- "on_kosul": "SKL_190"
+ "on_kosul": "SKL_190",
+ "satir": 1,
+ "sutun": 1
 }

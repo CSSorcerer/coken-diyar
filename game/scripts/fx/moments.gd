@@ -12,6 +12,7 @@ signal pulsed(amount: float) ## Düşük canın nabzı (0-1): arayüz de kullana
 
 var s: Node3D
 var pulse := 0.0
+var _edge := ShaderMaterial.new() ## Ekran kenarının kararması (map/air.gd kurar).
 var _beat := 0.0
 var _belt := []
 var _near := ""
@@ -21,6 +22,7 @@ var _first := true
 var _draft := 0.0
 
 func start() -> void:
+	_edge.shader = load("res://game/shaders/karart.gdshader")
 	var hero: Node3D = s.main.player
 	hero.health.hurt.connect(_hurt)
 	hero.health.died.connect(_died)
@@ -103,12 +105,13 @@ func _low(delta: float) -> void:
 			s.say("kalp")
 			s.sprites.fly(Sprites.DROP, Sprites.FACE, _hero(0.8), Vector3(0, -0.2, 0), 0.7, 0.16, 0.1, Color(RED, 0.9), 1.0, 5.0, 1.0, 0.0, 0.0)
 		var t := fmod(_beat, 1.0)
-		pulse = (exp(-t * 7.0) + 0.6 * exp(-absf(t - 0.28) * 14.0)) * (0.35 + 0.65 * danger)
+		pulse = (0.25 + 0.75 * exp(-t * 5.0) + 0.5 * exp(-absf(t - 0.28) * 14.0)) * (0.35 + 0.65 * danger)
 	else:
 		pulse = move_toward(pulse, 0.0, delta * 2.0)
 	pulsed.emit(pulse)
 	var dim: CanvasLayer = s.ground().painted._air._dim
-	(dim.get_child(0) as Control).self_modulate = Color(1.0 + 26.0 * pulse, 1.0 - 0.5 * pulse, 1.0 - 0.5 * pulse, 1.0)
+	(dim.get_child(0) as Control).material = _edge
+	_edge.set_shader_parameter("nabiz", pulse)
 
 # --- Ölüm ve uyanış ---
 

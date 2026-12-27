@@ -62,7 +62,8 @@ func _step() -> void:
 		"islak":
 			if _puddle(at):
 				_wet = 5.0
-				out.mark(Sprites.RIPPLE, at, 0.25, 0.9, Color(0.5, 0.85, 0.85, 0.5), out.rng.randf() * TAU, 1.0, 3.6)
+				out.mark(Sprites.MIST, at, 1.3, 5.0, Color(0.0, 0.05, 0.06, 0.75), out.rng.randf() * TAU) # Sıçrayan su taşı koyultur.
+				out.mark(Sprites.RIPPLE, at, 0.35, 1.1, Color(0.75, 1.0, 1.0, 1.0), out.rng.randf() * TAU, 1.0, 3.6)
 				out.burst(Sprites.DROP, Sprites.FACE, at, 3, 1.6, 0.4, 0.1, Color(0.6, 0.9, 0.95, 0.8), 0.6, 9.0, -way * 0.5)
 				s.say("adim_islak")
 				return

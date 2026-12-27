@@ -1,6 +1,6 @@
 extends RefCounted
 ## Olay sahneleri (vitrin.gd, T-F06): `olay:<ad>`; 30. karede olay başlar, oyun kamerasının yakınından çekilir.
-## Adlar: yuru | mermi | vurus | tumsek | gozcu | toslayan | bekci | ates | uyari | patlama | koli | iz | atilma | dusus | topla | benzersiz | seviye | iksir | dusukcan | oldu | kapi | gecit | merdiven | karga | bosta
+## Adlar: yuru | mermi | vurus | tumsek | gozcu | toslayan | bekci | ates | uyari | patlama | koli | iz | atilma | dusus | topla | benzersiz | seviye | iksir | dusukcan | oldu | uyanis | kapi | gecit | merdiven | karga | bosta
 
 const START := 30
 const ZOOM := 0.62 ## Oyun kamerasının bu kadarı uzaklıkta: ayrıntı resimde seçilsin.
@@ -14,9 +14,12 @@ static func start(main: Node, scene: String) -> void:
 		main.town._place(at)
 	if scene == "merdiven":
 		main.town._place(main.room.nearest_safe(main.exit_at + Vector3(0, 0, 2.0)))
+	if scene == "bosta":
+		main.town._place(main.room.nearest_safe(main.start_at + Vector3(9, 0, -10)))
 	if scene == "karga":
+		main.get_node("Olaylar").tick(0.0) # Bölgenin hayvanları yerleşsin.
 		for b: Dictionary in main.get_node("Olaylar").parts["wildlife"]._beasts:
-			main.town._place(main.room.nearest_safe(b["ev"] + Vector3(2.0, 0, 5.4)))
+			main.town._place(main.room.nearest_safe(b["ev"] + Vector3(1.4, 0, 4.0)))
 			break
 	if KINDS.has(scene):
 		var far := 4.6 if scene in ["ates", "uyari", "mermi", "bekci"] else 2.6
@@ -53,6 +56,11 @@ static func step(main: Node, scene: String, n: int) -> void:
 				book.ranks[id] = 3
 	if scene == "topla" and n > 100:
 		main.ground_loot.radius = 5.0
+	if scene == "karga" and n == START:
+		walk = Vector2(-0.3, -1.0)
+	if scene == "dusukcan":
+		hero.health.hp = hero.health.max_hp * 0.06
+		main.room.painted._air._dim.visible = true
 	if n != START:
 		return
 	var fire := func(behavior: String) -> void:
@@ -85,14 +93,14 @@ static func step(main: Node, scene: String, n: int) -> void:
 						main.ground_loot.radius = 5.0
 					else:
 						main.ground_loot.pick(5))
+		"uyanis":
+			main.get_node("Olaylar").parts["moments"]._wake()
 		"seviye":
 			main.hero.leveled.emit()
 		"iksir":
 			main.inventory.add_potion("can")
 			hero.health.hp = hero.health.max_hp * 0.3
 			main.get_tree().create_timer(0.1).timeout.connect(func() -> void: main.inventory.drink("can", hero.health, 0.4))
-		"dusukcan":
-			hero.health.hp = hero.health.max_hp * 0.06
 		"oldu":
 			hero.health.damage(1e9, 0.0, true)
 			for layer in main.find_children("*", "CanvasLayer", true, false):
@@ -109,7 +117,7 @@ static func step(main: Node, scene: String, n: int) -> void:
 
 ## Kamera olayın yakınında.
 static func look(main: Node, scene: String) -> void:
-	if scene.ends_with("+"):
+	if scene == "bosta":
 		return
 	var cam: Camera3D = main.camera
 	cam.set_process(false)

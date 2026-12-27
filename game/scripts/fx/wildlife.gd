@@ -127,18 +127,23 @@ func _leaves(delta: float) -> void:
 	var at: Vector3 = s.hero() + Vector3(s.rng.randf_range(-12, 6), s.rng.randf_range(2.5, 5.0), s.rng.randf_range(-9, 4))
 	s.sprites.fly(Sprites.LEAF + s.rng.randi_range(0, 1), Sprites.TUMBLE, at, Vector3(s.rng.randf_range(0.9, 1.9), 0.2, s.rng.randf_range(-0.2, 0.4)), 8.0, 0.24, 0.24, Color.WHITE, 0.0, s.rng.randf_range(0.35, 0.7), 0.12, s.rng.randf_range(1.5, 3.5))
 
-## Sisin içinden geçen kafile: fener taşıyan, tabut taşıyan, kürekli. Kahramandan önce gidenlerdir; hiç yaklaşmazlar.
+## Boşluğun dibindeki yoldan geçen kafile: fener taşıyan, tabut taşıyan, kürekli. Kenardan bakan görür; hiç yaklaşmazlar.
 func _procession(delta: float) -> void:
 	if not _look in ["mezarlik", "mezarlik_yolu", "arena"]:
 		return
 	var out: Sprites = s.sprites
 	var hero: Vector3 = s.hero()
+	var tiles: Node3D = s.ground()
+	var side := 1.0 if hero.x >= 0.0 else -1.0
+	var edge: float = side * (tiles.grid.width * tiles.tile_size * 0.5 + 4.5)
+	if absf(edge - hero.x) > 19.0:
+		return
 	for w in _walkers:
-		w["x"] += delta * 0.34
-		if w["x"] > 24.0:
-			w["x"] -= 48.0
-		var far: Vector3 = Vector3(hero.x * 0.9 + w["x"], -2.4 + 0.07 * absf(sin(w["x"] * 5.0)), hero.z * 0.95 - 21.0 + w["z"])
-		var shown := smoothstep(24.0, 15.0, absf(w["x"]))
-		out.now(w["cell"], Sprites.STAND, far, 1.5, 2.1, Color(0.02, 0.03, 0.05, 0.62 * shown), 0.0)
+		w["x"] += delta * 0.42
+		if w["x"] > 15.0:
+			w["x"] -= 30.0
+		var far := Vector3(edge + w["z"], -3.2 + 0.07 * absf(sin(w["x"] * 5.0)), hero.z - 2.0 - w["x"])
+		var shown := smoothstep(15.0, 9.0, absf(w["x"]))
+		out.now(w["cell"], Sprites.STAND, far, 1.7, 2.3, Color(0.05, 0.07, 0.1, 0.8 * shown), 0.0)
 		if w["cell"] == Sprites.WALKER:
-			out.now(Sprites.GLOW, Sprites.FACE, far + Vector3(0.38, 1.7, 0.1), 1.5, 1.5, Color(1.0, 0.72, 0.36, (0.6 + 0.1 * sin(out.clock * 8.0 + w["z"] * 9.0)) * shown), 1.0)
+			out.now(Sprites.GLOW, Sprites.FACE, far + Vector3(0.42, 1.95, 0.1), 1.6, 1.6, Color(1.0, 0.72, 0.36, (0.7 + 0.1 * sin(out.clock * 8.0 + w["z"] * 9.0)) * shown), 1.0)

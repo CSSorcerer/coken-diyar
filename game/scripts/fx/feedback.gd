@@ -24,9 +24,8 @@ static func _stage(main: Node, ruin: Node3D) -> void:
 	stage.name = "Olaylar"
 	main.add_child(stage)
 	stage.sounded.connect(func(event: String) -> void:
-		var voice: Array = Sounds.MAP.get(event, ["", 1.0, 1.0])
-		if voice[0] != "":
-			Audio.play(voice[0], randf_range(voice[1], voice[2])))
+		if Sounds.MAP.has(event):
+			Audio.event(Sounds.MAP[event]))
 	stage.shaken.connect(main.camera.shake)
 	stage.setup(main, ruin)
 	for child in main.get_children():

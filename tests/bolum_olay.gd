@@ -85,13 +85,13 @@ func test_olay_verisi_ve_sesleri_tam() -> void:
 	for id: String in db.registry:
 		if (id.begins_with("ENM_") or id.begins_with("BOS_")) and db.registry[id]["status"] == "active":
 			t.check(cfg["beden"].has(id), "canavarın gövde türü yazılmamış (data/olay.json): " + id)
+	var rules: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/ses_olaylari.json"))["olaylar"]
 	for event: String in Sounds.MAP:
-		var id: String = Sounds.MAP[event][0]
-		t.check(id == "" or db.registry.has(id), "olay sesi kayıtta yok: " + event)
+		t.check(rules.has(Sounds.MAP[event]), "olayın sesi yok: " + event)
 	db.free()
 	# Kodda istenen her düz adın karşılığı tabloda durmalı.
 	var ask := RegEx.create_from_string("s\\.say\\(\"([a-z_]+)\"\\)")
 	for file in DirAccess.get_files_at("res://game/scripts/fx"):
 		if file.ends_with(".gd"):
 			for found in ask.search_all(FileAccess.get_file_as_string("res://game/scripts/fx/" + file)):
-				t.check(Sounds.MAP.has(found.get_string(1)), "ses tablosunda yok: " + found.get_string(1))
+				t.check(Sounds.MAP.has(found.get_string(1)) or found.get_string(1) in Sounds.COVERED, "ses tablosunda yok: " + found.get_string(1))

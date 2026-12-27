@@ -30,6 +30,9 @@ func drop(entry: Dictionary, at: Vector3) -> void:
 		"iksir":
 			box.size = Vector3(0.22, 0.38, 0.22)
 			mat.albedo_color = Color(0.85, 0.2, 0.25) if entry["cins"] == "can" else Color(0.25, 0.4, 0.95)
+		"donus":
+			box.size = Vector3(0.45, 0.16, 0.16)
+			mat.albedo_color = Color(0.45, 0.8, 1.0)
 		"tomar":
 			box.size = Vector3(0.45, 0.16, 0.16)
 			mat.albedo_color = Color(0.85, 0.75, 0.55)
@@ -70,6 +73,8 @@ func collect_near() -> void:
 				inventory.gold += int(drops[i]["veri"]["miktar"])
 			elif kind == "iksir":
 				inventory.add_potion(drops[i]["veri"]["cins"])
+			elif kind == "donus":
+				inventory.portals += 1
 			else:
 				inventory.scrolls += 1
 			_remove(i)

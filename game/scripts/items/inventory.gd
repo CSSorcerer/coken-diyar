@@ -13,6 +13,8 @@ var bag: Array[Dictionary] = [] ## {"esya": örnek, "x": int, "y": int}
 var equipped := {} ## yuva -> örnek
 var gold := 0
 var scrolls := 0
+var portals := 0 ## Dönüş tomarı.
+var height := HEIGHT ## Sandık daha yüksek.
 var belt: Array[String] = [] ## "can" / "mana"
 var belt_size := 4
 
@@ -21,7 +23,7 @@ func size_of(item: Dictionary) -> Vector2i:
 	return Vector2i(int(s[0]), int(s[1]))
 
 func _fits(at: Vector2i, size: Vector2i) -> bool:
-	if at.x + size.x > WIDTH or at.y + size.y > HEIGHT:
+	if at.x + size.x > WIDTH or at.y + size.y > height:
 		return false
 	var rect := Rect2i(at, size)
 	for entry in bag:
@@ -32,7 +34,7 @@ func _fits(at: Vector2i, size: Vector2i) -> bool:
 ## İlk uyan yere koyar.
 func add(item: Dictionary) -> bool:
 	var size := size_of(item)
-	for y in HEIGHT:
+	for y in height:
 		for x in WIDTH:
 			if _fits(Vector2i(x, y), size):
 				bag.append({"esya": item, "x": x, "y": y})

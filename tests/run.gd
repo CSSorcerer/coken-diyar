@@ -489,3 +489,30 @@ func test_eski_kayit_acilir() -> void:
 	var inv := _inventory(_loot())
 	save.apply(data, b.hero, inv, b)
 	check(b.hero.level == 4 and inv.gold == 120 and inv.bag.size() == 1, "v1 kaydı: seviye %d, eşya %d" % [b.hero.level, inv.bag.size()])
+
+func test_alisveris_ve_sandik() -> void:
+	var trade: GDScript = load("res://game/scripts/items/trade.gd")
+	var l := _loot()
+	var prices: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/denge.json"))["fiyat"]
+	var inv := _inventory(l)
+	var stash := _inventory(l)
+	stash.height = 8
+	check(not trade.buy(inv, "can", prices), "parasız alındı")
+	inv.gold = 300
+	check(trade.buy(inv, "can", prices) and trade.buy(inv, "donus", prices) and inv.gold == 220 and inv.potions("can") == 1 and inv.portals == 1, "alım: %d" % inv.gold)
+	var stock: Array[Dictionary] = [{"item": "ITM_007", "nadirlik": "buyulu", "ekler": [], "tanimli": true}]
+	check(trade.buy_item(inv, stock, 0, prices) and stock.is_empty() and inv.gold == 40, "eşya alımı")
+	check(trade.move(inv, 0, stash) and inv.bag.is_empty() and stash.bag.size() == 1 and trade.move(stash, 0, inv), "sandık")
+	trade.sell(inv, 0, prices)
+	check(inv.gold == 85 and inv.bag.is_empty(), "satış: %d" % inv.gold)
+	inv.add({"item": "ITM_009", "nadirlik": "nadir", "ekler": [], "tanimli": false})
+	check(trade.identify_all(inv) == 1 and inv.bag[0]["esya"]["tanimli"], "bilge")
+	var save: GDScript = load("res://game/scripts/core/save.gd")
+	var b := _book()
+	trade.move(inv, 0, stash)
+	inv.portals = 2
+	var data: Dictionary = JSON.parse_string(JSON.stringify(save.snapshot(b.hero, inv, b, "t", stash)))
+	var inv2 := _inventory(l)
+	var stash2 := _inventory(l)
+	save.apply(data, _book().hero, inv2, _book(), stash2)
+	check(stash2.bag.size() == 1 and inv2.portals == 2, "sandık kaydı")

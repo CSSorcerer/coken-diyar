@@ -2,7 +2,7 @@
 """Kimlik doğrulayıcı. --lock: yayınlanan kimlikleri kilitler."""
 import json,re,sys,pathlib
 R=pathlib.Path(__file__).resolve().parent.parent/"data"
-PAT=re.compile(r"(CHR|ENM|BOS|WPN|SKL|UPG|ITM|AFX|TRP|MAP|ROM|MDL|SFX|MUS|WAV)_\d{3}")
+PAT=re.compile(r"(CHR|ENM|BOS|WPN|SKL|UPG|ITM|AFX|TRP|MAP|ROM|MDL|SFX|MUS|WAV|NPC)_\d{3}")
 err=[]
 def pairs(p):
     d={}

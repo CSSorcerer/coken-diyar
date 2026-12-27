@@ -219,6 +219,22 @@
   "ad": "boss",
   "status": "active"
  },
+ "NPC_001": {
+  "ad": "Satıcı Hüsnü",
+  "status": "active"
+ },
+ "NPC_002": {
+  "ad": "Şifacı Nermin",
+  "status": "active"
+ },
+ "NPC_003": {
+  "ad": "Bilge Rıfat",
+  "status": "active"
+ },
+ "NPC_004": {
+  "ad": "Sandık",
+  "status": "active"
+ },
  "ROM_001": {
   "ad": "Mezarlık odası 1",
   "status": "active"

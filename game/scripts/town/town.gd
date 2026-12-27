@@ -1,0 +1,209 @@
+extends Node3D
+## Fenerli Köy ve bölge geçişi. Kasabadayken saha durdurulup gizlenir;
+## dönünce canavarlar ve ganimet bıraktığın gibidir.
+
+const TileRoom := preload("res://game/scripts/map/tile_room.gd")
+const Trade := preload("res://game/scripts/items/trade.gd")
+const TownScreen := preload("res://game/scripts/ui/town_screen.gd")
+const NEAR := 2.6
+const SIZE := 12
+const FIELD_WAYPOINT := Vector3.ZERO
+const TOWN_WAYPOINT := Vector3(0, 0, 6)
+
+var main: Node3D
+var inside := false
+var return_at := FIELD_WAYPOINT
+var people: Array[Dictionary] = []
+var screen := TownScreen.new()
+var near := "" ## Yakındaki: NPC kimliği ya da "gecit".
+var _floor := TileRoom.new()
+var _field_marker: Node3D
+var _talk: Button
+var _portal: Button
+var _message := ""
+var _message_left := 0.0
+
+func setup(main_node: Node3D, denge: Dictionary) -> void:
+	main = main_node
+	var rows: Array = []
+	for y in SIZE:
+		rows.append(".".repeat(SIZE))
+	rows[1] = ".#........#."
+	rows[10] = ".#........#."
+	add_child(_floor)
+	_floor.tint = Color(1.15, 0.95, 0.75)
+	_floor.build(rows, denge["karo"], 0.0, 1)
+	for id: String in Db.registry:
+		if id.begins_with("NPC_") and Db.has_id(id):
+			_add_person(Db.get_data(id))
+	add_child(_disc(TOWN_WAYPOINT))
+	_field_marker = _disc(FIELD_WAYPOINT)
+	main.add_child(_field_marker)
+	screen.inventory = main.inventory
+	screen.stash = main.stash
+	screen.prices = denge["fiyat"]
+	for rarity: String in denge["fiyat"]["stok"]:
+		var item: Dictionary = main.loot.make_item(rarity)
+		item["tanimli"] = true
+		screen.stock.append(item)
+	var ui: Node = main.get_node("Ui")
+	_portal = _button(ui, Rect2(24, 24, 260, 72), use_portal)
+	_talk = _button(ui, Rect2(490, 24, 300, 84), interact)
+	ui.add_child(screen)
+
+func _add_person(data: Dictionary) -> void:
+	var at := Vector3(data["konum"][0], 0, data["konum"][1])
+	var node := MeshInstance3D.new()
+	var mesh: Mesh
+	if data["gorev"] == "sandik":
+		mesh = BoxMesh.new()
+		mesh.size = Vector3(1.4, 0.9, 0.9)
+	else:
+		mesh = CapsuleMesh.new()
+		mesh.radius = 0.45
+		mesh.height = 1.7
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(String(data["renk"]))
+	mesh.material = mat
+	node.mesh = mesh
+	node.position = at + Vector3(0, mesh.get_aabb().size.y * 0.5, 0)
+	var label := Label3D.new()
+	label.text = tr(data["id"] + "_NAME")
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.no_depth_test = true
+	label.font_size = 56
+	label.outline_size = 16
+	label.pixel_size = 0.007
+	label.position.y = 1.4
+	node.add_child(label)
+	add_child(node)
+	people.append({"veri": data, "konum": at})
+
+func _disc(at: Vector3) -> MeshInstance3D:
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = 1.0
+	mesh.bottom_radius = 1.0
+	mesh.height = 0.05
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.albedo_color = Color(0.35, 0.8, 1.0, 0.5)
+	mesh.material = mat
+	var node := MeshInstance3D.new()
+	node.mesh = mesh
+	node.position = at + Vector3(0, 0.04, 0)
+	return node
+
+func _button(parent: Node, rect: Rect2, action: Callable) -> Button:
+	var b := Button.new()
+	b.position = rect.position
+	b.custom_minimum_size = rect.size
+	b.focus_mode = Control.FOCUS_NONE
+	b.add_theme_font_size_override("font_size", 24)
+	b.pressed.connect(action)
+	parent.add_child(b)
+	return b
+
+func _field_nodes() -> Array:
+	return [main.room, main.swarm_view, main.arsenal_view, main.ground_loot, main.skill_view, main.bursts, main.numbers, _field_marker]
+
+func _set_zone(town: bool) -> void:
+	inside = town
+	visible = town
+	process_floor(town)
+	for node: Node in _field_nodes():
+		node.process_mode = Node.PROCESS_MODE_DISABLED if town else Node.PROCESS_MODE_INHERIT
+		node.visible = not town
+	var ground: Node = _floor if town else main.room
+	var player: Node3D = main.player
+	player.ground = ground
+	player.is_blocked = ground.is_blocked
+	player.half_extent = ground.grid.width * ground.tile_size * 0.5 - 0.4
+	main.skill_view.book.trail.clear()
+	var v := FileAccess.get_file_as_string("res://version.txt").strip_edges()
+	main.get_node("Ui/Label").text = "%s\nv%s · #%06d" % [tr("UI_TOWN" if town else "MAP_001_NAME"), v, main.map_seed]
+
+func process_floor(town: bool) -> void:
+	_floor.process_mode = Node.PROCESS_MODE_INHERIT if town else Node.PROCESS_MODE_DISABLED
+
+## Kasabaya gir. `back`: sahaya dönünce çıkılacak yer.
+func enter(back := FIELD_WAYPOINT) -> void:
+	return_at = back
+	_set_zone(true)
+	_place(Vector3.ZERO)
+
+func leave() -> void:
+	_set_zone(false)
+	_place(return_at)
+	# Döner dönmez vurulma olmasın.
+	main.player.health.invulnerable = 1.5
+
+func _place(at: Vector3) -> void:
+	main.player.position = at
+	main.player.last_solid = at
+	main.camera.follow(main.player)
+
+func use_portal() -> void:
+	if inside:
+		leave()
+	elif main.inventory.portals > 0:
+		main.inventory.portals -= 1
+		enter(main.player.position)
+		main.save_game()
+
+func interact() -> void:
+	if near == "gecit":
+		if inside:
+			return_at = FIELD_WAYPOINT
+			leave()
+		else:
+			enter()
+			main.save_game()
+		return
+	for person in people:
+		if person["veri"]["id"] != near:
+			continue
+		match person["veri"]["gorev"]:
+			"sifaci":
+				main.player.health.hp = main.player.health.max_hp
+				main.player.health.mana = main.player.health.max_mana
+				_say(tr("UI_HEALED"))
+			"bilge":
+				_say(tr("UI_IDENTIFIED") if Trade.identify_all(main.inventory) > 0 else tr("UI_NOTHING"))
+			var job:
+				screen.open(job)
+
+func _say(text: String) -> void:
+	_message = text
+	_message_left = 2.0
+
+func _find_near() -> String:
+	var at: Vector3 = main.player.position
+	if at.distance_to(TOWN_WAYPOINT if inside else FIELD_WAYPOINT) <= 1.6:
+		return "gecit"
+	if inside:
+		for person in people:
+			if at.distance_to(person["konum"]) <= NEAR:
+				return person["veri"]["id"]
+	return ""
+
+func _process(delta: float) -> void:
+	if main == null:
+		return
+	near = _find_near()
+	_message_left -= delta
+	_talk.visible = near != "" or _message_left > 0.0
+	if _message_left > 0.0:
+		_talk.text = _message
+	elif near == "gecit":
+		_talk.text = tr("UI_WAYPOINT_FIELD" if inside else "UI_WAYPOINT_TOWN")
+	elif near != "":
+		_talk.text = tr(near + "_NAME")
+	# Kasabada çıkış hep görünür; kapıyla gelindiyse aynı yere döner.
+	if inside:
+		_portal.text = tr("UI_WAYPOINT_FIELD" if return_at == FIELD_WAYPOINT else "UI_PORTAL_BACK")
+	else:
+		_portal.text = "%s (%d)" % [tr("UI_PORTAL"), main.inventory.portals]
+	_portal.disabled = not inside and main.inventory.portals <= 0
+	if Input.is_action_just_pressed("interact") and near != "":
+		interact()

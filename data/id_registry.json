@@ -119,6 +119,26 @@
   "ad": "Eski Pul",
   "status": "active"
  },
+ "ITM_009": {
+  "ad": "Fener Asası",
+  "status": "active"
+ },
+ "ITM_010": {
+  "ad": "Teslimat Kalkanı",
+  "status": "active"
+ },
+ "ITM_011": {
+  "ad": "Kurye Kasketi",
+  "status": "active"
+ },
+ "ITM_012": {
+  "ad": "İş Eldiveni",
+  "status": "active"
+ },
+ "ITM_013": {
+  "ad": "Çanta Kayışı",
+  "status": "active"
+ },
  "MAP_001": {
   "ad": "Çöken Mezarlık",
   "status": "active"

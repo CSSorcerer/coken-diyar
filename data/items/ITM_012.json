@@ -1,0 +1,13 @@
+{
+ "id": "ITM_012",
+ "ad": "İş Eldiveni",
+ "yuva": "eldiven",
+ "temel": {
+  "stat": "savunma",
+  "artis": 1
+ },
+ "boyut": [
+  2,
+  2
+ ]
+}

@@ -57,17 +57,17 @@ func spend(attribute: String) -> bool:
 	var effects: Dictionary = rules["nitelik"][attribute]
 	for stat: String in effects:
 		stats.add(stat, effects[stat])
-	_refresh()
+	refresh()
 	changed.emit()
 	return true
 
 ## Azami değerler artınca mevcut can/mana da aynı miktar artar.
-func _refresh() -> void:
+func refresh() -> void:
 	var hp_gain: float = stats.value("can", base["can"]) - health.max_hp
 	var mana_gain: float = stats.value("mana", base["mana"]) - health.max_mana
 	health.max_hp += hp_gain
 	health.max_mana += mana_gain
-	health.hp += hp_gain
-	health.mana += mana_gain
+	health.hp = clampf(health.hp + hp_gain, minf(health.hp, 1.0), health.max_hp)
+	health.mana = clampf(health.mana + mana_gain, 0.0, health.max_mana)
 	health.mana_regen = stats.value("mana_dolum", base["mana_dolum"])
-	health.armor = float(stats.bonus.get("savunma", 0.0))
+	health.armor = stats.total("savunma")

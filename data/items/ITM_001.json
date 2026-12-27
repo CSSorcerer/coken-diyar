@@ -1,9 +1,13 @@
 {
  "id": "ITM_001",
  "ad": "Pirinç Tılsım",
- "yuva": "tilsim",
+ "yuva": "muska",
  "temel": {
   "stat": "hasar",
   "artis": 0.1
- }
+ },
+ "boyut": [
+  1,
+  1
+ ]
 }

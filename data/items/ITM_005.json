@@ -5,5 +5,9 @@
  "temel": {
   "stat": "hiz",
   "artis": 0.08
- }
+ },
+ "boyut": [
+  2,
+  2
+ ]
 }

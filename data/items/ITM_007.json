@@ -1,9 +1,13 @@
 {
  "id": "ITM_007",
  "ad": "Nazar Boncuğu",
- "yuva": "ugur",
+ "yuva": "yuzuk",
  "temel": {
   "stat": "sans",
   "artis": 0.15
- }
+ },
+ "boyut": [
+  1,
+  1
+ ]
 }

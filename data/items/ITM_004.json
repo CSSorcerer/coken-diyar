@@ -1,9 +1,13 @@
 {
  "id": "ITM_004",
  "ad": "Yamalı Yelek",
- "yuva": "giysi",
+ "yuva": "zirh",
  "temel": {
   "stat": "can",
   "artis": 0.1
- }
+ },
+ "boyut": [
+  2,
+  2
+ ]
 }

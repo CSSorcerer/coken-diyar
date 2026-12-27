@@ -336,3 +336,63 @@ func test_harita_tek_parca_ve_tekrarlanir() -> void:
 	var turned: Array = builder.transform(["ab", "cd"], 1, false)
 	check(turned == ["ca", "db"], "döndürme: %s" % str(turned))
 	db.free()
+
+func _loot() -> RefCounted:
+	var db := _db()
+	var l: RefCounted = load("res://game/scripts/items/loot.gd").new()
+	for id: String in db.registry:
+		if id.begins_with("ITM_") and db.has_id(id):
+			l.items[id] = db.get_data(id)
+		elif id.begins_with("AFX_") and db.has_id(id):
+			l.affixes[id] = db.get_data(id)
+	l.rules = db.read_json("res://data/denge.json")["ganimet"]
+	l.rng.seed = 3
+	db.free()
+	return l
+
+func _inventory(l: RefCounted) -> RefCounted:
+	var inv: RefCounted = load("res://game/scripts/items/inventory.gd").new()
+	inv.items = l.items
+	inv.affixes = l.affixes
+	return inv
+
+func test_esya_uretimi_ve_oranlar() -> void:
+	var l := _loot()
+	var counts := {"siradan": 0, "buyulu": 0, "nadir": 0}
+	for n in 10000:
+		counts[l.roll_rarity(0.0)] += 1
+	check(absf(counts["siradan"] / 10000.0 - 0.65) < 0.02 and absf(counts["nadir"] / 10000.0 - 0.08) < 0.01, "oranlar: %s" % str(counts))
+	for n in 200:
+		var item: Dictionary = l.make_item("nadir")
+		var seen := {}
+		for rolled: Array in item["ekler"]:
+			seen[rolled[0]] = true
+		check(seen.size() == item["ekler"].size() and seen.size() >= 3 and not seen.has("AFX_008") and not item["tanimli"], "nadir eşya: %s" % str(item))
+	var champion: Array = l.drops({"tecrube": 3, "sampiyon": true}, 0.0).filter(func(d: Dictionary) -> bool: return d["tur"] == "esya")
+	check(champion.size() == 2 and champion[0]["esya"]["nadirlik"] != "siradan", "şampiyon ganimeti")
+
+func test_canta_kusanma_ve_tanimlama() -> void:
+	var inv := _inventory(_loot())
+	var staff := {"item": "ITM_009", "nadirlik": "buyulu", "ekler": [["AFX_001", 0.1]], "tanimli": false}
+	check(inv.add(staff) and not inv.equip(0), "tanımlanmamış kuşanıldı")
+	check(not inv.identify(staff), "tomarsız tanımlandı")
+	inv.scrolls = 1
+	check(inv.identify(staff) and inv.equip(0) and inv.equipped["silah"] == staff and inv.bag.is_empty(), "kuşanma")
+	var totals: Dictionary = inv.totals()
+	check(is_equal_approx(totals["silah_hasari"], 3.0) and is_equal_approx(totals["hasar"], 0.1), "toplam: %s" % str(totals))
+	var added := 0
+	while inv.add({"item": "ITM_003", "nadirlik": "siradan", "ekler": [], "tanimli": true}):
+		added += 1
+	check(added == 5, "10x4 çantaya 2x3'ten 5 sığar: %d" % added)
+	check(not inv.unequip("silah") and inv.equipped.has("silah"), "sığmayan eşya çıkarılıp kaybolmamalı")
+	inv.take(0)
+	check(inv.unequip("silah") and not inv.equipped.has("silah"), "yer açılınca çıkmalı")
+
+func test_esya_gucu_degistirir() -> void:
+	var h := _hero()
+	h.stats.gear = {"can": 0.15, "savunma": 3.0}
+	h.refresh()
+	check(is_equal_approx(h.health.max_hp, 115.0) and h.health.armor == 3.0, "eşya etkisi: %f" % h.health.max_hp)
+	h.stats.gear = {}
+	h.refresh()
+	check(is_equal_approx(h.health.max_hp, 100.0) and h.health.armor == 0.0, "çıkarınca geri dönmeli")

@@ -57,10 +57,14 @@ func _shoot(w: Dictionary, from: Vector3, facing: Vector3) -> Vector3:
 		shots.append({
 			"pos": from + Vector3(0, HEIGHT, 0),
 			"vel": dir * float(w["mermi_hizi"]),
-			"damage": stats.value("hasar", w["hasar"]),
+			"damage": damage(w),
 			"left": stats.value("alan", w["menzil"]) * 1.3 / float(w["mermi_hizi"]),
 		})
 	return first.normalized()
+
+## Silah hasarı: (taban + eşyanın düz hasarı) x artışlar.
+func damage(w: Dictionary) -> float:
+	return stats.value("hasar", float(w["hasar"]) + stats.total("silah_hasari"))
 
 func _move_shots(delta: float) -> void:
 	var i := shots.size() - 1

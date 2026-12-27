@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://game/scripts/core/main.gd" id="1"]
 [ext_resource type="Script" path="res://game/scripts/map/tile_room.gd" id="2"]
@@ -17,6 +17,9 @@
 
 [ext_resource type="Script" path="res://game/scripts/fx/bursts.gd" id="12"]
 [ext_resource type="Script" path="res://game/scripts/ui/damage_numbers.gd" id="13"]
+
+[ext_resource type="Script" path="res://game/scripts/items/ground_loot.gd" id="14"]
+[ext_resource type="Script" path="res://game/scripts/ui/inventory_screen.gd" id="15"]
 
 [sub_resource type="StandardMaterial3D" id="govde_m"]
 albedo_color = Color(0.95, 0.66, 0.3, 1)
@@ -68,6 +71,9 @@ script = ExtResource("9")
 [node name="Patlamalar" type="Node3D" parent="."]
 script = ExtResource("12")
 
+[node name="Ganimet" type="Node3D" parent="."]
+script = ExtResource("14")
+
 [node name="Kamera" type="Camera3D" parent="."]
 fov = 50.0
 script = ExtResource("4")
@@ -95,6 +101,9 @@ script = ExtResource("5")
 
 [node name="Karakter" type="Control" parent="Ui"]
 script = ExtResource("11")
+
+[node name="Envanter" type="Control" parent="Ui"]
+script = ExtResource("15")
 
 [node name="Son" type="Control" parent="Ui"]
 script = ExtResource("7")

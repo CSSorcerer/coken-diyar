@@ -73,3 +73,37 @@ UI_DEFENSE,Savunma,Defense
 UI_HEALTH,Can,Health
 UI_MANA,Mana,Mana
 UI_CLOSE,Kapat,Close
+ITM_009_NAME,Fener Asası,Lantern Staff
+ITM_010_NAME,Teslimat Kalkanı,Delivery Shield
+ITM_011_NAME,Kurye Kasketi,Courier Cap
+ITM_012_NAME,İş Eldiveni,Work Gloves
+ITM_013_NAME,Çanta Kayışı,Satchel Strap
+UI_BAG,Çanta,Bag
+UI_EQUIP,Kuşan,Equip
+UI_UNEQUIP,Çıkar,Unequip
+UI_DROP,At,Drop
+UI_IDENTIFY,Tanımla,Identify
+UI_UNKNOWN,Tanımlanmamış,Unidentified
+UI_SCROLLS,Tomar,Scrolls
+UI_GOLD,Altın,Gold
+UI_BAG_FULL,Çanta dolu,Bag is full
+UI_EQUIPPED,Kuşanılan,Equipped
+UI_SLOT_SILAH,Silah,Weapon
+UI_SLOT_YAN_EL,Yan el,Off hand
+UI_SLOT_BASLIK,Başlık,Head
+UI_SLOT_ZIRH,Zırh,Armor
+UI_SLOT_ELDIVEN,Eldiven,Gloves
+UI_SLOT_KEMER,Kemer,Belt
+UI_SLOT_AYAKKABI,Ayakkabı,Boots
+UI_SLOT_YUZUK,Yüzük,Ring
+UI_SLOT_MUSKA,Muska,Amulet
+UI_STAT_HASAR,Hasar,Damage
+UI_STAT_SILAH_HASARI,Silah hasarı,Weapon damage
+UI_STAT_HIZ,Hız,Speed
+UI_STAT_CAN,Azami can,Max health
+UI_STAT_MANA,Azami mana,Max mana
+UI_STAT_SAVUNMA,Savunma,Defense
+UI_STAT_BEKLEME,Saldırı beklemesi,Attack delay
+UI_STAT_TOPLAMA,Toplama alanı,Pickup range
+UI_STAT_ALAN,Menzil,Range
+UI_STAT_SANS,Şans,Luck

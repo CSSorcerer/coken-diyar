@@ -173,6 +173,7 @@ func _remove(i: int, fell: bool) -> void:
 	if champion[i]:
 		data = data.duplicate()
 		data["tecrube"] *= CHAMPION["tecrube"]
+		data["sampiyon"] = true
 	var last := count() - 1
 	pos[i] = pos[last]
 	kind[i] = kind[last]

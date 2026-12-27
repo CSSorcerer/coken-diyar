@@ -3,10 +3,19 @@
  "en_cok_seviye": 15,
  "nitelik_puani": 5,
  "nitelik": {
-  "guc": {"savunma": 1},
-  "ceviklik": {"hasar": 0.03},
-  "canlilik": {"can": 0.05},
-  "enerji": {"mana": 0.05, "mana_dolum": 0.03}
+  "guc": {
+   "savunma": 1
+  },
+  "ceviklik": {
+   "hasar": 0.03
+  },
+  "canlilik": {
+   "can": 0.05
+  },
+  "enerji": {
+   "mana": 0.05,
+   "mana_dolum": 0.03
+  }
  },
  "seviye_taban": 5,
  "seviye_carpan": 3,
@@ -34,13 +43,19 @@
   ]
  },
  "ganimet": {
-  "dusman_sans": 0.012,
-  "boss_adet": 3,
+  "dusman_sans": 0.12,
+  "sampiyon_adet": 2,
+  "tomar_sans": 0.04,
+  "altin_sans": 0.45,
+  "altin": [
+   1,
+   6
+  ],
+  "baslangic_tomari": 3,
   "agirlik": {
-   "siradan": 70,
-   "buyulu": 22,
-   "nadir": 7,
-   "efsane": 1
+   "siradan": 65,
+   "buyulu": 27,
+   "nadir": 8
   },
   "ek_sayisi": {
    "siradan": [
@@ -49,17 +64,16 @@
    ],
    "buyulu": [
     1,
-    1
+    2
    ],
    "nadir": [
-    2,
-    3
-   ],
-   "efsane": [
     3,
-    3
+    4
    ]
-  }
+  },
+  "kapali_ekler": [
+   "AFX_008"
+  ]
  },
  "ruh_parasi": {
   "dakika": 5,

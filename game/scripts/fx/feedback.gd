@@ -19,3 +19,5 @@ static func connect_all(main: Node) -> void:
 		main.camera.shake(0.12)
 		Audio.play("SFX_005"))
 	main.hero.leveled.connect(Audio.play.bind("SFX_006"))
+	main.ground_loot.picked.connect(func(kind: String) -> void:
+		Audio.play("SFX_007" if kind != "esya" else "SFX_012"))

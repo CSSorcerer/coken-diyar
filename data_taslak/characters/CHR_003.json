@@ -1,0 +1,35 @@
+{
+ "id": "CHR_003",
+ "ad": "Buzdolabı Şövalyesi",
+ "can": 150,
+ "mana": 60,
+ "mana_dolum": 0.6,
+ "hiz": 5.2,
+ "silah": "WPN_012",
+ "model": "MDL_111",
+ "atilma": {
+  "mesafe": 4.2,
+  "sure": 0.24,
+  "bekleme": 3.0,
+  "tur": "omuz",
+  "iz": "kiragi",
+  "hasar": 0.8
+ },
+ "kaynak": {
+  "tur": "soguk",
+  "ad": "UI_RES_COLD",
+  "vurunca": 3,
+  "hasar_alinca": 4,
+  "ocak_yaninda": -1.0
+ },
+ "yetenekler": [
+  "SKL_140"
+ ],
+ "agaclar": [
+  "soguk",
+  "kapak",
+  "kiler"
+ ],
+ "toplama_yaricap": 2.0,
+ "baslangic_esya": []
+}

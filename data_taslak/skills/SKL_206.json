@@ -1,0 +1,25 @@
+{
+ "id": "SKL_206",
+ "ad": "Yerine Yatır",
+ "sinif": "CHR_004",
+ "agac": "eski",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "zincir",
+ "mana": 20,
+ "bekleme": 4,
+ "hasar": 54,
+ "hasar_seviye": 18,
+ "sicrama": 5,
+ "menzil": 8,
+ "sicrama_menzil": 4.5,
+ "azalma": 0.88,
+ "etki": {
+  "tur": "yavas",
+  "sure": 1,
+  "guc": 0.4
+ },
+ "gerekli_seviye": 18,
+ "oge": "isik",
+ "on_kosul": "SKL_204"
+}

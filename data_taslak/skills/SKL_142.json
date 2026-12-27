@@ -1,0 +1,12 @@
+{
+ "id": "SKL_142",
+ "ad": "Kalın Buz",
+ "sinif": "CHR_003",
+ "agac": "soguk",
+ "en_cok": 10,
+ "tur": "pasif",
+ "stat": "buz_yuzde",
+ "artis": 0.08,
+ "gerekli_seviye": 4,
+ "on_kosul": "SKL_140"
+}

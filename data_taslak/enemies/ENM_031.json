@@ -1,0 +1,24 @@
+{
+ "id": "ENM_031",
+ "ad": "Sahte Fener",
+ "can": 48,
+ "hiz": 3.0,
+ "hasar": 22,
+ "tecrube": 3,
+ "model": "MDL_095",
+ "davranis": "pusu",
+ "pusu": {
+  "kilik": "fener",
+  "uyan": 2.8,
+  "hazirlik": 0.5
+ },
+ "yaricap": 0.55,
+ "sahte_ganimet": 0.25,
+ "direnc": {
+  "ates": 0.25
+ },
+ "olum": {
+  "stil": "fener_sonsun",
+  "iz": "su_birikintisi"
+ }
+}

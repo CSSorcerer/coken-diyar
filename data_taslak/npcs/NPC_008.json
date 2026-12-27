@@ -1,0 +1,13 @@
+{
+ "id": "NPC_008",
+ "ad": "Dokuzparmak Cemal",
+ "gorev": "satici",
+ "harita": "MAP_015",
+ "konum": [
+  -5,
+  -3
+ ],
+ "renk": "b87850",
+ "model": "MDL_103",
+ "parca": "cemal"
+}

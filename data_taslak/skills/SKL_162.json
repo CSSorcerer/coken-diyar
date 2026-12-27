@@ -1,0 +1,12 @@
+{
+ "id": "SKL_162",
+ "ad": "Dolu Raflar",
+ "sinif": "CHR_003",
+ "agac": "kiler",
+ "en_cok": 10,
+ "tur": "pasif",
+ "stat": "can",
+ "artis": 0.06,
+ "gerekli_seviye": 4,
+ "on_kosul": "SKL_160"
+}

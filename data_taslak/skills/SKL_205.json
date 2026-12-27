@@ -1,0 +1,12 @@
+{
+ "id": "SKL_205",
+ "ad": "Yaşlı Gözler",
+ "sinif": "CHR_004",
+ "agac": "eski",
+ "en_cok": 10,
+ "tur": "pasif",
+ "stat": "sans",
+ "artis": 0.05,
+ "gerekli_seviye": 8,
+ "on_kosul": "SKL_202"
+}

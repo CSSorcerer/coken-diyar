@@ -1,0 +1,24 @@
+{
+ "id": "SKL_113",
+ "ad": "Gömülü Yumurta",
+ "sinif": "CHR_002",
+ "agac": "kulucka",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "kapan",
+ "mana": 16,
+ "bekleme": 5,
+ "hasar": 48,
+ "hasar_seviye": 16,
+ "adet_en_cok": 3,
+ "yaricap": 2.4,
+ "omur": 30,
+ "tetik": 1.2,
+ "etki": {
+  "tur": "sersem",
+  "sure": 0.6
+ },
+ "gerekli_seviye": 12,
+ "oge": "fizik",
+ "on_kosul": "SKL_111"
+}

@@ -1,0 +1,27 @@
+{
+ "id": "SKL_196",
+ "ad": "Cenaze Alayı",
+ "sinif": "CHR_004",
+ "agac": "gomu",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "cagir",
+ "mana": 32,
+ "bekleme": 24,
+ "hasar": 22,
+ "hasar_seviye": 8,
+ "birim": "fenerci_ruh",
+ "adet": 4,
+ "can": 80,
+ "can_seviye": 20,
+ "sure": 16,
+ "desen": "sira",
+ "etki": {
+  "tur": "yanma",
+  "sure": 2,
+  "guc": 0.2
+ },
+ "gerekli_seviye": 18,
+ "oge": "isik",
+ "on_kosul": "SKL_194"
+}

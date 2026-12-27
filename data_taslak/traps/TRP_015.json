@@ -1,0 +1,20 @@
+{
+ "id": "TRP_015",
+ "ad": "İade Presi",
+ "model": "MDL_093",
+ "parca": [
+  "pres_dip",
+  "pres"
+ ],
+ "davranis": "dongu",
+ "aralik": 3.5,
+ "uyari": 0.8,
+ "aktif": 0.4,
+ "hasar": 26,
+ "yaricap": 0.95,
+ "etki": {
+  "tur": "isaret",
+  "sure": 5.0,
+  "guc": 0.2
+ }
+}

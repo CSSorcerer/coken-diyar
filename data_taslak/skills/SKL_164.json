@@ -1,0 +1,25 @@
+{
+ "id": "SKL_164",
+ "ad": "Arkadaki Kavanoz",
+ "sinif": "CHR_003",
+ "agac": "kiler",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "alan",
+ "mana": 16,
+ "bekleme": 7,
+ "hasar": 18,
+ "hasar_seviye": 7,
+ "yaricap": 2.8,
+ "sure": 5,
+ "vurus_ara": 0.5,
+ "menzil": 8,
+ "etki": {
+  "tur": "zehir",
+  "sure": 4,
+  "guc": 0.3
+ },
+ "gerekli_seviye": 12,
+ "oge": "zehir",
+ "on_kosul": "SKL_161"
+}

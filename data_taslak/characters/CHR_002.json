@@ -1,0 +1,32 @@
+{
+ "id": "CHR_002",
+ "ad": "Tavuk Büyücüsü",
+ "can": 82,
+ "mana": 80,
+ "mana_dolum": 3.0,
+ "hiz": 5.9,
+ "silah": "WPN_010",
+ "model": "MDL_110",
+ "atilma": {
+  "mesafe": 5.5,
+  "sure": 0.32,
+  "bekleme": 2.4,
+  "tur": "suzul",
+  "iz": "tuy"
+ },
+ "kaynak": {
+  "tur": "mana",
+  "ad": "UI_RES_WARMTH",
+  "fener_yaninda": 2.0
+ },
+ "yetenekler": [
+  "SKL_100"
+ ],
+ "agaclar": [
+  "safak",
+  "kulucka",
+  "tuy"
+ ],
+ "toplama_yaricap": 2.0,
+ "baslangic_esya": []
+}

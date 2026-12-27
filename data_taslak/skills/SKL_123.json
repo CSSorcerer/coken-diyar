@@ -1,0 +1,26 @@
+{
+ "id": "SKL_123",
+ "ad": "Tüy Dökümü",
+ "sinif": "CHR_002",
+ "agac": "tuy",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "alan",
+ "mana": 18,
+ "bekleme": 8,
+ "hasar": 14,
+ "hasar_seviye": 5,
+ "yaricap": 3.4,
+ "sure": 5,
+ "vurus_ara": 1,
+ "menzil": 7,
+ "etki": {
+  "tur": "yavas",
+  "sure": 1,
+  "guc": 0.45
+ },
+ "kor": 0.4,
+ "gerekli_seviye": 12,
+ "oge": "fizik",
+ "on_kosul": "SKL_121"
+}

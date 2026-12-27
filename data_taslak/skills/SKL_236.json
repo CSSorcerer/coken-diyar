@@ -1,0 +1,26 @@
+{
+ "id": "SKL_236",
+ "ad": "Ana Zemberek",
+ "sinif": "CHR_005",
+ "agac": "zemberek",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "kanal",
+ "mana": 24,
+ "bekleme": 8,
+ "hasar": 80,
+ "hasar_seviye": 26,
+ "kur_sn": 1.6,
+ "birak": {
+  "desen": "cizgi",
+  "uzunluk": 10,
+  "genislik": 1.6
+ },
+ "etki": {
+  "tur": "sersem",
+  "sure": 0.6
+ },
+ "gerekli_seviye": 18,
+ "oge": "fizik",
+ "on_kosul": "SKL_233"
+}

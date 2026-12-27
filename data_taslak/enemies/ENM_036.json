@@ -1,0 +1,36 @@
+{
+ "id": "ENM_036",
+ "ad": "Saniye Kolu",
+ "can": 68,
+ "hiz": 2.6,
+ "hasar": 23,
+ "tecrube": 5,
+ "model": "MDL_100",
+ "davranis": "duellocu",
+ "savustur": {
+  "sans": 0.35,
+  "sure": 0.6,
+  "uyari": 0.0,
+  "etki_disi": [
+   "sersem",
+   "donma"
+  ]
+ },
+ "hamleler": [
+  {
+   "tur": "isinlan_vur",
+   "menzil": 7.0,
+   "uyari": 0.6,
+   "bekleme": 3.4,
+   "hasar": 1.0,
+   "klip": "lunge"
+  }
+ ],
+ "direnc": {
+  "kanama": 1.0
+ },
+ "olum": {
+  "stil": "ibre_dus",
+  "iz": "ibre"
+ }
+}

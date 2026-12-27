@@ -1,0 +1,12 @@
+{
+ "id": "SKL_102",
+ "ad": "Ilık Eller",
+ "sinif": "CHR_002",
+ "agac": "safak",
+ "en_cok": 10,
+ "tur": "pasif",
+ "stat": "ates_yuzde",
+ "artis": 0.08,
+ "gerekli_seviye": 4,
+ "on_kosul": "SKL_100"
+}

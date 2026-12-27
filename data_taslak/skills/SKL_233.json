@@ -1,0 +1,26 @@
+{
+ "id": "SKL_233",
+ "ad": "Dişli Saçması",
+ "sinif": "CHR_005",
+ "agac": "zemberek",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "yelpaze",
+ "mana": 15,
+ "bekleme": 3,
+ "hasar": 16,
+ "hasar_seviye": 6,
+ "adet": 7,
+ "aci": 60,
+ "mermi_hizi": 15,
+ "menzil": 7,
+ "geri_doner": true,
+ "etki": {
+  "tur": "kanama",
+  "sure": 2,
+  "guc": 0.15
+ },
+ "gerekli_seviye": 12,
+ "oge": "fizik",
+ "on_kosul": "SKL_231"
+}

@@ -1,0 +1,25 @@
+{
+ "id": "ENM_012",
+ "ad": "Kökayak",
+ "can": 36,
+ "hiz": 2.2,
+ "hasar": 18,
+ "tecrube": 3,
+ "model": "MDL_075",
+ "davranis": "dalgic",
+ "dalgic": {
+  "menzil": 8.0,
+  "uyari": 0.8,
+  "yaricap": 1.5,
+  "yer_ustu": 3.0,
+  "bekleme": 2.0
+ },
+ "direnc": {
+  "kanama": 1.0,
+  "ates": -0.5
+ },
+ "olum": {
+  "stil": "kok_cozul",
+  "iz": "kok_deligi"
+ }
+}

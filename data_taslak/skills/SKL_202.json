@@ -1,0 +1,12 @@
+{
+ "id": "SKL_202",
+ "ad": "İnatçı",
+ "sinif": "CHR_004",
+ "agac": "eski",
+ "en_cok": 10,
+ "tur": "pasif",
+ "stat": "can",
+ "artis": 0.06,
+ "gerekli_seviye": 4,
+ "on_kosul": "SKL_200"
+}

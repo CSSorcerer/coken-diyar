@@ -1,0 +1,23 @@
+{
+ "id": "SKL_193",
+ "ad": "Rahat Uyu",
+ "sinif": "CHR_004",
+ "agac": "gomu",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "isaret",
+ "mana": 8,
+ "bekleme": 5,
+ "menzil": 9,
+ "etki": {
+  "tur": "isaret",
+  "sure": 7,
+  "guc": 0.15
+ },
+ "olunce": {
+  "iyilestir": 0.06,
+  "toprak": 2
+ },
+ "gerekli_seviye": 6,
+ "on_kosul": "SKL_190"
+}

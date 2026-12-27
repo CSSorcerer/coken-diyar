@@ -1,0 +1,22 @@
+{
+ "id": "SKL_243",
+ "ad": "Bir Daha Düşün",
+ "sinif": "CHR_005",
+ "agac": "keske",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "isaret",
+ "mana": 12,
+ "bekleme": 8,
+ "menzil": 9,
+ "etki": {
+  "tur": "isaret",
+  "sure": 4,
+  "guc": 0.1
+ },
+ "olunce": {},
+ "tekrar": 0.3,
+ "tekrar_seviye": 0.03,
+ "gerekli_seviye": 12,
+ "on_kosul": "SKL_240"
+}

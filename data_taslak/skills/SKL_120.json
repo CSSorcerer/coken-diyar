@@ -1,0 +1,24 @@
+{
+ "id": "SKL_120",
+ "ad": "Tüy Yelpazesi",
+ "sinif": "CHR_002",
+ "agac": "tuy",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "yelpaze",
+ "mana": 9,
+ "bekleme": 1.2,
+ "hasar": 9,
+ "hasar_seviye": 4,
+ "adet": 5,
+ "aci": 45,
+ "mermi_hizi": 17,
+ "menzil": 7,
+ "etki": {
+  "tur": "kanama",
+  "sure": 3,
+  "guc": 0.15
+ },
+ "gerekli_seviye": 2,
+ "oge": "fizik"
+}

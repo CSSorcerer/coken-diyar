@@ -1,0 +1,121 @@
+{
+ "id": "BOS_003",
+ "ad": "Aşağıdaki Ustabaşı",
+ "can": 3000,
+ "hiz": 1.8,
+ "hasar": 28,
+ "evre_esikleri": [
+  0.7,
+  0.4
+ ],
+ "model": "MDL_089",
+ "tecrube": 130,
+ "yaricap": 1.4,
+ "olcek": 1.0,
+ "dusmez": true,
+ "sampiyon": true,
+ "benzersiz": true,
+ "beyin": "hamle",
+ "hamle_ara": [
+  2.3,
+  2.0,
+  1.7
+ ],
+ "direnc": {
+  "buz": 1.0,
+  "ates": -0.25
+ },
+ "cagri_sinir": 14,
+ "hamleler": [
+  {
+   "tur": "alan",
+   "evre": 1,
+   "uyari": 0.95,
+   "bekleme": 3.0,
+   "hasar": 1.0,
+   "klip": "slam",
+   "yaricap": 2.3,
+   "adet": 1,
+   "catlat": true
+  },
+  {
+   "tur": "koni",
+   "evre": 1,
+   "uyari": 0.9,
+   "bekleme": 4.5,
+   "hasar": 0.8,
+   "klip": "breath",
+   "aci": 60,
+   "menzil": 6.0,
+   "etki": {
+    "tur": "donma",
+    "sure": 1.0
+   }
+  },
+  {
+   "tur": "vagon",
+   "evre": 1,
+   "uyari": 1.2,
+   "bekleme": 9.0,
+   "hasar": 1.1,
+   "klip": "whistle",
+   "adet": 1,
+   "serit": 2.0
+  },
+  {
+   "tur": "cagir",
+   "evre": 2,
+   "uyari": 1.0,
+   "bekleme": 13.0,
+   "hasar": 0.0,
+   "klip": "whistle",
+   "kim": "ENM_026",
+   "adet": 5
+  },
+  {
+   "tur": "sarkit_yagmuru",
+   "evre": 2,
+   "uyari": 1.0,
+   "bekleme": 8.0,
+   "hasar": 0.8,
+   "klip": "slam",
+   "yaricap": 1.3,
+   "adet": 6
+  },
+  {
+   "tur": "vagon",
+   "evre": 3,
+   "uyari": 1.0,
+   "bekleme": 6.0,
+   "hasar": 1.1,
+   "klip": "whistle",
+   "adet": 3,
+   "serit": 2.0
+  },
+  {
+   "tur": "hamle",
+   "evre": 3,
+   "uyari": 0.8,
+   "bekleme": 5.0,
+   "hasar": 1.2,
+   "klip": "charge",
+   "mesafe": 9.0,
+   "hiz": 13,
+   "duvarda_sersem": 2.5
+  }
+ ],
+ "arena": [
+  {
+   "evre": 2,
+   "tur": "karanlik",
+   "kalan_fener": 3
+  },
+  {
+   "evre": 3,
+   "tur": "buz_kir",
+   "ada": 5,
+   "yuzer": true,
+   "halka": 2
+  }
+ ]
+}

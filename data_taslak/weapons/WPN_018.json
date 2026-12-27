@@ -1,0 +1,16 @@
+{
+ "id": "WPN_018",
+ "ad": "Damga Çekici",
+ "sinif": "",
+ "hasar": 30,
+ "bekleme": 1.5,
+ "menzil": 2.0,
+ "tur": "savurma",
+ "aci": 120,
+ "adet": 1,
+ "etki": {
+  "tur": "isaret",
+  "sure": 4.0,
+  "guc": 0.2
+ }
+}

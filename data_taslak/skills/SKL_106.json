@@ -1,0 +1,32 @@
+{
+ "id": "SKL_106",
+ "ad": "Huzme",
+ "sinif": "CHR_002",
+ "agac": "safak",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "kanal",
+ "mana": 6,
+ "bekleme": 0,
+ "hasar": 34,
+ "hasar_seviye": 12,
+ "menzil": 9,
+ "genislik": 0.8,
+ "vurus_ara": 0.25,
+ "mana_sn": 14,
+ "etki": {
+  "tur": "yanma",
+  "sure": 2,
+  "guc": 0.25
+ },
+ "sinerji": [
+  {
+   "yetenek": "SKL_101",
+   "stat": "hasar",
+   "artis": 0.05
+  }
+ ],
+ "gerekli_seviye": 18,
+ "oge": "ates",
+ "on_kosul": "SKL_104"
+}

@@ -1,0 +1,26 @@
+{
+ "id": "SKL_116",
+ "ad": "Kızıl İbik",
+ "sinif": "CHR_002",
+ "agac": "kulucka",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "cagir",
+ "mana": 40,
+ "bekleme": 30,
+ "hasar": 30,
+ "hasar_seviye": 11,
+ "birim": "horoz",
+ "adet": 1,
+ "can": 220,
+ "can_seviye": 45,
+ "sure": 25,
+ "etki": {
+  "tur": "kanama",
+  "sure": 3,
+  "guc": 0.2
+ },
+ "gerekli_seviye": 18,
+ "oge": "fizik",
+ "on_kosul": "SKL_114"
+}

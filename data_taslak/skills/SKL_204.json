@@ -1,0 +1,24 @@
+{
+ "id": "SKL_204",
+ "ad": "Güve Duası",
+ "sinif": "CHR_004",
+ "agac": "eski",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "aura",
+ "mana": 20,
+ "bekleme": 20,
+ "hasar": 12,
+ "hasar_seviye": 4,
+ "yaricap": 3.6,
+ "sure": 12,
+ "vurus_ara": 0.8,
+ "etki": {
+  "tur": "isaret",
+  "sure": 2,
+  "guc": 0.1
+ },
+ "gerekli_seviye": 12,
+ "oge": "isik",
+ "on_kosul": "SKL_200"
+}

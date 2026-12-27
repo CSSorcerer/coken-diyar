@@ -1,0 +1,30 @@
+{
+ "id": "SKL_100",
+ "ad": "İlk Işık",
+ "sinif": "CHR_002",
+ "agac": "safak",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "mermi",
+ "mana": 9,
+ "bekleme": 0.9,
+ "hasar": 16,
+ "hasar_seviye": 7,
+ "mermi_hizi": 15,
+ "menzil": 9,
+ "adet": 1,
+ "etki": {
+  "tur": "yanma",
+  "sure": 3,
+  "guc": 0.2
+ },
+ "sinerji": [
+  {
+   "yetenek": "SKL_104",
+   "stat": "hasar",
+   "artis": 0.05
+  }
+ ],
+ "gerekli_seviye": 2,
+ "oge": "ates"
+}

@@ -1,0 +1,33 @@
+{
+ "id": "ENM_030",
+ "ad": "Boğulmuş Memur",
+ "can": 20,
+ "hiz": 2.7,
+ "hasar": 12,
+ "tecrube": 1,
+ "model": "MDL_094",
+ "davranis": "yuru",
+ "hamleler": [
+  {
+   "tur": "mermi",
+   "menzil": 5.0,
+   "uyari": 0.5,
+   "bekleme": 4.0,
+   "hasar": 0.6,
+   "etki": {
+    "tur": "isaret",
+    "sure": 5.0,
+    "guc": 0.2
+   },
+   "klip": "stamp"
+  }
+ ],
+ "direnc": {
+  "ates": 0.25,
+  "zehir": 0.5
+ },
+ "olum": {
+  "stil": "su_bosal",
+  "iz": "su_birikintisi"
+ }
+}

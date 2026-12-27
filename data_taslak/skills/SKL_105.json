@@ -1,0 +1,12 @@
+{
+ "id": "SKL_105",
+ "ad": "Erkenci",
+ "sinif": "CHR_002",
+ "agac": "safak",
+ "en_cok": 10,
+ "tur": "pasif",
+ "stat": "mana_dolum",
+ "artis": 0.1,
+ "gerekli_seviye": 8,
+ "on_kosul": "SKL_102"
+}

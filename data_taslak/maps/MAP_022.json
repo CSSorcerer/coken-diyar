@@ -1,0 +1,47 @@
+{
+ "id": "MAP_022",
+ "ad": "Kayıp Eşya",
+ "perde": 5,
+ "gorunum": "kayip_esya",
+ "odalar": [
+  "ROM_047",
+  "ROM_050",
+  "ROM_038",
+  "ROM_024"
+ ],
+ "boyut": [
+  2,
+  2
+ ],
+ "baslangic": [
+  -12,
+  18
+ ],
+ "dusmanlar": [
+  "ENM_010",
+  "ENM_023",
+  "ENM_030"
+ ],
+ "tuzaklar": [],
+ "coken": false,
+ "cokme_aralik": 0,
+ "guc": 6.0,
+ "obek": {
+  "sayi": 12,
+  "boyut": [
+   5,
+   9
+  ],
+  "sampiyon_sans": 0.6,
+  "benzersiz": 3,
+  "en_az_uzaklik": 12
+ },
+ "gizli": {
+  "giris": "MAP_004",
+  "sart": "tek_corap"
+ },
+ "hedef_seviye": [
+  22,
+  60
+ ]
+}

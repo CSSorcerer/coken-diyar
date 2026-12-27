@@ -1,0 +1,26 @@
+{
+ "id": "SKL_203",
+ "ad": "Tuz Çemberi",
+ "sinif": "CHR_004",
+ "agac": "eski",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "alan",
+ "mana": 20,
+ "bekleme": 14,
+ "hasar": 12,
+ "hasar_seviye": 5,
+ "yaricap": 3,
+ "sure": 7,
+ "vurus_ara": 0.5,
+ "menzil": 0,
+ "etki": {
+  "tur": "yanma",
+  "sure": 1,
+  "guc": 0.2
+ },
+ "giremez": "siradan",
+ "gerekli_seviye": 12,
+ "oge": "isik",
+ "on_kosul": "SKL_201"
+}

@@ -1,0 +1,29 @@
+{
+ "id": "SKL_104",
+ "ad": "Tan Halkası",
+ "sinif": "CHR_002",
+ "agac": "safak",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "halka",
+ "mana": 20,
+ "bekleme": 5,
+ "hasar": 40,
+ "hasar_seviye": 15,
+ "yaricap": 4.2,
+ "etki": {
+  "tur": "yanma",
+  "sure": 3,
+  "guc": 0.2
+ },
+ "sinerji": [
+  {
+   "yetenek": "SKL_100",
+   "stat": "hasar",
+   "artis": 0.05
+  }
+ ],
+ "gerekli_seviye": 12,
+ "oge": "ates",
+ "on_kosul": "SKL_101"
+}

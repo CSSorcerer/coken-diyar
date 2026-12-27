@@ -1,0 +1,22 @@
+{
+ "id": "ENM_026",
+ "ad": "Yarım Vardiyacı",
+ "can": 10,
+ "hiz": 2.0,
+ "hasar": 9,
+ "tecrube": 0.5,
+ "model": "MDL_083",
+ "davranis": "yuru",
+ "model_klip": {
+  "run": "crawl",
+  "idle": "crawl"
+ },
+ "ganimetsiz": true,
+ "direnc": {
+  "buz": 0.75
+ },
+ "olum": {
+  "stil": "buz_kucuk",
+  "iz": "kiragi"
+ }
+}

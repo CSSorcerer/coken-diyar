@@ -1,0 +1,25 @@
+{
+ "id": "SKL_143",
+ "ad": "Buz Küpleri",
+ "sinif": "CHR_003",
+ "agac": "soguk",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "yelpaze",
+ "mana": 12,
+ "bekleme": 3,
+ "hasar": 12,
+ "hasar_seviye": 5,
+ "adet": 6,
+ "aci": 70,
+ "mermi_hizi": 13,
+ "menzil": 7,
+ "seker": 1,
+ "etki": {
+  "tur": "yavas",
+  "sure": 1.5,
+  "guc": 0.25
+ },
+ "gerekli_seviye": 6,
+ "oge": "buz"
+}

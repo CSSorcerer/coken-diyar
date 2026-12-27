@@ -1,0 +1,21 @@
+{
+ "id": "SKL_201",
+ "ad": "Azar",
+ "sinif": "CHR_004",
+ "agac": "eski",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "nara",
+ "mana": 12,
+ "bekleme": 9,
+ "hasar": 10,
+ "hasar_seviye": 4,
+ "yaricap": 5,
+ "etki": {
+  "tur": "korku",
+  "sure": 2
+ },
+ "zayiflat": 0.2,
+ "gerekli_seviye": 6,
+ "oge": "fizik"
+}

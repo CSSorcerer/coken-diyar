@@ -1,0 +1,17 @@
+{
+ "id": "SKL_114",
+ "ad": "Ana Kanadı",
+ "sinif": "CHR_002",
+ "agac": "kulucka",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "guclendirme",
+ "mana": 22,
+ "bekleme": 16,
+ "sure": 8,
+ "kalkan": 0.25,
+ "kalkan_seviye": 0.03,
+ "cagrilara": true,
+ "gerekli_seviye": 12,
+ "on_kosul": "SKL_112"
+}

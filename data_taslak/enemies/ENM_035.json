@@ -1,0 +1,23 @@
+{
+ "id": "ENM_035",
+ "ad": "Tıkırdak",
+ "can": 34,
+ "hiz": 5.2,
+ "hasar": 17,
+ "tecrube": 2,
+ "model": "MDL_099",
+ "davranis": "tik",
+ "tik": {
+  "yuru": 0.7,
+  "dur": 0.7,
+  "es_zamanli": true
+ },
+ "direnc": {
+  "kanama": 1.0,
+  "zehir": 1.0
+ },
+ "olum": {
+  "stil": "yay_bosal",
+  "iz": "disliler"
+ }
+}

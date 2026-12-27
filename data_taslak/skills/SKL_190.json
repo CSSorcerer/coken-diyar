@@ -1,0 +1,23 @@
+{
+ "id": "SKL_190",
+ "ad": "Açık Mezar",
+ "sinif": "CHR_004",
+ "agac": "gomu",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "kapan",
+ "mana": 12,
+ "bekleme": 4,
+ "hasar": 26,
+ "hasar_seviye": 10,
+ "adet_en_cok": 2,
+ "yaricap": 1.1,
+ "omur": 20,
+ "etki": {
+  "tur": "yavas",
+  "sure": 2.5,
+  "guc": 0.9
+ },
+ "gerekli_seviye": 2,
+ "oge": "fizik"
+}

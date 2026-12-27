@@ -1,0 +1,14 @@
+{
+ "id": "QST_015",
+ "ad": "Yirmi Üç Lamba",
+ "veren": "NPC_007",
+ "tur": "topla",
+ "hedef": "isim_plakasi",
+ "sayi": 7,
+ "odul": {
+  "altin": 900,
+  "nitelik_puani": 5
+ },
+ "dusurur": "ENM_020",
+ "dusme_sans": 0.35
+}

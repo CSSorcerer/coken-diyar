@@ -1,0 +1,20 @@
+{
+ "id": "SKL_184",
+ "ad": "Alttan",
+ "sinif": "CHR_004",
+ "agac": "kurek",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "hamle",
+ "mana": 14,
+ "bekleme": 6,
+ "hasar": 34,
+ "hasar_seviye": 12,
+ "mesafe": 6,
+ "sure": 0.45,
+ "gorunmez": true,
+ "cikis_yaricap": 2,
+ "gerekli_seviye": 12,
+ "oge": "fizik",
+ "on_kosul": "SKL_181"
+}

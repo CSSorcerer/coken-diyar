@@ -1,0 +1,12 @@
+{
+ "id": "SKL_112",
+ "ad": "Kuluçka Sıcağı",
+ "sinif": "CHR_002",
+ "agac": "kulucka",
+ "en_cok": 10,
+ "tur": "pasif",
+ "stat": "cagri_hasar",
+ "artis": 0.1,
+ "gerekli_seviye": 4,
+ "on_kosul": "SKL_110"
+}

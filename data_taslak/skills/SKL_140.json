@@ -1,0 +1,29 @@
+{
+ "id": "SKL_140",
+ "ad": "Ayaz Savuruş",
+ "sinif": "CHR_003",
+ "agac": "soguk",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "halka",
+ "mana": 8,
+ "bekleme": 1.2,
+ "hasar": 20,
+ "hasar_seviye": 8,
+ "yaricap": 2.6,
+ "aci": 130,
+ "etki": {
+  "tur": "yavas",
+  "sure": 2,
+  "guc": 0.3
+ },
+ "sinerji": [
+  {
+   "yetenek": "SKL_146",
+   "stat": "hasar",
+   "artis": 0.05
+  }
+ ],
+ "gerekli_seviye": 2,
+ "oge": "buz"
+}

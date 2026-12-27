@@ -1,0 +1,12 @@
+{
+ "id": "SKL_122",
+ "ad": "İçi Boş Kemik",
+ "sinif": "CHR_002",
+ "agac": "tuy",
+ "en_cok": 10,
+ "tur": "pasif",
+ "stat": "hiz",
+ "artis": 0.04,
+ "gerekli_seviye": 4,
+ "on_kosul": "SKL_120"
+}

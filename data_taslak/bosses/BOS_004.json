@@ -1,0 +1,155 @@
+{
+ "id": "BOS_004",
+ "ad": "Son Posta Müdürü",
+ "can": 3800,
+ "hiz": 2.2,
+ "hasar": 30,
+ "evre_esikleri": [
+  0.75,
+  0.5,
+  0.25
+ ],
+ "model": "MDL_102",
+ "tecrube": 220,
+ "yaricap": 1.2,
+ "olcek": 1.0,
+ "dusmez": true,
+ "sampiyon": true,
+ "benzersiz": true,
+ "beyin": "hamle",
+ "hamle_ara": [
+  2.2,
+  2.0,
+  1.8,
+  1.5
+ ],
+ "direnc": {
+  "zehir": 0.5,
+  "kanama": 0.5
+ },
+ "cagri_sinir": 16,
+ "hamleler": [
+  {
+   "tur": "yelpaze",
+   "evre": 1,
+   "uyari": 0.7,
+   "bekleme": 2.8,
+   "hasar": 0.6,
+   "klip": "throw",
+   "adet": 9,
+   "aci": 100,
+   "mermi_hizi": 7.5
+  },
+  {
+   "tur": "alan",
+   "evre": 1,
+   "uyari": 0.9,
+   "bekleme": 3.4,
+   "hasar": 1.0,
+   "klip": "stamp",
+   "yaricap": 2.5,
+   "adet": 1,
+   "etki": {
+    "tur": "isaret",
+    "sure": 6.0,
+    "guc": 0.25
+   }
+  },
+  {
+   "tur": "isinlan_vur",
+   "evre": 1,
+   "uyari": 0.7,
+   "bekleme": 6.0,
+   "hasar": 1.0,
+   "klip": "lunge",
+   "menzil": 12.0
+  },
+  {
+   "tur": "cagir",
+   "evre": 2,
+   "uyari": 1.0,
+   "bekleme": 14.0,
+   "hasar": 0.0,
+   "klip": "cast",
+   "kim": "ENM_037",
+   "adet": 4
+  },
+  {
+   "tur": "ibre_supur",
+   "evre": 2,
+   "uyari": 1.1,
+   "bekleme": 9.0,
+   "hasar": 1.1,
+   "klip": "sweep",
+   "kol": 1,
+   "tur_sn": 6.0,
+   "sure": 5.0
+  },
+  {
+   "tur": "zaman_dur",
+   "evre": 3,
+   "uyari": 1.4,
+   "bekleme": 16.0,
+   "hasar": 0.0,
+   "klip": "stop",
+   "sure": 1.6,
+   "muaf_alan": 3.0,
+   "mermi": 16
+  },
+  {
+   "tur": "geri_sar",
+   "evre": 3,
+   "uyari": 0.0,
+   "bekleme": 25.0,
+   "hasar": 0.0,
+   "klip": "rewind",
+   "can": 0.05,
+   "sn": 4.0
+  },
+  {
+   "tur": "ibre_supur",
+   "evre": 4,
+   "uyari": 1.0,
+   "bekleme": 8.0,
+   "hasar": 1.1,
+   "klip": "sweep",
+   "kol": 2,
+   "tur_sn": 7.0,
+   "sure": 6.0
+  },
+  {
+   "tur": "alan",
+   "evre": 4,
+   "uyari": 0.8,
+   "bekleme": 2.6,
+   "hasar": 1.0,
+   "klip": "stamp",
+   "yaricap": 2.2,
+   "adet": 3,
+   "desen": "kovala"
+  }
+ ],
+ "arena": [
+  {
+   "evre": 2,
+   "tur": "kadran_isigi",
+   "rakam": 12
+  },
+  {
+   "evre": 3,
+   "tur": "kenar_cok",
+   "halka": 2,
+   "desen": "saat_yonu"
+  },
+  {
+   "evre": 4,
+   "tur": "kadran_kir",
+   "kalan": "ibre_ve_gobek",
+   "capraz": true
+  }
+ ],
+ "son": {
+  "tur": "teslim",
+  "sure": 6.0
+ }
+}

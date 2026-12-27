@@ -1,0 +1,28 @@
+{
+ "id": "ENM_033",
+ "ad": "Kül Kâtibi",
+ "can": 37,
+ "hiz": 2.1,
+ "hasar": 14,
+ "tecrube": 3,
+ "model": "MDL_097",
+ "davranis": "nisan",
+ "menzil": 8.5,
+ "atis_bekleme": 2.6,
+ "mermi_hizi": 6.5,
+ "yelpaze": 5,
+ "yelpaze_aci": 60,
+ "mermi_etki": {
+  "tur": "yanma",
+  "sure": 2.5,
+  "guc": 0.2
+ },
+ "direnc": {
+  "ates": 1.0,
+  "buz": -0.5
+ },
+ "olum": {
+  "stil": "mektup_yan",
+  "iz": "kul"
+ }
+}

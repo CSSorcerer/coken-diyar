@@ -1,0 +1,20 @@
+{
+ "id": "SKL_230",
+ "ad": "Kurma Oyuncak",
+ "sinif": "CHR_005",
+ "agac": "zemberek",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "taret",
+ "mana": 14,
+ "bekleme": 5,
+ "hasar": 8,
+ "hasar_seviye": 3,
+ "adet_en_cok": 2,
+ "omur": 16,
+ "menzil": 7,
+ "atis_bekleme": 0.7,
+ "mermi_hizi": 16,
+ "gerekli_seviye": 2,
+ "oge": "fizik"
+}

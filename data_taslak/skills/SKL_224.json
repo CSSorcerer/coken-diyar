@@ -1,0 +1,23 @@
+{
+ "id": "SKL_224",
+ "ad": "Atla",
+ "sinif": "CHR_005",
+ "agac": "saniye",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "hamle",
+ "mana": 12,
+ "bekleme": 5,
+ "hasar": 18,
+ "hasar_seviye": 7,
+ "mesafe": 6,
+ "sure": 0.05,
+ "bosluk_gecer": true,
+ "iz_etki": {
+  "tur": "yavas",
+  "sure": 1,
+  "guc": 0.4
+ },
+ "gerekli_seviye": 6,
+ "oge": "fizik"
+}

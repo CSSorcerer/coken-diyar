@@ -1,0 +1,12 @@
+{
+ "id": "SKL_115",
+ "ad": "Kalabalık Yuva",
+ "sinif": "CHR_002",
+ "agac": "kulucka",
+ "en_cok": 2,
+ "tur": "pasif",
+ "stat": "cagri_adet",
+ "artis": 1,
+ "gerekli_seviye": 8,
+ "on_kosul": "SKL_112"
+}

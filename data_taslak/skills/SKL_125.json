@@ -1,0 +1,12 @@
+{
+ "id": "SKL_125",
+ "ad": "Astar Kürk",
+ "sinif": "CHR_002",
+ "agac": "tuy",
+ "en_cok": 10,
+ "tur": "pasif",
+ "stat": "savunma",
+ "artis": 1,
+ "gerekli_seviye": 8,
+ "on_kosul": "SKL_122"
+}

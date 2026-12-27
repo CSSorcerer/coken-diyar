@@ -1,0 +1,17 @@
+{
+ "id": "SKL_167",
+ "ad": "Saklanan Yemek",
+ "sinif": "CHR_003",
+ "agac": "kiler",
+ "en_cok": 5,
+ "tur": "aktif",
+ "davranis": "guclendirme",
+ "mana": 40,
+ "bekleme": 120,
+ "iyilestir": 1.0,
+ "sure": 8,
+ "hasar_art": 0.3,
+ "bekleme_seviye": -8,
+ "gerekli_seviye": 24,
+ "on_kosul": "SKL_166"
+}

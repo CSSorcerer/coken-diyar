@@ -1,0 +1,19 @@
+{
+ "id": "SKL_154",
+ "ad": "Ardına Kadar",
+ "sinif": "CHR_003",
+ "agac": "kapak",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "halka",
+ "mana": 16,
+ "bekleme": 5,
+ "hasar": 38,
+ "hasar_seviye": 14,
+ "yaricap": 3,
+ "savur": 5,
+ "bosluga_iter": true,
+ "gerekli_seviye": 12,
+ "oge": "fizik",
+ "on_kosul": "SKL_150"
+}

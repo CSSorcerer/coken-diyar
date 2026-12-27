@@ -1,0 +1,21 @@
+{
+ "id": "SKL_226",
+ "ad": "Ödünç Zaman",
+ "sinif": "CHR_005",
+ "agac": "saniye",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "guclendirme",
+ "mana": 26,
+ "bekleme": 22,
+ "sure": 7,
+ "hiz": 0.25,
+ "bekleme_azalt": 0.25,
+ "bitince": {
+  "tur": "yavas_kendi",
+  "sure": 1.5,
+  "guc": 0.3
+ },
+ "gerekli_seviye": 18,
+ "on_kosul": "SKL_223"
+}

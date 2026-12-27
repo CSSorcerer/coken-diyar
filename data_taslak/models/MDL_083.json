@@ -1,0 +1,19 @@
+{
+ "id": "MDL_083",
+ "ad": "Boyanmış Vardiyacı",
+ "sahip": "ENM_020",
+ "betik": "tools/blender/MDL_083.py",
+ "dosya": "assets/models/MDL_083.glb",
+ "ucgen_butce": 2600,
+ "klipler": [
+  "idle",
+  "run",
+  "attack",
+  "hit",
+  "die",
+  "freeze",
+  "thaw",
+  "crawl"
+ ],
+ "kemik_en_cok": 32
+}

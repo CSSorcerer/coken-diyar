@@ -1,0 +1,19 @@
+{
+ "id": "SKL_126",
+ "ad": "Kabarma",
+ "sinif": "CHR_002",
+ "agac": "tuy",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "halka",
+ "mana": 20,
+ "bekleme": 7,
+ "hasar": 60,
+ "hasar_seviye": 20,
+ "yaricap": 3.8,
+ "savur": 5,
+ "bosluga_iter": true,
+ "gerekli_seviye": 18,
+ "oge": "fizik",
+ "on_kosul": "SKL_123"
+}

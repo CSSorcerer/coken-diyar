@@ -1,0 +1,12 @@
+{
+ "id": "SKL_145",
+ "ad": "Çözülmez",
+ "sinif": "CHR_003",
+ "agac": "soguk",
+ "en_cok": 10,
+ "tur": "pasif",
+ "stat": "etki_sure",
+ "artis": 0.06,
+ "gerekli_seviye": 8,
+ "on_kosul": "SKL_142"
+}

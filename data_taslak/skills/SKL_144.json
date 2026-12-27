@@ -1,0 +1,25 @@
+{
+ "id": "SKL_144",
+ "ad": "Buz Zemin",
+ "sinif": "CHR_003",
+ "agac": "soguk",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "alan",
+ "mana": 18,
+ "bekleme": 8,
+ "hasar": 14,
+ "hasar_seviye": 5,
+ "yaricap": 3.2,
+ "sure": 6,
+ "vurus_ara": 1,
+ "menzil": 0,
+ "etki": {
+  "tur": "yavas",
+  "sure": 1,
+  "guc": 0.5
+ },
+ "gerekli_seviye": 12,
+ "oge": "buz",
+ "on_kosul": "SKL_143"
+}

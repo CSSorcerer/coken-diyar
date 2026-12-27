@@ -1,0 +1,12 @@
+{
+ "id": "SKL_155",
+ "ad": "Ağır Menteşe",
+ "sinif": "CHR_003",
+ "agac": "kapak",
+ "en_cok": 10,
+ "tur": "pasif",
+ "stat": "blok",
+ "artis": 0.03,
+ "gerekli_seviye": 8,
+ "on_kosul": "SKL_152"
+}

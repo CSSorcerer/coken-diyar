@@ -1,0 +1,21 @@
+{
+ "id": "SKL_223",
+ "ad": "Kronometre",
+ "sinif": "CHR_005",
+ "agac": "saniye",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "halka",
+ "mana": 20,
+ "bekleme": 9,
+ "hasar": 30,
+ "hasar_seviye": 11,
+ "yaricap": 4,
+ "etki": {
+  "tur": "sersem",
+  "sure": 1.2
+ },
+ "gerekli_seviye": 12,
+ "oge": "fizik",
+ "on_kosul": "SKL_221"
+}

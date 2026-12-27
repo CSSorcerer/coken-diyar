@@ -1,0 +1,19 @@
+{
+ "id": "TRP_011",
+ "ad": "Kapan Kök",
+ "model": "MDL_072",
+ "parca": [
+  "kok_dip",
+  "kok"
+ ],
+ "davranis": "basinca",
+ "gecikme": 0.5,
+ "hasar": 12,
+ "yaricap": 0.95,
+ "dinlen": 4.0,
+ "etki": {
+  "tur": "yavas",
+  "sure": 1.6,
+  "guc": 0.8
+ }
+}

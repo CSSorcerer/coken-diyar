@@ -1,6 +1,7 @@
 extends Camera3D
 ## Sabit eğik açıyla hedefi yumuşak takip eder.
 
+const Settings := preload("res://game/scripts/core/settings.gd")
 const OFFSET := Vector3(0.0, 13.0, 10.0)
 const SMOOTH := 8.0
 
@@ -8,7 +9,8 @@ var target: Node3D
 var _shake := 0.0
 
 func shake(strength: float) -> void:
-	_shake = maxf(_shake, strength)
+	if Settings.values["sarsinti"]:
+		_shake = maxf(_shake, strength)
 
 func follow(node: Node3D) -> void:
 	target = node

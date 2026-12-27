@@ -16,6 +16,11 @@ const TEMP := {
 	"SFX_012": [700.0, 500.0, 0.08, 0.1, 0.3],
 }
 
+const MOODS := {"sakin": ["MUS_001"], "savas": ["MUS_001", "MUS_002"], "boss": ["MUS_003"]}
+const Settings := preload("res://game/scripts/core/settings.gd")
+
+var _music := {} ## MUS kimliği -> AudioStreamPlayer.
+var _mood := "" ## Boşken müzik başlamamıştır.
 var _players: Array[AudioStreamPlayer] = []
 var _streams := {}
 var _last := {}
@@ -23,10 +28,44 @@ var _next := 0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	for bus: String in ["Muzik", "Efekt"]:
+		AudioServer.add_bus()
+		AudioServer.set_bus_name(AudioServer.bus_count - 1, bus)
+	Settings.restore()
 	for i in 12:
 		var p := AudioStreamPlayer.new()
+		p.bus = "Efekt"
 		add_child(p)
 		_players.append(p)
+
+## Müzik havası: sakin, savas (davul katmanı eklenir), boss. Geçiş yumuşaktır.
+func music(mood: String) -> void:
+	if mood == _mood:
+		return
+	if _mood == "":
+		for id: String in ["MUS_001", "MUS_002", "MUS_003"]:
+			var stream := stream_for(id) as AudioStreamOggVorbis
+			if stream == null:
+				continue
+			stream.loop = true
+			var p := AudioStreamPlayer.new()
+			p.stream = stream
+			p.bus = "Muzik"
+			p.volume_db = -60.0
+			add_child(p)
+			_music[id] = p
+		# Sakin ve savaş katmanı aynı anda başlar: hep eş zamanlı kalırlar.
+		for id: String in _music:
+			_music[id].play()
+	if mood == "boss" and _music.has("MUS_003"):
+		_music["MUS_003"].play()
+	_mood = mood
+
+func _process(delta: float) -> void:
+	for id: String in _music:
+		var goal := 0.0 if (MOODS[_mood] as Array).has(id) else -60.0
+		var p: AudioStreamPlayer = _music[id]
+		p.volume_db = move_toward(p.volume_db, goal, delta * (90.0 if goal == 0.0 else 30.0))
 
 func play(id: String) -> void:
 	var now := Time.get_ticks_msec()

@@ -22,3 +22,4 @@
 - 0.0.20: Canavar, kasaba kişisi, sandık ve ganimet modelleri (MDL_012..019 yeni).
 - 0.0.21: Gözcü ateş eder, Toslayan hücum eder, adlı benzersiz canavarlar.
 - 0.0.22: Yeraltı Mezarı (MAP_007), Bekçi Arenası (MAP_008), 3 evreli Mezar Bekçisi, merdiven ve yön oku, QST_004.
+- 0.0.23: Ana menü, ayarlar (ses, dil, sarsıntı), gece ışığı ve sis, 3 özgün müzik.

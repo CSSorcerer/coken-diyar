@@ -4,6 +4,7 @@ extends Node3D
 const Models := preload("res://game/scripts/map/models.gd")
 const SCATTER := ["MDL_009", "MDL_009", "MDL_010", "MDL_011"]
 
+var lanterns: Array[Node3D] = []
 var _placed := {} ## karo -> {"node": Node3D, "offset": Vector3}
 
 func place(tile: int, model: String, at: Vector3, offset: Vector3, turn: float) -> void:
@@ -14,6 +15,8 @@ func place(tile: int, model: String, at: Vector3, offset: Vector3, turn: float) 
 	node.position = at + offset
 	node.rotation.y = turn
 	add_child(node)
+	if model == "MDL_008":
+		lanterns.append(node)
 	_placed[tile] = {"node": node, "offset": offset}
 
 ## Sağlam karoların `ratio` kadarına, kenara yakın süs koyar.

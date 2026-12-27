@@ -653,3 +653,28 @@ func test_arena_daralir_kalici() -> void:
 		g.tick(1.0 / 60.0)
 	check(g.state[0] == TileGrid.BOSLUK and g.state[27] == TileGrid.SAGLAM and g.active.is_empty(), "kenar kalıcı düşmeli: %d" % g.state[0])
 	check(g.is_connected_without([]), "kalan tek parça")
+
+func test_metinler_iki_dilde_tam() -> void:
+	var file := FileAccess.open("res://localization/metin.csv", FileAccess.READ)
+	var width := file.get_csv_line().size()
+	var seen := {}
+	while not file.eof_reached():
+		var line := file.get_csv_line()
+		if line.size() == 1 and line[0] == "":
+			continue
+		check(line.size() == width and line[1] != "" and line[2] != "", "eksik çeviri: %s" % line[0])
+		check(not seen.has(line[0]), "anahtar iki kez: %s" % line[0])
+		seen[line[0]] = true
+	var used := RegEx.create_from_string("tr\\(\"([A-Z][A-Z0-9_]+)\"\\)")
+	for path: String in _scripts("res://game/scripts"):
+		for found in used.search_all(FileAccess.get_file_as_string(path)):
+			check(seen.has(found.get_string(1)), "%s çevirisi yok (%s)" % [found.get_string(1), path])
+
+func _scripts(folder: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	for name in DirAccess.get_files_at(folder):
+		if name.ends_with(".gd"):
+			out.append(folder + "/" + name)
+	for name in DirAccess.get_directories_at(folder):
+		out.append_array(_scripts(folder + "/" + name))
+	return out

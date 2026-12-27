@@ -72,6 +72,9 @@ func _layer(mesh: Mesh) -> MultiMesh:
 	body.rim_enabled = true
 	body.rim = 1.0
 	body.rim_tint = 0.3
+	# Gece karanlığında gövde seçilsin.
+	body.emission_enabled = true
+	body.emission = Color(0.13, 0.11, 0.17)
 	mm.instance_count = swarm.limit
 	mm.visible_instance_count = 0
 	var node := MultiMeshInstance3D.new()

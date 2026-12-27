@@ -181,3 +181,14 @@ QST_004_DESC,Yeraltı Mezarı'ndan geç ve Mezar Bekçisi'ni yen.,Pass through t
 UI_WAYPOINT,Geçit,Waypoint
 UI_DESCEND,İn,Descend
 UI_ACT_DONE,Mezar Bekçisi yenildi!,Grave Warden defeated!
+UI_MENU,Menü,Menu
+UI_GAME_NAME,Çöken Diyar,Crumbling Realm
+UI_TAGLINE,Son koli teslim edilmeden zemin dayanmayacak.,The ground will not hold until the last parcel lands.
+UI_CONTINUE,Devam et,Continue
+UI_NEW_HERO,Yeni kahraman,New hero
+UI_NEW_HERO_SURE,Eski kahraman silinsin mi?,Delete the old hero?
+UI_MUSIC,Müzik,Music
+UI_SFX,Efektler,Effects
+UI_SHAKE,Ekran sarsıntısı,Screen shake
+UI_ON,Açık,On
+UI_OFF,Kapalı,Off

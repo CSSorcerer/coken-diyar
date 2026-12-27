@@ -207,6 +207,38 @@
   "ad": "Koli",
   "status": "active"
  },
+ "MDL_012": {
+  "ad": "Satıcı",
+  "status": "active"
+ },
+ "MDL_013": {
+  "ad": "Şifacı",
+  "status": "active"
+ },
+ "MDL_014": {
+  "ad": "Bilge",
+  "status": "active"
+ },
+ "MDL_015": {
+  "ad": "Sandık",
+  "status": "active"
+ },
+ "MDL_016": {
+  "ad": "Altın yığını",
+  "status": "active"
+ },
+ "MDL_017": {
+  "ad": "İksir şişesi",
+  "status": "active"
+ },
+ "MDL_018": {
+  "ad": "Tomar",
+  "status": "active"
+ },
+ "MDL_019": {
+  "ad": "Eşya çıkını",
+  "status": "active"
+ },
  "MUS_001": {
   "ad": "sakin",
   "status": "active"

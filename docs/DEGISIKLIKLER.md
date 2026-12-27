@@ -19,3 +19,4 @@
 - 0.0.17: 3 görev, görev günlüğü, ödüller.
 - 0.0.18: Blender modelleri: karo, sütun, fener, mezar taşı, çit, koli.
 - 0.0.19: Kurye modeli ve 6 animasyonu.
+- 0.0.20: Canavar, kasaba kişisi, sandık ve ganimet modelleri (MDL_012..019 yeni).

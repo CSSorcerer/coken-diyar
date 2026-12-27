@@ -2,6 +2,7 @@ extends Node3D
 ## Fenerli Köy ve bölge geçişi. Kasabadayken saha durdurulup gizlenir;
 ## dönünce canavarlar ve ganimet bıraktığın gibidir.
 
+const Models := preload("res://game/scripts/map/models.gd")
 const TileRoom := preload("res://game/scripts/map/tile_room.gd")
 const Trade := preload("res://game/scripts/items/trade.gd")
 const QuestScreen := preload("res://game/scripts/ui/quest_screen.gd")
@@ -67,20 +68,10 @@ func setup(main_node: Node3D, denge: Dictionary) -> void:
 
 func _add_person(data: Dictionary) -> void:
 	var at := Vector3(data["konum"][0], 0, data["konum"][1])
-	var node := MeshInstance3D.new()
-	var mesh: Mesh
-	if data["gorev"] == "sandik":
-		mesh = BoxMesh.new()
-		mesh.size = Vector3(1.4, 0.9, 0.9)
-	else:
-		mesh = CapsuleMesh.new()
-		mesh.radius = 0.45
-		mesh.height = 1.7
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(String(data["renk"]))
-	mesh.material = mat
-	node.mesh = mesh
-	node.position = at + Vector3(0, mesh.get_aabb().size.y * 0.5, 0)
+	var node := Models.instance(data["model"])
+	node.position = at
+	# Merkeze baksınlar.
+	node.rotation.y = 0.0 if data["gorev"] == "sandik" else atan2(-at.x, -at.z) * 0.6
 	var label := Label3D.new()
 	label.text = tr(data["id"] + "_NAME")
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -88,7 +79,7 @@ func _add_person(data: Dictionary) -> void:
 	label.font_size = 56
 	label.outline_size = 16
 	label.pixel_size = 0.007
-	label.position.y = 1.4
+	label.position.y = 1.4 if data["gorev"] == "sandik" else 2.5
 	node.add_child(label)
 	add_child(node)
 	people.append({"veri": data, "konum": at, "etiket": label})

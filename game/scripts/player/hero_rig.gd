@@ -6,18 +6,32 @@ const Models := preload("res://game/scripts/map/models.gd")
 var anim := AnimationPlayer.new()
 var health: RefCounted
 var _model: Node3D
+var _worn := ""
 var _paths := {}
 var _rest := {}
 var _last := Vector3.ZERO
 var _hold := 0.0 ## Tek seferlik animasyon sürerken başkasına geçilmez.
 
 func _ready() -> void:
-	_model = Models.instance("MDL_001")
+	add_child(anim)
+	wear("MDL_001")
+
+## Modeli değiştirir; parça adları aynı olmalı.
+func wear(id: String) -> void:
+	if _model:
+		if _worn == id:
+			return
+		remove_child(_model)
+		_model.free()
+		anim.remove_animation_library("")
+	_worn = id
+	_paths.clear()
+	_rest.clear()
+	_model = Models.instance(id)
 	add_child(_model)
 	for node: Node in _model.find_children("*", "Node3D", true, false):
 		_paths[String(node.name)] = String(get_path_to(node))
 		_rest[String(node.name)] = (node as Node3D).position
-	add_child(anim)
 	var library := AnimationLibrary.new()
 	_build(library)
 	anim.add_animation_library("", library)

@@ -99,7 +99,6 @@ func _ready() -> void:
 	$Ui/Hud.hero = hero
 	$Ui/Hud.main = self
 	$Ui/Hud.swarm = swarm_view.swarm
-	camera.follow(player)
 	touch.player = player
 	var v := FileAccess.get_file_as_string("res://version.txt").strip_edges()
 	town.enter()
@@ -118,6 +117,7 @@ func load_map(id: String) -> void:
 		rows = MapBuilder.build(map, rooms, map_seed)
 	var tint: Array = map.get("renk", [1, 1, 1])
 	room.tint = Color(tint[0], tint[1], tint[2])
+	room.look = map.get("gorunum", "")
 	room.build(rows, karo, map["cokme_aralik"] if map["coken"] else 0.0, map_seed + 1)
 	var start: Array = map.get("baslangic", [0, 0])
 	start_at = room.nearest_safe(Vector3(start[0], 0, start[1])) if map.has("baslangic") else Vector3.ZERO
@@ -128,7 +128,9 @@ func load_map(id: String) -> void:
 		room.protect(exit_at)
 		exit_marker.position = exit_at
 	traps.build(rows, map.get("tuzaklar", []), map_seed + 3)
-	if not map.has("izgara"):
+	if room.painted:
+		room.painted.furnish(map["sus"])
+	elif not map.has("izgara"):
 		room.decorate(0.07, map_seed + 2)
 	var swarm: RefCounted = swarm_view.swarm
 	swarm.clear()

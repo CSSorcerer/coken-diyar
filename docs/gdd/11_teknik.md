@@ -20,6 +20,7 @@ Kare bütçesi (Düşük kalite, en kalabalık an): çizim çağrısı ≤ 150 �
 - Canavar, mermi, parça, hasar yazısı: tek yönetici + dizi + MultiMesh + havuz. Tek tek `_process` veya fizik gövdesi yok. Yerde kalan izlerin sayısı sınırlı, en eskisi solar.
 - Kaliteler aynı oyunu gösterir; gölge, parlama, parça sayısı ve çözünürlük değişir. İlk açılışta kalite kendiliğinden seçilir; kare hızı düşerse çözünürlük kendiliğinden iner.
 - Her görsel kartta bütçe otomatik ölçülür; aşan kart bitmiş sayılmaz. Gerçek zayıf bilgisayarda deneme yapılmadan "hızlı" denmez.
+- Ölçüm: `bash tools/olcum.sh <MAP_xxx|kasaba> <kalite 0-2> [resim.png]`. Boyanmış modeller: `tools/blender/sanat.py`, tek atlas; `--hizli` taslak pişirir.
 - Yakınlık için uzaysal ızgara (hücre 2 m). Çarpışma = daire mesafesi.
 
 ## Kayıt (`user://save.json`)

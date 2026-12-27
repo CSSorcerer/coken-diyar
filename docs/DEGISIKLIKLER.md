@@ -30,3 +30,4 @@
 - 0.9.4: Tuzaklar, Mezarlık Yolu, geçit ekranı, Tab haritası, puan sıfırlama.
 - 0.9.5: Oyun kolu (ekranlarda gezinme, tuş simgeleri), tuş atama ekranı.
 - 0.9.6: Tarayıcıdaki tuş adı hatası giderildi; Windows sürümü oyun sayfasından iner.
+- 0.10.0: Yeni görüntünün örneği (menüde "Yeni görüntüyü dene"): boyanmış mezarlık köşesi, yeni Kurye ve Tümsek. Yavaş aygıtta kalite kendiliğinden iner; görüntü bütçesi ölçülür.

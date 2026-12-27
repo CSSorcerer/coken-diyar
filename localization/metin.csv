@@ -240,3 +240,6 @@ UI_PRESS_KEY,Yeni tuşa bas (Esc: vazgeç),Press the new key (Esc: cancel)
 UI_KEYS_DEFAULT,Varsayılana dön,Restore defaults
 UI_KEY_RIGHT_CLICK,Sağ tık,RMB
 UI_PAD_HELP,A: seç · B: kapat · X: kuşan / tanımla,A: select · B: close · X: equip / identify
+UI_SAMPLE,Yeni görüntüyü dene,Try the new look
+UI_SAMPLE_BACK,Köye dön,Back to town
+MAP_010_NAME,Örnek Köşe,Sample Corner

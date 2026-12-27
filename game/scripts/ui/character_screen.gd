@@ -1,7 +1,9 @@
 extends Control
-## Karakter ekranı: nitelik puanı dağıtma. Açıkken oyun durur.
+## Karakter ekranı: Kurye'nin lonca kimliği. Portre, seviye, nitelik puanı dağıtma. Açıkken oyun durur.
 
 const Hero := preload("res://game/scripts/core/hero.gd")
+const Kit := preload("res://game/scripts/ui/ui_kit.gd")
+const VALUES := [["guc", "UI_DAMAGE"], ["yuva_yan_el", "UI_DEFENSE"], ["canlilik", "UI_HEALTH"], ["enerji", "UI_MANA"]]
 
 var hero: RefCounted
 var weapon_damage := Callable()
@@ -12,26 +14,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	open_button = Button.new()
-	open_button.custom_minimum_size = Vector2(150, 72)
-	open_button.add_theme_font_size_override("font_size", 22)
-	open_button.focus_mode = Control.FOCUS_NONE
-	open_button.pressed.connect(toggle)
-	# Sağ üste sabit; yazı uzasa da sola doğru büyür.
-	open_button.anchor_left = 1.0
-	open_button.anchor_right = 1.0
-	open_button.offset_left = -224.0
-	open_button.offset_right = -24.0
-	open_button.offset_top = 72.0
-	open_button.offset_bottom = 144.0
-	open_button.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	add_child(open_button)
-
-func _process(_delta: float) -> void:
-	if hero == null:
-		return
-	var text := tr("UI_CHARACTER")
-	open_button.text = "%s (+%d)" % [text, hero.points] if hero.points > 0 else text
+	open_button = Kit.button(self, "", Rect2(0, 0, 72, 72), toggle, "Duz")
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("character"):
@@ -39,59 +22,59 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func toggle() -> void:
 	if _panel:
-		_panel.queue_free()
+		Kit.leave(_panel)
 		_panel = null
 		get_tree().paused = false
 		get_tree().call_group("kayit", "save_game")
 	elif not get_tree().paused:
 		get_tree().paused = true
 		_build()
+		Kit.enter(_panel)
+
+## Deri kapağın içinde iki yaprak: solda portre ve damga, sağda nitelikler.
+func _paint(ci: Control) -> void:
+	Kit.nine(ci, "panel", Rect2(150, 24, 980, 684))
+	Kit.nine(ci, "kagit", Rect2(176, 48, 376, 636))
+	Kit.nine(ci, "kagit", Rect2(548, 48, 556, 636))
+	Kit.draw(ci, "sirt", Rect2(514, 60, 70, 612))
+	Kit.draw(ci, "beyaz", Rect2(246, 82, 236, 262), Color(0.13, 0.10, 0.16, 0.92))
+	Kit.draw(ci, "portre", Rect2(250, 82, 218, 262))
+	Kit.nine(ci, "nad_benzersiz", Rect2(238, 74, 252, 278))
+	Kit.draw_turned(ci, "damga", Vector2(478, 344), Vector2(124, 124), -0.28, Color(Kit.WAX, 0.72))
+	Kit.draw(ci, "yol_koyu", Rect2(212, 446, 300, 22))
+	var part := clampf(hero.xp / maxf(hero.required(), 1.0), 0.0, 1.0)
+	ci.draw_texture_rect_region(Kit.ATLAS, Rect2(212, 446, 300 * part, 22), Rect2(Kit.slice("yol_isik").position, Kit.slice("yol_isik").size * Vector2(part, 1)))
+	Kit.draw(ci, "yuruyen_2", Rect2(212 + 300 * part - 22, 412, 44, 44))
+	for k in 4:
+		Kit.draw_fit(ci, VALUES[k][0], Rect2(208 + (k % 2) * 160, 506 + (k / 2) * 76, 52, 58))
+	for k in 4:
+		Kit.draw_fit(ci, Hero.ATTRIBUTES[k], Rect2(580, 158 + k * 118, 76, 84))
+	for k in 5:
+		Kit.draw(ci, "murekkep_%d" % (k % 4), Rect2(580 + k * 96, 138, 100, 10), Color(Kit.INK, 0.55))
 
 func _build() -> void:
-	_panel = ColorRect.new()
-	_panel.color = Color(0.03, 0.03, 0.07, 0.92)
-	_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(_panel)
-	var box := VBoxContainer.new()
-	box.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	box.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	box.grow_vertical = Control.GROW_DIRECTION_BOTH
-	box.add_theme_constant_override("separation", 12)
-	_panel.add_child(box)
-	_label(box, "%s · %s %d · %d / %d" % [tr("CHR_001_NAME"), tr("UI_LEVEL"), hero.level, int(hero.xp), int(hero.required())], 30)
-	_label(box, "%s: %d" % [tr("UI_POINTS"), hero.points], 26)
-	for attribute: String in Hero.ATTRIBUTES:
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 24)
-		box.add_child(row)
-		var key := attribute.to_upper()
-		var text := _label(row, "%s %d\n%s" % [tr("UI_ATTR_" + key), hero.spent[attribute], tr("UI_ATTR_%s_INFO" % key)], 20)
-		text.custom_minimum_size = Vector2(420, 72)
-		var plus := Button.new()
-		plus.text = "+"
-		plus.custom_minimum_size = Vector2(96, 72)
-		plus.add_theme_font_size_override("font_size", 40)
-		plus.disabled = hero.points <= 0
-		plus.pressed.connect(_spend.bind(attribute))
-		row.add_child(plus)
+	_panel = Kit.screen(self)
+	var stage := Kit.stage(_panel)
+	Kit.layer(stage, _paint)
+	Kit.closer(stage, toggle, Vector2(1086, 6))
+	var name_label := Kit.label(stage, tr("CHR_001_NAME"), Vector2(200, 354), 36, "MurekkepBaslik", Color.TRANSPARENT, 324.0)
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var level := Kit.label(stage, "%s %d   ·   %d / %d" % [tr("UI_LEVEL"), hero.level, int(hero.xp), int(hero.required())], Vector2(200, 474), 19, "Murekkep", Color.TRANSPARENT, 324.0)
+	level.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var h: RefCounted = hero.health
-	_label(box, "%s %d · %s %d · %s %d · %s %d" % [
-		tr("UI_DAMAGE"), roundi(weapon_damage.call()) if weapon_damage.is_valid() else 0,
-		tr("UI_DEFENSE"), int(h.armor), tr("UI_HEALTH"), int(h.max_hp), tr("UI_MANA"), int(h.max_mana)], 22)
-	var close := Button.new()
-	close.text = tr("UI_CLOSE")
-	close.custom_minimum_size = Vector2(240, 72)
-	close.add_theme_font_size_override("font_size", 28)
-	close.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	close.pressed.connect(toggle)
-	box.add_child(close)
-
-func _label(parent: Control, text: String, size_px: int) -> Label:
-	var label := Label.new()
-	label.text = text
-	label.add_theme_font_size_override("font_size", size_px)
-	parent.add_child(label)
-	return label
+	var values := [roundi(weapon_damage.call()) if weapon_damage.is_valid() else 0, int(h.armor), int(h.max_hp), int(h.max_mana)]
+	for k in 4:
+		var at := Vector2(266 + (k % 2) * 160, 506 + (k / 2) * 76)
+		Kit.label(stage, str(values[k]), at, 24, "Murekkep")
+		Kit.label(stage, tr(VALUES[k][1]), at + Vector2(0, 28), 18, "Murekkep", Color(Kit.INK, 0.7))
+	Kit.label(stage, "%s: %d" % [tr("UI_POINTS"), hero.points], Vector2(580, 84), 30, "MurekkepBaslik", Kit.WAX if hero.points > 0 else Kit.INK)
+	for k in Hero.ATTRIBUTES.size():
+		var attribute: String = Hero.ATTRIBUTES[k]
+		var y := 158.0 + k * 118
+		Kit.label(stage, "%s  %d" % [tr("UI_ATTR_" + attribute.to_upper()), hero.spent[attribute]], Vector2(674, y + 6), 28, "MurekkepBaslik", Kit.INK)
+		Kit.label(stage, tr("UI_ATTR_%s_INFO" % attribute.to_upper()), Vector2(674, y + 46), 19, "Murekkep", Color(Kit.INK, 0.75))
+		var plus := Kit.button(stage, "+", Rect2(978, y, 88, 88), _spend.bind(attribute), "Muhur", 40)
+		plus.disabled = hero.points <= 0
 
 func _spend(attribute: String) -> void:
 	hero.spend(attribute)

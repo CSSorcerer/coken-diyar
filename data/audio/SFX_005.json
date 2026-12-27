@@ -1,5 +1,7 @@
 {
  "id": "SFX_005",
  "ad": "karo düşüş",
- "dosya": "assets/audio/SFX_005.ogg"
+ "dosya": "assets/audio/SFX_005.ogg",
+ "cesit": 4,
+ "db": 1.1
 }

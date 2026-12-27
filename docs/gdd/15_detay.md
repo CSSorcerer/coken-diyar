@@ -52,5 +52,31 @@ Cevabı olmayan süs eklenmez. Aynı şeyin yan yana iki kopyası aynı görünm
 - Küçük parça, toz, leke ve izlerin üst sınırı kaliteye göredir; en eski iz yere batar. Sabit yıkılan yapı solmaz.
 - Görmek için: `bash tools/vitrin.sh MAP_009 yikim:<sutun|melek|agac|fener|tavan|tuzak|karo> resim.png 40,90,150`, arena için `MAP_008 yikim:<boss|boss3>`.
 
+## Olay katmanları (T-F06; `game/scripts/fx/`, sayılar `data/olay.json`)
+Olay sahnesi `stage.gd`; her olay bir parçadır. Yalnız görüntü ve ses isteği üretir: hasar, süre ve ganimet değişmez (`tests/olay_oyun.gd` denetler).
+| Olay | Ne olur, ne anlatır |
+|---|---|
+| Yürüme | ayak izi klibe uyar; taşta toz, mahzende su ve sonra ıslak iz, köyde saman. Toslayan taşı zıplatır, Gözcü değmeden kırağı bırakır, Tümsek tırnağıyla çizer, Bekçi yeri çatlatır |
+| Vuruş | mermi fenerden doğar, içinde camın baklavası vardır. Gövde savrulur, kısa donar; kabuk kıymığı, bez, taş ve kor ya da mezar toprağı kopar. **Fenerin ışığı yarada kalır:** can azaldıkça çatlaklar derinleşir, zamanla kora döner |
+| Silah | Son Teslimat ardından zarf, Bekçinin Küreği toprak döker |
+| Tümsek ölür | çatlaklarından ışık sızar, kabuğu ikiye açılır, dikenleri yere saplanır, içindeki yeşil ışık kaçar |
+| Gözcü ölür | kefen boşalıp çöker (gövdesi yoktu), gözü düşer, yuvarlanır, titreyip söner |
+| Toslayan ölür | sırt plakaları patlar, gövde yere iner, korları soğur ve tüter |
+| Bekçi ölür | 6 sn: diz çöker, gömdüğü dokuz ruh tek tek çıkar, feneri düşüp söner, küreği saplanır, toprağa döner |
+| Göz ateşi | içinde gözbebeği olan yeşil alev; dışını tehlikenin turuncusu yalar |
+| Işık Patlaması | ışık fenere çekilir, fener yemini yere çizilir, alev halkası koşar, is ve altın toz kalır |
+| Koli Fırlat | koli açılır; içinden birinin yarım kalan işi çıkar: torununa çorap, çocuğa tahta at ve resim, bir evin anahtarı, komşuya ekmek |
+| Fren İzi | topuktan kıvılcım, yanan şerit, kalan lastik ve is izi |
+| Atılma | pelerinin kendi pozunda hayali, toz halkası, yatan ot, eğilen alev, inişte topuk kayması |
+| Ganimet | ölenden kavisle çıkar, seker, türüne göre ses; ışığı nadirliği söyler; altın çantaya akar. Benzersizde Kurye fenerini kaldırıp bakar |
+| Anlar | seviye arması, iksir (şişe arkaya atılır), yarada pelerin kırpığı, düşük canda nabız, ölümde koliden saçılan mektuplar ve ayrılan ışık, uyanış, açık bekleyen dönüş kapısı, geçit işaretleri, merdivenin soluğu |
+| Boştayken | karga kemiğin başında bekler, fare yiyeceğin yanında, yarasa karanlıkta; hepsi kaçar. Kenardan bakan, boşluğun dibinden geçen kafileyi görür |
+
+- Bütün resimler tek atlas ve tek çizimdir (`olay_renk.png`, `tools/blender/olay_atlas.py`; `sprites.gd`, `olay.gdshader`): hareketi ekran kartı hesaplar. Uçan parça sınırı yıkımla ortaktır.
+- Kopan gövde parçaları canavarın kendi modelinden kesilir (`remains.gd`). Yeni canavar: `data/olay.json: beden` ve istenirse `remains.gd` kesimi.
+- Hava dalgası (`stage.gust`) otu yatırır, alevi eğer, sisi açar, hayvanı kaçırır.
+- Yeni ses gelince yalnız `sounds.gd` tablosu değişir; adım, nabız ve fare sesi orada boş bekler.
+- Görmek için: `bash tools/vitrin.sh MAP_009 olay:<ad> resim.png 31,45,60`; adlar `tools/vitrin_olay.gd` başında.
+
 ## Sınır
 Detay okunurluğu bozamaz: oyuncu, canavar, tehlike ve ganimet her an seçilir. Detay performans bütçesini aşamaz (11): düşük kalitede katman kalkmaz, parça sayısı azalır.

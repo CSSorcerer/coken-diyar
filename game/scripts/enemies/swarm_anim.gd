@@ -11,8 +11,13 @@ static func advance(d: Dictionary, s: RefCounted, i: int, delta: float, player_p
 	var clips: Dictionary = PoseBank.of(s.defs[s.kind[i]]["model"])["clips"]
 	var at: Vector3 = s.pos[i]
 	var to := player_pos - at
-	if d.is_empty():
+	if not d.has("clip"):
 		d.merge({"clip": "idle", "t": randf() * 1.5, "from": 0.0, "mix": 1.0, "at": at, "speed": 0.0, "face": atan2(to.x, to.z), "timer": s.timer[i]})
+	if d.get("dur", 0.0) > 0.0: # Vuruş donması: yalnız duruş bekler, oyun akar.
+		d["dur"] -= delta
+		d["at"] = at
+		d["timer"] = s.timer[i]
+		return
 	var step := at - (d["at"] as Vector3)
 	step.y = 0.0
 	d["at"] = at
@@ -80,3 +85,11 @@ static func row(d: Dictionary, clips: Dictionary) -> float:
 ## Gölgelendiricinin beklediği dörtlü: önceki satır, şimdiki satır, geçiş, göz ışığı.
 static func custom(d: Dictionary, clips: Dictionary, glow := 1.0) -> Color:
 	return Color(d["from"], row(d, clips), smoothstep(0.0, 1.0, d["mix"]), glow)
+
+## Gövdedeki ışık yarası, tek sayıya sığar: derinlik (0-7) x 256 + geldiği yön (0-15) x 16 + sıcaklık (0-15). Gölgelendirici boya.gdshaderinc çözer.
+static func wound(d: Dictionary) -> float:
+	var deep: float = d.get("yara", 0.0)
+	if deep <= 0.0:
+		return 0.0
+	var side := int(fposmod(d["yara_yon"], TAU) / TAU * 16.0) % 16
+	return ceilf(deep * 7.0) * 256.0 + side * 16.0 + roundf(clampf(d.get("sicak", 0.0), 0.0, 1.0) * 15.0)

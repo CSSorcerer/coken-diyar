@@ -1,5 +1,7 @@
 {
  "id": "SFX_010",
- "ad": "düşman ölüm",
- "dosya": "assets/audio/SFX_010.ogg"
+ "ad": "düşman ölümü",
+ "dosya": "assets/audio/SFX_010.ogg",
+ "cesit": 3,
+ "db": -0.0
 }

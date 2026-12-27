@@ -1,33 +1,33 @@
 extends Node3D
-## Tehlike rengi (turuncu): canavar mermileri, hücum çizgisi; benzersizlerin adı.
+## Tehlike uyarıları (turuncu, tek çizim): boss küreğinin ineceği yer, hücum yolu; benzersizlerin adı. Göz ateşini fx/bolts.gd çizer.
 
 const Brain := preload("res://game/scripts/enemies/brain.gd")
-const MAX_SHOTS := 120
-const MAX_LINES := 40
-const COLOR := Color(1.0, 0.48, 0.18)
+const Air := preload("res://game/scripts/map/air.gd")
+const MOST := 48
+const SLAM := 4.0 ## leke.gdshader türleri
+const RUSH := 5.0
 
 var swarm: RefCounted
-var _shots: MultiMesh
-var _lines: MultiMesh
-var _circles: MultiMesh
+var _signs: MultiMesh
 var _names: Array[Label3D] = []
 
 func setup(source: RefCounted) -> void:
 	swarm = source
-	var ball := SphereMesh.new()
-	ball.radius = 0.24
-	ball.height = 0.48
-	ball.radial_segments = 8
-	ball.rings = 4
-	_shots = _layer(ball, 1.0, MAX_SHOTS)
-	var line := BoxMesh.new()
-	line.size = Vector3(0.8, 0.04, 1.0)
-	_lines = _layer(line, 0.5, MAX_LINES)
-	var disc := CylinderMesh.new()
-	disc.top_radius = 1.0
-	disc.bottom_radius = 1.0
-	disc.height = 0.05
-	_circles = _layer(disc, 0.45, 12)
+	var quad := PlaneMesh.new()
+	quad.size = Vector2.ONE
+	quad.material = Air.shader("leke")
+	_signs = MultiMesh.new()
+	_signs.transform_format = MultiMesh.TRANSFORM_3D
+	_signs.use_colors = true
+	_signs.use_custom_data = true
+	_signs.mesh = quad
+	_signs.instance_count = MOST
+	_signs.visible_instance_count = 0
+	var node := MultiMeshInstance3D.new()
+	node.multimesh = _signs
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	node.custom_aabb = AABB(Vector3(-400, -60, -400), Vector3(800, 120, 800))
+	add_child(node)
 	for n in 3:
 		var label := Label3D.new()
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -39,52 +39,35 @@ func setup(source: RefCounted) -> void:
 		add_child(label)
 		_names.append(label)
 
-func _layer(mesh: PrimitiveMesh, alpha: float, count: int) -> MultiMesh:
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.albedo_color = Color(COLOR, alpha)
-	if alpha < 1.0:
-		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mesh.material = mat
-	var mm := MultiMesh.new()
-	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.mesh = mesh
-	mm.instance_count = count
-	mm.visible_instance_count = 0
-	var node := MultiMeshInstance3D.new()
-	node.multimesh = mm
-	add_child(node)
-	return mm
+func _sign(n: int, type: float, at: Vector3, area: Vector2, yaw: float, done: float, seed_value: float) -> void:
+	_signs.set_instance_transform(n, Transform3D(Basis(Vector3.UP, yaw) * Basis.from_scale(Vector3(area.x, 1, area.y)), Vector3(at.x, 0.12, at.z)))
+	_signs.set_instance_color(n, Color.WHITE)
+	_signs.set_instance_custom_data(n, Color(type, clampf(done, 0.0, 1.0), seed_value, 1.0))
 
 func _process(_delta: float) -> void:
 	if swarm == null:
 		return
-	var shots := mini(swarm.shots.size(), MAX_SHOTS)
-	_shots.visible_instance_count = shots
-	for n in shots:
-		_shots.set_instance_transform(n, Transform3D(Basis.IDENTITY, swarm.shots[n]["pos"]))
-	var circles := mini(swarm.slams.size(), 12)
-	_circles.visible_instance_count = circles
-	for n in circles:
-		var slam: Dictionary = swarm.slams[n]
-		# İnmeye yakın yanıp söner.
-		var r: float = slam["radius"] * (1.0 if slam["left"] > 0.35 or fmod(slam["left"], 0.12) > 0.05 else 0.9)
-		_circles.set_instance_transform(n, Transform3D(Basis.from_scale(Vector3(r, 1, r)), slam["pos"] + Vector3(0, 0.08, 0)))
-	var lines := 0
+	var used := 0
+	for slam: Dictionary in swarm.slams:
+		if used >= MOST:
+			break
+		if not slam.has("tam"):
+			slam["tam"] = maxf(slam["left"], 0.05) # Dolma oranı için uyarının bütün süresi.
+		_sign(used, SLAM, slam["pos"], Vector2.ONE * float(slam["radius"]) * 2.0, 0.0, 1.0 - float(slam["left"]) / float(slam["tam"]), fmod(absf(slam["pos"].x + slam["pos"].z), 1.0))
+		used += 1
 	var named := 0
 	for i: int in swarm.count():
-		if swarm.phase[i] == Brain.HAZIRLIK and swarm.defs[swarm.kind[i]].has("hucum_hizi") and lines < MAX_LINES:
-			var data: Dictionary = swarm.defs[swarm.kind[i]]
+		var data: Dictionary = swarm.defs[swarm.kind[i]]
+		if swarm.phase[i] == Brain.HAZIRLIK and data.has("hucum_hizi") and used < MOST:
 			var reach := float(data["hucum_hizi"]) * float(data["hucum_sure"])
 			var aim: Vector3 = swarm.aim[i]
-			var basis := Basis(Vector3.UP, atan2(aim.x, aim.z)) * Basis.from_scale(Vector3(1, 1, reach))
-			_lines.set_instance_transform(lines, Transform3D(basis, swarm.pos[i] + aim * reach * 0.5 + Vector3(0, 0.06, 0)))
-			lines += 1
+			_sign(used, RUSH, swarm.pos[i] + aim * reach * 0.5, Vector2(1.15, reach), atan2(-aim.x, -aim.z), 1.0 - swarm.timer[i] / float(data["hazirlik"]), float(i) * 0.37)
+			used += 1
 		if swarm.title[i] != "" and named < _names.size():
 			_names[named].visible = true
 			_names[named].position = swarm.pos[i] + Vector3(0, 2.6, 0)
 			_names[named].text = swarm.title[i]
 			named += 1
-	_lines.visible_instance_count = lines
+	_signs.visible_instance_count = used
 	for n in range(named, _names.size()):
 		_names[n].visible = false

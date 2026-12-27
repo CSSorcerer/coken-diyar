@@ -1,5 +1,6 @@
 {
  "id": "MUS_001",
- "ad": "sakin",
- "dosya": "assets/audio/MUS_001.ogg"
+ "ad": "sakin: mezarlık ağıdı",
+ "dosya": "assets/audio/MUS_001.ogg",
+ "dongu": true
 }

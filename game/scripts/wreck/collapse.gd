@@ -6,6 +6,7 @@ const FALL := 1.98 ## Üst parça yere değene kadar bu kadar döner (radyan).
 const STUMP := 1.3 ## Sütun bu yükseklikten kopar.
 
 static func run(w: Node3D, prop: Dictionary, kind: String, way: Vector3) -> void:
+	w.heard.emit("kirilir_" + kind, prop["at"])
 	match kind:
 		"sutun":
 			_column(w, prop, clear_way(w, prop["at"], way, float(w.cfg["sutun"]["boy"])))
@@ -55,7 +56,6 @@ static func _burst(w: Node3D, at: Vector3, way: Vector3, count: int, power: floa
 	w.puffs.dust(at * Vector3(1, 0, 1), 3, 1.3 * scale_by, Vector3.ZERO, 0.4)
 	w.trace("toz_yigini", at * Vector3(1, 0, 1) + way * 0.7, w.rng.randf() * TAU, scale_by)
 	w.shake.emit(0.16 * scale_by)
-	w.sound.emit("SFX_010", w.rng.randf_range(0.5, 0.75))
 
 ## Kalıntının düşeceği yan karo; doluysa boş komşu.
 static func beside(w: Node3D, at: Vector3, way: Vector3, far: float) -> Vector3:
@@ -115,7 +115,7 @@ static func _slam(w: Node3D, at: Vector3, way: Vector3, from: float, to: float) 
 		w.crack(middle)
 		w.tile_crack(middle)
 	w.shake.emit(0.5)
-	w.sound.emit("SFX_005", w.rng.randf_range(0.75, 0.95))
+	w.heard.emit("govde_yere", middle)
 
 static func _brace(w: Node3D, at: Vector3, high: float, way: Vector3, wait: float) -> void:
 	w.crack(at + way * 0.8)
@@ -123,7 +123,6 @@ static func _brace(w: Node3D, at: Vector3, high: float, way: Vector3, wait: floa
 	w.puffs.dust(at + Vector3(0, high, 0), 4, 1.0, Vector3.ZERO, 0.55)
 	w.puffs.dust(at, 3, 1.1, Vector3.ZERO, 0.4)
 	w.leak(at + Vector3(0, high + 0.3, 0), wait)
-	w.sound.emit("SFX_004", w.rng.randf_range(0.6, 0.75))
 
 static func _column(w: Node3D, prop: Dictionary, way: Vector3) -> void:
 	var layers: Node3D = w.room.painted.layers
@@ -176,7 +175,6 @@ static func _tree(w: Node3D, prop: Dictionary, way: Vector3) -> void:
 ## Fener devrilir: alev savrulur, yerde birkaç kez parlar, söner; yağın düştüğü yer yanar.
 static func _lantern(w: Node3D, prop: Dictionary, way: Vector3) -> void:
 	w.breakables.douse(prop, 2.6)
-	w.sound.emit("SFX_009", w.rng.randf_range(0.5, 0.65))
 	w.topple.tip(prop["parca"], prop["at"], way, 1.5, 0.12, func() -> void:
 		var layers: Node3D = w.room.painted.layers
 		var fall: Vector3 = prop["at"] + way * 1.9
@@ -191,4 +189,4 @@ static func _lantern(w: Node3D, prop: Dictionary, way: Vector3) -> void:
 		w.puffs.embers(fall + Vector3(0, 0.3, 0), 12, 2.6)
 		w.debris.scatter(fall + Vector3(0, 0.2, 0), 4, 2.4, way, 0.6)
 		w.shake.emit(0.1)
-		w.sound.emit("SFX_009", w.rng.randf_range(0.75, 0.9)), 9.0)
+		w.heard.emit("fener_kirilir", fall), 9.0)

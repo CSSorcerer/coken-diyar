@@ -1,5 +1,7 @@
 {
  "id": "SFX_007",
  "ad": "toplama",
- "dosya": "assets/audio/SFX_007.ogg"
+ "dosya": "assets/audio/SFX_007.ogg",
+ "cesit": 3,
+ "db": -5.0
 }

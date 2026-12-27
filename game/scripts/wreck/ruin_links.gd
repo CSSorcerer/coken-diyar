@@ -149,7 +149,7 @@ func _topple_far(prop: Dictionary, center: Vector3) -> void:
 	w.puffs.dust(at + Vector3(0, 0.6, 0), 4, 1.3, Vector3.ZERO, 0.5)
 	w.debris.scatter(at + Vector3(0, 0.8, 0), 6, 3.0, way, 1.4)
 	w.shake.emit(0.22)
-	w.sound.emit("SFX_005", w.rng.randf_range(0.5, 0.7))
+	w.heard.emit("uzak_devrilir", at)
 	w.topple.tip(prop["parca"], at + way * 0.5, way, 2.3, 0.25, func() -> void:
 		w.room.painted.layers.remove(prop["parca"])
 		w.debris.scatter(at + way * 2.0 + Vector3(0, -0.8, 0), 8, 3.0, way, 2.0)
@@ -165,7 +165,7 @@ func _ram(at: Vector3, way: Vector3) -> void:
 	w.debris.scatter(at + way * 0.6 + Vector3(0, 0.8, 0), 6, 3.4, -way)
 	w.puffs.dust(at + way * 0.5, 4, 1.0, -way * 0.4, 0.5)
 	w.shake.emit(0.14)
-	w.sound.emit("SFX_005", w.rng.randf_range(1.2, 1.5))
+	w.heard.emit("dokuntu", hit)
 
 ## Koşan kahraman yatan taşa çarpar; hücum eden Toslayan ve Bekçi küçük süsü ezip geçer.
 func _feet(delta: float) -> void:
@@ -241,6 +241,7 @@ func _settle() -> void:
 	var spot: Vector3 = w.player.position + Vector3(w.rng.randf_range(-8, 8), 0, w.rng.randf_range(-7, 3))
 	if not w.standing(spot):
 		return
+	w.heard.emit("kum_sizar", spot)
 	for prop: Dictionary in w.breakables.near(spot, 5.0):
 		if w.breakables.kind_of(prop) in ["sutun", "melek", "duvar", "agac"]:
 			w.debris.launch(prop["at"] + Vector3(0.5, 1.5, 0.5), Vector3(0.6, 0, 0.6), 0.6)

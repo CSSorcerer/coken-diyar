@@ -70,6 +70,7 @@ func hit(prop: Dictionary, force: float, way: Vector3, light := false) -> void:
 		return
 	# Dayandı: yonga, toz ve kalıcı eğilme. Bir sonraki darbede yıkılacağı görünür.
 	w.chips(face, 5 if big else 3, -way)
+	w.heard.emit("yonga", prop["at"])
 	var worn: float = 1.0 - prop["can"] / float(w.cfg["can"][kind])
 	if big:
 		w.puffs.dust(face, 2, 0.7, -way, 0.35)
@@ -88,6 +89,7 @@ func startle(prop: Dictionary, way: Vector3) -> void:
 		"fener":
 			w.topple.sway(prop["parca"], prop["at"], way, 0.06, 1.7)
 			_flame(prop, 1.7, false)
+			w.heard.emit("fener_sallanir", prop["at"])
 		"mumlar":
 			if w.rng.randf() < 0.5:
 				snuff(prop)
@@ -99,6 +101,7 @@ func snuff(prop: Dictionary) -> void:
 	if prop.has("sonuk"):
 		return
 	prop["sonuk"] = true
+	w.heard.emit("mum_soner", prop["at"])
 	w.puffs.smoke(_tip(prop))
 	w.room.painted.layers.remove(prop["hale"])
 
@@ -146,6 +149,7 @@ func tick(delta: float) -> void:
 
 func _die(prop: Dictionary) -> void:
 	prop["sonuk"] = true
+	w.heard.emit("alev_soner", prop["at"])
 	w.room.painted.layers.remove(prop["hale"])
 	w.puffs.smoke(prop["lamba"]["yer"] if prop.has("lamba") else _tip(prop), 0.55)
 	if prop.has("lamba"):
@@ -160,4 +164,4 @@ func bolt(shot: Dictionary) -> void:
 		if gap(prop, shot["pos"]) < 0.3 and not is_same(shot.get("carpti"), prop):
 			shot["carpti"] = prop
 			hit(prop, w.cfg["guc"]["mermi"], (shot["vel"] as Vector3).normalized(), true)
-			w.sound.emit("SFX_001", w.rng.randf_range(0.6, 0.8))
+			w.heard.emit("isik_tahtaya" if kind_of(prop) == "agac" else "isik_tasa", shot["pos"])

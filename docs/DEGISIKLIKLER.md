@@ -34,3 +34,4 @@
 - 0.11.0: Kurye, üç canavar ve Mezar Bekçisi yeni boyanmış modelleri ve iskelet animasyonlarıyla bütün bölgelerde. Ölen canavar yerinde yıkılıp yerde kalır.
 - 0.12.0: Eski görüntü tamamen kalktı. Kasaba, iki mezarlık, yeraltı mezarı ve arena boyanmış; köylüler iskeletli, eşya, sandık, geçit taşı ve tuzaklar yeni. Oyun her aygıtta İngilizce açılır (kayıtlar korunur). GDD 15'e aşırı detay kuralı.
 - 0.13.0: T-F05 yıkım sistemi: sütunlar, mezarlar, duvarlar, fenerler kırılır, tavan taşı düşer, iz kalır. T-F17 hızlı açılış: web indirmesi 113 → 24,5 MB, yeni yükleme sayfası, ikinci girişte önbellek, açılış sahnesi.
+- 0.14.0: T-F06 olay katmanları (adım, vuruş, ölüm, yetenek, ganimet, yaşayan dünya), T-F07 arayüz çizimleri (canlı menü, küreler, simgeler; kasaba 145 → 112 çizim), T-F08 gerçek sesler ve müzik (120 ses, 12 müzik). Web sınırı 20 → 24 MB.

@@ -1,5 +1,6 @@
 {
  "id": "MUS_002",
- "ad": "savaş",
- "dosya": "assets/audio/MUS_002.ogg"
+ "ad": "savaş katmanı",
+ "dosya": "assets/audio/MUS_002.ogg",
+ "dongu": true
 }

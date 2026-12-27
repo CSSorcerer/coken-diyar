@@ -4,6 +4,7 @@ extends Node3D
 const Health := preload("res://game/scripts/player/health.gd")
 
 var health := Health.new()
+var stats: RefCounted ## Seviye kartlarının artışları.
 var ground: Object ## is_walkable / is_solid / nearest_safe veren zemin.
 var fall_ratio := 0.0
 var fall_invuln := 0.0
@@ -54,7 +55,8 @@ func step(delta: float, input: Vector2, dash: bool) -> void:
 		move = _dash_direction * (dash_distance / dash_time) * t
 		_dash_left -= t
 		walk_time = delta - t
-	move += input.limit_length(1.0) * speed * walk_time
+	var current_speed: float = stats.value("hiz", speed) if stats else speed
+	move += input.limit_length(1.0) * current_speed * walk_time
 
 	# Eksenler ayrı denenir: sütuna sürtünürken kayılabilsin.
 	_try_move(Vector3(move.x, 0, 0))

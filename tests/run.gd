@@ -260,3 +260,55 @@ func test_asa_dusmani_oldurur() -> void:
 	s.spawn("ENM_001", Vector3(-20, 0, 0), 0.0)
 	a.tick(1.0, Vector3.ZERO)
 	check(a.shots.is_empty(), "menzil dışına ateş edildi")
+
+func _progress() -> RefCounted:
+	var db := _db()
+	var p: RefCounted = load("res://game/scripts/core/progress.gd").new()
+	for id: String in db.registry:
+		if id.begins_with("UPG_") and db.has_id(id):
+			p.upgrades[id] = db.get_data(id)
+	p.arsenal = _arsenal(_swarm())
+	p.health = load("res://game/scripts/player/health.gd").new()
+	p.health.setup(100.0)
+	db.free()
+	return p
+
+func test_seviye_atlama() -> void:
+	var p := _progress()
+	p.gain(9.0)
+	check(p.level == 1 and p.pending == 0, "erken seviye")
+	p.gain(16.0)
+	check(p.level == 3 and p.pending == 2, "seviye %d, bekleyen %d" % [p.level, p.pending])
+
+func test_kart_gucu_degistirir() -> void:
+	var p := _progress()
+	p.choose("UPG_001")
+	check(is_equal_approx(p.arsenal.stats.value("hasar", 10.0), 11.5), "hasar kartı")
+	p.choose("UPG_003")
+	check(is_equal_approx(p.health.max_hp, 115.0) and is_equal_approx(p.health.hp, 115.0), "can kartı: %f" % p.health.max_hp)
+	p.choose("UPG_009")
+	check(p.arsenal.levels["WPN_001"] == 2, "silah kartı")
+
+func test_kart_secenekleri() -> void:
+	var p := _progress()
+	for n in 50:
+		var o: Array[String] = p.options()
+		check(o.size() == 3 and o[0] != o[1] and o[1] != o[2] and o[0] != o[2], "3 farklı kart: %s" % str(o))
+		check(not o.has("UPG_007") and not o.has("UPG_008"), "yazılmamış silah sunuldu")
+	for id: String in p.upgrades:
+		p.taken[id] = 99
+	check(p.options() == ["heal"], "kart kalmayınca iyileşme gelmeli")
+
+func test_tas_cekilir() -> void:
+	var g: Node3D = load("res://game/scripts/enemies/gems.gd").new()
+	g.player = Node3D.new()
+	g.stats = load("res://game/scripts/player/stats.gd").new()
+	var got := [0.0]
+	g.collected.connect(func(a: float) -> void: got[0] += a)
+	g.drop(Vector3(1.5, 0, 0), 2.0)
+	g.drop(Vector3(6, 0, 0), 5.0)
+	for i in 60:
+		g.update(1.0 / 60.0)
+	check(got[0] == 2.0 and g.gems.size() == 1, "toplanan: %f" % got[0])
+	g.player.free()
+	g.free()

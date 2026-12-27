@@ -2,6 +2,8 @@ extends Node3D
 ## Deneme sahnesi: 3x3 odalık harita, oyuncu, takip kamerası, dokunmatik.
 
 const InputSetup := preload("res://game/scripts/core/input_setup.gd")
+const Loot := preload("res://game/scripts/items/loot.gd")
+const Inventory := preload("res://game/scripts/items/inventory.gd")
 const Hero := preload("res://game/scripts/core/hero.gd")
 const Feedback := preload("res://game/scripts/fx/feedback.gd")
 const MapBuilder := preload("res://game/scripts/map/map_builder.gd")
@@ -17,6 +19,9 @@ const MapBuilder := preload("res://game/scripts/map/map_builder.gd")
 
 var hero := Hero.new()
 var map_seed := 0
+var loot := Loot.new()
+var inventory := Inventory.new()
+@onready var ground_loot: Node3D = $Ganimet
 
 func _ready() -> void:
 	InputSetup.ensure()
@@ -48,6 +53,7 @@ func _ready() -> void:
 			weapons[id] = Db.get_data(id)
 	arsenal_view.setup(weapons, swarm_view.swarm, player, Db.get_data("CHR_001")["silah"])
 	_setup_hero(denge)
+	_setup_loot(denge)
 	numbers.camera = camera
 	Feedback.connect_all(self)
 	$Ui/Hud.player = player
@@ -67,4 +73,32 @@ func _setup_hero(denge: Dictionary) -> void:
 		hero.gain(data["tecrube"]))
 	$Ui/Karakter.hero = hero
 	$Ui/Karakter.weapon_damage = func() -> float:
-		return arsenal.stats.value("hasar", arsenal.weapon(Db.get_data("CHR_001")["silah"])["hasar"])
+		return arsenal.damage(arsenal.weapon(Db.get_data("CHR_001")["silah"]))
+
+func _setup_loot(denge: Dictionary) -> void:
+	for id: String in Db.registry:
+		if id.begins_with("ITM_") and Db.has_id(id):
+			loot.items[id] = Db.get_data(id)
+		elif id.begins_with("AFX_") and Db.has_id(id):
+			loot.affixes[id] = Db.get_data(id)
+	loot.rules = denge["ganimet"]
+	loot.rng.randomize()
+	inventory.items = loot.items
+	inventory.affixes = loot.affixes
+	inventory.scrolls = loot.rules["baslangic_tomari"]
+	ground_loot.player = player
+	ground_loot.camera = camera
+	ground_loot.inventory = inventory
+	ground_loot.radius = Db.get_data("CHR_001")["toplama_yaricap"]
+	# Kuşanılan değişince güç yeniden hesaplanır.
+	inventory.changed.connect(func() -> void:
+		player.stats.gear = inventory.totals()
+		ground_loot.radius = player.stats.value("toplama", Db.get_data("CHR_001")["toplama_yaricap"])
+		hero.refresh())
+	swarm_view.swarm.removed.connect(func(at: Vector3, data: Dictionary, fell: bool) -> void:
+		var where: Vector3 = room.nearest_safe(at) if fell else at
+		for entry in loot.drops(data, player.stats.total("sans")):
+			ground_loot.drop(entry, where))
+	$Ui/Envanter.inventory = inventory
+	$Ui/Envanter.on_drop = func(item: Dictionary) -> void:
+		ground_loot.drop({"tur": "esya", "esya": item}, player.position)

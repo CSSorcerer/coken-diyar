@@ -1,0 +1,13 @@
+{
+ "id": "ITM_009",
+ "ad": "Fener Asası",
+ "yuva": "silah",
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 3
+ },
+ "boyut": [
+  1,
+  3
+ ]
+}

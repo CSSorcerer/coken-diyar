@@ -35,7 +35,7 @@ for f in R.glob("*/*.json"):
         if PAT.fullmatch(s) and s not in reg: err.append(f"{f.name}: bilinmeyen başvuru {s}")
 for i,e in reg.items():
     if e.get("status")=="active" and i not in files: err.append(f"{i}: active ama veri dosyası yok")
-STAT={"hasar","hiz","can","bekleme","toplama","alan","sans","yansitma"}
+STAT={"hasar","hiz","can","bekleme","toplama","alan","sans","yansitma","savunma","silah_hasari","mana"}
 for i,f in files.items():
     d=load(f); st=[d.get("stat"),(d.get("temel") or {}).get("stat")]
     for x in st:

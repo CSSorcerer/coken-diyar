@@ -12,3 +12,4 @@
 - 0.0.10: Dalgalar yerine canavar öbekleri ve şampiyonlar (WAV_001 kullanımdan kalktı).
 - 0.0.11: Seviye, 4 nitelik, karakter ekranı; 3 kart ekranı ve tecrübe taşları kalktı (UPG_* kullanımdan kalktı).
 - 0.0.12: 3x3 odalık büyük harita (döndürme, aynalama, tohum), 24 canavar öbeği.
+- 0.0.13: Ganimet (altın, tomar, eşya), çanta ızgarası, kuşanma, tanımlama. ITM_009..013 eklendi.

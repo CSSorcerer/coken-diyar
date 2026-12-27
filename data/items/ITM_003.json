@@ -1,9 +1,13 @@
 {
  "id": "ITM_003",
  "ad": "Yağmurluk",
- "yuva": "giysi",
+ "yuva": "zirh",
  "temel": {
   "stat": "can",
   "artis": 0.15
- }
+ },
+ "boyut": [
+  2,
+  3
+ ]
 }

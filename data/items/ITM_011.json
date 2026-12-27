@@ -1,0 +1,13 @@
+{
+ "id": "ITM_011",
+ "ad": "Kurye Kasketi",
+ "yuva": "baslik",
+ "temel": {
+  "stat": "savunma",
+  "artis": 2
+ },
+ "boyut": [
+  2,
+  2
+ ]
+}

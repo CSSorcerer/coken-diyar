@@ -1,0 +1,13 @@
+{
+ "id": "ITM_010",
+ "ad": "Teslimat Kalkanı",
+ "yuva": "yan_el",
+ "temel": {
+  "stat": "savunma",
+  "artis": 3
+ },
+ "boyut": [
+  2,
+  2
+ ]
+}

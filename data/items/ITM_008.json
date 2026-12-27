@@ -1,9 +1,13 @@
 {
  "id": "ITM_008",
  "ad": "Eski Pul",
- "yuva": "ugur",
+ "yuva": "muska",
  "temel": {
   "stat": "toplama",
   "artis": 0.25
- }
+ },
+ "boyut": [
+  1,
+  1
+ ]
 }

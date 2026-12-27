@@ -1,0 +1,13 @@
+{
+ "id": "ITM_013",
+ "ad": "Çanta Kayışı",
+ "yuva": "kemer",
+ "temel": {
+  "stat": "mana",
+  "artis": 0.1
+ },
+ "boyut": [
+  2,
+  1
+ ]
+}

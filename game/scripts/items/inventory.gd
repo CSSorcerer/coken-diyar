@@ -1,0 +1,98 @@
+extends RefCounted
+## Çanta (ızgara), kuşanılanlar, altın ve tanıma tomarı.
+
+signal changed
+
+const WIDTH := 10
+const HEIGHT := 4
+const SLOTS := ["silah", "yan_el", "baslik", "zirh", "eldiven", "kemer", "ayakkabi", "yuzuk1", "yuzuk2", "muska"]
+
+var items := {} ## ITM kimliği -> veri.
+var affixes := {}
+var bag: Array[Dictionary] = [] ## {"esya": örnek, "x": int, "y": int}
+var equipped := {} ## yuva -> örnek
+var gold := 0
+var scrolls := 0
+
+func size_of(item: Dictionary) -> Vector2i:
+	var s: Array = items[item["item"]]["boyut"]
+	return Vector2i(int(s[0]), int(s[1]))
+
+func _fits(at: Vector2i, size: Vector2i) -> bool:
+	if at.x + size.x > WIDTH or at.y + size.y > HEIGHT:
+		return false
+	var rect := Rect2i(at, size)
+	for entry in bag:
+		if rect.intersects(Rect2i(Vector2i(entry["x"], entry["y"]), size_of(entry["esya"]))):
+			return false
+	return true
+
+## İlk uyan yere koyar.
+func add(item: Dictionary) -> bool:
+	var size := size_of(item)
+	for y in HEIGHT:
+		for x in WIDTH:
+			if _fits(Vector2i(x, y), size):
+				bag.append({"esya": item, "x": x, "y": y})
+				changed.emit()
+				return true
+	return false
+
+func take(index: int) -> Dictionary:
+	var item: Dictionary = bag.pop_at(index)["esya"]
+	changed.emit()
+	return item
+
+func identify(item: Dictionary) -> bool:
+	if item["tanimli"] or scrolls <= 0:
+		return false
+	scrolls -= 1
+	item["tanimli"] = true
+	changed.emit()
+	return true
+
+func slot_for(item: Dictionary) -> String:
+	var slot: String = items[item["item"]]["yuva"]
+	if slot == "yuzuk":
+		return "yuzuk2" if equipped.has("yuzuk1") and not equipped.has("yuzuk2") else "yuzuk1"
+	return slot
+
+## Çantadakini kuşanır; yuvadaki eşya çantaya döner. Sığmazsa hiçbir şey değişmez.
+func equip(index: int) -> bool:
+	var entry: Dictionary = bag[index]
+	var item: Dictionary = entry["esya"]
+	if not item["tanimli"]:
+		return false
+	var slot := slot_for(item)
+	var old: Dictionary = equipped.get(slot, {})
+	bag.remove_at(index)
+	if not old.is_empty() and not add(old):
+		bag.insert(index, entry)
+		return false
+	equipped[slot] = item
+	changed.emit()
+	return true
+
+func unequip(slot: String) -> bool:
+	if not equipped.has(slot) or not add(equipped[slot]):
+		return false
+	equipped.erase(slot)
+	changed.emit()
+	return true
+
+## Bir eşyanın verdiği artışlar: stat -> toplam.
+func stats_of(item: Dictionary) -> Dictionary:
+	var base: Dictionary = items[item["item"]]["temel"]
+	var out := {base["stat"]: float(base["artis"])}
+	for rolled: Array in item["ekler"]:
+		var stat: String = affixes[rolled[0]]["stat"]
+		out[stat] = float(out.get(stat, 0.0)) + float(rolled[1])
+	return out
+
+func totals() -> Dictionary:
+	var out := {}
+	for item: Dictionary in equipped.values():
+		var one := stats_of(item)
+		for stat: String in one:
+			out[stat] = float(out.get(stat, 0.0)) + one[stat]
+	return out

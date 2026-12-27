@@ -5,5 +5,9 @@
  "temel": {
   "stat": "bekleme",
   "artis": -0.06
- }
+ },
+ "boyut": [
+  2,
+  2
+ ]
 }

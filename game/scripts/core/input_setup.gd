@@ -14,6 +14,8 @@ static func ensure() -> void:
 		attack.append(click)
 	_action("attack", attack)
 	_action("character", [_key(KEY_C), _button(JOY_BUTTON_BACK)])
+	_action("inventory", [_key(KEY_I)])
+	_action("interact", [_key(KEY_F), _button(JOY_BUTTON_Y)])
 	_action("dash", [_key(KEY_SPACE), _button(JOY_BUTTON_A)])
 
 static func _action(name: String, events: Array) -> void:

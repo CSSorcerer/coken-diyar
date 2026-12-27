@@ -1,14 +1,15 @@
 extends Node3D
-## Yerdeki ganimet: altın ve tomar yaklaşınca alınır; eşyaya dokunulur (ya da F).
+## Yerdeki ganimet: altın ve tomar yaklaşınca alınır; eşyaya dokunulur (ya da F). Düşüşü, ışığı ve çantaya akışı fx/loot_fx.gd çizer.
 
 signal picked(kind: String)
 signal full
 signal precious ## Benzersiz ya da set eşya düştü.
+signal taken(drop: Dictionary) ## Alındı (silinmeden hemen önce).
 
-const Models := preload("res://game/scripts/map/models.gd")
 const ItemText := preload("res://game/scripts/items/item_text.gd")
-const Glow := preload("res://game/scripts/fx/glow.gd")
 const PARTS := {"altin": "altin", "donus": "tomar_donus", "tomar": "tomar", "esya": "cikin"} ## MDL_035 parçaları.
+const GLINT := {"altin": Color("ffd36b"), "tomar": Color("ffe2a8"), "donus": Color("7ab8ff"), "can": Color("ff5a4a"), "mana": Color("5a8cff")}
+const RANKS := ["siradan", "buyulu", "nadir", "set", "benzersiz"]
 const REACH := 4.0 ## Dokunarak alma mesafesi.
 const TAP_PIXELS := 70.0
 
@@ -18,55 +19,54 @@ var inventory: RefCounted
 var radius := 2.0
 var drops: Array[Dictionary] = []
 
+## `at`: çıktığı yer (ölen canavar, açılan sandık); birkaç karış ötesine düşer.
 func drop(entry: Dictionary, at: Vector3) -> void:
-	var spread := Vector3(randf_range(-0.6, 0.6), 0, randf_range(-0.6, 0.6))
 	var node := Node3D.new()
-	node.position = at + spread
+	node.position = _free_spot(at)
 	add_child(node)
 	var part: String = PARTS.get(entry["tur"], "iksir")
-	match entry["tur"]:
-		"iksir":
-			if entry["cins"] == "mana":
-				part = "iksir_mana"
-		"esya":
-			var tint := ItemText.color(entry["esya"])
-			# Çıkının altına nadirlik rengi vurur.
-			node.add_child(Glow.disc(Color(tint, 0.30 if entry["esya"]["nadirlik"] == "siradan" else 0.75), 1.9))
-			var label := Label3D.new()
-			label.text = ItemText.title(entry["esya"])
-			label.modulate = tint
-			label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-			label.no_depth_test = true
-			label.font_size = 56
-			label.outline_size = 16
-			label.pixel_size = 0.006
-			label.position.y = 0.95
-			node.add_child(label)
-			if entry["esya"]["nadirlik"] in ["benzersiz", "set"]:
-				node.add_child(_beam(tint))
-				precious.emit()
-	var piece := Models.build("MDL_035", [part])
-	piece.scale = Vector3.ONE * 1.4 # Telefonda seçilsin.
-	piece.rotation.y = randf() * TAU
-	node.add_child(piece)
-	drops.append({"veri": entry, "node": node})
+	if entry["tur"] == "iksir" and entry["cins"] == "mana":
+		part = "iksir_mana"
+	# "sinif": nadirlik sırası; eşya değilse -1. "yas" ve "yon" görüntü içindir.
+	var record := {"veri": entry, "node": node, "parca": part, "cikis": at + Vector3(0, 0.5, 0), "yas": 0.0, "yon": randf() * TAU, "sinif": -1, "renk": GLINT.get(entry.get("cins", entry["tur"]), Color.WHITE)}
+	if entry["tur"] == "esya":
+		record["renk"] = ItemText.color(entry["esya"])
+		record["sinif"] = maxi(RANKS.find(entry["esya"]["nadirlik"]), 0)
+		record["etiket"] = _label(entry["esya"], record["renk"])
+		node.add_child(record["etiket"])
+		if record["sinif"] >= 3:
+			precious.emit()
+	drops.append(record)
 
-## Uzaktan görünen ışık sütunu.
-func _beam(tint: Color) -> MeshInstance3D:
-	var mesh := CylinderMesh.new()
-	mesh.top_radius = 0.05
-	mesh.bottom_radius = 0.2
-	mesh.height = 6.0
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	mat.albedo_color = Color(tint, 0.55)
-	mesh.material = mat
-	var node := MeshInstance3D.new()
-	node.mesh = mesh
-	node.position.y = 3.0
-	return node
+## Birkaç yer dener, en boşunu seçer: yığılan ganimetin adları üst üste binmesin.
+func _free_spot(at: Vector3) -> Vector3:
+	var best := at
+	var best_gap := -1.0
+	for n in 8:
+		var spot := at + Vector3(randf_range(-0.6, 0.6), 0, randf_range(-0.6, 0.6)) * (1.0 + n * 0.12)
+		var gap := 1.1
+		for other in drops:
+			gap = minf(gap, (other["node"].position as Vector3).distance_to(spot))
+		if gap > best_gap:
+			best = spot
+			best_gap = gap
+		if gap >= 1.1:
+			break
+	return best
+
+## Adı, yere değince görünür.
+func _label(item: Dictionary, tint: Color) -> Label3D:
+	var label := Label3D.new()
+	label.text = ItemText.title(item)
+	label.modulate = tint
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.no_depth_test = true
+	label.font_size = 56
+	label.outline_size = 16
+	label.pixel_size = 0.006
+	label.position.y = 0.95
+	label.visible = false
+	return label
 
 func _process(_delta: float) -> void:
 	if player == null:
@@ -90,6 +90,7 @@ func collect_near() -> void:
 				inventory.portals += 1
 			else:
 				inventory.scrolls += 1
+			taken.emit(drops[i])
 			_remove(i)
 			picked.emit(kind)
 		i -= 1
@@ -98,6 +99,7 @@ func pick(i: int) -> bool:
 	if not inventory.add(drops[i]["veri"]["esya"]):
 		full.emit()
 		return false
+	taken.emit(drops[i])
 	_remove(i)
 	picked.emit("esya")
 	return true

@@ -72,7 +72,7 @@ func _add_person(data: Dictionary) -> void:
 	people.append({"veri": data, "konum": node.position, "etiket": node.label, "dugum": node})
 
 func _field_nodes() -> Array:
-	return [main.room, main.swarm_view, main.arsenal_view, main.ground_loot, main.skill_view, main.bursts, main.numbers, _field_marker, main.exit_marker, main.traps]
+	return [main.room, main.swarm_view, main.arsenal_view, main.ground_loot, main.skill_view, main.numbers, _field_marker, main.exit_marker, main.traps]
 
 func _set_zone(town: bool) -> void:
 	inside = town

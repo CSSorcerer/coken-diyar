@@ -68,9 +68,9 @@ static func _row(bones: Skeleton3D, skin: Skin, a: Animation, time: float) -> Pa
 			out.append_array([m.basis.x[axis], m.basis.y[axis], m.basis.z[axis], m.origin[axis]])
 	return out
 
-## Kemik bilgisini UV2'ye taşır; malzemeleri poz okuyanlarla değiştirir.
+## Kemik bilgisini UV2'ye taşır, gözü ve gövdeyi tek yüzeyde toplar; malzeme pozu dokudan okur.
 static func _mesh(source: Mesh, texture: Texture2D, lean := false) -> ArrayMesh:
-	var mesh := ArrayMesh.new()
+	var lists: Array = []
 	for s in source.get_surface_count():
 		var arrays := source.surface_get_arrays(s)
 		var count := (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
@@ -98,8 +98,9 @@ static func _mesh(source: Mesh, texture: Texture2D, lean := false) -> ArrayMesh:
 		arrays[Mesh.ARRAY_TEX_UV2] = packed
 		arrays[Mesh.ARRAY_BONES] = null
 		arrays[Mesh.ARRAY_WEIGHTS] = null
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-		mesh.surface_set_material(s, _posed(source.surface_get_material(s), texture))
+		lists.append(arrays)
+	var mesh := Models.merged(source, lists)
+	mesh.surface_set_material(0, _posed(mesh.surface_get_material(0), texture))
 	mesh.custom_aabb = source.get_aabb().grow(1.0)
 	return mesh
 
@@ -121,12 +122,8 @@ static func _fewer(source: Mesh, s: int, full: PackedInt32Array) -> PackedInt32A
 
 static func _posed(mat: Material, texture: Texture2D) -> ShaderMaterial:
 	var out := ShaderMaterial.new()
-	if mat is ShaderMaterial:
-		out.shader = load("res://game/shaders/boya_poz.gdshader")
-		for key: String in ["renk", "kabartma", "kenar", "parlak"]:
-			out.set_shader_parameter(key, (mat as ShaderMaterial).get_shader_parameter(key))
-	else:
-		out.shader = load("res://game/shaders/isik_poz.gdshader")
-		out.set_shader_parameter("renk", Color(mat.resource_name.trim_prefix("isik_").left(6)))
+	out.shader = load("res://game/shaders/boya_poz.gdshader")
+	for key: String in ["renk", "kabartma", "kenar", "parlak"]:
+		out.set_shader_parameter(key, (mat as ShaderMaterial).get_shader_parameter(key))
 	out.set_shader_parameter("pozlar", texture)
 	return out

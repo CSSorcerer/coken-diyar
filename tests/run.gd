@@ -542,3 +542,10 @@ func test_gorev() -> void:
 	q2.defs = q.defs
 	q2.restore(JSON.parse_string(JSON.stringify(q.state)))
 	check(q2.status("QST_001") == "bitti" and q2.status("QST_003") == "yok", "kayıttan dönüş")
+
+func test_modeller_yuklenir() -> void:
+	var models: GDScript = load("res://game/scripts/map/models.gd")
+	for n in range(6, 12):
+		var mesh: Mesh = models.mesh("MDL_%03d" % n)
+		var mat: StandardMaterial3D = mesh.surface_get_material(0)
+		check(mesh.get_surface_count() >= 1 and mat.vertex_color_use_as_albedo, "köşe rengi yok: MDL_%03d" % n)

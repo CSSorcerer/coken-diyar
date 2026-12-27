@@ -2,6 +2,7 @@ extends Node3D
 ## Bölgenin tuzakları (GDD 07). Yalnız oyuncunun yakınındakiler çalışır; canavara da zarar verir.
 
 signal sprung ## Diken çıktı, alev parladı ya da çan vurdu.
+signal fired(at: Vector3, id: String, tile: int) ## Aynı an, yeriyle: çevre tepki verir (wreck/ruin.gd).
 
 const Models := preload("res://game/scripts/map/models.gd")
 const PARTS := {"TRP_001": ["plaka", "diken"], "TRP_002": ["catlak", "alev"], "TRP_003": ["can_direk", "can"]} ## MDL_036; ikincisi oynar.
@@ -66,7 +67,7 @@ func _tick(trap: Dictionary, delta: float) -> void:
 			elif trap["phase"] == "kuruldu" and trap["time"] <= 0.0:
 				trap["phase"] = "cikti"
 				trap["time"] = REST
-				sprung.emit()
+				_fire(trap, at)
 				_strike_tile(at, data["hasar"])
 			elif trap["phase"] == "cikti" and trap["time"] <= 0.0:
 				trap["phase"] = ""
@@ -75,7 +76,7 @@ func _tick(trap: Dictionary, delta: float) -> void:
 			trap["time"] = fmod(before + delta, float(data["aralik"]))
 			var quiet: float = float(data["aralik"]) - float(data["aktif"])
 			if before < quiet and trap["time"] >= quiet:
-				sprung.emit()
+				_fire(trap, at)
 			if trap["time"] >= quiet and trap["wait"] <= 0.0:
 				trap["wait"] = 0.5
 				_strike_tile(at, data["hasar"])
@@ -83,6 +84,10 @@ func _tick(trap: Dictionary, delta: float) -> void:
 			trap["time"] = fmod(trap["time"] + delta, float(data["periyot"]))
 			_swing(trap, data)
 	_show(trap, delta)
+
+func _fire(trap: Dictionary, at: Vector3) -> void:
+	sprung.emit()
+	fired.emit(at, trap["id"], trap["tile"])
 
 func _angle(trap: Dictionary) -> float:
 	return sin(TAU * trap["time"] / float(defs["TRP_003"]["periyot"])) * SWING
@@ -98,7 +103,7 @@ func _swing(trap: Dictionary, data: Dictionary) -> void:
 	if _flat(player.position, bell) < 0.85 and _can_hurt():
 		player.health.damage(float(data["hasar"]) * swarm.power, INVULN)
 		player.push = way * float(data["savurma"])
-		sprung.emit()
+		_fire(trap, bell)
 	if trap["wait"] > 0.0:
 		return
 	for i in range(swarm.count() - 1, -1, -1):

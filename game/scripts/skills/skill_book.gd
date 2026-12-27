@@ -2,6 +2,8 @@ extends RefCounted
 ## Öğrenilen yetenekler, yuvalar, bekleme ve kullanım (GDD 04).
 
 signal cast(behavior: String)
+signal landed(at: Vector3, radius: float, behavior: String) ## Yetenek yere vurdu: çevre kırılır.
+signal burned(at: Vector3) ## Fren İzi yeni bir yeri yaktı.
 
 var skills := {} ## SKL kimliği -> veri (yalnız `agac` alanı olanlar).
 var ranks := {}
@@ -89,6 +91,7 @@ func use(slot: int, from: Vector3, facing: Vector3) -> bool:
 	match s["davranis"]:
 		"patlama":
 			swarm.damage_area(from, stats.value("alan", s["yaricap"]), damage_of(id))
+			landed.emit(from, stats.value("alan", s["yaricap"]), "patlama")
 		"koli":
 			_throw(id, s, from, facing)
 		"iz":
@@ -112,6 +115,7 @@ func _throw(id: String, s: Dictionary, from: Vector3, facing: Vector3) -> void:
 		if not targets.is_empty():
 			at = targets[n % targets.size()]
 		swarm.damage_area(at, s["yaricap"], damage_of(id))
+		landed.emit(at, float(s["yaricap"]), "koli")
 		if room:
 			room.crack(at, s["yaricap"])
 
@@ -123,6 +127,7 @@ func tick(delta: float, at: Vector3) -> void:
 		_trail_left -= delta
 		if trail.is_empty() or (trail[-1]["pos"] as Vector3).distance_to(at) > 0.7:
 			trail.append({"pos": at, "left": float(s["iz_omru"])})
+			burned.emit(at)
 	var i := trail.size() - 1
 	while i >= 0:
 		trail[i]["left"] -= delta

@@ -69,7 +69,8 @@ func _process(delta: float) -> void:
 		var p: AudioStreamPlayer = _music[id]
 		p.volume_db = move_toward(p.volume_db, goal, delta * (90.0 if goal == 0.0 else 30.0))
 
-func play(id: String) -> void:
+## `pitch`: aynı ses her seferinde biraz farklı çıksın diye perde.
+func play(id: String, pitch := 1.0) -> void:
 	var now := Time.get_ticks_msec()
 	if now - int(_last.get(id, -GAP_MS)) < GAP_MS:
 		return
@@ -80,6 +81,7 @@ func play(id: String) -> void:
 	var p := _players[_next]
 	_next = (_next + 1) % _players.size()
 	p.stream = stream
+	p.pitch_scale = pitch
 	p.play()
 
 func stream_for(id: String) -> AudioStream:

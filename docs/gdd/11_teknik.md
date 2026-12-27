@@ -23,6 +23,15 @@ Kare bütçesi (Düşük kalite, en kalabalık an): çizim çağrısı ≤ 150 �
 - Ölçüm: `bash tools/olcum.sh <MAP_xxx|kasaba> <kalite 0-2> [resim.png]`. Boyanmış modeller: `tools/blender/sanat.py`, tek atlas; `--hizli` taslak pişirir.
 - Yakınlık için uzaysal ızgara (hücre 2 m). Çarpışma = daire mesafesi.
 
+## Web açılışı (telefon, yavaş bağlantı)
+Sınır: `index.pck` ≤ 20 MB (`tools/boyut.sh`, aşarsa derleme kırılır) + motor ~10 MB.
+- **İki doku ayarı, tek kaynak `tools/doku_ayar.py`.** Tür dosya adından anlaşılır: `_renk` boya, `_kabartma` kabartma. Depodaki `.import`lar bilgisayar ayarıdır (ekran kartı biçimi: 2048 dokuda boya 2,8 MB, kabartma 5,6 MB bellek). Web ayarı kayıplı WebP + yarı boy kabartma + gölge ağı olmayan modeldir; yalnız `tools/build.sh`in geçici kopyasında uygulanır.
+- **Yeni doku ekleyen:** resmi koy → `godot --headless --import` → `python3 tools/doku_ayar.py` → yeniden `--import`. `--denetle` Actions'ta çalışır, ayarı bozuk doku derlemeyi kırar.
+- WebP ekran kartında açılmış durur: web belleği bilgisayarın yaklaşık iki katıdır (0.12'de 117 MB'a karşı 53 MB). Web de 256 MB'ı aşmaz. Basis Universal denendi: 2048 boya 14 MB iniyordu, seçilmedi.
+- **Açılış sayfası** `tools/web/kabuk.html`; resmi `tools/kapak.gd` + `tools/web/kapak.py`, son hâli `tools/web/bitir.py` (boylar, özetler, sıkışık motor `index.wasm.bin`). Sınaması `node tools/web/dene.mjs build/web`.
+- **İkinci açılış:** dosyalar tarayıcı deposunda içerik özetiyle durur. Sayfa her yayında yeni özet taşır, eskisi silinir; motor değişmediyse yalnız oyun paketi iner. Godot'nun PWA/servis işçisi bilerek kapalı: bütün sekmeler kapanmadan eski sürümü göstermeyi sürdürebilir.
+- **İlk sahne** `boot.tscn`: doku, canavar pozları ve kasabayı karelere bölerek hazırlar, canavar gölgelendiricisini perde arkasında derletir. Yeni ağır hazırlık buraya adım olarak eklenir.
+
 ## Kayıt (`user://save.json`)
 - `save_version`, `game_version`, kahramanlar (sınıf, seviye, tecrübe, nitelik, yetenek, envanter, kuşanılan, altın, görevler, geçitler), sandık, ayarlar.
 - Kasabaya girişte, seviye atlayınca ve çıkışta kaydedilir. Geçici dosyaya yaz → eskisini `save.bak` yap → adını değiştir. Bozuksa yedeği aç.

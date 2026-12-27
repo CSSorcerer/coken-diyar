@@ -1,8 +1,23 @@
 extends Node
 ## Oyun olaylarını sese, sarsıntıya, yazıya ve patlamaya bağlar.
 
+const Ruin := preload("res://game/scripts/wreck/ruin.gd")
+
+## Yıkımı kurar: ses ve sarsıntı buradan geçer, kurallar wreck/ altındadır.
+static func _ruin(main: Node) -> void:
+	var ruin := Ruin.new()
+	main.traps.add_child(ruin)
+	ruin.setup(Db.read_json("res://data/denge.json")["yikim"], main.room, main.player, main.swarm_view.swarm)
+	ruin.links.connect_all(main.traps, main.skill_view.book)
+	ruin.fallers.busy = func(at: Vector3) -> bool:
+		return main.ground_loot.drops.any(func(d: Dictionary) -> bool: return d["node"].position.distance_to(at) < 1.6)
+	ruin.shake.connect(main.camera.shake)
+	ruin.sound.connect(Audio.play)
+	main.arsenal_view.arsenal.props = ruin.breakables
+
 static func connect_all(main: Node) -> void:
 	var swarm: RefCounted = main.swarm_view.swarm
+	_ruin(main)
 	swarm.struck.connect(func(at: Vector3, amount: float) -> void:
 		main.numbers.add(at, amount)
 		Audio.play("SFX_001"))

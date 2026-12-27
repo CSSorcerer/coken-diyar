@@ -3,9 +3,9 @@ extends RefCounted
 
 const Paint := preload("res://game/shaders/boya.gdshader")
 const KitPaint := preload("res://game/shaders/boya_takim.gdshader")
-const KITS := ["mezarlik", "zindan", "kasaba"] ## Yer ve süs takımları.
+const KITS := ["mezarlik", "zindan", "kasaba", "kirik_mezarlik", "kirik_zindan"] ## Yer ve süs takımları.
 const SETS := {"MDL_024": "mezarlik", "MDL_025": "kurye", "MDL_026": "tumsek", "MDL_027": "gozcu", "MDL_028": "toslayan", "MDL_029": "bekci",
-	"MDL_030": "zindan", "MDL_031": "kasaba", "MDL_032": "satici", "MDL_033": "sifaci", "MDL_034": "bilge", "MDL_035": "esya", "MDL_036": "tuzak"} ## Boyanmış modellerin atlası.
+	"MDL_030": "zindan", "MDL_031": "kasaba", "MDL_032": "satici", "MDL_033": "sifaci", "MDL_034": "bilge", "MDL_035": "esya", "MDL_036": "tuzak", "MDL_037": "kirik_mezarlik", "MDL_038": "kirik_zindan"} ## Boyanmış modellerin atlası.
 
 static var _kits := {} ## Takım -> {parça: ağ}.
 static var _spots := {} ## `takım:parça` -> takımdaki duruşu.
@@ -50,7 +50,7 @@ static func instance(id: String) -> Node3D:
 	for part: MeshInstance3D in scene.find_children("*", "MeshInstance3D", true, false):
 		for i in part.mesh.get_surface_count():
 			var mat := part.mesh.surface_get_material(i) as StandardMaterial3D
-			if mat and mat.resource_name == "boya":
+			if mat and mat.resource_name.begins_with("boya"):
 				part.mesh.surface_set_material(i, paint(SETS[id]))
 			elif mat and mat.resource_name.begins_with("isik_"):
 				mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED

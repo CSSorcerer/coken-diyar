@@ -3,11 +3,13 @@ extends RefCounted
 
 signal struck(pos: Vector3, amount: float)
 signal slammed(pos: Vector3, radius: float)
+signal rammed(pos: Vector3, way: Vector3) ## Hücum eden canavar sütuna ya da duvara çarptı.
 signal boss_stage(stage: int)
 signal removed(pos: Vector3, data: Dictionary, fell: bool)
 
 const Brain := preload("res://game/scripts/enemies/brain.gd")
 const BossBrain := preload("res://game/scripts/enemies/boss_brain.gd")
+const Packs := preload("res://game/scripts/enemies/packs.gd")
 const FIELDS := ["pos", "kind", "hp", "falling", "flash", "home", "pack", "awake", "champion", "phase", "timer", "aim", "traits", "title", "look"]
 const CELL := 2.0
 const RADIUS := 0.4
@@ -74,20 +76,9 @@ func spawn(id: String, at: Vector3, minutes: float, pack_id := -1, rank := 0) ->
 	flash.append(0.0)
 	return true
 
-## Bölgeye öbek öbek canavar yerleştirir (GDD 03).
+## Bölgeye öbek öbek canavar yerleştirir (packs.gd).
 func populate(cfg: Dictionary, types: Array, player_pos: Vector3) -> void:
-	for p in int(cfg["sayi"]):
-		var center: Vector3 = ground.spawn_point(rng, player_pos, cfg["en_az_uzaklik"])
-		var id: String = types[rng.randi_range(0, types.size() - 1)]
-		var rank := 1 if rng.randf() < float(cfg["sampiyon_sans"]) else 0
-		if p < int(cfg.get("benzersiz", 0)):
-			rank = 2
-		for n in rng.randi_range(int(cfg["boyut"][0]), int(cfg["boyut"][1])):
-			var at := center + Vector3(rng.randf_range(-1.6, 1.6), 0, rng.randf_range(-1.6, 1.6))
-			if not ground.is_walkable(at) or ground.is_blocked(at):
-				at = center
-			# Öbeğin ilki şampiyon ya da benzersiz olabilir.
-			spawn(id, at, 0.0, p, rank if n == 0 else 0)
+	Packs.populate(self, cfg, types, player_pos)
 
 ## Öbeğin tamamını uyandırır.
 func wake(pack_id: int) -> void:

@@ -5,7 +5,7 @@ const GLOBE := 52.0
 
 var player: Node3D
 var swarm: RefCounted
-var progress: RefCounted
+var hero: RefCounted
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -21,11 +21,11 @@ func _draw() -> void:
 	var y := size.y - 66.0
 	_globe(Vector2(size.x * 0.5 - 130, y), h.hp / h.max_hp, Color(0.78, 0.16, 0.2), ceili(h.hp))
 	_globe(Vector2(size.x * 0.5 + 130, y), h.mana / maxf(h.max_mana, 1.0), Color(0.22, 0.35, 0.85), floori(h.mana))
-	if progress:
+	if hero:
 		var bar := Rect2(size.x * 0.5 - 62, size.y - 30, 124, 10)
 		draw_rect(bar.grow(2), Color(0, 0, 0, 0.6))
-		draw_rect(Rect2(bar.position, Vector2(bar.size.x * progress.xp / progress.required(), bar.size.y)), Color(0.4, 0.85, 1.0))
-		draw_string(ThemeDB.fallback_font, bar.position + Vector2(0, -12), "%s %d" % [tr("UI_LEVEL"), progress.level], HORIZONTAL_ALIGNMENT_CENTER, bar.size.x, 18)
+		draw_rect(Rect2(bar.position, Vector2(bar.size.x * hero.xp / hero.required(), bar.size.y)), Color(0.4, 0.85, 1.0))
+		draw_string(ThemeDB.fallback_font, bar.position + Vector2(0, -12), "%s %d" % [tr("UI_LEVEL"), hero.level], HORIZONTAL_ALIGNMENT_CENTER, bar.size.x, 18)
 	if swarm:
 		var info := "%d FPS · %d" % [Engine.get_frames_per_second(), swarm.count()]
 		draw_string(ThemeDB.fallback_font, Vector2(size.x - 232, 46), info, HORIZONTAL_ALIGNMENT_RIGHT, 200, 20)

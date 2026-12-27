@@ -85,7 +85,7 @@ func _check_ground() -> void:
 	position = ground.nearest_safe(last_solid)
 	last_solid = position
 	# Dokunulmazlık sürerken tekrar düşmek can götürmez.
-	health.damage(health.max_hp * fall_ratio, fall_invuln)
+	health.damage(health.max_hp * fall_ratio, fall_invuln, true)
 
 func _try_move(offset: Vector3) -> void:
 	var next := position + offset

@@ -18,5 +18,4 @@ static func connect_all(main: Node) -> void:
 	main.room.fell.connect(func() -> void:
 		main.camera.shake(0.12)
 		Audio.play("SFX_005"))
-	main.gems.collected.connect(func(_amount: float) -> void: Audio.play("SFX_007"))
-	main.level_screen.opened.connect(Audio.play.bind("SFX_006"))
+	main.hero.leveled.connect(Audio.play.bind("SFX_006"))

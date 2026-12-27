@@ -19,7 +19,7 @@
   "malzeme": "layered glass"
  },
  "ozellik": {
-  "diren_hepsi": 0.03
+  "direnc_hepsi": 0.03
  },
  "gerekli_seviye": 12
 }

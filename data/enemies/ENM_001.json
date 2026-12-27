@@ -6,8 +6,28 @@
  "hasar": 8,
  "tecrube": 1,
  "model": "MDL_026",
- "diren": {
-  "zehir": 0.5,
+ "taktik": "kusat",
+ "direnc": {
+  "zehir": 0.4,
   "ates": -0.25
+ },
+ "olum": {
+  "tur": "devril",
+  "parca": 5,
+  "iz": "diken"
+ },
+ "ses": {
+  "uyan": [
+   "SFX_010",
+   0.6
+  ],
+  "kac": [
+   "SFX_010",
+   1.7
+  ],
+  "cagir": [
+   "SFX_004",
+   1.8
+  ]
  }
 }

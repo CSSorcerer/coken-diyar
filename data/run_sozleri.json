@@ -71,7 +71,7 @@
    "sabit": {
     "can": 0.15,
     "mana": 0.15,
-    "diren_hepsi": 0.08
+    "direnc_hepsi": 0.08
    },
    "etki": {
     "tur": "solgun_cevre",
@@ -111,7 +111,7 @@
     "baslik"
    ],
    "sabit": {
-    "diren_zehir": 0.25,
+    "direnc_zehir": 0.25,
     "yansitma": 0.6,
     "savunma": 8
    },
@@ -159,7 +159,7 @@
     "hiz": 0.12,
     "can": 0.2,
     "can_calma": 0.03,
-    "diren_hepsi": 0.12
+    "direnc_hepsi": 0.12
    },
    "etki": {
     "tur": "son_nefes",

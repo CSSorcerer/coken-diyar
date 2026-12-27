@@ -143,7 +143,7 @@ func load_map(id: String) -> void:
 		swarm.title[0] = tr(String(map["boss"]) + "_NAME")
 	ground_loot.clear()
 	arsenal_view.arsenal.shots.clear()
-	skill_view.book.trail.clear()
+	skill_view.book.clear()
 
 func _setup_hero(denge: Dictionary) -> void:
 	var arsenal: RefCounted = arsenal_view.arsenal

@@ -6,7 +6,7 @@ const BUTTON_RADIUS := 84.0
 const DASH_RADIUS := 56.0
 const DASH_OFFSET := Vector2(-190.0, 40.0)
 const SKILL_RADIUS := 52.0
-const SKILL_OFFSETS := [Vector2(-150.0, -96.0), Vector2(-4.0, -166.0)]
+const SKILL_OFFSETS := [Vector2(-150.0, -96.0), Vector2(-4.0, -166.0), Vector2(-122.0, -222.0), Vector2(-268.0, -64.0)]
 const BUTTON_MARGIN := Vector2(150.0, 140.0)
 const MOVES := ["move_left", "move_right", "move_up", "move_down"]
 
@@ -20,7 +20,7 @@ var _potion_fingers := [-1, -1]
 func potion_center(k: int) -> Vector2:
 	return Vector2(size.x * 0.5 + (-130.0 if k == 0 else 130.0), size.y - 170.0)
 var book: RefCounted
-var _skill_fingers := [-1, -1]
+var _skill_fingers := [-1, -1, -1, -1]
 var _last_touch := -100000
 var _stick_finger := -1
 var _dash_finger := -1
@@ -55,7 +55,7 @@ func _press(finger: int, pos: Vector2) -> void:
 			_potion_fingers[k] = finger
 			Input.action_press(POTIONS[k])
 			return
-	for slot in 2:
+	for slot: int in SKILL_OFFSETS.size():
 		if book and book.slots[slot] != "" and pos.distance_to(button_center() + SKILL_OFFSETS[slot]) <= SKILL_RADIUS * 1.1:
 			_skill_fingers[slot] = finger
 			Input.action_press("skill_%d" % (slot + 1))
@@ -101,7 +101,7 @@ func _release(finger: int) -> void:
 		if finger == _potion_fingers[k]:
 			_potion_fingers[k] = -1
 			Input.action_release(POTIONS[k])
-	for slot in 2:
+	for slot: int in SKILL_OFFSETS.size():
 		if finger == _skill_fingers[slot]:
 			_skill_fingers[slot] = -1
 			Input.action_release("skill_%d" % (slot + 1))
@@ -112,8 +112,8 @@ func _notification(what: int) -> void:
 		_release(_stick_finger)
 		_release(_dash_finger)
 		_release(_attack_finger)
-		_release(_skill_fingers[0])
-		_release(_skill_fingers[1])
+		for finger: int in _skill_fingers:
+			_release(finger)
 		_release(_potion_fingers[0])
 		_release(_potion_fingers[1])
 
@@ -138,16 +138,16 @@ func _draw() -> void:
 	for x: float in [-14.0, 10.0]:
 		var tip := c + Vector2(x + 14.0, 0)
 		draw_polyline([tip + Vector2(-17, -19), tip, tip + Vector2(-17, 19)], Color(1, 1, 1, 0.9), 7.0)
-	for slot in 2:
+	for slot: int in SKILL_OFFSETS.size():
 		if book == null or book.slots[slot] == "":
 			continue
 		var id: String = book.slots[slot]
 		var at: Vector2 = a + SKILL_OFFSETS[slot]
 		var left: float = book.cooldowns.get(id, 0.0)
-		var usable: bool = left <= 0.0 and book.vitals.mana >= float(book.skills[id]["mana"])
+		var usable: bool = left <= 0.0 and book.vitals.mana >= book.mana_of(id)
 		draw_circle(at, SKILL_RADIUS, Color(0.95, 0.5, 0.25, 0.65 if usable else 0.2))
 		if left > 0.0:
-			draw_arc(at, SKILL_RADIUS, -PI / 2, -PI / 2 + TAU * (1.0 - left / float(book.skills[id]["bekleme"])), 40, Color(1, 0.8, 0.5, 0.9), 6.0)
+			draw_arc(at, SKILL_RADIUS, -PI / 2, -PI / 2 + TAU * (1.0 - left / book.wait_of(id)), 40, Color(1, 0.8, 0.5, 0.9), 6.0)
 		var label := tr(id + "_NAME").get_slice(" ", 0)
 		draw_string(ThemeDB.fallback_font, at + Vector2(-SKILL_RADIUS, 7), label, HORIZONTAL_ALIGNMENT_CENTER, SKILL_RADIUS * 2, 20)
 	for k in 2:

@@ -1,0 +1,77 @@
+extends RefCounted
+## Canavarın aldığı ve verdiği hasar: tür, direnç, özellik, durum etkisi (GDD 03, 04). `s`: sürü, `i`: sıra.
+
+const Status := preload("res://game/scripts/skills/status.gd")
+const MOST := 0.75 ## Direncin üst sınırı.
+
+static func boss(s: RefCounted, i: int) -> String:
+	return "boss" if s.defs[s.kind[i]].has("evre_esikleri") else "canavar"
+
+## Bir hasar türüne direnç; eksi değer zaaftır.
+static func resist(s: RefCounted, i: int, type: String) -> float:
+	var out := float((s.defs[s.kind[i]].get("direnc", {}) as Dictionary).get(type, 0.0))
+	if s.champion[i] and s.traits[i].has("tas"):
+		out += 0.6 if type == "fiziksel" else 0.25
+	if type == "ates" and s.traits[i].has("atesli"): # Kendi ateşinden az yanar.
+		out = maxf(out, MOST)
+	return clampf(out, -1.0, MOST)
+
+## Vuruşun gerçekte götüreceği can.
+static func dealt(s: RefCounted, i: int, amount: float, type: String) -> float:
+	if s.traits[i].has("zirhli"):
+		amount *= 0.6
+	return amount * (1.0 - resist(s, i, type)) * Status.weakness(s.fx[i])
+
+static func afflict(s: RefCounted, i: int, kind: String, power: float, time: float) -> bool:
+	var guard := float((s.defs[s.kind[i]].get("etki_direnc", {}) as Dictionary).get(kind, 0.0))
+	if s.champion[i] == 2 and kind in ["sersem", "korku", "donma"]:
+		guard = maxf(guard, 0.5) # Benzersiz sürüklenmez.
+	var fresh: bool = not s.fx[i].has(kind)
+	if not Status.apply(s.fx[i], kind, power, time, boss(s, i), guard):
+		return false
+	if fresh:
+		s.did.emit("etki_" + kind, s.pos[i], {"id": s.kind[i]})
+	return true
+
+## Süreli hasarı işler; canavar ölürse false.
+static func tick(s: RefCounted, i: int, delta: float) -> bool:
+	var moving: bool = Status.pace(s.fx[i]) > 0.3
+	var hurt := Status.tick(s.fx[i], delta, moving)
+	for type: String in hurt:
+		var amount: float = hurt[type] * (1.0 - resist(s, i, type))
+		s.hp[i] -= amount
+		s.struck.emit(s.pos[i], amount)
+	if s.hp[i] <= 0.0:
+		s._remove(i, false)
+		return false
+	return true
+
+## Bu karedeki en ağır darbeyi hatırlar: türü ve bırakacağı etki buradan okunur.
+static func heavier(s: RefCounted, best: float, amount: float, how: Dictionary, who := {}) -> float:
+	if amount <= best:
+		return best
+	s.blow = {"tur": how.get("tur", "fiziksel"), "etki": how.get("etki", {}), "kim": who}
+	return amount
+
+## Değme hasarı.
+static func touch(s: RefCounted, i: int, best: float) -> float:
+	if s.mind[i].has("gizli") or Status.stopped(s.fx[i]):
+		return best
+	s.mind[i]["degdi"] = true
+	return heavier(s, best, s.damage_of(i), s.defs[s.kind[i]].get("vurus", {}), s.mind[i])
+
+## Darbe kahramana işler: hasar türüyle, etki torbasına, vampir geri beslenir.
+static func strike_hero(player: Node3D, s: RefCounted, amount: float, invuln: float) -> void:
+	var h: RefCounted = player.health
+	if amount <= 0.0 or player.is_dashing() or h.invulnerable > 0.0:
+		return
+	if player.guard.is_valid() and player.guard.call(amount, s.blow):
+		h.invulnerable = maxf(h.invulnerable, invuln)
+		return
+	h.damage(amount, invuln, false, s.blow.get("tur", "fiziksel"))
+	for kind: String in s.blow.get("etki", {}):
+		var e: Array = s.blow["etki"][kind]
+		player.afflict(kind, float(e[0]) * (s.power if Status.rules()[kind].has("tur") else 1.0), float(e[1]))
+	var who: Dictionary = s.blow.get("kim", {})
+	if who.has("vampir"):
+		who["sifa"] = float(who.get("sifa", 0.0)) + amount * float(who["vampir"])

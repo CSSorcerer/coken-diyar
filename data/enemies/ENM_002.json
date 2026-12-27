@@ -10,9 +10,30 @@
  "atis_bekleme": 2.4,
  "mermi_hizi": 6,
  "model_olcek": 0.8,
- "diren": {
-  "isik": -0.3,
-  "buz": 0.2
+ "mermi": {
+  "tur": "isik"
  },
- "oge": "isik"
+ "direnc": {
+  "isik": 0.3,
+  "zehir": 0.5,
+  "buz": -0.2
+ },
+ "etki_direnc": {
+  "kanama": 1.0
+ },
+ "olum": {
+  "tur": "bosal",
+  "parca": 3,
+  "iz": "bez"
+ },
+ "ses": {
+  "uyan": [
+   "SFX_004",
+   1.5
+  ],
+  "yaylim": [
+   "SFX_003",
+   0.6
+  ]
+ }
 }

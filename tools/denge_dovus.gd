@@ -1,0 +1,176 @@
+extends SceneTree
+## Gerçek sürü, silah darbesi (blows.gd) ve yetenek koduyla dövüş benzetimi (GDD 14):
+## `godot --headless --script tools/denge_dovus.gd -- [ağaç] [tekrar]`. Her basamakta her ağaç birkaç öbekle ve arenada boss'la dövüşür:
+## süre, kaybedilen can oranı, sıradan canavara gereken asa vuruşu. Eşya: ganimet_sim.py'nin bölge sonu ortalaması.
+## Oyuncu yerine kaba bir akıl oynar (vurur, dibine gelen olunca çekilir, boss gölgesinden kaçar); karşılaştırma içindir.
+
+const STEP := 1.0 / 30.0
+const STAGES := { ## Seviye -> bölge ve ortalama eşya.
+	2: ["MAP_009", {"savunma": 2.0, "silah_hasari": 1.0}],
+	4: ["MAP_009", {"savunma": 4.6, "silah_hasari": 2.5, "zehir_hasar": 1.6, "isik_hasar": 1.2, "hasar": 0.09, "can": 0.14}],
+	7: ["MAP_001", {"savunma": 12.0, "silah_hasari": 3.2, "zehir_hasar": 4.0, "isik_hasar": 2.3, "ates_hasar": 1.0, "hasar": 0.13, "can": 0.2}],
+	10: ["MAP_001", {"savunma": 20.0, "silah_hasari": 3.8, "zehir_hasar": 7.0, "isik_hasar": 3.4, "ates_hasar": 1.7, "buz_hasar": 1.0, "hasar": 0.18, "can": 0.27, "yetenek_hasar": 0.07}],
+	13: ["MAP_007", {"savunma": 24.0, "silah_hasari": 6.2, "zehir_hasar": 6.5, "isik_hasar": 6.0, "ates_hasar": 4.5, "buz_hasar": 0.5, "hasar": 0.15, "can": 0.36, "yetenek_hasar": 0.11}],
+}
+const PACKS := {"Tümsek": ["ENM_001", 6], "Gözcü": ["ENM_002", 4], "Toslayan": ["ENM_003", 3], "Geri Dönen": ["ENM_004", 3], "Yasçı": ["ENM_005", 1], "Güve": ["ENM_006", 5]}
+const BUILDS := {
+	"yalnız asa": [],
+	"fener": ["SKL_019", "SKL_030", "SKL_032", "SKL_033", "SKL_020", "SKL_034", "SKL_035", "SKL_036"],
+	"teslimat": ["SKL_001", "SKL_041", "SKL_042", "SKL_043", "SKL_022", "SKL_040", "SKL_045", "SKL_046"],
+	"yol": ["SKL_002", "SKL_052", "SKL_051", "SKL_024", "SKL_055", "SKL_050", "SKL_053", "SKL_056"],
+}
+
+var db: Node
+var kit: GDScript
+
+func _init() -> void:
+	db = load("res://game/scripts/core/db.gd").new()
+	db.reload()
+	kit = load("res://tests/bolum_yetenek.gd")
+	var args := OS.get_cmdline_user_args()
+	var tries := int(args[1]) if args.size() > 1 else 3
+	print("%-11s %3s  %s" % ["ağaç", "sv", "  ".join((PACKS.keys() + ["Şampiyon", "Boss"]).map(func(k: String) -> String: return "%-12s" % k))])
+	for build: String in BUILDS:
+		if args.size() > 0 and args[0] != "hepsi" and args[0] != build:
+			continue
+		for level: int in STAGES:
+			var cells := PackedStringArray()
+			for pack: String in PACKS:
+				cells.append(_cell(build, level, PACKS[pack], tries, 0))
+			cells.append(_cell(build, level, ["ENM_004", 1], tries, 1))
+			if level >= 10:
+				cells.append(_cell(build, 13, ["BOS_001", 1], 1, 0))
+			print("%-11s %3d  %s" % [build, level, "  ".join(cells)])
+	for level: int in STAGES:
+		var w := _hero(level, "yalnız asa")
+		var rows := PackedStringArray()
+		for pack: String in PACKS:
+			var hits := 0
+			for k in 20:
+				w["s"].clear()
+				w["s"].spawn(PACKS[pack][0], Vector3(3, 0, 0), 0.0)
+				while w["s"].count() > 0:
+					w["blows"].strike(0, {"damage": w["arsenal"].damage(w["arsenal"].weapon("WPN_001"))})
+					hits += 1
+					for tick in 27: # İki vuruş arası: yanık ve zehir işler.
+						if w["s"].count() > 0 and not w["s"].fx[0].is_empty():
+							w["s"].Harm.tick(w["s"], 0, STEP)
+			rows.append("%s %.1f" % [pack, hits / 20.0])
+		w["p"].free()
+		print("asa vuruşu, seviye %d (%s): %s" % [level, STAGES[level][0], ", ".join(rows)])
+	quit()
+
+func _cell(build: String, level: int, pack: Array, tries: int, rank: int) -> String:
+	var time := 0.0
+	var loss := 0.0
+	for seed_ in tries:
+		var out := _fight(build, level, pack, seed_, rank)
+		time += out[0] / tries
+		loss += out[1] / tries
+	return "%5.1fsn %%%-3d  " % [time, roundi(loss * 100.0)]
+
+func _hero(level: int, build: String) -> Dictionary:
+	var s: RefCounted = load("res://game/scripts/enemies/swarm.gd").new()
+	s.defs = db.all("ENM_")
+	s.defs.merge(db.all("BOS_"))
+	s.ground = kit.Yard.new()
+	var rules: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/denge.json"))
+	var map: Dictionary = db.get_data(STAGES[level][0])
+	s.power = map["guc"]
+	s.tough = map["dayanim"]
+	var p: Node3D = load("res://game/scripts/player/player.gd").new()
+	p.setup(db.get_data("CHR_001"), 400.0)
+	var h: RefCounted = load("res://game/scripts/core/hero.gd").new()
+	var arsenal: RefCounted = load("res://game/scripts/weapons/arsenal.gd").new()
+	h.setup(db.get_data("CHR_001"), rules, arsenal.stats, p.health)
+	p.stats = arsenal.stats
+	arsenal.defs = db.all("WPN_")
+	arsenal.swarm = s
+	arsenal.give("WPN_001")
+	arsenal.stats.gear = STAGES[level][1]
+	var blows: RefCounted = load("res://game/scripts/combat/blows.gd").new()
+	blows.cfg = rules["savas"]
+	blows.stats = arsenal.stats
+	blows.vitals = p.health
+	blows.swarm = s
+	arsenal.strike = blows.strike
+	h.level = level
+	h.points = (level - 1) * 5
+	for k in h.points:
+		h.spend(["ceviklik", "canlilik", "enerji"][k % 3])
+	var b: RefCounted = load("res://game/scripts/skills/skill_book.gd").new()
+	for id: String in db.registry:
+		if id.begins_with("SKL_") and db.registry[id]["status"] == "active":
+			b.skills[id] = db.get_data(id)
+	b.hero = h
+	b.gear_rules = rules["savas"]
+	b.vitals = p.health
+	b.stats = arsenal.stats
+	b.swarm = s
+	b.room = s.ground
+	b.player = p
+	h.skill_points = level - 1
+	while h.skill_points > 0:
+		var any := false
+		for id: String in BUILDS[build]:
+			any = b.learn(id) or any
+		if not any:
+			for id: String in ["SKL_022", "SKL_031", "SKL_030", "SKL_042", "SKL_051"]: # Eksik ön koşullar.
+				any = (build != "yalnız asa" and b.skills[id]["agac"] == build and b.learn(id)) or any
+		if not any:
+			break
+	h.refresh()
+	p.health.hp = p.health.max_hp
+	p.health.mana = p.health.max_mana
+	return {"s": s, "p": p, "b": b, "arsenal": arsenal, "blows": blows}
+
+func _fight(build: String, level: int, pack: Array, seed_: int, rank: int) -> Array:
+	seed(seed_)
+	var w := _hero(level, build)
+	var s: RefCounted = w["s"]
+	var p: Node3D = w["p"]
+	var b: RefCounted = w["b"]
+	s.rng.seed = seed_ * 31 + 5
+	var boss: bool = pack[0] == "BOS_001"
+	if boss:
+		s.power = db.get_data("MAP_008")["guc"]
+		s.tough = db.get_data("MAP_008")["dayanim"]
+	for k in int(pack[1]):
+		s.spawn(pack[0], Vector3(8, 0, 0) + Vector3(s.rng.randf_range(-1.5, 1.5), 0, s.rng.randf_range(-1.5, 1.5)), 0.0, 0, rank)
+		if pack[0] == "ENM_004":
+			load("res://game/scripts/enemies/act1.gd").bury(s, s.count() - 1)
+	if pack[0] == "ENM_005":
+		for k in 4:
+			s.spawn("ENM_001", Vector3(9, 0, k - 2.0), 0.0, 0)
+	s.wake(0)
+	var lost := 0.0
+	var time := 0.0
+	while time < (300.0 if boss else 60.0) and s.count() > 0:
+		time += STEP
+		var near: Array[Vector3] = s.nearest(p.position, 7.0, 1)
+		var way := Vector2.ZERO
+		if not near.is_empty():
+			var out: Vector3 = p.position - near[0]
+			if out.length() < 2.0:
+				way = Vector2(out.x, out.z).normalized().rotated(0.6)
+			for slam: Dictionary in s.slams: # Gölgeden çıkar.
+				var gap: Vector3 = p.position - slam["pos"]
+				if gap.length() < float(slam["radius"]) + 0.4:
+					way = Vector2(gap.x, gap.z).normalized() if gap.length() > 0.1 else Vector2(0, 1)
+			if fmod(time, 0.6) < STEP: # İnsan gibi: arka arkaya, tek tek.
+				for slot in 4:
+					if b.use(slot, p.position, -out.normalized()):
+						break
+		elif s.count() > 0:
+			way = Vector2(s.pos[0].x - p.position.x, s.pos[0].z - p.position.z).normalized() * 0.8
+		p.step(STEP, way, false)
+		w["arsenal"].tick(STEP, p.position, not near.is_empty() and way == Vector2.ZERO or fmod(time, 1.0) < 0.5)
+		b.tick(STEP, p.position)
+		var before: float = p.health.hp
+		s.Harm.strike_hero(p, s, s.tick(STEP, p.position, 0.0), 0.5)
+		lost += maxf(before - p.health.hp, 0.0)
+		p.health.hp = p.health.max_hp
+	var ratio: float = lost / p.health.max_hp
+	b.clear()
+	p.free()
+	return [time, ratio]

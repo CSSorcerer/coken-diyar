@@ -3,7 +3,10 @@ extends Node3D
 
 const Health := preload("res://game/scripts/player/health.gd")
 
+const Status := preload("res://game/scripts/skills/status.gd")
+
 signal dashed
+signal afflicted(kind: String) ## Kahramana yeni bir durum etkisi bulaştı.
 
 var health := Health.new()
 var stats: RefCounted ## Seviye kartlarının artışları.
@@ -23,6 +26,10 @@ var is_blocked := Callable() ## Sütun denetimi: konum -> bool.
 
 var solids: RefCounted ## Süslere çarpma (map/solids.gd); atılırken üstünden geçilir.
 
+var fx := {} ## Durum etkileri (skills/status.gd).
+var guard := Callable() ## (hasar, darbe) -> bool: darbeyi yetenek karşıladıysa true.
+var haste := 0.0 ## Yeteneklerden gelen geçici hız artışı.
+var carried := false ## Yetenek kahramanı taşırken yürünmez.
 var steer := Vector2.ZERO ## Farenin yürütme yönü; klavye ve çubuk önceliklidir.
 var facing := Vector2.DOWN
 var cooldown_left := 0.0
@@ -47,7 +54,21 @@ func face(direction: Vector2) -> void:
 	rotation.y = atan2(facing.x, facing.y)
 
 func is_dashing() -> bool:
-	return _dash_left > 0.0
+	return _dash_left > 0.0 or carried
+
+func afflict(kind: String, power: float, time: float) -> void:
+	var fresh := not fx.has(kind)
+	if Status.apply(fx, kind, power, time, "kahraman") and fresh:
+		afflicted.emit(kind)
+
+## Süreli hasar dokunulmazlık vermez; öldürebilir.
+func _suffer(delta: float, moving: bool) -> void:
+	var hurt := Status.tick(fx, delta, moving)
+	for kind: String in hurt:
+		var safe: float = health.invulnerable
+		health.invulnerable = 0.0
+		health.damage(hurt[kind], 0.0, false, kind)
+		health.invulnerable = safe
 
 func _process(delta: float) -> void:
 	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -61,7 +82,10 @@ func step(delta: float, input: Vector2, dash: bool) -> void:
 	cooldown_left = maxf(cooldown_left - delta, 0.0)
 	if input != Vector2.ZERO:
 		facing = input.normalized()
-	if dash and cooldown_left <= 0.0:
+	if not fx.is_empty():
+		_suffer(delta, input != Vector2.ZERO)
+	if dash and cooldown_left <= 0.0 and not Status.stopped(fx):
+		fx.erase("bagli") # Atılmak tutan elden kurtarır.
 		_dash_left = dash_time
 		cooldown_left = dash_cooldown
 		_dash_direction = facing
@@ -75,6 +99,7 @@ func step(delta: float, input: Vector2, dash: bool) -> void:
 		_dash_left -= t
 		walk_time = delta - t
 	var current_speed: float = stats.value("hiz", speed) if stats else speed
+	current_speed *= (1.0 + haste) * Status.pace(fx) * (0.0 if carried else 1.0)
 	move += input.limit_length(1.0) * current_speed * walk_time
 
 	move += Vector2(push.x, push.z) * delta

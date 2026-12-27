@@ -14,14 +14,23 @@
  ],
  "dusmanlar": [
   "ENM_001",
+  "ENM_001",
+  "ENM_001",
   "ENM_002",
-  "ENM_003"
+  "ENM_002",
+  "ENM_003",
+  "ENM_003",
+  "ENM_004",
+  "ENM_004",
+  "ENM_005"
  ],
  "boss": "BOS_001",
  "tuzaklar": [
   "TRP_001",
   "TRP_002",
-  "TRP_003"
+  "TRP_003",
+  "TRP_004",
+  "TRP_005"
  ],
  "muzik": [
   "MUS_001",
@@ -44,5 +53,5 @@
  "cikis": "MAP_007",
  "guc": 1.0,
  "esya_seviyesi": 6,
- "dayanim": 1.7
+ "dayanim": 4.2
 }

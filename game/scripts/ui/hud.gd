@@ -31,7 +31,7 @@ func _draw() -> void:
 	if swarm:
 		var boss: int = swarm.boss_index()
 		if boss >= 0 and swarm.awake[boss]:
-			var full: float = swarm.full_hp(swarm.kind[boss], swarm.champion[boss])
+			var full: float = swarm.mind[boss]["tam"]
 			var bar := Rect2(size.x * 0.5 - 170, 6, 340, 12)
 			draw_rect(bar.grow(2), Color(0, 0, 0, 0.7))
 			draw_rect(Rect2(bar.position, Vector2(bar.size.x * clampf(swarm.hp[boss] / full, 0, 1), bar.size.y)), Color(0.8, 0.2, 0.2))

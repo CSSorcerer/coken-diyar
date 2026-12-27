@@ -1,0 +1,26 @@
+{
+ "id": "SKL_053",
+ "ad": "Paydos Saati",
+ "agac": "yol",
+ "en_cok": 10,
+ "tur": "aktif",
+ "gerekli_seviye": 18,
+ "satir": 3,
+ "sutun": 0,
+ "on_kosul": "SKL_052",
+ "davranis": "guclen",
+ "mana": 20,
+ "bekleme": 22,
+ "bekleme_seviye": -0.5,
+ "bekleme_tavan": 16,
+ "sure": 7,
+ "sure_seviye": 0.4,
+ "hizlanma": 0.2,
+ "hizlanma_seviye": 0.02,
+ "hizlanma_tavan": 0.4,
+ "statlar": {
+  "bekleme": -0.15,
+  "bekleme_seviye": -0.02,
+  "bekleme_tavan": -0.35
+ }
+}

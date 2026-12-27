@@ -19,10 +19,13 @@
  ],
  "dusmanlar": [
   "ENM_001",
-  "ENM_002"
+  "ENM_001",
+  "ENM_002",
+  "ENM_004"
  ],
  "tuzaklar": [
-  "TRP_001"
+  "TRP_001",
+  "TRP_004"
  ],
  "coken": false,
  "cokme_aralik": 0,
@@ -38,5 +41,5 @@
   "en_az_uzaklik": 12
  },
  "esya_seviyesi": 3,
- "dayanim": 1.2
+ "dayanim": 3.4
 }

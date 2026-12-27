@@ -7,6 +7,7 @@ j=lambda p:json.loads((R/p).read_text(encoding="utf-8"))
 load=lambda d:{f.stem:json.loads(f.read_text(encoding="utf-8")) for f in (R/d).glob("*.json")}
 B=j("denge.json");G=B["ganimet"];F=B["fiyat"];IT=load("items");AF=load("affixes");EN=load("enemies");MP=load("maps");BO=load("bosses");W=j("weapons/WPN_001.json")
 RANK=[(1,1),(3,3),(8,8)];TUR=[("MAP_009",2),("MAP_001",3),("MAP_007",3),("MAP_008",1),("MAP_007",3)]
+YET=1.2 # Yetenekler asanın yanına bu kadar hasar ekler (denge_dovus.gd: 6-12. seviyede öbek asayla 2-2,5 kat sürede biter).
 YUVA=["silah","yan_el","baslik","zirh","eldiven","kemer","ayakkabi","yuzuk","yuzuk2","muska"]
 def pick(w):
     r=random.random()*sum(w.values())
@@ -44,13 +45,17 @@ class Hero:
         for it in s.on.values():
             for k,v in stats(it).items():o[k]+=v
         return o
-    def fight(s,o):
+    def fight(s,o,foe={}):
+        """Vuruş, saniyedeki hasar, eşya puanı. `foe`: canavarın direnci; yanık ve zehir payı etkinin içindedir."""
         pts=(s.lv-1)*B["nitelik_puani"];rest=pts-s.str;dex=rest*.6;vit=rest*.4
-        el=sum(o[e+"_hasar"] for e in("ates","buz","isik","zehir"));crit=min(o["kritik"],.6)*(.5+o["kritik_hasar"])
-        hit=((W["hasar"]+o["silah_hasari"])*(1+dex*B["nitelik"]["ceviklik"]["hasar"]+o["hasar"])*(1+crit)+el)
-        dps=hit/(W["bekleme"]*max(1+o["bekleme"],.4))*(1+.15*o["yetenek_hasar"])
+        crit=min(o["kritik"],.6)*(.5+o["kritik_hasar"])
+        hit=((W["hasar"]+o["silah_hasari"])*(1+dex*B["nitelik"]["ceviklik"]["hasar"]+o["hasar"])*(1+crit))
+        S=B["savas"];res=lambda e:1-min(foe.get(e,0),.75)
+        hit=hit*res("fiziksel")+sum(o[e+"_hasar"]*res(e)*{"ates":1+S["ates_pay"],"zehir":S["zehir_pay"]}.get(e,1) for e in("ates","buz","isik","zehir"))
+        if o["isik_hasar"]:hit*=1+S["isik_zayiflik"]
+        dps=hit/(W["bekleme"]*max(1+o["bekleme"],.4))*(1+YET*(1+o["yetenek_hasar"])*min(1,s.lv/12))
         life=100*(1+vit*.05+o["can"])+15*(o["savunma"]+s.str)+4*o["oldurme_can"]+60*o["can_calma"]*10
-        return hit,dps,dps*life**.8*(1+o["hiz"]*.5)*(1+.4*o["blok"]+.3*sum(o["diren_"+e] for e in("ates","buz","isik","zehir","hepsi")))
+        return hit,dps,dps*life**.8*(1+o["hiz"]*.5)*(1+.4*o["blok"]+.3*sum(o["direnc_"+e] for e in("ates","buz","isik","zehir","hepsi")))
     def offer(s,it):
         """Kuşanır mı? Güç şartı için en çok puanın yarısını ayırır."""
         lv,g=need(it)
@@ -65,7 +70,7 @@ class Hero:
             else:del s.on[q]
         if best:s.on[best]=it;s.str=max(s.str,g);return True
 def main(rep=60):
-    random.seed(7);T=collections.defaultdict(collections.Counter);ups=[];gaps=[];lvl=collections.defaultdict(list);hits=collections.defaultdict(list);bos=[];fit=collections.Counter()
+    random.seed(7);T=collections.defaultdict(collections.Counter);ups=[];gaps=[];lvl=collections.defaultdict(list);hits=collections.defaultdict(list);bos=[];fit=collections.Counter();tur=collections.defaultdict(lambda:collections.defaultdict(list));giy=collections.defaultdict(collections.Counter)
     for _ in range(rep):
         h=Hero();now=0.;last=0.;gold=0
         for step,(m,n) in enumerate(TUR):
@@ -81,8 +86,8 @@ def main(rep=60):
                 start=now
                 for e,r in mobs:
                     hp=e["can"]*(RANK[r][0] if r<3 else 1)*d["guc"]*d.get("dayanim",1);xp=e["tecrube"]*(RANK[r][1] if r<3 else 8)*d["guc"]
-                    hit,dps,_s=h.fight(h.total())
-                    if r==0:hits[key].append(hp/hit)
+                    hit,dps,_s=h.fight(h.total(),e.get("direnc",{}))
+                    if r==0:hits[key].append(hp/hit);tur[key][e["id"]].append(hp/hit)
                     # Pay: atışların %65'i isabet, canavar başına 2.4 sn yol ve toplama; boss'ta zamanın yarısı kaçmakla geçer.
                     dt=hp/(dps*(.65 if r<3 else .5))+(2.4 if r<3 else 0);now+=dt
                     if r==3:bos.append(dt)
@@ -101,6 +106,7 @@ def main(rep=60):
                         if h.offer(it):ups.append(now);gaps.append(now-last);last=now;T[key]["yukseltme"]+=1
                         else:v=F["esya"][rar]*(1+F["seviye_artisi"]*it["s"])*F["satis_orani"];T[key]["satis"]+=v
                 now+=45;T[key]["sn"]+=now-start;lvl[key].append(h.lv)
+            for k,v in h.total().items():giy[key][k]+=v/rep
         for it in h.on.values():fit[it["r"]]+=1
     print("10 dakikada düşen (ortalama), bölge sonundaki seviye, sıradan canavara kaç vuruş")
     print(f"{'bölge':11}{'dk':>5}{'sıradan':>8}{'büyülü':>7}{'nadir':>6}{'set':>5}{'adlı':>5}{'taş':>5}{'rün':>5}{'altın':>7}{'satış':>7}{'yüks.':>6}{'sv':>5}{'vuruş':>7}")
@@ -108,5 +114,7 @@ def main(rep=60):
         x=600/c["sn"];q=lambda n:c[n]*x
         print(f"{k:11}{c['sn']/60/rep:5.0f}{q('siradan'):8.1f}{q('buyulu'):7.1f}{q('nadir'):6.1f}{q('set'):5.2f}{q('benzersiz'):5.2f}{q('tas'):5.1f}{q('run'):5.1f}{q('altin'):7.0f}{q('satis'):7.0f}{q('yukseltme'):6.1f}{sum(lvl[k])/len(lvl[k]):5.1f}{(sum(hits[k])/len(hits[k]) if hits[k] else 0):7.1f}")
     gaps.sort();print(f"yükseltmeler arası: ortanca {gaps[len(gaps)//2]/60:.1f} dk, en uzun onda bir {gaps[int(len(gaps)*.9)]/60:.1f} dk; toplam oyun {now/60:.0f} dk; boss {sum(bos)/len(bos):.0f} sn")
+    for k,m in tur.items():print(f"{k:11} vuruş: "+", ".join(f"{EN[e]['ad']} {sum(v)/len(v):.1f}" for e,v in sorted(m.items())))
+    for k,g in giy.items():print(f"{k:11} bölge sonunda eşya: "+", ".join(f"{s} {v:.2f}" for s,v in g.most_common() if v>=.04))
     s=sum(fit.values());print("sonda kuşanılan: "+", ".join(f"{k} %{100*v/s:.0f}" for k,v in fit.most_common()))
 if __name__=="__main__":main()

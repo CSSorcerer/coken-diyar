@@ -18,6 +18,7 @@ static func _ruin(main: Node) -> void:
 static func connect_all(main: Node) -> void:
 	var swarm: RefCounted = main.swarm_view.swarm
 	_ruin(main)
+	load("res://game/scripts/skills/view_cast.gd").attach(main) # Yeni yetenekler, canavar davranışı ve tuzak olayları.
 	swarm.struck.connect(func(at: Vector3, amount: float) -> void:
 		main.numbers.add(at, amount)
 		Audio.play("SFX_001"))

@@ -1,6 +1,6 @@
 {
  "seviye_tecrube": "taban + carpan*seviye^2",
- "en_cok_seviye": 15,
+ "en_cok_seviye": 30,
  "nitelik_puani": 5,
  "nitelik": {
   "guc": {
@@ -43,8 +43,23 @@
   "yuva": 90,
   "birlestir": 60,
   "stok_pay": 1,
-  "kumar": {"silah": 260, "yan_el": 220, "baslik": 180, "zirh": 260, "eldiven": 160, "kemer": 160, "ayakkabi": 180, "yuzuk": 320, "muska": 360},
-  "kumar_oran": {"buyulu": 86, "nadir": 11.5, "set": 1.5, "benzersiz": 1},
+  "kumar": {
+   "silah": 260,
+   "yan_el": 220,
+   "baslik": 180,
+   "zirh": 260,
+   "eldiven": 160,
+   "kemer": 160,
+   "ayakkabi": 180,
+   "yuzuk": 320,
+   "muska": 360
+  },
+  "kumar_oran": {
+   "buyulu": 86,
+   "nadir": 11.5,
+   "set": 1.5,
+   "benzersiz": 1
+  },
   "stok": [
    "siradan",
    "siradan",
@@ -116,8 +131,17 @@
   "benzersiz_sans": 0.1,
   "taban_yayilim": 4,
   "adli_pay": 2,
-  "rutbe_seviye": [0, 1, 2, 3],
-  "yuva_sans": {"siradan": 0.22, "buyulu": 0.08, "nadir": 0.1},
+  "rutbe_seviye": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "yuva_sans": {
+   "siradan": 0.22,
+   "buyulu": 0.08,
+   "nadir": 0.1
+  },
   "yuva_seviye": 5,
   "tas_sans": 0.014,
   "run_sans": 0.01,
@@ -130,11 +154,31 @@
  },
  "yikim": {
   "sinir": {
-   "ucan": [150, 400, 800],
-   "yatan": [110, 200, 320],
-   "iz": [36, 70, 130],
-   "toz": [40, 90, 160],
-   "leke": [24, 40, 64]
+   "ucan": [
+    150,
+    400,
+    800
+   ],
+   "yatan": [
+    110,
+    200,
+    320
+   ],
+   "iz": [
+    36,
+    70,
+    130
+   ],
+   "toz": [
+    40,
+    90,
+    160
+   ],
+   "leke": [
+    24,
+    40,
+    64
+   ]
   },
   "dokunulmazlik_sn": 0.6,
   "iri": {
@@ -151,7 +195,10 @@
    "catlak_en_cok": 4,
    "tas_sans": 0.4,
    "tas_en_cok": 3,
-   "tas_uzaklik": [1.4, 4.0]
+   "tas_uzaklik": [
+    1.4,
+    4.0
+   ]
   },
   "sutun": {
    "uyari_sn": 0.9,
@@ -167,7 +214,10 @@
    "evre3_yagmur_sn": 9.0,
    "evre3_ara": 0.9,
    "evre3_sonra_ara": 3.5,
-   "evre3_uzaklik": [1.5, 6.0]
+   "evre3_uzaklik": [
+    1.5,
+    6.0
+   ]
   },
   "can": {
    "sutun": 100,
@@ -199,12 +249,113 @@
   "kritik_kat": 1.5,
   "kritik_en_cok": 0.6,
   "blok_en_cok": 0.5,
-  "diren_en_cok": 0.75,
+  "direnc_en_cok": 0.75,
   "calma_en_cok": 0.12,
   "atilma_en_cok": 0.5,
-  "ates_sure": 3.0, "ates_pay": 0.6,
-  "zehir_sure": 5.0, "zehir_pay": 1.0,
-  "buz_sure": 2.5, "buz_yavas": 0.35,
-  "isik_sure": 3.0, "isik_zayiflik": 0.15
+  "ates_sure": 3.0,
+  "ates_pay": 0.4,
+  "zehir_sure": 5.0,
+  "zehir_pay": 1.0,
+  "buz_sure": 2.5,
+  "buz_yavas": 0.25,
+  "isik_sure": 3.0,
+  "isik_zayiflik": 0.15,
+  "yetenek_oge": 0.02,
+  "yetenek_oge_en_cok": 0.5
+ },
+ "etki": {
+  "yanik": {
+   "tur": "ates",
+   "en_cok": 3,
+   "sure": 6,
+   "kahraman": 0.6
+  },
+  "zehir": {
+   "tur": "zehir",
+   "en_cok": 5,
+   "sure": 8
+  },
+  "kanama": {
+   "tur": "fiziksel",
+   "en_cok": 4,
+   "sure": 8,
+   "hareket": 1.5,
+   "boss": 0.6
+  },
+  "yavas": {
+   "tavan": 0.6,
+   "sure": 5,
+   "boss": 0.4,
+   "don_esik": 1.2,
+   "don_sure": 1.6
+  },
+  "donma": {
+   "sure": 2.5,
+   "boss": 0,
+   "kahraman": 0.4,
+   "bagisik": 5,
+   "zaaf": 0.25
+  },
+  "sersem": {
+   "sure": 2.5,
+   "boss": 0.25,
+   "kahraman": 0.4,
+   "bagisik": 1.5,
+   "zaaf": 0.5
+  },
+  "korku": {
+   "sure": 4,
+   "boss": 0,
+   "kahraman": 0,
+   "bagisik": 4
+  },
+  "isaret": {
+   "tavan": 1.0,
+   "sure": 12
+  },
+  "bagli": {
+   "sure": 2.5,
+   "boss": 0,
+   "bagisik": 2.5
+  },
+  "zayif": {
+   "tavan": 0.3,
+   "sure": 5
+  },
+  "solgun": {
+   "tavan": 0.6,
+   "sure": 2,
+   "boss": 0.5
+  }
+ },
+ "akil": {
+  "saldiran": 3,
+  "sira_sn": 1.7,
+  "vurus_sonrasi_sn": 0.45,
+  "halka_m": 2.6,
+  "atilma_hizi": 1.12,
+  "kacan_obek": 3,
+  "kacis_sn": 6.0,
+  "yardim_m": 24.0,
+  "ofke_sn": 10.0,
+  "haber_m": 7.5,
+  "haber_sn": 1.0,
+  "fener_m": 7.0,
+  "fener_sans": 0.45,
+  "tuzak_gorme_m": 9.0,
+  "kayma_sn": 0.9,
+  "siper_can": 0.4,
+  "siper_sn": 3.0
+ },
+ "ozellik": {
+  "maiyet_can": 1.3,
+  "aura_m": 5.0,
+  "vampir": 0.8,
+  "cagri_sn": 9.0,
+  "cagri_adet": 2,
+  "cagri_sinir": 5,
+  "isin_sn": 5.0,
+  "isin_uyari_sn": 0.7,
+  "bolunme_can": 0.3
  }
 }

@@ -1,0 +1,13 @@
+{
+ "id": "SKL_055",
+ "ad": "Kara Buz",
+ "agac": "yol",
+ "en_cok": 10,
+ "tur": "pasif",
+ "gerekli_seviye": 24,
+ "satir": 4,
+ "sutun": 0,
+ "on_kosul": "SKL_051",
+ "stat": "kis_yolu",
+ "artis": 0.05
+}

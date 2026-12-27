@@ -8,7 +8,7 @@ signal armed(at: Vector3, time: float) ## Bir şey birazdan patlayacak (hazırl�
 signal saved ## Son Nefes ölümü geri çevirdi.
 signal frozen(at: Vector3)
 
-const Ailments := preload("res://game/scripts/combat/ailments.gd")
+const Harm := preload("res://game/scripts/enemies/harm.gd")
 const AURA_EVERY := 0.25
 
 var active := {}
@@ -49,8 +49,7 @@ func after_hit(at: Vector3, amount: float) -> void:
 		_later(0.06, _chain.bind(at, amount * _num("zincir", "oran")))
 	if has("donduran") and rng.randf() < _num("donduran", "sans"):
 		var i: int = swarm.first_within(at, 0.3)
-		if i >= 0 and not swarm.defs[swarm.kind[i]].has("evre_esikleri"):
-			Ailments.freeze(swarm.ail[i], _num("donduran", "sure"))
+		if i >= 0 and Harm.afflict(swarm, i, "donma", 1.0, _num("donduran", "sure")):
 			frozen.emit(at)
 
 ## Vurulandan en yakındakine, ondan sonrakine sıçrar; aynı canavara iki kez vurmaz.
@@ -80,7 +79,7 @@ func on_kill(at: Vector3, data: Dictionary, fell: bool) -> void:
 		_harvest_left = _num("hasat", "sure")
 	if has("patlayan_olu") and not fell and rng.randf() < _num("patlayan_olu", "sans"):
 		var rank := 2 if data.get("benzersiz", false) else int(data.get("sampiyon", false))
-		var full: float = float(data["can"]) * float(swarm.RANKS[rank]["can"]) * swarm.power * swarm.tough
+		var full: float = swarm.full_hp(data["id"], rank) if data.has("id") else float(data["can"]) * float(swarm.RANKS[rank]["can"])
 		if data.has("evre_esikleri"):
 			full = float(data["can"]) * 0.1
 		_blast(at, _num("patlayan_olu", "yaricap"), full * _num("patlayan_olu", "oran"), "ates", 0.35)
@@ -158,8 +157,8 @@ func tick(delta: float, at: Vector3, moving: bool) -> void:
 
 func _spread_aura(at: Vector3) -> void:
 	var reach := _num("solgun_cevre", "yaricap")
+	if reach <= 0.0:
+		return
 	for i: int in swarm.count():
-		if reach > 0.0 and Vector2(swarm.pos[i].x - at.x, swarm.pos[i].z - at.z).length() <= reach:
-			swarm.ail[i]["solgun"] = _num("solgun_cevre", "yavas")
-		else:
-			swarm.ail[i].erase("solgun")
+		if Vector2(swarm.pos[i].x - at.x, swarm.pos[i].z - at.z).length() <= reach:
+			Harm.afflict(swarm, i, "solgun", _num("solgun_cevre", "yavas"), AURA_EVERY * 2.0)

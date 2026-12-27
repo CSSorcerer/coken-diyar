@@ -20,7 +20,7 @@
  },
  "ozellik": {
   "savunma": 4,
-  "diren_buz": 0.1
+  "direnc_buz": 0.1
  },
  "gerekli_seviye": 21,
  "gerekli_guc": 25

@@ -3,7 +3,7 @@ extends RefCounted
 
 signal landed(at: Vector3, amount: float, crit: bool, element: String) ## Darbe canı düşürmeden hemen önce.
 
-const Ailments := preload("res://game/scripts/combat/ailments.gd")
+const Harm := preload("res://game/scripts/enemies/harm.gd")
 const ELEMENTS := ["ates", "buz", "isik", "zehir"]
 
 var cfg := {} ## denge.json: savas.
@@ -19,38 +19,47 @@ func crit_chance() -> float:
 func crit_scale() -> float:
 	return float(cfg["kritik_kat"]) + stats.total("kritik_hasar")
 
-## Canavarın direncinden geçen öğe hasarı. Ateşli benzersiz kendi ateşinden az yanar.
-func passed(i: int, element: String, raw: float) -> float:
-	var weak: Dictionary = swarm.defs[swarm.kind[i]].get("diren", {})
-	var part := clampf(float(weak.get(element, 0.0)), -1.0, 0.9)
-	if element == "ates" and swarm.traits[i].has("atesli"):
-		part = maxf(part, 0.75)
-	return raw * (1.0 - part)
+## Eşyanın öğesi durum etkisine dönüşür (skills/status.gd); boss'un payı ve direnci orada düşülür.
+## Ateş yakar, zehir yalnız zamanla işler, buz yavaşlatır ve birikince dondurur, ışık zayıflatır.
+func brand(i: int, element: String, raw: float) -> void:
+	var time := float(cfg[element + "_sure"])
+	match element:
+		"ates":
+			Harm.afflict(swarm, i, "yanik", raw * float(cfg["ates_pay"]) / time, time)
+		"zehir":
+			Harm.afflict(swarm, i, "zehir", raw * float(cfg["zehir_pay"]) / time, time)
+		"buz":
+			Harm.afflict(swarm, i, "yavas", float(cfg["buz_yavas"]), time)
+		"isik":
+			Harm.afflict(swarm, i, "zayif", float(cfg["isik_zayiflik"]), time)
 
-## Öğe hasarı düz sayıdır, nitelikle çarpılmaz. Zehir anında vurmaz, zamanla işler.
+## Öğe hasarı düz sayıdır, nitelikle çarpılmaz. Her tür kendi direncinden geçer (harm.gd), sonra tek darbe olur.
 func strike(i: int, shot: Dictionary) -> void:
 	var at: Vector3 = swarm.pos[i]
 	var amount: float = float(shot["damage"]) * (powers.scale(shot) if powers else 1.0)
 	var crit := rng.randf() < crit_chance()
 	if crit:
 		amount *= crit_scale()
+	amount = Harm.dealt(swarm, i, amount, "fiziksel")
 	var main_element := ""
 	var strongest := 0.0
+	var found := {}
 	for element: String in ELEMENTS:
 		var raw: float = stats.total(element + "_hasar")
 		if raw <= 0.0:
 			continue
-		var through := passed(i, element, raw)
-		Ailments.apply(swarm.ail[i], element, through, cfg)
+		found[element] = raw
+		var through := Harm.dealt(swarm, i, raw, element)
 		if element != "zehir":
 			amount += through
 		if through > strongest:
 			strongest = through
 			main_element = element
-	var taken: float = minf(amount, maxf(swarm.hp[i], 0.0))
-	_drink(taken)
+	for element: String in found: # Etkiler bu darbeyi değil, sonrakileri güçlendirir.
+		brand(i, element, found[element])
+	_drink(minf(amount, maxf(swarm.hp[i], 0.0)))
 	landed.emit(at, amount, crit, main_element)
-	swarm.hit(i, amount)
+	swarm.wound(i, amount)
 	if powers:
 		powers.after_hit(at, amount)
 
@@ -70,14 +79,3 @@ func thorns(at: Vector3, reach: float) -> void:
 	for i in range(swarm.count() - 1, -1, -1):
 		if swarm.falling[i] <= 0.0 and Vector2(swarm.pos[i].x - at.x, swarm.pos[i].z - at.z).length() <= reach + swarm.girth(i):
 			swarm.hit(i, vitals.raw * share)
-
-## Yanık ve zehir: bir canavarın hepsi tek sayıda toplanır.
-func tick_ailments(delta: float, burn: bool) -> void:
-	for i in range(swarm.count() - 1, -1, -1):
-		if swarm.ail[i].is_empty():
-			continue
-		var lost := Ailments.step(swarm.ail[i], delta, burn)
-		if lost > 0.0:
-			swarm.hp[i] -= lost
-			if swarm.hp[i] <= 0.0:
-				swarm._remove(i, false)

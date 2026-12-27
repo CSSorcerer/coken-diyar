@@ -4,7 +4,7 @@ extends Control
 const InputSetup := preload("res://game/scripts/core/input_setup.gd")
 const Pad := preload("res://game/scripts/ui/pad.gd")
 const SLOT := 52.0
-const PAD_NAMES := {"character": "◀", "inventory": "▶", "skills": "▲", "journal": "▼", "map": "Back", "portal": "R3", "menu": "Start", "dash": "A", "interact": "A", "quest": "X", "potion_hp": "LB", "potion_mp": "RB", "skill_1": "B", "skill_2": "Y"}
+const PAD_NAMES := {"character": "◀", "inventory": "▶", "skills": "▲", "journal": "▼", "map": "Back", "portal": "R3", "menu": "Start", "dash": "A", "interact": "A", "quest": "X", "potion_hp": "LB", "potion_mp": "RB", "skill_1": "B", "skill_2": "Y", "skill_3": "L3", "skill_4": "LT"}
 
 var main: Node
 var _desktop := false
@@ -80,14 +80,16 @@ func _draw() -> void:
 	_slot(Vector2(x - 262, y), _name("potion_hp"), "x%d" % bag.potions("can"), Color(0.8, 0.2, 0.25), bag.potions("can") > 0, 0.0)
 	_slot(Vector2(x + 210, y), _name("potion_mp"), "x%d" % bag.potions("mana"), Color(0.25, 0.4, 0.9), bag.potions("mana") > 0, 0.0)
 	var book: RefCounted = main.skill_view.book
-	for n in 2:
+	for n: int in book.slots.size():
 		var id: String = book.slots[n]
 		var at := Vector2(x + 276 + n * 62, y)
+		if id == "" and n >= 2:
+			continue # Boş 3. ve 4. yuva çizim harcamasın.
 		if id == "":
 			_slot(at, _name("skill_%d" % (n + 1)), "", Color(0.4, 0.4, 0.45), false, 0.0)
 			continue
-		var wait: float = book.cooldowns.get(id, 0.0) / float(book.skills[id]["bekleme"])
-		_slot(at, _name("skill_%d" % (n + 1)), tr(id + "_NAME").get_slice(" ", 0), Color(0.95, 0.5, 0.25), book.vitals.mana >= float(book.skills[id]["mana"]), wait)
+		var wait: float = book.cooldowns.get(id, 0.0) / book.wait_of(id)
+		_slot(at, _name("skill_%d" % (n + 1)), tr(id + "_NAME").get_slice(" ", 0), Color(0.95, 0.5, 0.25), book.vitals.mana >= book.mana_of(id), wait)
 	var dash: float = main.player.cooldown_left / main.player.dash_cooldown
 	_slot(Vector2(x - 324, y), _name("dash"), ">>", Color(0.6, 0.7, 1.0), dash <= 0.0, dash)
 	for row: Array in [[main.town.talk_button, "interact"], [main.town.quest_button, "quest"]]:
@@ -119,11 +121,11 @@ func _draw_target() -> void:
 	var swarm: RefCounted = main.swarm_view.swarm
 	if not main.mouse.active or i < 0 or i >= swarm.count() or swarm.boss_index() >= 0:
 		return
-	var full: float = swarm.full_hp(swarm.kind[i], swarm.champion[i])
+	var full: float = swarm.mind[i]["tam"]
 	var bar := Rect2(size.x * 0.5 - 120, 14, 240, 26)
 	draw_rect(bar.grow(2), Color(0, 0, 0, 0.7))
 	draw_rect(Rect2(bar.position, Vector2(bar.size.x * clampf(swarm.hp[i] / full, 0.0, 1.0), bar.size.y)), Color(0.6, 0.13, 0.15))
-	var title: String = swarm.title[i] if swarm.title[i] != "" else tr(swarm.kind[i] + "_NAME")
+	var title: String = swarm.Traits.full_name(swarm, i)
 	var tint: Color = [Color.WHITE, Color(0.55, 0.7, 1.0), Color(1.0, 0.85, 0.4)][swarm.champion[i]]
 	_text(bar.position + Vector2(0, 19), title, bar.size.x, 17, tint, HORIZONTAL_ALIGNMENT_CENTER)
 

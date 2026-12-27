@@ -3,9 +3,10 @@ extends RefCounted
 
 const Paint := preload("res://game/shaders/boya.gdshader")
 const KitPaint := preload("res://game/shaders/boya_takim.gdshader")
-const KITS := ["mezarlik", "zindan", "kasaba", "kirik_mezarlik", "kirik_zindan"] ## Yer ve süs takımları.
+const KITS := ["mezarlik", "zindan", "kasaba", "kirik_mezarlik", "kirik_zindan", "tuzak_mezar"] ## Yer ve süs takımları.
 const SETS := {"MDL_024": "mezarlik", "MDL_025": "kurye", "MDL_026": "tumsek", "MDL_027": "gozcu", "MDL_028": "toslayan", "MDL_029": "bekci",
-	"MDL_030": "zindan", "MDL_031": "kasaba", "MDL_032": "satici", "MDL_033": "sifaci", "MDL_034": "bilge", "MDL_035": "esya", "MDL_036": "tuzak", "MDL_037": "kirik_mezarlik", "MDL_038": "kirik_zindan"} ## Boyanmış modellerin atlası.
+	"MDL_030": "zindan", "MDL_031": "kasaba", "MDL_032": "satici", "MDL_033": "sifaci", "MDL_034": "bilge", "MDL_035": "esya", "MDL_036": "tuzak", "MDL_037": "kirik_mezarlik", "MDL_038": "kirik_zindan",
+	"MDL_060": "geri_donen", "MDL_061": "yasci", "MDL_062": "guve", "MDL_063": "tuzak_mezar", "MDL_064": "yetenek"} ## Boyanmış modellerin atlası.
 
 static var _kits := {} ## Takım -> {parça: ağ}.
 static var _spots := {} ## `takım:parça` -> takımdaki duruşu.

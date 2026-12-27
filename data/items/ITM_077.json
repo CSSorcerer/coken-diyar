@@ -20,7 +20,7 @@
  },
  "ozellik": {
   "hiz": 0.05,
-  "diren_ates": 0.08
+  "direnc_ates": 0.08
  },
  "gerekli_seviye": 13,
  "gerekli_guc": 25

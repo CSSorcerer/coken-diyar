@@ -295,6 +295,18 @@
   "ad": "Toslayan",
   "status": "active"
  },
+ "ENM_004": {
+  "ad": "Geri Dönen",
+  "status": "active"
+ },
+ "ENM_005": {
+  "ad": "Yasçı",
+  "status": "active"
+ },
+ "ENM_006": {
+  "ad": "Mektup Güveleri",
+  "status": "active"
+ },
  "ITM_001": {
   "ad": "Pirinç Tılsım",
   "status": "active"
@@ -1070,6 +1082,26 @@
   "ad": "Kırık parçalar: zindan",
   "status": "active"
  },
+ "MDL_060": {
+  "ad": "Boyanmış Geri Dönen",
+  "status": "active"
+ },
+ "MDL_061": {
+  "ad": "Boyanmış Yasçı",
+  "status": "active"
+ },
+ "MDL_062": {
+  "ad": "Boyanmış Mektup Güveleri",
+  "status": "active"
+ },
+ "MDL_063": {
+  "ad": "Mezar ve ölü mektup kutusu tuzakları",
+  "status": "active"
+ },
+ "MDL_064": {
+  "ad": "Kurye'nin yetenek eşyaları",
+  "status": "active"
+ },
  "MUS_001": {
   "ad": "sakin",
   "status": "active"
@@ -1322,6 +1354,90 @@
   "ad": "Sağlam Pabuç",
   "status": "active"
  },
+ "SKL_030": {
+  "ad": "Fener Işını",
+  "status": "active"
+ },
+ "SKL_031": {
+  "ad": "Kör Eden Parıltı",
+  "status": "active"
+ },
+ "SKL_032": {
+  "ad": "Zincir Işık",
+  "status": "active"
+ },
+ "SKL_033": {
+  "ad": "Nöbetçi Fener",
+  "status": "active"
+ },
+ "SKL_034": {
+  "ad": "Ağır Yanan Fitil",
+  "status": "active"
+ },
+ "SKL_035": {
+  "ad": "Bekçi Halesi",
+  "status": "active"
+ },
+ "SKL_036": {
+  "ad": "Son Işık",
+  "status": "active"
+ },
+ "SKL_040": {
+  "ad": "Kapıda Ödeme",
+  "status": "active"
+ },
+ "SKL_041": {
+  "ad": "Kırılacak Eşya",
+  "status": "active"
+ },
+ "SKL_042": {
+  "ad": "Posta Güvercini",
+  "status": "active"
+ },
+ "SKL_043": {
+  "ad": "Göndericiye İade",
+  "status": "active"
+ },
+ "SKL_044": {
+  "ad": "Teslim Alındı",
+  "status": "active"
+ },
+ "SKL_045": {
+  "ad": "Jilet Sicim",
+  "status": "active"
+ },
+ "SKL_046": {
+  "ad": "Paket Fırtınası",
+  "status": "active"
+ },
+ "SKL_050": {
+  "ad": "Sapma",
+  "status": "active"
+ },
+ "SKL_051": {
+  "ad": "Yol Kapalı",
+  "status": "active"
+ },
+ "SKL_052": {
+  "ad": "Ekspres Koşu",
+  "status": "active"
+ },
+ "SKL_053": {
+  "ad": "Paydos Saati",
+  "status": "active"
+ },
+ "SKL_054": {
+  "ad": "Uzun Yol",
+  "status": "active"
+ },
+ "SKL_055": {
+  "ad": "Kara Buz",
+  "status": "active"
+ },
+ "SKL_056": {
+  "ad": "Kestirme",
+  "status": "active"
+ },
  "TRP_001": {
   "ad": "Dikenli Plaka",
   "status": "active"
@@ -1332,6 +1448,14 @@
  },
  "TRP_003": {
   "ad": "Salınan Çan",
+  "status": "active"
+ },
+ "TRP_004": {
+  "ad": "Aç Mezar",
+  "status": "active"
+ },
+ "TRP_005": {
+  "ad": "Ölü Mektup Kutusu",
   "status": "active"
  },
  "UPG_001": {

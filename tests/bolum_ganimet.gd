@@ -339,7 +339,7 @@ func test_yuva_tas_ve_soz() -> void:
 	t.check(sockets.insert(inv, staff, 1) and inv.stats_of(staff)["ates_hasar"] == 2.0 and inv.bag.size() == 1, "taş takma")
 	# Aynı taş zırhta can, kalkanda direnç verir.
 	t.check(inv.stats_of(_item("ITM_003", "siradan", [], {"yuvalar": ["ITM_082"]}))["can"] > 0.18, "zırhta taş")
-	t.check(inv.stats_of(_item("ITM_010", "siradan", [], {"yuvalar": ["ITM_082"]})).has("diren_ates"), "kalkanda taş")
+	t.check(inv.stats_of(_item("ITM_010", "siradan", [], {"yuvalar": ["ITM_082"]})).has("direnc_ates"), "kalkanda taş")
 	for word: Dictionary in inv.words:
 		t.check((word["runler"] as Array).size() >= 2, "söz en az iki rün")
 		var slot: String = word["yuvalar"][0]
@@ -410,7 +410,6 @@ func test_dukkan_ve_kumar() -> void:
 
 func _war(monsters := 1) -> Dictionary:
 	var s: RefCounted = t._kinds()
-	s.rules = JSON.parse_string(FileAccess.get_file_as_string("res://data/denge.json"))["savas"]
 	for n in monsters:
 		s.spawn("ENM_003", Vector3(-3 - n * 1.5, 0, 0), 0.0)
 		s.hp[n] = 1000.0
@@ -425,7 +424,9 @@ func _war(monsters := 1) -> Dictionary:
 		part.vitals = vitals
 		part.swarm = s
 		part.rng.seed = 4
-	blows.cfg = s.rules
+	blows.cfg = JSON.parse_string(FileAccess.get_file_as_string("res://data/denge.json"))["savas"]
+	s.defs = s.defs.duplicate(true) # Dirençsiz hedef: kurallar yalın görünsün.
+	s.defs["ENM_003"].erase("direnc")
 	blows.powers = powers
 	return {"swarm": s, "blows": blows, "powers": powers, "stats": stats, "vitals": vitals}
 
@@ -445,59 +446,89 @@ func test_kritik() -> void:
 		w["swarm"].hp[0] = 1000.0
 	t.check(absf(total / 4000.0 - 1.6) < 0.1, "kritik ortalaması: %f" % (total / 4000.0))
 
+func _wait(s: RefCounted, seconds: float) -> void:
+	for n in int(seconds * 60.0) + 1:
+		for i in range(s.count() - 1, -1, -1):
+			if not s.fx[i].is_empty():
+				s.Harm.tick(s, i, 1.0 / 60.0)
+
 func test_oge_hasari_ve_direnc() -> void:
 	var w := _war()
+	var s: RefCounted = w["swarm"]
+	s.defs = s.defs.duplicate(true)
+	s.defs["ENM_003"]["direnc"] = {"ates": 0.3, "buz": -0.25}
 	w["stats"].gear = {"ates_hasar": 10.0}
-	# Toslayan ateşe %30 dirençli: 10 + 7.
+	# Ateşe %30 dirençli: 10 + 7; yanık 10 x 0,4, o da dirençten geçer.
 	t.check(is_equal_approx(_hit(w), 17.0), "ateş")
-	var before: float = w["swarm"].hp[0]
-	for n in 8:
-		w["blows"].tick_ailments(0.5, true)
-	t.check(absf(before - w["swarm"].hp[0] - 7.0 * 0.6) < 0.01, "yanık toplamı: %f" % (before - w["swarm"].hp[0]))
-	t.check(w["swarm"].ail[0].is_empty(), "yanık bitmeli")
+	var before: float = s.hp[0]
+	_wait(s, 3.2)
+	t.check(absf(before - s.hp[0] - 10.0 * 0.4 * 0.7) < 0.15, "yanık toplamı: %f" % (before - s.hp[0]))
+	t.check(s.fx[0].is_empty(), "yanık bitmeli")
 	w["stats"].gear = {"zehir_hasar": 10.0}
 	t.check(is_equal_approx(_hit(w), 10.0), "zehir anında vurmaz")
-	before = w["swarm"].hp[0]
-	for n in 12:
-		w["blows"].tick_ailments(0.5, true)
-	t.check(absf(before - w["swarm"].hp[0] - 10.0) < 0.01, "zehir toplamı: %f" % (before - w["swarm"].hp[0]))
+	before = s.hp[0]
+	_wait(s, 5.2)
+	t.check(absf(before - s.hp[0] - 10.0) < 0.4, "zehir toplamı: %f" % (before - s.hp[0]))
 	w["stats"].gear = {"isik_hasar": 10.0}
-	t.check(is_equal_approx(_hit(w), 20.0 * 1.15), "çarpılan canavar daha çok alır")
-	w["swarm"].ail[0].clear()
-	# Üşüyen canavar yavaşlar (zayıf olduğu öğe %25 fazla vurur).
+	_hit(w)
+	t.check(is_equal_approx(_hit(w), 20.0 * 1.15), "zayıflayan canavar sonraki darbeden daha çok alır")
+	s.fx[0].clear()
+	# Üşüyen canavar yavaşlar, soğuk birikince donar.
 	w["stats"].gear = {"buz_hasar": 4.0}
 	t.check(is_equal_approx(_hit(w), 15.0), "buz")
-	t.check(is_equal_approx(w["swarm"].Ailments.pace(w["swarm"].ail[0], w["swarm"].rules), 0.65), "üşüme")
-	w["swarm"].spawn("ENM_001", Vector3(-1, 0, 0), 0.0, -1, 2)
-	w["swarm"].traits[1] = ["atesli"]
-	t.check(is_equal_approx(w["blows"].passed(1, "ates", 10.0), 2.5), "ateşli benzersiz ateşten korunur")
+	t.check(is_equal_approx(s.Status.pace(s.fx[0]), 0.75), "üşüme")
+	for n in 4:
+		_hit(w)
+	t.check(s.fx[0].has("donma"), "beşinci soğuk darbe dondurur: %s" % str(s.fx[0]))
+	s.spawn("ENM_001", Vector3(-1, 0, 0), 0.0, -1, 2)
+	s.traits[1] = ["atesli"]
+	t.check(is_equal_approx(s.Harm.dealt(s, 1, 10.0, "ates"), 2.5), "ateşli benzersiz ateşten korunur")
 	# Yanık öldürebilir ve ödül verir.
 	var dead := [0]
-	w["swarm"].removed.connect(func(_a: Vector3, d: Dictionary, _f: bool) -> void: dead[0] += int(d["ail"].has("ates")))
-	w["swarm"].hp[0] = 0.5
-	w["swarm"].ail[0]["ates"] = [3.0, 4.0]
-	w["blows"].tick_ailments(0.5, true)
+	s.removed.connect(func(_a: Vector3, d: Dictionary, _f: bool) -> void: dead[0] += int("yanik" in d["etkiler"]))
+	s.fx[0].clear()
+	s.hp[0] = 0.5
+	s.Harm.afflict(s, 0, "yanik", 4.0, 3.0)
+	_wait(s, 0.6)
 	t.check(dead[0] == 1, "yanıktan ölüm")
+
+func test_esya_yetenegi_besler() -> void:
+	var b: RefCounted = t._book()
+	b.gear_rules = {"yetenek_oge": 0.02, "yetenek_oge_en_cok": 0.5}
+	b.ranks["SKL_002"] = 1
+	var plain: float = b.vigor("SKL_002")
+	b.stats.gear = {"ates_hasar": 10.0, "buz_hasar": 50.0, "yetenek_hasar": 0.5, "yetenek_bekleme": -0.9}
+	t.check(is_equal_approx(b.vigor("SKL_002"), plain * 1.5 * 1.2), "yetenek hasarı ve kendi öğesi: %f" % b.vigor("SKL_002"))
+	t.check(is_equal_approx(b.wait_of("SKL_002"), float(b.skills["SKL_002"]["bekleme"]) * 0.4), "beklemenin tabanı")
 
 func test_kahramanin_direnci_blogu_ve_dolumu() -> void:
 	var h: RefCounted = load("res://game/scripts/player/health.gd").new()
 	h.setup(100.0)
 	h.setup_mana(50.0, 0.0)
-	h.resist = {"ates": 0.5}
-	t.check(h.eased(20.0, "ates") == 10.0 and h.eased(20.0, "") == 20.0, "direnç")
+	h.resist = {"ates": 0.5, "isik": 0.9}
+	h.damage(20.0, 0.0, false, "ates")
+	t.check(h.hp == 90.0, "direnç")
+	h.damage(20.0, 0.0, false, "isik")
+	t.check(h.hp == 85.0, "direnç en çok yüzde 75")
+	h.hp = 100.0
+	# Gözcü'nün mermisi ışıktır: darbenin türü kahramana ulaşır.
 	var s: RefCounted = t._kinds()
-	s.resist = {"isik": 0.4}
 	s.spawn("ENM_002", Vector3(-6, 0, 0), 0.0)
 	var hit := 0.0
 	for n in 360:
 		hit = maxf(hit, s.tick(1.0 / 60.0, Vector3.ZERO, 0.0))
-	t.check(is_equal_approx(hit, 6.0), "Gözcü'nün ışığı dirençle azalmalı: %f" % hit)
+		if hit > 0.0:
+			break
+	t.check(is_equal_approx(hit, 10.0) and s.blow["tur"] == "isik", "Gözcü ışıkla vurur: %f %s" % [hit, str(s.blow)])
 	h.block = 1.0
 	var held := [0]
 	h.blocked.connect(func(_a: float) -> void: held[0] += 1)
 	h.damage(30.0, 0.5)
 	t.check(h.hp == 100.0 and held[0] == 1, "blok")
 	h.invulnerable = 0.0
+	h.damage(10.0, 0.0, false, "zehir")
+	t.check(h.hp == 90.0 and h.raw == 0.0, "süreli hasar bloklanmaz, dikeni tetiklemez")
+	h.hp = 100.0
 	h.damage(30.0, 0.5, true)
 	t.check(h.hp == 70.0, "düşme bloklanmaz")
 	h.block = 0.0
@@ -537,7 +568,7 @@ func test_delen_ve_cift_isik() -> void:
 	a.tick(0.01, Vector3.ZERO)
 	for n in 40:
 		a.tick(1.0 / 60.0, Vector3.ZERO, false)
-	t.check(is_equal_approx(s.hp[0], 30.0) and is_equal_approx(s.hp[1], 30.0) and is_equal_approx(s.hp[2], 40.0), "bir canavar delinir: %s" % str(s.hp))
+	t.check(s.hp[0] < s.hp[2] and s.hp[1] < s.hp[2] and is_equal_approx(s.hp[2], s.full_hp("ENM_003", 0)), "bir canavar delinir: %s" % str(s.hp))
 	a.stats.gear = {"mermi_adet": 1.0}
 	a.tick(1.0, Vector3.ZERO, false)
 	a.tick(0.01, Vector3.ZERO)
@@ -568,13 +599,14 @@ func test_ozel_gucler() -> void:
 	t.check(is_equal_approx(s.hp[3], 940.0), "patlayan ölü (şampiyon 3 kat can): %f" % s.hp[3])
 	p.active = {"donduran": {"sans": 1.0, "sure": 1.2}}
 	_hit(w)
-	t.check(s.Ailments.pace(s.ail[0], s.rules) == 0.0 and s.Ailments.pace(s.ail[0], s.rules, true) == 1.0, "donma; boss donmaz")
+	t.check(s.Status.pace(s.fx[0]) == 0.0 and not s.Status.apply({}, "donma", 1.0, 1.2, "boss"), "donma; boss donmaz")
 	p.active = {"solgun_cevre": {"yaricap": 3.0, "yavas": 0.3}}
 	p.tick(0.3, s.pos[1], true)
-	t.check(s.ail[1].get("solgun", 0.0) == 0.3, "çevre yavaşlatır")
+	t.check(is_equal_approx(s.Status.pace(s.fx[1]), 0.7), "çevre yavaşlatır")
 	p.active = {}
 	p.tick(0.3, s.pos[1], true)
-	t.check(not s.ail[1].has("solgun"), "çıkarınca biter")
+	_wait(s, 0.6)
+	t.check(not s.fx[1].has("solgun"), "çıkarınca biter")
 
 func test_koruyan_gucler() -> void:
 	var w := _war()

@@ -1,0 +1,34 @@
+{
+ "id": "SKL_050",
+ "ad": "Sapma",
+ "agac": "yol",
+ "en_cok": 10,
+ "tur": "aktif",
+ "gerekli_seviye": 6,
+ "satir": 1,
+ "sutun": 0,
+ "on_kosul": "SKL_002",
+ "davranis": "isinlan",
+ "mana": 12,
+ "bekleme": 9,
+ "bekleme_seviye": -0.35,
+ "bekleme_tavan": 5.5,
+ "menzil": 6,
+ "menzil_seviye": 0.2,
+ "menzil_tavan": 8,
+ "yaricap": 2.2,
+ "hasar": 8,
+ "hasar_seviye": 2.8,
+ "hasar_turu": "fiziksel",
+ "etki": {
+  "sersem": {
+   "guc": 1,
+   "sure": 0.5,
+   "sure_seviye": 0.04,
+   "sure_tavan": 0.9
+  }
+ },
+ "sinerji": {
+  "SKL_056": 0.05
+ }
+}

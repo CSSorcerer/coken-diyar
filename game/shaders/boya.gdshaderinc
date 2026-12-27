@@ -9,11 +9,15 @@ global uniform vec4 bolge_derin : source_color;
 global uniform vec3 kahraman_yer;
 const mat4 NOKTA = mat4(vec4(0.03, 0.53, 0.16, 0.66), vec4(0.78, 0.28, 0.91, 0.41), vec4(0.22, 0.72, 0.09, 0.59), vec4(0.97, 0.47, 0.84, 0.34));
 #endif
+#ifdef POZLU
+varying float guc; // Gözün ve korun ışığı; ölünce söner.
+#endif
 varying float world_y;
 varying vec3 world_n;
 
 void vertex() {
 #ifdef POZLU
+	guc = INSTANCE_CUSTOM.w;
 	vec3 v = VERTEX;
 	vec3 n = NORMAL;
 	vec3 t = TANGENT;
@@ -54,4 +58,10 @@ void fragment() {
 	EMISSION = bolge_derin.rgb * down + bolge_kenar.rgb * fres * back * kenar * (1.0 - down);
 	EMISSION += COLOR.rgb / top * event * (0.25 + fres) + vec3(0.9) * step(0.95, event);
 	EMISSION += vec3(1.0, 0.36, 0.06) * heat * (gap * 2.4 + 0.10);
+#ifdef POZLU
+	if (UV.x > 1.5) { // Parlayan yüzey: rengi UV'de saklı (pose_bank.gd).
+		ALBEDO = vec3(0.0);
+		EMISSION = vec3((UV.x - 2.0) / 0.9, floor(UV.y) / 255.0, (fract(UV.y) - 0.05) / 0.9) * mix(0.03, 1.25, guc);
+	}
+#endif
 }

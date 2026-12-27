@@ -13,8 +13,14 @@
  "merkez_oda": "ROM_009",
  "dusmanlar": [
   "ENM_001",
+  "ENM_001",
   "ENM_002",
-  "ENM_003"
+  "ENM_002",
+  "ENM_003",
+  "ENM_004",
+  "ENM_005",
+  "ENM_006",
+  "ENM_006"
  ],
  "coken": false,
  "cokme_aralik": 0,
@@ -33,8 +39,10 @@
  "tuzaklar": [
   "TRP_001",
   "TRP_002",
-  "TRP_003"
+  "TRP_003",
+  "TRP_004",
+  "TRP_005"
  ],
  "esya_seviyesi": 10,
- "dayanim": 2.3
+ "dayanim": 5.0
 }

@@ -35,13 +35,22 @@ for f in R.glob("*/*.json"):
         if PAT.fullmatch(s) and s not in reg: err.append(f"{f.name}: bilinmeyen başvuru {s}")
 for i,e in reg.items():
     if e.get("status")=="active" and i not in files: err.append(f"{i}: active ama veri dosyası yok")
+TUR=("fiziksel","isik","ates","buz","zehir") # Hasar türleri (skills/status.gd)
+ETKI=load(R/"denge.json")["etki"]
 STAT={"hasar","hiz","can","bekleme","toplama","alan","sans","yansitma","savunma","silah_hasari","mana","koli_hasar","koli_adet",
-"mana_dolum","kritik","kritik_hasar","ates_hasar","buz_hasar","isik_hasar","zehir_hasar","diren_ates","diren_buz","diren_isik","diren_zehir","diren_hepsi",
-"can_calma","mana_calma","oldurme_can","can_dolum","altin_bulma","blok","toparlanma","atilma","yetenek_hasar","yetenek_bekleme","mermi_adet","delme"}
+"mana_dolum","kritik","kritik_hasar","ates_hasar","buz_hasar","isik_hasar","zehir_hasar",*("direnc_"+t for t in TUR),"direnc_hepsi",
+"can_calma","mana_calma","oldurme_can","can_dolum","altin_bulma","blok","toparlanma","atilma","yetenek_hasar","yetenek_bekleme","mermi_adet","delme",
+"isik_yak","alindi","sicim","kis_yolu"}
 GUC={"patlayan_olu","zincir","her_ucuncu","durgun","son_gayret","hasat","kan_bedeli","donduran","solgun_cevre","blok_dalgasi","koli_yagmuru","son_nefes","mana_kalkani","altin_zirh","atilma_kolisi"}
 for i,f in files.items():
     d=load(f); st=[d.get("stat"),(d.get("temel") or {}).get("stat"),*(d.get("sabit") or {}),*(d.get("ozellik") or {}),*(k for g in (d.get("yuvada") or {}).values() for k in g)]
-    guc=[d["etki"]] if "tur" in (d.get("etki") or {}) else list((d.get("etki") or {}).values())
+    guc=[]
+    if i[:3] in ("ITM","SET"): guc=[d["etki"]] if "tur" in (d.get("etki") or {}) else list((d.get("etki") or {}).values())
+    else: # Yetenek, tuzak ve canavar: durum etkileri ve hasar türleri.
+        for k in [*(d.get("etki") or {}),*((d.get("vurus") or {}).get("etki") or {}),*((d.get("mermi") or {}).get("etki") or {}),*(d.get("etki_direnc") or {})]:
+            if k not in ETKI: err.append(f"{i}: bilinmeyen durum etkisi {k}")
+        for k in (d.get("direnc") or {}):
+            if k not in TUR: err.append(f"{i}: bilinmeyen hasar türü {k}")
     for g in guc:
         if g.get("tur") not in GUC: err.append(f"{i}: bilinmeyen özel güç {g}")
     if i.startswith("ITM") and not {"tur","renk","malzeme"}<=set(d.get("simge") or {}): err.append(f"{i}: simge ipucu eksik")

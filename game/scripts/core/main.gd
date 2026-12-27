@@ -44,6 +44,7 @@ func _ready() -> void:
 	var rows: Array = MapBuilder.build(map, rooms, map_seed)
 	var collapse_every: float = map["cokme_aralik"] if map["coken"] else 0.0
 	var half: float = room.build(rows, karo, collapse_every, map_seed + 1)
+	room.decorate(0.07, map_seed + 2)
 	player.setup(Db.get_data("CHR_001"), half - 0.4)
 	player.is_blocked = room.is_blocked
 	room.target = player

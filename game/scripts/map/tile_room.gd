@@ -4,6 +4,8 @@ extends MultiMeshInstance3D
 signal warned
 signal fell
 
+const Models := preload("res://game/scripts/map/models.gd")
+const Decor := preload("res://game/scripts/map/decor.gd")
 const TileGrid := preload("res://game/scripts/map/tile_grid.gd")
 const WARN_COLOR := Color(1.0, 0.55, 0.15)
 const FALL_DEPTH := 7.0
@@ -16,6 +18,7 @@ var tint := Color.WHITE ## Bölge rengi.
 var elapsed := 0.0
 var _next_collapse := 0.0
 var _drawn := {}
+var decor := Decor.new()
 
 func build(rows: Array, karo_cfg: Dictionary, collapse_every: float, seed_value: int) -> float:
 	grid.setup(rows, karo_cfg, seed_value)
@@ -26,9 +29,10 @@ func build(rows: Array, karo_cfg: Dictionary, collapse_every: float, seed_value:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_colors = true
-	mm.mesh = _box(Vector3(tile_size * 0.96, 0.4, tile_size * 0.96))
+	mm.mesh = Models.mesh("MDL_006")
 	mm.instance_count = grid.width * grid.height
 	multimesh = mm
+	add_child(decor)
 	for i in grid.state.size():
 		_draw_tile(i)
 		if grid.state[i] == TileGrid.SUTUN:
@@ -116,7 +120,7 @@ func _process(delta: float) -> void:
 		_drawn[i] = true
 
 func _draw_tile(i: int) -> void:
-	var pos := tile_center(i) + Vector3(0, -0.2, 0)
+	var pos := tile_center(i)
 	var light := (i % grid.width + i / grid.width) % 2 == 0
 	var color := Color(0.42, 0.46, 0.65) if light else Color(0.34, 0.38, 0.55)
 	var scale_value := 1.0
@@ -136,24 +140,22 @@ func _draw_tile(i: int) -> void:
 			pos.y -= up * up * FALL_DEPTH
 		TileGrid.YOK, TileGrid.BOSLUK:
 			scale_value = 0.0
-	multimesh.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * scale_value), pos))
+	multimesh.set_instance_transform(i, Transform3D(Basis(Vector3.UP, (i * 7 % 4) * PI / 2).scaled(Vector3.ONE * scale_value), pos))
 	multimesh.set_instance_color(i, color * tint)
-
-func _box(size: Vector3) -> BoxMesh:
-	var box := BoxMesh.new()
-	box.size = size
-	var mat := StandardMaterial3D.new()
-	mat.vertex_color_use_as_albedo = true
-	box.material = mat
-	return box
+	decor.follow(i, pos, scale_value > 0.0)
 
 func _add_pillar(i: int) -> void:
 	var pillar := MeshInstance3D.new()
-	var mesh := BoxMesh.new()
-	mesh.size = Vector3(tile_size * 0.7, 2.6, tile_size * 0.7)
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(0.22, 0.24, 0.38)
-	mesh.material = mat
-	pillar.mesh = mesh
-	pillar.position = tile_center(i) + Vector3(0, 1.3, 0)
+	pillar.mesh = Models.mesh("MDL_007")
+	pillar.position = tile_center(i)
 	add_child(pillar)
+
+## Süsleri sağlam karolara dağıtır.
+func decorate(ratio: float, seed_value: int) -> void:
+	var tiles: Array[int] = []
+	var centers: Array[Vector3] = []
+	for i in grid.state.size():
+		if grid.state[i] == TileGrid.SAGLAM:
+			tiles.append(i)
+			centers.append(tile_center(i))
+	decor.scatter(tiles, centers, ratio, seed_value)

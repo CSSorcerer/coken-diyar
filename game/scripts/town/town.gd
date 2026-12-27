@@ -36,6 +36,12 @@ func setup(main_node: Node3D, denge: Dictionary) -> void:
 	add_child(_floor)
 	_floor.tint = Color(1.15, 0.95, 0.75)
 	_floor.build(rows, denge["karo"], 0.0, 1)
+	for at: Vector3 in [Vector3(-8, 0, -6), Vector3(8, 0, -6), Vector3(-8, 0, 6), Vector3(8, 0, 6), Vector3(-2, 0, -8), Vector3(2, 0, -8)]:
+		var tile: int = _floor.tile_at(at)
+		_floor.decor.place(tile, "MDL_008", _floor.tile_center(tile), Vector3.ZERO, 0.0)
+	for at: Vector3 in [Vector3(-7, 0, -3), Vector3(-7, 0, -1), Vector3(7, 0, 1), Vector3(-1, 0, -10)]:
+		var tile: int = _floor.tile_at(at)
+		_floor.decor.place(tile, "MDL_011", _floor.tile_center(tile), Vector3(0.3, 0, 0.2), 0.4)
 	for id: String in Db.registry:
 		if id.begins_with("NPC_") and Db.has_id(id):
 			_add_person(Db.get_data(id))

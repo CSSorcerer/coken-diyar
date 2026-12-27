@@ -28,3 +28,15 @@ static func connect_all(main: Node) -> void:
 	main.skill_view.book.cast.connect(rig.cast)
 	main.player.health.hurt.connect(rig.hit)
 	main.player.health.died.connect(rig.die)
+	main.swarm_view.swarm.slammed.connect(func(at: Vector3, radius: float) -> void:
+		main.camera.shake(0.45)
+		Audio.play("SFX_005")
+		main.room.crack(at, radius))
+	main.swarm_view.swarm.boss_stage.connect(func(stage: int) -> void:
+		main.camera.shake(0.8)
+		Audio.play("SFX_004")
+		if stage == 3:
+			main.room.grid.shrink(2))
+	main.swarm_view.swarm.removed.connect(func(_at: Vector3, data: Dictionary, _fell: bool) -> void:
+		if data.has("evre_esikleri"):
+			main.town.say(TranslationServer.translate("UI_ACT_DONE"), 6.0))

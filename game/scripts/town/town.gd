@@ -9,12 +9,12 @@ const QuestScreen := preload("res://game/scripts/ui/quest_screen.gd")
 const TownScreen := preload("res://game/scripts/ui/town_screen.gd")
 const NEAR := 2.6
 const SIZE := 12
-const FIELD_WAYPOINT := Vector3.ZERO
+const FIRST_MAP := "MAP_001"
 const TOWN_WAYPOINT := Vector3(0, 0, 6)
 
 var main: Node3D
 var inside := false
-var return_at := FIELD_WAYPOINT
+var return_at := Vector3.INF ## Kapıyla gelindiyse dönülecek yer.
 var people: Array[Dictionary] = []
 var screen := TownScreen.new()
 var journal := QuestScreen.new()
@@ -47,7 +47,7 @@ func setup(main_node: Node3D, denge: Dictionary) -> void:
 		if id.begins_with("NPC_") and Db.has_id(id):
 			_add_person(Db.get_data(id))
 	add_child(_disc(TOWN_WAYPOINT))
-	_field_marker = _disc(FIELD_WAYPOINT)
+	_field_marker = _disc(Vector3.ZERO)
 	main.add_child(_field_marker)
 	screen.inventory = main.inventory
 	screen.stash = main.stash
@@ -110,7 +110,7 @@ func _button(parent: Node, rect: Rect2, action: Callable) -> Button:
 	return b
 
 func _field_nodes() -> Array:
-	return [main.room, main.swarm_view, main.arsenal_view, main.ground_loot, main.skill_view, main.bursts, main.numbers, _field_marker]
+	return [main.room, main.swarm_view, main.arsenal_view, main.ground_loot, main.skill_view, main.bursts, main.numbers, _field_marker, main.exit_marker]
 
 func _set_zone(town: bool) -> void:
 	inside = town
@@ -119,6 +119,9 @@ func _set_zone(town: bool) -> void:
 	for node: Node in _field_nodes():
 		node.process_mode = Node.PROCESS_MODE_DISABLED if town else Node.PROCESS_MODE_INHERIT
 		node.visible = not town
+	_field_marker.visible = not town and _has_waypoint()
+	_field_marker.position = main.start_at + Vector3(0, 0.04, 0)
+	main.exit_marker.visible = not town and main.exit_at != Vector3.INF
 	var ground: Node = _floor if town else main.room
 	var player: Node3D = main.player
 	player.ground = ground
@@ -126,22 +129,37 @@ func _set_zone(town: bool) -> void:
 	player.half_extent = ground.grid.width * ground.tile_size * 0.5 - 0.4
 	main.skill_view.book.trail.clear()
 	var v := FileAccess.get_file_as_string("res://version.txt").strip_edges()
-	main.get_node("Ui/Label").text = "%s\nv%s · #%06d" % [tr("UI_TOWN" if town else "MAP_001_NAME"), v, main.map_seed]
+	main.get_node("Ui/Label").text = "%s\nv%s · #%06d" % [tr("UI_TOWN" if town else main.map_id + "_NAME"), v, main.map_seed]
 
 func process_floor(town: bool) -> void:
 	_floor.process_mode = Node.PROCESS_MODE_INHERIT if town else Node.PROCESS_MODE_DISABLED
 
 ## Kasabaya gir. `back`: sahaya dönünce çıkılacak yer.
-func enter(back := FIELD_WAYPOINT) -> void:
+func enter(back := Vector3.INF) -> void:
 	return_at = back
 	_set_zone(true)
 	_place(Vector3.ZERO)
 
 func leave() -> void:
+	# Geçidi olmayan bölgeye (arena) yalnız kapıyla dönülür.
+	if return_at == Vector3.INF and not _has_waypoint():
+		main.load_map(FIRST_MAP)
 	_set_zone(false)
-	_place(return_at)
+	_place(main.start_at if return_at == Vector3.INF else return_at)
 	# Döner dönmez vurulma olmasın.
 	main.player.health.invulnerable = 1.5
+
+func _has_waypoint() -> bool:
+	return not Db.get_data(main.map_id).has("gecitsiz")
+
+## Merdivenden sonraki bölgeye.
+func descend() -> void:
+	main.load_map(Db.get_data(main.map_id)["cikis"])
+	return_at = Vector3.INF
+	_set_zone(false)
+	_place(main.start_at)
+	main.player.health.invulnerable = 1.5
+	main.save_game()
 
 func _place(at: Vector3) -> void:
 	main.player.position = at
@@ -157,9 +175,12 @@ func use_portal() -> void:
 		main.save_game()
 
 func interact() -> void:
+	if near == "cikis":
+		descend()
+		return
 	if near == "gecit":
 		if inside:
-			return_at = FIELD_WAYPOINT
+			return_at = Vector3.INF
 			leave()
 		else:
 			enter()
@@ -172,25 +193,30 @@ func interact() -> void:
 			"sifaci":
 				main.player.health.hp = main.player.health.max_hp
 				main.player.health.mana = main.player.health.max_mana
-				_say(tr("UI_HEALED"))
+				say(tr("UI_HEALED"))
 			"bilge":
-				_say(tr("UI_IDENTIFIED") if Trade.identify_all(main.inventory) > 0 else tr("UI_NOTHING"))
+				say(tr("UI_IDENTIFIED") if Trade.identify_all(main.inventory) > 0 else tr("UI_NOTHING"))
 			var job:
 				screen.open(job)
 
-func _say(text: String) -> void:
+func say(text: String, time := 2.0) -> void:
 	_message = text
-	_message_left = 2.0
+	_message_left = time
 
 func _find_near() -> String:
 	var at: Vector3 = main.player.position
-	if at.distance_to(TOWN_WAYPOINT if inside else FIELD_WAYPOINT) <= 1.6:
+	if not inside and at.distance_to(main.exit_at) <= 2.0:
+		return "cikis"
+	if at.distance_to(TOWN_WAYPOINT if inside else main.start_at) <= 1.6 and (inside or _has_waypoint()):
 		return "gecit"
 	if inside:
 		for person in people:
 			if at.distance_to(person["konum"]) <= NEAR:
 				return person["veri"]["id"]
 	return ""
+
+func _waypoint_text() -> String:
+	return "%s: %s" % [tr("UI_WAYPOINT"), tr((main.map_id if _has_waypoint() else FIRST_MAP) + "_NAME")]
 
 func _process(delta: float) -> void:
 	if main == null:
@@ -207,12 +233,14 @@ func _process(delta: float) -> void:
 	if _message_left > 0.0:
 		_talk.text = _message
 	elif near == "gecit":
-		_talk.text = tr("UI_WAYPOINT_FIELD" if inside else "UI_WAYPOINT_TOWN")
+		_talk.text = _waypoint_text() if inside else tr("UI_WAYPOINT_TOWN")
+	elif near == "cikis":
+		_talk.text = "%s: %s" % [tr("UI_DESCEND"), tr(String(Db.get_data(main.map_id)["cikis"]) + "_NAME")]
 	elif near != "":
 		_talk.text = tr(near + "_NAME")
 	# Kasabada çıkış hep görünür; kapıyla gelindiyse aynı yere döner.
 	if inside:
-		_portal.text = tr("UI_WAYPOINT_FIELD" if return_at == FIELD_WAYPOINT else "UI_PORTAL_BACK")
+		_portal.text = _waypoint_text() if return_at == Vector3.INF else tr("UI_PORTAL_BACK")
 	else:
 		_portal.text = "%s (%d)" % [tr("UI_PORTAL"), main.inventory.portals]
 	_portal.disabled = not inside and main.inventory.portals <= 0

@@ -174,3 +174,10 @@ UI_UNIQUE_3,Küflü Hasan,Mouldy Hasan
 UI_UNIQUE_4,Kör Bekçi,The Blind Warden
 UI_UNIQUE_5,Taş Yutan,Stone Eater
 UI_UNIQUE_6,Geç Kalan,The Latecomer
+MAP_007_NAME,Yeraltı Mezarı,Buried Crypt
+MAP_008_NAME,Bekçi Arenası,Warden's Arena
+QST_004_NAME,Mezar Bekçisi,The Grave Warden
+QST_004_DESC,Yeraltı Mezarı'ndan geç ve Mezar Bekçisi'ni yen.,Pass through the crypt and defeat the Grave Warden.
+UI_WAYPOINT,Geçit,Waypoint
+UI_DESCEND,İn,Descend
+UI_ACT_DONE,Mezar Bekçisi yenildi!,Grave Warden defeated!

@@ -9,6 +9,7 @@ const COLOR := Color(1.0, 0.48, 0.18)
 var swarm: RefCounted
 var _shots: MultiMesh
 var _lines: MultiMesh
+var _circles: MultiMesh
 var _names: Array[Label3D] = []
 
 func setup(source: RefCounted) -> void:
@@ -22,6 +23,11 @@ func setup(source: RefCounted) -> void:
 	var line := BoxMesh.new()
 	line.size = Vector3(0.8, 0.04, 1.0)
 	_lines = _layer(line, 0.5, MAX_LINES)
+	var disc := CylinderMesh.new()
+	disc.top_radius = 1.0
+	disc.bottom_radius = 1.0
+	disc.height = 0.05
+	_circles = _layer(disc, 0.45, 12)
 	for n in 3:
 		var label := Label3D.new()
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -57,10 +63,17 @@ func _process(_delta: float) -> void:
 	_shots.visible_instance_count = shots
 	for n in shots:
 		_shots.set_instance_transform(n, Transform3D(Basis.IDENTITY, swarm.shots[n]["pos"]))
+	var circles := mini(swarm.slams.size(), 12)
+	_circles.visible_instance_count = circles
+	for n in circles:
+		var slam: Dictionary = swarm.slams[n]
+		# İnmeye yakın yanıp söner.
+		var r: float = slam["radius"] * (1.0 if slam["left"] > 0.35 or fmod(slam["left"], 0.12) > 0.05 else 0.9)
+		_circles.set_instance_transform(n, Transform3D(Basis.from_scale(Vector3(r, 1, r)), slam["pos"] + Vector3(0, 0.08, 0)))
 	var lines := 0
 	var named := 0
 	for i: int in swarm.count():
-		if swarm.phase[i] == Brain.HAZIRLIK and lines < MAX_LINES:
+		if swarm.phase[i] == Brain.HAZIRLIK and swarm.defs[swarm.kind[i]].has("hucum_hizi") and lines < MAX_LINES:
 			var data: Dictionary = swarm.defs[swarm.kind[i]]
 			var reach := float(data["hucum_hizi"]) * float(data["hucum_sure"])
 			var aim: Vector3 = swarm.aim[i]

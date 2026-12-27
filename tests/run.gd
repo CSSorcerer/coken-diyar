@@ -333,6 +333,16 @@ func test_harita_tek_parca_ve_tekrarlanir() -> void:
 	check(broken == 0, "%d tohumda harita kopuk" % broken)
 	check(different.size() > 190, "haritalar çeşitli değil: %d" % different.size())
 	check(str(builder.build(map, rooms, 5)) == str(builder.build(map, rooms, 5)), "aynı tohum aynı harita olmalı")
+	var crypt: Dictionary = db.get_data("MAP_007")
+	for id: String in crypt["odalar"]:
+		rooms[id] = db.get_data(id)["izgara"]
+	broken = 0
+	for seed_value in 100:
+		var g := TileGrid.new()
+		g.setup(builder.build(crypt, rooms, seed_value), cfg, 1)
+		if not g.is_connected_without([]):
+			broken += 1
+	check(broken == 0, "%d tohumda zindan kopuk" % broken)
 	var turned: Array = builder.transform(["ab", "cd"], 1, false)
 	check(turned == ["ca", "db"], "döndürme: %s" % str(turned))
 	db.free()
@@ -534,7 +544,7 @@ func test_gorev() -> void:
 	for n in 15:
 		q.on_kill("ENM_001", n < 2)
 	check(q.status("QST_001") == "hazir" and q.progress("QST_002") == 2, "sayım: %s" % str(q.state))
-	check(q.turn_in("QST_001", h, inv, l) and inv.gold == 100 and h.skill_points == 1 and q.offer_of("NPC_002") == "", "teslim")
+	check(q.turn_in("QST_001", h, inv, l) and inv.gold == 100 and h.skill_points == 1 and q.offer_of("NPC_002") == "QST_004", "teslim")
 	check(not q.turn_in("QST_001", h, inv, l), "iki kez ödül")
 	q.on_kill("ENM_003", true)
 	check(q.turn_in("QST_002", h, inv, l) and inv.bag.size() == 1 and inv.bag[0]["esya"]["nadirlik"] == "nadir", "eşya ödülü")
@@ -545,7 +555,7 @@ func test_gorev() -> void:
 
 func test_modeller_yuklenir() -> void:
 	var models: GDScript = load("res://game/scripts/map/models.gd")
-	for n: int in [2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]:
+	for n: int in [2, 3, 4, 5, 20, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]:
 		var mesh: Mesh = models.mesh("MDL_%03d" % n)
 		var mat: StandardMaterial3D = mesh.surface_get_material(0)
 		check(mesh.get_surface_count() >= 1 and mat.vertex_color_use_as_albedo, "köşe rengi yok: MDL_%03d" % n)
@@ -604,3 +614,42 @@ func test_benzersiz_canavar() -> void:
 	var l := _loot()
 	var items: Array = l.drops(got[0], 0.0).filter(func(d: Dictionary) -> bool: return d["tur"] == "esya")
 	check(items.size() == 4 and items[0]["esya"]["nadirlik"] == "nadir", "benzersiz ganimeti")
+
+func test_boss_evreleri() -> void:
+	var s := _kinds()
+	var db := _db()
+	s.defs["BOS_001"] = db.get_data("BOS_001")
+	db.free()
+	s.spawn("BOS_001", Vector3(-4, 0, 0), 0.0)
+	var stages: Array = []
+	var landed := [0]
+	s.boss_stage.connect(func(n: int) -> void: stages.append(n))
+	s.slammed.connect(func(_p: Vector3, _r: float) -> void: landed[0] += 1)
+	var hit := 0.0
+	for n in 300:
+		hit = maxf(hit, s.tick(1.0 / 60.0, Vector3(-9, 0, 0), 0.0))
+	check(landed[0] >= 1 and hit >= 25.0, "darbe: %d, hasar %f" % [landed[0], hit])
+	s.hp[0] = 1800.0 * 0.5
+	for n in 600:
+		s.tick(1.0 / 60.0, Vector3(-9, 0, 0), 0.0)
+	check(s.count() > 1, "2. evrede Tümsek çağırmalı")
+	s.hp[0] = 1800.0 * 0.2
+	s.tick(1.0 / 60.0, Vector3(-9, 0, 0), 0.0)
+	check(stages == [2, 3], "evreler: %s" % str(stages))
+	s.pos[0] = Vector3(8, 0, 0)
+	s.tick(1.0 / 60.0, Vector3(-9, 0, 0), 0.0)
+	check(s.falling[0] == 0.0 and s.boss_index() == 0, "boss düşmemeli")
+	s.clear()
+	check(s.count() == 0 and s.traits.is_empty(), "temizleme")
+
+func test_arena_daralir_kalici() -> void:
+	var g := TileGrid.new()
+	var rows: Array = []
+	for y in 8:
+		rows.append("........")
+	g.setup(rows, _karo_cfg(), 1)
+	g.shrink(2)
+	for n in 60 * 30:
+		g.tick(1.0 / 60.0)
+	check(g.state[0] == TileGrid.BOSLUK and g.state[27] == TileGrid.SAGLAM and g.active.is_empty(), "kenar kalıcı düşmeli: %d" % g.state[0])
+	check(g.is_connected_without([]), "kalan tek parça")

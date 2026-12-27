@@ -39,5 +39,7 @@
   "en_az_uzaklik": 11,
   "benzersiz": 2
  },
- "merkez_oda": "ROM_008"
+ "merkez_oda": "ROM_008",
+ "cikis": "MAP_007",
+ "guc": 1.0
 }

@@ -48,7 +48,7 @@ func _draw_swarm() -> void:
 		var to := player.position - p
 		# Yürürken hafif zıplama ve ezilme.
 		var bob := absf(sin(room.elapsed * 9.0 + p.x + p.z)) if swarm.falling[i] <= 0.0 else 0.0
-		var size: float = [1.25, 1.7, 2.2][swarm.champion[i]]
+		var size: float = swarm.defs[swarm.kind[i]].get("olcek", [1.25, 1.7, 2.2][swarm.champion[i]])
 		var basis := Basis(Vector3.UP, atan2(to.x, to.z)) * Basis.from_scale(Vector3(1.06 - bob * 0.1, 0.92 + bob * 0.14, 1.06 - bob * 0.1) * size)
 		var id := swarm.kind[i]
 		var mm: MultiMesh = _layers[id]

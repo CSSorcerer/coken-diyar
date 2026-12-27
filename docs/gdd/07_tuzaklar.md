@@ -6,4 +6,5 @@ Veri: `data/traps/`. Tuzak oyuncuya da düşmana da zarar verir ve önceden bell
 | TRP_002 | Alev Çatlağı | 4 sn'de bir 1.5 sn yanar |
 | TRP_003 | Salınan Çan | hat boyunca sallanır, savurur |
 Bölge verisindeki `tuzaklar` listesinden, odadaki her `T` için tohumla biri seçilir. Hasar bölge gücüyle çarpılır; atılırken tuzak vurmaz; uyuyan canavar etkilenmez.
+**Her tuzak çalışınca çevresi de parçalanır:** karolar çatlar, üstteki tavan, kemer ya da dallardan parça düşer; büyük parça gölgesiyle haber verir ve hasar verir (15).
 Tam sürüm: her temaya 2 yeni tuzak.

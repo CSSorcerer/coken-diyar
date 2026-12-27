@@ -1,7 +1,7 @@
 # ÇÖKEN DİYAR (çalışma adı) — her oturumda geçerli kurallar
 
 3D, sabit eğik kameralı, Diablo 2 tarzı karanlık aksiyon RPG. Godot 4.7.2 (GDScript, Compatibility). Modeller Blender Python ile kodla üretilir (GLB).
-**Hedef: Steam (Windows, sonra Steam Deck); ama Steam işleri en sona ertelendi, önce oyun büyütülür (`TAM.md`).** Kontrol fare + klavye. Kullanıcının bilgisayarı yok: telefondan web sürümünde dener, bu yüzden dokunmatik kontroller deneme için korunur. APK yalnız kullanıcı isterse konuşulur.
+**Hedef: Windows bilgisayar, en zayıfında bile akıcı. Mağaza işi planda yok; kullanıcı açmadan sözünü etme.** Öncelik: resim gibi görüntü (08), her olayda beş katman detay (15), sıkı performans bütçesi (11). Kontrol fare + klavye. Kullanıcının bilgisayarı yok: telefondan web sürümünde dener, bu yüzden dokunmatik kontroller deneme için korunur. APK yalnız kullanıcı isterse konuşulur.
 **Her işin sonunda oynama linkini yaz:** https://cssorcerer.github.io/coken-diyar/ (önce yayınlandığını doğrula).
 Kullanıcı Türkçe konuşur, yazılımcı değildir, telefondan çalışır. Kısa ve sade Türkçe yaz.
 
@@ -9,7 +9,7 @@ Kullanıcı Türkçe konuşur, yazılımcı değildir, telefondan çalışır. K
 Sıradaki kartları sormadan, art arda yap ve ana dala birleştir (bir oturumda birden çok kart olabilir). Yalnız kullanıcının oynayıp karar vermesi gereken kartta (T-D09 gibi) veya büyük tasarım kararında dur.
 
 ## Oturum akışı ("Sıradaki görevi yap" = bu adımlar; bir oturum = bir kart)
-1. `docs/DURUM.md` oku. Sıradaki kartı al: `grep -A5 "^## T-S03" docs/gorevler/STEAM.md`; T-F kartları `TAM.md`de (dosyanın tamamını okuma).
+1. `docs/DURUM.md` oku. Sıradaki kartı al: `docs/gorevler/TAM.md`.
 2. Yalnız kartın "Oku" satırındaki dosyaları oku (sayılar = `docs/gdd/` numarası).
 3. `bash tools/setup.sh` ile Godot'yu kur (saniyeler sürer).
 4. Yap. Her çalışan adımda commit: `T-D04: kısa açıklama`.

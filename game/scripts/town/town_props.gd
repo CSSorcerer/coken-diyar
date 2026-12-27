@@ -1,19 +1,14 @@
 extends RefCounted
-## Kasabanın görsel parçaları: geçit dairesi ve kişi etiketi.
+## Kasabanın görsel parçaları: geçit taşı ve kişi etiketi.
 
-static func disc(at: Vector3) -> MeshInstance3D:
-	var mesh := CylinderMesh.new()
-	mesh.top_radius = 1.0
-	mesh.bottom_radius = 1.0
-	mesh.height = 0.05
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.albedo_color = Color(0.35, 0.8, 1.0, 0.5)
-	mesh.material = mat
-	var node := MeshInstance3D.new()
-	node.mesh = mesh
-	node.position = at + Vector3(0, 0.04, 0)
+const Models := preload("res://game/scripts/map/models.gd")
+const Glow := preload("res://game/scripts/fx/glow.gd")
+
+## Oyulmuş geçit taşı; oyuklarından mavi ışık sızar.
+static func waypoint(at: Vector3) -> Node3D:
+	var node := Models.build("MDL_035", ["gecit_tasi"])
+	node.add_child(Glow.disc(Color(0.2, 0.6, 1.0, 0.55), 4.0))
+	node.position = at
 	return node
 
 static func name_label(text: String, height: float) -> Label3D:

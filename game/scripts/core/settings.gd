@@ -2,8 +2,9 @@ extends RefCounted
 ## Oyuncu ayarları (user://settings.json): ses, dil, sarsıntı, tam ekran, görüntü, tuşlar.
 
 const PATH := "user://settings.json"
+const LANGUAGES := ["en", "tr"] ## Asıl dil İngilizce; aygıtın diline bakılmaz. Eski "dil" ayarı okunmaz.
 
-static var values := {"muzik": 0.7, "efekt": 0.8, "dil": "", "sarsinti": true, "tam_ekran": true, "kalite": -1.0, "cozunurluk": 1.0, "tuslar": {}}
+static var values := {"muzik": 0.7, "efekt": 0.8, "language": "en", "sarsinti": true, "tam_ekran": true, "kalite": -1.0, "cozunurluk": 1.0, "tuslar": {}}
 
 static func restore() -> void:
 	if FileAccess.file_exists(PATH):
@@ -46,5 +47,4 @@ static func apply() -> void:
 		if bus >= 0:
 			AudioServer.set_bus_volume_db(bus, linear_to_db(maxf(values[pair[1]], 0.0001)))
 			AudioServer.set_bus_mute(bus, values[pair[1]] <= 0.0)
-	if values["dil"] != "":
-		TranslationServer.set_locale(values["dil"])
+	TranslationServer.set_locale(values["language"] if values["language"] in LANGUAGES else "en")

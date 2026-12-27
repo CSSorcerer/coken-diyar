@@ -32,3 +32,4 @@
 - 0.9.6: Tarayıcıdaki tuş adı hatası giderildi; Windows sürümü oyun sayfasından iner.
 - 0.10.0: Yeni görüntünün örneği (menüde "Yeni görüntüyü dene"): boyanmış mezarlık köşesi, yeni Kurye ve Tümsek. Yavaş aygıtta kalite kendiliğinden iner; görüntü bütçesi ölçülür.
 - 0.11.0: Kurye, üç canavar ve Mezar Bekçisi yeni boyanmış modelleri ve iskelet animasyonlarıyla bütün bölgelerde. Ölen canavar yerinde yıkılıp yerde kalır.
+- 0.12.0: Eski görüntü tamamen kalktı. Kasaba, iki mezarlık, yeraltı mezarı ve arena boyanmış; köylüler iskeletli, eşya, sandık, geçit taşı ve tuzaklar yeni. Oyun her aygıtta İngilizce açılır (kayıtlar korunur). GDD 15'e aşırı detay kuralı.

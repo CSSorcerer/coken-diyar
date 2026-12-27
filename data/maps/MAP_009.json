@@ -1,6 +1,7 @@
 {
  "id": "MAP_009",
  "ad": "Mezarlık Yolu",
+ "gorunum": "mezarlik_yolu",
  "odalar": [
   "ROM_001",
   "ROM_002",
@@ -26,11 +27,6 @@
  "coken": false,
  "cokme_aralik": 0,
  "guc": 0.7,
- "renk": [
-  0.95,
-  1.0,
-  0.9
- ],
  "cikis": "MAP_001",
  "obek": {
   "sayi": 13,

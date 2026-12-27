@@ -2,7 +2,10 @@ config_version=5
 
 [application]
 
-config/name="Çöken Diyar"
+; Klasör adı eskisi gibi kalır: oyun adı değişince eski kayıtlar kaybolmasın.
+config/name="Crumbling Realm"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="godot/app_userdata/Çöken Diyar"
 run/main_scene="res://game/scenes/main.tscn"
 config/icon="res://assets/icon/simge.png"
 config/quit_on_go_back=false
@@ -25,9 +28,25 @@ window/stretch/aspect="expand"
 
 locale/translations=PackedStringArray("res://localization/metin.tr.translation", "res://localization/metin.en.translation")
 locale/fallback="en"
+locale/test="en"
 
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
+
+[shader_globals]
+
+bolge_kenar={
+"type": "color",
+"value": Color(0.77, 0.87, 1, 1)
+}
+bolge_derin={
+"type": "color",
+"value": Color(0.2, 0.3, 0.41, 1)
+}
+kahraman_yer={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}

@@ -3,6 +3,8 @@
 
 **Tür:** Diablo 2 tarzı karanlık aksiyon RPG (2026-12-27'de roguelite'tan çevrildi). Yalnız tür ve oynanış mantığı örnek alınır; hiçbir oyunun adı, karakteri, görseli, müziği veya metni kullanılmaz.
 
+**Dil:** Oyunun ana dili İngilizce. Oyunda görünen her yazı İngilizcedir.
+
 **Araçlar:** Oyun **Godot 4.7.2**, modeller **Blender** (Python betiğiyle, GLB). **Hedef:** Windows bilgisayar, **en zayıf bilgisayarda bile akıcı**. Tek kişilik. Kullanıcının bilgisayarı olmadığı için deneme telefondaki web sürümünden yapılır; dokunmatik kontroller bunun içindir, ürün değildir.
 
 ## Altı direk
@@ -11,7 +13,7 @@
 3. **Karanlık atmosfer:** kasaba güvenli, dışarısı tekinsiz; az ama güçlü ışık. Absürt mizah seyrek.
 4. **Çöken diyar:** bazı bölgelerde ve boss dövüşlerinde zemin çöker. Tehlike ve silahtır, ana oyun değildir.
 5. **Resim gibi görüntü:** elle boyanmış hissi, katmanlı derinlik, güçlü silüet (08). Hollow Knight gibi oyunların sanat özeni hedeflenir; çizimi, karakteri ve dünyası kopyalanmaz.
-6. **Detay takıntısı:** her olay hazırlık, an, çevrenin tepkisi, iz ve sesle yaşanır (15).
+6. **Detay takıntısı:** eklenen her şey aşırı detaylıdır ve her detayın bir anlamı vardır; her olay hazırlık, an, çevrenin tepkisi, iz ve sesle yaşanır (15).
 
 ## Aşamalar
 | | DEMO | TAM SÜRÜM |

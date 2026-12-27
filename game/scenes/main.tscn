@@ -42,7 +42,7 @@ environment = SubResource("e")
 transform = Transform3D(0.866, 0.25, -0.433, 0, 0.866, 0.5, 0.5, -0.433, 0.75, 0, 5, 0)
 light_color = Color(1, 0.75, 0.5, 1)
 
-[node name="Zemin" type="MultiMeshInstance3D" parent="."]
+[node name="Zemin" type="Node3D" parent="."]
 script = ExtResource("2")
 
 [node name="Oyuncu" type="Node3D" parent="."]

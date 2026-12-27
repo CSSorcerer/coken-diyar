@@ -1,6 +1,6 @@
 # 08 Sanat kılavuzu
 **Hedef:** en az `docs/referans/konsept.jpg` kadar güzel, sonra onu aşan; resim gibi, karanlık ve şiirsel. Kamera sabit eğik.
-**Şu anki durum (2026-12-27):** oyun bu hedefin çok gerisinde. Modeller düz renkli, dokusuz, geçici düzeyde; en yüksek kalitede de öyle.
+**Eski düz görünüm silindi (kullanıcı kararı, 2026-12-27).** Bütün bölgeler ve kasaba boyanmış takımlarla çizilir; yeni bölge de baştan böyle yapılır.
 
 ## Resim gibi görüntünün kuralları
 - **Doku:** her yüzeyde elle boyanmış hissi veren doku (Blender'da üretilir): taş damarı, aşınma, yosun, pas, kir. Düz renk yüzey kalmaz.
@@ -28,16 +28,22 @@
 
 ## Model üretimi: Blender
 Bütün modeller **Blender** ile Python betiğinden üretilir; elle modelleme ve hazır paket yok.
-- `bash tools/setup_blender.sh`, sonra `python3 tools/blender/MDL_001.py` → `assets/models/MDL_001.glb` + `/tmp/MDL_001.png` önizleme.
+- `bash tools/setup_blender.sh`, sonra `python3 tools/blender/MDL_024.py` → `assets/models/MDL_024.glb` + ortak atlas (`assets/textures/mezarlik_*`).
 - Ortak yardımcılar `tools/blender/common.py`. Sabit seed. 1 birim = 1 m, orijin ayak altı, ileri -Z.
 - Üçgen ve doku bütçesi `data/models/`; betik denetler. Ayrıntı üçgenle değil dokuyla verilir.
 - Önizleme kullanıcıya gösterilir ama beklenmez; beğenmezse söyler.
+
+## Bölge görünümü ve döşeme
+- Işık, sis, gök, toz ve ot ayarı: `data/gorunum.json`; harita `gorunum` alanıyla seçer. Her bölgenin havası ayrıdır (test denetler).
+- Rastgele bölgeyi `furnisher.gd` tohumla döşer: fenerler giriş-çıkış yolunu aydınlatır; mezar yeri, yas köşesi, mezarcı işi, lahit, boşluk kenarı `prop_groups.gd`dedir; bölge dışı `rim.gd`. Yeni süs = yeni öbek (sebebi olmalı, 15).
+- Büyük parça yalnız `#` karoda durur ve yol keser. Kasabanın yerleşimi `data/kasaba.json`.
+- Çizim `layers.gd`: parça başına tek çizim, yalnız görünen karolar; harita büyüyünce bütçe artmaz. Kahramanın önüne geçen sütun ve duvar noktalı erir.
 
 ## Animasyon (iskelet)
 Kemik, ağırlık ve klipler Blender betiğinde kodla verilir: `tools/blender/iskelet.py` (`rig`, `bind`, `clip`). Klip = zaman (0-1) alan işlev.
 - Kurye: Skeleton3D + AnimationPlayer (`hero_rig.gd`). Klipler: idle run attack run_attack cast hit die.
 - Canavar ve boss: kemik pozları dokuya yazılır (`pose_bank.gd`), MultiMesh içinde gölgelendirici okur; köşe başına en çok 2, model başına en çok 32 kemik. Klip seçimi `swarm_anim.gd`.
 - Düşük ve orta kalitede yarı üçgenli hâl kendiliğinden kullanılır; ekran dışındaki canavar çizilmez.
-- Oyun içi resim: `bash tools/vitrin.sh <harita> <sira|dovus|olum|boss|kurye:klip:0.5> resim.png [kareler]`.
+- Oyun içi resim: `bash tools/vitrin.sh <harita> <sira|dovus|olum|boss|kurye:klip:0.5|gez:x:z|gez:yol:0.5|ganimet|tuzak:TRP_001> resim.png [kareler]`.
 
 Yapay zekâ ile üretilen görsel/ses `assets/KAYNAKLAR.md`ye yazılır.

@@ -213,7 +213,7 @@
  },
  "MAP_010": {
   "ad": "Örnek Köşe",
-  "status": "active"
+  "status": "deprecated"
  },
  "MDL_001": {
   "ad": "Kurye",
@@ -242,75 +242,93 @@
  },
  "MDL_006": {
   "ad": "Mezarlık karosu",
-  "status": "active"
+  "status": "deprecated",
+  "replaced_by": "MDL_024"
  },
  "MDL_007": {
   "ad": "Sütun",
-  "status": "active"
+  "status": "deprecated",
+  "replaced_by": "MDL_024"
  },
  "MDL_008": {
   "ad": "Fener",
-  "status": "active"
+  "status": "deprecated",
+  "replaced_by": "MDL_024"
  },
  "MDL_009": {
   "ad": "Mezar taşı",
-  "status": "active"
+  "status": "deprecated",
+  "replaced_by": "MDL_024"
  },
  "MDL_010": {
   "ad": "Kırık çit",
-  "status": "active"
+  "status": "deprecated",
+  "replaced_by": "MDL_024"
  },
  "MDL_011": {
   "ad": "Koli",
-  "status": "active"
+  "status": "deprecated",
+  "replaced_by": "MDL_024"
  },
  "MDL_012": {
   "ad": "Satıcı",
-  "status": "active"
+  "status": "deprecated",
+  "replaced_by": "MDL_032"
  },
  "MDL_013": {
   "ad": "Şifacı",
-  "status": "active"
+  "status": "deprecated",
+  "replaced_by": "MDL_033"
  },
  "MDL_014": {
   "ad": "Bilge",
-  "status": "active"
+  "status": "deprecated",
+  "replaced_by": "MDL_034"
  },
  "MDL_015": {
   "ad": "Sandık",
-  "status": "active"
+  "status": "deprecated",
+  "replaced_by": "MDL_035"
  },
  "MDL_016": {
   "ad": "Altın yığını",
-  "status": "active"
+  "status": "deprecated",
+  "replaced_by": "MDL_035"
  },
  "MDL_017": {
   "ad": "İksir şişesi",
-  "status": "active"
+  "status": "deprecated",
+  "replaced_by": "MDL_035"
  },
  "MDL_018": {
   "ad": "Tomar",
-  "status": "active"
+  "status": "deprecated",
+  "replaced_by": "MDL_035"
  },
  "MDL_019": {
   "ad": "Eşya çıkını",
-  "status": "active"
+  "status": "deprecated",
+  "replaced_by": "MDL_035"
  },
  "MDL_020": {
   "ad": "Merdiven",
-  "status": "active"
+  "status": "deprecated",
+  "replaced_by": "MDL_036"
  },
  "MDL_021": {
   "ad": "Dikenli plaka",
-  "status": "active"
+  "status": "deprecated",
+  "replaced_by": "MDL_036"
  },
  "MDL_022": {
   "ad": "Alev çatlağı",
-  "status": "active"
+  "status": "deprecated",
+  "replaced_by": "MDL_036"
  },
  "MDL_023": {
   "ad": "Salınan çan",
-  "status": "active"
+  "status": "deprecated",
+  "replaced_by": "MDL_036"
  },
  "MDL_024": {
   "ad": "Boyanmış mezarlık takımı",
@@ -334,6 +352,34 @@
  },
  "MDL_029": {
   "ad": "Boyanmış Mezar Bekçisi",
+  "status": "active"
+ },
+ "MDL_030": {
+  "ad": "Boyanmış zindan takımı",
+  "status": "active"
+ },
+ "MDL_031": {
+  "ad": "Boyanmış kasaba takımı",
+  "status": "active"
+ },
+ "MDL_032": {
+  "ad": "Boyanmış Satıcı",
+  "status": "active"
+ },
+ "MDL_033": {
+  "ad": "Boyanmış Şifacı",
+  "status": "active"
+ },
+ "MDL_034": {
+  "ad": "Boyanmış Bilge",
+  "status": "active"
+ },
+ "MDL_035": {
+  "ad": "Boyanmış eşya, sandık ve geçit taşı",
+  "status": "active"
+ },
+ "MDL_036": {
+  "ad": "Boyanmış tuzaklar ve merdiven",
   "status": "active"
  },
  "MUS_001": {

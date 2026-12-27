@@ -3,6 +3,7 @@
 3D, sabit eğik kameralı, Diablo 2 tarzı karanlık aksiyon RPG. Godot 4.7.2 (GDScript, Compatibility). Modeller Blender Python ile kodla üretilir (GLB).
 **Hedef: Windows bilgisayar, en zayıfında bile akıcı. Mağaza işi planda yok; kullanıcı açmadan sözünü etme.** Öncelik: resim gibi görüntü (08), her olayda beş katman detay (15), sıkı performans bütçesi (11). Kontrol fare + klavye. Kullanıcının bilgisayarı yok: telefondan web sürümünde dener, bu yüzden dokunmatik kontroller deneme için korunur. APK yalnız kullanıcı isterse konuşulur.
 **Her işin sonunda oynama linkini yaz:** https://cssorcerer.github.io/coken-diyar/ (önce yayınlandığını doğrula).
+**Oyunun ana dili İngilizce; ekrana çıkan her yazı İngilizce olur. Eklenen her şey aşırı detaylı ve anlamlı olur (15).**
 Kullanıcı Türkçe konuşur, yazılımcı değildir, telefondan çalışır. Kısa ve sade Türkçe yaz.
 
 ## Kullanıcının kalıcı talimatı

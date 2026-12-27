@@ -1,26 +1,29 @@
 # 01 Oynanış
 ## Döngü
-Karakter seç → prosedürel harita → sürüyü kes → tecrübe → seviye (3 karttan 1) → ganimet → boss → sonuç → Ruh Parası ile kalıcı güç → yeni tur.
-**10 saniyelik döngü:** sürüyü peşine tak → çatlayan karolara çek → atılmayla kaç → sürü düşsün → ganimeti topla.
+Kasabada görev al → kapıdan çık → canavar öbeklerini kes → ganimet ve altın topla → seviye atla (nitelik + yetenek puanı) → kasabaya dön, sat/al/iyileş → daha derine in → boss → yeni bölge.
 
 ## Kontroller (Input Map eylem adı)
 | Eylem | Klavye | Kumanda | Dokunmatik |
 |---|---|---|---|
-| hareket (move_*) | WASD | sol çubuk | ekranın sol yarısı, yüzen çubuk |
-| atılma (dash) | Boşluk | A | sağ alt büyük düğme |
-| yetenek (skill) | Sağ tık | X | yanındaki düğme |
-| envanter (inventory) / durdur (pause) | I / Esc | Y / Start | üst köşe |
-Silahlar kendiliğinden, en yakın düşmana ateş eder. Yetenek en yakın kalabalığa gider; fare varsa imlece.
+| hareket (move_*) | WASD | sol çubuk | sol yarı, yüzen çubuk |
+| saldırı (attack) | Sol tık / J | X | sağ altta büyük düğme, basılı tutulur |
+| atılma (dash) | Boşluk | A | saldırının yanında |
+| yetenek 1-2 (skill_1/2) | 1 / 2 | B / Y | saldırının üstünde |
+| iksirler (potion_hp/mp) | Q / E | LB / RB | sağ üstte iki düğme |
+| etkileşim (interact) | F | A | hedefin üstüne dokun |
+| envanter / karakter / yetenek | I / C / K | Select | üst köşe düğmeleri |
 
-## Atılma
-Mesafe, süre ve bekleme CHR dosyasında. Atılırken hasar almaz ve boşluğun üstünden geçer; bitişte altında karo yoksa düşer.
+Saldırı bakılan yöndeki en yakın canavara nişan alır (telefonda tıkla-yürü yerine çubuk).
+
+## Can ve mana
+Can ve mana iki küre. Mana yavaş dolar, yeteneklerde harcanır. Can kendiliğinden dolmaz: iksir, şifacı veya seviye atlama.
 
 ## Hasar
-`hasar = taban x (1 + toplam hasar artışı)`; kritik yok (demo). Stat artışları toplanır, sonra bir kez çarpılır.
-`bekleme` negatif artışla kısalır, en az tabanın %40'ı.
-Oyuncu hasar alınca `denge.json`daki süre kadar dokunulmaz, ekran kısa sarsılır.
+`hasar = silah hasarı x (1 + nitelik + yetenek + eşya artışları)`; kritik yok (demo). Artışlar toplanır, sonra bir kez çarpılır.
+Alınan hasardan savunma düşülür (en az %25'i geçer). Dokunulmazlık süresi `denge.json`.
 
-## Tur akışı (demo, 12 dk) — `data/waves/WAV_001.json`
-0 dk Tümsek · 1 dk sıklaşır · 3 dk Gözcü · 6 dk Toslayan, çökme hızlanır · 10 dk boss (merkez oda).
-Boss ölünce veya 12. dakikada tur biter: 12 dk'da boss hâlâ yaşıyorsa merkez dışındaki karolar geri gelmez, boss ölene kadar sürer.
-Ölünce tur biter, kazanılan Ruh Parası kalır.
+## Atılma ve düşme
+Atılma boşluğun üstünden geçer. Çöken bölgede düşersen canının bir kısmı gider, güvenli karoya dönersin.
+
+## Ölüm
+Kasabada dirilirsin; taşıdığın altının bir kısmı gider. Eşya ve tecrübe kalır. Bölgedeki canavarlar yerinde durur.

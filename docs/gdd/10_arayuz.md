@@ -1,7 +1,6 @@
 # 10 Arayüz
-Ekranlar: Ana menü · Karakter seçimi · HUD · Seviye kartları · Envanter · Yetenek ağacı · Duraklat · Sonuç · Ayarlar.
-- HUD: sol üst can ve tecrübe, sağ üst süre ve tohum, alt yetenekler, köşede sürüm numarası.
-- Tüm yazılar `localization/metin.csv`de (anahtar, tr, en). Kodda düz yazı yok. Anahtar = kimlik + alan (ör. CHR_001_NAME).
-- Ayarlar: ses, tam ekran, ekran sarsıntısı kapatma, dil.
-- Dokunmatik düğmeler yalnız dokunmatik ekranda görünür.
-- Yazı en az 18 px (1280x720'de), dokunmatik düğme en az 72 px. Telefon yatay tutulur.
+Ekranlar: Ana menü · Kahraman seçimi/oluşturma · HUD · Envanter + kuşanma · Karakter (nitelik) · Yetenek ağacı · Satıcı · Sandık · Görev günlüğü · Harita/geçit · Duraklat · Ayarlar.
+- HUD: sol altta can küresi, sağda mana küresi (düğmelerin yanında), altta tecrübe çubuğu, sağ üstte iksirler ve ekran düğmeleri, sol üstte bölge adı.
+- Bir ekran açıkken oyun durur.
+- Tüm yazılar `localization/metin.csv`de (anahtar, tr, en). Kodda düz yazı yok.
+- Dokunmatik düğme en az 72 px, yazı en az 18 px (1280x720). Telefon yatay.

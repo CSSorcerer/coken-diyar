@@ -1,15 +1,14 @@
-# 04 Silah, yetenek, seviye kartı
-Veri: `data/weapons/`, `data/skills/`, `data/upgrades/`.
-| Kimlik | Ad | Etki |
+# 04 Saldırı ve yetenek ağacı
+Veri: `data/weapons/`, `data/skills/`.
+- Saldırıyı oyuncu yapar (düğme). Hasarı ve hızı kuşanılan silah belirler.
+- Her sınıfın **3 ağacı** vardır. Demo, Kurye:
+| Ağaç | Aktif | Pasif |
 |---|---|---|
-| WPN_001 | Fener Asası | en yakına ışık topu |
-| WPN_002 | Dönen Koliler | çevrede döner, vurur |
-| WPN_003 | Posta Kuşu | uzaktaki en güçlü hedefe dalar |
-| SKL_001 | Koli Fırlat | alan hasarı; vurduğu karoları hemen UYARI durumuna sokar |
-| SKL_002 | Fren İzi | atılmanın arkasında yanan iz (ayrı tuşu yok) |
-| SKL_010..018 | yetenek ağacı | Güç 010-012, Hız 013-015, Hayatta kalma 016-018; `on_kosul` sırasıyla |
+| Fener | Işık Patlaması (çevre hasarı) | Keskin Işık, Uzun Menzil |
+| Teslimat | Koli Fırlat (SKL_001, alan hasarı, zemini çatlatır) | Ağır Koli, Çift Koli |
+| Yol | Fren İzi (SKL_002, yanan iz) | Hızlı Ayak, Sağlam Pabuç |
 
-- Silah 1. seviyeyle başlar; `seviyeler` listesindeki her satır bir sonraki seviyenin değişikliğidir (en çok 5).
-- Seviye atlayınca oyun durur, 3 farklı kart çıkar. `en_cok` dolan kart çıkmaz. Silah kartı: yoksa verir, varsa seviye artırır.
-- Uygun kart kalmadıysa "%20 can" kartı gelir.
-- Tam sürüm: 15 silah, silah birleşimleri, karakter başına 25 düğüm.
+- Yetenek puanı açar veya yükseltir (en çok 10). Ön koşul ve gerekli seviye veride.
+- Aktif yetenek mana harcar, 2 yuvaya atanır.
+- Puan kasabada bir kez sıfırlanabilir.
+- Eski roguelite seviye kartları (UPG_*) ve eski yetenek düğümleri (SKL_010..018) kullanımdan kalkar (`deprecated`); kodu kaldıran kart bunu işaretler.

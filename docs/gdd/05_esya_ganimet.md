@@ -1,15 +1,19 @@
-# 05 Eşya ve ganimet
-Veri: `data/items/` (taban), `data/affixes/` (ek özellik), oranlar `data/denge.json: ganimet`.
-| Nadirlik | Renk | Ek sayısı |
+# 05 Eşya, ganimet, ekonomi
+Veri: `data/items/` (taban), `data/affixes/` (ek), oranlar `data/denge.json: ganimet`.
+**Yuvalar:** silah, yan el, başlık, zırh, eldiven, kemer, ayakkabı, 2 yüzük, muska.
+| Nadirlik | Renk | Özellik |
 |---|---|---|
-| siradan | beyaz | 0 |
-| buyulu | mavi | 1 |
-| nadir | sarı | 2-3 |
-| efsane | turuncu | 3, değerler üst yarıdan |
+| sıradan | beyaz | yalnız taban |
+| büyülü | mavi | 1-2 ek |
+| nadir | sarı | 3-4 ek |
+| set | yeşil | parça bonusları (TAM) |
+| benzersiz | altın | sabit adlı özellikler |
 
-- 4 yuva: tilsim, giysi, ayakkabi, ugur. Eşya yalnız o tur için geçerlidir.
-- Eşya değeri = `temel` + ekler. Aynı ek bir eşyada iki kez çıkmaz.
-- Üretilen eşya şöyle saklanır: `{"item":"ITM_003","nadirlik":"nadir","ekler":[["AFX_002",0.05]]}`. Atılan değer kayıtlıdır; sonraki güncellemede oranlar değişse de eşya bozulmaz.
-- Yerdeki eşyaya dokununca küçük karşılaştırma: "Tak" / "Bırak". Bırakılan eşya Ruh Parası'na döner (1/2/5/20).
-- `sans`: siradan dışındaki ağırlıkları (1 + şans) ile çarpar.
-- Efsane düşünce ışık sütunu ve SFX_008.
+- **Envanter:** 10x4 ızgara; eşyalar 1x1, 1x3, 2x2, 2x3 yer kaplar. **Sandık:** kasabada, 10x8.
+- Mavi ve üstü **tanımlanmamış** düşer; Tanıma Tomarı veya kasabadaki bilge açar.
+- **Altın:** yerden kendiliğinden toplanır. Satıcıdan iksir, tomar, eşya alınır; eşya satılır.
+- **İksir kemeri:** 4 yuva (can, mana).
+- Eşyaya yerde dokununca alınır; adı nadirlik renginde yazar. Envanterde dokun: karşılaştır, kuşan, bırak.
+- Saklama: `{"item":"ITM_003","nadirlik":"nadir","ekler":[["AFX_002",0.05]],"tanimli":true}`. Atılan değer kayıtlıdır.
+- Benzersiz eşya düşünce ışık sütunu ve SFX_008.
+- TAM: yuvalı eşyalar, taşlar, rünler.

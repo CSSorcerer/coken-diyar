@@ -1,5 +1,5 @@
 # 12 Benzersiz kimlik sistemi
-Biçim `ÖNEK_NNN`. CHR karakter · ENM düşman · BOS boss · WPN silah · SKL yetenek · UPG seviye kartı · ITM eşya · AFX ek · TRP tuzak · MAP harita · ROM oda · WAV dalga · MDL model · SFX/MUS ses.
+Biçim `ÖNEK_NNN`. CHR karakter · ENM düşman · BOS boss · WPN silah · SKL yetenek · UPG seviye kartı · ITM eşya · AFX ek · TRP tuzak · MAP harita · ROM oda · WAV dalga · MDL model · SFX/MUS ses. Yeni önekler (ilk kullanan kart `tools/validate_ids.py` kalıbına ekler): NPC kasaba kişisi · QST görev · ZON bölge.
 
 `data/id_registry.json` tek doğru listedir: `"CHR_001": {"ad": "Kurye", "status": "planned|active|deprecated"}`.
 - planned: henüz veri dosyası yok. active: `data/` dosyası var. deprecated: kaldırıldı, `replaced_by` olabilir.

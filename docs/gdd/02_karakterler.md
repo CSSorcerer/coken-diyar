@@ -1,15 +1,21 @@
-# 02 Karakterler
-Her biri `data/characters/<kimlik>.json`. Sayılar orada.
+# 02 Sınıflar ve nitelikler
+Her sınıf `data/characters/<kimlik>.json`. Sayılar orada.
 | Kimlik | Ad | Oynanış | Aşama |
 |---|---|---|---|
-| CHR_001 | Kurye | hızlı; koliyle karoları çökertir, atılmayla yanan iz bırakır | DEMO |
-| CHR_002 | Tavuk Büyücüsü | patlayan yumurtalar, çağırma | TAM |
-| CHR_003 | Buzdolabı Şövalyesi | yavaş, dayanıklı, dondurur | TAM |
-| CHR_004 | Mezarcı Nine | kürekle zemin kırar, çökmeyi tetikler | TAM |
-| CHR_005 | Saatçi | çöken karoyu geri sarar | TAM |
+| CHR_001 | Kurye | çevik; fener asasıyla uzaktan vurur, koli ve iz yetenekleri | DEMO |
+| CHR_002 | Tavuk Büyücüsü | büyü ve çağırma | TAM |
+| CHR_003 | Buzdolabı Şövalyesi | yakın dövüş, dayanıklı | TAM |
+| CHR_004 | Mezarcı Nine | kürek, zemini kırar | TAM |
+| CHR_005 | Saatçi | zamanı yavaşlatır | TAM |
 
-**Kurye görünüşü:** kırmızı pelerin, sırtında kayışlı koli, elinde fener asası (referans: docs/referans/konsept.jpg).
-Yapı ve animasyon yöntemi: 08. Animasyonlar: idle, run, dash, hit, die.
+## Nitelikler (seviye başına 5 puan)
+| Nitelik | Etki |
+|---|---|
+| Güç | yakın dövüş hasarı, ağır eşya kuşanma |
+| Çeviklik | uzaktan hasar, savunma |
+| Canlılık | azami can |
+| Enerji | azami mana, mana dolumu |
 
-**Mizah:** herkes işini fazla ciddiye alır. Kurye dünya çökerken teslimat peşindedir; boss yenilince paketi imzalar.
-Yeni karakter = yeni bir çökme kullanımı. Yalnız sayı farkı olan karakter eklenmez.
+Ayrıca her seviyede 1 yetenek puanı. Demo seviye sınırı 15.
+
+**Kurye görünüşü:** kırmızı pelerin, sırtında koli, elinde fener asası (docs/referans/konsept.jpg). Animasyonlar: idle, run, attack, cast, hit, die.

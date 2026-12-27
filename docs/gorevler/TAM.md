@@ -1,31 +1,35 @@
-# TAM SÜRÜM YOLU (kullanıcı kararı, 2026-12-27: Steam işi en sona; oyun yaklaşık 6 ay daha geliştirilecek)
-Her aşamaya başlarken önce DEMO.md biçiminde kartlara böl (Oku / Yap / Bitti). Aşamalar sırayla yapılır; her aşama sonunda oynama linki verilir.
+# TAM SÜRÜM YOLU (kullanıcı, 2026-12-27: yaklaşık 6 ay; önce görüntü, detay ve hız)
+Her aşamaya başlarken DEMO.md biçiminde kartlara böl (Oku / Yap / Bitti). Her görsel kartta 08, 11 ve 15 geçerlidir.
+**Kullanıcı özeti görüp onaylamadan T-F01'e başlama.**
 
-## Aşama 1: Temeli derinleştir
+## Aşama 1: Görüntü, detay, hız
 | Kart | İş |
 |---|---|
-| T-F01 | Perde 1'in GDD eksikleri: ağır eşya için güç şartı, ölünce bölgenin yerinde kalması, kahraman seçme/oluşturma ekranı, süslere çarpma |
-| T-F02 | Eşya derinliği: eşya seviyesi, daha çok taban eşya ve ek, yuvalı eşya, taş ve rün |
-| T-F03 | Yetenek ağacını büyüt: Kurye'de ağaç başına daha çok aktif yetenek |
-| T-F04 | Yeni canavar davranışları (çağıran, iyileştiren, patlayan, sürüngen) ve Perde 1'e dağıtımı |
-| T-F05 | Gerçek ses efektleri (şimdikiler geçici) |
+| T-F01 | Ölçüm: çizim çağrısı, üçgen, bellek ve kare süresini otomatik ölçen sınama; kendiliğinden kalite seçimi |
+| T-F02 | **Örnek sahne:** tek küçük mezarlık köşesi bitmiş kalitede (dokulu kırık taş, arka plan katmanları, ışık huzmesi, sis, Kurye, bir canavar). KARAR NOKTASI: kullanıcı beğenmeden yayma |
+| T-F03 | Kurye ve canavarlar: yeni model, doku, iskelet animasyonu |
+| T-F04 | Mezarlık, zindan, kasaba ve boss arenası aynı kalitede |
+| T-F05 | Yıkım sistemi: kırılan karo, tavan, kemer, sütun; gölgeli düşen parça; tuzak ve boss bağlantısı |
+| T-F06 | Olay katmanları: vuruş, ölüm, yetenek, atılma, ganimet, yürüme (15) |
+| T-F07 | Arayüz sanatı: çerçeve, küreler, eşya ve yetenek simgeleri |
+| T-F08 | Ses: her olaya gerçek ve çeşitli sesler |
 
-## Aşama 2: Perde 2 ve yeni sınıf
-| T-F06 | Mantar Ormanı (MAP_002): bölgeler, canavarlar, 2 tuzak, kasaba, görevler, BOS_002 |
-| T-F07 | 2. sınıf: Tavuk Büyücüsü (CHR_002) |
+## Aşama 2: Temel oynanışı derinleştir
+| Kart | İş |
+|---|---|
+| T-F09 | 1. bölümün eksikleri: güç şartı, ölünce bölgenin kalması, kahraman seçme ekranı, süslere çarpma |
+| T-F10 | Eşya derinliği: eşya seviyesi, çok daha fazla eşya ve ek, yuva, taş, rün |
+| T-F11 | Kurye'nin yetenek ağacını büyüt; yeni canavar davranışları |
 
-## Aşama 3: Perde 3 ve yeni sınıf
-| T-F08 | Buz Madeni (MAP_003) ve BOS_003 |
-| T-F09 | 3. sınıf: Buzdolabı Şövalyesi (CHR_003) |
+## Aşama 3: Yeni bölümler ve kahramanlar
+| Kart | İş |
+|---|---|
+| T-F12 | 2. bölüm: Mantar Ormanı, boss, Tavuk Büyücüsü |
+| T-F13 | 3. bölüm: Buz Madeni, boss, Buzdolabı Şövalyesi |
+| T-F14 | 4. bölüm, son boss, Mezarcı Nine ve Saatçi |
 
-## Aşama 4: Perde 4 ve son sınıflar
-| T-F10 | Perde 4 (MAP_004..006 temalarından) ve son boss |
-| T-F11 | 4. ve 5. sınıf: Mezarcı Nine, Saatçi |
-
-## Aşama 5: Tekrar oynama ve cila
-| T-F12 | Kâbus ve Cehennem zorlukları, seviye sınırı |
-| T-F13 | Hikâye metinleri, ara sahneler, daha çok set ve benzersiz eşya |
-| T-F14 | Denge, performans, hata temizliği |
-
-## En son: Steam (kullanıcı söyleyince)
-STEAM.md: T-S08 (gerçek bilgisayarda deneme) ve T-S09 (Steam demosu ve sayfası). Kullanıcı açmadan önerme.
+## Aşama 4: Bitiriş
+| Kart | İş |
+|---|---|
+| T-F15 | Kâbus ve Cehennem, hikâye, daha çok set ve benzersiz eşya |
+| T-F16 | Denge, zayıf bilgisayarda deneme, hata temizliği |

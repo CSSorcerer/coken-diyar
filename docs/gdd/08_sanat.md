@@ -1,7 +1,19 @@
 # 08 Sanat kılavuzu
-Hedef hava: `docs/referans/konsept.jpg`. Kamera sabit eğik (izometrik hissi).
-- Stylized low-poly, pahlı kenar, düz renk + köşe rengi. Büyük doku yok.
-- Ortam soğuk ve karanlık. Kırmızı yalnız oyuncunun, yeşil canavar gözünün, turuncu tehlikenin rengi. Fenerler sıcak sarı. Eşya nadirlik renkleri yalnız ganimette.
+**Hedef:** en az `docs/referans/konsept.jpg` kadar güzel, sonra onu aşan; resim gibi, karanlık ve şiirsel. Kamera sabit eğik.
+**Şu anki durum (2026-12-27):** oyun bu hedefin çok gerisinde. Modeller düz renkli, dokusuz, geçici düzeyde; en yüksek kalitede de öyle.
+
+## Resim gibi görüntünün kuralları
+- **Doku:** her yüzeyde elle boyanmış hissi veren doku (Blender'da üretilir): taş damarı, aşınma, yosun, pas, kir. Düz renk yüzey kalmaz.
+- **Biçim:** düzgün kare karo yok; kırık, eğri, farklı boyda taşlar. Aynı parçanın en az 4 çeşidi.
+- **Silüet:** her canavar ve kahraman yalnız gölgesinden tanınır. Kenarda ince ışık.
+- **Derinlik katmanları:** önde koyu dal ve taş, ortada oyun alanı, arkada sisli dev yapılar, en arkada ay ve gök. Oyun alanının dışı boş siyah kalmaz.
+- **Işık pişirilir:** köşe gölgeleri ve yumuşak ışık Blender'da dokuya işlenir; oyunda hesaplanmaz. Hem güzel hem hızlı.
+- **Hava:** ışık huzmesi, süzülen toz, yer sisi, kül, yağmur.
+- **Hareket:** pelerin, ot, zincir, fener hep kıpırdar. Vuruşta esneme ve kısa donma.
+- **Arayüz:** aynı elden çıkmış gibi işlemeli çerçeve, can ve mana küresinde akan sıvı, eşya ve yetenek simgeleri.
+- Her bölgenin kendi rengi ve havası olur. Kırmızı yalnız oyuncunun, yeşil canavar gözünün, turuncu tehlikenin rengi; fenerler sıcak sarı; nadirlik renkleri yalnız ganimette.
+
+**Onay kapısı:** önce tek bir küçük sahne bitmiş kalitede yapılır, kullanıcı görür; beğenmeden bütün oyuna yayılmaz.
 
 | Renk | Hex | | Renk | Hex |
 |---|---|---|---|---|
@@ -18,10 +30,10 @@ Hedef hava: `docs/referans/konsept.jpg`. Kamera sabit eğik (izometrik hissi).
 Bütün modeller **Blender** ile Python betiğinden üretilir; elle modelleme ve hazır paket yok.
 - `bash tools/setup_blender.sh`, sonra `python3 tools/blender/MDL_001.py` → `assets/models/MDL_001.glb` + `/tmp/MDL_001.png` önizleme.
 - Ortak yardımcılar `tools/blender/common.py`. Sabit seed. 1 birim = 1 m, orijin ayak altı, ileri -Z.
-- Üçgen bütçesi `data/models/`; betik denetler.
+- Üçgen ve doku bütçesi `data/models/`; betik denetler. Ayrıntı üçgenle değil dokuyla verilir.
 - Önizleme kullanıcıya gösterilir ama beklenmez; beğenmezse söyler.
 
-## Animasyon (iskelet yok)
+## Animasyon (şimdiki; sanat aşamasında iskelete geçilir)
 Karakter ayrı parçalardır (govde, kafa, kollar, ayaklar, koli, asa), AnimationPlayer ile döndürülür. Canavarlar tek parça; zıplama ve ezilme kodla.
 
 Yapay zekâ ile üretilen görsel/ses `assets/KAYNAKLAR.md`ye yazılır.

@@ -1,4 +1,4 @@
-# STEAM kartları — sırayla ("Oku" = docs/gdd/ numarası)
+# BİLGİSAYAR kartları (hepsi yapıldı) — sırayla ("Oku" = docs/gdd/ numarası)
 Her kartın sonunda web sürümü yayınlanır ve kullanıcıya link verilir.
 
 ## T-S01 Fare ve klavye (YAPILDI)
@@ -27,18 +27,9 @@ Oku: 06, 07, 04
 Yap: Tuzaklar, Mezarlık Yolu, yetenek sıfırlama, harita ekranı.
 Bitti: dördü de oyunda.
 
-## T-S07 Oyun kolu ve Steam Deck (YAPILDI)
+## T-S07 Oyun kolu (YAPILDI)
 Oku: 01, 10
 Yap: Menülerde kolla gezinme, tuş simgeleri, tuş atama.
 Bitti: oyun yalnız kolla baştan sona oynanıyor.
 
-**ERTELENDİ (kullanıcı, 2026-12-27): T-S08 ve T-S09 en sona kaldı. Sıradaki işler TAM.md'de.**
-
-## T-S08 Gerçek bilgisayarda deneme (KARAR NOKTASI)
-Kullanıcı Windows sürümünü bir bilgisayarda dener. Dur ve sor.
-
-## T-S09 Steam demosu
-Yap: Hesap açılınca başarım, bulut kayıt, yükleme; mağaza metni ve görselleri taslak.
-Kullanıcı: Steam geliştirici hesabı, ücret, banka ve vergi bilgisi.
-
-Sonra: `TAM.md`.
+Sıradaki işler: `TAM.md`.

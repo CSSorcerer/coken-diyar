@@ -24,3 +24,7 @@ static func connect_all(main: Node) -> void:
 	main.skill_view.book.cast.connect(func(behavior: String) -> void:
 		main.camera.shake(0.2 if behavior != "iz" else 0.0)
 		Audio.play("SFX_003" if behavior == "iz" else "SFX_005"))
+	var rig: Node3D = main.player.get_node("Model")
+	main.skill_view.book.cast.connect(rig.cast)
+	main.player.health.hurt.connect(rig.hit)
+	main.player.health.died.connect(rig.die)

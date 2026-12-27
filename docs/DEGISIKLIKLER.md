@@ -18,3 +18,4 @@
 - 0.0.16: Fenerli Köy (satıcı, şifacı, bilge, sandık), geçit taşı, dönüş tomarı. Oyun kasabada başlar.
 - 0.0.17: 3 görev, görev günlüğü, ödüller.
 - 0.0.18: Blender modelleri: karo, sütun, fener, mezar taşı, çit, koli.
+- 0.0.19: Kurye modeli ve 6 animasyonu.

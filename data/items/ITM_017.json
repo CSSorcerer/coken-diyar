@@ -1,0 +1,17 @@
+{
+ "id": "ITM_017",
+ "ad": "Geç Kalmayan",
+ "yuva": "ayakkabi",
+ "temel": {
+  "stat": "hiz",
+  "artis": 0.2
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "sabit": {
+  "bekleme": -0.08,
+  "savunma": 2
+ }
+}

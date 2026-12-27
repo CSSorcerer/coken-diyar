@@ -12,12 +12,12 @@ Oku: 08, 10
 Yap: Gölge, kenar yumuşatma, parlama; ayarlarda çözünürlük ve kalite.
 Bitti: kalite ayarı görünür fark yaratıyor, düşük ayar telefonda akıcı.
 
-## T-S04 Çanta fareyle
+## T-S04 Çanta fareyle (YAPILDI)
 Oku: 05, 10
 Yap: Üstüne gelince bilgi ve karşılaştırma, sağ tıkla kuşan, sürükle bırak.
 Bitti: çanta fareyle hızlı kullanılıyor.
 
-## T-S05 Benzersiz eşyalar ve set
+## T-S05 Benzersiz eşyalar ve set (YAPILDI)
 Oku: 05
 Yap: Altın renkli adlı eşyalar, ışık sütunu, 1 set.
 Bitti: boss ve benzersiz canavar bunlardan düşürüyor.

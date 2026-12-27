@@ -16,4 +16,6 @@ Veri: `data/items/` (taban), `data/affixes/` (ek), oranlar `data/denge.json: gan
 - Eşyaya yerde dokununca alınır; adı nadirlik renginde yazar. Envanterde dokun: karşılaştır, kuşan, bırak.
 - Saklama: `{"item":"ITM_003","nadirlik":"nadir","ekler":[["AFX_002",0.05]],"tanimli":true}`. Atılan değer kayıtlıdır.
 - Benzersiz eşya düşünce ışık sütunu ve SFX_008.
+- Benzersiz ve set eşyaların özellikleri sabittir (`data/items`: `sabit`, `set`); set güçleri `data/sets/SET_*.json`. Boss her zaman bir benzersiz bırakır.
+- Fare: üstüne gelince bilgi ve karşılaştırma, sağ tık kuşan / tanımla / çıkar, sürükle taşı, çantanın dışına bırakınca yere at.
 - TAM: yuvalı eşyalar, taşlar, rünler.

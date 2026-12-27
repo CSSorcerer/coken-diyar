@@ -147,6 +147,8 @@ func _setup_loot(denge: Dictionary) -> void:
 			loot.items[id] = Db.get_data(id)
 		elif id.begins_with("AFX_") and Db.has_id(id):
 			loot.affixes[id] = Db.get_data(id)
+		elif id.begins_with("SET_"):
+			inventory.sets[id] = Db.get_data(id)
 	loot.rules = denge["ganimet"]
 	loot.rng.randomize()
 	inventory.items = loot.items
@@ -156,6 +158,7 @@ func _setup_loot(denge: Dictionary) -> void:
 	loot.rules["donus_sans"] = denge["fiyat"]["donus_sans"]
 	stash.items = loot.items
 	stash.affixes = loot.affixes
+	stash.sets = inventory.sets
 	stash.height = 8
 	ground_loot.player = player
 	ground_loot.camera = camera

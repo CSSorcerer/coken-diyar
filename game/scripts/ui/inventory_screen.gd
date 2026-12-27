@@ -3,6 +3,8 @@ extends Control
 
 const Inventory := preload("res://game/scripts/items/inventory.gd")
 const ItemText := preload("res://game/scripts/items/item_text.gd")
+const ItemTip := preload("res://game/scripts/ui/item_tip.gd")
+const DRAG_START := 10.0
 const CELL := 68.0
 const BAG_AT := Vector2(520, 92)
 
@@ -10,6 +12,11 @@ var inventory: RefCounted
 var on_drop := Callable() ## Atılan eşyayı yere koyar.
 var open_button: Button
 var _panel: Control
+var _tip := ItemTip.new()
+var _slot_rects := {} ## yuva -> Rect2
+var _press := Vector2.INF
+var _drag := {} ## Sürüklenen: {"yuva"} ya da {"sira"}
+var _ghost: Button
 var _selected := {} ## {"yuva": ad} ya da {"sira": i}
 
 func _ready() -> void:
@@ -24,6 +31,7 @@ func _ready() -> void:
 	open_button.offset_top = 156.0
 	open_button.offset_bottom = 228.0
 	open_button.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	add_child(_tip)
 
 func _process(_delta: float) -> void:
 	if inventory:
@@ -34,6 +42,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		toggle()
 
 func toggle() -> void:
+	_tip.close()
+	_drag = {}
 	if _panel:
 		_panel.queue_free()
 		_panel = null
@@ -45,6 +55,8 @@ func toggle() -> void:
 		_build()
 
 func select(what: Dictionary) -> void:
+	if not _drag.is_empty():
+		return
 	_selected = what
 	_rebuild()
 
@@ -57,7 +69,11 @@ func _build() -> void:
 	_panel.color = Color(0.03, 0.03, 0.07, 0.95)
 	_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_panel)
-	_label("%s: %d   %s: %d" % [tr("UI_GOLD"), inventory.gold, tr("UI_SCROLLS"), inventory.scrolls], Vector2(BAG_AT.x, 40), 24)
+	_tip.close()
+	_tip.move_to_front()
+	if ItemTip.enabled:
+		_label(tr("UI_BAG_HINT"), Vector2(BAG_AT.x, 70), 15, Color(1, 1, 1, 0.55))
+	_label("%s: %d   %s: %d" % [tr("UI_GOLD"), inventory.gold, tr("UI_SCROLLS"), inventory.scrolls], Vector2(BAG_AT.x, 32), 24)
 	_button(_panel, tr("UI_CLOSE"), Rect2(1040, 12, 200, 68), toggle)
 	for i in Inventory.SLOTS.size():
 		var slot: String = Inventory.SLOTS[i]
@@ -66,8 +82,10 @@ func _build() -> void:
 		var text := tr("UI_SLOT_" + slot.trim_suffix("1").trim_suffix("2").to_upper()) if item.is_empty() else ItemText.title(item)
 		var b := _button(_panel, text, rect, select.bind({"yuva": slot}))
 		b.disabled = item.is_empty()
+		_slot_rects[slot] = rect
 		if not item.is_empty():
 			b.add_theme_color_override("font_color", ItemText.color(item))
+			_hook(b, item, {"yuva": slot})
 	for y in Inventory.HEIGHT:
 		for x in Inventory.WIDTH:
 			var cell := ColorRect.new()
@@ -85,7 +103,69 @@ func _build() -> void:
 		b.add_theme_font_size_override("font_size", 14 if inventory.size_of(item).x == 1 else 18)
 		b.add_theme_stylebox_override("normal", _frame(ItemText.color(item)))
 		b.size = rect.size
+		_hook(b, item, {"sira": i})
 	_build_detail()
+
+## Fare: üstüne gelince bilgi, sağ tık kuşan / tanımla / çıkar, sürükle taşı.
+func _hook(b: Button, item: Dictionary, what: Dictionary) -> void:
+	b.mouse_entered.connect(func() -> void:
+		if _drag.is_empty():
+			_tip.open(item, inventory, "", what.has("sira")))
+	b.mouse_exited.connect(_tip.close)
+	b.gui_input.connect(_on_item_input.bind(b, what))
+
+func _on_item_input(event: InputEvent, b: Button, what: Dictionary) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+		_selected = what
+		if what.has("yuva"):
+			_act("cikar")
+		else:
+			_act("kusan" if inventory.bag[what["sira"]]["esya"]["tanimli"] else "tanimla")
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			_press = event.global_position
+		else:
+			_press = Vector2.INF
+			if not _drag.is_empty():
+				_finish_drag.call_deferred()
+	elif event is InputEventMouseMotion and _press != Vector2.INF:
+		if _drag.is_empty() and event.global_position.distance_to(_press) > DRAG_START:
+			_drag = what
+			_ghost = b
+			_tip.close()
+			b.z_index = 5
+			b.modulate.a = 0.75
+		if not _drag.is_empty():
+			b.global_position = event.global_position - b.size * 0.5
+
+## Bırakılan yere göre: yuva -> kuşan, çanta -> taşı, dışarısı -> yere at.
+func _finish_drag() -> void:
+	var what := _drag
+	_drag = {}
+	if _panel == null or what.is_empty():
+		return
+	var center := _ghost.position + _ghost.size * 0.5
+	var corner := (_ghost.position - BAG_AT) / CELL
+	if what.has("yuva"):
+		# Kuşanma düğmesi eşyadan büyüktür: imlecin altındaki hücre esas alınır.
+		corner = (center - BAG_AT) / CELL - Vector2(0.5, 0.5)
+	var cell := Vector2i(corner.round())
+	_selected = {}
+	if Rect2(BAG_AT, Vector2(Inventory.WIDTH, Inventory.HEIGHT) * CELL).has_point(center):
+		if what.has("sira"):
+			inventory.place(what["sira"], cell.x, cell.y)
+		elif inventory.unequip(what["yuva"]):
+			inventory.place(inventory.bag.size() - 1, cell.x, cell.y)
+	elif center.x > BAG_AT.x:
+		if what.has("sira"):
+			_selected = what
+			_act("at")
+			return
+	elif what.has("sira"):
+		for slot: String in _slot_rects:
+			if _slot_rects[slot].has_point(center):
+				inventory.equip(what["sira"], slot)
+	_rebuild()
 
 func _build_detail() -> void:
 	var item: Dictionary = {}

@@ -199,3 +199,16 @@ UI_QUALITY_0,Düşük,Low
 UI_QUALITY_1,Orta,Medium
 UI_QUALITY_2,Yüksek,High
 UI_RESOLUTION,Çözünürlük,Resolution
+ITM_014_NAME,Son Teslimat,The Last Delivery
+ITM_015_NAME,Bekçinin Küreği,Warden's Shovel
+ITM_016_NAME,Islanmaz Pelerin,The Dry Cloak
+ITM_017_NAME,Geç Kalmayan,Never Late
+ITM_018_NAME,Sönmeyen Göz,The Unblinking Eye
+ITM_019_NAME,İadeli Taahhüt,Return to Sender
+ITM_020_NAME,Gece Kasketi,Night Shift Cap
+ITM_021_NAME,Gece Eldiveni,Night Shift Gloves
+ITM_022_NAME,Gece Kemeri,Night Shift Belt
+SET_001_NAME,Gece Vardiyası,Night Shift
+UI_SET_PIECES,parça,pieces
+UI_BAG_HINT,Sağ tık: kuşan · Sürükle: taşı ya da dışarı at,Right-click: equip · Drag: move or drop outside
+UI_SELL_FOR,Satış,Sells for

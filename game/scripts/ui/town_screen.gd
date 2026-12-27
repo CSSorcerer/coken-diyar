@@ -3,6 +3,7 @@ extends Control
 
 const Trade := preload("res://game/scripts/items/trade.gd")
 const ItemText := preload("res://game/scripts/items/item_text.gd")
+const ItemTip := preload("res://game/scripts/ui/item_tip.gd")
 const CELL := 60.0
 const GOODS := {"can": "UI_POTION_HP", "mana": "UI_POTION_MP", "tomar": "UI_SCROLL_ID", "donus": "UI_SCROLL_TP"}
 
@@ -12,11 +13,13 @@ var prices := {}
 var stock: Array[Dictionary] = []
 var mode := "" ## "satici" / "sandik"
 var _panel: Control
+var _tip := ItemTip.new()
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_tip)
 
 func open(job: String) -> void:
 	mode = job
@@ -24,6 +27,7 @@ func open(job: String) -> void:
 	_build()
 
 func close() -> void:
+	_tip.close()
 	_panel.queue_free()
 	_panel = null
 	get_tree().paused = false
@@ -38,6 +42,8 @@ func _build() -> void:
 	_panel.color = Color(0.05, 0.04, 0.03, 0.96)
 	_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_panel)
+	_tip.close()
+	_tip.move_to_front()
 	_label("%s: %d" % [tr("UI_GOLD"), inventory.gold], Vector2(32, 24), 28)
 	_button(tr("UI_CLOSE"), Rect2(1040, 12, 200, 68), close)
 	if mode == "satici":
@@ -58,6 +64,7 @@ func _build_shop() -> void:
 		b.add_theme_color_override("font_color", ItemText.color(item))
 		b.add_theme_font_size_override("font_size", 17)
 		b.disabled = inventory.gold < Trade.buy_price(item, prices)
+		_hook(b, item, "")
 		y += 82.0
 	_label(tr("UI_SELL_HINT"), Vector2(560, 100), 22)
 	_grid(inventory, Vector2(560, 140), _sell)
@@ -92,6 +99,11 @@ func _grid(bag: RefCounted, at: Vector2, action: Callable) -> void:
 		box.set_border_width_all(2)
 		b.add_theme_stylebox_override("normal", box)
 		b.size = rect.size
+		_hook(b, item, "%s: %d" % [tr("UI_SELL_FOR"), Trade.sell_price(item, prices)] if mode == "satici" else "")
+
+func _hook(b: Button, item: Dictionary, extra: String) -> void:
+	b.mouse_entered.connect(func() -> void: _tip.open(item, inventory, extra))
+	b.mouse_exited.connect(_tip.close)
 
 func _buy(kind: String) -> void:
 	Trade.buy(inventory, kind, prices)

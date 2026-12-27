@@ -9,6 +9,7 @@ const SLOTS := ["silah", "yan_el", "baslik", "zirh", "eldiven", "kemer", "ayakka
 
 var items := {} ## ITM kimliği -> veri.
 var affixes := {}
+var sets := {} ## SET kimliği -> veri.
 var bag: Array[Dictionary] = [] ## {"esya": örnek, "x": int, "y": int}
 var equipped := {} ## yuva -> örnek
 var gold := 0
@@ -61,13 +62,29 @@ func slot_for(item: Dictionary) -> String:
 		return "yuzuk2" if equipped.has("yuzuk1") and not equipped.has("yuzuk2") else "yuzuk1"
 	return slot
 
+func accepts(slot: String, item: Dictionary) -> bool:
+	return slot.trim_suffix("1").trim_suffix("2") == items[item["item"]]["yuva"]
+
+## Çantadaki eşyayı başka hücreye taşır; yer doluysa yerinde kalır.
+func place(index: int, x: int, y: int) -> bool:
+	var entry: Dictionary = bag[index]
+	bag.remove_at(index)
+	var ok := x >= 0 and y >= 0 and _fits(Vector2i(x, y), size_of(entry["esya"]))
+	if ok:
+		entry["x"] = x
+		entry["y"] = y
+	bag.insert(index, entry)
+	return ok
+
 ## Çantadakini kuşanır; yuvadaki eşya çantaya döner. Sığmazsa hiçbir şey değişmez.
-func equip(index: int) -> bool:
+func equip(index: int, wanted := "") -> bool:
 	var entry: Dictionary = bag[index]
 	var item: Dictionary = entry["esya"]
 	if not item["tanimli"]:
 		return false
-	var slot := slot_for(item)
+	var slot := slot_for(item) if wanted == "" else wanted
+	if not accepts(slot, item):
+		return false
 	var old: Dictionary = equipped.get(slot, {})
 	bag.remove_at(index)
 	if not old.is_empty() and not add(old):
@@ -88,6 +105,9 @@ func unequip(slot: String) -> bool:
 func stats_of(item: Dictionary) -> Dictionary:
 	var base: Dictionary = items[item["item"]]["temel"]
 	var out := {base["stat"]: float(base["artis"])}
+	var fixed: Dictionary = items[item["item"]].get("sabit", {})
+	for stat: String in fixed:
+		out[stat] = float(out.get(stat, 0.0)) + float(fixed[stat])
 	for rolled: Array in item["ekler"]:
 		var stat: String = affixes[rolled[0]]["stat"]
 		out[stat] = float(out.get(stat, 0.0)) + float(rolled[1])
@@ -99,7 +119,16 @@ func totals() -> Dictionary:
 		var one := stats_of(item)
 		for stat: String in one:
 			out[stat] = float(out.get(stat, 0.0)) + one[stat]
+	for id: String in sets:
+		for need: String in sets[id]["bonus"]:
+			if worn_pieces(id) >= int(need):
+				for stat: String in sets[id]["bonus"][need]:
+					out[stat] = float(out.get(stat, 0.0)) + float(sets[id]["bonus"][need][stat])
 	return out
+
+func worn_pieces(set_id: String) -> int:
+	return equipped.values().filter(func(item: Dictionary) -> bool:
+		return items[item["item"]].get("set", "") == set_id).size()
 
 func add_potion(kind: String) -> bool:
 	if belt.size() >= belt_size:

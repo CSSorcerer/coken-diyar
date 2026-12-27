@@ -2,7 +2,7 @@
 """Kimlik doğrulayıcı. --lock: yayınlanan kimlikleri kilitler."""
 import json,re,sys,pathlib
 R=pathlib.Path(__file__).resolve().parent.parent/"data"
-PAT=re.compile(r"(CHR|ENM|BOS|WPN|SKL|UPG|ITM|AFX|TRP|MAP|ROM|MDL|SFX|MUS|WAV|NPC|QST)_\d{3}")
+PAT=re.compile(r"(CHR|ENM|BOS|WPN|SKL|UPG|ITM|AFX|TRP|MAP|ROM|MDL|SFX|MUS|WAV|NPC|QST|SET)_\d{3}")
 err=[]
 def pairs(p):
     d={}
@@ -37,7 +37,8 @@ for i,e in reg.items():
     if e.get("status")=="active" and i not in files: err.append(f"{i}: active ama veri dosyası yok")
 STAT={"hasar","hiz","can","bekleme","toplama","alan","sans","yansitma","savunma","silah_hasari","mana","koli_hasar","koli_adet"}
 for i,f in files.items():
-    d=load(f); st=[d.get("stat"),(d.get("temel") or {}).get("stat")]
+    d=load(f); st=[d.get("stat"),(d.get("temel") or {}).get("stat"),*(d.get("sabit") or {})]
+    if i.startswith("SET"): st+=[k for b in d["bonus"].values() for k in b]
     for x in st:
         if x and x not in STAT: err.append(f"{i}: bilinmeyen stat {x}")
     for k in (d.get("agirlik") or {}):
@@ -62,7 +63,7 @@ import csv
 keys=[r[0] for r in csv.reader(csvf.open(encoding="utf-8"))]
 if len(keys)!=len(set(keys)): err.append("metin.csv: tekrar eden anahtar")
 for i,e in reg.items():
-    if e["status"]=="active" and i[:3] in("CHR","ENM","BOS","WPN","SKL","UPG","ITM","AFX","TRP","MAP") and i+"_NAME" not in keys: err.append(f"{i}: metin.csv'de adı yok")
+    if e["status"]=="active" and i[:3] in("CHR","ENM","BOS","WPN","SKL","UPG","ITM","AFX","TRP","MAP","SET") and i+"_NAME" not in keys: err.append(f"{i}: metin.csv'de adı yok")
 for i in lock:
     if i not in reg: err.append(f"KİLİTLİ kimlik silinmiş: {i}")
 if err:

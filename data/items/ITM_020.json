@@ -1,0 +1,17 @@
+{
+ "id": "ITM_020",
+ "ad": "Gece Kasketi",
+ "yuva": "baslik",
+ "temel": {
+  "stat": "savunma",
+  "artis": 3
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "sabit": {
+  "mana": 0.1
+ },
+ "set": "SET_001"
+}

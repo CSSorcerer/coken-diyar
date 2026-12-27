@@ -1,0 +1,17 @@
+{
+ "id": "ITM_018",
+ "ad": "Sönmeyen Göz",
+ "yuva": "yuzuk",
+ "temel": {
+  "stat": "mana",
+  "artis": 0.3
+ },
+ "boyut": [
+  1,
+  1
+ ],
+ "sabit": {
+  "hasar": 0.1,
+  "sans": 0.15
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "id": "ITM_016",
+ "ad": "Islanmaz Pelerin",
+ "yuva": "zirh",
+ "temel": {
+  "stat": "can",
+  "artis": 0.25
+ },
+ "boyut": [
+  2,
+  3
+ ],
+ "sabit": {
+  "savunma": 4,
+  "hiz": 0.05
+ }
+}

@@ -45,6 +45,22 @@ func learn(id: String) -> bool:
 		slots[slots.find("")] = id
 	return true
 
+## Bütün yetenek ve nitelik puanlarını geri verir; kahraman başına bir kez.
+func reset() -> bool:
+	if hero.reset_used:
+		return false
+	hero.reset_used = true
+	for id: String in ranks:
+		if skills[id]["tur"] == "pasif":
+			stats.add(skills[id]["stat"], -float(skills[id]["artis"]) * rank(id))
+		hero.skill_points += rank(id)
+	ranks.clear()
+	slots = ["", ""]
+	trail.clear()
+	_trail_left = 0.0
+	hero.reset_attributes()
+	return true
+
 func assign(id: String, slot: int) -> void:
 	if rank(id) == 0 or skills[id]["tur"] != "aktif":
 		return

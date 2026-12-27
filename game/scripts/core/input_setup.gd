@@ -14,6 +14,7 @@ static func ensure() -> void:
 	_action("skills", [_key(KEY_K)])
 	_action("portal", [_key(KEY_T)])
 	_action("journal", [_key(KEY_L)])
+	_action("map", [_key(KEY_TAB), _key(KEY_M)])
 	_action("skill_1", [_key(KEY_1), _button(JOY_BUTTON_B)])
 	_action("skill_2", [_key(KEY_2), _button(JOY_BUTTON_Y)])
 	_action("potion_hp", [_key(KEY_Q), _button(JOY_BUTTON_LEFT_SHOULDER)])

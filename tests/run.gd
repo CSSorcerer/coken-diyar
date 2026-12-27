@@ -740,3 +740,63 @@ func test_canta_tasima() -> void:
 	check(not inv.place(0, 5, 2) and inv.bag[0]["y"] == 1, "taşan yere konmamalı")
 	check(not inv.place(1, 5, 2) and not inv.place(1, -1, 0) and inv.bag.size() == 2, "dolu yere konmamalı")
 	check(not inv.equip(1, "silah") and inv.equip(0, "silah"), "yanlış yuvaya kuşanılmamalı")
+
+func test_mezarlik_yolu() -> void:
+	var db := _db()
+	var map := db.get_data("MAP_009") as Dictionary
+	var rooms := {}
+	for id: String in map["odalar"]:
+		rooms[id] = db.get_data(id)["izgara"]
+	var builder: GDScript = load("res://game/scripts/map/map_builder.gd")
+	var none: Array[int] = []
+	for s in 60:
+		var g: RefCounted = load("res://game/scripts/map/tile_grid.gd").new()
+		g.setup(builder.build(map, rooms, s), db.read_json("res://data/denge.json")["karo"], s)
+		check(g.width == 12 and g.height == 60 and g.is_connected_without(none), "yol kopuk: tohum %d" % s)
+	db.free()
+
+func test_tuzaklar() -> void:
+	var db := _db()
+	var room: Node = load("res://game/scripts/map/tile_room.gd").new()
+	var rows: Array = [".......", ".......", "...T...", ".......", "......."]
+	room.build(rows, db.read_json("res://data/denge.json")["karo"], 0.0, 1)
+	var p := _player()
+	var t: Node = load("res://game/scripts/map/traps.gd").new()
+	t.defs = {"TRP_001": db.get_data("TRP_001"), "TRP_002": db.get_data("TRP_002"), "TRP_003": db.get_data("TRP_003")}
+	t.room = room
+	t.player = p
+	t.swarm = load("res://game/scripts/enemies/swarm.gd").new()
+	t.swarm.ground = room
+	t.swarm.defs = {"ENM_001": db.get_data("ENM_001")}
+	for id: String in t.defs:
+		t.build(rows, [id], 5)
+		check(t.list.size() == 1 and t.list[0]["part"] != null, id + " kurulmadı")
+		p.health.hp = p.health.max_hp
+		p.position = room.tile_center(17)
+		var first := -1.0
+		for n in 300:
+			p.health.tick(1.0 / 60.0)
+			t._process(1.0 / 60.0)
+			if first < 0.0 and p.health.hp < p.health.max_hp:
+				first = n / 60.0
+		check(first >= 0.0, id + " vurmadı")
+		if id == "TRP_001":
+			check(first > 0.55, "diken uyarısız çıktı: %f" % first)
+		p.position = room.tile_center(3)
+		p.health.hp = p.health.max_hp
+		for n in 300:
+			p.health.tick(1.0 / 60.0)
+			t._process(1.0 / 60.0)
+		check(p.health.hp == p.health.max_hp, id + " uzaktan vurdu")
+		# Uyanık canavara da zarar verir.
+		t.swarm.clear()
+		t.swarm.spawn("ENM_001", room.tile_center(17), 0.0)
+		t.swarm.hp[0] = 1000.0
+		for n in 300:
+			t._process(1.0 / 60.0)
+		check(t.swarm.hp[0] < 1000.0, id + " canavara vurmadı")
+		t.swarm.clear()
+	t.free()
+	room.free()
+	p.free()
+	db.free()

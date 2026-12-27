@@ -27,3 +27,4 @@
 - 0.9.1: Hedef Steam. Fareyle yürüme, saldırı, toplama, konuşma; yol bulma; bilgisayar ekran düzeni, tam ekran, Esc ve F11.
 - 0.9.2: Gölge, parlama, kenar yumuşatma; ayarlarda görüntü kalitesi ve çözünürlük.
 - 0.9.3: Çanta fareyle (bilgi kutusu, sağ tık, sürükle bırak). 6 benzersiz eşya, Gece Vardiyası seti, ışık sütunu.
+- 0.9.4: Tuzaklar, Mezarlık Yolu, geçit ekranı, Tab haritası, puan sıfırlama.

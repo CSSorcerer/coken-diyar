@@ -3,14 +3,14 @@
 | Bölge | İçerik |
 |---|---|
 | Kasaba: Fenerli Köy | güvenli; satıcı, şifacı, bilge, sandık, geçit taşı |
-| Mezarlık Yolu | ilk öbekler, zemin sağlam |
+| Mezarlık Yolu (MAP_009) | ilk bölge; ince uzun yol, ilk öbekler, zemin sağlam |
 | Eski Mezarlık (MAP_001) | çöken bölge, şampiyonlar |
 | Yeraltı Mezarı | zindan, benzersiz canavar |
 | Bekçi Arenası | BOS_001, çöken zemin |
 
 Perde 2-4 (TAM): MAP_002..006 temaları kullanılır.
 
-- **Geçit taşı:** bulunan taşlar arasında ışınlanma. **Dönüş tomarı:** kasabaya kapı açar.
+- **Geçit taşı:** bulunan taşlar arasında ışınlanma; taş, bölgeye ilk girişte bulunur ve kayda yazılır. **Harita** (Tab / M): gezilen yerleri oyunun üstüne yarı saydam çizer. **Dönüş tomarı:** kasabaya kapı açar.
 - Karo 2x2 m, oda 12x12. Bölge, tohumla dizilen odalardan kurulur (3x3 ile 5x5). Oda simgeleri: `.` zemin, `#` sütun, `T` tuzak, `_` boşluk. Kapılar kenar ortasında; odalar döndürülüp aynalanabilir.
 - Yalnız tohumlu `RandomNumberGenerator`; harita ve ganimet ayrı RNG. Yeni oyuna girişte bölgeler yeniden kurulur.
 

@@ -10,5 +10,5 @@ Veri: `data/weapons/`, `data/skills/`.
 
 - Yetenek puanı açar veya yükseltir (en çok 10). Ön koşul ve gerekli seviye veride.
 - Aktif yetenek mana harcar, 2 yuvaya atanır.
-- Puan kasabada bir kez sıfırlanabilir.
+- Yetenek ve nitelik puanları kasabada, kahraman başına bir kez sıfırlanabilir (yetenek ekranı).
 - Eski roguelite seviye kartları (UPG_*) ve eski yetenek düğümleri (SKL_010..018) kullanımdan kalkar (`deprecated`); kodu kaldıran kart bunu işaretler.

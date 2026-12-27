@@ -17,6 +17,8 @@ var dash_distance := 0.0
 var dash_time := 0.0
 var dash_cooldown := 0.0
 var half_extent := 0.0 ## Odanın yarı genişliği.
+var half_depth := 0.0 ## Odanın yarı derinliği.
+var push := Vector3.ZERO ## Savrulma hızı; çabuk söner.
 var is_blocked := Callable() ## Sütun denetimi: konum -> bool.
 
 var steer := Vector2.ZERO ## Farenin yürütme yönü; klavye ve çubuk önceliklidir.
@@ -31,6 +33,7 @@ func setup(data: Dictionary, floor_half: float) -> void:
 	dash_time = data["atilma"]["sure"]
 	dash_cooldown = data["atilma"]["bekleme"]
 	half_extent = floor_half
+	half_depth = floor_half
 	health.setup(data["can"])
 	health.setup_mana(data["mana"], data["mana_dolum"])
 
@@ -72,6 +75,8 @@ func step(delta: float, input: Vector2, dash: bool) -> void:
 	var current_speed: float = stats.value("hiz", speed) if stats else speed
 	move += input.limit_length(1.0) * current_speed * walk_time
 
+	move += Vector2(push.x, push.z) * delta
+	push = push.move_toward(Vector3.ZERO, delta * 18.0)
 	# Eksenler ayrı denenir: sütuna sürtünürken kayılabilsin.
 	_try_move(Vector3(move.x, 0, 0))
 	_try_move(Vector3(0, 0, move.y))
@@ -95,7 +100,7 @@ func _check_ground() -> void:
 func _try_move(offset: Vector3) -> void:
 	var next := position + offset
 	next.x = clampf(next.x, -half_extent, half_extent)
-	next.z = clampf(next.z, -half_extent, half_extent)
+	next.z = clampf(next.z, -half_depth, half_depth)
 	if is_blocked.is_valid() and is_blocked.call(next):
 		return
 	position = next

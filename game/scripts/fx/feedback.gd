@@ -18,6 +18,7 @@ static func connect_all(main: Node) -> void:
 	main.room.fell.connect(func() -> void:
 		main.camera.shake(0.12)
 		Audio.play("SFX_005"))
+	main.traps.sprung.connect(Audio.play.bind("SFX_009"))
 	main.hero.leveled.connect(Audio.play.bind("SFX_006"))
 	main.ground_loot.picked.connect(func(kind: String) -> void:
 		Audio.play("SFX_007" if kind != "esya" else "SFX_012"))

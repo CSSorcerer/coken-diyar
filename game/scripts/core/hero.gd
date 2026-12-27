@@ -14,6 +14,9 @@ var points := 0 ## Dağıtılmamış nitelik puanı.
 var skill_points := 0 ## Yetenek ağacı için (T-R08).
 var spent := {"guc": 0, "ceviklik": 0, "canlilik": 0, "enerji": 0}
 
+var waypoints: Array = ["MAP_009"] ## Bulunan geçit taşları.
+var reset_used := false ## Puanlar bir kez sıfırlanabilir.
+
 var rules := {} ## denge.json.
 var stats: RefCounted
 var health: RefCounted
@@ -60,6 +63,17 @@ func spend(attribute: String) -> bool:
 	refresh()
 	changed.emit()
 	return true
+
+## Dağıtılmış nitelikleri geri verir.
+func reset_attributes() -> void:
+	for attribute: String in spent:
+		var effects: Dictionary = rules["nitelik"][attribute]
+		for stat: String in effects:
+			stats.add(stat, -float(effects[stat]) * int(spent[attribute]))
+		points += int(spent[attribute])
+		spent[attribute] = 0
+	refresh()
+	changed.emit()
 
 ## Azami değerler artınca mevcut can/mana da aynı miktar artar.
 func refresh() -> void:

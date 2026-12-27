@@ -1,0 +1,44 @@
+{
+ "id": "MAP_009",
+ "ad": "Mezarlık Yolu",
+ "odalar": [
+  "ROM_001",
+  "ROM_002",
+  "ROM_003",
+  "ROM_005",
+  "ROM_007"
+ ],
+ "boyut": [
+  1,
+  5
+ ],
+ "baslangic": [
+  0,
+  54
+ ],
+ "dusmanlar": [
+  "ENM_001",
+  "ENM_002"
+ ],
+ "tuzaklar": [
+  "TRP_001"
+ ],
+ "coken": false,
+ "cokme_aralik": 0,
+ "guc": 0.7,
+ "renk": [
+  0.95,
+  1.0,
+  0.9
+ ],
+ "cikis": "MAP_001",
+ "obek": {
+  "sayi": 13,
+  "boyut": [
+   2,
+   5
+  ],
+  "sampiyon_sans": 0.12,
+  "en_az_uzaklik": 12
+ }
+}

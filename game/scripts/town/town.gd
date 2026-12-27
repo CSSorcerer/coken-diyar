@@ -7,9 +7,11 @@ const TileRoom := preload("res://game/scripts/map/tile_room.gd")
 const Trade := preload("res://game/scripts/items/trade.gd")
 const QuestScreen := preload("res://game/scripts/ui/quest_screen.gd")
 const TownScreen := preload("res://game/scripts/ui/town_screen.gd")
+const TravelScreen := preload("res://game/scripts/ui/travel_screen.gd")
+const Props := preload("res://game/scripts/town/town_props.gd")
 const NEAR := 2.6
 const SIZE := 12
-const FIRST_MAP := "MAP_001"
+const FIRST_MAP := "MAP_009"
 const TOWN_WAYPOINT := Vector3(0, 0, 6)
 
 var main: Node3D
@@ -18,6 +20,7 @@ var return_at := Vector3.INF ## Kapıyla gelindiyse dönülecek yer.
 var people: Array[Dictionary] = []
 var screen := TownScreen.new()
 var journal := QuestScreen.new()
+var travel_screen := TravelScreen.new()
 var log_button: Button
 var quest_button: Button
 var near := "" ## Yakındaki: NPC kimliği ya da "gecit".
@@ -47,8 +50,8 @@ func setup(main_node: Node3D, denge: Dictionary) -> void:
 	for id: String in Db.registry:
 		if id.begins_with("NPC_") and Db.has_id(id):
 			_add_person(Db.get_data(id))
-	add_child(_disc(TOWN_WAYPOINT))
-	_field_marker = _disc(Vector3.ZERO)
+	add_child(Props.disc(TOWN_WAYPOINT))
+	_field_marker = Props.disc(Vector3.ZERO)
 	main.add_child(_field_marker)
 	screen.inventory = main.inventory
 	screen.stash = main.stash
@@ -66,6 +69,8 @@ func setup(main_node: Node3D, denge: Dictionary) -> void:
 	log_button = _button(ui, Rect2(24, 108, 260, 72), func() -> void: journal.open(""))
 	log_button.text = tr("UI_QUESTS")
 	ui.add_child(journal)
+	travel_screen.main = main
+	ui.add_child(travel_screen)
 
 func _add_person(data: Dictionary) -> void:
 	var at := Vector3(data["konum"][0], 0, data["konum"][1])
@@ -73,32 +78,10 @@ func _add_person(data: Dictionary) -> void:
 	node.position = at
 	# Merkeze baksınlar.
 	node.rotation.y = 0.0 if data["gorev"] == "sandik" else atan2(-at.x, -at.z) * 0.6
-	var label := Label3D.new()
-	label.text = tr(data["id"] + "_NAME")
-	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	label.no_depth_test = true
-	label.font_size = 56
-	label.outline_size = 16
-	label.pixel_size = 0.007
-	label.position.y = 1.4 if data["gorev"] == "sandik" else 2.5
+	var label := Props.name_label(tr(data["id"] + "_NAME"), 1.4 if data["gorev"] == "sandik" else 2.5)
 	node.add_child(label)
 	add_child(node)
 	people.append({"veri": data, "konum": at, "etiket": label})
-
-func _disc(at: Vector3) -> MeshInstance3D:
-	var mesh := CylinderMesh.new()
-	mesh.top_radius = 1.0
-	mesh.bottom_radius = 1.0
-	mesh.height = 0.05
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.albedo_color = Color(0.35, 0.8, 1.0, 0.5)
-	mesh.material = mat
-	var node := MeshInstance3D.new()
-	node.mesh = mesh
-	node.position = at + Vector3(0, 0.04, 0)
-	return node
 
 func _button(parent: Node, rect: Rect2, action: Callable) -> Button:
 	var b := Button.new()
@@ -111,7 +94,7 @@ func _button(parent: Node, rect: Rect2, action: Callable) -> Button:
 	return b
 
 func _field_nodes() -> Array:
-	return [main.room, main.swarm_view, main.arsenal_view, main.ground_loot, main.skill_view, main.bursts, main.numbers, _field_marker, main.exit_marker]
+	return [main.room, main.swarm_view, main.arsenal_view, main.ground_loot, main.skill_view, main.bursts, main.numbers, _field_marker, main.exit_marker, main.traps]
 
 func _set_zone(town: bool) -> void:
 	inside = town
@@ -123,11 +106,15 @@ func _set_zone(town: bool) -> void:
 	_field_marker.visible = not town and _has_waypoint()
 	_field_marker.position = main.start_at + Vector3(0, 0.04, 0)
 	main.exit_marker.visible = not town and main.exit_at != Vector3.INF
-	var ground: Node = _floor if town else main.room
+	if not town and _has_waypoint() and not main.hero.waypoints.has(main.map_id):
+		main.hero.waypoints.append(main.map_id)
+	var ground: Node = current_floor()
 	var player: Node3D = main.player
 	player.ground = ground
 	player.is_blocked = ground.is_blocked
 	player.half_extent = ground.grid.width * ground.tile_size * 0.5 - 0.4
+	player.half_depth = ground.grid.height * ground.tile_size * 0.5 - 0.4
+	player.push = Vector3.ZERO
 	main.skill_view.book.trail.clear()
 	var v := FileAccess.get_file_as_string("res://version.txt").strip_edges()
 	main.get_node("Ui/Label").text = "%s\nv%s · #%06d" % [tr("UI_TOWN" if town else main.map_id + "_NAME"), v, main.map_seed]
@@ -147,6 +134,16 @@ func leave() -> void:
 	# Döner dönmez vurulma olmasın.
 	main.player.health.invulnerable = 1.5
 
+func current_floor() -> Node3D:
+	return _floor if inside else main.room
+
+## Geçitle bir bölgeye gider. Son bölge bırakıldığı gibidir; başkası yeniden kurulur.
+func travel(map: String) -> void:
+	return_at = Vector3.INF
+	if map != main.map_id:
+		main.load_map(map)
+	leave()
+
 func _has_waypoint() -> bool:
 	return not Db.get_data(main.map_id).has("gecitsiz")
 
@@ -165,7 +162,9 @@ func _place(at: Vector3) -> void:
 	main.camera.follow(main.player)
 
 func use_portal() -> void:
-	if inside:
+	if inside and return_at == Vector3.INF:
+		travel_screen.open()
+	elif inside:
 		leave()
 	elif main.inventory.portals > 0:
 		main.inventory.portals -= 1
@@ -177,12 +176,7 @@ func interact() -> void:
 		descend()
 		return
 	if near == "gecit":
-		if inside:
-			return_at = Vector3.INF
-			leave()
-		else:
-			enter()
-			main.save_game()
+		travel_screen.open()
 		return
 	for person in people:
 		if person["veri"]["id"] != near:
@@ -218,7 +212,8 @@ func _find_near() -> String:
 	return ""
 
 func _waypoint_text() -> String:
-	return "%s: %s" % [tr("UI_WAYPOINT"), tr((main.map_id if _has_waypoint() else FIRST_MAP) + "_NAME")]
+	var known: Array = main.hero.waypoints
+	return "%s: %s" % [tr("UI_WAYPOINT"), tr(String(known[0]) + "_NAME")] if known.size() == 1 else tr("UI_WAYPOINT")
 
 func _process(delta: float) -> void:
 	if main == null:
@@ -235,7 +230,7 @@ func _process(delta: float) -> void:
 	if _message_left > 0.0:
 		talk_button.text = _message
 	elif near == "gecit":
-		talk_button.text = _waypoint_text() if inside else tr("UI_WAYPOINT_TOWN")
+		talk_button.text = _waypoint_text() if inside else tr("UI_WAYPOINT")
 	elif near == "cikis":
 		talk_button.text = "%s: %s" % [tr("UI_DESCEND"), tr(String(Db.get_data(main.map_id)["cikis"]) + "_NAME")]
 	elif near != "":

@@ -116,7 +116,30 @@ func _rebuild_cells() -> void:
 			_cells[c] = []
 		_cells[c].append(i)
 
-## Son elemanı boşalan yere taşır; çağıran sondan başa dolaşmalı.
+## `range` içindeki en yakın `n` düşmanın konumu (düşenler hariç).
+func nearest(from: Vector3, range_m: float, n: int) -> Array[Vector3]:
+	var found: Array[Vector3] = []
+	for i in count():
+		if falling[i] <= 0.0 and pos[i].distance_to(from) <= range_m:
+			found.append(pos[i])
+	found.sort_custom(func(a: Vector3, b: Vector3) -> bool:
+		return a.distance_squared_to(from) < b.distance_squared_to(from))
+	return found.slice(0, n)
+
+## Yatayda `radius` içindeki ilk düşman; yoksa -1.
+func first_within(at: Vector3, radius: float) -> int:
+	for i in count():
+		if falling[i] <= 0.0 and Vector2(pos[i].x - at.x, pos[i].z - at.z).length() <= radius:
+			return i
+	return -1
+
+func hit(i: int, amount: float) -> void:
+	hp[i] -= amount
+	flash[i] = 0.1
+	if hp[i] <= 0.0:
+		_remove(i, false)
+
+## Son elemanı boşalan yere taşır; dolaşan kod sondan başa gitmeli.
 func _remove(i: int, fell: bool) -> void:
 	var at := pos[i]
 	var data: Dictionary = defs[kind[i]]

@@ -1,8 +1,8 @@
 # DURUM
 Aşama: DEMO
-Sıradaki kart: T-D06
-Son yapılan: T-D05: düşman sürüsü, dalgalar, temas hasarı, boşluğa düşme.
-Yarım kalan: T-D02..D05 telefonda denenecek.
+Sıradaki kart: T-D07
+Son yapılan: T-D06: Fener Asası ve hasar.
+Yarım kalan: T-D02..D06 telefonda denenecek.
 Açık hatalar: yok
 Kararlar: Godot 4.7.2'de sabit. Dönen karo adaya kalacaksa havada bekler.
 Notlar:

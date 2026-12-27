@@ -4,6 +4,8 @@
  "hasar": 10,
  "bekleme": 0.8,
  "menzil": 8,
+ "tur": "mermi",
+ "mermi_hizi": 14,
  "seviyeler": [
   {
    "hasar": 13

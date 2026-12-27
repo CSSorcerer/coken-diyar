@@ -9,6 +9,7 @@ const TEST_ROOM := "ROM_001" ## T-D10'da 3x3 harita gelecek.
 @onready var camera: Camera3D = $Kamera
 @onready var touch: Control = $Ui/Dokunmatik
 @onready var swarm_view: Node3D = $Dusmanlar
+@onready var arsenal_view: Node3D = $Silahlar
 
 func _ready() -> void:
 	InputSetup.ensure()
@@ -27,6 +28,11 @@ func _ready() -> void:
 	for id: String in Db.get_data("MAP_001")["dusmanlar"]:
 		defs[id] = Db.get_data(id)
 	swarm_view.setup(defs, denge, waves, room, player)
+	var weapons := {}
+	for id: String in Db.registry:
+		if id.begins_with("WPN_") and Db.has_id(id):
+			weapons[id] = Db.get_data(id)
+	arsenal_view.setup(weapons, swarm_view.swarm, player, Db.get_data("CHR_001")["silah"])
 	$Ui/Hud.player = player
 	$Ui/Hud.swarm = swarm_view.swarm
 	camera.follow(player)

@@ -1247,3 +1247,30 @@ func test_boss_evreleri_arenayi_yikar() -> void:
 	a["room"].free()
 	_end(w)
 	db.free()
+
+## Her türün kendi kırılışı çalışır; yol kesen yine keser, yıkıntı bağlantıyı bozmaz.
+func test_her_sus_kirilir() -> void:
+	var db := _db()
+	for id: String in ["MAP_007", "MAP_009"]:
+		var a := _furnished(db, id, 2)
+		var w := _ruin(a["rows"], db.get_data(id)["gorunum"], 0.0, a["sus"])
+		var ruin: Node3D = w["ruin"]
+		var solid: int = Array(w["room"].grid.state).count(TileGrid.SUTUN)
+		var kinds := {}
+		for list: Array in w["room"].painted.props.values().duplicate():
+			for prop: Dictionary in list:
+				var kind: String = ruin.breakables.kind_of(prop)
+				if kind != "" and ruin.inside(prop["at"]):
+					ruin.breakables.hit(prop, 999.0, Vector3.RIGHT)
+					kinds[kind] = kinds.get(kind, []) + [prop]
+		_run(ruin, 5.0)
+		for kind: String in kinds:
+			check(kinds[kind].all(func(p: Dictionary) -> bool: return p.has("kirik")), "%s: %s kırılmadı" % [id, kind])
+		for kind: String in (["duvar", "lahit", "sutun", "vazo", "mumlar", "fener"] if id == "MAP_007" else ["melek", "agac", "sutun_kirik", "mezar"]):
+			check(kinds.has(kind), "%s: %s sınanmadı" % [id, kind])
+		check(Array(w["room"].grid.state).count(TileGrid.SUTUN) == solid, id + ": dolu karolar dolu kalmalı")
+		check(w["room"].grid.is_connected_without([] as Array[int]), id + ": yol kopmamalı")
+		ruin.links._ram(Vector3.ZERO, Vector3.RIGHT)
+		a["room"].free()
+		_end(w)
+	db.free()

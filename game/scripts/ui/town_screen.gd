@@ -95,7 +95,7 @@ func _grid(bag: RefCounted, at: Vector2, action: Callable) -> void:
 		var entry: Dictionary = bag.bag[i]
 		var item: Dictionary = entry["esya"]
 		var rect := Rect2(at + Vector2(entry["x"], entry["y"]) * CELL, Vector2(bag.size_of(item)) * CELL - Vector2(2, 2))
-		var b := _button(ItemText.title(item).replace(" ", "\n"), rect, action.bind(i))
+		var b := _button(ItemText.short(item).replace(" ", "\n"), rect, action.bind(i))
 		b.add_theme_color_override("font_color", ItemText.color(item))
 		b.add_theme_font_size_override("font_size", 13 if bag.size_of(item).x == 1 else 17)
 		var box := StyleBoxFlat.new()

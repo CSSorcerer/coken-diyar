@@ -35,6 +35,10 @@ static func title(item: Dictionary) -> String:
 			before += word + " "
 	return before + base + after
 
+## Çanta hücresine sığan ad: ekler yazılmaz.
+static func short(item: Dictionary) -> String:
+	return _t(String(item["item"]) + "_NAME")
+
 static func color(item: Dictionary) -> Color:
 	return COLORS["benzersiz" if item.get("soz", "") != "" else item["nadirlik"]]
 

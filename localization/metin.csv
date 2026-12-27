@@ -646,7 +646,7 @@ UI_IF_WORN,Kuşanırsan:,If equipped:
 UI_SORT,Topla,Sort
 UI_BENCH,Tezgâh,Workbench
 UI_GAMBLE,Kapalı çıkın,Sealed bundles
-UI_BENCH_HINT,"Yuva aç, taş ya da rün tak. Takılan geri çıkmaz.","Cut sockets, set gems and runes. What is set stays set."
+UI_BENCH_HINT,Yuvaya takılan bir daha çıkmaz.,What is set into a socket stays there.
 UI_BENCH_EMPTY,Yuva açılabilecek eşyan yok.,You carry nothing that can hold a socket.
 UI_OPEN_SOCKET,Yuva aç,Cut a socket
 UI_SET_GEM_HINT,Boş yuvaya tak:,Set into the empty socket:
@@ -686,11 +686,15 @@ CHR_003_ROLE,"Yakın dövüşür, çok dayanır, soğuk taşır.","Fights up clo
 CHR_004_ROLE,"Kürekle vurur, ayağının altındaki yeri kırar.",Swings a shovel and breaks the ground itself.
 CHR_005_ROLE,"Zamanı yavaşlatır, düşmanın önüne geçer.",Slows time and is always a moment ahead.
 QST_005_NAME,Sahibine ulaşmayan mektup,An Undelivered Letter
-QST_005_DESC,"Senden önceki kurye fazladan bir mektupla çıktı, dönmedi. Mezarlık Yolu'ndaki mezarların önüne bak.",The courier before you left with one letter too many and never came back. Search by the graves on Graveyard Road.
+QST_005_DESC,Son kurye fazladan bir mektupla çıktı. Mezarlık Yolu'ndaki mezarların önüne bak.,The last courier left with one letter too many. Search by the graves on Graveyard Road.
+QST_005_TOLD,"""Kurye mezar taşlarına bakıp yolunu bulurdu,"" dedi Hüsnü. ""Son sefer bir tanesinin önünde durmuş olmalı.""","""The courier found the way by the headstones,"" says Husnu. ""That last time, one of them must have been worth a stop."""
+QST_006_TOLD,"""Son çukurunu kazmaya gitti,"" dedi Rıfat. ""Işığı hâlâ yanıyor. Çevresinde bekleyenler var, haberin olsun.""","""Off to dig one last grave,"" says Rifat. ""The light is still burning. Mind the ones who have gathered around it."""
+QST_007_TOLD,Nermin eline üç mum koydu. Üçü de daha önce bir kez yakılmış.,Nermin puts three candles in your hand. Each has been lit once before.
+QST_008_TOLD,"""Tak, tak, tak,"" dedi Hüsnü. ""Yedi gecedir. Ben satıcıyım, hayaletlere kapı açmam.""","""Knock, knock, knock,"" says Husnu. ""Seven nights now. I sell things. I do not open doors for ghosts."""
 QST_005_FOUND,"Mührü bozulmamış. Arkasında kurşun kalemle: ""Nermin'e. Yağmur için özür dilerim.""","The seal is unbroken. On the back, in pencil: ""For Nermin. Sorry about the rain."""
 QST_005_DONE,"Nermin mektubu iki kez okudu, koluna soktu ve kazan kaynayana kadar konuşmadı.","Nermin reads it twice, tucks it into a sleeve, and says nothing until the kettle boils."
 QST_006_NAME,Mezarcının lambası,The Gravedigger's Lamp
-QST_006_DESC,Yaşlı mezarcı son çukurunu kazmaya gitti. Rıfat geceleri mezarlıkta hâlâ onun ışığını görüyor. Lambayı getir.,The old gravedigger went to dig one last grave. At night Rifat still sees that light in the Crumbling Graveyard. Bring the lamp back.
+QST_006_DESC,Mezarcının ışığı geceleri Çöken Mezarlık'ta hâlâ görünüyor. Lambayı Rıfat'a getir.,The gravedigger's light still shows in the Crumbling Graveyard at night. Bring the lamp to Rifat.
 QST_006_FOUND,"Lamba hâlâ yanıyor. Kürek toprağa saplı, çukur boş. Işığa toplananlar başını kaldırıyor.","The lamp still burns. The spade stands in the earth, the grave is empty. Those who gathered at the light look up."
 QST_006_DONE,"Rıfat alevi söndürmedi. ""Kendi mezarını kazmış,"" dedi. ""Sonra vazgeçmiş. Al, sen taşı.""","Rifat does not blow it out. ""The grave was for the digger,"" he says. ""Then the digger changed their mind. You carry it."""
 QST_007_NAME,Taşlardaki adlar,Names on the Stones
@@ -700,5 +704,5 @@ QST_007_FOUND_2,İkinci mum. Buraya senden önce de biri çiçek bırakmış; da
 QST_007_FOUND_3,Üçüncü mum. Rüzgâr esiyor ama hiçbiri sönmüyor.,"The third candle. The wind is blowing, and none of them go out."
 QST_007_DONE,"""Ablalarım,"" dedi Nermin. ""Adlarını ben biliyorum, yeter.""","""My sisters,"" says Nermin. ""I know their names. That is enough."""
 QST_008_NAME,Artık çalma,Knock No More
-QST_008_DESC,"Toslayanlar geceleri mezarlığın kapısını dövüyor, Hüsnü uyuyamıyor. Çöken Mezarlık'ta 8 Toslayan öldür.",Rammers batter the graveyard gate all night and Husnu cannot sleep. Slay 8 Rammers in the Crumbling Graveyard.
+QST_008_DESC,Toslayanlar bütün gece mezarlığın kapısını dövüyor. Çöken Mezarlık'ta sekizini öldür.,Rammers batter the graveyard gate all night. Slay 8 of them in the Crumbling Graveyard.
 QST_008_DONE,"""Sessizlik,"" dedi Hüsnü. ""Meğer onlar kapıyı kırmaya değil, içeri kaçmaya çalışıyormuş.""","""Quiet at last,"" says Husnu. ""They were not trying to break in, you know. They were trying to hide."""

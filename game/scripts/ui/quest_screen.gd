@@ -32,8 +32,10 @@ func act() -> void:
 	elif not quests.turn_in(offered, main.hero, main.inventory, main.loot):
 		_label(tr("UI_BAG_FULL"), Vector2(330, 620), 26)
 		return
-	if quests.status(offered) == "bitti" and tr(offered + "_DONE") != offered + "_DONE":
-		main.get_node("Emanetler").tell(tr(offered + "_DONE"))
+	# Yan görevin kısa hikâyesi: alınca ve bitince birer söz.
+	var words := offered + ("_DONE" if quests.status(offered) == "bitti" else "_TOLD")
+	if tr(words) != words:
+		main.get_node("Emanetler").tell(tr(words))
 	close()
 
 func _build() -> void:

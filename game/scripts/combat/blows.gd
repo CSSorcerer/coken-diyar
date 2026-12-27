@@ -30,7 +30,7 @@ func passed(i: int, element: String, raw: float) -> float:
 ## Öğe hasarı düz sayıdır, nitelikle çarpılmaz. Zehir anında vurmaz, zamanla işler.
 func strike(i: int, shot: Dictionary) -> void:
 	var at: Vector3 = swarm.pos[i]
-	var amount := float(shot["damage"]) * (powers.scale(shot) if powers else 1.0)
+	var amount: float = float(shot["damage"]) * (powers.scale(shot) if powers else 1.0)
 	var crit := rng.randf() < crit_chance()
 	if crit:
 		amount *= crit_scale()
@@ -47,7 +47,7 @@ func strike(i: int, shot: Dictionary) -> void:
 		if through > strongest:
 			strongest = through
 			main_element = element
-	var taken := minf(amount, maxf(swarm.hp[i], 0.0))
+	var taken: float = minf(amount, maxf(swarm.hp[i], 0.0))
 	_drink(taken)
 	landed.emit(at, amount, crit, main_element)
 	swarm.hit(i, amount)

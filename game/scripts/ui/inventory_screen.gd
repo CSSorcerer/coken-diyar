@@ -99,7 +99,7 @@ func _build() -> void:
 		var item: Dictionary = entry["esya"]
 		var rect := Rect2(BAG_AT + Vector2(entry["x"], entry["y"]) * CELL, Vector2(inventory.size_of(item)) * CELL - Vector2(2, 2))
 		# Kelimeler alt alta: küçük hücreden taşmasın.
-		var b := _button(_panel, ItemText.title(item).replace(" ", "\n"), rect, select.bind({"sira": i}))
+		var b := _button(_panel, ItemText.short(item).replace(" ", "\n"), rect, select.bind({"sira": i}))
 		b.add_theme_color_override("font_color", ItemText.color(item))
 		b.add_theme_font_size_override("font_size", 14 if inventory.size_of(item).x == 1 else 18)
 		b.add_theme_stylebox_override("normal", _frame(ItemText.color(item)))

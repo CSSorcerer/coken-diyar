@@ -70,7 +70,7 @@ func _workable() -> Array:
 
 func _build_bench() -> void:
 	var items := _workable()
-	_label(tr("UI_BENCH_HINT"), Vector2(32, 92), 18, DIM)
+	_label(tr("UI_BENCH_HINT"), Vector2(32, 92), 15, DIM)
 	if items.is_empty():
 		_label(tr("UI_BENCH_EMPTY"), Vector2(32, 130), 20)
 	for n in mini(items.size(), 9):
@@ -85,7 +85,7 @@ func _build_bench() -> void:
 
 func _build_item(item: Dictionary) -> void:
 	var inventory: RefCounted = main.inventory
-	_label(ItemText.title(item), Vector2(440, 92), 24, ItemText.color(item))
+	_label(ItemText.title(item), Vector2(440, 86), 24, ItemText.color(item))
 	_label(ItemText.lines(item, inventory), Vector2(440, 126), 16)
 	if Sockets.room_for(item, inventory.items) > 0:
 		var price := Sockets.open_price(item, prices)

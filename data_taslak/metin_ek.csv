@@ -529,28 +529,6 @@ SIGN_15,LÜTFEN KAPIYI ÇALINIZ.,PLEASE KNOCK.
 SIGN_16,BOZULABİLİR. DİK TUTUNUZ.,PERISHABLE. KEEP UPRIGHT.
 SIGN_17,SOFRA ON ÜÇ KİŞİLİKTİR.,THE TABLE SEATS THIRTEEN.
 SIGN_18,"YÜZENLER SOLDAN, YÜRÜYENLER SAĞDAN.",SWIMMERS KEEP LEFT. WALKERS KEEP RIGHT.
-ITM_001_LORE,"Bir kapı kolundan dövülmüş. Kapı artık yok, evi hatırlıyor.",Beaten from a door handle. The door is gone. The handle still expects guests.
-ITM_002_LORE,"Karanlıkta kırpmaz. Gündüz de kırpmıyor, ama gündüz yok.","It never blinks in the dark. It wouldn't blink by day either, if there were one."
-ITM_003_LORE,Cebinde kurumuş bir dal ve başkasının bileti.,"In the pocket: a dry twig, and somebody else's ticket."
-ITM_004_LORE,Yamaların her biri ayrı evden.,Every patch comes from a different house.
-ITM_005_LORE,Topuğu yolu bilir. Sen yalnız eşlik edersin.,The heels know the way. You're there to keep them company.
-ITM_006_LORE,Eve benzer tek şey.,The only thing out here that feels like home.
-ITM_007_LORE,Bakar. Bakması yeter.,It looks back. That is enough.
-ITM_008_LORE,"Üstündeki kral tahttan inmiş, pul hâlâ geçerli.",The king on it was deposed. The stamp is still good.
-ITM_009_LORE,"Loncanın kuralı: önce ışık, sonra koli, en son sen.","Guild rule: the light first, then the parcel, then you."
-ITM_010_LORE,"Bir sandığın kapağı. ""Kırılır"" yazıyor. Kırılmadı.",The lid of a crate. It says FRAGILE. It has not proved so.
-ITM_011_LORE,Siperinde on iki çentik var. Biri daha yeni.,Twelve notches on the brim. One is fresh.
-ITM_012_LORE,"İplik yanığı, kâğıt kesiği, bir de diş izi.","String burns, paper cuts, and one set of teeth."
-ITM_013_LORE,Omuzdaki yeri senden önce aşınmış.,Worn to the shape of a shoulder that wasn't yours.
-ITM_014_LORE,On iki el taşıdı. Sapı hâlâ ılık.,Twelve hands have carried it. The grip is still warm.
-ITM_015_LORE,"İyi kazılmış bir çukur bir nezakettir, derdi.","A well-dug hole, he used to say, is a courtesy."
-ITM_016_LORE,Yağmur onu görünce yolunu değiştirir.,Rain sees it coming and goes round.
-ITM_017_LORE,Sahibi hiç geç kalmadı. Bir kez erken gitti.,"Its owner was never late. Once, they were early."
-ITM_018_LORE,Kapağı yok. Neden olsun?,It has no lid. What would it need one for?
-ITM_019_LORE,"Sana ne gönderirlerse, imzalarsın, geri yollarsın.","Whatever they send you, sign for it, and send it back."
-ITM_020_LORE,Gece ulağının kepi. İçinde sabaha dair hiçbir şey yazmaz.,Cap of the night runner. Nothing inside it mentions morning.
-ITM_021_LORE,Parmak uçları kesik: mühürler karanlıkta parmakla okunur.,"The fingertips are cut away. At night, seals are read by touch."
-ITM_022_LORE,Yedi halka. Her halkaya bir köy. Üçü boş.,"Seven loops, a village to each. Three hang empty."
 ENM_013_TITLE_1,Okunaksız,Illegible
 ENM_011_TITLE_1,Küf Hanım,Lady Mildew
 ENM_010_TITLE_1,Üçüncü Mektup,The Third Letter
@@ -626,7 +604,6 @@ UI_STAT_CAGRI_HASAR,Çağrı ve kurulum hasarı,Summon and device damage
 UI_STAT_CAGRI_ADET,Çağrı sayısı,Summons
 UI_STAT_TUZAK_HASAR,Çukur ve mum hasarı,Grave and candle damage
 UI_STAT_ETKI_SURE,Etki süresi,Effect duration
-UI_STAT_MANA_DOLUM,Mana dolumu,Mana regeneration
 UI_STAT_KACINMA,Kaçınma,Evasion
 CHR_001_INTRO,"On üçüncü ulak. Koliyi kapıda buldu ve kimin olduğunu sormadı, yalnız nerede olduğunu.","The thirteenth courier. Found the parcel on the step, and did not ask whose it was, only where."
 CHR_002_INTRO,Şafak Medresesi'nin son hocası. Güneşi her sabah çağırdı. Güneş gelmiyor; o da gidip almaya karar verdi.,"Last Magister of the Dawn College. Called up the sun each morning. It no longer comes, so she is going to fetch it."

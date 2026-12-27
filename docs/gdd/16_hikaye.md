@@ -77,7 +77,7 @@ Zorluklar hikâyenin parçasıdır. Müdür yenilince yelkovanı bir dakika geri
 İki son da "doğru"dur; hangisi seçilirse ana menünün arka planı değişir (şafak ya da adının yazılı olduğu kapı). Kayıt alanı: `son: "teslim"|"iade"`.
 
 ## Eşya sözü nasıl yazılır
-Bir ya da iki cümle. İlk cümle somut bir ayrıntı, ikincisi küçük bir dönüş. Eşya kimindi, ne biliyor? "Efsanevi, kadim, lanetli" kelimeleri yasak. Sayı ve güç anlatılmaz. Örnek: *Beaten from a door handle. The door is gone. The handle still expects guests.* Mevcut 22 eşyanın sözü `ITM_nnn_LORE` olarak taslaktadır.
+Bir ya da iki cümle. İlk cümle somut bir ayrıntı, ikincisi küçük bir dönüş. Eşya kimindi, ne biliyor? "Efsanevi, kadim, lanetli" kelimeleri yasak. Sayı ve güç anlatılmaz. Örnek: *Beaten from a door handle. The door is gone. The handle still expects guests.* Eşya sözlerinin anahtarı `ITM_nnn_LORE`dur; metinleri T-F10 yazar.
 **Mizah dozu:** on sözden en çok ikisi güldürür; gülen söz bile yalnızlık taşır (*Return Reason: addressee is a fish*). Çağdaş gönderme, ünlem, kelime oyunu yığını yok.
 
 ## Çevrenin anlattığı hikâyeler (öbek listesi)

@@ -107,7 +107,7 @@ Tasarım hazır: 16 (hikâye), 17 (bölümler), 18 (kahramanlar), 19 (zorluk). T
 |---|---|
 | D1 Zorluk | `core/difficulty.gd`, kayıt göçü + `tests/kayitlar`, seçim ekranı, direnç cezası (19) |
 | D2 Özellikler | 7 yeni canavar özelliği, görünüşleri, haksız çiftlerin engeli |
-| D3 Eşya | 17'deki 12 benzersiz + 6 set + kahraman silahlarının ITM kayıtları (`silah: WPN_nnn, sinif`), eşya sözleri (`_LORE`) |
+| D3 Eşya | 17'deki 12 benzersiz + 6 set + kahraman silahlarının ITM kayıtları (`silah: WPN_nnn, sinif`), yeni eşyaların sözleri (`_LORE`) |
 | D4 Oyun sonu | MAP_020 katlar ve şerhler, QST_026, MAP_022 gizli bölge, mektup koleksiyonu |
 | D5 Hikâye ekranları | iki son, zorluk başına kâğıtlar, ana menü arka planı, dünya değişiklikleri (19) |
 

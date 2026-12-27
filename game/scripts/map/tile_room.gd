@@ -12,6 +12,7 @@ var grid := TileGrid.new()
 var tile_size := 2.0
 var interval := 8.0 ## Çökme aralığı; 0: çökmeyen bölge.
 var target: Node3D
+var tint := Color.WHITE ## Bölge rengi.
 var elapsed := 0.0
 var _next_collapse := 0.0
 var _drawn := {}
@@ -136,7 +137,7 @@ func _draw_tile(i: int) -> void:
 		TileGrid.YOK, TileGrid.BOSLUK:
 			scale_value = 0.0
 	multimesh.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * scale_value), pos))
-	multimesh.set_instance_color(i, color)
+	multimesh.set_instance_color(i, color * tint)
 
 func _box(size: Vector3) -> BoxMesh:
 	var box := BoxMesh.new()

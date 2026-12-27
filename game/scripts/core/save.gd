@@ -4,17 +4,18 @@ extends RefCounted
 const VERSION := 1
 const PATH := "user://save.json"
 
-static func snapshot(hero: RefCounted, inventory: RefCounted, book: RefCounted, game_version: String) -> Dictionary:
+static func snapshot(hero: RefCounted, inventory: RefCounted, book: RefCounted, game_version: String, stash: RefCounted = null) -> Dictionary:
 	return {"save_version": VERSION, "game_version": game_version, "kahraman": {
 		"sinif": hero.base["id"], "seviye": hero.level, "tecrube": hero.xp,
 		"puan": hero.points, "yetenek_puani": hero.skill_points, "nitelik": hero.spent,
 		"yetenekler": book.ranks, "yuvalar": book.slots,
 		"canta": inventory.bag, "kusanilan": inventory.equipped,
 		"altin": inventory.gold, "tomar": inventory.scrolls, "kemer": inventory.belt,
+		"donus": inventory.portals, "sandik": stash.bag if stash else [],
 	}}
 
 ## Kaydı yeni kurulmuş nesnelere uygular. Bilinmeyen kimlik atlanır.
-static func apply(data: Dictionary, hero: RefCounted, inventory: RefCounted, book: RefCounted) -> void:
+static func apply(data: Dictionary, hero: RefCounted, inventory: RefCounted, book: RefCounted, stash: RefCounted = null) -> void:
 	var k: Dictionary = data["kahraman"]
 	hero.level = int(k["seviye"])
 	hero.xp = float(k["tecrube"])
@@ -38,9 +39,10 @@ static func apply(data: Dictionary, hero: RefCounted, inventory: RefCounted, boo
 	for slot in 2:
 		var id: String = k["yuvalar"][slot]
 		book.slots[slot] = id if book.ranks.has(id) else ""
-	for entry: Dictionary in k["canta"]:
-		if _known(entry["esya"], inventory):
-			inventory.bag.append({"esya": entry["esya"], "x": int(entry["x"]), "y": int(entry["y"])})
+	_fill(inventory, k["canta"])
+	if stash:
+		_fill(stash, k.get("sandik", []))
+	inventory.portals = int(k.get("donus", inventory.portals))
 	for slot: String in k["kusanilan"]:
 		if _known(k["kusanilan"][slot], inventory):
 			inventory.equipped[slot] = k["kusanilan"][slot]
@@ -51,6 +53,11 @@ static func apply(data: Dictionary, hero: RefCounted, inventory: RefCounted, boo
 	hero.refresh()
 	hero.health.hp = hero.health.max_hp
 	hero.health.mana = hero.health.max_mana
+
+static func _fill(inventory: RefCounted, entries: Array) -> void:
+	for entry: Dictionary in entries:
+		if _known(entry["esya"], inventory):
+			inventory.bag.append({"esya": entry["esya"], "x": int(entry["x"]), "y": int(entry["y"])})
 
 static func _known(item: Dictionary, inventory: RefCounted) -> bool:
 	if not inventory.items.has(item.get("item", "")):

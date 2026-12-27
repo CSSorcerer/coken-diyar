@@ -5,6 +5,7 @@ const InputSetup := preload("res://game/scripts/core/input_setup.gd")
 const Loot := preload("res://game/scripts/items/loot.gd")
 const Inventory := preload("res://game/scripts/items/inventory.gd")
 const Save := preload("res://game/scripts/core/save.gd")
+const Town := preload("res://game/scripts/town/town.gd")
 const Hero := preload("res://game/scripts/core/hero.gd")
 const Feedback := preload("res://game/scripts/fx/feedback.gd")
 const MapBuilder := preload("res://game/scripts/map/map_builder.gd")
@@ -23,6 +24,8 @@ var map_seed := 0
 var potion_rules := {}
 var loot := Loot.new()
 var inventory := Inventory.new()
+var stash := Inventory.new()
+var town := Town.new()
 @onready var skill_view: Node3D = $Yetenekler
 @onready var ground_loot: Node3D = $Ganimet
 
@@ -59,6 +62,8 @@ func _ready() -> void:
 	_setup_loot(denge)
 	_setup_skills()
 	_setup_belt_and_save(denge)
+	add_child(town)
+	town.setup(self, denge)
 	numbers.camera = camera
 	Feedback.connect_all(self)
 	$Ui/Hud.player = player
@@ -67,7 +72,7 @@ func _ready() -> void:
 	camera.follow(player)
 	touch.player = player
 	var v := FileAccess.get_file_as_string("res://version.txt").strip_edges()
-	$Ui/Label.text = "%s\nv%s · #%06d" % [tr("MAP_001_NAME"), v, map_seed]
+	town.enter()
 	print("HAZIR v%s icerik=%d" % [v, Db.count()])
 
 func _setup_hero(denge: Dictionary) -> void:
@@ -91,6 +96,11 @@ func _setup_loot(denge: Dictionary) -> void:
 	inventory.items = loot.items
 	inventory.affixes = loot.affixes
 	inventory.scrolls = loot.rules["baslangic_tomari"]
+	inventory.portals = denge["fiyat"]["donus_baslangic"]
+	loot.rules["donus_sans"] = denge["fiyat"]["donus_sans"]
+	stash.items = loot.items
+	stash.affixes = loot.affixes
+	stash.height = 8
 	ground_loot.player = player
 	ground_loot.camera = camera
 	ground_loot.inventory = inventory
@@ -133,7 +143,7 @@ func _setup_belt_and_save(denge: Dictionary) -> void:
 		for n in int(potion["baslangic"]):
 			inventory.add_potion("can")
 	else:
-		Save.apply(data, hero, inventory, skill_view.book)
+		Save.apply(data, hero, inventory, skill_view.book, stash)
 	player.health.died.connect(func() -> void:
 		inventory.gold -= int(inventory.gold * float(denge["olum_altin_kaybi"]))
 		save_game()
@@ -147,7 +157,7 @@ func _setup_belt_and_save(denge: Dictionary) -> void:
 
 func save_game() -> void:
 	var v := FileAccess.get_file_as_string("res://version.txt").strip_edges()
-	Save.write(Save.snapshot(hero, inventory, skill_view.book, v))
+	Save.write(Save.snapshot(hero, inventory, skill_view.book, v, stash))
 
 ## Uygulama arkaya atılınca ya da kapanınca kaydet.
 func _notification(what: int) -> void:

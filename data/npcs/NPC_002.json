@@ -1,0 +1,10 @@
+{
+ "id": "NPC_002",
+ "ad": "Şifacı Nermin",
+ "gorev": "sifaci",
+ "konum": [
+  5,
+  -4
+ ],
+ "renk": "60c080"
+}

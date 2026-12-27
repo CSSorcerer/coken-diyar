@@ -24,6 +24,8 @@
  "en_cok_dusman": 150,
  "dokunulmazlik_sn": 0.5,
  "olum_altin_kaybi": 0.2,
+ "fiyat": {"can": 30, "mana": 30, "tomar": 40, "donus": 50, "satis_orani": 0.25,
+  "esya": {"siradan": 60, "buyulu": 180, "nadir": 450}, "stok": ["siradan", "siradan", "buyulu", "buyulu"], "donus_baslangic": 3, "donus_sans": 0.03},
  "iksir": {"kemer": 4, "can": 0.4, "mana": 0.4, "sans": 0.06, "baslangic": 2},
  "dusme_can_orani": 0.2,
  "dusme_dokunulmazlik_sn": 1.5,

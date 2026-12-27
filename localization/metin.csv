@@ -54,7 +54,7 @@ WPN_003_NAME,Posta Kuşu,Post Bird
 UI_PLAY,Oyna,Play
 UI_SETTINGS,Ayarlar,Settings
 UI_QUIT,Çıkış,Quit
-UI_RETRY,Bir tur daha,One more run
+UI_RETRY,Kasabada uyan,Wake in town
 UI_COLLAPSE,Çöküyor!,Collapsing!
 UI_GAME_OVER,Düştün kaldın,You are down
 UI_LEVEL,Seviye,Level
@@ -130,3 +130,23 @@ UI_DESC_KOLI,En yakına koli atar; alan hasarı ve zemini çatlatır,Throws a pa
 UI_DESC_IZ,Yürürken arkanda yanan iz bırakır,Leave a burning trail as you walk
 UI_STAT_KOLI_HASAR,Koli hasarı,Parcel damage
 UI_STAT_KOLI_ADET,Koli sayısı,Parcels
+NPC_001_NAME,Satıcı Hüsnü,Trader Husnu
+NPC_002_NAME,Şifacı Nermin,Healer Nermin
+NPC_003_NAME,Bilge Rıfat,Sage Rifat
+NPC_004_NAME,Sandık,Stash
+UI_TOWN,Fenerli Köy,Lantern Village
+UI_PORTAL,Kasabaya dön,Town portal
+UI_WAYPOINT_FIELD,Geçit: Mezarlık,Waypoint: Graveyard
+UI_WAYPOINT_TOWN,Geçit: Kasaba,Waypoint: Town
+UI_HEALED,Canın ve manan doldu,Health and mana restored
+UI_IDENTIFIED,Eşyaların tanımlandı,Items identified
+UI_NOTHING,Tanımlanacak eşya yok,Nothing to identify
+UI_BUY,Satın al,Buy
+UI_SELL_HINT,Satmak için çantadaki eşyaya dokun,Tap a bag item to sell
+UI_STASH_HINT,Taşımak için eşyaya dokun,Tap an item to move it
+UI_POTION_HP,Can iksiri,Health potion
+UI_POTION_MP,Mana iksiri,Mana potion
+UI_SCROLL_ID,Tanıma tomarı,Identify scroll
+UI_SCROLL_TP,Dönüş tomarı,Portal scroll
+UI_STASH,Sandık,Stash
+UI_PORTAL_BACK,Sahaya geri dön,Return to field

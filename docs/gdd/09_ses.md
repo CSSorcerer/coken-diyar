@@ -1,13 +1,35 @@
 # 09 Ses ve müzik
-Veri: `data/audio/`. Kod sesi kimlikle çalar: `Audio.play("SFX_001")`. Dosya yoksa sessiz geçer, oyun çökmez.
+Bütün sesler kodla sentezlenir (`tools/ses/`); hazır kayıt yoktur. Her ses dünyadaki bir şeye aittir; bip yoktur.
+
+## Nasıl çalar
+- `Audio.event("karo_duser", yer)`: olay adıyla. Hangi ses, güç (dB), perde payı, en çok kaç tane, bekleme, duyulma uzaklığı, önem, müziği kısma ve gecikmeli katmanlar `data/ses_olaylari.json`dadır. Yer verilirse uzaklık ve yön hesaplanır. `Audio.play("SFX_001")` eski, yersiz yoldur.
+- `data/audio/<kimlik>.json`: `dosya`, `cesit` (öbür çeşitler `<kimlik>_2.ogg` ...), `db`. Aynı çeşit üst üste gelmez. Dosya yoksa sessiz geçer.
+- Olayın `kapsar` listesi, aynı anda gelen eski `Audio.play` çağrısını susturur. `sound_events.gd` bu yüzden `feedback.gd`den önce kurulur.
+- Bağlar: `fx/sound_events.gd` (sinyaller), `fx/sound_watch.gd` (sinyali olmayan anlar), `fx/creature_sounds.gd` (canavarlar), yıkımda `ruin.gd: heard(olay, yer)`.
+- Yankı bölgeye göredir (`oda`, `sonum`, `islak`). Tarayıcıda etki çalışmaz; orada `yankilar` gecikmeli kopya çalar.
+
 | Kimlik | İçerik |
 |---|---|
-| MUS_001 | mezarlık sakin döngü: ağıtsı yaylı, tek ana melodi |
-| MUS_002 | aynı melodinin davullu savaş katmanı |
-| MUS_003 | boss: aynı melodi, hızlı ve koro |
-| SFX_001..012 | vuruş, hasar, atılma, karo uyarı, karo düşüş, seviye, toplama, efsane düşüş, tuzak, düşman ölüm, boss kükreme, menü tık |
+| MUS_001 / 002 | mezarlık ağıdı / üstüne savaş davulu (72 vuruş) |
+| MUS_005 | zindan: aynı ezgi yarım hızda; 002 bunun da üstüne çalınır |
+| MUS_004 | köy: ezgi majöre döner |
+| MUS_003, 008, 009 | boss ve 2., 3. evre katmanları (112 vuruş, eş uzunluk) |
+| MUS_006 / 007 | zafer / yenilgi ezgisi |
+| MUS_010..012 | çevre yatağı: gece, zindan, köy |
+| SFX_001..021 | vuruş, kahraman, adım, kumaş, fener |
+| SFX_022..058 | asa, maddeye göre vuruş, canavar ve Bekçi sesleri |
+| SFX_059..078 | yıkım ve tuzak |
+| SFX_079..105 | yetenek, ganimet, eşya, geçit, görev |
+| SFX_106..120 | arayüz ve çevrenin tekil sesleri |
 
-- Dosyalar: OGG, müzik döngüye uygun kesilmiş. Tarayıcı ilk dokunuştan önce ses çalmaz; ses o anda başlatılır.
-- MUS_001/002 aynı tempo ve uzunlukta; savaşta yumuşak geçiş.
-- Demo başında geçici sesler kodla üretilir; kaliteli dosyaları kullanıcı sonra `assets/audio/<kimlik>.ogg` olarak ekler.
+## Çevrenin anlamı
+Uzak çan kayıp köyündür; ulak borusu yolda başka kuryeler olduğunu söyler; damla zindanın altındaki sudur; fener gıcırtısı gerçek ve yanan bir fenerin yerinden gelir. Canavar yakındayken baykuş ve karga susar. Uyuyan öbek homurdanır: görülmeden duyulur.
+
+## Yeni içerik
+- Yeni canavar: `canavarlar` listesine ad, sonra `<ad>_vurulur`, `_olur`... olayları. Yazılmazsa genel `canavar_*` çalar.
+- Yeni bölge: `bolgeler`e görünüm adıyla satır. Yazılmazsa `varsayilan` çalar.
+
+## Üretim ve sınama
+`python3 tools/ses/uret.py [SFX_013]`, `python3 tools/ses/muzik.py [MUS_004]`, `python3 tools/ses/denetle.py --resim /tmp/x` (kırpma, tık, tek ton, benzerlik, döngü, tayf resmi), `bash tools/ses/dene.sh /tmp/k.wav` (oyunu oynatıp sesini kaydeder). Toplam ses 5 MB'ı aşmaz (testte sınanır).
+- Üst üste çalan müzikler aynı tempo ve uzunluktadır. Tarayıcı ilk dokunuştan önce ses çalmaz.
 - Yalnız ticari kullanım hakkı olan ses konur; kaynağı KAYNAKLAR.md'ye yazılır.

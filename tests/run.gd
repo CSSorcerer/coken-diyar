@@ -1289,3 +1289,9 @@ func test_acilis_sahnesi() -> void:
 
 func test_arayuz() -> void:
 	load("res://tests/bolum_arayuz.gd").new().run(check)
+
+
+func test_sesler() -> void:
+	var part: RefCounted = load("res://tests/bolum_ses.gd").new()
+	part.check = check
+	part.run()

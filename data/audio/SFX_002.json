@@ -1,5 +1,7 @@
 {
  "id": "SFX_002",
- "ad": "hasar",
- "dosya": "assets/audio/SFX_002.ogg"
+ "ad": "kahraman yaralanır",
+ "dosya": "assets/audio/SFX_002.ogg",
+ "cesit": 4,
+ "db": 1.0
 }

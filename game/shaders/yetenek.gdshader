@@ -26,7 +26,7 @@ void fragment() {
 		float edge = mix(0.18, 0.9, sqrt(t));
 		float w = band(r - edge, 0.2 * (1.0 - t * 0.6)) * smoothstep(0.25, 0.62, n + 0.25 * (1.0 - t));
 		float core = band(r - edge, 0.05) * smoothstep(0.35, 0.5, n);
-		light = ton * (w + core * 1.4) * (1.0 - t) + ton * smoothstep(edge, 0.0, r) * 0.35 * (1.0 - t);
+		light = ton * (w * 0.55 + core * 0.9) * (1.0 - t) + ton * smoothstep(edge, 0.0, r) * 0.12 * (1.0 - t);
 	} else if (k == 1) { // Akan ışık: ortası ak, kenarı ton, içinde sürüklenen zerreler
 		float x = UV.x * boy;
 		float flow = texture(gurultu, vec2(x * 0.16 - TIME * 2.6, p.y * 0.22 + d.z)).r;
@@ -34,12 +34,15 @@ void fragment() {
 		float body = smoothstep(wide, wide * 0.25, abs(p.y));
 		float core = smoothstep(0.24, 0.02, abs(p.y + (flow - 0.5) * 0.2));
 		float ends = smoothstep(0.0, 0.05, UV.x) * smoothstep(1.0, 0.9, UV.x);
-		light = (ton * body * (0.45 + flow * 0.9) + vec3(1.0, 0.95, 0.8) * core * 1.2) * ends;
+		float hair = smoothstep(0.35, 0.65, texture(gurultu, vec2(x * 0.05 - TIME * 1.4, p.y * 1.7 + d.z)).r);
+		light = (ton * body * (0.16 + 0.62 * hair * flow) + mix(ton, vec3(1.0, 0.95, 0.8), 0.6) * core * (0.35 + 0.5 * flow)) * ends;
+		dark = body * 0.25 * ends;
 	} else if (k == 2) { // Kırık çizgi: kalın fırça, ince kollar
 		float x = UV.x * boy;
 		float z1 = (texture(gurultu, vec2(x * 0.13 + d.z, d.z * 3.0 + floor(TIME * 18.0) * 0.17)).r - 0.5) * 1.5 * sin(UV.x * 3.14);
 		float z2 = (texture(gurultu, vec2(x * 0.23 + d.z * 2.0, floor(TIME * 14.0) * 0.31)).r - 0.5) * 2.6 * sin(UV.x * 3.14);
-		light = (ton * band(p.y - z1, 0.34) + vec3(1.0, 0.97, 0.85) * band(p.y - z1, 0.09) * 1.6 + ton * band(p.y - z2, 0.1) * 0.8) * (1.0 - t * t);
+		light = (ton * band(p.y - z1, 0.5) * 0.75 + vec3(1.0, 0.95, 0.8) * band(p.y - z1, 0.13) * 1.3 + ton * band(p.y - z2, 0.09) * 0.8) * (1.0 - t * t);
+		dark = band(p.y - z1, 0.45) * 0.4 * (1.0 - t);
 	} else if (k == 3) { // Başın çevresinde dönen üç yıldız
 		for (int s = 0; s < 3; s++) {
 			float b = TIME * 4.0 + float(s) * 2.094 + d.z * 6.0;
@@ -58,7 +61,7 @@ void fragment() {
 		light = ton * dark;
 	} else if (k == 5) {
 		float g = max(1.0 - r, 0.0);
-		light = ton * (g * g * 0.8 + pow(g, 6.0) * 1.2) * (1.0 - t);
+		light = ton * (g * g * 0.42 + pow(g, 6.0) * 0.9) * (1.0 - t);
 	} else if (k == 6) { // Bekçi halesi: yavaş dönen kafes gölgesi
 		float bars = smoothstep(0.25, 0.7, abs(sin((a + TIME * 0.35) * 3.0)));
 		float fall = smoothstep(1.0, 0.72, r);
@@ -83,7 +86,7 @@ void fragment() {
 		dark = body * 0.35 * (1.0 - t);
 	} else if (k == 10) { // Kör eden ışık: merkezden fırlayan ışın demetleri
 		float rays = pow(texture(gurultu, vec2(a * 0.9 + d.z, 0.3)).r, 2.0) * 2.6;
-		light = (ton * rays * smoothstep(1.0, 0.1, r) + vec3(1.0, 0.97, 0.88) * smoothstep(0.55, 0.0, r) * 1.5) * pow(1.0 - t, 1.6);
+		light = (ton * rays * 0.6 * smoothstep(1.0, 0.1, r) + mix(ton, vec3(1.0, 0.95, 0.82), 0.5) * smoothstep(0.3, 0.0, r) * 0.45) * pow(1.0 - t, 1.6);
 	} else if (k == 11) { // Çan sesi: iç içe soğuk halkalar
 		float wave = 0.0;
 		for (int s = 0; s < 3; s++) wave += band(r - (t * 1.25 - float(s) * 0.16), 0.06) * step(0.0, t * 1.25 - float(s) * 0.16);

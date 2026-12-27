@@ -19,13 +19,17 @@ static func placed(w: Node3D, trap: Dictionary) -> void:
 	for turn in 4:
 		var way := Vector3.BACK.rotated(Vector3.UP, turn * PI / 2.0)
 		var long := 0
-		while long < 5 and w.room.is_walkable(at + way * (long + 1) * 2.0) and not w.room.is_blocked(at + way * (long + 1) * 2.0):
+		while long < 5 and _open(w, at + way * (long + 1) * 2.0):
 			long += 1
 		if long > best:
 			best = long
 			trap["node"].rotation.y = turn * PI / 2.0
 	trap["yon"] = trap["node"].basis.z
 	trap["mektup"] = 0
+
+## Bölgenin içinde, yürünür karo mu? (tile_at dışarıyı kenara yapıştırır.)
+static func _open(w: Node3D, at: Vector3) -> bool:
+	return w.room.is_walkable(at) and w._flat(w.room.tile_center(w.room.tile_at(at)), at) < 1.0
 
 static func tick(w: Node3D, trap: Dictionary, delta: float, data: Dictionary, at: Vector3) -> void:
 	if trap["id"] == "TRP_004":

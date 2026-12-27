@@ -18,7 +18,7 @@ var hero: RefCounted
 var vitals: RefCounted
 var stats: RefCounted
 var swarm: RefCounted
-var room: Node ## tile_at / crack veren zemin (yoksa çatlatmaz).
+var room: Object ## tile_at / crack veren zemin (yoksa çatlatmaz).
 var trail: Array[Dictionary] = [] ## Fren İzi noktaları.
 var player: Node3D ## Işınlanma ve atılma için; testte boş olabilir.
 var engine := Engine_.new()

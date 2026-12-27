@@ -194,11 +194,13 @@
  "akil": {
   "saldiran": 3,
   "sira_sn": 1.7,
+  "vurus_sonrasi_sn": 0.45,
   "halka_m": 2.6,
   "atilma_hizi": 1.12,
   "kacan_obek": 3,
   "kacis_sn": 6.0,
   "yardim_m": 24.0,
+  "ofke_sn": 10.0,
   "haber_m": 7.5,
   "haber_sn": 1.0,
   "fener_m": 7.0,

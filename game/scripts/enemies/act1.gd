@@ -63,7 +63,7 @@ static func _returned(s: RefCounted, i: int, delta: float, hero: Vector3, data: 
 			var to := hero - s.pos[i] as Vector3
 			to.y = 0.0
 			var next: Vector3 = s.pos[i] + to.normalized() * float(data["hiz"]) * 1.7 * delta
-			if to.length() > 1.4 and s.ground.is_walkable(next) and not s.ground.is_blocked(next):
+			if to.length() > 0.8 and s.ground.is_walkable(next) and not s.ground.is_blocked(next):
 				s.pos[i] = next
 			m["iz"] = float(m.get("iz", 0.0)) - delta
 			if m["iz"] <= 0.0:

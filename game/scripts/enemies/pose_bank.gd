@@ -71,6 +71,9 @@ static func _row(bones: Skeleton3D, skin: Skin, a: Animation, time: float) -> Pa
 ## Kemik bilgisini UV2'ye taşır; malzemeleri poz okuyanlarla değiştirir.
 static func _mesh(source: Mesh, texture: Texture2D, lean := false) -> ArrayMesh:
 	var mesh := ArrayMesh.new()
+	var all := [] ## Bütün yüzeyler tek yüzeyde: canavar türü başına tek çizim.
+	all.resize(Mesh.ARRAY_MAX)
+	var paint: Material = null
 	for s in source.get_surface_count():
 		var arrays := source.surface_get_arrays(s)
 		var count := (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
@@ -98,10 +101,36 @@ static func _mesh(source: Mesh, texture: Texture2D, lean := false) -> ArrayMesh:
 		arrays[Mesh.ARRAY_TEX_UV2] = packed
 		arrays[Mesh.ARRAY_BONES] = null
 		arrays[Mesh.ARRAY_WEIGHTS] = null
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-		mesh.surface_set_material(s, _posed(source.surface_get_material(s), texture))
+		var mat := source.surface_get_material(s)
+		if mat is ShaderMaterial:
+			paint = mat
+		else: # Parlayan yüzey rengini UV'de taşır (boya.gdshaderinc, POZLU).
+			var color := Color(mat.resource_name.trim_prefix("isik_").left(6))
+			var glow := PackedVector2Array()
+			glow.resize(count)
+			glow.fill(Vector2(2.0 + color.r * 0.9, floorf(color.g * 255.0) + 0.05 + color.b * 0.9))
+			arrays[Mesh.ARRAY_TEX_UV] = glow
+		_join(all, arrays, count)
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, all)
+	mesh.surface_set_material(0, _posed(paint, texture))
 	mesh.custom_aabb = source.get_aabb().grow(1.0)
 	return mesh
+
+static func _join(all: Array, more: Array, count: int) -> void:
+	var start: int = (all[Mesh.ARRAY_VERTEX] as PackedVector3Array).size() if all[Mesh.ARRAY_VERTEX] else 0
+	for kind: int in [Mesh.ARRAY_VERTEX, Mesh.ARRAY_NORMAL, Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2, Mesh.ARRAY_INDEX]:
+		var part: Variant = more[kind]
+		if kind == Mesh.ARRAY_TANGENT and part == null: # Parlayan yüzeyde kabartma yok.
+			part = PackedFloat32Array()
+			part.resize(count * 4)
+			part.fill(1.0)
+		if kind == Mesh.ARRAY_INDEX:
+			for n in part.size():
+				part[n] += start
+		if all[kind] == null:
+			all[kind] = part
+		else:
+			all[kind].append_array(part)
 
 ## İçe aktarırken hazırlanan sade üçgen listelerinden, en az yarısını koruyan en küçüğü.
 static func _fewer(source: Mesh, s: int, full: PackedInt32Array) -> PackedInt32Array:
@@ -121,12 +150,8 @@ static func _fewer(source: Mesh, s: int, full: PackedInt32Array) -> PackedInt32A
 
 static func _posed(mat: Material, texture: Texture2D) -> ShaderMaterial:
 	var out := ShaderMaterial.new()
-	if mat is ShaderMaterial:
-		out.shader = load("res://game/shaders/boya_poz.gdshader")
-		for key: String in ["renk", "kabartma", "kenar", "parlak"]:
-			out.set_shader_parameter(key, (mat as ShaderMaterial).get_shader_parameter(key))
-	else:
-		out.shader = load("res://game/shaders/isik_poz.gdshader")
-		out.set_shader_parameter("renk", Color(mat.resource_name.trim_prefix("isik_").left(6)))
+	out.shader = load("res://game/shaders/boya_poz.gdshader")
+	for key: String in ["renk", "kabartma", "kenar", "parlak"]:
+		out.set_shader_parameter(key, (mat as ShaderMaterial).get_shader_parameter(key))
 	out.set_shader_parameter("pozlar", texture)
 	return out

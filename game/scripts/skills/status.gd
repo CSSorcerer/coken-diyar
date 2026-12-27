@@ -59,13 +59,14 @@ static func tick(bag: Dictionary, delta: float, moving := false) -> Dictionary:
 		busy = true
 		var now: Dictionary = bag[kind]
 		var rule: Dictionary = rules()[kind]
-		if beat and rule.has("tur"):
-			var amount: float = now["guc"] * now["yigin"] * BEAT
+		var last: bool = now["left"] - delta <= 0.0001
+		if rule.has("tur") and (beat or last): # Biten etki son vuruşunu da öder.
+			var amount: float = now["guc"] * now["yigin"] * (BEAT if beat else BEAT - float(bag["_vur"]))
 			if moving:
 				amount *= float(rule.get("hareket", 1.0))
 			out[rule["tur"]] = float(out.get(rule["tur"], 0.0)) + amount
 		now["left"] -= delta
-		if now["left"] <= 0.0:
+		if last:
 			end(bag, kind)
 	if not busy:
 		bag.clear()

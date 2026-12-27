@@ -45,6 +45,8 @@ static func survey(s: RefCounted, delta: float, hero: Vector3) -> void:
 		if id < 0:
 			continue
 		p["ilk"] = maxi(p["ilk"], p["sag"])
+		p["ofke"] = maxf(float(p.get("ofke", 0.0)) - delta, 0.0)
+		p["yaylim"] = maxf(float(p.get("yaylim", 0.0)) - delta, 0.0)
 		if p.has("haber"):
 			p["haber"] -= delta
 			if p["haber"] <= 0.0:
@@ -65,7 +67,9 @@ static func _fade(s: RefCounted, i: int, m: Dictionary, delta: float) -> void:
 ## Sıra dağıtır: birkaçı saldırır, ötekiler çevrede halka kurup kaçış yolunu tutar.
 static func _deal(s: RefCounted, p: Dictionary, who: Array, delta: float, hero: Vector3) -> void:
 	p["sira"] -= delta
-	if p["sira"] > 0.0 and not who.any(func(i: int) -> bool: return s.mind[i].get("degdi", false)):
+	if who.any(func(i: int) -> bool: return s.mind[i].has("degdi")):
+		p["sira"] = minf(p["sira"], float(rules()["vurus_sonrasi_sn"]))
+	if p["sira"] > 0.0:
 		return
 	p["sira"] = float(rules()["sira_sn"])
 	# Az önce vuran sıranın sonuna geçer; yoksa yakındaki öne.
@@ -76,7 +80,12 @@ static func _deal(s: RefCounted, p: Dictionary, who: Array, delta: float, hero: 
 		var m: Dictionary = s.mind[who[n]]
 		m.erase("degdi")
 		m["sira"] = n < most or s.champion[who[n]] > 0
-		m["yer"] = TAU * n / who.size() + p["ilk"]
+	# Halkadakiler şimdiki açılarına göre eşit aralıkla dizilir: yer değiştirip durmazlar.
+	var ring := who.filter(func(i: int) -> bool: return not s.mind[i]["sira"])
+	var turn := func(i: int) -> float: return atan2(-(s.pos[i].z - hero.z), s.pos[i].x - hero.x)
+	ring.sort_custom(func(a: int, b: int) -> bool: return turn.call(a) < turn.call(b))
+	for n in ring.size():
+		s.mind[ring[n]]["yer"] = turn.call(ring[0]) + TAU * n / ring.size()
 
 ## Yakın dövüşçü: sırası gelen atılır, gelmeyen halkada bekler.
 static func melee(s: RefCounted, i: int, delta: float, hero: Vector3) -> void:
@@ -127,6 +136,7 @@ static func _flee(s: RefCounted, i: int, delta: float, hero: Vector3) -> bool:
 				s.did.emit("cagir", s.pos[i], {"id": s.kind[i]})
 				s.pack[i] = m["kac"]
 				wake(s, m["kac"], false)
+				pack_of(s, m["kac"])["ofke"] = float(rules()["ofke_sn"])
 				break
 			if m["kac_sn"] > 0.0:
 				s.walk(i, delta, s.pos[j], 1.35)
@@ -151,6 +161,10 @@ static func _spite(s: RefCounted, i: int, delta: float, hero: Vector3) -> bool:
 		return false
 	s.walk(i, delta, at, 1.2)
 	return true
+
+## Uzaklaşan kahramanın peşini bırakır mı? Yardıma çağrılan öbek bir süre bırakmaz.
+static func forgets(s: RefCounted, i: int) -> bool:
+	return not s.mind[i].has("gizli") and not s.mind[i].has("kac") and pack_of(s, s.pack[i]).get("ofke", 0.0) <= 0.0
 
 static func sleep(s: RefCounted, i: int, delta: float, distance: float) -> void:
 	var data: Dictionary = s.defs[s.kind[i]]
@@ -200,8 +214,8 @@ static func around(s: RefCounted, i: int, way: Vector3) -> Vector3:
 		return way
 	var m: Dictionary = s.mind[i]
 	var side: float = m.get_or_add("yan", 1.0 if s.rng.randf() < 0.5 else -1.0)
-	for turn: float in [0.6, 1.2, 1.8]:
-		for sign: float in [side, -side]:
+	for sign: float in [side, -side]:
+		for turn: float in [0.6, 1.2, 1.8]:
 			var other := way.rotated(Vector3.UP, turn * sign)
 			if _free(s, i, other):
 				m["yan"] = sign
@@ -210,7 +224,7 @@ static func around(s: RefCounted, i: int, way: Vector3) -> Vector3:
 
 static func _free(s: RefCounted, i: int, way: Vector3) -> bool:
 	var at: Vector3 = s.pos[i] + way * 0.85
-	if not s.ground.is_walkable(at):
+	if not s.ground.is_walkable(at) or not s.ground.is_walkable(s.pos[i] + way * 0.4):
 		return false
 	if s.world == null or s.pack[i] < 0:
 		return true

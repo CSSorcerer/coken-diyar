@@ -38,7 +38,7 @@ func _process(_delta: float) -> bool:
 			for layer in main.find_children("*", "CanvasLayer", true, false):
 				(layer as CanvasLayer).visible = false
 		if what == "yetenek":
-			main.skill_view.book.ranks[id] = maxi(level, 1)
+			main.skill_view.book.raise(id, maxi(level, 1))
 			main.skill_view.book.slots[0] = id
 			for k in 9:
 				var at: Vector3 = main.room.nearest_safe(hero.position + Vector3(0, 0, -4.6) + Vector3(1.5, 0, 0).rotated(Vector3.UP, k * 0.7) * (0.5 + k * 0.22))

@@ -2,7 +2,7 @@ extends RefCounted
 ## Yaşayan yetenek parçalarının her kare çizimi (engine_live.gd'nin görüntüsü). `v`: view_cast.gd.
 
 const Fx := preload("res://game/scripts/skills/view_fx.gd")
-const LIGHT := Color(1.0, 0.72, 0.3)
+const LIGHT := Color(1.0, 0.6, 0.2)
 const CHALK := Color(0.72, 0.86, 1.0)
 
 static func draw(v: Node3D, e: Dictionary) -> void:

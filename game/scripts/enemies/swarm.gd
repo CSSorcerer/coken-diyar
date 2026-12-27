@@ -95,7 +95,7 @@ func _think(i: int, delta: float, player_pos: Vector3) -> void:
 	var distance := pos[i].distance_to(player_pos)
 	if awake[i] == 0:
 		Mind.sleep(self, i, delta, distance)
-	elif distance > LEASH and pack[i] >= 0 and not mind[i].has("gizli"):
+	elif distance > LEASH and pack[i] >= 0 and Mind.forgets(self, i):
 		awake[i] = 0
 		phase[i] = 0
 		mind[i].erase("klip")
@@ -146,8 +146,9 @@ func walk(i: int, delta: float, goal: Vector3, pace: float) -> void:
 		pace *= Status.pace(fx[i]) * (1.3 if mind[i].has("cosku") else 1.0) * (1.5 if traits[i].has("hizli") else 1.0)
 		move = way * float(defs[kind[i]]["hiz"]) * pace * delta
 	move += _push(i) * delta * 3.0
+	var careful: bool = pack[i] >= 0 and not defs[kind[i]].has("ucar") ## Öbek kendi ayağıyla boşluğa girmez; karo altından düşerse düşer.
 	for axis: Vector3 in [Vector3(move.x, 0, 0), Vector3(0, 0, move.z)]:
-		if not ground.is_blocked(pos[i] + axis):
+		if ground.is_walkable(pos[i] + axis) if careful else not ground.is_blocked(pos[i] + axis):
 			pos[i] += axis
 
 ## Komşu hücrelerdekilerden uzaklaşma.

@@ -19,10 +19,13 @@
  ],
  "dusmanlar": [
   "ENM_001",
-  "ENM_002"
+  "ENM_001",
+  "ENM_002",
+  "ENM_004"
  ],
  "tuzaklar": [
-  "TRP_001"
+  "TRP_001",
+  "TRP_004"
  ],
  "coken": false,
  "cokme_aralik": 0,

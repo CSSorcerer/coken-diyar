@@ -186,7 +186,7 @@ func _mark(at: Vector3, high: float, bag: Dictionary, wide: float, seed_: float)
 		"isaret":
 			fx.now(Fx.STAMP, fx.facing(over, 0.62), Color(0.9, 0.22, 0.15), 0.0, 1.0, 0.2)
 		"korku":
-			fx.now(Fx.SLASH, fx.between(over, over + Vector3(0, 0.6, 0), 0.4), COLD, 0.1, 0.8, seed_)
+			fx.now(Fx.RING, fx.facing(over, 0.8 + wide), COLD, fmod(Time.get_ticks_msec() * 0.0016 + seed_, 1.0), 1.0, seed_)
 		"bagli":
 			fx.now(Fx.KNOT, fx.flat(at, 1.7 + wide), GHOST, 0.0, 0.9, seed_)
 		"yanik":

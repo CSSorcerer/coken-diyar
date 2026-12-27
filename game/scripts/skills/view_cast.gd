@@ -7,7 +7,7 @@ const Things := preload("res://game/scripts/skills/view_things.gd")
 const Alive := preload("res://game/scripts/skills/view_live.gd")
 const World := preload("res://game/scripts/skills/view_world.gd")
 const Surroundings := preload("res://game/scripts/enemies/surroundings.gd")
-const LIGHT := Color(1.0, 0.72, 0.3) ## Fener ağacı: sıcak ışık.
+const LIGHT := Color(1.0, 0.6, 0.2) ## Fener ağacı: sıcak ışık.
 const WAX := Color(0.86, 0.2, 0.13) ## Teslimat ağacı: mühür kırmızısı.
 const CHALK := Color(0.72, 0.86, 1.0) ## Yol ağacı: ay tozu, buz.
 const TREE := {"fener": LIGHT, "teslimat": WAX, "yol": CHALK}
@@ -65,7 +65,7 @@ func _acted(what: String, at: Vector3, data: Dictionary) -> void:
 		"zincir":
 			var path: Array = data["yol"]
 			for k in path.size() - 1:
-				fx.line(Fx.CHAIN, path[k], path[k + 1], 0.85, 0.24 + 0.05 * k, tone)
+				fx.line(Fx.CHAIN, path[k], path[k + 1], 1.3, 0.38 + 0.05 * k, tone)
 				fx.sprite(Fx.GLOW, path[k + 1], 1.7, 0.3 + 0.05 * k, tone)
 				_embers(path[k + 1], 3, 1.8)
 		"kur":
@@ -156,7 +156,7 @@ func _nova(at: Vector3, data: Dictionary, tone: Color) -> void:
 	var wide: float = data["yari"] * 2.0
 	fx.sprite(Fx.FLASH, at + Vector3(0, 1.0, 0), wide * 0.9, 0.42, tone)
 	fx.ground(Fx.RING, at, wide * 1.1, 0.5, tone)
-	fx.ground(Fx.GLOW, at, wide * 1.3, 0.7, tone, 0.8)
+	fx.ground(Fx.GLOW, at, wide * 1.1, 0.7, tone, 0.35)
 	_embers(at + Vector3(0, 0.8, 0), 10, 3.6)
 	main.camera.shake(0.24)
 	for lamp: Dictionary in data["fenerler"]: # Fenerlerin ışığı kahramana akar, sonra kısılır.

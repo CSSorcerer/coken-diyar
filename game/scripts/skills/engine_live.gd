@@ -199,7 +199,10 @@ static func _beam(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> 
 		var to: Vector3 = swarm.pos[i] - hero
 		var along := to.dot(e["yon"])
 		if swarm.falling[i] <= 0.0 and along > 0.0 and along < long + 0.4 and (to - e["yon"] * along).length() < w.n(e["id"], "genislik", 0.6) + swarm.girth(i):
+			var who: Dictionary = swarm.mind[i]
 			w.touch(e["id"], i, w.damage(e["id"]) * BEAM_STEP, hero)
+			if i < swarm.count() and is_same(who, swarm.mind[i]):
+				swarm.flash[i] = 0.02 # Sürekli ışıkta ak ak yanmasın.
 	w.book.acted.emit("isin", hero + e["yon"] * long, {"id": e["id"], "bas": hero})
 
 static func _aura(w: RefCounted, delta: float, hero: Vector3) -> void:

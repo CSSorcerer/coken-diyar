@@ -49,7 +49,7 @@ static func _shooter(s: RefCounted, i: int, delta: float, player_pos: Vector3, d
 		return
 	if far > reach or not m["gorur"]:
 		# Görmüyorsa sütunun çevresinden dolaşır, üstüne yürümez.
-		var side: float = m.get_or_add("yan", 1.0 if s.rng.randf() < 0.5 else -1.0)
+		var side: float = m.get_or_add("yorunge", 1.0 if s.rng.randf() < 0.5 else -1.0)
 		s.walk(i, delta, player_pos if far > reach else player_pos - to.rotated(Vector3.UP, 0.9 * side), 1.0)
 	elif far < reach * 0.55:
 		# Boşluğa geri geri düşmesin.
@@ -57,7 +57,7 @@ static func _shooter(s: RefCounted, i: int, delta: float, player_pos: Vector3, d
 		s.walk(i, delta, away if s.ground.is_walkable(away) else s.pos[i], 0.8)
 	elif m.has("kay") and m["kay"] > 0.0:
 		m["kay"] -= delta
-		s.walk(i, delta, player_pos - to.rotated(Vector3.UP, 0.7 * m["yan"]), 0.9)
+		s.walk(i, delta, player_pos - to.rotated(Vector3.UP, 0.7 * m["yorunge"]), 0.9)
 	else:
 		s.walk(i, delta, s.pos[i], 1.0)
 	if far <= reach * 1.1 and s.timer[i] <= 0.0 and m["gorur"]:
@@ -67,7 +67,7 @@ static func _shooter(s: RefCounted, i: int, delta: float, player_pos: Vector3, d
 		var lead: Vector3 = s.hero_way * far / float(data["mermi_hizi"]) * 0.8 if m["atis"] % 2 == 0 else Vector3.ZERO
 		shoot(s, i, (to + lead).normalized())
 		m["kay"] = float(rule["kayma_sn"])
-		m["yan"] = -float(m.get("yan", 1.0))
+		m["yorunge"] = -float(m.get("yorunge", 1.0))
 		_volley(s, i)
 
 ## İlk atan işareti verir: hazır olan öteki Gözcüler peş peşe ateşler.
@@ -83,6 +83,7 @@ static func _volley(s: RefCounted, i: int) -> void:
 			turn += 1
 			s.timer[j] = 0.5 + 0.16 * turn
 	if turn > 0:
+		p["yaylim"] = 1.5
 		s.did.emit("yaylim", s.pos[i], {"id": s.kind[i]})
 
 ## Canı azalınca bir kez sütun arkasına çekilir ve toparlanır; siperi yıkmak ya da dolanmak gerekir.

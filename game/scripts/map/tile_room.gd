@@ -47,6 +47,17 @@ func tile_at(pos: Vector3) -> int:
 func is_blocked(pos: Vector3) -> bool:
 	return grid.state[tile_at(pos)] == TileGrid.SUTUN
 
+## Yarıçaptaki karoları çatlatır (yalnız çöken bölgede).
+func crack(at: Vector3, radius: float) -> void:
+	if interval <= 0.0:
+		return
+	var tiles: Array[int] = [tile_at(at)]
+	for n in grid.neighbors(tiles[0]):
+		if tile_center(n).distance_to(Vector3(at.x, 0, at.z)) <= radius:
+			tiles.append(n)
+	if not grid.crack(tiles).is_empty():
+		warned.emit()
+
 func is_walkable(pos: Vector3) -> bool:
 	var s := grid.state[tile_at(pos)]
 	return s == TileGrid.SAGLAM or s == TileGrid.UYARI

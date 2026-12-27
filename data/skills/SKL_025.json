@@ -1,0 +1,11 @@
+{
+ "id": "SKL_025",
+ "ad": "Sağlam Pabuç",
+ "agac": "yol",
+ "en_cok": 10,
+ "tur": "pasif",
+ "stat": "savunma",
+ "artis": 1,
+ "gerekli_seviye": 4,
+ "on_kosul": "SKL_024"
+}

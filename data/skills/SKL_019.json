@@ -1,0 +1,14 @@
+{
+ "id": "SKL_019",
+ "ad": "Işık Patlaması",
+ "agac": "fener",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "patlama",
+ "mana": 12,
+ "bekleme": 3,
+ "hasar": 18,
+ "hasar_seviye": 8,
+ "yaricap": 3.5,
+ "gerekli_seviye": 2
+}

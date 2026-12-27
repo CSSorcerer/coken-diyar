@@ -1,7 +1,15 @@
 {
  "id": "SKL_001",
  "ad": "Koli Fırlat",
+ "agac": "teslimat",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "koli",
+ "mana": 15,
+ "bekleme": 4,
  "hasar": 30,
- "bekleme": 6,
- "yaricap": 2.5
+ "hasar_seviye": 12,
+ "yaricap": 2.5,
+ "adet": 1,
+ "gerekli_seviye": 2
 }

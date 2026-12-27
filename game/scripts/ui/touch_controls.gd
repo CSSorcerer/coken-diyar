@@ -5,10 +5,14 @@ const STICK_RADIUS := 110.0
 const BUTTON_RADIUS := 84.0
 const DASH_RADIUS := 56.0
 const DASH_OFFSET := Vector2(-190.0, 40.0)
+const SKILL_RADIUS := 52.0
+const SKILL_OFFSETS := [Vector2(-150.0, -96.0), Vector2(-4.0, -166.0)]
 const BUTTON_MARGIN := Vector2(150.0, 140.0)
 const MOVES := ["move_left", "move_right", "move_up", "move_down"]
 
 var player: Node3D
+var book: RefCounted
+var _skill_fingers := [-1, -1]
 var _stick_finger := -1
 var _dash_finger := -1
 var _attack_finger := -1
@@ -34,6 +38,11 @@ func _input(event: InputEvent) -> void:
 		_drag(event.position)
 
 func _press(finger: int, pos: Vector2) -> void:
+	for slot in 2:
+		if book and book.slots[slot] != "" and pos.distance_to(button_center() + SKILL_OFFSETS[slot]) <= SKILL_RADIUS * 1.1:
+			_skill_fingers[slot] = finger
+			Input.action_press("skill_%d" % (slot + 1))
+			return
 	if pos.distance_to(button_center()) <= BUTTON_RADIUS * 1.2:
 		_attack_finger = finger
 		Input.action_press("attack")
@@ -71,6 +80,10 @@ func _release(finger: int) -> void:
 	if finger == _attack_finger:
 		_attack_finger = -1
 		Input.action_release("attack")
+	for slot in 2:
+		if finger == _skill_fingers[slot]:
+			_skill_fingers[slot] = -1
+			Input.action_release("skill_%d" % (slot + 1))
 
 ## Uygulama arkaya atılırsa parmak bırakma olayı gelmeyebilir.
 func _notification(what: int) -> void:
@@ -78,6 +91,8 @@ func _notification(what: int) -> void:
 		_release(_stick_finger)
 		_release(_dash_finger)
 		_release(_attack_finger)
+		_release(_skill_fingers[0])
+		_release(_skill_fingers[1])
 
 func _process(_delta: float) -> void:
 	queue_redraw()
@@ -100,3 +115,15 @@ func _draw() -> void:
 	for x: float in [-14.0, 10.0]:
 		var tip := c + Vector2(x + 14.0, 0)
 		draw_polyline([tip + Vector2(-17, -19), tip, tip + Vector2(-17, 19)], Color(1, 1, 1, 0.9), 7.0)
+	for slot in 2:
+		if book == null or book.slots[slot] == "":
+			continue
+		var id: String = book.slots[slot]
+		var at: Vector2 = a + SKILL_OFFSETS[slot]
+		var left: float = book.cooldowns.get(id, 0.0)
+		var usable: bool = left <= 0.0 and book.vitals.mana >= float(book.skills[id]["mana"])
+		draw_circle(at, SKILL_RADIUS, Color(0.95, 0.5, 0.25, 0.65 if usable else 0.2))
+		if left > 0.0:
+			draw_arc(at, SKILL_RADIUS, -PI / 2, -PI / 2 + TAU * (1.0 - left / float(book.skills[id]["bekleme"])), 40, Color(1, 0.8, 0.5, 0.9), 6.0)
+		var label := tr(id + "_NAME").get_slice(" ", 0)
+		draw_string(ThemeDB.fallback_font, at + Vector2(-SKILL_RADIUS, 7), label, HORIZONTAL_ALIGNMENT_CENTER, SKILL_RADIUS * 2, 20)

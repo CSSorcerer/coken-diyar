@@ -1,0 +1,11 @@
+{
+ "id": "SKL_021",
+ "ad": "Uzun Menzil",
+ "agac": "fener",
+ "en_cok": 10,
+ "tur": "pasif",
+ "stat": "alan",
+ "artis": 0.08,
+ "gerekli_seviye": 4,
+ "on_kosul": "SKL_020"
+}

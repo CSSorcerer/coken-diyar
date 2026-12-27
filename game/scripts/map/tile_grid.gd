@@ -76,8 +76,20 @@ func try_collapse(player_tile: int) -> Array[int]:
 	if start < 0:
 		return []
 	var size := mini(rng.randi_range(smallest, int(cfg["grup"][1])), budget)
-	var group := _grow(start, size)
-	# Büyüme sırasının sonundan kırpmak grubu bitişik bırakır.
+	return _warn(_grow(start, size), smallest)
+
+## Verilen karoları (yetenek, boss) güvenlik kuralından geçirerek çatlatır.
+func crack(tiles: Array[int]) -> Array[int]:
+	var group: Array[int] = []
+	for i in tiles:
+		if _can_collapse(i):
+			group.append(i)
+	var budget := int(floor_count * float(cfg["en_cok_yok_orani"])) - active.size()
+	group.resize(mini(group.size(), maxi(budget, 0)))
+	return _warn(group, 1)
+
+func _warn(group: Array[int], smallest: int) -> Array[int]:
+	# Sondan kırpmak büyütülen grubu bitişik bırakır.
 	while group.size() >= smallest and not is_connected_without(group):
 		group.pop_back()
 	if group.size() < smallest:

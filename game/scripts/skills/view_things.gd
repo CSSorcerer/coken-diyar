@@ -42,7 +42,7 @@ func flush() -> void:
 func bird(at: Vector3, speed: Vector3, beat: float) -> void:
 	var yaw := atan2(speed.x, speed.z)
 	var body := Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, clampf(-speed.y * 0.09, -0.9, 0.9))
-	body = body.scaled(Vector3.ONE * 1.35)
+	body = body.scaled(Vector3.ONE * 1.15)
 	put("kus", Transform3D(body, at))
 	for side: float in [1.0, -1.0]:
 		var wing := body * Basis(Vector3.BACK, side * (0.15 + 0.85 * sin(beat)))

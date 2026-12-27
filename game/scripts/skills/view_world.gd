@@ -172,7 +172,7 @@ func draw(delta: float, time: float) -> void:
 		fx.now(Fx.LETTER, Transform3D(turn.scaled(Vector3.ONE * 0.34), s["at"]), Color.WHITE, clampf(0.7 - s["left"], 0.0, 0.6), minf(s["left"] * 3.0, 1.0), s["seed"])
 	for l: Dictionary in main.traps.letters:
 		var spin := Basis(Vector3.UP, time * 11.0 + l["pos"].z) * Basis(Vector3.RIGHT, -1.0)
-		fx.now(Fx.LETTER, Transform3D(spin.scaled(Vector3.ONE * 0.75), l["pos"]), Color.WHITE, 0.25)
+		fx.now(Fx.LETTER, Transform3D(spin.scaled(Vector3.ONE * 0.75), l["pos"]), Color(1.0, 0.5, 0.2), 0.25)
 		if _alive() and randf() < 0.3:
 			ruin.puffs.embers(l["pos"], 1, 0.9)
 

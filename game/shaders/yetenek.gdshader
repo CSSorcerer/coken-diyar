@@ -35,7 +35,7 @@ void fragment() {
 		float core = smoothstep(0.24, 0.02, abs(p.y + (flow - 0.5) * 0.2));
 		float ends = smoothstep(0.0, 0.05, UV.x) * smoothstep(1.0, 0.9, UV.x);
 		float hair = smoothstep(0.35, 0.65, texture(gurultu, vec2(x * 0.05 - TIME * 1.4, p.y * 1.7 + d.z)).r);
-		light = (ton * body * (0.16 + 0.62 * hair * flow) + mix(ton, vec3(1.0, 0.95, 0.8), 0.6) * core * (0.35 + 0.5 * flow)) * ends;
+		light = (ton * body * (0.3 + 0.8 * hair * flow) + mix(ton, vec3(1.0, 0.95, 0.8), 0.6) * core * (0.55 + 0.6 * flow)) * ends;
 		dark = body * 0.25 * ends;
 	} else if (k == 2) { // Kırık çizgi: kalın fırça, ince kollar
 		float x = UV.x * boy;
@@ -68,11 +68,15 @@ void fragment() {
 		light = ton * fall * (0.10 + 0.16 * bars * smoothstep(0.2, 0.9, r) + 0.5 * band(r - 0.93, 0.045) * smoothstep(0.35, 0.6, n));
 	} else if (k == 7) { // Yanan mektup
 		vec2 q = abs(p) - vec2(0.62, 0.42);
-		float sheet = step(max(q.x, q.y), (m - 0.5) * 0.35 - t * 0.5);
-		float burn = smoothstep(0.0, -0.3, max(q.x, q.y) - (m - 0.5) * 0.35 + t * 0.5);
-		vec3 paper = mix(vec3(0.03, 0.015, 0.01), vec3(0.62, 0.48, 0.29), burn);
+		float lit = step(ton.g, 0.7); // Ton turuncuysa yanıyor, aksa düz kâğıt.
+		float torn = (m - 0.5) * 0.35 * lit + (m - 0.5) * 0.08;
+		float edge = max(q.x, q.y) - torn + t * 0.5 * lit;
+		float sheet = step(edge, 0.0);
+		float burn = mix(1.0, smoothstep(0.0, -0.3, edge), lit);
+		vec3 paper = mix(vec3(0.03, 0.015, 0.01), vec3(0.50, 0.41, 0.27), burn);
 		paper *= 1.0 - 0.6 * band(fract(p.y * 4.0) - 0.5, 0.12) * step(abs(p.x), 0.42);
-		light = paper * sheet + vec3(1.0, 0.32, 0.05) * (1.0 - burn) * sheet * 1.4 + vec3(1.0, 0.4, 0.08) * pow(max(1.0 - r, 0.0), 1.5) * 0.5;
+		paper = mix(paper, vec3(0.45, 0.05, 0.03), step(length(p - vec2(0.4, -0.2)), 0.13)); // Mühür
+		light = paper * sheet + (vec3(1.0, 0.32, 0.05) * (1.0 - burn) * sheet * 1.4 + vec3(1.0, 0.4, 0.08) * pow(max(1.0 - r, 0.0), 1.5) * 0.5) * lit;
 		dark = sheet;
 	} else if (k == 8) { // Donan yer: kristal damarları
 		float vein = band(sin(a * 7.0 + m * 5.0) * r - 0.1, 0.12) + band(sin(a * 11.0 - n * 6.0) * r, 0.07);

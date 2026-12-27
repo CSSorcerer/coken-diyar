@@ -36,8 +36,8 @@ static func draw(v: Node3D, e: Dictionary) -> void:
 			v.things.bird(at, e["vel"] if (e["vel"] as Vector3).length() > 0.1 else Vector3.FORWARD, v._time * (26.0 if not e.get("dalis", false) else 6.0) + e["sira"])
 		"kanal":
 			var hand: Vector3 = v.main.player.position + Vector3(0, 1.15, 0) + e["yon"] * 0.5
-			var far: Vector3 = v.main.player.position + e["yon"] * maxf(e["uzun"], 1.0) + Vector3(0, 0.75, 0)
-			v.fx.now(Fx.BEAM, v.fx.between(hand, far, v.book.engine.n(e["id"], "genislik") * 2.6), LIGHT)
+			var far: Vector3 = v.main.player.position + e["yon"] * maxf(e["uzun"], 1.0) + Vector3(0, 1.05, 0)
+			v.fx.now(Fx.BEAM, v.fx.between(hand, far, v.book.engine.n(e["id"], "genislik") * 3.0), LIGHT)
 			v.fx.now(Fx.GLOW, v.fx.facing(hand, 1.5), LIGHT)
 			v.fx.now(Fx.GLOW, v.fx.facing(far, 1.8), LIGHT)
 		"guclen":

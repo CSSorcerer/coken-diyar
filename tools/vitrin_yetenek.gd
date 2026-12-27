@@ -61,7 +61,7 @@ func _process(_delta: float) -> bool:
 				swarm.phase[k] = 2
 		elif what == "tuzak":
 			main.traps.build([], [], 1)
-			main.traps.add(id, main.room.tile_at(hero.position + Vector3(0, 0, -2.6)), false, 0.0)
+			main.traps.add(id, main.room.tile_at(hero.position + Vector3(2.4, 0, -2.0)), false, 0.0)
 			main.traps.list[0]["time"] = 3.2
 	if n < 4:
 		return false

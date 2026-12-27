@@ -1,9 +1,14 @@
 extends Node3D
-## Sürüyü çizer (MultiMesh) ve her karede yöneticiyi ilerletir.
+## Sürüyü çizer (MultiMesh, tek çizimde ayrı pozlar) ve her karede yöneticiyi ilerletir.
 
 const Swarm := preload("res://game/scripts/enemies/swarm.gd")
 const DangerView := preload("res://game/scripts/enemies/danger_view.gd")
-const Models := preload("res://game/scripts/map/models.gd")
+const PoseBank := preload("res://game/scripts/enemies/pose_bank.gd")
+const Anim := preload("res://game/scripts/enemies/swarm_anim.gd")
+const Settings := preload("res://game/scripts/core/settings.gd")
+const CORPSES := 24 ## Yerde en çok bu kadar ölü durur; en eskisi gider.
+const LIE := 1.6 ## Yıkıldıktan sonra yerde kalma (sn).
+const SINK := 0.8
 ## Köşe rengiyle çarpılır: 1'den büyük değer parlatır.
 const CHAMPION_TINT := Color(7.0, 4.5, 1.0)
 const UNIQUE_TINTS := {"hizli": Color(1.5, 5.0, 9.0), "zirhli": Color(6.0, 6.0, 7.0), "atesli": Color(12.0, 3.0, 1.0)}
@@ -15,6 +20,7 @@ var player: Node3D
 var hurt_invuln := 0.0
 var _shaded := false
 var _shade: MultiMesh ## Ayak altı koyuluğu; yalnız boyanmış bölgede.
+var _corpses: Array[Dictionary] = []
 var _layers := {} ## Canavar kimliği -> MultiMesh.
 
 func setup(defs: Dictionary, denge: Dictionary, tiles: Node, target: Node3D) -> void:
@@ -31,17 +37,44 @@ func setup(defs: Dictionary, denge: Dictionary, tiles: Node, target: Node3D) -> 
 	add_child(danger)
 	danger.setup(swarm)
 	for id: String in defs:
-		_layers[id] = _layer(Models.mesh(defs[id]["model"]))
+		_layers[id] = _layer(PoseBank.of(defs[id]["model"])["mesh"])
+	swarm.removed.connect(_fall_down)
+	add_to_group("goruntu")
+	apply_quality()
 
-## Boyanmış bölgede canavarın yeni modeli (varsa) kullanılır.
+## Düşük ve orta kalitede sade model; boss tek olduğu için hep tam.
+func apply_quality() -> void:
+	for id: String in _layers:
+		var full: bool = Settings.quality() >= 2 or swarm.defs[id].has("evre_esikleri")
+		(_layers[id] as MultiMesh).mesh = PoseBank.of(swarm.defs[id]["model"])["mesh" if full else "lean"]
+
+## Ekranın dışındakiler çizilmez. Kenarda birden belirmesin diye nokta oyuncuya doğru çekilip sınanır.
+func _seen(at: Vector3) -> bool:
+	var camera := get_viewport().get_camera_3d()
+	return camera == null or camera.is_position_in_frustum(at.move_toward(player.position, 3.0) + Vector3.UP)
+
+## Boyanmış bölgede ayak altı koyuluğu açılır.
 func dress(painted: bool) -> void:
 	if _shade == null:
 		_build_shade()
 	_shade.visible_instance_count = 0
 	_shaded = painted
-	for id: String in _layers:
-		var def: Dictionary = swarm.defs[id]
-		(_layers[id] as MultiMesh).mesh = Models.mesh(def["boyali_model"] if painted and def.has("boyali_model") else def["model"])
+
+## Ölen canavar yerinde yıkılır (boşluğa düşen hariç).
+func _fall_down(at: Vector3, data: Dictionary, fell: bool) -> void:
+	var d: Dictionary = data["look"]
+	if fell or d.is_empty():
+		return
+	d["from"] = Anim.row(d, PoseBank.of(data["model"])["clips"])
+	d.merge({"id": data["id"], "at": at, "clip": "die", "t": 0.0, "mix": 0.0}, true)
+	_corpses.append(d)
+	if _corpses.size() > CORPSES:
+		_corpses.pop_front()
+
+## Bölge değişince canlısı ölüsü gider.
+func clear() -> void:
+	swarm.clear()
+	_corpses.clear()
 
 func _build_shade() -> void:
 	var quad := PlaneMesh.new()
@@ -63,9 +96,9 @@ func _process(delta: float) -> void:
 	var hit := swarm.tick(delta, player.position, 0.0)
 	if hit > 0.0 and not player.is_dashing():
 		player.health.damage(hit, hurt_invuln)
-	_draw_swarm()
+	_draw_swarm(delta)
 
-func _draw_swarm() -> void:
+func _draw_swarm(delta: float) -> void:
 	var used := {}
 	if _shaded:
 		_shade.visible_instance_count = swarm.count() + 1
@@ -74,39 +107,62 @@ func _draw_swarm() -> void:
 		used[id] = 0
 	for i in swarm.count():
 		var p := swarm.pos[i]
-		var to := player.position - p
-		# Yürürken hafif zıplama ve ezilme.
-		var bob := absf(sin(room.elapsed * 9.0 + p.x + p.z)) if swarm.falling[i] <= 0.0 else 0.0
-		var size: float = swarm.defs[swarm.kind[i]].get("olcek", [1.25, 1.7, 2.2][swarm.champion[i]])
-		var basis := Basis(Vector3.UP, atan2(to.x, to.z)) * Basis.from_scale(Vector3(1.06 - bob * 0.1, 0.92 + bob * 0.14, 1.06 - bob * 0.1) * size)
+		var id := swarm.kind[i]
+		var def: Dictionary = swarm.defs[id]
+		var size: float = def.get("olcek", [1.25, 1.7, 2.2][swarm.champion[i]])
+		var d := swarm.look[i]
+		Anim.advance(d, swarm, i, delta, player.position)
+		d["tint"] = _tint(i)
+		d["size"] = size * float(def.get("model_olcek", 1.0))
+		if not _seen(p):
+			if _shaded:
+				_shade.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ZERO), p))
+			continue
 		if _shaded:
 			_shade.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * size * 0.8), p + Vector3(0, 0.05, 0)))
-		var id := swarm.kind[i]
 		var mm: MultiMesh = _layers[id]
 		var n: int = used[id]
 		used[id] = n + 1
-		mm.set_instance_transform(n, Transform3D(basis, p + Vector3(0, bob * 0.12, 0)))
-		var tint := CHAMPION_TINT if swarm.champion[i] == 1 else Color.WHITE
-		if swarm.champion[i] == 2:
-			tint = UNIQUE_TINTS[swarm.traits[i][0]]
-		mm.set_instance_color(n, FLASH_TINT if swarm.flash[i] > 0.0 else tint)
+		mm.set_instance_transform(n, _stand(d, p))
+		mm.set_instance_custom_data(n, Anim.custom(d, PoseBank.of(def["model"])["clips"]))
+		mm.set_instance_color(n, FLASH_TINT if swarm.flash[i] > 0.0 else d["tint"])
+	_draw_corpses(delta, used)
 	for id: String in _layers:
 		(_layers[id] as MultiMesh).visible_instance_count = used[id]
+
+func _tint(i: int) -> Color:
+	if swarm.champion[i] == 2:
+		return UNIQUE_TINTS[swarm.traits[i][0]]
+	return CHAMPION_TINT if swarm.champion[i] == 1 else Color.WHITE
+
+func _stand(d: Dictionary, at: Vector3) -> Transform3D:
+	return Transform3D(Basis(Vector3.UP, d["face"]).scaled(Vector3.ONE * d["size"]), at)
+
+func _draw_corpses(delta: float, used: Dictionary) -> void:
+	for n in range(_corpses.size() - 1, -1, -1):
+		var d := _corpses[n]
+		var clips: Dictionary = PoseBank.of(swarm.defs[d["id"]]["model"])["clips"]
+		var length: float = clips["die"]["length"]
+		d["t"] += delta
+		d["mix"] = minf(d["mix"] + delta / Anim.BLEND, 1.0)
+		var sink := clampf((d["t"] - length - LIE) / SINK, 0.0, 1.0)
+		if sink >= 1.0 or not room.is_walkable(d["at"]):
+			_corpses.remove_at(n)
+			continue
+		var mm: MultiMesh = _layers[d["id"]]
+		var k: int = used[d["id"]]
+		used[d["id"]] = k + 1
+		mm.set_instance_transform(k, _stand(d, d["at"] - Vector3(0, sink * 0.9 * d["size"], 0)))
+		mm.set_instance_color(k, d["tint"])
+		mm.set_instance_custom_data(k, Anim.custom(d, clips, 1.0 - clampf(d["t"] / length, 0.0, 1.0)))
 
 func _layer(mesh: Mesh) -> MultiMesh:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_colors = true
+	mm.use_custom_data = true
 	mm.mesh = mesh
-	# Koyu gövde koyu zeminde seçilsin.
-	var body := mesh.surface_get_material(0) as StandardMaterial3D
-	body.rim_enabled = true
-	body.rim = 1.0
-	body.rim_tint = 0.3
-	# Gece karanlığında gövde seçilsin.
-	body.emission_enabled = true
-	body.emission = Color(0.13, 0.11, 0.17)
-	mm.instance_count = swarm.limit
+	mm.instance_count = swarm.limit + CORPSES
 	mm.visible_instance_count = 0
 	var node := MultiMeshInstance3D.new()
 	node.multimesh = mm

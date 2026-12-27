@@ -7,8 +7,9 @@
  "tecrube": 3,
  "hucum_hizi": 12,
  "hazirlik": 1.0,
- "model": "MDL_004",
+ "model": "MDL_028",
  "hucum_sure": 0.6,
  "hucum_bekleme": 2.5,
- "hucum_menzil": 6
+ "hucum_menzil": 6,
+ "model_olcek": 0.82
 }

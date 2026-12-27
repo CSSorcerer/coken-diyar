@@ -70,7 +70,6 @@ func look(painted: bool) -> void:
 		lamp.light_color = Color(1.0, 0.56, 0.22) if painted else Color(1.0, 0.68, 0.34)
 	_glow = 2.6 if painted else 1.6
 	main.camera.offset = main.camera.LOW if painted else main.camera.OFFSET
-	main.get_node("Oyuncu/Model").wear("MDL_025" if painted else "MDL_001")
 	main.swarm_view.dress(painted)
 
 ## Ayarlardan görüntü kalitesi: gölge, kenar yumuşatma, parlama, 3B çözünürlük.

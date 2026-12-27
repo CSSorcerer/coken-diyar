@@ -217,23 +217,28 @@
  },
  "MDL_001": {
   "ad": "Kurye",
-  "status": "active"
+  "status": "deprecated",
+  "replaced_by": "MDL_025"
  },
  "MDL_002": {
   "ad": "Tümsek",
-  "status": "active"
+  "status": "deprecated",
+  "replaced_by": "MDL_026"
  },
  "MDL_003": {
   "ad": "Gözcü",
-  "status": "active"
+  "status": "deprecated",
+  "replaced_by": "MDL_027"
  },
  "MDL_004": {
   "ad": "Toslayan",
-  "status": "active"
+  "status": "deprecated",
+  "replaced_by": "MDL_028"
  },
  "MDL_005": {
   "ad": "Mezar Bekçisi",
-  "status": "active"
+  "status": "deprecated",
+  "replaced_by": "MDL_029"
  },
  "MDL_006": {
   "ad": "Mezarlık karosu",
@@ -317,6 +322,18 @@
  },
  "MDL_026": {
   "ad": "Boyanmış Tümsek",
+  "status": "active"
+ },
+ "MDL_027": {
+  "ad": "Boyanmış Gözcü",
+  "status": "active"
+ },
+ "MDL_028": {
+  "ad": "Boyanmış Toslayan",
+  "status": "active"
+ },
+ "MDL_029": {
+  "ad": "Boyanmış Mezar Bekçisi",
   "status": "active"
  },
  "MUS_001": {

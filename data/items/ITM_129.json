@@ -1,0 +1,24 @@
+{
+ "id": "ITM_129",
+ "ad": "Bulanın Hakkı",
+ "yuva": "yuzuk",
+ "seviye": 9,
+ "temel": {
+  "stat": "altin_bulma",
+  "artis": 0.4
+ },
+ "boyut": [
+  1,
+  1
+ ],
+ "sabit": {
+  "sans": 0.2,
+  "toplama": 0.5
+ },
+ "simge": {
+  "tur": "ring",
+  "renk": "e0b840",
+  "malzeme": "soft gold"
+ },
+ "gerekli_seviye": 7
+}

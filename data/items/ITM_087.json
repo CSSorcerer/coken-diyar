@@ -1,0 +1,28 @@
+{
+ "id": "ITM_087",
+ "ad": "Kırağı Yüreği",
+ "yuva": "tas",
+ "cins": "rime",
+ "kademe": 3,
+ "seviye": 23,
+ "boyut": [
+  1,
+  1
+ ],
+ "yuvada": {
+  "silah": {
+   "buz_hasar": 8
+  },
+  "zirh": {
+   "mana": 0.14
+  },
+  "yan_el": {
+   "diren_buz": 0.22
+  }
+ },
+ "simge": {
+  "tur": "gem",
+  "renk": "7ac8f0",
+  "malzeme": "ice quartz"
+ }
+}

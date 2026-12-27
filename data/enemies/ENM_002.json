@@ -9,5 +9,10 @@
  "model": "MDL_027",
  "atis_bekleme": 2.4,
  "mermi_hizi": 6,
- "model_olcek": 0.8
+ "model_olcek": 0.8,
+ "diren": {
+  "isik": -0.3,
+  "buz": 0.2
+ },
+ "oge": "isik"
 }

@@ -1,0 +1,25 @@
+{
+ "id": "ITM_080",
+ "ad": "Kuyu Suyu Yüzüğü",
+ "yuva": "yuzuk",
+ "kalite": "ustun",
+ "seviye": 14,
+ "temel": {
+  "stat": "mana",
+  "artis": 0.2
+ },
+ "boyut": [
+  1,
+  1
+ ],
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "ring",
+  "renk": "4a90a0",
+  "malzeme": "silver"
+ },
+ "ozellik": {
+  "can_dolum": 0.4
+ },
+ "gerekli_seviye": 10
+}

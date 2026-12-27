@@ -68,6 +68,7 @@ func _add_person(data: Dictionary) -> void:
 	node.setup(data)
 	node.is_open = func() -> bool: return screen._panel != null and screen.mode == "sandik"
 	add_child(node)
+	_floor.solids.add(node.position, 0.42)
 	people.append({"veri": data, "konum": node.position, "etiket": node.label, "dugum": node})
 
 func _button(parent: Node, rect: Rect2, action: Callable) -> Button:
@@ -99,6 +100,7 @@ func _set_zone(town: bool) -> void:
 	var player: Node3D = main.player
 	player.ground = ground
 	player.is_blocked = ground.is_blocked
+	player.solids = ground.solids
 	player.half_extent = ground.grid.width * ground.tile_size * 0.5 - 0.4
 	player.half_depth = ground.grid.height * ground.tile_size * 0.5 - 0.4
 	player.push = Vector3.ZERO

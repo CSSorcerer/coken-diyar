@@ -1,0 +1,15 @@
+{
+ "id": "AFX_057",
+ "ad": "Sıçrayışın",
+ "tur": "son",
+ "grup": "atilma",
+ "stat": "atilma",
+ "min": 0.08,
+ "max": 0.2,
+ "seviye": 5,
+ "yuvalar": [
+  "ayakkabi",
+  "kemer"
+ ],
+ "agirlik": 7
+}

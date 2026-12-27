@@ -1,0 +1,25 @@
+{
+ "id": "ITM_052",
+ "ad": "Mum Çubuğu",
+ "yuva": "silah",
+ "kalite": "normal",
+ "seviye": 2,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 2
+ },
+ "boyut": [
+  1,
+  2
+ ],
+ "yuva_sayisi": 1,
+ "simge": {
+  "tur": "wand",
+  "renk": "e8d8a8",
+  "malzeme": "tallow"
+ },
+ "ozellik": {
+  "bekleme": -0.1,
+  "mana": 0.08
+ }
+}

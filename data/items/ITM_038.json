@@ -1,0 +1,26 @@
+{
+ "id": "ITM_038",
+ "ad": "Kraliyet Damgası",
+ "yuva": "muska",
+ "kalite": "seckin",
+ "seviye": 24,
+ "temel": {
+  "stat": "toplama",
+  "artis": 0.6
+ },
+ "boyut": [
+  1,
+  1
+ ],
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "amulet",
+  "renk": "c8a040",
+  "malzeme": "gilt wax"
+ },
+ "ozellik": {
+  "sans": 0.1,
+  "altin_bulma": 0.15
+ },
+ "gerekli_seviye": 18
+}

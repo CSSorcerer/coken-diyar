@@ -1,0 +1,17 @@
+{
+ "id": "AFX_021",
+ "ad": "Alevli",
+ "tur": "on",
+ "grup": "element",
+ "stat": "ates_hasar",
+ "min": 4,
+ "max": 8,
+ "seviye": 12,
+ "yuvalar": [
+  "silah",
+  "eldiven",
+  "yuzuk",
+  "muska"
+ ],
+ "agirlik": 6
+}

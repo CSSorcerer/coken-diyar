@@ -3,5 +3,13 @@
  "ad": "Çevik",
  "stat": "hiz",
  "min": 0.03,
- "max": 0.08
+ "max": 0.08,
+ "tur": "son",
+ "grup": "hiz",
+ "seviye": 1,
+ "yuvalar": [
+  "ayakkabi",
+  "muska"
+ ],
+ "agirlik": 10
 }

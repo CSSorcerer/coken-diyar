@@ -13,5 +13,11 @@
  "sabit": {
   "savunma": 4,
   "hiz": 0.05
+ },
+ "seviye": 5,
+ "simge": {
+  "tur": "coat",
+  "renk": "406a70",
+  "malzeme": "tarred cloth"
  }
 }

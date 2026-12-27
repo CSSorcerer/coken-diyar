@@ -1,0 +1,14 @@
+{
+ "id": "AFX_010",
+ "ad": "Yıkıcı",
+ "tur": "on",
+ "grup": "hasar",
+ "stat": "hasar",
+ "min": 0.29,
+ "max": 0.45,
+ "seviye": 23,
+ "yuvalar": [
+  "silah"
+ ],
+ "agirlik": 5
+}

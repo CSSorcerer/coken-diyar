@@ -35,8 +35,16 @@
    "buyulu": 180,
    "nadir": 450,
    "set": 900,
-   "benzersiz": 1400
+   "benzersiz": 1400,
+   "tas": 120,
+   "run": 160
   },
+  "seviye_artisi": 0.05,
+  "yuva": 90,
+  "birlestir": 60,
+  "stok_pay": 1,
+  "kumar": {"silah": 260, "yan_el": 220, "baslik": 180, "zirh": 260, "eldiven": 160, "kemer": 160, "ayakkabi": 180, "yuzuk": 320, "muska": 360},
+  "kumar_oran": {"buyulu": 86, "nadir": 11.5, "set": 1.5, "benzersiz": 1},
   "stok": [
    "siradan",
    "siradan",
@@ -104,10 +112,16 @@
     4
    ]
   },
-  "kapali_ekler": [
-   "AFX_008"
-  ],
-  "benzersiz_sans": 0.2
+  "kapali_ekler": [],
+  "benzersiz_sans": 0.2,
+  "taban_yayilim": 4,
+  "adli_pay": 2,
+  "rutbe_seviye": [0, 1, 2, 3],
+  "yuva_sans": {"siradan": 0.22, "buyulu": 0.08, "nadir": 0.1},
+  "yuva_seviye": 5,
+  "tas_sans": 0.012,
+  "run_sans": 0.008,
+  "rutbe_tas": 4
  },
  "ruh_parasi": {
   "dakika": 5,
@@ -179,5 +193,18 @@
    "patlama": 30,
    "koli": 26
   }
+ },
+ "savas": {
+  "kritik_taban": 0.0,
+  "kritik_kat": 1.5,
+  "kritik_en_cok": 0.6,
+  "blok_en_cok": 0.5,
+  "diren_en_cok": 0.75,
+  "calma_en_cok": 0.12,
+  "atilma_en_cok": 0.5,
+  "ates_sure": 3.0, "ates_pay": 0.6,
+  "zehir_sure": 5.0, "zehir_pay": 1.0,
+  "buz_sure": 2.5, "buz_yavas": 0.35,
+  "isik_sure": 3.0, "isik_zayiflik": 0.15
  }
 }

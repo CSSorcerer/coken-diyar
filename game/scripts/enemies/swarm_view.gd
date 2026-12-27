@@ -121,6 +121,8 @@ func _draw_swarm(delta: float) -> void:
 		(_layers[id] as MultiMesh).visible_instance_count = used[id]
 
 func _tint(i: int) -> Color:
+	if not swarm.ail[i].is_empty() and swarm.champion[i] == 0:
+		return Swarm.Ailments.tint(swarm.ail[i])
 	if swarm.champion[i] == 2:
 		return UNIQUE_TINTS[swarm.traits[i][0]]
 	return CHAMPION_TINT if swarm.champion[i] == 1 else Color.WHITE

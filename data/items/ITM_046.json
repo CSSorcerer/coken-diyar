@@ -1,0 +1,25 @@
+{
+ "id": "ITM_046",
+ "ad": "Tahnitçi Eldiveni",
+ "yuva": "eldiven",
+ "kalite": "seckin",
+ "seviye": 24,
+ "temel": {
+  "stat": "savunma",
+  "artis": 6
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "gloves",
+  "renk": "6a7a74",
+  "malzeme": "waxed hide"
+ },
+ "ozellik": {
+  "kritik": 0.03
+ },
+ "gerekli_seviye": 18
+}

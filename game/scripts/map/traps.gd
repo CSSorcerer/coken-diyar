@@ -79,7 +79,7 @@ func _tick(trap: Dictionary, delta: float) -> void:
 				_fire(trap, at)
 			if trap["time"] >= quiet and trap["wait"] <= 0.0:
 				trap["wait"] = 0.5
-				_strike_tile(at, data["hasar"])
+				_strike_tile(at, data["hasar"], "ates")
 		"TRP_003":
 			trap["time"] = fmod(trap["time"] + delta, float(data["periyot"]))
 			_swing(trap, data)
@@ -150,9 +150,9 @@ func _someone_on(at: Vector3) -> bool:
 			return true
 	return false
 
-func _strike_tile(at: Vector3, amount: float) -> void:
+func _strike_tile(at: Vector3, amount: float, element := "") -> void:
 	if _on_tile(player.position, at) and _can_hurt():
-		player.health.damage(amount * swarm.power, INVULN)
+		player.health.damage(player.health.eased(amount * swarm.power, element), INVULN)
 	for i in range(swarm.count() - 1, -1, -1):
 		if swarm.awake[i] and swarm.falling[i] <= 0.0 and _on_tile(swarm.pos[i], at):
 			swarm.hit(i, amount * swarm.power)

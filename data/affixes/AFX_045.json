@@ -1,0 +1,15 @@
+{
+ "id": "AFX_045",
+ "ad": "Mezar Kurdunun",
+ "tur": "son",
+ "grup": "can_calma",
+ "stat": "can_calma",
+ "min": 0.03,
+ "max": 0.04,
+ "seviye": 20,
+ "yuvalar": [
+  "silah",
+  "yuzuk"
+ ],
+ "agirlik": 3
+}

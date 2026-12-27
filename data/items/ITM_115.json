@@ -1,0 +1,25 @@
+{
+ "id": "ITM_115",
+ "ad": "Uzun Veda",
+ "yuva": "silah",
+ "seviye": 14,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 9
+ },
+ "boyut": [
+  1,
+  4
+ ],
+ "sabit": {
+  "alan": 0.2,
+  "delme": 2
+ },
+ "simge": {
+  "tur": "pole",
+  "renk": "a0b0c8",
+  "malzeme": "silver ash"
+ },
+ "gerekli_seviye": 10,
+ "gerekli_guc": 15
+}

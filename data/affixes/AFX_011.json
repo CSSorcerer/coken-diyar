@@ -1,0 +1,14 @@
+{
+ "id": "AFX_011",
+ "ad": "Bilenmiş",
+ "tur": "on",
+ "grup": "silah",
+ "stat": "silah_hasari",
+ "min": 1,
+ "max": 2,
+ "seviye": 1,
+ "yuvalar": [
+  "silah"
+ ],
+ "agirlik": 10
+}

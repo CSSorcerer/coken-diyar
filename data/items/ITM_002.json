@@ -9,5 +9,13 @@
  "boyut": [
   1,
   1
- ]
+ ],
+ "kalite": "normal",
+ "seviye": 1,
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "ring",
+  "renk": "8fb7c4",
+  "malzeme": "glass"
+ }
 }

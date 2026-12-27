@@ -1,0 +1,16 @@
+{
+ "id": "AFX_042",
+ "ad": "Balyozun",
+ "tur": "son",
+ "grup": "kritik_hasar",
+ "stat": "kritik_hasar",
+ "min": 0.1,
+ "max": 0.25,
+ "seviye": 6,
+ "yuvalar": [
+  "silah",
+  "eldiven",
+  "muska"
+ ],
+ "agirlik": 6
+}

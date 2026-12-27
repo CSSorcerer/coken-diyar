@@ -1,0 +1,17 @@
+{
+ "id": "AFX_058",
+ "ad": "Sargının",
+ "tur": "son",
+ "grup": "can_dolum",
+ "stat": "can_dolum",
+ "min": 0.2,
+ "max": 0.6,
+ "seviye": 4,
+ "yuvalar": [
+  "zirh",
+  "kemer",
+  "yuzuk",
+  "muska"
+ ],
+ "agirlik": 5
+}

@@ -1,0 +1,27 @@
+{
+ "id": "ITM_050",
+ "ad": "Zangoç Küreği",
+ "yuva": "silah",
+ "kalite": "ustun",
+ "seviye": 15,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 15
+ },
+ "boyut": [
+  1,
+  3
+ ],
+ "yuva_sayisi": 3,
+ "simge": {
+  "tur": "spade",
+  "renk": "5a5f66",
+  "malzeme": "cold iron"
+ },
+ "ozellik": {
+  "bekleme": 0.15,
+  "kritik_hasar": 0.15
+ },
+ "gerekli_seviye": 11,
+ "gerekli_guc": 25
+}

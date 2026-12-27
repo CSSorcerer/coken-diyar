@@ -1,0 +1,29 @@
+{
+ "id": "ITM_085",
+ "ad": "Kırağı Kırığı",
+ "yuva": "tas",
+ "cins": "rime",
+ "kademe": 1,
+ "seviye": 1,
+ "boyut": [
+  1,
+  1
+ ],
+ "yuvada": {
+  "silah": {
+   "buz_hasar": 2
+  },
+  "zirh": {
+   "mana": 0.05
+  },
+  "yan_el": {
+   "diren_buz": 0.08
+  }
+ },
+ "simge": {
+  "tur": "gem",
+  "renk": "7ac8f0",
+  "malzeme": "ice quartz"
+ },
+ "ust": "ITM_086"
+}

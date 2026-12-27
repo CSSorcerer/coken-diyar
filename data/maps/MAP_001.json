@@ -42,5 +42,6 @@
  },
  "merkez_oda": "ROM_008",
  "cikis": "MAP_007",
- "guc": 1.0
+ "guc": 1.0,
+ "esya_seviyesi": 6
 }

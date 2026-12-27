@@ -2,7 +2,10 @@ extends RefCounted
 ## Satıcı, sandık ve bilge işlemleri. Fiyatlar denge.json: fiyat.
 
 static func buy_price(item: Dictionary, prices: Dictionary) -> int:
-	return int(prices["esya"].get(item["nadirlik"], 0))
+	var worth := float(prices["esya"].get(item["nadirlik"], 0)) * (1.0 + float(prices["seviye_artisi"]) * float(item.get("seviye", 0)))
+	for gem: String in item.get("yuvalar", []):
+		worth += float(prices["esya"]["tas"]) * (0.5 if gem == "" else 1.0)
+	return int(worth)
 
 static func sell_price(item: Dictionary, prices: Dictionary) -> int:
 	return int(buy_price(item, prices) * float(prices["satis_orani"]))
@@ -55,3 +58,27 @@ static func identify_all(inventory: RefCounted) -> int:
 	if count > 0:
 		inventory.changed.emit()
 	return count
+
+## Tezgâhtaki mallar kahramanın seviyesine göredir; hepsi tanımlıdır.
+static func restock(loot: RefCounted, prices: Dictionary, hero_level: int) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for rarity: String in prices["stok"]:
+		var item: Dictionary = loot.make_item(rarity, hero_level + int(prices["stok_pay"]))
+		item["tanimli"] = true
+		out.append(item)
+	return out
+
+static func gamble_price(slot: String, prices: Dictionary, hero_level: int) -> int:
+	return int(float(prices["kumar"][slot]) * (1.0 + float(prices["seviye_artisi"]) * 2.0 * hero_level))
+
+## Kumar: yuvası bellidir, ne çıkacağı değil. Tanımsız gelir; boşa giderse {}.
+static func gamble(inventory: RefCounted, loot: RefCounted, slot: String, prices: Dictionary, hero_level: int) -> Dictionary:
+	var price := gamble_price(slot, prices, hero_level)
+	if inventory.gold < price:
+		return {}
+	var item: Dictionary = loot.make_item(loot._pick(prices["kumar_oran"]), hero_level + int(prices["stok_pay"]), slot)
+	if not inventory.add(item):
+		return {}
+	inventory.gold -= price
+	inventory.changed.emit()
+	return item

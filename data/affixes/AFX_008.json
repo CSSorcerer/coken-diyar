@@ -3,5 +3,14 @@
  "ad": "Dikenli",
  "stat": "yansitma",
  "min": 0.05,
- "max": 0.2
+ "max": 0.2,
+ "tur": "on",
+ "grup": "yansitma",
+ "seviye": 3,
+ "yuvalar": [
+  "zirh",
+  "yan_el",
+  "eldiven"
+ ],
+ "agirlik": 10
 }

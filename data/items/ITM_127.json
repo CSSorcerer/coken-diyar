@@ -1,0 +1,29 @@
+{
+ "id": "ITM_127",
+ "ad": "Kapıya Bırakıldı",
+ "yuva": "ayakkabi",
+ "seviye": 6,
+ "temel": {
+  "stat": "hiz",
+  "artis": 0.15
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "sabit": {
+  "savunma": 3,
+  "atilma": 0.15
+ },
+ "simge": {
+  "tur": "boots",
+  "renk": "9a5a3a",
+  "malzeme": "wired leather"
+ },
+ "etki": {
+  "tur": "atilma_kolisi",
+  "hasar": 26,
+  "yaricap": 2.2
+ },
+ "gerekli_seviye": 4
+}

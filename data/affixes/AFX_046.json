@@ -1,0 +1,15 @@
+{
+ "id": "AFX_046",
+ "ad": "Kuyunun",
+ "tur": "son",
+ "grup": "mana_calma",
+ "stat": "mana_calma",
+ "min": 0.01,
+ "max": 0.03,
+ "seviye": 5,
+ "yuvalar": [
+  "silah",
+  "yuzuk"
+ ],
+ "agirlik": 5
+}

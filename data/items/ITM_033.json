@@ -1,0 +1,25 @@
+{
+ "id": "ITM_033",
+ "ad": "Gece Terliği",
+ "yuva": "ayakkabi",
+ "kalite": "ustun",
+ "seviye": 12,
+ "temel": {
+  "stat": "bekleme",
+  "artis": -0.09
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "slippers",
+  "renk": "6a5a86",
+  "malzeme": "velvet"
+ },
+ "ozellik": {
+  "hiz": 0.02
+ },
+ "gerekli_seviye": 9
+}

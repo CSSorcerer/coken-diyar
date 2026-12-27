@@ -1,0 +1,29 @@
+{
+ "id": "ITM_094",
+ "ad": "Kemik Kırığı",
+ "yuva": "tas",
+ "cins": "bone",
+ "kademe": 1,
+ "seviye": 1,
+ "boyut": [
+  1,
+  1
+ ],
+ "yuvada": {
+  "silah": {
+   "can_calma": 0.01
+  },
+  "zirh": {
+   "savunma": 1
+  },
+  "yan_el": {
+   "yansitma": 0.15
+  }
+ },
+ "simge": {
+  "tur": "gem",
+  "renk": "e0d8c0",
+  "malzeme": "polished bone"
+ },
+ "ust": "ITM_095"
+}

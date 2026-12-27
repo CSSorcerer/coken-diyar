@@ -1,0 +1,24 @@
+{
+ "id": "ITM_058",
+ "ad": "Yol Defteri",
+ "yuva": "yan_el",
+ "kalite": "normal",
+ "seviye": 3,
+ "temel": {
+  "stat": "yetenek_hasar",
+  "artis": 0.1
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "yuva_sayisi": 1,
+ "simge": {
+  "tur": "ledger",
+  "renk": "7a4a34",
+  "malzeme": "leather and paper"
+ },
+ "ozellik": {
+  "mana": 0.05
+ }
+}

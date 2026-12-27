@@ -1,0 +1,30 @@
+{
+ "id": "ITM_118",
+ "ad": "Evde Yok",
+ "yuva": "yan_el",
+ "seviye": 9,
+ "temel": {
+  "stat": "savunma",
+  "artis": 7
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "sabit": {
+  "blok": 0.2,
+  "can": 0.08
+ },
+ "simge": {
+  "tur": "shield",
+  "renk": "6a5038",
+  "malzeme": "a front door"
+ },
+ "etki": {
+  "tur": "blok_dalgasi",
+  "hasar": 18,
+  "yaricap": 2.8
+ },
+ "gerekli_seviye": 7,
+ "gerekli_guc": 15
+}

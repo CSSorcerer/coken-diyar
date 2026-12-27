@@ -1,0 +1,17 @@
+{
+ "id": "AFX_038",
+ "ad": "Define Avcısının",
+ "tur": "son",
+ "grup": "sans",
+ "stat": "sans",
+ "min": 0.16,
+ "max": 0.28,
+ "seviye": 14,
+ "yuvalar": [
+  "baslik",
+  "ayakkabi",
+  "yuzuk",
+  "muska"
+ ],
+ "agirlik": 5
+}

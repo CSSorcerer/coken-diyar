@@ -1,0 +1,16 @@
+{
+ "id": "AFX_056",
+ "ad": "Dizginin",
+ "tur": "son",
+ "grup": "toparlanma",
+ "stat": "toparlanma",
+ "min": 0.1,
+ "max": 0.3,
+ "seviye": 4,
+ "yuvalar": [
+  "zirh",
+  "kemer",
+  "yan_el"
+ ],
+ "agirlik": 6
+}

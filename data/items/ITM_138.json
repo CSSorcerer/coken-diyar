@@ -1,0 +1,24 @@
+{
+ "id": "ITM_138",
+ "ad": "Kış Turu Eldiveni",
+ "yuva": "eldiven",
+ "seviye": 25,
+ "temel": {
+  "stat": "savunma",
+  "artis": 7
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "sabit": {
+  "buz_hasar": 7
+ },
+ "simge": {
+  "tur": "gloves",
+  "renk": "a8d0e8",
+  "malzeme": "matched set"
+ },
+ "gerekli_seviye": 19,
+ "set": "SET_004"
+}

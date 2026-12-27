@@ -37,9 +37,9 @@ static func _shooter(s: RefCounted, i: int, delta: float, player_pos: Vector3, d
 		s.timer[i] = float(data["atis_bekleme"]) * s.rng.randf_range(0.85, 1.15)
 		shoot(s, i, to.normalized())
 
-static func shoot(s: RefCounted, i: int, direction: Vector3) -> void:
+static func shoot(s: RefCounted, i: int, direction: Vector3, element := "") -> void:
 	s.shots.append({"pos": s.pos[i] + Vector3(0, 0.8, 0), "dir": direction,
-		"speed": float(s.defs[s.kind[i]].get("mermi_hizi", 6.0)), "damage": s.damage_of(i), "left": SHOT_LIFE})
+		"speed": float(s.defs[s.kind[i]].get("mermi_hizi", 6.0)), "damage": s.damage_of(i), "left": SHOT_LIFE, "oge": s.defs[s.kind[i]].get("oge", "") if element == "" else element})
 
 ## Hazırlanır (yön kilitlenir, turuncu çizgi), sonra düz hücum eder.
 static func _charger(s: RefCounted, i: int, delta: float, player_pos: Vector3, data: Dictionary) -> void:
@@ -70,7 +70,7 @@ static func _charger(s: RefCounted, i: int, delta: float, player_pos: Vector3, d
 ## Ölünce halka biçiminde ateş saçar.
 static func burst(s: RefCounted, i: int) -> void:
 	for n in 8:
-		shoot(s, i, Vector3.FORWARD.rotated(Vector3.UP, TAU * n / 8.0))
+		shoot(s, i, Vector3.FORWARD.rotated(Vector3.UP, TAU * n / 8.0), "ates")
 
 ## Mermileri ilerletir; oyuncuya değenlerin en yüksek hasarını döndürür.
 static func move_shots(s: RefCounted, delta: float, player_pos: Vector3) -> float:
@@ -82,7 +82,7 @@ static func move_shots(s: RefCounted, delta: float, player_pos: Vector3) -> floa
 		shot["left"] -= delta
 		var gap := Vector2(shot["pos"].x - player_pos.x, shot["pos"].z - player_pos.z).length()
 		if gap <= SHOT_RADIUS:
-			hit = maxf(hit, shot["damage"])
+			hit = maxf(hit, shot["damage"] * (1.0 - float(s.resist.get(shot["oge"], 0.0))))
 		if gap <= SHOT_RADIUS or shot["left"] <= 0.0 or s.ground.is_blocked(shot["pos"]):
 			s.shots.remove_at(n)
 		n -= 1

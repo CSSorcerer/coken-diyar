@@ -1,0 +1,24 @@
+{
+ "id": "ITM_137",
+ "ad": "Kış Turu Botu",
+ "yuva": "ayakkabi",
+ "seviye": 25,
+ "temel": {
+  "stat": "hiz",
+  "artis": 0.16
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "sabit": {
+  "diren_buz": 0.15
+ },
+ "simge": {
+  "tur": "boots",
+  "renk": "a8d0e8",
+  "malzeme": "matched set"
+ },
+ "gerekli_seviye": 19,
+ "set": "SET_004"
+}

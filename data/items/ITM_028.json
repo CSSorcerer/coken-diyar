@@ -1,0 +1,27 @@
+{
+ "id": "ITM_028",
+ "ad": "Yedi Yağmur Kefeni",
+ "yuva": "zirh",
+ "kalite": "seckin",
+ "seviye": 28,
+ "temel": {
+  "stat": "can",
+  "artis": 0.36
+ },
+ "boyut": [
+  2,
+  3
+ ],
+ "yuva_sayisi": 4,
+ "simge": {
+  "tur": "coat",
+  "renk": "55608a",
+  "malzeme": "storm cloth"
+ },
+ "ozellik": {
+  "savunma": 4,
+  "diren_buz": 0.1
+ },
+ "gerekli_seviye": 21,
+ "gerekli_guc": 25
+}

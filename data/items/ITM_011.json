@@ -9,5 +9,13 @@
  "boyut": [
   2,
   2
- ]
+ ],
+ "kalite": "normal",
+ "seviye": 1,
+ "yuva_sayisi": 2,
+ "simge": {
+  "tur": "cap",
+  "renk": "4a5f8a",
+  "malzeme": "wool felt"
+ }
 }

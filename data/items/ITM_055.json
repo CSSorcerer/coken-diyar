@@ -1,0 +1,26 @@
+{
+ "id": "ITM_055",
+ "ad": "Fenerci Sırığı",
+ "yuva": "silah",
+ "kalite": "normal",
+ "seviye": 5,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 3
+ },
+ "boyut": [
+  1,
+  4
+ ],
+ "yuva_sayisi": 2,
+ "simge": {
+  "tur": "pole",
+  "renk": "8a6a40",
+  "malzeme": "pine and hook"
+ },
+ "ozellik": {
+  "alan": 0.12
+ },
+ "gerekli_seviye": 4,
+ "gerekli_guc": 5
+}

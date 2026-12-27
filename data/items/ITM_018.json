@@ -13,5 +13,11 @@
  "sabit": {
   "hasar": 0.1,
   "sans": 0.15
+ },
+ "seviye": 6,
+ "simge": {
+  "tur": "ring",
+  "renk": "a0e8ff",
+  "malzeme": "living glass"
  }
 }

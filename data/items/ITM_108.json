@@ -1,0 +1,28 @@
+{
+ "id": "ITM_108",
+ "ad": "Ocak Rünü",
+ "yuva": "run",
+ "sira": 9,
+ "seviye": 19,
+ "boyut": [
+  1,
+  1
+ ],
+ "yuvada": {
+  "silah": {
+   "ates_hasar": 6
+  },
+  "zirh": {
+   "diren_ates": 0.15
+  },
+  "yan_el": {
+   "diren_ates": 0.18
+  }
+ },
+ "simge": {
+  "tur": "rune",
+  "renk": "c0a888",
+  "malzeme": "carved slate"
+ },
+ "ust": "ITM_109"
+}

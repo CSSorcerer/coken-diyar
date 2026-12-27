@@ -13,5 +13,11 @@
  "sabit": {
   "hasar": 0.2,
   "koli_hasar": 0.4
+ },
+ "seviye": 5,
+ "simge": {
+  "tur": "staff",
+  "renk": "ffc060",
+  "malzeme": "ash and brass"
  }
 }

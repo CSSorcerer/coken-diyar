@@ -1,0 +1,25 @@
+{
+ "id": "ITM_072",
+ "ad": "Sessiz Eller Sargısı",
+ "yuva": "eldiven",
+ "kalite": "seckin",
+ "seviye": 26,
+ "temel": {
+  "stat": "bekleme",
+  "artis": -0.12
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "wraps",
+  "renk": "e0dcd0",
+  "malzeme": "spun bone"
+ },
+ "ozellik": {
+  "kritik": 0.04
+ },
+ "gerekli_seviye": 20
+}

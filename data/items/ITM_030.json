@@ -1,0 +1,26 @@
+{
+ "id": "ITM_030",
+ "ad": "Yasçı Ceketi",
+ "yuva": "zirh",
+ "kalite": "seckin",
+ "seviye": 24,
+ "temel": {
+  "stat": "can",
+  "artis": 0.28
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "yuva_sayisi": 3,
+ "simge": {
+  "tur": "vest",
+  "renk": "2f2a3c",
+  "malzeme": "black silk"
+ },
+ "ozellik": {
+  "hiz": 0.05
+ },
+ "gerekli_seviye": 18,
+ "gerekli_guc": 10
+}

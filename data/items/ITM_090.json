@@ -1,0 +1,28 @@
+{
+ "id": "ITM_090",
+ "ad": "Parıltı Yüreği",
+ "yuva": "tas",
+ "cins": "glint",
+ "kademe": 3,
+ "seviye": 23,
+ "boyut": [
+  1,
+  1
+ ],
+ "yuvada": {
+  "silah": {
+   "isik_hasar": 11
+  },
+  "zirh": {
+   "sans": 0.14
+  },
+  "yan_el": {
+   "diren_isik": 0.22
+  }
+ },
+ "simge": {
+  "tur": "gem",
+  "renk": "ffe070",
+  "malzeme": "sun topaz"
+ }
+}

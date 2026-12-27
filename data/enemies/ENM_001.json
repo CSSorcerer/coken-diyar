@@ -5,5 +5,9 @@
  "hiz": 2.8,
  "hasar": 8,
  "tecrube": 1,
- "model": "MDL_026"
+ "model": "MDL_026",
+ "diren": {
+  "zehir": 0.5,
+  "ates": -0.25
+ }
 }

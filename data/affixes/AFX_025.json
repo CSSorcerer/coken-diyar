@@ -1,0 +1,17 @@
+{
+ "id": "AFX_025",
+ "ad": "Göz Alan",
+ "tur": "on",
+ "grup": "element",
+ "stat": "isik_hasar",
+ "min": 4,
+ "max": 9,
+ "seviye": 12,
+ "yuvalar": [
+  "silah",
+  "eldiven",
+  "yuzuk",
+  "muska"
+ ],
+ "agirlik": 6
+}

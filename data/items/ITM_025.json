@@ -1,0 +1,22 @@
+{
+ "id": "ITM_025",
+ "ad": "Buğulu Göz",
+ "yuva": "yuzuk",
+ "kalite": "ustun",
+ "seviye": 12,
+ "temel": {
+  "stat": "sans",
+  "artis": 0.17
+ },
+ "boyut": [
+  1,
+  1
+ ],
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "ring",
+  "renk": "b9c6c0",
+  "malzeme": "clouded glass"
+ },
+ "gerekli_seviye": 9
+}

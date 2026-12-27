@@ -1,0 +1,25 @@
+{
+ "id": "ITM_136",
+ "ad": "Mum",
+ "yuva": "silah",
+ "seviye": 16,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 9
+ },
+ "boyut": [
+  1,
+  2
+ ],
+ "sabit": {
+  "bekleme": -0.12,
+  "ates_hasar": 4
+ },
+ "simge": {
+  "tur": "wand",
+  "renk": "d8b860",
+  "malzeme": "matched set"
+ },
+ "gerekli_seviye": 12,
+ "set": "SET_003"
+}

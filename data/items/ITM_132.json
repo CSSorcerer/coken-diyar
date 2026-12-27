@@ -1,0 +1,25 @@
+{
+ "id": "ITM_132",
+ "ad": "Mezarcının Paltosu",
+ "yuva": "zirh",
+ "seviye": 7,
+ "temel": {
+  "stat": "can",
+  "artis": 0.2
+ },
+ "boyut": [
+  2,
+  3
+ ],
+ "sabit": {
+  "diren_zehir": 0.12,
+  "savunma": 2
+ },
+ "simge": {
+  "tur": "coat",
+  "renk": "8a7050",
+  "malzeme": "matched set"
+ },
+ "gerekli_seviye": 5,
+ "set": "SET_002"
+}

@@ -1,0 +1,26 @@
+{
+ "id": "ITM_065",
+ "ad": "Ölüm Çanı Miğferi",
+ "yuva": "baslik",
+ "kalite": "ustun",
+ "seviye": 16,
+ "temel": {
+  "stat": "savunma",
+  "artis": 9
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "yuva_sayisi": 2,
+ "simge": {
+  "tur": "helm",
+  "renk": "6a6a72",
+  "malzeme": "black bronze"
+ },
+ "ozellik": {
+  "can": 0.05
+ },
+ "gerekli_seviye": 12,
+ "gerekli_guc": 25
+}

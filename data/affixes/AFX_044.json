@@ -1,0 +1,16 @@
+{
+ "id": "AFX_044",
+ "ad": "Sülüğün",
+ "tur": "son",
+ "grup": "can_calma",
+ "stat": "can_calma",
+ "min": 0.01,
+ "max": 0.02,
+ "seviye": 6,
+ "yuvalar": [
+  "silah",
+  "yuzuk",
+  "eldiven"
+ ],
+ "agirlik": 5
+}

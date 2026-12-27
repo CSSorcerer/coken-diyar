@@ -1,0 +1,29 @@
+{
+ "id": "ITM_098",
+ "ad": "Alaca Taşı",
+ "yuva": "tas",
+ "cins": "dusk",
+ "kademe": 2,
+ "seviye": 11,
+ "boyut": [
+  1,
+  1
+ ],
+ "yuvada": {
+  "silah": {
+   "kritik": 0.04
+  },
+  "zirh": {
+   "hasar": 0.06
+  },
+  "yan_el": {
+   "blok": 0.05
+  }
+ },
+ "simge": {
+  "tur": "gem",
+  "renk": "a060d0",
+  "malzeme": "violet spar"
+ },
+ "ust": "ITM_099"
+}

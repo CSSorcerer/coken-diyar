@@ -3,5 +3,16 @@
  "ad": "Şanslı",
  "stat": "sans",
  "min": 0.05,
- "max": 0.15
+ "max": 0.15,
+ "tur": "son",
+ "grup": "sans",
+ "seviye": 1,
+ "yuvalar": [
+  "baslik",
+  "ayakkabi",
+  "kemer",
+  "yuzuk",
+  "muska"
+ ],
+ "agirlik": 10
 }

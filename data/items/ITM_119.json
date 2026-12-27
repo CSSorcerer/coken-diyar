@@ -1,0 +1,30 @@
+{
+ "id": "ITM_119",
+ "ad": "Birikmiş İşler",
+ "yuva": "yan_el",
+ "seviye": 16,
+ "temel": {
+  "stat": "yetenek_hasar",
+  "artis": 0.25
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "sabit": {
+  "mana": 0.15,
+  "yetenek_bekleme": -0.1
+ },
+ "simge": {
+  "tur": "ledger",
+  "renk": "8a5a40",
+  "malzeme": "swollen paper"
+ },
+ "etki": {
+  "tur": "koli_yagmuru",
+  "her": 10,
+  "hasar": 30,
+  "yaricap": 2.0
+ },
+ "gerekli_seviye": 12
+}

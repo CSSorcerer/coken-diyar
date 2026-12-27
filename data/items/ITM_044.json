@@ -1,0 +1,25 @@
+{
+ "id": "ITM_044",
+ "ad": "Gece Postası Başlığı",
+ "yuva": "baslik",
+ "kalite": "seckin",
+ "seviye": 24,
+ "temel": {
+  "stat": "savunma",
+  "artis": 8
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "yuva_sayisi": 2,
+ "simge": {
+  "tur": "cap",
+  "renk": "26263c",
+  "malzeme": "shadow wool"
+ },
+ "ozellik": {
+  "mana": 0.08
+ },
+ "gerekli_seviye": 18
+}

@@ -1,0 +1,14 @@
+{
+ "id": "AFX_031",
+ "ad": "Muhafız",
+ "tur": "on",
+ "grup": "blok",
+ "stat": "blok",
+ "min": 0.03,
+ "max": 0.06,
+ "seviye": 2,
+ "yuvalar": [
+  "yan_el"
+ ],
+ "agirlik": 12
+}

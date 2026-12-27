@@ -1,0 +1,30 @@
+{
+ "id": "ITM_121",
+ "ad": "Bir Çan Daha",
+ "yuva": "baslik",
+ "seviye": 18,
+ "temel": {
+  "stat": "savunma",
+  "artis": 11
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "sabit": {
+  "can": 0.12,
+  "diren_isik": 0.15
+ },
+ "simge": {
+  "tur": "helm",
+  "renk": "a0905a",
+  "malzeme": "cracked bronze"
+ },
+ "etki": {
+  "tur": "son_nefes",
+  "bekleme": 90,
+  "can": 0.3
+ },
+ "gerekli_seviye": 14,
+ "gerekli_guc": 30
+}

@@ -1,0 +1,27 @@
+{
+ "id": "ITM_067",
+ "ad": "Tabut Zırhı",
+ "yuva": "zirh",
+ "kalite": "normal",
+ "seviye": 7,
+ "temel": {
+  "stat": "savunma",
+  "artis": 7
+ },
+ "boyut": [
+  2,
+  3
+ ],
+ "yuva_sayisi": 2,
+ "simge": {
+  "tur": "plate",
+  "renk": "5a4a3a",
+  "malzeme": "oak and iron"
+ },
+ "ozellik": {
+  "can": 0.05,
+  "hiz": -0.03
+ },
+ "gerekli_seviye": 5,
+ "gerekli_guc": 15
+}

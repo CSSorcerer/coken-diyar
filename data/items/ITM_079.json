@@ -1,0 +1,21 @@
+{
+ "id": "ITM_079",
+ "ad": "Halka Yüzük",
+ "yuva": "yuzuk",
+ "kalite": "normal",
+ "seviye": 3,
+ "temel": {
+  "stat": "mana",
+  "artis": 0.12
+ },
+ "boyut": [
+  1,
+  1
+ ],
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "ring",
+  "renk": "8a8a90",
+  "malzeme": "steel wire"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "ITM_095",
+ "ad": "Kemik Boncuk",
+ "yuva": "tas",
+ "cins": "bone",
+ "kademe": 2,
+ "seviye": 11,
+ "boyut": [
+  1,
+  1
+ ],
+ "yuvada": {
+  "silah": {
+   "can_calma": 0.02
+  },
+  "zirh": {
+   "savunma": 3
+  },
+  "yan_el": {
+   "yansitma": 0.25
+  }
+ },
+ "simge": {
+  "tur": "gem",
+  "renk": "e0d8c0",
+  "malzeme": "polished bone"
+ },
+ "ust": "ITM_096"
+}

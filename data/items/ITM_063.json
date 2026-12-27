@@ -1,0 +1,26 @@
+{
+ "id": "ITM_063",
+ "ad": "Tutsak Şafak",
+ "yuva": "yan_el",
+ "kalite": "seckin",
+ "seviye": 27,
+ "temel": {
+  "stat": "isik_hasar",
+  "artis": 11
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "yuva_sayisi": 3,
+ "simge": {
+  "tur": "lamp",
+  "renk": "ffb0a0",
+  "malzeme": "gold and rose glass"
+ },
+ "ozellik": {
+  "alan": 0.1,
+  "diren_isik": 0.15
+ },
+ "gerekli_seviye": 20
+}

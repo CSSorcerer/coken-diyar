@@ -1,0 +1,27 @@
+{
+ "id": "ITM_051",
+ "ad": "Yer Yaran",
+ "yuva": "silah",
+ "kalite": "seckin",
+ "seviye": 27,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 32
+ },
+ "boyut": [
+  1,
+  3
+ ],
+ "yuva_sayisi": 3,
+ "simge": {
+  "tur": "spade",
+  "renk": "a08a6a",
+  "malzeme": "meteor iron"
+ },
+ "ozellik": {
+  "bekleme": 0.15,
+  "kritik_hasar": 0.3
+ },
+ "gerekli_seviye": 20,
+ "gerekli_guc": 50
+}

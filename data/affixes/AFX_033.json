@@ -1,0 +1,14 @@
+{
+ "id": "AFX_033",
+ "ad": "Posta Atının",
+ "tur": "son",
+ "grup": "hiz",
+ "stat": "hiz",
+ "min": 0.09,
+ "max": 0.14,
+ "seviye": 14,
+ "yuvalar": [
+  "ayakkabi"
+ ],
+ "agirlik": 6
+}

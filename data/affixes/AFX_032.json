@@ -1,0 +1,14 @@
+{
+ "id": "AFX_032",
+ "ad": "Kapı Tutan",
+ "tur": "on",
+ "grup": "blok",
+ "stat": "blok",
+ "min": 0.07,
+ "max": 0.12,
+ "seviye": 14,
+ "yuvalar": [
+  "yan_el"
+ ],
+ "agirlik": 8
+}

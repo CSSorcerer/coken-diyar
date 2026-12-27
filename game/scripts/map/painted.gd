@@ -99,6 +99,7 @@ func furnish(list: Array) -> void:
 			_light(at, 2.6 * size, place)
 		elif part == "mumlar":
 			prop["hale"] = layers.add("hale", at + basis * CANDLE, Basis.from_scale(Vector3.ONE * 1.5 * size), Color.WHITE, place)
+	room.solids.build(room, props)
 
 func _light(flame: Vector3, halo: float, place: Vector2i) -> Dictionary:
 	var glow := layers.add("hale", flame, Basis.from_scale(Vector3.ONE * halo), Color.WHITE, place)

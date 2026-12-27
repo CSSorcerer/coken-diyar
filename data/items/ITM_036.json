@@ -1,0 +1,25 @@
+{
+ "id": "ITM_036",
+ "ad": "Bakmayan Göz",
+ "yuva": "yuzuk",
+ "kalite": "seckin",
+ "seviye": 29,
+ "temel": {
+  "stat": "sans",
+  "artis": 0.32
+ },
+ "boyut": [
+  1,
+  1
+ ],
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "ring",
+  "renk": "20407c",
+  "malzeme": "deep glass"
+ },
+ "ozellik": {
+  "diren_hepsi": 0.06
+ },
+ "gerekli_seviye": 22
+}

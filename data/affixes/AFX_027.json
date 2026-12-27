@@ -1,0 +1,17 @@
+{
+ "id": "AFX_027",
+ "ad": "Vebalı",
+ "tur": "on",
+ "grup": "element",
+ "stat": "zehir_hasar",
+ "min": 8,
+ "max": 15,
+ "seviye": 14,
+ "yuvalar": [
+  "silah",
+  "eldiven",
+  "yuzuk",
+  "muska"
+ ],
+ "agirlik": 5
+}

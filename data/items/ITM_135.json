@@ -1,0 +1,24 @@
+{
+ "id": "ITM_135",
+ "ad": "Kitap",
+ "yuva": "yan_el",
+ "seviye": 15,
+ "temel": {
+  "stat": "yetenek_hasar",
+  "artis": 0.2
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "sabit": {
+  "mana": 0.1
+ },
+ "simge": {
+  "tur": "ledger",
+  "renk": "d8b860",
+  "malzeme": "matched set"
+ },
+ "gerekli_seviye": 11,
+ "set": "SET_003"
+}

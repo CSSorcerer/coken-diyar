@@ -1,0 +1,15 @@
+{
+ "id": "AFX_043",
+ "ad": "Yıkımın",
+ "tur": "son",
+ "grup": "kritik_hasar",
+ "stat": "kritik_hasar",
+ "min": 0.26,
+ "max": 0.45,
+ "seviye": 19,
+ "yuvalar": [
+  "silah",
+  "muska"
+ ],
+ "agirlik": 4
+}

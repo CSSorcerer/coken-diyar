@@ -1,0 +1,26 @@
+{
+ "id": "ITM_060",
+ "ad": "Son Adresler Kitabı",
+ "yuva": "yan_el",
+ "kalite": "seckin",
+ "seviye": 26,
+ "temel": {
+  "stat": "yetenek_hasar",
+  "artis": 0.3
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "yuva_sayisi": 2,
+ "simge": {
+  "tur": "ledger",
+  "renk": "2a3a4a",
+  "malzeme": "bone board"
+ },
+ "ozellik": {
+  "mana": 0.15,
+  "yetenek_bekleme": -0.06
+ },
+ "gerekli_seviye": 20
+}

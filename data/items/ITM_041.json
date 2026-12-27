@@ -1,0 +1,26 @@
+{
+ "id": "ITM_041",
+ "ad": "Tabut Kapağı Kalkan",
+ "yuva": "yan_el",
+ "kalite": "ustun",
+ "seviye": 13,
+ "temel": {
+  "stat": "savunma",
+  "artis": 6
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "yuva_sayisi": 2,
+ "simge": {
+  "tur": "shield",
+  "renk": "5a4632",
+  "malzeme": "coffin oak"
+ },
+ "ozellik": {
+  "blok": 0.14
+ },
+ "gerekli_seviye": 10,
+ "gerekli_guc": 15
+}

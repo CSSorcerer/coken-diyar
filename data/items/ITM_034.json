@@ -1,0 +1,25 @@
+{
+ "id": "ITM_034",
+ "ad": "Uyurgezer Terliği",
+ "yuva": "ayakkabi",
+ "kalite": "seckin",
+ "seviye": 24,
+ "temel": {
+  "stat": "bekleme",
+  "artis": -0.13
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "slippers",
+  "renk": "9aa4d8",
+  "malzeme": "moon silk"
+ },
+ "ozellik": {
+  "hiz": 0.05
+ },
+ "gerekli_seviye": 18
+}

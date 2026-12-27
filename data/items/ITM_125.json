@@ -1,0 +1,29 @@
+{
+ "id": "ITM_125",
+ "ad": "Soğuk Karşılama",
+ "yuva": "eldiven",
+ "seviye": 15,
+ "temel": {
+  "stat": "savunma",
+  "artis": 5
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "sabit": {
+  "buz_hasar": 5,
+  "diren_buz": 0.15
+ },
+ "simge": {
+  "tur": "gloves",
+  "renk": "90c8e8",
+  "malzeme": "frozen hide"
+ },
+ "etki": {
+  "tur": "donduran",
+  "sans": 0.12,
+  "sure": 1.2
+ },
+ "gerekli_seviye": 11
+}

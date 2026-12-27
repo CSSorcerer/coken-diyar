@@ -1,0 +1,26 @@
+{
+ "id": "ITM_042",
+ "ad": "Kasa Dairesi Kapısı",
+ "yuva": "yan_el",
+ "kalite": "seckin",
+ "seviye": 25,
+ "temel": {
+  "stat": "savunma",
+  "artis": 12
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "yuva_sayisi": 3,
+ "simge": {
+  "tur": "shield",
+  "renk": "6e7480",
+  "malzeme": "riveted iron"
+ },
+ "ozellik": {
+  "blok": 0.2
+ },
+ "gerekli_seviye": 19,
+ "gerekli_guc": 35
+}

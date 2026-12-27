@@ -1,0 +1,22 @@
+{
+ "id": "ITM_031",
+ "ad": "Uzun Yol Botu",
+ "yuva": "ayakkabi",
+ "kalite": "ustun",
+ "seviye": 13,
+ "temel": {
+  "stat": "hiz",
+  "artis": 0.12
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "boots",
+  "renk": "54382a",
+  "malzeme": "double leather"
+ },
+ "gerekli_seviye": 10
+}

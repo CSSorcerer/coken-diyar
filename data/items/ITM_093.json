@@ -1,0 +1,28 @@
+{
+ "id": "ITM_093",
+ "ad": "Balçık Yüreği",
+ "yuva": "tas",
+ "cins": "mire",
+ "kademe": 3,
+ "seviye": 23,
+ "boyut": [
+  1,
+  1
+ ],
+ "yuvada": {
+  "silah": {
+   "zehir_hasar": 18
+  },
+  "zirh": {
+   "oldurme_can": 4
+  },
+  "yan_el": {
+   "diren_zehir": 0.22
+  }
+ },
+ "simge": {
+  "tur": "gem",
+  "renk": "6aa04a",
+  "malzeme": "bog jade"
+ }
+}

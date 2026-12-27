@@ -9,5 +9,13 @@
  "boyut": [
   2,
   2
- ]
+ ],
+ "kalite": "normal",
+ "seviye": 2,
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "boots",
+  "renk": "6b4a30",
+  "malzeme": "leather"
+ }
 }

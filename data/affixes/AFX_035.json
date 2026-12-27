@@ -1,0 +1,16 @@
+{
+ "id": "AFX_035",
+ "ad": "Dağın",
+ "tur": "son",
+ "grup": "can",
+ "stat": "can",
+ "min": 0.37,
+ "max": 0.5,
+ "seviye": 25,
+ "yuvalar": [
+  "zirh",
+  "kemer",
+  "baslik"
+ ],
+ "agirlik": 4
+}

@@ -1,0 +1,16 @@
+{
+ "id": "AFX_059",
+ "ad": "Tellalın",
+ "tur": "son",
+ "grup": "yetenek_bekleme",
+ "stat": "yetenek_bekleme",
+ "min": -0.12,
+ "max": -0.05,
+ "seviye": 7,
+ "yuvalar": [
+  "yan_el",
+  "baslik",
+  "muska"
+ ],
+ "agirlik": 6
+}

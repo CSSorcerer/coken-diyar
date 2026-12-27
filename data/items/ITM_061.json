@@ -1,0 +1,25 @@
+{
+ "id": "ITM_061",
+ "ad": "El Lambası",
+ "yuva": "yan_el",
+ "kalite": "normal",
+ "seviye": 4,
+ "temel": {
+  "stat": "isik_hasar",
+  "artis": 2
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "yuva_sayisi": 1,
+ "simge": {
+  "tur": "lamp",
+  "renk": "c08a3a",
+  "malzeme": "tin and glass"
+ },
+ "ozellik": {
+  "alan": 0.05
+ },
+ "gerekli_seviye": 3
+}

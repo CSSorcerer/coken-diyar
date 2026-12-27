@@ -3,5 +3,14 @@
  "ad": "Aceleci",
  "stat": "bekleme",
  "min": -0.1,
- "max": -0.04
+ "max": -0.04,
+ "tur": "son",
+ "grup": "bekleme",
+ "seviye": 1,
+ "yuvalar": [
+  "silah",
+  "eldiven",
+  "muska"
+ ],
+ "agirlik": 10
 }

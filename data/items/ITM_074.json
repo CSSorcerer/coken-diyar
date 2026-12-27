@@ -1,0 +1,26 @@
+{
+ "id": "ITM_074",
+ "ad": "Çapa Zinciri",
+ "yuva": "kemer",
+ "kalite": "ustun",
+ "seviye": 15,
+ "temel": {
+  "stat": "savunma",
+  "artis": 5
+ },
+ "boyut": [
+  2,
+  1
+ ],
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "chain",
+  "renk": "4a5a64",
+  "malzeme": "wet iron"
+ },
+ "ozellik": {
+  "can": 0.07
+ },
+ "gerekli_seviye": 11,
+ "gerekli_guc": 20
+}

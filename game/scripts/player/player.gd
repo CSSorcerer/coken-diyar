@@ -21,6 +21,8 @@ var half_depth := 0.0 ## Odanın yarı derinliği.
 var push := Vector3.ZERO ## Savrulma hızı; çabuk söner.
 var is_blocked := Callable() ## Sütun denetimi: konum -> bool.
 
+var solids: RefCounted ## Süslere çarpma (map/solids.gd); atılırken üstünden geçilir.
+
 var steer := Vector2.ZERO ## Farenin yürütme yönü; klavye ve çubuk önceliklidir.
 var facing := Vector2.DOWN
 var cooldown_left := 0.0
@@ -80,6 +82,8 @@ func step(delta: float, input: Vector2, dash: bool) -> void:
 	# Eksenler ayrı denenir: sütuna sürtünürken kayılabilsin.
 	_try_move(Vector3(move.x, 0, 0))
 	_try_move(Vector3(0, 0, move.y))
+	if solids and not is_dashing():
+		position = solids.slide(position, Vector3(move.x, 0, move.y))
 	rotation.y = atan2(facing.x, facing.y)
 	health.tick(delta)
 	_check_ground()

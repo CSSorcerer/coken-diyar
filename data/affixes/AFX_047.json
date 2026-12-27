@@ -1,0 +1,16 @@
+{
+ "id": "AFX_047",
+ "ad": "Hasatçının",
+ "tur": "son",
+ "grup": "oldurme_can",
+ "stat": "oldurme_can",
+ "min": 1,
+ "max": 2,
+ "seviye": 3,
+ "yuvalar": [
+  "silah",
+  "muska",
+  "kemer"
+ ],
+ "agirlik": 7
+}

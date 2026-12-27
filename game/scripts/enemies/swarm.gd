@@ -10,7 +10,8 @@ signal removed(pos: Vector3, data: Dictionary, fell: bool)
 const Brain := preload("res://game/scripts/enemies/brain.gd")
 const BossBrain := preload("res://game/scripts/enemies/boss_brain.gd")
 const Packs := preload("res://game/scripts/enemies/packs.gd")
-const FIELDS := ["pos", "kind", "hp", "falling", "flash", "home", "pack", "awake", "champion", "phase", "timer", "aim", "traits", "title", "look"]
+const Ailments := preload("res://game/scripts/combat/ailments.gd")
+const FIELDS := ["ail", "pos", "kind", "hp", "falling", "flash", "home", "pack", "awake", "champion", "phase", "timer", "aim", "traits", "title", "look"]
 const CELL := 2.0
 const RADIUS := 0.4
 const TOUCH := 0.85 ## Oyuncuya değme mesafesi (merkezden merkeze).
@@ -41,6 +42,10 @@ var aim: Array[Vector3] = []
 var traits: Array[Array] = []
 var title: Array[String] = [] ## Benzersizin adı; değilse "".
 var look: Array[Dictionary] = [] ## Görünüm hafızası (swarm_anim.gd): klip, zaman, yön.
+var ail: Array[Dictionary] = [] ## Yanık, zehir, üşüme... (combat/ailments.gd)
+var rules := {"buz_yavas": 0.35, "isik_zayiflik": 0.15} ## denge.json: savas.
+var resist := {} ## Kahramanın öğe dirençleri.
+var solids: RefCounted ## Süslere çarpma (map/solids.gd).
 var shots: Array[Dictionary] = [] ## Canavar mermileri.
 var slams: Array[Dictionary] = [] ## Boss darbeleri: uyarı süresi dolunca iner.
 var boss_moves := 0
@@ -66,6 +71,7 @@ func spawn(id: String, at: Vector3, minutes: float, pack_id := -1, rank := 0) ->
 	timer.append(rng.randf_range(0.3, 1.5))
 	aim.append(Vector3.ZERO)
 	look.append({})
+	ail.append({})
 	var gifts: Array = []
 	if rank == 2:
 		gifts = Brain.TRAITS.duplicate()
@@ -132,11 +138,13 @@ func walk(i: int, delta: float, goal: Vector3, pace: float) -> void:
 	to.y = 0.0
 	var move := Vector3.ZERO
 	if to.length() > RADIUS * 1.5:
-		move = to.normalized() * float(defs[kind[i]]["hiz"]) * (1.5 if traits[i].has("hizli") else 1.0) * pace * delta
+		move = to.normalized() * float(defs[kind[i]]["hiz"]) * (1.5 if traits[i].has("hizli") else 1.0) * pace * delta * Ailments.pace(ail[i], rules, girth(i) > 0.0)
 	move += _push(i) * delta * 3.0
 	for axis: Vector3 in [Vector3(move.x, 0, 0), Vector3(0, 0, move.z)]:
 		if not ground.is_blocked(pos[i] + axis):
 			pos[i] += axis
+	if solids and girth(i) <= 0.0: # Bekçi süsü ezip geçer.
+		pos[i] = solids.slide(pos[i], move, RADIUS)
 
 ## Komşu hücrelerdekilerden uzaklaşma.
 func _push(i: int) -> Vector3:
@@ -185,6 +193,7 @@ func first_within(at: Vector3, radius: float) -> int:
 func hit(i: int, amount: float) -> void:
 	if traits[i].has("zirhli"):
 		amount *= 0.6
+	amount *= Ailments.weakness(ail[i], rules)
 	hp[i] -= amount
 	flash[i] = 0.1
 	if pack[i] >= 0:

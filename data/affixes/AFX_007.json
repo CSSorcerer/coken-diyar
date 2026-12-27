@@ -3,5 +3,16 @@
  "ad": "Çekici",
  "stat": "toplama",
  "min": 0.1,
- "max": 0.3
+ "max": 0.3,
+ "tur": "on",
+ "grup": "toplama",
+ "seviye": 1,
+ "yuvalar": [
+  "ayakkabi",
+  "kemer",
+  "muska",
+  "yuzuk",
+  "eldiven"
+ ],
+ "agirlik": 10
 }

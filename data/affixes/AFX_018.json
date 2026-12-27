@@ -1,0 +1,19 @@
+{
+ "id": "AFX_018",
+ "ad": "Derin",
+ "tur": "on",
+ "grup": "mana",
+ "stat": "mana",
+ "min": 0.13,
+ "max": 0.2,
+ "seviye": 10,
+ "yuvalar": [
+  "yan_el",
+  "baslik",
+  "kemer",
+  "yuzuk",
+  "muska",
+  "silah"
+ ],
+ "agirlik": 8
+}

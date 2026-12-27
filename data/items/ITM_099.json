@@ -1,0 +1,28 @@
+{
+ "id": "ITM_099",
+ "ad": "Alaca Yüreği",
+ "yuva": "tas",
+ "cins": "dusk",
+ "kademe": 3,
+ "seviye": 23,
+ "boyut": [
+  1,
+  1
+ ],
+ "yuvada": {
+  "silah": {
+   "kritik": 0.07
+  },
+  "zirh": {
+   "hasar": 0.1
+  },
+  "yan_el": {
+   "blok": 0.08
+  }
+ },
+ "simge": {
+  "tur": "gem",
+  "renk": "a060d0",
+  "malzeme": "violet spar"
+ }
+}

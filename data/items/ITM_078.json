@@ -1,0 +1,27 @@
+{
+ "id": "ITM_078",
+ "ad": "Fay Hattı Tozluğu",
+ "yuva": "ayakkabi",
+ "kalite": "seckin",
+ "seviye": 29,
+ "temel": {
+  "stat": "savunma",
+  "artis": 10
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "treads",
+  "renk": "7a6a8a",
+  "malzeme": "violet steel"
+ },
+ "ozellik": {
+  "hiz": 0.07,
+  "diren_ates": 0.15
+ },
+ "gerekli_seviye": 22,
+ "gerekli_guc": 45
+}

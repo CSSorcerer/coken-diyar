@@ -1,0 +1,17 @@
+{
+ "id": "AFX_026",
+ "ad": "Küflü",
+ "tur": "on",
+ "grup": "element",
+ "stat": "zehir_hasar",
+ "min": 3,
+ "max": 6,
+ "seviye": 3,
+ "yuvalar": [
+  "silah",
+  "eldiven",
+  "yuzuk",
+  "muska"
+ ],
+ "agirlik": 7
+}

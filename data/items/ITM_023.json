@@ -1,0 +1,22 @@
+{
+ "id": "ITM_023",
+ "ad": "Gümüş Tılsım",
+ "yuva": "muska",
+ "kalite": "ustun",
+ "seviye": 13,
+ "temel": {
+  "stat": "hasar",
+  "artis": 0.16
+ },
+ "boyut": [
+  1,
+  1
+ ],
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "amulet",
+  "renk": "c8d0d8",
+  "malzeme": "silver"
+ },
+ "gerekli_seviye": 10
+}

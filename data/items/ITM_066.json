@@ -1,0 +1,26 @@
+{
+ "id": "ITM_066",
+ "ad": "Katedral Tacı",
+ "yuva": "baslik",
+ "kalite": "seckin",
+ "seviye": 28,
+ "temel": {
+  "stat": "savunma",
+  "artis": 17
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "yuva_sayisi": 3,
+ "simge": {
+  "tur": "helm",
+  "renk": "a89a6a",
+  "malzeme": "gilded bronze"
+ },
+ "ozellik": {
+  "can": 0.1
+ },
+ "gerekli_seviye": 21,
+ "gerekli_guc": 45
+}

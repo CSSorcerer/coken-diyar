@@ -1,0 +1,25 @@
+{
+ "id": "ITM_032",
+ "ad": "Son Menzil Botu",
+ "yuva": "ayakkabi",
+ "kalite": "seckin",
+ "seviye": 25,
+ "temel": {
+  "stat": "hiz",
+  "artis": 0.17
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "boots",
+  "renk": "8a3a2c",
+  "malzeme": "red leather"
+ },
+ "ozellik": {
+  "atilma": 0.1
+ },
+ "gerekli_seviye": 19
+}

@@ -1,0 +1,29 @@
+{
+ "id": "ITM_117",
+ "ad": "Mezarcının Lambası",
+ "yuva": "yan_el",
+ "seviye": 5,
+ "temel": {
+  "stat": "isik_hasar",
+  "artis": 3
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "sabit": {
+  "diren_hepsi": 0.05,
+  "can": 0.08
+ },
+ "simge": {
+  "tur": "lamp",
+  "renk": "e8b050",
+  "malzeme": "tin, still lit"
+ },
+ "etki": {
+  "tur": "solgun_cevre",
+  "yaricap": 3.2,
+  "yavas": 0.3
+ },
+ "gerekli_seviye": 4
+}

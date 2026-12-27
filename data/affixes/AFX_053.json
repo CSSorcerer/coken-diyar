@@ -1,0 +1,17 @@
+{
+ "id": "AFX_053",
+ "ad": "Dört Rüzgârın",
+ "tur": "son",
+ "grup": "diren_hepsi",
+ "stat": "diren_hepsi",
+ "min": 0.05,
+ "max": 0.1,
+ "seviye": 15,
+ "yuvalar": [
+  "zirh",
+  "yan_el",
+  "yuzuk",
+  "muska"
+ ],
+ "agirlik": 4
+}

@@ -1,0 +1,22 @@
+{
+ "id": "ITM_043",
+ "ad": "Postabaşı Kasketi",
+ "yuva": "baslik",
+ "kalite": "ustun",
+ "seviye": 12,
+ "temel": {
+  "stat": "savunma",
+  "artis": 4
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "yuva_sayisi": 2,
+ "simge": {
+  "tur": "cap",
+  "renk": "2f4a78",
+  "malzeme": "fine felt"
+ },
+ "gerekli_seviye": 9
+}

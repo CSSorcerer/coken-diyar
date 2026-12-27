@@ -1,0 +1,26 @@
+{
+ "id": "ITM_027",
+ "ad": "Fırtına Kabanı",
+ "yuva": "zirh",
+ "kalite": "ustun",
+ "seviye": 15,
+ "temel": {
+  "stat": "can",
+  "artis": 0.24
+ },
+ "boyut": [
+  2,
+  3
+ ],
+ "yuva_sayisi": 3,
+ "simge": {
+  "tur": "coat",
+  "renk": "3f5668",
+  "malzeme": "waxed canvas"
+ },
+ "ozellik": {
+  "savunma": 2
+ },
+ "gerekli_seviye": 11,
+ "gerekli_guc": 10
+}

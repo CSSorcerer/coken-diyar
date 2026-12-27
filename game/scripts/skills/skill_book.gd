@@ -74,7 +74,7 @@ func assign(id: String, slot: int) -> void:
 func damage_of(id: String) -> float:
 	var s: Dictionary = skills[id]
 	var base := float(s["hasar"]) + float(s["hasar_seviye"]) * (rank(id) - 1)
-	var value: float = stats.value("hasar", base)
+	var value: float = stats.value("hasar", base) * (1.0 + stats.total("yetenek_hasar"))
 	if s["davranis"] == "koli":
 		value *= 1.0 + stats.total("koli_hasar")
 	return value
@@ -87,7 +87,7 @@ func use(slot: int, from: Vector3, facing: Vector3) -> bool:
 	var s: Dictionary = skills[id]
 	if not vitals.spend(float(s["mana"])):
 		return false
-	cooldowns[id] = float(s["bekleme"])
+	cooldowns[id] = float(s["bekleme"]) * maxf(1.0 + stats.total("yetenek_bekleme"), 0.4)
 	match s["davranis"]:
 		"patlama":
 			swarm.damage_area(from, stats.value("alan", s["yaricap"]), damage_of(id))

@@ -1,0 +1,24 @@
+{
+ "id": "ITM_130",
+ "ad": "Yönlendirme Adresi",
+ "yuva": "muska",
+ "seviye": 22,
+ "temel": {
+  "stat": "mana",
+  "artis": 0.2
+ },
+ "boyut": [
+  1,
+  1
+ ],
+ "sabit": {
+  "diren_hepsi": 0.1,
+  "yetenek_hasar": 0.15
+ },
+ "simge": {
+  "tur": "amulet",
+  "renk": "70a0b8",
+  "malzeme": "engraved silver"
+ },
+ "gerekli_seviye": 16
+}

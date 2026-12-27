@@ -1,0 +1,31 @@
+{
+ "id": "ITM_123",
+ "ad": "Cimrinin Tabutu",
+ "yuva": "zirh",
+ "seviye": 20,
+ "temel": {
+  "stat": "savunma",
+  "artis": 16
+ },
+ "boyut": [
+  2,
+  3
+ ],
+ "sabit": {
+  "can": 0.15,
+  "yansitma": 0.5
+ },
+ "simge": {
+  "tur": "plate",
+  "renk": "c8a048",
+  "malzeme": "gilded oak"
+ },
+ "etki": {
+  "tur": "altin_zirh",
+  "her": 400,
+  "savunma": 1,
+  "en_cok": 12
+ },
+ "gerekli_seviye": 15,
+ "gerekli_guc": 35
+}

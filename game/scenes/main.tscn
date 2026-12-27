@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://game/scripts/core/main.gd" id="1"]
 [ext_resource type="Script" path="res://game/scripts/map/tile_room.gd" id="2"]
@@ -24,16 +24,7 @@
 [ext_resource type="Script" path="res://game/scripts/skills/skill_view.gd" id="16"]
 [ext_resource type="Script" path="res://game/scripts/ui/skill_screen.gd" id="17"]
 
-[sub_resource type="StandardMaterial3D" id="govde_m"]
-albedo_color = Color(0.95, 0.66, 0.3, 1)
-
-[sub_resource type="CapsuleMesh" id="govde"]
-material = SubResource("govde_m")
-radius = 0.4
-height = 1.5
-
-[sub_resource type="BoxMesh" id="burun"]
-size = Vector3(0.45, 0.18, 0.3)
+[ext_resource type="Script" path="res://game/scripts/player/hero_rig.gd" id="18"]
 
 [sub_resource type="Environment" id="e"]
 background_mode = 1
@@ -57,13 +48,8 @@ script = ExtResource("2")
 [node name="Oyuncu" type="Node3D" parent="."]
 script = ExtResource("3")
 
-[node name="Govde" type="MeshInstance3D" parent="Oyuncu"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
-mesh = SubResource("govde")
-
-[node name="Burun" type="MeshInstance3D" parent="Oyuncu"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.42)
-mesh = SubResource("burun")
+[node name="Model" type="Node3D" parent="Oyuncu"]
+script = ExtResource("18")
 
 [node name="Dusmanlar" type="Node3D" parent="."]
 script = ExtResource("8")

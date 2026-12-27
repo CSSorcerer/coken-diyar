@@ -549,3 +549,10 @@ func test_modeller_yuklenir() -> void:
 		var mesh: Mesh = models.mesh("MDL_%03d" % n)
 		var mat: StandardMaterial3D = mesh.surface_get_material(0)
 		check(mesh.get_surface_count() >= 1 and mat.vertex_color_use_as_albedo, "köşe rengi yok: MDL_%03d" % n)
+
+func test_kurye_parcalari() -> void:
+	var models: GDScript = load("res://game/scripts/map/models.gd")
+	var model: Node3D = models.instance("MDL_001")
+	for part: String in ["govde", "kafa", "kol_sol", "kol_sag", "ayak_sol", "ayak_sag", "koli"]:
+		check(model.find_child(part, true, false) != null, "parça yok: " + part)
+	model.free()

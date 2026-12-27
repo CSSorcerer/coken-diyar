@@ -1,0 +1,87 @@
+extends Control
+## Sol yarıda yüzen çubuk, sağ altta atılma düğmesi. Yalnız dokunmatik ekranda görünür.
+
+const STICK_RADIUS := 110.0
+const BUTTON_RADIUS := 84.0
+const BUTTON_MARGIN := Vector2(150.0, 140.0)
+const MOVES := ["move_left", "move_right", "move_up", "move_down"]
+
+var player: Node3D
+var _stick_finger := -1
+var _dash_finger := -1
+var _origin := Vector2.ZERO
+var _knob := Vector2.ZERO
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	visible = DisplayServer.is_touchscreen_available()
+
+func button_center() -> Vector2:
+	return size - BUTTON_MARGIN
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		visible = true
+		if event.pressed:
+			_press(event.index, event.position)
+		else:
+			_release(event.index)
+	elif event is InputEventScreenDrag and event.index == _stick_finger:
+		_drag(event.position)
+
+func _press(finger: int, pos: Vector2) -> void:
+	if pos.distance_to(button_center()) <= BUTTON_RADIUS * 1.3:
+		_dash_finger = finger
+		Input.action_press("dash")
+	elif pos.x < size.x * 0.5 and _stick_finger == -1:
+		_stick_finger = finger
+		_origin = pos
+		_knob = pos
+
+func _drag(pos: Vector2) -> void:
+	var offset := (pos - _origin).limit_length(STICK_RADIUS)
+	_knob = _origin + offset
+	var v := offset / STICK_RADIUS
+	_set_move(MOVES[0], -v.x)
+	_set_move(MOVES[1], v.x)
+	_set_move(MOVES[2], -v.y)
+	_set_move(MOVES[3], v.y)
+
+func _set_move(action: String, strength: float) -> void:
+	if strength > 0.0:
+		Input.action_press(action, strength)
+	else:
+		Input.action_release(action)
+
+func _release(finger: int) -> void:
+	if finger == _stick_finger:
+		_stick_finger = -1
+		for action: String in MOVES:
+			Input.action_release(action)
+	if finger == _dash_finger:
+		_dash_finger = -1
+		Input.action_release("dash")
+
+## Uygulama arkaya atılırsa parmak bırakma olayı gelmeyebilir.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_release(_stick_finger)
+		_release(_dash_finger)
+
+func _process(_delta: float) -> void:
+	queue_redraw()
+
+func _draw() -> void:
+	if _stick_finger != -1:
+		draw_circle(_origin, STICK_RADIUS, Color(1, 1, 1, 0.12))
+		draw_circle(_knob, STICK_RADIUS * 0.4, Color(1, 1, 1, 0.45))
+	var c := button_center()
+	var ready: bool = player == null or player.cooldown_left <= 0.0
+	draw_circle(c, BUTTON_RADIUS, Color(1.0, 0.75, 0.4, 0.55 if ready else 0.2))
+	if not ready:
+		var done: float = 1.0 - player.cooldown_left / player.dash_cooldown
+		draw_arc(c, BUTTON_RADIUS, -PI / 2, -PI / 2 + TAU * done, 48, Color(1, 0.85, 0.6, 0.9), 8.0)
+	for x: float in [-22.0, 14.0]:
+		var tip := c + Vector2(x + 22.0, 0)
+		draw_polyline([tip + Vector2(-26, -28), tip, tip + Vector2(-26, 28)], Color(1, 1, 1, 0.9), 9.0)

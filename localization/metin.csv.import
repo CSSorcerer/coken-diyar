@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://caru3cunrpdoo"
+
+[deps]
+
+files=["res://localization/metin.tr.translation", "res://localization/metin.en.translation"]
+
+source_file="res://localization/metin.csv"
+dest_files=["res://localization/metin.tr.translation", "res://localization/metin.en.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

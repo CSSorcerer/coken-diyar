@@ -3,7 +3,7 @@ extends RefCounted
 
 const PATH := "user://settings.json"
 
-static var values := {"muzik": 0.7, "efekt": 0.8, "dil": "", "sarsinti": true, "tam_ekran": true}
+static var values := {"muzik": 0.7, "efekt": 0.8, "dil": "", "sarsinti": true, "tam_ekran": true, "kalite": -1.0, "cozunurluk": 1.0}
 
 static func restore() -> void:
 	if FileAccess.file_exists(PATH):
@@ -16,6 +16,10 @@ static func restore() -> void:
 	if OS.has_feature("web"):
 		values["tam_ekran"] = false
 	apply()
+
+## 0 düşük, 1 orta, 2 yüksek. Seçilmediyse bilgisayarda yüksek, tarayıcı ve telefonda düşük.
+static func quality() -> int:
+	return int(values["kalite"]) if values["kalite"] >= 0.0 else (2 if OS.has_feature("pc") else 0)
 
 ## Penceresi olan aygıt (bilgisayar, bilgisayar tarayıcısı).
 static func has_window() -> bool:

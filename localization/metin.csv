@@ -194,3 +194,8 @@ UI_ON,Açık,On
 UI_OFF,Kapalı,Off
 UI_FULLSCREEN,Tam ekran,Fullscreen
 UI_KEY_SPACE,Boşluk,Space
+UI_QUALITY,Görüntü,Graphics
+UI_QUALITY_0,Düşük,Low
+UI_QUALITY_1,Orta,Medium
+UI_QUALITY_2,Yüksek,High
+UI_RESOLUTION,Çözünürlük,Resolution

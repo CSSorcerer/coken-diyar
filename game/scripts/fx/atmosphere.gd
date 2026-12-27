@@ -4,6 +4,7 @@ extends Node3D
 const SKY := Color("0f0e20")
 const WARM := Color("ffd36b")
 const LAMPS := 4
+const Settings := preload("res://game/scripts/core/settings.gd")
 
 var main: Node3D
 var _hero_lamp := OmniLight3D.new()
@@ -36,6 +37,30 @@ func setup(main_node: Node3D) -> void:
 		lamp.light_energy = 2.0
 		add_child(lamp)
 		_lamps.append(lamp)
+
+	add_to_group("goruntu")
+	apply_quality()
+
+## Ayarlardan görüntü kalitesi: gölge, kenar yumuşatma, parlama, 3B çözünürlük.
+func apply_quality() -> void:
+	var level := Settings.quality()
+	var moon: DirectionalLight3D = main.get_node("Isik")
+	moon.shadow_enabled = level >= 1
+	moon.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL if level < 2 else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	moon.directional_shadow_max_distance = 42.0
+	moon.shadow_opacity = 0.9
+	moon.shadow_bias = 0.12
+	moon.shadow_normal_bias = 2.5
+	# Gölgeli ışık ayrı geçişte eklenir ve daha parlak çıkar; gece havası bozulmasın.
+	moon.light_energy = 0.75 if level < 1 else 0.24
+	var env: Environment = (main.get_node("Ortam") as WorldEnvironment).environment
+	env.glow_enabled = level >= 2
+	env.glow_intensity = 0.7
+	env.glow_bloom = 0.04
+	env.glow_hdr_threshold = 0.9
+	var view := get_viewport()
+	view.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][level]
+	view.scaling_3d_scale = Settings.values["cozunurluk"]
 
 func _process(delta: float) -> void:
 	if main == null:

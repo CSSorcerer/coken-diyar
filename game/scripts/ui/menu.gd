@@ -10,6 +10,7 @@ var open_button: Button
 var _panel: Control
 var _title := false ## Açılış menüsü mü, duraklatma mı.
 var _sure := false
+var _row := 0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -83,25 +84,41 @@ func _build() -> void:
 	if _title and saved:
 		_button(_panel, tr("UI_NEW_HERO_SURE" if _sure else "UI_NEW_HERO"), Rect2(90, 400, 380, 84), _new_hero)
 	_label(FileAccess.get_file_as_string("res://version.txt").strip_edges(), Vector2(94, 650), 18)
-	_label(tr("UI_SETTINGS"), Vector2(720, 130), 34)
-	_volume("muzik", tr("UI_MUSIC"), 200.0)
-	_volume("efekt", tr("UI_SFX"), 296.0)
-	_button(_panel, "%s: %s" % [tr("UI_SHAKE"), tr("UI_ON" if Settings.values["sarsinti"] else "UI_OFF")], Rect2(720, 392, 440, 80), func() -> void:
-		Settings.change("sarsinti", not Settings.values["sarsinti"])
-		_rebuild())
-	if _title:
-		_button(_panel, "Türkçe / English", Rect2(720, 584 if Settings.has_window() else 488, 440, 80), _switch_language)
+	_label(tr("UI_SETTINGS"), Vector2(720, 110), 34)
+	_row = 0
+	_volume("muzik", tr("UI_MUSIC"))
+	_volume("efekt", tr("UI_SFX"))
+	_option("%s: %s" % [tr("UI_QUALITY"), tr("UI_QUALITY_%d" % Settings.quality())], func() -> void:
+		Settings.change("kalite", float((Settings.quality() + 1) % 3)))
+	_option("%s: %d%%" % [tr("UI_RESOLUTION"), roundi(Settings.values["cozunurluk"] * 100.0)], func() -> void:
+		Settings.change("cozunurluk", 1.0 if Settings.values["cozunurluk"] <= 0.5 else Settings.values["cozunurluk"] - 0.25))
+	_option("%s: %s" % [tr("UI_SHAKE"), tr("UI_ON" if Settings.values["sarsinti"] else "UI_OFF")], func() -> void:
+		Settings.change("sarsinti", not Settings.values["sarsinti"]))
 	if Settings.has_window():
-		_button(_panel, "%s: %s" % [tr("UI_FULLSCREEN"), tr("UI_ON" if Settings.values["tam_ekran"] else "UI_OFF")], Rect2(720, 488, 440, 80), func() -> void:
-			Settings.change("tam_ekran", not Settings.values["tam_ekran"])
-			_rebuild())
+		_option("%s: %s" % [tr("UI_FULLSCREEN"), tr("UI_ON" if Settings.values["tam_ekran"] else "UI_OFF")], func() -> void:
+			Settings.change("tam_ekran", not Settings.values["tam_ekran"]))
+	if _title:
+		_button(_panel, "Türkçe / English", _next_row(), _switch_language)
 	if OS.has_feature("pc"):
 		_button(_panel, tr("UI_QUIT"), Rect2(90, 504, 380, 84), _quit)
 
-func _volume(key: String, title: String, y: float) -> void:
-	_label("%s  %d%%" % [title, roundi(Settings.values[key] * 100.0)], Vector2(720, y + 20), 26)
+## Ayar satırının yeri; dokunmatikte satırlar daha yüksek.
+func _next_row() -> Rect2:
+	var pitch := 74.0 if Settings.has_window() else 84.0
+	_row += 1
+	return Rect2(720, 110.0 + _row * pitch, 440, pitch - 8.0)
+
+func _option(text: String, change: Callable) -> void:
+	_button(_panel, text, _next_row(), func() -> void:
+		change.call()
+		get_tree().call_group("goruntu", "apply_quality")
+		_rebuild())
+
+func _volume(key: String, title: String) -> void:
+	var rect := _next_row()
+	_label("%s  %d%%" % [title, roundi(Settings.values[key] * 100.0)], rect.position + Vector2(0, 18), 26)
 	for step: float in [-0.1, 0.1]:
-		_button(_panel, "−" if step < 0.0 else "+", Rect2(976 if step < 0.0 else 1072, y, 88, 80), func() -> void:
+		_button(_panel, "−" if step < 0.0 else "+", Rect2(976 if step < 0.0 else 1072, rect.position.y, 88, rect.size.y), func() -> void:
 			Settings.change(key, snappedf(clampf(Settings.values[key] + step, 0.0, 1.0), 0.1))
 			Audio.play("SFX_012")
 			_rebuild())

@@ -7,7 +7,7 @@ Bitti: fareyle yürüme, vurma, toplama, konuşma, bölge geçişi.
 ## T-S02 Bilgisayar ekran düzeni (YAPILDI)
 Bitti: küçük düğmeler, tuş harfleri, alt çubuk, hedef adı, tam ekran, çıkış.
 
-## T-S03 Bilgisayar görüntüsü
+## T-S03 Bilgisayar görüntüsü (YAPILDI)
 Oku: 08, 10
 Yap: Gölge, kenar yumuşatma, parlama; ayarlarda çözünürlük ve kalite.
 Bitti: kalite ayarı görünür fark yaratıyor, düşük ayar telefonda akıcı.

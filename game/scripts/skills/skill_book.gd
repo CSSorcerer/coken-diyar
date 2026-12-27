@@ -13,6 +13,7 @@ var stats: RefCounted
 var swarm: RefCounted
 var room: Node ## tile_at / crack veren zemin (yoksa çatlatmaz).
 var trail: Array[Dictionary] = [] ## Fren İzi noktaları.
+var aim := Vector3.INF ## Farenin gösterdiği yer.
 var _trail_left := 0.0
 var _trail_hit := 0.0
 var _trail_rank := 0
@@ -84,6 +85,12 @@ func use(slot: int, from: Vector3, facing: Vector3) -> bool:
 func _throw(id: String, s: Dictionary, from: Vector3, facing: Vector3) -> void:
 	var count := int(s["adet"]) + int(stats.total("koli_adet"))
 	var targets: Array[Vector3] = swarm.nearest(from, stats.value("alan", 10.0), count)
+	var reach: float = stats.value("alan", 10.0)
+	if aim != Vector3.INF:
+		var way := Vector3(aim.x - from.x, 0, aim.z - from.z).limit_length(reach)
+		targets = swarm.nearest(from + way, 2.5, count)
+		if targets.is_empty():
+			targets = [from + way]
 	for n in count:
 		var at := from + facing.rotated(Vector3.UP, 0.5 * (n - (count - 1) * 0.5)) * 5.0
 		if not targets.is_empty():

@@ -5,33 +5,33 @@ const Hero := preload("res://game/scripts/core/hero.gd")
 
 var hero: RefCounted
 var weapon_damage := Callable()
-var _open_button: Button
+var open_button: Button
 var _panel: Control
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_open_button = Button.new()
-	_open_button.custom_minimum_size = Vector2(150, 72)
-	_open_button.add_theme_font_size_override("font_size", 22)
-	_open_button.focus_mode = Control.FOCUS_NONE
-	_open_button.pressed.connect(toggle)
+	open_button = Button.new()
+	open_button.custom_minimum_size = Vector2(150, 72)
+	open_button.add_theme_font_size_override("font_size", 22)
+	open_button.focus_mode = Control.FOCUS_NONE
+	open_button.pressed.connect(toggle)
 	# Sağ üste sabit; yazı uzasa da sola doğru büyür.
-	_open_button.anchor_left = 1.0
-	_open_button.anchor_right = 1.0
-	_open_button.offset_left = -224.0
-	_open_button.offset_right = -24.0
-	_open_button.offset_top = 72.0
-	_open_button.offset_bottom = 144.0
-	_open_button.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	add_child(_open_button)
+	open_button.anchor_left = 1.0
+	open_button.anchor_right = 1.0
+	open_button.offset_left = -224.0
+	open_button.offset_right = -24.0
+	open_button.offset_top = 72.0
+	open_button.offset_bottom = 144.0
+	open_button.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	add_child(open_button)
 
 func _process(_delta: float) -> void:
 	if hero == null:
 		return
 	var text := tr("UI_CHARACTER")
-	_open_button.text = "%s (+%d)" % [text, hero.points] if hero.points > 0 else text
+	open_button.text = "%s (+%d)" % [text, hero.points] if hero.points > 0 else text
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("character"):

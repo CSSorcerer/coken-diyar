@@ -24,3 +24,4 @@
 - 0.0.22: Yeraltı Mezarı (MAP_007), Bekçi Arenası (MAP_008), 3 evreli Mezar Bekçisi, merdiven ve yön oku, QST_004.
 - 0.0.23: Ana menü, ayarlar (ses, dil, sarsıntı), gece ışığı ve sis, 3 özgün müzik.
 - 0.9.0: Demo. Android APK, uygulama simgesi, geri tuşu menüyü açar.
+- 0.9.1: Hedef Steam. Fareyle yürüme, saldırı, toplama, konuşma; yol bulma; bilgisayar ekran düzeni, tam ekran, Esc ve F11.

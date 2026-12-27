@@ -6,6 +6,7 @@ const Save := preload("res://game/scripts/core/save.gd")
 
 static var skip := false ## Oyun bir kez açıldıysa (ölüm, yeni kahraman) menü çıkmaz.
 
+var open_button: Button
 var _panel: Control
 var _title := false ## Açılış menüsü mü, duraklatma mı.
 var _sure := false
@@ -14,7 +15,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_button(self, tr("UI_MENU"), Rect2(24, 192, 260, 72), open.bind(false))
+	open_button = _button(self, tr("UI_MENU"), Rect2(24, 192, 260, 72), open.bind(false))
 	if not skip and DisplayServer.get_name() != "headless":
 		open(true)
 	skip = true
@@ -23,13 +24,34 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what != NOTIFICATION_WM_GO_BACK_REQUEST:
 		return
-	if _panel == null:
-		open(false)
-	elif _title:
-		get_tree().call_group("kayit", "save_game")
-		get_tree().quit()
+	if _panel and _title:
+		_quit()
 	else:
-		close()
+		back()
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not event.is_pressed() or event.is_echo():
+		return
+	if event.keycode == KEY_ESCAPE:
+		back()
+	elif event.keycode == KEY_F11:
+		Settings.change("tam_ekran", not Settings.values["tam_ekran"])
+
+## Açık ekranı kapatır; hiçbiri açık değilse menüyü açar.
+func back() -> void:
+	if _panel:
+		if not _title:
+			close()
+		return
+	for screen in get_parent().get_children():
+		if screen.get("_panel") != null:
+			screen.call("close" if screen.has_method("close") else "toggle")
+			return
+	open(false)
+
+func _quit() -> void:
+	get_tree().call_group("kayit", "save_game")
+	get_tree().quit()
 
 func open(title: bool) -> void:
 	if _panel or get_tree().paused:
@@ -68,7 +90,13 @@ func _build() -> void:
 		Settings.change("sarsinti", not Settings.values["sarsinti"])
 		_rebuild())
 	if _title:
-		_button(_panel, "Türkçe / English", Rect2(720, 488, 440, 80), _switch_language)
+		_button(_panel, "Türkçe / English", Rect2(720, 584 if Settings.has_window() else 488, 440, 80), _switch_language)
+	if Settings.has_window():
+		_button(_panel, "%s: %s" % [tr("UI_FULLSCREEN"), tr("UI_ON" if Settings.values["tam_ekran"] else "UI_OFF")], Rect2(720, 488, 440, 80), func() -> void:
+			Settings.change("tam_ekran", not Settings.values["tam_ekran"])
+			_rebuild())
+	if OS.has_feature("pc"):
+		_button(_panel, tr("UI_QUIT"), Rect2(90, 504, 380, 84), _quit)
 
 func _volume(key: String, title: String, y: float) -> void:
 	_label("%s  %d%%" % [title, roundi(Settings.values[key] * 100.0)], Vector2(720, y + 20), 26)
@@ -95,7 +123,7 @@ func _new_hero() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 
-func _button(parent: Control, text: String, rect: Rect2, action: Callable) -> void:
+func _button(parent: Control, text: String, rect: Rect2, action: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.position = rect.position
@@ -104,6 +132,7 @@ func _button(parent: Control, text: String, rect: Rect2, action: Callable) -> vo
 	b.add_theme_font_size_override("font_size", 24)
 	b.pressed.connect(action)
 	parent.add_child(b)
+	return b
 
 func _label(text: String, at: Vector2, size_px: int) -> Label:
 	var label := Label.new()

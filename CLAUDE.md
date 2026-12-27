@@ -1,20 +1,21 @@
 # ÇÖKEN DİYAR (çalışma adı) — her oturumda geçerli kurallar
 
 3D, sabit eğik kameralı, Diablo 2 tarzı karanlık aksiyon RPG. Godot 4.7.2 (GDScript, Compatibility). Modeller Blender Python ile kodla üretilir (GLB).
-Hedef: Android telefon (yatay). Test: GitHub Actions → web sürümü, sonra APK. Kullanıcının bilgisayarı yok.
+**Hedef: Steam (Windows, sonra Steam Deck).** Kontrol fare + klavye. Kullanıcının bilgisayarı yok: telefondan web sürümünde dener, bu yüzden dokunmatik kontroller deneme için korunur. APK yalnız kullanıcı isterse konuşulur.
+**Her işin sonunda oynama linkini yaz:** https://cssorcerer.github.io/coken-diyar/ (önce yayınlandığını doğrula).
 Kullanıcı Türkçe konuşur, yazılımcı değildir, telefondan çalışır. Kısa ve sade Türkçe yaz.
 
 ## Kullanıcının kalıcı talimatı
 Sıradaki kartları sormadan, art arda yap ve ana dala birleştir (bir oturumda birden çok kart olabilir). Yalnız kullanıcının oynayıp karar vermesi gereken kartta (T-D09 gibi) veya büyük tasarım kararında dur.
 
 ## Oturum akışı ("Sıradaki görevi yap" = bu adımlar; bir oturum = bir kart)
-1. `docs/DURUM.md` oku. Sıradaki kartı al: `grep -A9 "^## T-R02" docs/gorevler/DEMO.md` (dosyanın tamamını okuma).
+1. `docs/DURUM.md` oku. Sıradaki kartı al: `grep -A5 "^## T-S03" docs/gorevler/STEAM.md` (dosyanın tamamını okuma).
 2. Yalnız kartın "Oku" satırındaki dosyaları oku (sayılar = `docs/gdd/` numarası).
 3. `bash tools/setup.sh` ile Godot'yu kur (saniyeler sürer).
 4. Yap. Her çalışan adımda commit: `T-D04: kısa açıklama`.
 5. Doğrula: `python3 tools/validate_ids.py` · `godot --headless --import 2>&1 | tail -5` · `godot --headless --script tests/run.gd | tail -15`. Hata varken "bitti" deme. Çalıştırmadığın şeyi çalıştırdım deme.
 6. `docs/DURUM.md` güncelle (en çok 25 satır), `docs/DEGISIKLIKLER.md`ye bir satır, push, pull request aç; derleme yeşilse ana dala kendin birleştir (kullanıcı kalıcı onay verdi, sorma).
-7. En çok 6 satır rapor: ne yapıldı, telefonda ne denenecek, sıradaki kart, önerilen model.
+7. En çok 6 satır rapor: ne yapıldı, linkte ne denenecek, **oynama linki**, sıradaki kart.
 
 ## Kimlik kuralları (ASLA bozma) — ayrıntı `docs/gdd/12_kimlikler.md`
 - Her içeriğin benzersiz kimliği var (CHR_001). Tek liste: `data/id_registry.json`.

@@ -678,3 +678,36 @@ func _scripts(folder: String) -> PackedStringArray:
 	for name in DirAccess.get_directories_at(folder):
 		out.append_array(_scripts(folder + "/" + name))
 	return out
+
+func test_yol_bosluktan_dolasir() -> void:
+	var finder: GDScript = load("res://game/scripts/map/path_finder.gd")
+	var room: Node = load("res://game/scripts/map/tile_room.gd").new()
+	# Ortada duvar gibi boşluk, geçit yalnız altta.
+	room.build(["........", "...__...", "...__...", "...__...", "...##...", "...__...", "........", "........"], _karo_cfg(), 0.0, 1)
+	var at := Vector3(-5, 0, -3)
+	var goal := Vector3(5, 0, -3)
+	var fell := false
+	for n in 400:
+		var next: Vector3 = finder.next_point(room, at, goal)
+		at = at.move_toward(next, 0.1)
+		fell = fell or not room.is_walkable(at)
+	check(not fell, "yürürken boşluğa ya da sütuna girdi")
+	check(at.distance_to(goal) < 0.2, "hedefe varmadı: %s" % at)
+	var hole := Vector3(0.5, 0, -3)
+	for n in 200:
+		at = at.move_toward(finder.next_point(room, at, hole), 0.1)
+	check(room.is_walkable(at) and at.distance_to(hole) < 4.0, "boşluğa tıklayınca kenarda durmalı: %s" % at)
+	room.free()
+
+func test_fare_nisani() -> void:
+	var a: RefCounted = load("res://game/scripts/weapons/arsenal.gd").new()
+	var s := _kinds()
+	var db := _db()
+	a.defs = {"WPN_001": db.get_data("WPN_001")}
+	db.free()
+	a.swarm = s
+	a.give("WPN_001")
+	s.spawn("ENM_001", Vector3(-3, 0, 0), 0.0)
+	a.aim = Vector3(0, 0, 5)
+	var way: Vector3 = a.tick(0.1, Vector3.ZERO)
+	check(way.dot(Vector3(0, 0, 1)) > 0.99 and a.fired == 1, "imlece atmalı, en yakına değil: %s" % way)

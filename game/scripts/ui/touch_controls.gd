@@ -21,6 +21,7 @@ func potion_center(k: int) -> Vector2:
 	return Vector2(size.x * 0.5 + (-130.0 if k == 0 else 130.0), size.y - 170.0)
 var book: RefCounted
 var _skill_fingers := [-1, -1]
+var _last_touch := -100000
 var _stick_finger := -1
 var _dash_finger := -1
 var _attack_finger := -1
@@ -38,10 +39,13 @@ func button_center() -> Vector2:
 func _input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		visible = true
+		_last_touch = Time.get_ticks_msec()
 		if event.pressed:
 			_press(event.index, event.position)
 		else:
 			_release(event.index)
+	elif event is InputEventMouseMotion and event.device != InputEvent.DEVICE_ID_EMULATION and Time.get_ticks_msec() - _last_touch > 800:
+		visible = false
 	elif event is InputEventScreenDrag and event.index == _stick_finger:
 		_drag(event.position)
 

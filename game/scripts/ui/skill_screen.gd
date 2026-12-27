@@ -4,7 +4,7 @@ extends Control
 const TREES := ["fener", "teslimat", "yol"]
 
 var book: RefCounted
-var _open_button: Button
+var open_button: Button
 var _panel: Control
 var _selected := ""
 
@@ -12,19 +12,19 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_open_button = _button(self, "", Rect2(0, 0, 200, 72), toggle)
-	_open_button.anchor_left = 1.0
-	_open_button.anchor_right = 1.0
-	_open_button.offset_left = -224.0
-	_open_button.offset_right = -24.0
-	_open_button.offset_top = 240.0
-	_open_button.offset_bottom = 312.0
-	_open_button.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	open_button = _button(self, "", Rect2(0, 0, 200, 72), toggle)
+	open_button.anchor_left = 1.0
+	open_button.anchor_right = 1.0
+	open_button.offset_left = -224.0
+	open_button.offset_right = -24.0
+	open_button.offset_top = 240.0
+	open_button.offset_bottom = 312.0
+	open_button.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 
 func _process(_delta: float) -> void:
 	if book:
 		var points: int = book.hero.skill_points
-		_open_button.text = "%s (+%d)" % [tr("UI_SKILLS"), points] if points > 0 else tr("UI_SKILLS")
+		open_button.text = "%s (+%d)" % [tr("UI_SKILLS"), points] if points > 0 else tr("UI_SKILLS")
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("skills"):

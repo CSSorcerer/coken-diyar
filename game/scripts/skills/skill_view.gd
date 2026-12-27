@@ -40,16 +40,18 @@ func _glow(color: Color) -> StandardMaterial3D:
 	mat.albedo_color = color
 	return mat
 
+func use(slot: int) -> void:
+	var id: String = book.slots[slot]
+	if book.use(slot, player.position, Vector3(player.facing.x, 0, player.facing.y)) and book.skills[id]["davranis"] == "patlama":
+		_ring.position = player.position + Vector3(0, 0.3, 0)
+		_ring_left = 0.3
+
 func _process(delta: float) -> void:
 	if player == null:
 		return
-	var facing := Vector3(player.facing.x, 0, player.facing.y)
 	for slot in 2:
 		if Input.is_action_just_pressed("skill_%d" % (slot + 1)):
-			var id: String = book.slots[slot]
-			if book.use(slot, player.position, facing) and book.skills[id]["davranis"] == "patlama":
-				_ring.position = player.position + Vector3(0, 0.3, 0)
-				_ring_left = 0.3
+			use(slot)
 	book.tick(delta, player.position)
 	var n := mini(book.trail.size(), MAX_POINTS)
 	_trail.visible_instance_count = n

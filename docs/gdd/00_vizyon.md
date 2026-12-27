@@ -3,7 +3,7 @@
 
 **Tür:** Diablo 2 tarzı karanlık aksiyon RPG (2026-12-27'de roguelite'tan çevrildi). Yalnız tür ve oynanış mantığı örnek alınır; hiçbir oyunun adı, karakteri, görseli, müziği veya metni kullanılmaz.
 
-**Araçlar:** Oyun **Godot 4.7.2**, modeller **Blender** (Python betiğiyle, GLB). **Hedef:** Android telefon (yatay). Deneme: web sürümü, sonra APK.
+**Araçlar:** Oyun **Godot 4.7.2**, modeller **Blender** (Python betiğiyle, GLB). **Hedef:** **Steam (Windows)**, ardından Steam Deck. Tek seferlik satış, tek kişilik. Kullanıcının bilgisayarı olmadığı için deneme telefondaki web sürümünden yapılır; dokunmatik kontroller bunun içindir, ürün değildir.
 
 ## Dört direk
 1. **Kalıcı kahraman:** seviye, nitelik, yetenek ağacı ve eşyalar kayıtta kalır.
@@ -20,6 +20,7 @@
 | Görev | 3 | 20+ |
 | Zorluk | Normal | Normal, Kâbus, Cehennem |
 | Oynama süresi | 1-2 saat | 15+ saat |
+| Steam | ücretsiz demo sayfası | ücretli tam sürüm |
 
 **Demo başarı ölçütü:** oyuncu boss'u kestikten sonra "daha iyi eşya için devam edeyim" diyor.
 

@@ -18,12 +18,13 @@ var return_at := Vector3.INF ## Kapıyla gelindiyse dönülecek yer.
 var people: Array[Dictionary] = []
 var screen := TownScreen.new()
 var journal := QuestScreen.new()
-var _quest: Button
+var log_button: Button
+var quest_button: Button
 var near := "" ## Yakındaki: NPC kimliği ya da "gecit".
 var _floor := TileRoom.new()
 var _field_marker: Node3D
-var _talk: Button
-var _portal: Button
+var talk_button: Button
+var portal_button: Button
 var _message := ""
 var _message_left := 0.0
 
@@ -57,12 +58,12 @@ func setup(main_node: Node3D, denge: Dictionary) -> void:
 		item["tanimli"] = true
 		screen.stock.append(item)
 	var ui: Node = main.get_node("Ui")
-	_portal = _button(ui, Rect2(24, 24, 260, 72), use_portal)
-	_talk = _button(ui, Rect2(490, 24, 300, 84), interact)
-	_quest = _button(ui, Rect2(490, 120, 300, 72), func() -> void: journal.open(main.quests.offer_of(near)))
+	portal_button = _button(ui, Rect2(24, 24, 260, 72), use_portal)
+	talk_button = _button(ui, Rect2(490, 24, 300, 84), interact)
+	quest_button = _button(ui, Rect2(490, 120, 300, 72), func() -> void: journal.open(main.quests.offer_of(near)))
 	journal.main = main
 	ui.add_child(screen)
-	var log_button := _button(ui, Rect2(24, 108, 260, 72), func() -> void: journal.open(""))
+	log_button = _button(ui, Rect2(24, 108, 260, 72), func() -> void: journal.open(""))
 	log_button.text = tr("UI_QUESTS")
 	ui.add_child(journal)
 
@@ -115,7 +116,7 @@ func _field_nodes() -> Array:
 func _set_zone(town: bool) -> void:
 	inside = town
 	visible = town
-	process_floor(town)
+	_floor.process_mode = Node.PROCESS_MODE_INHERIT if town else Node.PROCESS_MODE_DISABLED
 	for node: Node in _field_nodes():
 		node.process_mode = Node.PROCESS_MODE_DISABLED if town else Node.PROCESS_MODE_INHERIT
 		node.visible = not town
@@ -130,9 +131,6 @@ func _set_zone(town: bool) -> void:
 	main.skill_view.book.trail.clear()
 	var v := FileAccess.get_file_as_string("res://version.txt").strip_edges()
 	main.get_node("Ui/Label").text = "%s\nv%s · #%06d" % [tr("UI_TOWN" if town else main.map_id + "_NAME"), v, main.map_seed]
-
-func process_floor(town: bool) -> void:
-	_floor.process_mode = Node.PROCESS_MODE_INHERIT if town else Node.PROCESS_MODE_DISABLED
 
 ## Kasabaya gir. `back`: sahaya dönünce çıkılacak yer.
 func enter(back := Vector3.INF) -> void:
@@ -152,7 +150,6 @@ func leave() -> void:
 func _has_waypoint() -> bool:
 	return not Db.get_data(main.map_id).has("gecitsiz")
 
-## Merdivenden sonraki bölgeye.
 func descend() -> void:
 	main.load_map(Db.get_data(main.map_id)["cikis"])
 	return_at = Vector3.INF
@@ -164,6 +161,7 @@ func descend() -> void:
 func _place(at: Vector3) -> void:
 	main.player.position = at
 	main.player.last_solid = at
+	main.mouse.stop()
 	main.camera.follow(main.player)
 
 func use_portal() -> void:
@@ -210,9 +208,13 @@ func _find_near() -> String:
 	if at.distance_to(TOWN_WAYPOINT if inside else main.start_at) <= 1.6 and (inside or _has_waypoint()):
 		return "gecit"
 	if inside:
+		var best := NEAR
+		var found := ""
 		for person in people:
-			if at.distance_to(person["konum"]) <= NEAR:
-				return person["veri"]["id"]
+			if at.distance_to(person["konum"]) <= best:
+				best = at.distance_to(person["konum"])
+				found = person["veri"]["id"]
+		return found
 	return ""
 
 func _waypoint_text() -> String:
@@ -222,27 +224,27 @@ func _process(delta: float) -> void:
 	if main == null:
 		return
 	near = _find_near()
-	_quest.visible = inside and main.quests.offer_of(near) != ""
-	_quest.text = tr("UI_QUEST")
+	quest_button.visible = inside and main.quests.offer_of(near) != ""
+	quest_button.text = tr("UI_QUEST")
 	for person in people:
 		var id: String = person["veri"]["id"]
 		var mark: String = main.quests.mark_of(id)
 		person["etiket"].text = (mark + " " if mark != "" else "") + tr(id + "_NAME")
 	_message_left -= delta
-	_talk.visible = near != "" or _message_left > 0.0
+	talk_button.visible = near != "" or _message_left > 0.0
 	if _message_left > 0.0:
-		_talk.text = _message
+		talk_button.text = _message
 	elif near == "gecit":
-		_talk.text = _waypoint_text() if inside else tr("UI_WAYPOINT_TOWN")
+		talk_button.text = _waypoint_text() if inside else tr("UI_WAYPOINT_TOWN")
 	elif near == "cikis":
-		_talk.text = "%s: %s" % [tr("UI_DESCEND"), tr(String(Db.get_data(main.map_id)["cikis"]) + "_NAME")]
+		talk_button.text = "%s: %s" % [tr("UI_DESCEND"), tr(String(Db.get_data(main.map_id)["cikis"]) + "_NAME")]
 	elif near != "":
-		_talk.text = tr(near + "_NAME")
+		talk_button.text = tr(near + "_NAME")
 	# Kasabada çıkış hep görünür; kapıyla gelindiyse aynı yere döner.
 	if inside:
-		_portal.text = _waypoint_text() if return_at == Vector3.INF else tr("UI_PORTAL_BACK")
+		portal_button.text = _waypoint_text() if return_at == Vector3.INF else tr("UI_PORTAL_BACK")
 	else:
-		_portal.text = "%s (%d)" % [tr("UI_PORTAL"), main.inventory.portals]
-	_portal.disabled = not inside and main.inventory.portals <= 0
+		portal_button.text = "%s (%d)" % [tr("UI_PORTAL"), main.inventory.portals]
+	portal_button.disabled = not inside and main.inventory.portals <= 0
 	if Input.is_action_just_pressed("interact") and near != "":
 		interact()

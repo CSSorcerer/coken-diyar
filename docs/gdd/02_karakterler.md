@@ -11,11 +11,13 @@ Her sınıf `data/characters/<kimlik>.json`. Sayılar orada.
 ## Nitelikler (seviye başına 5 puan)
 | Nitelik | Etki |
 |---|---|
-| Güç | savunma; ağır eşya kuşanma |
+| Güç | savunma; ağır eşya kuşanma (`gerekli_guc`) |
 | Çeviklik | hasar |
 | Canlılık | azami can |
 | Enerji | azami mana, mana dolumu |
 
 Ayrıca her seviyede 1 yetenek puanı. Demo seviye sınırı 15.
+
+**Kahraman ekranı** (`ui/hero_select.gd`): en çok 8 kahraman, ortak sandık. Yeni kahramana ad ve sınıf seçilir. Sınıfın verisi yoksa kartı kapalı durur ("not yet"); `id_registry.json`da durumu `active` olunca kendiliğinden açılır. Portre: `assets/textures/portre_<CHR>.jpg` varsa çıkar.
 
 **Kurye görünüşü:** kırmızı pelerin, sırtında koli, elinde fener asası (docs/referans/konsept.jpg). Animasyonlar: idle, run, attack, cast, hit, die.

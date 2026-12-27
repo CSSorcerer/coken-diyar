@@ -6,7 +6,7 @@ game/scenes · game/scripts/{core,player,enemies,weapons,map,ui} · data/<tür>/
 - Autoload: `Db` (hazır: `Db.get_data("ENM_001")`), sonra gerektikçe `Events` (sinyaller), `Save`, `Audio`, `Log`.
 - Betik 250 satırı geçerse böl. Tipli GDScript kullan. Sistemler birbirini doğrudan değil `Events` ile haberdar eder.
 - Yeni düşman/eşya/oda = yalnız veri + model; kod değişmemeli. Davranış türleri veri dosyasındaki alanla seçilir.
-- Stat adları: hasar, hiz, can, bekleme, toplama, alan, sans, yansitma. Yenisi eklenirse `tools/validate_ids.py`deki STAT da güncellenir.
+- Stat adları `tools/validate_ids.py: STAT` listesindedir. Yenisi eklenirse o liste, `UI_STAT_*` yazısı ve düz sayıysa `item_text.gd: FLAT` da güncellenir.
 
 ## Performans (hedef: en zayıf bilgisayarda bile akıcı)
 | Sınıf | Örnek aygıt | Hedef |
@@ -24,7 +24,7 @@ Kare bütçesi (Düşük kalite, en kalabalık an): çizim çağrısı ≤ 150 �
 - Yakınlık için uzaysal ızgara (hücre 2 m). Çarpışma = daire mesafesi.
 
 ## Kayıt (`user://save.json`)
-- `save_version`, `game_version`, kahramanlar (sınıf, seviye, tecrübe, nitelik, yetenek, envanter, kuşanılan, altın, görevler, geçitler), sandık, ayarlar.
+- Sürüm 2 (`core/roster.gd`): `save_version`, `game_version`, `secili`, `sonraki`, `sandik` (ortak), `kahramanlar` (no, ad, oynama süresi, sınıf, seviye, tecrübe, nitelik, yetenek, envanter, kuşanılan, altın, görevler, geçitler). Ayarlar ayrı dosyadadır. Sürüm 1 (tek kahraman) açılırken çevrilir, eski dosya `save_v1.json` olarak da durur.
 - Kasabaya girişte, seviye atlayınca ve çıkışta kaydedilir. Geçici dosyaya yaz → eskisini `save.bak` yap → adını değiştir. Bozuksa yedeği aç.
 - Format değişince `migrations.gd` + `tests/kayitlar/vN.json` testi.
 - Bilinmeyen kimlik: atla, logla. `deprecated`: `replaced_by`ye çevir.

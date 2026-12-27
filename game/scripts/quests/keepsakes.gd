@@ -17,7 +17,7 @@ var _place := ""
 
 func setup(main_node: Node3D) -> void:
 	main = main_node
-	add_to_group("gorev_isareti")
+	process_mode = Node.PROCESS_MODE_ALWAYS # Duraklayınca söz ekranların üstünde kalmasın.
 	caption.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	caption.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	caption.grow_vertical = Control.GROW_DIRECTION_BEGIN
@@ -38,6 +38,9 @@ func tell(text: String) -> void:
 	_told = 2.5 + text.length() * 0.055
 
 func _process(delta: float) -> void:
+	caption.visible = not get_tree().paused
+	if get_tree().paused:
+		return
 	_told -= delta
 	caption.modulate.a = clampf(_told, 0.0, 1.0)
 	if main == null:

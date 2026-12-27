@@ -28,6 +28,7 @@ func setup(defs: Dictionary, denge: Dictionary, tiles: Node, target: Node3D) -> 
 	swarm.hp_per_minute = denge["dusman_can_dakika"]
 	swarm.damage_per_minute = denge["dusman_hasar_dakika"]
 	swarm.ground = tiles
+	swarm.solids = tiles.solids
 	swarm.rng.randomize()
 	hurt_invuln = denge["dokunulmazlik_sn"]
 	room = tiles

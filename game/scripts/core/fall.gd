@@ -16,7 +16,6 @@ func _fallen() -> void:
 	main.inventory.gold -= lost
 	if lost > 0:
 		main.ground_loot.drop({"tur": "altin", "miktar": lost}, main.player.last_solid)
-	main.get_node("Emanetler").caption.modulate.a = 0.0
 	main.save_game()
 	main.get_node("Ui/Son").open()
 

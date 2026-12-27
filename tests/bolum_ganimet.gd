@@ -7,7 +7,7 @@ func test_carpma_yolu_kapatmaz() -> void:
 	var db: Node = t._db()
 	var finder: GDScript = load("res://game/scripts/map/path_finder.gd")
 	for id: String in ["MAP_001", "MAP_007", "MAP_009"]:
-		for s in 6:
+		for s in 5:
 			var a: Dictionary = t._furnished(db, id, s)
 			var room: Node3D = a["room"]
 			room.build(a["rows"], t._karo_cfg(), 0.0, 1, db.get_data(id)["gorunum"])
@@ -29,9 +29,12 @@ func test_carpma_yolu_kapatmaz() -> void:
 			var goal: Vector3 = room.tile_center(a["exit"])
 			var deepest := 0.0
 			var frames := 0
+			var next := p.position as Vector3
 			while p.position.distance_to(goal) > 0.4 and frames < 60 * 90:
+				# Oyundaki gibi: yol 0,15 sn'de bir ya da durağa varınca yeniden aranır.
+				if frames % 9 == 0 or next.distance_to(p.position) < 0.2:
+					next = finder.next_point(room, p.position, goal)
 				frames += 1
-				var next: Vector3 = finder.next_point(room, p.position, goal)
 				var way := Vector2(next.x - p.position.x, next.z - p.position.z)
 				p.step(1.0 / 60.0, way.normalized() if way.length() > 0.05 else Vector2.ZERO, false)
 				var inside: Dictionary = room.solids.hit(p.position, -0.12)

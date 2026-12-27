@@ -7,9 +7,9 @@ const TileGrid := preload("res://game/scripts/map/tile_grid.gd")
 const PATH := "res://data/carpisma.json"
 const CELL := 1.0 ## Arama ızgarası (m).
 const SUB := 5 ## Bir karo, kenar başına bu kadar noktayla sınanır.
-const LOOK := 3.5 ## Yürürken bu kadar ilerideki süsün yanından dolaşılır.
-const FINE := 0.35 ## Dolaşma ızgarası.
-const MARGIN := 2.4
+const LOOK := 3.0 ## Yürürken bu kadar ilerideki süsün yanından dolaşılır.
+const FINE := 0.4 ## Dolaşma ızgarası.
+const MARGIN := 1.8
 
 static var _table := {}
 
@@ -18,6 +18,8 @@ var dropped := 0 ## Yolu kapattığı için çarpmaz yapılan daire sayısı.
 var _room: Node3D
 var _near := {} ## Izgara hücresi -> oraya değebilen daireler.
 var _count := 0
+var _stop := Vector3.INF ## Son bulunan durak; ona hâlâ düz gidiliyorsa yeniden aranmaz.
+var _stop_goal := Vector3.INF
 
 static func table() -> Dictionary:
 	if _table.is_empty():
@@ -141,6 +143,8 @@ func around(from: Vector3, to: Vector3) -> Vector3:
 	var ahead := from + way.limit_length(LOOK)
 	if way.length() < 0.05 or free_line(from, ahead):
 		return to
+	if _stop_goal.distance_to(to) < 0.5 and from.distance_to(_stop) > 0.3 and free_line(from, _stop):
+		return _stop
 	# Yakın çevrede ince ızgara: yalnız önü kapalıyken kurulur.
 	var star := AStarGrid2D.new()
 	var low := Vector2i(floori((minf(from.x, ahead.x) - MARGIN) / FINE), floori((minf(from.z, ahead.z) - MARGIN) / FINE))
@@ -159,6 +163,8 @@ func around(from: Vector3, to: Vector3) -> Vector3:
 	for n in range(steps.size() - 1, 0, -1):
 		var at := Vector3(steps[n].x * FINE, 0, steps[n].y * FINE)
 		if n == 1 or free_line(from, at):
+			_stop = at
+			_stop_goal = to
 			return at
 	return to
 

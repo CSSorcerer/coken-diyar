@@ -223,3 +223,40 @@ func test_dalga_sinirda_durur() -> void:
 	for i in 60:
 		s.tick(1.0 / 60.0, Vector3(0, 0, 2), 0.0)
 	print("  150 düşman, kare başı %.2f ms" % ((Time.get_ticks_usec() - start) / 60000.0))
+
+func _arsenal(s: RefCounted) -> RefCounted:
+	var db := _db()
+	var a: RefCounted = load("res://game/scripts/weapons/arsenal.gd").new()
+	a.defs = {"WPN_001": db.get_data("WPN_001")}
+	a.swarm = s
+	a.give("WPN_001")
+	db.free()
+	return a
+
+func test_hasar_formulu() -> void:
+	var st: RefCounted = load("res://game/scripts/player/stats.gd").new()
+	st.add("hasar", 0.15)
+	st.add("hasar", 0.15)
+	check(is_equal_approx(st.value("hasar", 10.0), 13.0), "artışlar toplanıp bir kez çarpılmalı")
+	st.add("bekleme", -2.0)
+	check(is_equal_approx(st.value("bekleme", 1.0), 0.4), "bekleme en az %40")
+
+func test_silah_seviyesi() -> void:
+	var a := _arsenal(_swarm())
+	for i in 10:
+		a.give("WPN_001")
+	var w: Dictionary = a.weapon("WPN_001")
+	check(a.levels["WPN_001"] == 5 and w["hasar"] == 18 and w["adet"] == 3, "seviye 5: %s" % str(w))
+
+func test_asa_dusmani_oldurur() -> void:
+	var s := _swarm()
+	var a := _arsenal(s)
+	var deaths := [0]
+	s.removed.connect(func(_p: Vector3, _d: Dictionary, fell: bool) -> void: deaths[0] += int(not fell))
+	s.spawn("ENM_001", Vector3(-6, 0, 0), 0.0)
+	for i in 120:
+		a.tick(1.0 / 60.0, Vector3.ZERO)
+	check(deaths[0] == 1 and s.count() == 0, "düşman ölmedi")
+	s.spawn("ENM_001", Vector3(-20, 0, 0), 0.0)
+	a.tick(1.0, Vector3.ZERO)
+	check(a.shots.is_empty(), "menzil dışına ateş edildi")

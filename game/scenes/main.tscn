@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://game/scripts/core/main.gd" id="1"]
 [ext_resource type="Script" path="res://game/scripts/map/tile_room.gd" id="2"]
@@ -10,6 +10,8 @@
 [ext_resource type="Script" path="res://game/scripts/ui/end_screen.gd" id="7"]
 
 [ext_resource type="Script" path="res://game/scripts/enemies/swarm_view.gd" id="8"]
+
+[ext_resource type="Script" path="res://game/scripts/weapons/arsenal_view.gd" id="9"]
 
 [sub_resource type="StandardMaterial3D" id="govde_m"]
 albedo_color = Color(0.95, 0.66, 0.3, 1)
@@ -54,6 +56,9 @@ mesh = SubResource("burun")
 
 [node name="Dusmanlar" type="Node3D" parent="."]
 script = ExtResource("8")
+
+[node name="Silahlar" type="Node3D" parent="."]
+script = ExtResource("9")
 
 [node name="Kamera" type="Camera3D" parent="."]
 fov = 50.0

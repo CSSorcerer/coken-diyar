@@ -32,6 +32,8 @@ Oku: 01, 10
 Yap: Menülerde kolla gezinme, tuş simgeleri, tuş atama.
 Bitti: oyun yalnız kolla baştan sona oynanıyor.
 
+**ERTELENDİ (kullanıcı, 2026-12-27): T-S08 ve T-S09 en sona kaldı. Sıradaki işler TAM.md'de.**
+
 ## T-S08 Gerçek bilgisayarda deneme (KARAR NOKTASI)
 Kullanıcı Windows sürümünü bir bilgisayarda dener. Dur ve sor.
 

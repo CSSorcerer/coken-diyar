@@ -494,5 +494,105 @@
    "adet": 5
   },
   "kararti": 0.72
+ },
+ "maden": {
+  "takim": "MDL_080",
+  "yikim": {
+   "takim": "MDL_081",
+   "toz": "a4c0d8"
+  },
+  "duzen": "maden",
+  "gok": {
+   "alt": "040a18",
+   "ust": "0c2446",
+   "ay": 0.0,
+   "ay_yer": [
+    0.0,
+    0.3
+   ],
+   "ay_renk": "000000",
+   "isilti": "0c2c50",
+   "bulut": "123458",
+   "yildiz": 0.0,
+   "yakin": "081428",
+   "uzak": "173a62"
+  },
+  "sis": {
+   "renk": "0a1c38",
+   "yogun": 0.95,
+   "bas": 16.0,
+   "son": 44.0,
+   "katman": [
+    [
+     -5.0,
+     0.6,
+     0.02
+    ],
+    [
+     -2.0,
+     0.42,
+     0.03
+    ],
+    [
+     0.35,
+     0.2,
+     0.045
+    ]
+   ],
+   "ton": "6c9cc8"
+  },
+  "ortam": {
+   "renk": "506c94",
+   "guc": 0.46
+  },
+  "ay": {
+   "renk": "84aedc",
+   "guc": 0.5,
+   "aci": [
+    -58,
+    -155
+   ]
+  },
+  "fener": {
+   "renk": "ff9a48",
+   "guc": 5.2,
+   "menzil": 8.0,
+   "elde": 2.9
+  },
+  "kenar_renk": "a0d8ff",
+  "ucurum": "030a18",
+  "derin_renk": "123660",
+  "huzme": {
+   "sayi": 3,
+   "renk": "8cc4f4",
+   "guc": 0.1
+  },
+  "toz": [
+   [
+    58,
+    0.04,
+    "d8ecffb0",
+    0.16
+   ],
+   [
+    12,
+    0.035,
+    "8fe6ffd0",
+    0.1
+   ]
+  ],
+  "ot": {
+   "oran": 0.0,
+   "renk": [
+    "4a6a60",
+    "8a7a5c"
+   ]
+  },
+  "kule": {
+   "y": -18,
+   "z": -21,
+   "adet": 7
+  },
+  "kararti": 0.86
  }
 }

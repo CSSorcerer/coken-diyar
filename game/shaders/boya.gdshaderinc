@@ -11,9 +11,17 @@ const mat4 NOKTA = mat4(vec4(0.03, 0.53, 0.16, 0.66), vec4(0.78, 0.28, 0.91, 0.4
 #endif
 varying float world_y;
 varying vec3 world_n;
+#ifdef POZLU
+varying vec3 govde; // Pozdan önceki yer: yara gövdede sabit kalır.
+varying flat vec4 yara; // Geldiği yön (xy), derinlik, sıcaklık.
+#endif
 
 void vertex() {
 #ifdef POZLU
+	govde = VERTEX;
+	int kod = int(COLOR.a + 0.5);
+	float yon = (float((kod / 16) % 16) + 0.5) / 16.0 * 6.28318;
+	yara = vec4(sin(yon), cos(yon), float(kod / 256) / 7.0, float(kod % 16) / 15.0);
 	vec3 v = VERTEX;
 	vec3 n = NORMAL;
 	vec3 t = TANGENT;
@@ -49,9 +57,24 @@ void fragment() {
 	float back = clamp(world_n.y * 0.5 + 0.5 - world_n.z * 0.4, 0.0, 1.0);
 	ALBEDO = base * (1.0 - down);
 	ROUGHNESS = 1.0;
+#ifdef POZLU
+	const float heat = 0.0;
+#else
 	float heat = 1.0 - COLOR.a;
+#endif
 	float gap = smoothstep(0.0, -0.12, world_y) * smoothstep(-6.0, -0.3, world_y);
 	EMISSION = bolge_derin.rgb * down + bolge_kenar.rgb * fres * back * kenar * (1.0 - down);
 	EMISSION += COLOR.rgb / top * event * (0.25 + fres) + vec3(0.9) * step(0.95, event);
 	EMISSION += vec3(1.0, 0.36, 0.06) * heat * (gap * 2.4 + 0.10);
+#ifdef POZLU
+	if (yara.z > 0.0) { // Fenerin ışığı yarada kalır: vurulan yanda parlayan çatlaklar, darbeyle derinleşir, zamanla kora döner.
+		vec3 q = govde * 5.2;
+		float iz = abs(sin(q.x * 1.7 + 1.4 * sin(q.y * 1.9 + q.z)) + 0.8 * sin(q.y * 2.3 + 1.2 * sin(q.z * 2.1 + q.x)));
+		float yan = dot(normalize(govde.xz + 1e-4), yara.xy);
+		float acik = smoothstep(0.75 - yara.z * 1.6, 1.15 - yara.z * 1.5, yan);
+		float cizgi = smoothstep(0.10 + 0.16 * yara.z, 0.02, iz) * acik;
+		EMISSION += mix(vec3(0.42, 0.13, 0.02), vec3(2.6, 1.7, 0.7), yara.w * yara.w) * cizgi * (0.35 + 0.65 * yara.z);
+		ALBEDO *= 1.0 - 0.7 * smoothstep(0.32 + 0.2 * yara.z, 0.06, iz) * acik;
+	}
+#endif
 }

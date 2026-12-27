@@ -26,7 +26,6 @@ const MapBuilder := preload("res://game/scripts/map/map_builder.gd")
 @onready var touch: Control = $Ui/Dokunmatik
 @onready var swarm_view: Node3D = $Dusmanlar
 @onready var arsenal_view: Node3D = $Silahlar
-@onready var bursts: Node3D = $Patlamalar
 @onready var numbers: Control = $Ui/Sayilar
 
 var hero := Hero.new()

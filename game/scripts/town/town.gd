@@ -81,7 +81,7 @@ func _button(parent: Node, rect: Rect2, action: Callable) -> Button:
 	return b
 
 func _field_nodes() -> Array:
-	return [main.room, main.swarm_view, main.arsenal_view, main.ground_loot, main.skill_view, main.bursts, main.numbers, _field_marker, main.exit_marker, main.traps]
+	return [main.room, main.swarm_view, main.arsenal_view, main.ground_loot, main.skill_view, main.numbers, _field_marker, main.exit_marker, main.traps]
 
 func _set_zone(town: bool) -> void:
 	inside = town

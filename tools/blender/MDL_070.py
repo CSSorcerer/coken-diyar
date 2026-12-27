@@ -27,7 +27,7 @@ def shared(key, count, build):
 def mek(p, turn=0.0, s=1.0, rx=0.0, ry=0.0, iki=False):
     """Zarf: hafif bükük kâğıt. iki: arkası da görünür."""
     def yap(f):
-        bm = bmesh.new(); vs = [[bm.verts.new((x, y, .012 * (1 - abs(x) * 12) + (.01 if (x > 0) == (y > 0) else 0))) for x in (-.13, 0, .13)] for y in (-.085, .085)]
+        bm = bmesh.new(); vs = [[bm.verts.new((x, y, .012 * (1 - abs(x) * 12) + (.01 if (x > 0) == (y > 0) else 0) - .006 * f)) for x in (-.13, 0, .13)] for y in (-.085, .085)]
         for k in range(2): bm.faces.new((vs[0][k], vs[0][k + 1], vs[1][k + 1], vs[1][k]))
         if f: bmesh.ops.reverse_faces(bm, faces=bm.faces)
         return carve(kabuk(bm, KAGIT, 60), ZARF, (0, 0, 0), (.27, 0, 0), (0, .18, 0), (0, 0, -1 if f else 1))
@@ -157,12 +157,12 @@ def zeminler():
     k.koy(mek(d + V((-.05, .02, .03)), .3, 1), mek(d + V((.06, -.04, .05)), -.7, .9, .1)); k.cay(.44, .36, 3, .05, yay=.05); k.bitir((d, .85, MAVI, 1.1))
     k = Karo(4) # Yaprak altından çıkan düğmeler: bir ayak izinin içinde büyümüşler.
     k.tum = [(.42, .55, -.05, .012), (.62, .3, -.05, .012)]; k.cay(.42, .55, 4, .055, yay=.07); k.cay(.62, .3, 3, .045, yay=.05); k.kok((.05, .9, -.03), (.35, .8, .01), (.7, .86, .01), (.95, .74, -.05), r=.04); k.cakil(4); k.bitir((k(.42, .55), .55, MAVI, .8), (k(.62, .3), .4, MAVI, .6))
-    k = Karo(5) # Yolun oluklu taşları: posta arabası yıllarca buradan geçmiş.
+    k = Karo(7) # Yolun oluklu taşları: posta arabası yıllarca buradan geçmiş.
     k.tas((.05, .05), (.48, .07), (.46, .5), (.04, .47)); k.tas((.52, .06), (.95, .05), (.95, .4), (.5, .42), cell=BAND); k.tas((.05, .52), (.36, .54), (.38, .95), (.06, .94), z=.015, tilt=.03); k.tas((.52, .48), (.94, .46), (.93, .93), (.6, .95), (.42, .7)); k.cakil(4); k.cay(.4, .5, 2, .04, yay=.03); k.bitir()
     k = Karo(6) # Kökler bir kapı levhasını toprağın altına çekiyor.
     pl = carve(put(block((.42, .3, .03), PAS, .006, 0, .008), (0, 0, 0)), KAPI_NO, (0, 0, .015), (.42, 0, 0), (0, .3, 0), (0, 0, 1)); q = k.ust(.5, .5, .04); k.koy(put(pl, q, (.12, .1, .4)))
     k.kok((.02, .5, -.05), (.3, .4, .03), (.5, .52, .09), (.72, .46, .02), (.98, .56, -.06), r=.055, uc=.5); k.kok((.36, .02, -.05), (.44, .3, .03), (.4, .6, .06), (.5, .95, -.05), r=.045); k.kok((.8, .05, -.05), (.66, .35, .03), (.62, .62, .05), (.85, .92, -.05), r=.05); k.cakil(4); k.bitir()
-    k = Karo(7) # Koşan birinin düşürdüğü zarflar; üstlerine basılmış.
+    k = Karo(5) # Koşan birinin düşürdüğü zarflar; üstlerine basılmış.
     for u, v, t in ((.34, .4, .4), (.55, .52, -.5)): k.koy(mek(k.ust(u, v, .02), t, R(.85, 1.05), R(-.1, .1), R(-.1, .1)))
     k.cay(.6, .44, 2, .045, yay=.04); k.kok((.72, .02, -.04), (.8, .3, .01), (.93, .55, -.04), r=.035); k.cakil(5); k.bitir((k(.52, .5), .6, MAVI, .5))
     k = Karo(8) # Yarı batmış taşlar: biri dikilmiş, altından ağ ışığı sızar.
@@ -177,11 +177,11 @@ def zeminler():
     k.bitir((k(.5, .5), .75, MAVI, .75))
     k = Karo(11) # Çürüyen yaprak ve kemirilmiş kozalak; yanda yenmiş bir şapka.
     k.koy([kesek(k.ust(R(.15, .85), R(.15, .85), .0), R(.05, .09)) for _ in range(3)], put(kap(.13, .07, BENEKLI, 8, .1, isirik=1.0, halka=(.7,), alt=()), k.ust(.34, .4, .03), (.5, .1, 0))); k.kok((.98, .1, -.05), (.75, .25, .015), (.6, .12, .01), (.45, .02, -.05), r=.035); k.cakil(7); k.bitir()
-    k = Karo(12) # Lonca meydanının mühür taşı: kırığından ışık büyür.
+    k = Karo(14) # Lonca meydanının mühür taşı: kırığından ışık büyür.
     k.tas((.12, .12), (.88, .1), (.9, .46), (.5, .55), (.12, .44), cell=SEAL, chip=.1); k.tas((.12, .5), (.48, .6), (.46, .9), (.14, .88), z=.0, tilt=.07); k.tas((.55, .6), (.9, .52), (.88, .9), (.54, .9), z=.03, tilt=.05); k.cay(.5, .57, 4, .045, yay=.05); k.cakil(3); k.bitir((k(.5, .57), .65, MAVI, .9))
     k = Karo(13) # Yosun yastığı ve eğrelti sürgünü
     k.tum = [(.35, .4, .05, .04), (.7, .68, .04, .03)]; k.koy(egrelti(k.ust(.35, .4), 5, .3, .5), egrelti(k.ust(.72, .7), 4, .2, .5)); k.cakil(5); k.kok((.02, .85, -.05), (.3, .78, .01), (.5, .9, .01), (.6, .99, -.04), r=.035); k.bitir()
-    k = Karo(14) # Kökün yumruğu: üç parmağı bir koliyi tutmuş, bırakmıyor.
+    k = Karo(12) # Kökün yumruğu: üç parmağı bir koliyi tutmuş, bırakmıyor.
     q = k.ust(.5, .52); k.koy(parcel_box(q + V((0, 0, -.06)), .5, (.34, .26, .2), LABEL)); k.kok((.05, .2, -.05), (.3, .34, .05), (.44, .44, .17), (.52, .56, .18), (.58, .7, .02), r=.05); k.kok((.95, .3, -.05), (.72, .4, .06), (.58, .46, .17), (.44, .58, .15), (.4, .72, .0), r=.045); k.kok((.5, .98, -.05), (.52, .8, .06), (.5, .62, .17), (.54, .46, .15), r=.045); k.cakil(4); k.bitir((q, .6, MAVI, .7))
     k = Karo(15) # Yolun bittiği yer: tek taş, ok işareti ormanın içini gösterir.
     k.tas((.28, .3), (.74, .26), (.76, .66), (.3, .7), cell=OK, z=.02, chip=.15); k.cakil(9); k.su(.82, .84, .24, 1.1, .8, 10); k.kok((.02, .1, -.05), (.2, .24, .02), (.16, .55, .02), (.03, .8, -.05), r=.045); k.bitir()
@@ -192,7 +192,7 @@ def yuz(si): n, t = SIDES[si]; return lambda x, z, d=1.0: V((n[0] * d + t[0] * x
 SIDES = [((0, -1), (1, 0)), ((1, 0), (0, 1)), ((0, 1), (-1, 0)), ((-1, 0), (0, -1))]
 def govde(tepe, oyuk=None):
     """tepe(x, y): omuzdan yukarı yükseklik. Dibi karoyu doldurur, omzu içeri çekilir: yan yana gelen setler tümsek sırası gibi görünür."""
-    o = []; f = R(0, 60); N = 6; Z = (-.1, .22, .55, .84, 1.02); IC = (0, .02, .05, .12, .27)
+    o = []; f = R(0, 60); N = 5; Z = (-.1, .22, .55, .84, 1.02); IC = (0, .02, .05, .12, .27)
     def yan(si, x, i, zi):
         e = min(1, (1 - abs(x)) * 3); kose = max(0, abs(x) - .5) * 2; ic = IC[zi]; d = 1 - ic - e * .09 * (noise.noise(V((x * 1.7, Z[zi] * 2.2, f + si * 9))) + .5) - kose * ic * .35
         if oyuk and si == 0 and abs(x) < .6 and zi in (1, 2, 3): d = min(d, oyuk)
@@ -280,7 +280,7 @@ def devler():
     # 0: "Nöbetçi". Lonca gözcüsü sapına merdiven ve sahanlık çakmış; feneri hâlâ asılı, içi mavi: artık onu orman yakıyor.
     pts = [(V((0, 0, -.2)), 1.0), (V((.05, 0, .5)), .74), (V((.22, .05, 1.8)), .55), (V((.32, .1, 3.4)), .48), (V((.2, .2, 5.0)), .45), (V((0, .3, 6.5)), .55)]
     o = [tube(pts, SAP2, 14, .05)] + dip(.75, 7, 1.0, SAP2, .2)
-    o += [put(kap(3.3, 1.7, BENEKLI, 22, .05, sark=.55, halka=(.98, .88, .7, .48, .26, .1), ic=.17, derin=.42), (0, .25, 6.5), (-.42, .06, 0)), put(kap(1.05, .2, SOLUK, 14, .12, sark=.35, halka=(.9, .6), ic=.5), (.18, .2, 5.0), (-.1, .08, 0))]
+    o += [put(kap(3.3, 1.7, BENEKLI, 22, .05, sark=.55, halka=(.98, .84, .6, .32), ic=.17, derin=.42), (0, .25, 6.5), (-.42, .06, 0)), put(kap(1.05, .2, SOLUK, 14, .12, sark=.35, halka=(.9, .6), ic=.5), (.18, .2, 5.0), (-.1, .08, 0))]
     for z, a, r in ((1.2, -1.0, .55), (1.75, -1.9, .48), (2.3, -.9, .42), (2.0, .4, .5), (1.4, 2.6, .5)): o.append(rafli((.2 + math.cos(a) * .5, .05 + math.sin(a) * .5, z), a, r, PASLI, 0, 8))
     for k in range(9): z = .55 + k * .36; o.append(tahta((-.2 + z * .06, -.62 + min(z, 1.6) * .06, z), (.42 + z * .03, -.62 + min(z, 1.6) * .06, z + R(-.04, .04)), .07, .04) if k != 4 else tahta((.1, -.56, z - .1), (.5, -.56, z - .42), .07, .04)) # Beşinci basamak kopmuş
     o += [tahta((-.7 + k * .28, -1.15, 3.8), (-.7 + k * .28, .1, 3.86), .24, .05) for k in range(6) if k != 1] + [tahta((-.8, -1.1, 3.74), (.95, -1.1, 3.76), .09, .09), tahta((-.55, -1.0, 3.7), (.1, -.35, 2.9), .08, .08), tahta((.75, -1.0, 3.7), (.4, -.35, 2.9), .08, .08), tahta((-.72, -1.1, 3.8), (-.74, -1.12, 4.55), .06, .06), tahta((.9, -1.1, 3.8), (.92, -1.1, 4.5), .06, .06)]
@@ -293,10 +293,10 @@ def devler():
     for x, y, h, r, l, mat in ((-.1, .35, 7.2, 1.9, (-.5, .3), MAVIS), (1.35, -.1, 4.7, 1.35, (.7, -.2), MAVIS), (-1.4, -.35, 3.5, 1.05, (-.55, -.2), MAVIS)):
         a, t = V((x, y, -.2)), V((x + l[0], y + l[1], h)); m = a.lerp(t, .5) - V((l[0] * .5, l[1] * .5, 0)); q = [a, a.lerp(m, .4), m, m.lerp(t, .55), t]
         o.append(tube([(p, r * w) for p, w in zip(q, (.34, .22, .17, .15, .17))], SAP, 11, .03)); tops.append(t)
-        o.append(put(kap(r, r * 1.05, mat, 16, .05, sark=r * .32, halka=(.96, .82, .55, .22), ic=.16, derin=.5), t - V((0, 0, r * .3)), (-l[1] * .3 - .16, l[0] * .25, R(0, 6))))
+        o.append(put(kap(r, r * 1.05, mat, 14, .05, sark=r * .32, halka=(.96, .82, .55, .22), ic=.16, derin=.5), t - V((0, 0, r * .3)), (-l[1] * .3 - .16, l[0] * .25, R(0, 6))))
         for k in range(8): b = k * .785 + .1; c = t + V((math.cos(b) * r * .93, math.sin(b) * r * .93, -r * .55)); o.append(tube(iplik(c, c - V((0, 0, r * R(.35, .8))), 0, .016, 1), NUR, 3))
         o += [put(kap(r * .3, r * .06, SOLUK, 10, .12, sark=r * .1, halka=(.85, .5), ic=.6), m.lerp(t, .5))]
-    o += dip(.62, 5, .7, KOK, .16) + [put(x, (1.35, -.1, 0)) for x in dip(.35, 4, .5, KOK, .11, .4)] + [put(x, (-1.4, -.35, 0)) for x in dip(.28, 4, .5, KOK, .1, .2)]
+    o += dip(.62, 4, .7, KOK, .16) + [put(x, (1.35, -.1, 0)) for x in dip(.35, 4, .5, KOK, .11, .4)] + [put(x, (-1.4, -.35, 0)) for x in dip(.28, 4, .5, KOK, .1, .2)]
     w = iplik(tops[2] + V((.3, .1, -1.1)), tops[1] + V((-.45, .1, -2.0)), .4, .014, 7); o.append(tube(w, IP, 3))
     for k, (p, _) in enumerate(w[1:6]): o += move(mek((0, 0, 0), 0, 1.35, P2, 0, True), p - V((0, 0, .13)), (0, R(-.3, .3), R(-.5, .5)))
     o += mantar((.5, -1.0, 0), .55, .3, MAVIS, lean=(.1, -.1), kh=1.1) + mantar((.8, -.8, 0), .32, .2, MAVIS, kh=1.1) + mantar((-.5, -1.0, 0), .3, .17, MAVIS, kh=1.1)
@@ -313,7 +313,7 @@ def kume():
     ekle("mantar_1", o)
     o = [] # 2: pas renkli huniler; toplayıcı ikisini kesip almış, kökleri duruyor.
     for x, y, h, r in ((0, .04, .34, .23), (-.25, -.06, .24, .17), (.22, -.12, .2, .15), (.12, .24, .22, .14)):
-        l = (x * .25, y * .2 - .04); o += [tube([(V((x, y, -.03)), .05), (V((x + l[0] * .5, y + l[1] * .5, h * .5)), .045), (V((x + l[0], y + l[1], h * .9)), r * .5)], SAP, 6), put(kap(r, r * .55, PASLI, 11, .14, cukur=.35, halka=(.9, .6, .3), ic=.3), (x + l[0], y + l[1], h), (.22, l[0] * 2, 0))]
+        l = (x * .25, y * .2 - .04); o += [tube([(V((x, y, -.03)), .05), (V((x + l[0] * .5, y + l[1] * .5, h * .5)), .045), (V((x + l[0], y + l[1], h * .9)), r * .5)], SAP, 6), put(kap(r, r * .55, PASLI, 9, .14, cukur=.35, halka=(.9, .6, .3), ic=.3), (x + l[0], y + l[1], h), (.22, l[0] * 2, 0))]
     for x, y in ((-.08, -.27), (-.38, .14)): o += [put(lathe([(.055, -.02), (.045, .06), (.043, .065)], ET, 7, .003), (x, y, 0))]
     o += [kesek((0, 0, -.02), .22, (1.6, 1.4, .3))] + mek((.36, -.3, .02), -.4, .9); ekle("mantar_2", o, isik=[((0, 0, .32), .4, KEHRIBAR, .35)])
     o = [] # 3: mercan mantarı; uçları göz gibi yanar, dalları eski bir kurye borusunu sarmış.
@@ -341,10 +341,10 @@ yay()
 
 # ================= Spor kesesi: nefes alır gibi şişmiş; içindeki kehribar toz tehlikenin rengidir. Yanında maskesiyle kaçamamış bir kuş.
 def kese():
-    m = sapka(isikli(crypt("o_kese", "241418", "6a4a46", "b89a80", scale=1.6, edge=.5, bump=.6)), glow=KEHRIBAR, damar=.55, kenar=0, ic="33181a", ust_iz=.6); FINE[m.name] = 1.1
-    b = lathe([(.22, -.03), (.34, .1), (.5, .32), (.55, .55), (.47, .78), (.3, .93), (.15, 1.0), (.09, 1.05), (.05, .98)], m, 14, .04, 2.2); yer_ver(b, [(v.co.x * 1.5, v.co.y * 1.5 + v.co.z * .9, 1) for v in b.data.vertices]); o = [b]
-    o += [put(lathe([(.09, 0), (.075, .05), (.05, .06), (.03, .02)], PASLI_DUZ, 7, .006), (x, y, z), (.7, x * 2.2, 0)) for x, y, z in ((.24, -.3, .84), (-.3, -.22, .8), (.02, -.43, .68))] + [damla((.24, -.33, .88), .035, KOR), damla((-.3, -.25, .84), .035, KOR), damla((.02, -.48, .71), .035, KOR), damla((0, 0, 1.03), .05, KOR)]
-    o += [kok([(math.cos(a) * .1, math.sin(a) * .1, .9), (math.cos(a) * .46, math.sin(a) * .46, .8), (math.cos(a + .1) * .57, math.sin(a + .1) * .57, .5), (math.cos(a) * .5, math.sin(a) * .5, .16), (math.cos(a) * .75, math.sin(a) * .75, -.03)], .032, 4, .7) for a in (.4, 1.9, 3.3, 5.15)]
+    m = sapka(isikli(crypt("o_kese", "2a1a30", "82586c", "d6a898", scale=1.6, edge=.5, bump=.6)), glow=KEHRIBAR, damar=.55, kenar=0, ic="4a2438", ust_iz=.7); FINE[m.name] = 1.1
+    b = lathe([(.22, -.03), (.34, .1), (.5, .32), (.55, .55), (.47, .78), (.3, .93), (.15, 1.0), (.09, 1.05), (.05, .98)], m, 14, .04, 2.2); yer_ver(b, [(v.co.x * 1.5, v.co.y * 1.5 + v.co.z * .9, 1) for v in b.data.vertices]); put(b, scale=(.86, .86, 1.12)); o = [b]
+    o += [put(lathe([(.09, 0), (.075, .05), (.05, .06), (.03, .02)], PASLI_DUZ, 7, .006), (x, y, z), (.7, x * 2.2, 0)) for x, y, z in ((.22, -.24, .95), (-.26, -.18, .91), (.02, -.37, .78))] + [damla((.22, -.27, .99), .035, KOR), damla((-.26, -.21, .95), .035, KOR), damla((.02, -.42, .81), .035, KOR), damla((0, 0, 1.15), .05, KOR)]
+    o += [kok([(math.cos(a) * .1, math.sin(a) * .1, 1.02), (math.cos(a) * .4, math.sin(a) * .4, .9), (math.cos(a + .1) * .5, math.sin(a + .1) * .5, .56), (math.cos(a) * .44, math.sin(a) * .44, .18), (math.cos(a) * .75, math.sin(a) * .75, -.03)], .032, 4, .7) for a in (.4, 1.9, 3.3, 5.15)]
     o += [kesek((0, 0, 0), .36, (1.6, 1.4, .3))] + bone((.5, -.45, .03), .4, .2, .009) + bone((.6, -.38, .03), 1.4, .17, .008) + [put(orb(.045, KEMIK, 1, .003, scale=(1, 1.5, .9)), (.42, -.55, .05), (0, 0, .6))]
     ekle("spor_kesesi", o, isik=[((0, -.3, .2), .8, KEHRIBAR, .45)])
 PASLI_DUZ = isikli(crypt("o_agiz", "2a0e06", "6e3014", "b8703a", scale=2.0, edge=.6)); FINE[PASLI_DUZ.name] = .8
@@ -371,10 +371,10 @@ agac()
 def kemer():
     o = []; H = 3.6
     def yay_(faz, r, a0, a1, w, s=6, n=12): return tube([(V((-math.cos(a) * 2.5, math.sin(a * 4 + faz) * w + R(-.04, .04), math.sin(a) * H * (1 + .06 * math.sin(a * 3 + faz)) + .16 * math.cos(a * 4 + faz) * math.sin(a))), r * (1.25 - .5 * math.sin(a)) * R(.9, 1.1)) for a in [a0 + (a1 - a0) * k / n for k in range(n + 1)]], KOK, s, .02)
-    o += [yay_(0, .30, -.08, math.pi + .08, .16, 8, 13), yay_(2.1, .19, -.08, math.pi + .08, .28, 5, 12), yay_(4.2, .16, -.08, math.pi + .08, .3, 5, 12), yay_(3.2, .1, .3, 2.2, .36, 5, 10)]
+    o += [yay_(0, .30, -.08, math.pi + .08, .16, 7, 12), yay_(2.1, .19, -.08, math.pi + .08, .28, 5, 12), yay_(4.2, .16, -.08, math.pi + .08, .3, 5, 12), yay_(3.2, .1, .3, 2.2, .36, 5, 10)]
     for s in (-1, 1): o += [kok([V((s * 2.45, 0, .5)), V((s * 2.5 + math.cos(a) * .4, math.sin(a) * .4, .18)), V((s * 2.5 + math.cos(a) * .75, math.sin(a) * .7, -.04))], .14, 5, .3, None, (0,)) for a in (.4, 1.8, 3.4, 4.7, 5.6)] + [put(block((.5, .6, .5), TAS, .04, 0, .04), (s * 2.5, .12, .2), (0, 0, s * .2)), put(block((.42, .5, .4), TAS, .04, 0, .04), (s * 2.46, .1, .62), (.05, .08 * s, .4))]
     for a, r in ((.5, .3), (.75, .26), (1.05, .2), (2.3, .3), (2.6, .26), (1.9, .2)): o.append(rafli((-math.cos(a) * 2.5, -.2, math.sin(a) * H * .97), -P2, r, PASLI))
-    o += [carve(put(block((1.15, .07, .55), TAHTA, .012, 1, .02), (0, 0, 0)), PARCEL, (0, -.04, 0), (.6, 0, 0), (0, 0, .55), (0, -1, 0))]; put(o[-1], (.12, -.24, 2.72), (.08, .14, .05)); o += chain([(-.35, -.2, 3.4), (-.36, -.24, 2.95)], PAS, .13, .014) + [tube(iplik((.62, -.2, 3.25), (.6, -.24, 2.88), 0, .016, 2), IP, 4)]
+    o += [carve(put(block((1.15, .07, .55), TAHTA, .008, 0, .02), (0, 0, 0)), PARCEL, (0, -.04, 0), (.6, 0, 0), (0, 0, .55), (0, -1, 0))]; put(o[-1], (.12, -.24, 2.72), (.08, .14, .05)); o += chain([(-.35, -.2, 3.4), (-.36, -.24, 2.95)], PAS, .2, .016) + [tube(iplik((.62, -.2, 3.25), (.6, -.24, 2.88), 0, .016, 2), IP, 4)]
     for a, l, m in ((.7, .8, 1), (.95, 1.25, 0), (1.3, .6, 0), (2.0, .95, 1), (2.25, 1.3, 0), (2.5, .5, 0), (1.75, .5, 0)): # Sarkan iplikler; ikisinde asılı zarf
         p = V((-math.cos(a) * 2.4, -.1, math.sin(a) * H * .93)); o.append(tube(iplik(p, p - V((0, 0, l)), 0, .01, 2), IP if m else NUR, 3)); o += move(mek((0, 0, 0), 0, 1.1, P2, 0, True), p - V((0, 0, l + .08)), (0, .2, R(-.4, .4))) if m else [damla(p - V((0, 0, l)), .035)]
     o += mantar((-2.0, -.55, 0), .3, .18, MAVIS, lean=(.06, -.06)) + mantar((-1.8, -.4, 0), .18, .11, MAVIS) + mantar((2.95, -.5, 0), .24, .16, MOR, lean=(.05, -.05)) + mantar((-.9, 0, 3.55), .22, .2, MOR, lean=(-.05, 0)) + mantar((-.6, 0, 3.7), .14, .12, MOR)
@@ -458,7 +458,7 @@ def ev():
         for f in fs:
             if len(f.verts) == 4 and f.normal.dot(V((0, s, .6))) < 0: f.normal_flip()
         q = kabuk(bm, KIREMIT, 20); q.data.attributes["kayma"].data.foreach_set("vector", [c for k in kay for c in k]); return q
-    o += [cati(-1, 8, 11, ((-.62, .3, 2, 6), (1.0, 1.36, 3, 5), (-1.6, -1.35, 5, 7))), cati(1, 3, 6)]
+    o += [cati(-1, 7, 10, ((-.62, .3, 2, 5), (1.0, 1.36, 3, 5), (-1.6, -1.3, 4, 6))), cati(1, 3, 6)]
     for s, t0, t1 in ((-1, 0, 1.02), (1, 0, 1.02)): a, b, c, d = slope(s, -W, t0), slope(s, W, t0), slope(s, W, t1), slope(s, -W, t1); o.append(quad(a, b, c, d, KARA, (0, s, .8)))
     for x in (-W, W): # Kalkan duvarı ve kirişler
         bm = bmesh.new(); f = bm.faces.new([bm.verts.new(p) for p in ((x * .96, -D * .95, -.1), (x * .96, D * .95, -.1), (x * .96, D * .95, ze + .05), (x * .96, 0, zr - .05), (x * .96, -D * .95, ze + .05))]); f.normal_update()
@@ -513,7 +513,7 @@ araba()
 
 # ================= Kurye: oturup bir şarkı kadar dinlenmek istedi. Çantası kucağında, açılmamış; mantar en çok onu sevmiş.
 def kurye():
-    o = [kesek((0, .32, .15), .42, (1.2, .9, 1.0)), kok([(-.7, .45, -.03), (-.45, .5, .16), (0, .62, .3), (.5, .52, .14), (.95, .3, -.04)], .1, 6, .4)]
+    o = [kesek((0, .32, .15), .42, (1.2, .9, 1.0)), kok([(-.75, .7, -.05), (-.4, .72, .12), (0, .78, .2), (.45, .7, .1), (.9, .5, -.05)], .1, 6, .4)]
     o += move(ribs((0, 0, 0), 0, 5, 1.1), (0, .16, .2), (-1.25 + math.pi, 0, math.pi)) if False else []
     o += [tube([(V((0, .02, .1)), .035), (V((0, .1, .32)), .03), (V((0, .13, .55)), .028), (V((.02, .08, .72)), .025)], KEMIK, 5)]
     for k in range(5):
@@ -540,14 +540,14 @@ def kamp():
     o = []; c = V((-.35, 0, 0)); tepe = c + V((0, 0, 1.45))
     for a in (.5, 2.6, 4.7): b = c + V((math.cos(a) * .55, math.sin(a) * .55, -.03)); o.append(tube([(b, .03), (tepe + (tepe - b).normalized() * .16, .024)], TAHTA, 5))
     o += [tube([(tepe + V((-.05, 0, -.03)), .02), (tepe + V((.06, .02, .0)), .022)], IP, 5), *chain([tepe - V((0, 0, .05)), c + V((0, 0, .78))], PAS, .19, .012), put(lathe([(.1, 0), (.21, .06), (.25, .18), (.22, .3), (.25, .33), (.22, .34), (.2, .28)], DEMIR, 12, .004), c + V((0, 0, .36))), tube([(c + V((math.cos(a) * .22, 0, .68 + math.sin(a) * .14)), .01) for a in (0, .8, 1.57, 2.3, 3.14)], DEMIR, 4), put(leke_(.205, CORBA, 11, 1, 1, .0, .02), c + V((0, 0, .66))), *basi_dizi([(c + V((.06, .05, .665)), .05), (c + V((-.08, -.04, .665)), .045)], SOLUK), tahta(c + V((.05, -.08, .62)), c + V((.27, -.26, .86)), .025, .02)]
-    o += [cakil(c + V((math.cos(a) * .33, math.sin(a) * .33, .03)), R(.07, .1)) for a in [k * .79 for k in range(8)]] + [tube([(c + V((math.cos(a) * .3, math.sin(a) * .3, .03)), .035), (c + V((math.cos(a + .2) * .03, math.sin(a + .2) * .03, .1)), .03)], KABUK, 5) for a in (.2, 1.5, 2.9, 4.1, 5.3)] + [damla(c + V((R(-.12, .12), R(-.12, .12), .06)), R(.035, .06), KOR) for _ in range(7)]
+    o += [cakil(c + V((math.cos(a) * .33, math.sin(a) * .33, .03)), R(.07, .1)) for a in [k * .79 for k in range(8)]] + [tube([(c + V((math.cos(a) * .3, math.sin(a) * .3, .03)), .035), (c + V((math.cos(a + .2) * .03, math.sin(a + .2) * .03, .1)), .03)], KABUK, 5) for a in (.2, 1.5, 2.9, 4.1, 5.3)] + [damla(c + V((R(-.12, .12), R(-.12, .12), .06)), R(.035, .06), KOR) for _ in range(5)]
     # Kurutma sırığı: şapkalar boy sırasında, biri eksik.
     for x, y in ((.45, .48), (1.35, .4)): o += [tube([(V((x, y, -.05)), .035), (V((x + R(-.03, .03), y, 1.12)), .028)], TAHTA, 5), tube([(V((x, y, 1.05)), .022), (V((x + .02, y - .08, 1.22)), .015)], TAHTA, 4), tube([(V((x, y, 1.05)), .022), (V((x + .02, y + .08, 1.22)), .015)], TAHTA, 4)]
     o.append(tube([(V((.35, .48, 1.14)), .022), (V((1.46, .4, 1.13)), .02)], TAHTA, 5)); s2 = iplik((.45, .46, .78), (1.35, .38, .76), .06, .009, 4); o.append(tube(s2, IP, 3))
     for k in range(6):
         if k == 3: continue
         x = .54 + k * .15; r = .05 + k * .01; o += [tube([(V((x, .465 - k * .013, 1.13)), .005), (V((x, .465 - k * .013, .99)), .005)], IP, 3), basi((x, .465 - k * .013, .93), r, PASLI if k % 2 else MOR, .8, (R(-.5, .1), R(-.3, .3)))]
-    for k in range(5): p = s2[0][0].lerp(s2[-1][0], (k + .5) / 5); o.append(basi(p - V((0, 0, .1)), .055, SOLUK if k % 2 else PASLI, .8, (-.5, R(-.3, .3))))
+    for k in range(4): p = s2[0][0].lerp(s2[-1][0], (k + .5) / 4); o.append(basi(p - V((0, 0, .1)), .055, SOLUK if k % 2 else PASLI, .8, (-.5, R(-.3, .3))))
     # Yatak rulosu, sepet, bıçaklı kütük, mektup
     o += [put(lathe([(.02, -.36), (.13, -.35), (.14, 0), (.13, .35), (.02, .36)], BEZ, 10, .008), (.95, -.42, .13), (P2, 0, 1.2)), *[put(lathe([(.143, 0), (.148, .02), (.143, .04)], DERI, 10, 0), (.95 + math.sin(1.2) * d, -.42 - math.cos(1.2) * d, .13), (P2, 0, 1.2)) for d in (-.2, .17)], put(lathe([(.14, 0), (.19, .1), (.21, .2), (.2, .21), (.16, .1)], DERI, 10, .006), (.25, -.55, 0)), tube([(V((.25 + math.cos(a) * .2, -.55, .19 + math.sin(a) * .18)), .012) for a in (0, .8, 1.57, 2.3, 3.14)], DERI, 4)] + basi_dizi([((.2, -.58, .19), .08), ((.31, -.5, .2), .075), ((.29, -.62, .2), .06), ((.18, -.47, .19), .06)], MOR)
     o += [lathe_at([(.17, -.03), (.16, .2), (.15, .22)], KABUK, (-1.0, -.35, 0)), put(leke_(.15, HALKA, 10, 1, 1, 0, .03), (-1.0, -.35, .222)), put(block((.16, .025, .006), DEMIR, 0, 0, 0), (-.96, -.34, .3), (0, 1.1, .4)), put(block((.1, .03, .025), TAHTA, 0, 0, .005), (-.91, -.32, .4), (0, 1.1, .4))] + mek((-1.03, -.4, .235), .5, .8) + [put(lathe([(.045, 0), (.05, .07), (.045, .075), (.04, .02)], CLAY_, 8, .002), (-.72, -.5, 0))]
@@ -562,11 +562,11 @@ def cember():
     o = [put(leke_(.72, YER_NUR, 14, 1, .95, .012, .25), (0, 0, 0))]
     for k in range(7):
         a = math.tau * k / 7 + .22; h = (1.15, .85, 1.0, .7, 1.2, .9, 1.05)[k]; p = V((math.cos(a) * 1.3, math.sin(a) * 1.25, 0)); t = a + P2 # yüzü içe bakar ama kamera için -Y yüzü de oymalı
-        if k == 5: b = put(put(block((.4, .26, 1.0), TAS, .035, 1, .05, taper=.15), rot=(P2 - .1, 0, .5)), p + V((0, .1, .12)))
-        else: b = put(put(block((.42, .24, h), TAS, .035, 1, .05, taper=.2), (0, 0, h / 2 - .06), (R(-.06, .06), R(-.08, .08), R(-.35, .35) if p.y > -.4 else R(-.4, .4))), p); carve(b, (KAPI_NO, TALLY, KAPI_NO, BAND, KAPI_NO, 0, 1)[k] if k != 6 else KAPI_NO, p + V((0, -.12, h * .55)), (.32, 0, 0), (0, 0, .3), (0, -1, 0)) if k != 6 else None
+        if k == 5: b = put(put(block((.4, .26, 1.0), TAS, .035, 0, .05, taper=.15), rot=(P2 - .1, 0, .5)), p + V((0, .1, .12)))
+        else: b = put(put(block((.42, .24, h), TAS, .035, k % 2, .05, taper=.2), (0, 0, h / 2 - .06), (R(-.06, .06), R(-.08, .08), R(-.35, .35) if p.y > -.4 else R(-.4, .4))), p); carve(b, (KAPI_NO, TALLY, KAPI_NO, BAND, KAPI_NO, 0, 1)[k] if k != 6 else KAPI_NO, p + V((0, -.12, h * .55)), (.32, 0, 0), (0, 0, .3), (0, -1, 0)) if k != 6 else None
         o.append(b); q = p * .8; o += mantar((q.x, q.y, 0), R(.1, .2), R(.06, .1), MAVIS, lean=(-q.x * .05, -q.y * .05))
         if k in (0, 2, 4): o.append(rafli(p + V((.02, -.12, h * .3)), -P2, .11, PASLI))
-    for k in range(9): a = math.tau * k / 9; q = V((math.cos(a) * .78, math.sin(a) * .74, 0)); o += mantar(q, R(.06, .13), R(.04, .07), MAVIS, ks=3, sides=6)
+    for k in range(7): a = math.tau * k / 7; q = V((math.cos(a) * .78, math.sin(a) * .74, 0)); o += mantar(q, R(.06, .13), R(.04, .07), MAVIS, ks=3, sides=6)
     o += mek((.05, 0, .03), .3, 1) + mek((-.08, .06, .025), -.5, 1); ekle("tas_cember", o, isik=[((0, 0, .1), 1.5, MAVI, 1.0)])
 YER_NUR = sapka(isikli(crypt("o_ag", "0a0c18", "16203a", "2c4468", scale=2.0, edge=.1, bump=.5, moss=.1, moss_color="2f6b56")), damar=1.0, kenar=0, ust_iz=.2); FINE[YER_NUR.name] = .9
 cember()
@@ -605,6 +605,7 @@ if "--olc" in sys.argv:
 # ================= Pişirme (yöntem MDL_030'da)
 for n, o in parts.items(): o.name = o.data.name = n
 exec(compile("# ================= Hiç" + _src.split("# ================= Hiç")[1].split("bake_weighted(list(")[0], "MDL_030.py", "exec"))
+_n = sum(len(o.data.polygons) for o in [*parts.values(), *lights.values()]); print("kulesiz üçgen:", _n); assert _n < 41800 # Kuleler 3100 kadar; bütçeyi uzun pişirmeden önce denetle
 bake_weighted(list(parts.values()), "orman", (1024 if "--taslak" in sys.argv else 2048), 2 if FAST else 8)
 for name, l in lights.items(): parts[name] = join([parts[name], l], name)
 
@@ -626,16 +627,16 @@ def isik_uv(name, renk): # Atlastan en doygun noktayı bul
     a = np.array(img.pixels[:]).reshape(img.size[1], img.size[0], 4); s = np.minimum(a[..., 1], a[..., 2]) - a[..., 0] if renk == "mavi" else a[..., 0] - a[..., 2] * 1.6
     k = 12; t = s[: s.shape[0] // k * k, : s.shape[1] // k * k].reshape(s.shape[0] // k, k, s.shape[1] // k, k).min((1, 3)); y, x = np.unravel_index(t.argmax(), t.shape); return V(((x + .5) * k / img.size[0], (y + .5) * k / img.size[1]))
 ISIK_NUR, ISIK_KOR = isik_uv("nur", "mavi"), isik_uv("kor", "kor")
-def titan(x, y, h, r, l, sides=12, kh=.5, sark=.25, isik=7):
-    sides = max(9, sides - 3)
-    a, t = V((x, y, 0)), V((x + l, y, h)); m = a.lerp(t, .5) - V((l * .4, 0, 0)); o = [tube([(a, r * .3), (a.lerp(m, .5), r * .19), (m, r * .15), (m.lerp(t, .6), r * .13), (t, r * .17)], TAS, 6, .15), put(kap(r, r * kh, TAS, sides, .06, sark=r * sark, halka=(.95, .75, .45, .18), ic=.2), t - V((0, 0, r * .12)), (-.12, l * .03, 0)), put(kap(r * .34, r * .05, TAS, 9, .1, sark=r * .1, halka=(.8, .4), ic=.6), m.lerp(t, .55))]
+def titan(x, y, h, r, l, sides=12, kh=.5, sark=.25, isik=5):
+    sides = max(8, sides - 4)
+    a, t = V((x, y, 0)), V((x + l, y, h)); m = a.lerp(t, .5) - V((l * .4, 0, 0)); o = [tube([(a, r * .3), (a.lerp(m, .5), r * .19), (m, r * .15), (m.lerp(t, .6), r * .13), (t, r * .17)], TAS, 5, .15), put(kap(r, r * kh, TAS, sides, .06, sark=r * sark, halka=(.95, .75, .45, .18), ic=.2), t - V((0, 0, r * .12)), (-.12, l * .03, 0)), put(kap(r * .34, r * .05, TAS, 9, .1, sark=r * .1, halka=(.8, .4), ic=.6), m.lerp(t, .55))]
     for k in range(isik): b = -math.pi * (k + .5) / isik; q = t + V((math.cos(b) * r * .97, math.sin(b) * r * .97, -r * (sark + .1))); o.append(tube([(q + V((0, 0, .1)), .08), (q - V((0, 0, r * R(.1, .38))), .03)], NUR, 3))
     return o
 def yama(p, r, ax=0.0): return put(leke_(r, NUR, 6, 1, .8, 0, .3), p, (P2, 0, ax))
-uzak("kule_0", titan(0, 0, 17, 6.5, 1.2, 16, .5, .22, 13), titan(5.5, 1, 9.5, 3.2, 1.0, 11, isik=5), titan(-4.8, -1, 7, 2.4, -.8, 10, isik=4), [yama((x, -5.4 + abs(x) * .3, z), q) for x, z, q in ((-3.6, 18.1, .16), (-2.7, 18.9, .24), (-1.2, 18.0, .14), (.2, 19.2, .2), (1.5, 18.3, .28), (2.6, 19.0, .13), (3.9, 18.0, .2))])
-uzak("kule_1", titan(0, 0, 21, 4.0, -1.5, 14, 1.0, .35, 11), titan(-3.8, .5, 14.5, 2.8, -1.0, 11, 1.0, .35), titan(3.2, -.5, 11, 2.3, 1.2, 10, 1.0, .35))
+uzak("kule_0", titan(0, 0, 17, 6.5, 1.2, 16, .5, .22, 10), titan(5.5, 1, 9.5, 3.2, 1.0, 11, isik=5), titan(-4.8, -1, 7, 2.4, -.8, 10, isik=4), [yama((x, -5.4 + abs(x) * .3, z), q) for x, z, q in ((-3.6, 18.1, .16), (-2.7, 18.9, .24), (-1.2, 18.0, .14), (.2, 19.2, .2), (1.5, 18.3, .28), (2.6, 19.0, .13), (3.9, 18.0, .2))])
+uzak("kule_1", titan(0, 0, 21, 4.0, -1.5, 14, 1.0, .35, 8), titan(-3.8, .5, 14.5, 2.8, -1.0, 11, 1.0, .35), titan(3.2, -.5, 11, 2.3, 1.2, 10, 1.0, .35))
 def can(): # Postanenin çan kulesi: eğilmiş, çanı düşmemiş; içinde kehribar bir ışık, demek biri kulede.
-    o = [put(block((3.0, 3.0, 11), TAS, .12, 1, .1, taper=.12), (0, 0, 5.5)), put(block((3.3, 3.3, .5), TAS, .05, 0, .08), (0, 0, 11.2))] + [put(block((.5, .5, 2.6), TAS, .04, 0, .05), (x * 1.2, y * 1.2, 12.6)) for x in (-1, 1) for y in (-1, 1)] + [put(block((3.2, 3.2, .4), TAS, .05, 0, .08), (0, 0, 14.0)), put(lathe([(2.4, 0), (1.5, 1.4), (.6, 3.6), (.05, 5.6)], KIREMIT, 4, .08), (0, 0, 14.1), (0, 0, math.pi / 4)), put(lathe([(.8, 0), (.55, .4), (.42, 1.0), (.1, 1.3)], PAS, 7, 0), (.1, 0, 12.1), (0, .25, 0)), put(orb(.3, KOR, 1, 0), (-.5, -.7, 11.8))]
+    o = [put(block((3.0, 3.0, 11), TAS, .12, 1, 0, taper=.12), (0, 0, 5.5)), put(block((3.3, 3.3, .5), TAS, .05, 0, 0), (0, 0, 11.2))] + [put(block((.5, .5, 2.6), TAS, .04, 0, 0), (x * 1.2, y * 1.2, 12.6)) for x in (-1, 1) for y in (-1, 1)] + [put(block((3.2, 3.2, .4), TAS, .05, 0, 0), (0, 0, 14.0)), put(lathe([(2.4, 0), (1.5, 1.4), (.6, 3.6), (.05, 5.6)], KIREMIT, 4, .08), (0, 0, 14.1), (0, 0, math.pi / 4)), put(lathe([(.8, 0), (.55, .4), (.42, 1.0), (.1, 1.3)], PAS, 7, 0), (.1, 0, 12.1), (0, .25, 0)), put(orb(.3, KOR, 1, 0), (-.5, -.7, 11.8))]
     o += [put(block((.5, .1, 1.1), KOR, 0, 0, 0), (.1, -1.42, 7.4))]; [put(x, rot=(0, .13, 0)) for x in o]
     return o + titan(-2.2, -1, 8.5, 2.6, -1.4, 11) + titan(3.0, -1.2, 5.6, 1.9, .9, 10) + [put(kap(1.5, .7, TAS, 10, .08, sark=.3, halka=(.9, .5)), (3.2, -.6, 13.2), (.1, .3, 0)), put(kap(1.1, .5, TAS, 9, .08, sark=.2, halka=(.9, .5)), (.4, -1.3, 10.2), (.4, 0, 0)), yama((3.2, -2.1, 13.1), .35), yama((.4, -2.5, 9.9), .3)]
 uzak("kule_2", can())

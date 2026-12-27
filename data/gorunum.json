@@ -497,6 +497,10 @@
  },
  "orman": {
   "takim": "MDL_070",
+  "yikim": {
+   "takim": "MDL_071",
+   "toz": "7a74a8"
+  },
   "duzen": "orman",
   "gok": {
    "alt": "120e2c",

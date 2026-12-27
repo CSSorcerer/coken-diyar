@@ -77,6 +77,12 @@ static func write(data: Dictionary, path := PATH) -> bool:
 		DirAccess.rename_absolute(path, path + ".bak")
 	return DirAccess.rename_absolute(temp, path) == OK
 
+## Kahramanı siler (yeni kahraman).
+static func erase(path := PATH) -> void:
+	for suffix: String in ["", ".bak", ".tmp"]:
+		if FileAccess.file_exists(path + suffix):
+			DirAccess.remove_absolute(path + suffix)
+
 ## Geçerli kayıt yoksa {}.
 static func read(path := PATH) -> Dictionary:
 	var data := read_file(path)

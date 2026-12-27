@@ -5,3 +5,4 @@
 | MDL_001 | Blender 5.3 betiği (Claude yazdı) | 2026-12-27 | proje sahibinin |
 | MDL_002..004, MDL_012..019 | Blender 5.3 betiği (Claude yazdı) | 2026-12-27 | proje sahibinin |
 | MDL_005, MDL_020 | Blender 5.3 betiği (Claude yazdı) | 2026-12-27 | proje sahibinin |
+| MUS_001..003 | tools/ses/muzik.py: özgün beste, kodla sentez (Claude yazdı) | 2026-12-27 | proje sahibinin |

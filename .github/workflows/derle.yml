@@ -33,6 +33,7 @@ jobs:
           retention-days: 14
       # Telefondan tek dokunuşla insin diye web sayfasının yanına da konur.
       - run: cp build/android/CokenDiyar.apk build/web/CokenDiyar.apk
+      - run: (cd build/windows && zip -qr ../web/CokenDiyar-Windows.zip .)
       - uses: actions/upload-artifact@v4
         with:
           name: CokenDiyar-Windows

@@ -50,18 +50,20 @@ var shots: Array[Dictionary] = [] ## Canavar mermileri.
 var slams: Array[Dictionary] = [] ## Boss darbeleri: uyarı süresi dolunca iner.
 var boss_moves := 0
 var power := 1.0 ## Bölge gücü: can, hasar, tecrübe çarpanı.
+var tough := 1.0 ## Bölgenin ek can çarpanı (`dayanim`): eşya güçlendikçe vuruş sayısı aynı kalsın.
 
 var _cells := {}
 
 func count() -> int: return pos.size()
+
+func full_hp(id: String, rank: int) -> float: return float(defs[id]["can"]) * float(RANKS[rank]["can"]) * power * tough
 
 func spawn(id: String, at: Vector3, minutes: float, pack_id := -1, rank := 0) -> bool:
 	if count() >= limit:
 		return false
 	pos.append(at)
 	kind.append(id)
-	var strength: float = RANKS[rank]["can"]
-	hp.append(float(defs[id]["can"]) * strength * power * (1.0 + hp_per_minute * minutes))
+	hp.append(full_hp(id, rank) * (1.0 + hp_per_minute * minutes))
 	home.append(at)
 	pack.append(pack_id)
 	awake.append(1 if pack_id < 0 else 0)
@@ -183,7 +185,6 @@ func nearest(from: Vector3, range_m: float, n: int) -> Array[Vector3]:
 		return a.distance_squared_to(from) < b.distance_squared_to(from))
 	return found.slice(0, n)
 
-## Yatayda `radius` içindeki ilk düşman; yoksa -1.
 func first_within(at: Vector3, radius: float) -> int:
 	for i in count():
 		if falling[i] <= 0.0 and Vector2(pos[i].x - at.x, pos[i].z - at.z).length() <= radius + girth(i):
@@ -202,7 +203,6 @@ func hit(i: int, amount: float) -> void:
 	if hp[i] <= 0.0:
 		_remove(i, false)
 
-## Yarıçap içindeki her canavara vurur.
 func damage_area(at: Vector3, radius: float, amount: float) -> void:
 	var points: Array[Vector3] = [at]
 	damage_points(points, radius, amount)

@@ -119,7 +119,7 @@ func _draw_target() -> void:
 	var swarm: RefCounted = main.swarm_view.swarm
 	if not main.mouse.active or i < 0 or i >= swarm.count() or swarm.boss_index() >= 0:
 		return
-	var full: float = float(swarm.defs[swarm.kind[i]]["can"]) * float(swarm.RANKS[swarm.champion[i]]["can"]) * swarm.power
+	var full: float = swarm.full_hp(swarm.kind[i], swarm.champion[i])
 	var bar := Rect2(size.x * 0.5 - 120, 14, 240, 26)
 	draw_rect(bar.grow(2), Color(0, 0, 0, 0.7))
 	draw_rect(Rect2(bar.position, Vector2(bar.size.x * clampf(swarm.hp[i] / full, 0.0, 1.0), bar.size.y)), Color(0.6, 0.13, 0.15))

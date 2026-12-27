@@ -80,7 +80,7 @@ func on_kill(at: Vector3, data: Dictionary, fell: bool) -> void:
 		_harvest_left = _num("hasat", "sure")
 	if has("patlayan_olu") and not fell and rng.randf() < _num("patlayan_olu", "sans"):
 		var rank := 2 if data.get("benzersiz", false) else int(data.get("sampiyon", false))
-		var full: float = float(data["can"]) * float(swarm.RANKS[rank]["can"]) * swarm.power
+		var full: float = float(data["can"]) * float(swarm.RANKS[rank]["can"]) * swarm.power * swarm.tough
 		if data.has("evre_esikleri"):
 			full = float(data["can"]) * 0.1
 		_blast(at, _num("patlayan_olu", "yaricap"), full * _num("patlayan_olu", "oran"), "ates", 0.35)

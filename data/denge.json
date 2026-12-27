@@ -81,7 +81,7 @@
   ]
  },
  "ganimet": {
-  "dusman_sans": 0.12,
+  "dusman_sans": 0.09,
   "sampiyon_adet": 2,
   "benzersiz_adet": 4,
   "tomar_sans": 0.04,
@@ -93,8 +93,8 @@
   "baslangic_tomari": 3,
   "agirlik": {
    "siradan": 65,
-   "buyulu": 27,
-   "nadir": 8,
+   "buyulu": 24,
+   "nadir": 5,
    "set": 1.0,
    "benzersiz": 0.7
   },
@@ -113,14 +113,14 @@
    ]
   },
   "kapali_ekler": [],
-  "benzersiz_sans": 0.2,
+  "benzersiz_sans": 0.1,
   "taban_yayilim": 4,
   "adli_pay": 2,
   "rutbe_seviye": [0, 1, 2, 3],
   "yuva_sans": {"siradan": 0.22, "buyulu": 0.08, "nadir": 0.1},
   "yuva_seviye": 5,
-  "tas_sans": 0.012,
-  "run_sans": 0.008,
+  "tas_sans": 0.014,
+  "run_sans": 0.01,
   "rutbe_tas": 4
  },
  "ruh_parasi": {

@@ -381,7 +381,7 @@ func test_esya_uretimi_ve_oranlar() -> void:
 	var counts := {"siradan": 0, "buyulu": 0, "nadir": 0, "set": 0, "benzersiz": 0}
 	for n in 10000:
 		counts[l.roll_rarity(0.0)] += 1
-	check(absf(counts["siradan"] / 10000.0 - 0.64) < 0.02 and counts["benzersiz"] > 20 and counts["benzersiz"] < 140 and absf(counts["nadir"] / 10000.0 - 0.08) < 0.01, "oranlar: %s" % str(counts))
+	check(absf(counts["siradan"] / 10000.0 - 0.68) < 0.02 and counts["benzersiz"] > 20 and counts["benzersiz"] < 140 and absf(counts["nadir"] / 10000.0 - 0.052) < 0.01, "oranlar: %s" % str(counts))
 	for n in 200:
 		var item: Dictionary = l.make_item("nadir")
 		var seen := {}

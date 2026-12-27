@@ -134,6 +134,8 @@ func load_map(id: String) -> void:
 	var swarm: RefCounted = swarm_view.swarm
 	swarm_view.clear()
 	swarm.power = map["guc"]
+	swarm.tough = map.get("dayanim", 1.0)
+	loot.level = Loot.level_of(map)
 	if map.has("obek"):
 		swarm.populate(map["obek"], map["dusmanlar"], start_at)
 	if map.has("boss") and map.has("izgara"): # Arena

@@ -16,7 +16,6 @@ static func connect_all(main: Node3D, denge: Dictionary) -> void:
 	main.inventory.wearer = main.hero
 	_new_hero(main)
 	main.loot.level = Loot.level_of(Db.get_data(main.map_id))
-	main.room.rebuilt.connect(func(_seed: int) -> void: main.loot.level = Loot.level_of(Db.get_data(main.map_id)))
 	# Güç ya da seviye artınca kuşanılanın şartı yeniden sorulur.
 	var known := [0, 0]
 	main.hero.changed.connect(func() -> void:

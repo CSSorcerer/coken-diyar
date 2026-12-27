@@ -11,7 +11,7 @@ static func stage_of(ratio: float, limits: Array) -> int:
 	return stage
 
 static func act(s: RefCounted, i: int, delta: float, player_pos: Vector3, data: Dictionary) -> void:
-	var stage := stage_of(s.hp[i] / (float(data["can"]) * s.power), data["evre_esikleri"])
+	var stage := stage_of(s.hp[i] / s.full_hp(s.kind[i], s.champion[i]), data["evre_esikleri"])
 	if stage > s.phase[i]:
 		s.phase[i] = stage
 		if stage > 1:

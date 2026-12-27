@@ -9,3 +9,4 @@
 - 0.0.8: Vuruş hissi: hasar yazısı, ölüm patlaması, sarsıntı, geçici sesler.
 - GDD: roguelite → Diablo 2 tarzı aksiyon RPG (yeni kartlar T-R02..R20).
 - 0.0.9: Saldırı düğmesi, can ve mana küreleri (otomatik ateş kalktı).
+- 0.0.10: Dalgalar yerine canavar öbekleri ve şampiyonlar (WAV_001 kullanımdan kalktı).

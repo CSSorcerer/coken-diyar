@@ -8,7 +8,9 @@ const CELL := 2.0
 const RADIUS := 0.4
 const TOUCH := 0.85 ## Oyuncuya değme mesafesi (merkezden merkeze).
 const FALL_TIME := 0.6
-const SPAWN_MIN := 9.0 ## Görüş alanının kenarı.
+const WAKE := 9.0 ## Oyuncu bu kadar yaklaşınca öbek uyanır.
+const LEASH := 16.0 ## Bundan uzaklaşınca yerine döner.
+const CHAMPION := {"can": 3.0, "hasar": 1.5, "tecrube": 3.0}
 
 var defs := {} ## Kimlik -> veri.
 var limit := 150
@@ -22,41 +24,61 @@ var hp := PackedFloat32Array()
 var kind: Array[String] = []
 var falling := PackedFloat32Array() ## > 0: boşluğa düşüyor.
 var flash := PackedFloat32Array()
+var home: Array[Vector3] = []
+var pack := PackedInt32Array() ## -1: öbeksiz, hep uyanık.
+var awake := PackedByteArray()
+var champion := PackedByteArray()
 
 var _cells := {}
-var _spawn_debt := 0.0
 
 func count() -> int:
 	return pos.size()
 
-func spawn(id: String, at: Vector3, minutes: float) -> bool:
+func spawn(id: String, at: Vector3, minutes: float, pack_id := -1, is_champion := false) -> bool:
 	if count() >= limit:
 		return false
 	pos.append(at)
 	kind.append(id)
-	hp.append(float(defs[id]["can"]) * (1.0 + hp_per_minute * minutes))
+	var strength: float = CHAMPION["can"] if is_champion else 1.0
+	hp.append(float(defs[id]["can"]) * strength * (1.0 + hp_per_minute * minutes))
+	home.append(at)
+	pack.append(pack_id)
+	awake.append(1 if pack_id < 0 else 0)
+	champion.append(1 if is_champion else 0)
 	falling.append(0.0)
 	flash.append(0.0)
 	return true
 
-## Dalga doğumu: `dogum_sn` saniyedeki düşman sayısıdır.
-func spawn_wave(delta: float, phase: Dictionary, player_pos: Vector3, minutes: float) -> void:
-	_spawn_debt += float(phase["dogum_sn"]) * delta
-	while _spawn_debt >= 1.0:
-		_spawn_debt -= 1.0
-		if count() < limit:
-			spawn(_pick(phase["agirlik"]), ground.spawn_point(rng, player_pos, SPAWN_MIN), minutes)
+## Bölgeye öbek öbek canavar yerleştirir (GDD 03).
+func populate(cfg: Dictionary, types: Array, player_pos: Vector3) -> void:
+	for p in int(cfg["sayi"]):
+		var center: Vector3 = ground.spawn_point(rng, player_pos, cfg["en_az_uzaklik"])
+		var id: String = types[rng.randi_range(0, types.size() - 1)]
+		var champion := rng.randf() < float(cfg["sampiyon_sans"])
+		for n in rng.randi_range(int(cfg["boyut"][0]), int(cfg["boyut"][1])):
+			var at := center + Vector3(rng.randf_range(-1.6, 1.6), 0, rng.randf_range(-1.6, 1.6))
+			if not ground.is_walkable(at) or ground.is_blocked(at):
+				at = center
+			# Öbeğin ilki şampiyon olabilir.
+			spawn(id, at, 0.0, p, champion and n == 0)
 
-func _pick(weights: Dictionary) -> String:
-	var total := 0.0
-	for w: float in weights.values():
-		total += w
-	var roll := rng.randf() * total
-	for id: String in weights:
-		roll -= weights[id]
-		if roll <= 0.0:
-			return id
-	return weights.keys()[0]
+## Öbeğin tamamını uyandırır.
+func wake(pack_id: int) -> void:
+	for i in count():
+		if pack[i] == pack_id:
+			awake[i] = 1
+
+func _think(i: int, delta: float, player_pos: Vector3) -> void:
+	var distance := pos[i].distance_to(player_pos)
+	if awake[i] == 0:
+		if distance <= WAKE:
+			wake(pack[i])
+		else:
+			_walk(i, delta, home[i], 0.6)
+	elif distance > LEASH and pack[i] >= 0:
+		awake[i] = 0
+	else:
+		_walk(i, delta, player_pos, 1.0)
 
 ## Yürütür, düşürür; oyuncuya değenlerin en yüksek hasarını döndürür.
 func tick(delta: float, player_pos: Vector3, minutes: float) -> float:
@@ -71,20 +93,21 @@ func tick(delta: float, player_pos: Vector3, minutes: float) -> float:
 			if falling[i] <= 0.0:
 				_remove(i, true)
 		else:
-			_walk(i, delta, player_pos)
+			_think(i, delta, player_pos)
 			if not ground.is_walkable(pos[i]):
 				falling[i] = FALL_TIME
 			elif pos[i].distance_to(player_pos) <= TOUCH:
-				hit = maxf(hit, float(defs[kind[i]]["hasar"]) * (1.0 + damage_per_minute * minutes))
+				var strength: float = CHAMPION["hasar"] if champion[i] else 1.0
+				hit = maxf(hit, float(defs[kind[i]]["hasar"]) * strength * (1.0 + damage_per_minute * minutes))
 		i -= 1
 	return hit
 
-func _walk(i: int, delta: float, player_pos: Vector3) -> void:
-	var to := player_pos - pos[i]
+func _walk(i: int, delta: float, goal: Vector3, pace: float) -> void:
+	var to := goal - pos[i]
 	to.y = 0.0
 	var move := Vector3.ZERO
 	if to.length() > RADIUS * 1.5:
-		move = to.normalized() * float(defs[kind[i]]["hiz"]) * delta
+		move = to.normalized() * float(defs[kind[i]]["hiz"]) * pace * delta
 	move += _push(i) * delta * 3.0
 	for axis: Vector3 in [Vector3(move.x, 0, 0), Vector3(0, 0, move.z)]:
 		if not ground.is_blocked(pos[i] + axis):
@@ -137,6 +160,8 @@ func first_within(at: Vector3, radius: float) -> int:
 func hit(i: int, amount: float) -> void:
 	hp[i] -= amount
 	flash[i] = 0.1
+	if pack[i] >= 0:
+		wake(pack[i])
 	struck.emit(pos[i], amount)
 	if hp[i] <= 0.0:
 		_remove(i, false)
@@ -145,15 +170,26 @@ func hit(i: int, amount: float) -> void:
 func _remove(i: int, fell: bool) -> void:
 	var at := pos[i]
 	var data: Dictionary = defs[kind[i]]
+	if champion[i]:
+		data = data.duplicate()
+		data["tecrube"] *= CHAMPION["tecrube"]
 	var last := count() - 1
 	pos[i] = pos[last]
 	kind[i] = kind[last]
 	hp[i] = hp[last]
 	falling[i] = falling[last]
 	flash[i] = flash[last]
+	home[i] = home[last]
+	pack[i] = pack[last]
+	awake[i] = awake[last]
+	champion[i] = champion[last]
 	pos.resize(last)
 	kind.resize(last)
 	hp.resize(last)
 	falling.resize(last)
 	flash.resize(last)
+	home.resize(last)
+	pack.resize(last)
+	awake.resize(last)
+	champion.resize(last)
 	removed.emit(Vector3(at.x, 0.0, at.z), data, fell)

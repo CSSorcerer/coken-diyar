@@ -4,7 +4,7 @@ extends Node3D
 const InputSetup := preload("res://game/scripts/core/input_setup.gd")
 const Progress := preload("res://game/scripts/core/progress.gd")
 const Feedback := preload("res://game/scripts/fx/feedback.gd")
-const TEST_ROOM := "ROM_001" ## T-D10'da 3x3 harita gelecek.
+const TEST_ROOM := "ROM_001" ## T-R05'te büyük harita gelecek.
 
 @onready var room: MultiMeshInstance3D = $Zemin
 @onready var player: Node3D = $Oyuncu
@@ -23,8 +23,8 @@ func _ready() -> void:
 	InputSetup.ensure()
 	var denge: Dictionary = Db.read_json("res://data/denge.json")
 	var karo: Dictionary = denge["karo"]
-	var waves: Array = Db.get_data(Db.get_data("MAP_001")["dalga"])["evreler"]
-	var half: float = room.build(Db.get_data(TEST_ROOM)["izgara"], karo, waves, randi())
+	var map: Dictionary = Db.get_data("MAP_001")
+	var half: float = room.build(Db.get_data(TEST_ROOM)["izgara"], karo, map["cokme_aralik"], randi())
 	player.setup(Db.get_data("CHR_001"), half - 0.4)
 	player.is_blocked = room.is_blocked
 	room.target = player
@@ -33,9 +33,10 @@ func _ready() -> void:
 	player.fall_invuln = denge["dusme_dokunulmazlik_sn"]
 	player.health.died.connect($Ui/Son.open)
 	var defs := {}
-	for id: String in Db.get_data("MAP_001")["dusmanlar"]:
+	for id: String in map["dusmanlar"]:
 		defs[id] = Db.get_data(id)
-	swarm_view.setup(defs, denge, waves, room, player)
+	swarm_view.setup(defs, denge, room, player)
+	swarm_view.swarm.populate(map["obek"], map["dusmanlar"], player.position)
 	var weapons := {}
 	for id: String in Db.registry:
 		if id.begins_with("WPN_") and Db.has_id(id):

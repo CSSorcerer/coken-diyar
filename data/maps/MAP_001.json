@@ -27,6 +27,15 @@
   "MUS_002",
   "MUS_003"
  ],
- "dalga": "WAV_001",
+ "cokme_aralik": 8,
+ "obek": {
+  "sayi": 7,
+  "boyut": [
+   3,
+   8
+  ],
+  "sampiyon_sans": 0.3,
+  "en_az_uzaklik": 8
+ },
  "merkez_oda": "ROM_008"
 }

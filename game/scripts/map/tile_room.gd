@@ -10,17 +10,17 @@ const FALL_DEPTH := 7.0
 
 var grid := TileGrid.new()
 var tile_size := 2.0
-var phases: Array = []
+var interval := 8.0 ## Çökme aralığı; 0: çökmeyen bölge.
 var target: Node3D
 var elapsed := 0.0
 var _next_collapse := 0.0
 var _drawn := {}
 
-func build(rows: Array, karo_cfg: Dictionary, wave_phases: Array, seed_value: int) -> float:
+func build(rows: Array, karo_cfg: Dictionary, collapse_every: float, seed_value: int) -> float:
 	grid.setup(rows, karo_cfg, seed_value)
 	tile_size = karo_cfg["boyut_m"]
-	phases = wave_phases
-	_next_collapse = phases[0]["cokme_aralik"]
+	interval = collapse_every
+	_next_collapse = interval
 
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
@@ -65,14 +65,6 @@ func nearest_safe(pos: Vector3) -> Vector3:
 				best = tile_center(i)
 	return best
 
-## Şu anki dalga evresi.
-func phase() -> Dictionary:
-	var current: Dictionary = phases[0]
-	for p: Dictionary in phases:
-		if elapsed >= p["bas"]:
-			current = p
-	return current
-
 ## Oyuncudan en az `min_distance` uzakta sağlam bir karo; yoksa en uzağı.
 func spawn_point(rng: RandomNumberGenerator, from: Vector3, min_distance: float) -> Vector3:
 	var far: Array[Vector3] = []
@@ -98,8 +90,8 @@ func _process(delta: float) -> void:
 			fell.emit()
 			break
 	_next_collapse -= delta
-	if _next_collapse <= 0.0 and target:
-		_next_collapse = phase()["cokme_aralik"]
+	if interval > 0.0 and _next_collapse <= 0.0 and target:
+		_next_collapse = interval
 		if not grid.try_collapse(tile_at(target.position)).is_empty():
 			warned.emit()
 	# Yalnız hareketli karolar (ve az önce yerine oturanlar) güncellenir.

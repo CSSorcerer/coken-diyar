@@ -213,16 +213,34 @@ func test_dusman_bosluga_duser() -> void:
 		s.tick(1.0 / 60.0, Vector3(10, 0, 4), 0.0)
 	check(fallen[0] == 5 and s.count() == 0, "düşen: %d kalan: %d" % [fallen[0], s.count()])
 
-func test_dalga_sinirda_durur() -> void:
+func test_obek_uyur_ve_uyanir() -> void:
 	var s := _swarm()
-	s.spawn_wave(10.0, {"dogum_sn": 0.8, "agirlik": {"ENM_001": 1}}, Vector3.ZERO, 0.0)
-	check(s.count() == 8, "10 sn'de doğan: %d" % s.count())
-	s.spawn_wave(1000.0, {"dogum_sn": 0.8, "agirlik": {"ENM_001": 1}}, Vector3.ZERO, 0.0)
-	check(s.count() == 150, "üst sınır: %d" % s.count())
+	s.spawn("ENM_001", Vector3(-15, 0, 0), 0.0, 0)
+	s.spawn("ENM_001", Vector3(-16, 0, 0), 0.0, 0)
+	for i in 60:
+		s.tick(1.0 / 60.0, Vector3.ZERO, 0.0)
+	check(s.awake[0] == 0 and s.pos[0].x < -14.0, "uzaktaki öbek uyandı")
+	s.hit(0, 1.0)
+	check(s.awake[0] == 1 and s.awake[1] == 1, "vurulan öbek uyanmadı")
+	s.tick(1.0 / 60.0, Vector3(20, 0, 0), 0.0)
+	check(s.awake[0] == 0, "uzaklaşınca bırakmadı")
+
+func test_sampiyon_ve_yerlesim() -> void:
+	var s := _swarm()
+	s.spawn("ENM_001", Vector3(-3, 0, 0), 0.0, -1, true)
+	check(s.hp[0] == 30.0, "şampiyon canı: %f" % s.hp[0])
+	var xp := [0.0]
+	s.removed.connect(func(_p: Vector3, d: Dictionary, _f: bool) -> void: xp[0] = d["tecrube"])
+	s.hit(0, 100.0)
+	check(xp[0] == 3.0 and s.defs["ENM_001"]["tecrube"] == 1.0, "şampiyon tecrübesi: %f" % xp[0])
+	s.populate({"sayi": 7, "boyut": [3, 8], "sampiyon_sans": 0.0, "en_az_uzaklik": 8}, ["ENM_001"], Vector3.ZERO)
+	check(s.count() >= 21 and s.count() <= 56, "öbek sayısı: %d" % s.count())
+	for i in 150:
+		s.spawn("ENM_001", Vector3(-5, 0, 0), 0.0)
 	var start := Time.get_ticks_usec()
 	for i in 60:
 		s.tick(1.0 / 60.0, Vector3(0, 0, 2), 0.0)
-	print("  150 düşman, kare başı %.2f ms" % ((Time.get_ticks_usec() - start) / 60000.0))
+	print("  150 canavar, kare başı %.2f ms" % ((Time.get_ticks_usec() - start) / 60000.0))
 
 func _arsenal(s: RefCounted) -> RefCounted:
 	var db := _db()

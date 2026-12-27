@@ -1274,3 +1274,14 @@ func test_her_sus_kirilir() -> void:
 		a["room"].free()
 		_end(w)
 	db.free()
+
+## Açılış sahnesi (T-F17): ilk sahne odur, yazıları iki dilde vardır, ısıttığı katmanlar yerinde.
+func test_acilis_sahnesi() -> void:
+	check(ProjectSettings.get_setting("application/run/main_scene") == "res://game/scenes/boot.tscn", "ilk sahne açılış değil")
+	check(ResourceLoader.exists("res://game/scenes/boot.tscn"), "açılış sahnesi yok")
+	var text := FileAccess.get_file_as_string("res://localization/metin.csv")
+	for key: String in ["UI_BOOT_PAINT", "UI_BOOT_BEASTS", "UI_BOOT_TOWN", "UI_BOOT_LANTERNS"]:
+		check(text.contains(key + ","), key + " yazısı yok")
+	var view: Node = load("res://game/scripts/enemies/swarm_view.gd").new()
+	check(view.has_method("warm_layers"), "sürü ısıtma katmanı vermiyor")
+	view.free()

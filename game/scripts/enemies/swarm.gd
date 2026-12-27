@@ -1,0 +1,134 @@
+extends RefCounted
+## Sürünün tek yöneticisi (GDD 03, 11): diziler + uzaysal ızgara. Fizik gövdesi yok.
+
+signal removed(pos: Vector3, data: Dictionary, fell: bool)
+
+const CELL := 2.0
+const RADIUS := 0.4
+const TOUCH := 0.85 ## Oyuncuya değme mesafesi (merkezden merkeze).
+const FALL_TIME := 0.6
+const SPAWN_MIN := 9.0 ## Görüş alanının kenarı.
+
+var defs := {} ## Kimlik -> veri.
+var limit := 150
+var hp_per_minute := 0.0
+var damage_per_minute := 0.0
+var ground: Object ## is_walkable / is_blocked / spawn_point.
+var rng := RandomNumberGenerator.new()
+
+var pos: Array[Vector3] = []
+var hp := PackedFloat32Array()
+var kind: Array[String] = []
+var falling := PackedFloat32Array() ## > 0: boşluğa düşüyor.
+var flash := PackedFloat32Array()
+
+var _cells := {}
+var _spawn_debt := 0.0
+
+func count() -> int:
+	return pos.size()
+
+func spawn(id: String, at: Vector3, minutes: float) -> bool:
+	if count() >= limit:
+		return false
+	pos.append(at)
+	kind.append(id)
+	hp.append(float(defs[id]["can"]) * (1.0 + hp_per_minute * minutes))
+	falling.append(0.0)
+	flash.append(0.0)
+	return true
+
+## Dalga doğumu: `dogum_sn` saniyedeki düşman sayısıdır.
+func spawn_wave(delta: float, phase: Dictionary, player_pos: Vector3, minutes: float) -> void:
+	_spawn_debt += float(phase["dogum_sn"]) * delta
+	while _spawn_debt >= 1.0:
+		_spawn_debt -= 1.0
+		if count() < limit:
+			spawn(_pick(phase["agirlik"]), ground.spawn_point(rng, player_pos, SPAWN_MIN), minutes)
+
+func _pick(weights: Dictionary) -> String:
+	var total := 0.0
+	for w: float in weights.values():
+		total += w
+	var roll := rng.randf() * total
+	for id: String in weights:
+		roll -= weights[id]
+		if roll <= 0.0:
+			return id
+	return weights.keys()[0]
+
+## Yürütür, düşürür; oyuncuya değenlerin en yüksek hasarını döndürür.
+func tick(delta: float, player_pos: Vector3, minutes: float) -> float:
+	_rebuild_cells()
+	var hit := 0.0
+	var i := count() - 1
+	while i >= 0:
+		flash[i] = maxf(flash[i] - delta, 0.0)
+		if falling[i] > 0.0:
+			falling[i] -= delta
+			pos[i].y -= delta * 9.0
+			if falling[i] <= 0.0:
+				_remove(i, true)
+		else:
+			_walk(i, delta, player_pos)
+			if not ground.is_walkable(pos[i]):
+				falling[i] = FALL_TIME
+			elif pos[i].distance_to(player_pos) <= TOUCH:
+				hit = maxf(hit, float(defs[kind[i]]["hasar"]) * (1.0 + damage_per_minute * minutes))
+		i -= 1
+	return hit
+
+func _walk(i: int, delta: float, player_pos: Vector3) -> void:
+	var to := player_pos - pos[i]
+	to.y = 0.0
+	var move := Vector3.ZERO
+	if to.length() > RADIUS * 1.5:
+		move = to.normalized() * float(defs[kind[i]]["hiz"]) * delta
+	move += _push(i) * delta * 3.0
+	for axis: Vector3 in [Vector3(move.x, 0, 0), Vector3(0, 0, move.z)]:
+		if not ground.is_blocked(pos[i] + axis):
+			pos[i] += axis
+
+## Komşu hücrelerdekilerden uzaklaşma.
+func _push(i: int) -> Vector3:
+	var out := Vector3.ZERO
+	var c := _cell(pos[i])
+	for x in range(c.x - 1, c.x + 2):
+		for y in range(c.y - 1, c.y + 2):
+			for j: int in _cells.get(Vector2i(x, y), []):
+				if j == i or j >= count():
+					continue
+				var away := pos[i] - pos[j]
+				away.y = 0.0
+				var d := away.length()
+				if d < RADIUS * 2.0:
+					out += away / d * (RADIUS * 2.0 - d) if d > 0.001 else Vector3(rng.randf() - 0.5, 0, rng.randf() - 0.5)
+	return out
+
+func _cell(p: Vector3) -> Vector2i:
+	return Vector2i(floori(p.x / CELL), floori(p.z / CELL))
+
+func _rebuild_cells() -> void:
+	_cells.clear()
+	for i in count():
+		var c := _cell(pos[i])
+		if not _cells.has(c):
+			_cells[c] = []
+		_cells[c].append(i)
+
+## Son elemanı boşalan yere taşır; çağıran sondan başa dolaşmalı.
+func _remove(i: int, fell: bool) -> void:
+	var at := pos[i]
+	var data: Dictionary = defs[kind[i]]
+	var last := count() - 1
+	pos[i] = pos[last]
+	kind[i] = kind[last]
+	hp[i] = hp[last]
+	falling[i] = falling[last]
+	flash[i] = flash[last]
+	pos.resize(last)
+	kind.resize(last)
+	hp.resize(last)
+	falling.resize(last)
+	flash.resize(last)
+	removed.emit(Vector3(at.x, 0.0, at.z), data, fell)

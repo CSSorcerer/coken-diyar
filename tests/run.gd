@@ -177,3 +177,49 @@ func test_olum_sinyali() -> void:
 	h.damage(30.0, 0.0)
 	h.damage(30.0, 0.0)
 	check(h.hp == 0.0 and dead[0] == 1, "ölüm bir kez bildirilmeli")
+
+func _swarm() -> RefCounted:
+	var db := _db()
+	var s: RefCounted = load("res://game/scripts/enemies/swarm.gd").new()
+	s.defs = {"ENM_001": db.get_data("ENM_001")}
+	s.ground = SwarmGround.new()
+	db.free()
+	return s
+
+class SwarmGround:
+	## x > 3 boşluk.
+	func is_walkable(pos: Vector3) -> bool:
+		return pos.x <= 3.0
+	func is_blocked(_pos: Vector3) -> bool:
+		return false
+	func spawn_point(_rng: RandomNumberGenerator, _from: Vector3, _d: float) -> Vector3:
+		return Vector3(-5, 0, 0)
+
+func test_dusman_yaklasir_ve_vurur() -> void:
+	var s := _swarm()
+	s.spawn("ENM_001", Vector3(-3, 0, 0), 0.0)
+	var hit := 0.0
+	for i in 120:
+		hit = maxf(hit, s.tick(1.0 / 60.0, Vector3.ZERO, 0.0))
+	check(hit == 8.0, "temas hasarı: %f" % hit)
+
+func test_dusman_bosluga_duser() -> void:
+	var s := _swarm()
+	var fallen := [0]
+	s.removed.connect(func(_p: Vector3, _d: Dictionary, fell: bool) -> void: fallen[0] += int(fell))
+	for i in 5:
+		s.spawn("ENM_001", Vector3(2.8, 0, i * 2.0), 0.0)
+	for i in 120:
+		s.tick(1.0 / 60.0, Vector3(10, 0, 4), 0.0)
+	check(fallen[0] == 5 and s.count() == 0, "düşen: %d kalan: %d" % [fallen[0], s.count()])
+
+func test_dalga_sinirda_durur() -> void:
+	var s := _swarm()
+	s.spawn_wave(10.0, {"dogum_sn": 0.8, "agirlik": {"ENM_001": 1}}, Vector3.ZERO, 0.0)
+	check(s.count() == 8, "10 sn'de doğan: %d" % s.count())
+	s.spawn_wave(1000.0, {"dogum_sn": 0.8, "agirlik": {"ENM_001": 1}}, Vector3.ZERO, 0.0)
+	check(s.count() == 150, "üst sınır: %d" % s.count())
+	var start := Time.get_ticks_usec()
+	for i in 60:
+		s.tick(1.0 / 60.0, Vector3(0, 0, 2), 0.0)
+	print("  150 düşman, kare başı %.2f ms" % ((Time.get_ticks_usec() - start) / 60000.0))

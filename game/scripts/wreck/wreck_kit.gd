@@ -17,7 +17,8 @@ static func variety(kind: String) -> int:
 	return KINDS[kind][Settings.quality()]
 
 func mesh(part: String) -> Mesh:
-	return Models.mesh("%s:%s" % [id, part])
+	var full := Models.mesh("%s:%s" % [id, part])
+	return Models.leaner(full, 0.15) if part.begins_with("parca") and Settings.quality() == 0 else full
 
 ## Büyük parçaları bölgenin çizim katmanına tanıtır; dönen ad orada geçerlidir.
 func name_of(part: String) -> String:

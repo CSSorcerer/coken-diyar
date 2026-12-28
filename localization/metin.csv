@@ -1037,3 +1037,19 @@ NPC_011_BOS_002,"Kitaba ben de bir şey okumuştum. Beğendi galiba. Artık uyuy
 NPC_005_ACT_2,"Bu eşikten on iki ulak geçti, on ikisini de uğurladım. Sen önce otur.","Twelve have crossed that sill, and I waved off all twelve. You sit down first."
 NPC_006_ACT_2,"Yolda mavi ışık görürsen mektuptur, yalnız mektup. Sarı görürsen insan. Çok sarı görmezsin.","A blue light out there is a letter, only a letter. A yellow one is a person. You won't see many yellow."
 NPC_011_ACT_2,Çatıdaki yosuna adımı yazdım. Oradan bakınca ters okunur.,I wrote my name in the moss on the roof. It'll be upside down from where you are.
+TRP_010_NAME,Patlak Mantar,Puffball
+TRP_011_NAME,Kapan Kök,Snare Root
+TRP_012_NAME,Sarkıt Rafı,Icicle Rack
+TRP_013_NAME,Kaçak Vagon,Runaway Cart
+WHISPER_1,Kapıyı aralık bıraktım. Hâlâ aralık.,I left the door ajar. It is still ajar.
+WHISPER_2,Bu yıl elmalar tatlı oldu. Sana üç tane ayırdım.,The apples came sweet this year. I kept three for you.
+WHISPER_3,Cevap yazmasan da olur. Okuduğunu bileyim.,You need not answer. Only let me know you read it.
+WHISPER_4,Çocuk yürüdü. İlk adımını kapıya attı.,The child walked. The first step was toward the door.
+WHISPER_5,"Affettim. Bunu yüz yüze söylemek isterdim.","I forgave you. I wanted to say it to your face."
+WHISPER_6,Saat durduğundan beri çorba hep sıcak.,"Since the clock stopped, the soup is always warm."
+WHISPER_7,Adresi yanlış yazdıysam beni bağışla.,"If I wrote the address wrong, forgive me."
+WHISPER_8,Kırmızı pelerinli biri gelirse kapıyı aç.,"If someone in a red cloak comes, open the door."
+WHISPER_9,Annen sesini unutmadı. Yalnız yüzünü karıştırıyor.,Your mother has not forgotten your voice. Only your face.
+WHISPER_10,Köprü çöktü. Mektup geçer diye umuyorum.,The bridge fell. I am hoping a letter can cross.
+WHISPER_11,Son satırı ağladığım için okuyamazsın.,You will not be able to read the last line. I was crying.
+WHISPER_12,Yola çıktım. Bu mektup benden önce varırsa bekle.,"I have set out. If this arrives first, wait for me."

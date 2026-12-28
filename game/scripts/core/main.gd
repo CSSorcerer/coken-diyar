@@ -134,6 +134,7 @@ func load_map(id: String) -> void:
 		room.protect(exit_at)
 		exit_marker.position = exit_at
 	traps.build(rows, Acts.living(Db, map, "tuzaklar"), map_seed + 3)
+	traps.land.build(self, map, rows, map_seed + 4) # Bölge mekaniği (map/mechanics/).
 	var last: int = -1 if exit_at == Vector3.INF else room.tile_at(exit_at)
 	room.painted.furnish(Furnisher.run(rows, room.grid, room.tile_size, Acts.style(room.painted.theme), map_seed + 2, room.tile_at(start_at), last))
 	var swarm: RefCounted = swarm_view.swarm

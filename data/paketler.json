@@ -10,6 +10,9 @@
    "assets/models/MDL_071.glb",
    "assets/textures/kirik_orman_renk.jpg",
    "assets/textures/kirik_orman_kabartma.png",
+   "assets/models/MDL_072.glb",
+   "assets/textures/tuzak_orman_renk.jpg",
+   "assets/textures/tuzak_orman_kabartma.png",
    "assets/models/MDL_073.glb",
    "assets/textures/sapkali_renk.jpg",
    "assets/textures/sapkali_kabartma.png",
@@ -44,7 +47,10 @@
    "assets/textures/maden_kabartma.png",
    "assets/models/MDL_081.glb",
    "assets/textures/kirik_maden_renk.jpg",
-   "assets/textures/kirik_maden_kabartma.png"
+   "assets/textures/kirik_maden_kabartma.png",
+   "assets/models/MDL_082.glb",
+   "assets/textures/tuzak_maden_renk.jpg",
+   "assets/textures/tuzak_maden_kabartma.png"
   ]
  },
  "4": {

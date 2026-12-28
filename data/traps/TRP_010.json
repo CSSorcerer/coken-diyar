@@ -17,5 +17,14 @@
    4.0
   ]
  },
- "savur": 0
+ "vurunca": 0.12,
+ "yuz": true,
+ "gorunus": "puf",
+ "ses": {
+  "uyari": "kese_siser",
+  "an": "puf_patlar"
+ },
+ "oynama": {
+  "tur": "sis"
+ }
 }

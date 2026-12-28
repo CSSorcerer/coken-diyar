@@ -116,11 +116,11 @@ static func step(main: Node, scene: String, n: int) -> void:
 			main.town.enter()
 
 ## Kamera olayın yakınında.
-static func look(main: Node, scene: String) -> void:
+static func look(main: Node, scene: String, zoom := ZOOM) -> void:
 	if scene == "bosta":
 		return
 	var cam: Camera3D = main.camera
 	cam.set_process(false)
 	var at: Vector3 = main.player.position + (Vector3(1.0, 0.6, -1.2) if KINDS.has(scene) else Vector3(0, 0.6, 0))
-	cam.global_position = at + Vector3(0, 11.6, 11.4) * ZOOM
+	cam.global_position = at + Vector3(0, 11.6, 11.4) * zoom
 	cam.look_at(at)

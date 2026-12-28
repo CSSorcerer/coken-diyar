@@ -593,7 +593,11 @@
    "z": -24,
    "adet": 6
   },
-  "kararti": 0.8
+  "kararti": 0.8,
+  "mekanik": {
+   "mantar": "MDL_072:isik_mantar",
+   "merdiven": "MDL_072:kok_merdiven"
+  }
  },
  "maden": {
   "takim": "MDL_080",
@@ -693,7 +697,10 @@
    "z": -21,
    "adet": 7
   },
-  "kararti": 0.86
+  "kararti": 0.86,
+  "mekanik": {
+   "merdiven": "MDL_082:merdiven_buz"
+  }
  },
  "spor_patikasi": {
   "takim": "MDL_070",
@@ -793,7 +800,11 @@
    "z": -22,
    "adet": 5
   },
-  "kararti": 0.75
+  "kararti": 0.75,
+  "mekanik": {
+   "mantar": "MDL_072:isik_mantar",
+   "merdiven": "MDL_072:kok_merdiven"
+  }
  },
  "ayaz_yolu": {
   "takim": "MDL_080",
@@ -893,7 +904,10 @@
    "z": -22,
    "adet": 7
   },
-  "kararti": 0.66
+  "kararti": 0.66,
+  "mekanik": {
+   "merdiven": "MDL_082:merdiven_buz"
+  }
  },
  "mantar_ormani": {
   "takim": "MDL_070",
@@ -993,7 +1007,11 @@
    "z": -22,
    "adet": 7
   },
-  "kararti": 0.8
+  "kararti": 0.8,
+  "mekanik": {
+   "mantar": "MDL_072:isik_mantar",
+   "merdiven": "MDL_072:kok_merdiven"
+  }
  },
  "kovuk": {
   "takim": "MDL_070",
@@ -1043,11 +1061,11 @@
   },
   "ortam": {
    "renk": "7a5a48",
-   "guc": 0.42
+   "guc": 0.85
   },
   "ay": {
    "renk": "c09070",
-   "guc": 0.35,
+   "guc": 0.55,
    "aci": [
     -62,
     -160
@@ -1093,7 +1111,12 @@
    "z": -20,
    "adet": 8
   },
-  "kararti": 0.95
+  "kararti": 0.95,
+  "mekanik": {
+   "mantar": "MDL_072:isik_mantar",
+   "merdiven": "MDL_072:kok_merdiven",
+   "kapi": "MDL_072:kovuk_agzi"
+  }
  },
  "okuma_halkasi": {
   "takim": "MDL_070",
@@ -1101,7 +1124,7 @@
    "takim": "MDL_071",
    "toz": "c0b090"
   },
-  "duzen": "arena",
+  "duzen": "okuma_halkasi",
   "gok": {
    "alt": "1c1420",
    "ust": "46324a",
@@ -1193,7 +1216,11 @@
    "z": -21,
    "adet": 8
   },
-  "kararti": 0.88
+  "kararti": 0.88,
+  "mekanik": {
+   "mantar": "MDL_072:isik_mantar",
+   "merdiven": "MDL_072:kok_merdiven"
+  }
  },
  "konak_orman": {
   "takim": "MDL_070",
@@ -1293,6 +1320,315 @@
   "yikim": {
    "takim": "MDL_071",
    "toz": "7a9a90"
+  }
+ },
+ "buz_madeni": {
+  "takim": "MDL_080",
+  "yikim": {
+   "takim": "MDL_081",
+   "toz": "a8c4d8"
+  },
+  "duzen": "maden",
+  "gok": {
+   "alt": "060c14",
+   "ust": "10283c",
+   "ay": 0.0,
+   "ay_yer": [
+    0.0,
+    0.3
+   ],
+   "ay_renk": "000000",
+   "isilti": "000000",
+   "bulut": "0e2a2c",
+   "yildiz": 0.0,
+   "yakin": "0a1620",
+   "uzak": "16344a"
+  },
+  "sis": {
+   "renk": "0a1a28",
+   "yogun": 1.0,
+   "bas": 15.0,
+   "son": 40.0,
+   "katman": [
+    [
+     -5.0,
+     0.5,
+     0.022
+    ],
+    [
+     -2.0,
+     0.3,
+     0.035
+    ],
+    [
+     0.3,
+     0.08,
+     0.06
+    ]
+   ],
+   "ton": "3c7ca0"
+  },
+  "ortam": {
+   "renk": "447ca8",
+   "guc": 0.46
+  },
+  "ay": {
+   "renk": "78c0f0",
+   "guc": 0.45,
+   "aci": [
+    -62,
+    -160
+   ]
+  },
+  "fener": {
+   "renk": "ff9438",
+   "guc": 5.6,
+   "menzil": 8.5,
+   "elde": 3.2
+  },
+  "kenar_renk": "a0e0ff",
+  "ucurum": "02060c",
+  "derin_renk": "123c58",
+  "huzme": {
+   "sayi": 0,
+   "renk": "7cd8cc",
+   "guc": 0.0
+  },
+  "toz": [
+   [
+    44,
+    0.035,
+    "d0ecff80",
+    0.08
+   ],
+   [
+    12,
+    0.045,
+    "ff9e40e0",
+    0.3
+   ]
+  ],
+  "ot": {
+   "oran": 0.0,
+   "renk": [
+    "5a8a78",
+    "a08a6a"
+   ]
+  },
+  "kule": {
+   "y": -18,
+   "z": -20,
+   "adet": 8
+  },
+  "kararti": 0.9,
+  "mekanik": {
+   "merdiven": "MDL_082:merdiven_buz"
+  }
+ },
+ "durgun_damar": {
+  "takim": "MDL_080",
+  "yikim": {
+   "takim": "MDL_081",
+   "toz": "b0b8e0"
+  },
+  "duzen": "damar",
+  "gok": {
+   "alt": "05060f",
+   "ust": "141838",
+   "ay": 0.0,
+   "ay_yer": [
+    0.0,
+    0.3
+   ],
+   "ay_renk": "000000",
+   "isilti": "000000",
+   "bulut": "0e2a2c",
+   "yildiz": 0.0,
+   "yakin": "0a0c1c",
+   "uzak": "1c2248"
+  },
+  "sis": {
+   "renk": "0a0e20",
+   "yogun": 1.0,
+   "bas": 15.0,
+   "son": 40.0,
+   "katman": [
+    [
+     -5.0,
+     0.5,
+     0.022
+    ],
+    [
+     -2.0,
+     0.3,
+     0.035
+    ],
+    [
+     0.3,
+     0.08,
+     0.06
+    ]
+   ],
+   "ton": "5868b0"
+  },
+  "ortam": {
+   "renk": "4a5aa8",
+   "guc": 0.36
+  },
+  "ay": {
+   "renk": "98a8ff",
+   "guc": 0.4,
+   "aci": [
+    -62,
+    -160
+   ]
+  },
+  "fener": {
+   "renk": "ff8c30",
+   "guc": 5.2,
+   "menzil": 8.5,
+   "elde": 3.2
+  },
+  "kenar_renk": "c0c8ff",
+  "ucurum": "010208",
+  "derin_renk": "1a2460",
+  "huzme": {
+   "sayi": 0,
+   "renk": "7cd8cc",
+   "guc": 0.0
+  },
+  "toz": [
+   [
+    30,
+    0.05,
+    "c8d0ffb0",
+    0.0
+   ],
+   [
+    8,
+    0.04,
+    "ff9e40e0",
+    0.0
+   ]
+  ],
+  "ot": {
+   "oran": 0.0,
+   "renk": [
+    "5a8a78",
+    "a08a6a"
+   ]
+  },
+  "kule": {
+   "y": -18,
+   "z": -20,
+   "adet": 8
+  },
+  "kararti": 1.0,
+  "mekanik": {
+   "merdiven": "MDL_082:merdiven_buz"
+  }
+ },
+ "lamba_golu": {
+  "takim": "MDL_080",
+  "yikim": {
+   "takim": "MDL_081",
+   "toz": "c0d8e8"
+  },
+  "duzen": "lamba_golu",
+  "gok": {
+   "alt": "0a1220",
+   "ust": "1c3850",
+   "ay": 0.21,
+   "ay_yer": [
+    0.0,
+    0.33
+   ],
+   "ay_renk": "e6cfe0",
+   "isilti": "6a4680",
+   "bulut": "322440",
+   "yildiz": 0.0,
+   "yakin": "121e2c",
+   "uzak": "284860"
+  },
+  "sis": {
+   "renk": "122434",
+   "yogun": 0.95,
+   "bas": 18.0,
+   "son": 50.0,
+   "katman": [
+    [
+     -5.0,
+     0.7,
+     0.022
+    ],
+    [
+     -2.0,
+     0.5,
+     0.035
+    ],
+    [
+     0.3,
+     0.13,
+     0.06
+    ]
+   ],
+   "ton": "5090b4"
+  },
+  "ortam": {
+   "renk": "4c7ca4",
+   "guc": 0.44
+  },
+  "ay": {
+   "renk": "a0d4ff",
+   "guc": 0.7,
+   "aci": [
+    -38,
+    -180
+   ]
+  },
+  "fener": {
+   "renk": "ff9030",
+   "guc": 5.4,
+   "menzil": 7.5,
+   "elde": 2.7
+  },
+  "kenar_renk": "d0f0ff",
+  "ucurum": "020810",
+  "derin_renk": "1c5070",
+  "huzme": {
+   "sayi": 3,
+   "renk": "c8a0e8",
+   "guc": 0.13
+  },
+  "toz": [
+   [
+    80,
+    0.045,
+    "e8f6ffb0",
+    0.4
+   ],
+   [
+    16,
+    0.05,
+    "ff9e40e0",
+    0.4
+   ]
+  ],
+  "ot": {
+   "oran": 0.0,
+   "renk": [
+    "5a8a78",
+    "a08a6a"
+   ]
+  },
+  "kule": {
+   "y": -17,
+   "z": -21,
+   "adet": 8
+  },
+  "kararti": 0.95,
+  "mekanik": {
+   "merdiven": "MDL_082:merdiven_buz"
   }
  }
 }

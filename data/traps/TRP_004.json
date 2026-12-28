@@ -14,5 +14,24 @@
    1.0,
    1.4
   ]
+ },
+ "model": "MDL_063",
+ "parca": [
+  "mezar",
+  "eller"
+ ],
+ "davranis": "basinca",
+ "oynama": {
+  "tur": "yuksel",
+  "y": [
+   -1.25,
+   -0.72,
+   0.0
+  ],
+  "hiz": [
+   1.6,
+   11.0
+  ],
+  "yokla": 0.2
  }
 }

@@ -16,5 +16,20 @@
    1.0,
    0.8
   ]
+ },
+ "yuz": true,
+ "tur": "buz",
+ "kaygan": [
+  1.6,
+  4.0
+ ],
+ "gorunus": "sarkit",
+ "ses": {
+  "uyari": "raf_titrer",
+  "an": "sarkit_iner"
+ },
+ "oynama": {
+  "tur": "in",
+  "y": 1.35
  }
 }

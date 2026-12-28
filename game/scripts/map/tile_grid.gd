@@ -10,6 +10,7 @@ var state := PackedByteArray()
 var time_left := PackedFloat32Array()
 var cfg: Dictionary
 var protected := {} ## İndeks -> true: hiç çökmeyen karolar.
+var reserved := {} ## İndeks -> true: mekaniğin yeri; döşeyici süs koymaz.
 var gone := {} ## Düşünce geri gelmeyecek karolar.
 var active := {} ## Çökme döngüsündeki karolar.
 var floor_count := 0
@@ -26,6 +27,7 @@ func setup(rows: Array, karo_cfg: Dictionary, seed_value: int) -> void:
 	active.clear()
 	gone.clear()
 	protected.clear()
+	reserved.clear()
 	for y in height:
 		for x in width:
 			var c: String = (rows[y] as String)[x]

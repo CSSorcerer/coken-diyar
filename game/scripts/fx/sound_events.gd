@@ -98,7 +98,7 @@ func _ground() -> void:
 	main.room.fell.connect(func() -> void: audio.event("karo_duser", _nearest(TileGrid.DUSUYOR)))
 	main.traps.sprung.connect(func() -> void: audio.cover("SFX_009")) # Yerli sinyal hemen ardından gelir.
 	main.traps.fired.connect(func(at: Vector3, id: String, _tile: int) -> void:
-		audio.event({"TRP_001": "dikenler", "TRP_002": "alev_tutusur", "TRP_003": "can_vurur"}.get(id, "tuzak_eski"), at))
+		audio.event("" if main.traps.defs[id].has("ses") else {"TRP_001": "dikenler", "TRP_002": "alev_tutusur", "TRP_003": "can_vurur"}.get(id, "tuzak_eski"), at))
 
 ## Bu haldeki karoların kahramana en yakını.
 func _nearest(state: int) -> Vector3:

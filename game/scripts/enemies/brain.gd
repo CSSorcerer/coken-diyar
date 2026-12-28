@@ -130,7 +130,7 @@ static func _charger(s: RefCounted, i: int, delta: float, player_pos: Vector3, d
 				s.timer[i] = float(data["hucum_sure"])
 				s.did.emit("hucum", s.pos[i], {"id": s.kind[i]})
 		HUCUM:
-			var next: Vector3 = s.pos[i] + s.aim[i] * float(data["hucum_hizi"]) * delta
+			var next: Vector3 = s.pos[i] + s.aim[i] * float(data["hucum_hizi"]) * delta * (s.land.drag(s.pos[i]) if s.land else 1.0)
 			var wall: bool = s.ground.is_blocked(next)
 			if wall:
 				s.rammed.emit(s.pos[i], s.aim[i])

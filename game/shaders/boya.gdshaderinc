@@ -66,6 +66,12 @@ void fragment() {
 	float top = max(max(COLOR.r, COLOR.g), max(COLOR.b, 1.0));
 	float event = clamp((top - 1.0) / 13.0, 0.0, 1.0);
 	base *= mix(vec3(1.0), COLOR.rgb / top, 0.6 * step(1.01, top));
+#ifdef POZLU
+	const float sonme = 1.0;
+#else
+	float sonme = min(max(COLOR.r, max(COLOR.g, COLOR.b)), 1.0); // 1in altı: kısılan ya da sönen parça (parlak mantar).
+#endif
+	if (sonme < 0.99) base = mix(vec3(dot(base, vec3(0.3, 0.5, 0.2))) * 0.35, base, sonme);
 	float down = smoothstep(-0.15, -5.0, world_y);
 	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 2.5);
 	float back = clamp(world_n.y * 0.5 + 0.5 - world_n.z * 0.4, 0.0, 1.0);
@@ -85,7 +91,7 @@ void fragment() {
 #ifdef PENCERE
 		beat += 0.55 * smoothstep(3.6, 0.8, distance(world_at, kahraman_yer.xz)); // Mektup taşıyan yaklaşınca uyanır.
 #endif
-		EMISSION += base * nur * (cold * beat + warm * (0.94 + 0.06 * sin(TIME * 7.0 + world_at.x * 3.0))) * (1.0 - 0.7 * down);
+		EMISSION += base * nur * sonme * (cold * beat + warm * (0.94 + 0.06 * sin(TIME * 7.0 + world_at.x * 3.0))) * (1.0 - 0.7 * down);
 	}
 	EMISSION += COLOR.rgb / top * event * (0.25 + fres) + vec3(0.9) * step(0.95, event);
 	EMISSION += vec3(1.0, 0.36, 0.06) * heat * (gap * 2.4 + 0.10);

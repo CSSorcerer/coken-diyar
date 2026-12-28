@@ -6,7 +6,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from posta import *
 
 def rootwalker():
-    ROOT = paint("r_kok", "150f14", "4a3638", "94786a", scale=2.4, stroke=(1.6, 1.6, .6), bump=.85, edge=.85, moss=.26, moss_color="3a7458", stain="2a2050")
+    ROOT = paint("r_kok", "181116", "5e4644", "ac8c78", scale=2.4, stroke=(1.6, 1.6, .6), bump=.85, edge=.85, moss=.26, moss_color="3a7458", stain="2a2050")
     THIN = paint("r_ince", "2a1c20", "6e5248", "b4957c", scale=3.2, stroke=(2, 2, .5), bump=.7, edge=.7)
     WOOD = paint("r_levha", "2a1f1a", "7a5c42", "bb966c", scale=1.8, stroke=(.35, 3, 3), bump=.6, edge=.9, crack=.4, moss=.15, moss_color="3a7458")
     POST = paint("r_direk", "1c1512", "54402f", "94765a", scale=2, stroke=(3, 3, .35), bump=.7, edge=.8)

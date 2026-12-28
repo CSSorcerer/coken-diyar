@@ -574,3 +574,12 @@ func test_mantik_hizi() -> void:
 	var ms := (Time.get_ticks_usec() - from) / 120000.0
 	print("     60 uyanık canavar: %.2f ms" % ms)
 	check(ms < 12.0, "mantık %.2f ms" % ms)
+
+## Hedefin tam üstünde duran da bekleme süresine uyar (yoksa her karede atılıyordu).
+func test_dip_dibe_atis_beklemeye_uyar() -> void:
+	var a: RefCounted = t._arsenal(t._swarm())
+	a.aim = Vector3.ZERO
+	a.swarm.spawn("ENM_001", Vector3.ZERO, 0.0)
+	for n in 30:
+		a.tick(1.0 / 60.0, Vector3.ZERO)
+	t.check(a.fired <= 2, "dip dibe %d atış" % a.fired)

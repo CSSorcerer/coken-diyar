@@ -67,6 +67,9 @@ func _shoot(w: Dictionary, from: Vector3, facing: Vector3) -> Vector3:
 		targets = [from + facing]
 	var first := targets[0] - from
 	first.y = 0.0
+	if first.length() < 0.05: # Hedefin tam üstünde: yönsüz atış bekleme süresini atlatmasın.
+		first = facing if facing != Vector3.ZERO else Vector3.BACK
+		targets[0] = from + first
 	var spread := deg_to_rad(float(w.get("aci", 0.0))) if w["tur"] == "yelpaze" else 0.0
 	var count := int(w["adet"]) + int(stats.total("mermi_adet"))
 	for n in count:

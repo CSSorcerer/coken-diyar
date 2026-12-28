@@ -4,9 +4,10 @@
  "sahip": "ENM_025",
  "betik": "tools/blender/MDL_088.py",
  "dosya": "assets/models/MDL_088.glb",
- "ucgen_butce": 2200,
+ "ucgen_butce": 1600,
  "klipler": [
   "idle",
+  "run",
   "fall",
   "attack",
   "hit",

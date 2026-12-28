@@ -4,7 +4,7 @@
  "sahip": "BOS_003",
  "betik": "tools/blender/MDL_089.py",
  "dosya": "assets/models/MDL_089.glb",
- "ucgen_butce": 8000,
+ "ucgen_butce": 6000,
  "klipler": [
   "idle",
   "run",
@@ -12,7 +12,9 @@
   "breath",
   "whistle",
   "charge",
+  "rush",
   "stunned",
+  "hurt",
   "stage",
   "die"
  ],

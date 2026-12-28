@@ -5,6 +5,7 @@
   ],
   "dosya": [
    "assets/models/MDL_070.glb",
+   "assets/models/MDL_070_sade.glb",
    "assets/textures/orman_renk.jpg",
    "assets/textures/orman_kabartma.png",
    "assets/models/MDL_071.glb",
@@ -78,6 +79,7 @@
   ],
   "dosya": [
    "assets/models/MDL_080.glb",
+   "assets/models/MDL_080_sade.glb",
    "assets/textures/maden_renk.jpg",
    "assets/textures/maden_kabartma.png",
    "assets/models/MDL_081.glb",

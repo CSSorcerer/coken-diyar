@@ -82,7 +82,7 @@ def cikar() -> dict:
     def dosyalar(i: str) -> list:
         if i[:3] == "SFX":  # Çeşitleriyle: SFX_121.ogg, SFX_121_2.ogg...
             return sorted(str(p.relative_to(K)) for p in (K / "assets/audio").glob(f"{i}*.ogg"))
-        ad = [veri.get(i, {}).get("dosya", "")]
+        ad = [veri.get(i, {}).get("dosya", ""), f"assets/models/{i}_sade.glb"]  # Sade takım (tools/blender/sade.py) asılıyla iner.
         if i in atlas:
             ad += [f"assets/textures/{atlas[i]}_renk.jpg", f"assets/textures/{atlas[i]}_kabartma.png"]
         return [a for a in ad if a and (K / a).exists()]

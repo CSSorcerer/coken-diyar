@@ -16,6 +16,7 @@ const SETS := {"MDL_024": "mezarlik", "MDL_025": "kurye", "MDL_026": "tumsek", "
 
 const PackList := preload("res://game/scripts/core/pack_list.gd")
 const HEROES := {"kurye": 0.62, "tavuk": 1.05} ## Kendi fenerinin altında duranların boya parlaklığı: patlamasın, kararmasın.
+const THIN := "_sade"
 const TOWN_KIT := "MDL_031" ## Kasaba hep kuruludur.
 
 static var kept: Array = [] ## Sahnedeki konağın takımları: bölge değişince de bellekte kalır (town/settlement.gd).
@@ -32,6 +33,16 @@ static func mesh(id: String) -> Mesh:
 		push_error("Takımda parça yok: " + id)
 		return ArrayMesh.new()
 	return kit[part]
+
+## Düşük kalitede ekranı dolduran karo, duvar ve kulenin az üçgenli hâli (tools/blender/sade.py); sadesi olmayan parça olduğu gibi döner.
+static func lean(id: String) -> Mesh:
+	var thin := id.get_slice(":", 0) + THIN
+	if not has_lean(id.get_slice(":", 0)):
+		return mesh(id)
+	return _open(thin).get(id.get_slice(":", 1), mesh(id))
+
+static func has_lean(kit: String) -> bool:
+	return _kits.has(kit + THIN) or exists(kit + THIN)
 
 static func _open(id: String) -> Dictionary:
 	if not _kits.has(id):
@@ -130,7 +141,7 @@ static func instance(id: String) -> Node3D:
 		for i in part.mesh.get_surface_count():
 			var mat := part.mesh.surface_get_material(i) as StandardMaterial3D
 			if mat and mat.resource_name.begins_with("boya"):
-				part.mesh.surface_set_material(i, paint(SETS[id]))
+				part.mesh.surface_set_material(i, paint(SETS[id.trim_suffix(THIN)]))
 			elif mat and mat.resource_name.begins_with("isik_"):
 				mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 				mat.albedo_color = mat.emission * 1.6
@@ -151,6 +162,7 @@ static func hold(kits: Array) -> void:
 
 static func drop(id: String) -> void:
 	_kits.erase(id)
+	_kits.erase(id + THIN)
 	_paints.erase(SETS.get(id, ""))
 	for cache: Dictionary in [_lit, _spots]:
 		for key: String in cache.keys():

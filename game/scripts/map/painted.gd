@@ -64,7 +64,7 @@ func _build_towers() -> void:
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.use_colors = true
-		mm.mesh = layers.Models.mesh("%s:kule_%d" % [theme["takim"], n])
+		mm.mesh = (layers.Models.lean if Grass.Settings.quality() == 0 else layers.Models.mesh).call("%s:kule_%d" % [theme["takim"], n])
 		var plan: Dictionary = theme["kule"]
 		var count := int(plan["adet"])
 		mm.instance_count = count

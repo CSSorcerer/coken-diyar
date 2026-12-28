@@ -55,7 +55,7 @@ static func tick(s: RefCounted, delta: float, hero: Vector3) -> void:
 static func _blast(s: RefCounted, c: Dictionary) -> void:
 	var wide: float = float(c["yari"]) * float(rules()["patlama_kat"])
 	s.omens.append({"ad": "spor_patla", "pos": c["pos"], "yari": wide, "left": 0.0, "hasar": float(rules()["kahraman_hasar"]) * s.damage_power(), "nasil": {"tur": "ates", "etki": {"yanik": [2.0, 2.0]}}})
-	ignite(s, c["pos"], wide * 0.5)
+	ignite(s, c["pos"], wide)
 	for i in range(s.count() - 1, -1, -1):
 		if s.falling[i] <= 0.0 and Vector2(s.pos[i].x - c["pos"].x, s.pos[i].z - c["pos"].z).length() <= wide + s.girth(i):
 			s.hit(i, s.mind[i]["tam"] * float(rules()["boss_oran" if s.Harm.boss(s, i) == "boss" else "can_oran"]), "ates")

@@ -7,7 +7,7 @@ const WHO := {"sapkacik": ["ENM_010", 6], "can": ["ENM_011", 1], "kokayak": ["EN
 ## Açılmamış arena: taslak haritayı bu oturumun verisine katar.
 static func lend(id: String) -> void:
 	var db: Node = Engine.get_main_loop().root.get_node("Db")
-	if db.has_id(id):
+	if db.has_id(id) or not FileAccess.file_exists("res://data_taslak/maps/%s.json" % id):
 		return
 	var map: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data_taslak/maps/%s.json" % id))
 	if not JSON.parse_string(FileAccess.get_file_as_string("res://data/gorunum.json")).has(map["gorunum"]):

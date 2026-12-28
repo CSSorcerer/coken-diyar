@@ -81,7 +81,7 @@ func _page(p: Dictionary) -> void:
 func _land() -> void:
 	var out: Sprites = s.sprites
 	for p in _pages:
-		out.mark(Sprites.LETTER, p["ev"], float(p["boy"]) * 1.15, 60.0, Color.WHITE, p["aci"])
+		out.mark(Sprites.LETTER, p["ev"], float(p["boy"]) * 1.15, 60.0, Color(1.0, 0.95, 0.84), p["aci"], 0.5)
 	out.mark(Sprites.PUFFRING, _at, 2.0, 1.2, Color(s.dust_tone(), 0.6), 0.0, 0.0, 5.0)
 	s.gust(_at, 14.0, 0.7, 1.4)
 	s.shaken.emit(0.35)

@@ -10,6 +10,13 @@ Veri: `data/enemies/`, `data/bosses/`. Koyu gövde, parlayan yeşil göz; tehlik
 | ENM_006 | Mektup Güveleri | mektup deposunun güveleri: uçar (boşluğa düşmez), zehirler, fenere çekilip onu boğar; ateşe zayıf |
 | BOS_001 | Mezar Bekçisi | kürek darbesi karo kırar · Tümsek çağırır · son evrede arena daralır |
 
+| ENM_010..016 | 2. perde | pusu, destek, dalgıç, ışığa gelen nişancı, seken kütük, çağıran ses, yavru: `enemies/act2.gd`, `act2_far.gd`, `act2_log.gd`; görüntüsü `act2_view.gd` |
+| BOS_002 | Parşömen Ana | `beyin: hamle`: `enemies/boss_moves.gd` + `enemies/moves/<tür>.gd` |
+
+**Hamle motoru:** tür dosyası üç işlev verir: `begin` (uyarı), `strike` (an), `run` (sürer mi). Uyarı `s.signs`, darbe `s.omens`; hamle kesilince ikisi de silinir. Sıradan canavar da aynı motoru kullanır (`hamleler`, `susma_can`). Yeni tür: dosya + `KINDS` satırı.
+**Bulut:** `s.Clouds.add(s, yer, yarıçap, süre, {"etki": ...})` (sayılar `denge.json: bulut`); ateş hasarı fitili yakar, zincirleme patlar. **Şapka:** bölge mekaniği `s.springs`e yer yazarsa kütük ondan da seker. **Arena:** `did("arena", yer, {tur, yerine/birakir, yerler})`.
+Görmek için: `bash tools/vitrin.sh MAP_012 perde2:<sahne>`, boss `MAP_014 perde2:ana:<hamle>`. Oyun içi dövüş: `tests/boss2_oyun.gd`.
+
 Perde 2-4 canavarları (ENM_010..037) ve bossları (BOS_002..004): 17. Yeşil göz "yolda kalmış" demektir (16).
 
 ## Kurallar

@@ -143,6 +143,8 @@ static func act(s: RefCounted, i: int, delta: float, hero: Vector3, data: Dictio
 		return
 	for k in (m["bek"] as Array).size():
 		m["bek"][k] -= delta
+	if not s.ground.is_walkable(s.pos[i]): # Altındaki kenar çöktü: sağlam yere kayar.
+		s.pos[i] = s.pos[i].move_toward(s.ground.nearest_safe(s.pos[i]), delta * 3.0)
 	if step(s, i, delta, hero):
 		return
 	s.walk(i, delta, hero, 1.0)

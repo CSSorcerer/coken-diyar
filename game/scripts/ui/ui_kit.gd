@@ -37,7 +37,7 @@ static func _load() -> void:
 
 ## Parçanın dokusu; sınıf atlası ilk istenince yüklenir.
 static func sheet(name: String) -> Texture2D:
-	if _own.has(name):
+	if _own.has(name) and has(name):
 		var id: String = _own[name]
 		if not _sheets.has(id):
 			_sheets[id] = load("res://assets/arayuz/kahraman_%s.webp" % id)
@@ -52,7 +52,11 @@ static func figure(name: String, who := "") -> String:
 static func has(name: String) -> bool:
 	if _slices.is_empty():
 		_load()
-	return _slices.has(name)
+	return _slices.has(name) and (not _own.has(name) or _here(_own[name]))
+
+## Sınıfın atlası elde mi? Ortak sandıkta başka kahramanın silahı durabilir; paketi inmemişse yuva simgesi çizilir.
+static func _here(id: String) -> bool:
+	return _sheets.has(id) or ResourceLoader.exists("res://assets/arayuz/kahraman_%s.webp" % id)
 
 static func slice(name: String) -> Rect2:
 	return _slices[name] if has(name) else _slices["beyaz"]

@@ -18,5 +18,6 @@
  "klip": "cast",
  "azalt": 0.2,
  "azalt_seviye": 0.01,
- "iyilestir_sn_seviye": 0.004
+ "iyilestir_sn_seviye": 0.004,
+ "menzil": 1.5
 }

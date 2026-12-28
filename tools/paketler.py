@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Perde paketleri (GDD 11 "Perde paketleri"): 2, 3 ve 4. perdenin yalnız kendisinin kullandığı dosyalar ana web paketinden ayrılır.
+"""Perde ve kahraman paketleri (GDD 11 "Perde paketleri"): 2, 3 ve 4. perdenin yalnız kendisinin kullandığı dosyalar ana web paketinden ayrılır.
+Kurye'den başka her kahramanın modeli, atlası, arayüz atlası ve sesleri de kendi paketindedir (paket 102 = CHR_002, 103 = CHR_003...).
 
   python3 tools/paketler.py             data/paketler.json'u veriden yeniden yazar (yeni takım, canavar ya da müzik ekleyince çalıştır)
   python3 tools/paketler.py --denetle   değiştirmez; liste eskiyse hata verir (testler ve Actions)
@@ -20,6 +21,9 @@ LISTE = K / "data/paketler.json"
 PERDELER = (2, 3, 4)
 # Yalnız ileri perdenin mekaniği ve canavarı çalan sesler (data/ses_olaylari.json olayla bağlar, haritadan ulaşılmaz).
 SES_PERDE = {n: 2 for n in (*range(121, 127), *range(136, 148))} | {n: 3 for n in range(127, 136)}
+# Yalnız bir kahramanın olaylarında çalan sesler (tests/bolum_paket.gd denetler).
+SES_KAHRAMAN = {2: range(156, 171), 3: range(183, 195)}
+KAHRAMAN = 100  # Paket numarası: bu + sınıfın sırası
 KIMLIK = re.compile(r"(?:CHR|ENM|BOS|WPN|SKL|ITM|AFX|TRP|MDL|SFX|MUS|NPC|QST|SET)_\d{3}")
 
 
@@ -92,7 +96,15 @@ def cikar() -> dict:
         for i in perde[n]:
             if dosyalar(i):
                 ev.setdefault(i, n)
-    return {str(n): {"gerek": sorted({ev[i] for i in perde[n] if i in ev}), "dosya": list(dict.fromkeys(a for i in sorted(ev) if ev[i] == n for a in dosyalar(i)))} for n in PERDELER}
+    kahraman = {}
+    for i in sorted(veri):
+        n = int(i[4:]) if i[:3] == "CHR" else 0
+        if n < 2 or not (K / f"data/characters/{i}.json").exists():
+            continue
+        dosya = [a for m in sorted(atlas) if veri.get(m, {}).get("sahip") == i for a in dosyalar(m)] + [f"assets/arayuz/kahraman_{i}.webp"]
+        dosya += [a for s in SES_KAHRAMAN.get(n, ()) for a in dosyalar(f"SFX_{s}")]
+        kahraman[str(KAHRAMAN + n)] = {"gerek": [KAHRAMAN + n], "dosya": [a for a in dosya if (K / a).exists()]}
+    return {str(n): {"gerek": sorted({ev[i] for i in perde[n] if i in ev}), "dosya": list(dict.fromkeys(a for i in sorted(ev) if ev[i] == n for a in dosyalar(i)))} for n in PERDELER} | kahraman
 
 
 # ================= Paket dosyası (Godot PCK, sürüm 3 ve 4; dizin sonda, dosya yerleri file_base'e göredir)
@@ -168,7 +180,7 @@ def main() -> int:
         print("PAKET LİSTESİ TAMAM")
         return 0
     LISTE.write_text(yeni, encoding="utf-8")
-    print("\n".join(f"perde {n}: gerek {d['gerek']}, {len(d['dosya'])} dosya" for n, d in json.loads(yeni).items()))
+    print("\n".join(f"paket {n}: gerek {d['gerek']}, {len(d['dosya'])} dosya" for n, d in json.loads(yeni).items()))
     return 0
 
 

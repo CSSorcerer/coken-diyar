@@ -80,10 +80,10 @@ func draw(delta: float, ground: Object, hero: Vector3) -> void:
 				var t: float = clampf(b["yas"] / b["sure"], 0.0, 1.0)
 				var ease_: float = 1.0 - pow(1.0 - t, 2.2)
 				var fade: float = clampf(b["left"] * 6.0, 0.05, 1.0)
-				put("kapi", Transform3D(Basis(Vector3.UP, b["yaw"] + b["donus"] * ease_).scaled_local(Vector3(b["size"], b["size"] * fade, b["size"])), hero + Vector3(0, 0.1, 0)), Color(0.85, 0.95, 1.1))
+				put("kapi", Transform3D(Basis(Vector3.UP, b["yaw"] + b["donus"] * ease_).scaled_local(Vector3(b["size"], minf(b["size"], 1.3) * fade, 1.2)), hero + Vector3(0, 0.1, 0)), Color(0.85, 0.95, 1.1))
 			"sunulan": # Kahramanın önünde yükselen tabak ya da kupa; kapağı varsa açılır.
 				var t: float = b["yas"]
-				var up: float = 1.25 + 0.55 * (1.0 - pow(1.0 - minf(t / 0.35, 1.0), 2.0)) + 0.03 * sin(t * 5.0)
+				var up: float = 1.0 + 0.55 * (1.0 - pow(1.0 - minf(t / 0.35, 1.0), 2.0)) + 0.03 * sin(t * 5.0)
 				var size: float = b["size"] * minf(t / 0.16, 1.0) * clampf(b["left"] / 0.2, 0.02, 1.0)
 				var at: Vector3 = hero + b["yer"] + Vector3(0, up, 0)
 				var tilt := Basis(Vector3.RIGHT, 0.45)

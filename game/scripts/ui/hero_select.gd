@@ -111,9 +111,11 @@ func _build_hero() -> void:
 		return
 
 func _play(no: int) -> void:
-	Save.hold = false
-	Roster.select(no, Save.PATH)
-	_reload()
+	var hero: Array = (Roster.open(Save.PATH)["kahramanlar"] as Array).filter(func(h: Dictionary) -> bool: return int(h["no"]) == no)
+	Packs.open_hero(hero[0]["sinif"], func() -> void: # Dosyaları gelmeden seçim yazılmaz: vazgeçen eski kahramanıyla sürer.
+		Save.hold = false
+		Roster.select(no, Save.PATH)
+		_reload())
 
 ## Son kayıt başka kahramanın üstüne yazılmasın diye sahne kayıtsız yeniden kurulur.
 func _reload() -> void:
@@ -160,8 +162,8 @@ func _build_maker() -> void:
 	if tr(_class + "_INTRO") != _class + "_INTRO": # Neden yola çıktığı (GDD 18).
 		var told := tr(_class + "_INTRO")
 		var res: Dictionary = Db.get_data(_class).get("kaynak", {})
-		if res.has("fener_yaninda"): # Kaynağının huyu.
-			told += " %s: %s" % [tr(res["ad"]), tr("UI_RES_NEAR_LAMP")]
+		if res.has("huy"): # Kaynağının huyu.
+			told += " %s: %s" % [tr(res["ad"]), tr(res["huy"])]
 		_label(told, Vector2(464, 454), 17, DIM, "Murekkep", 760.0).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_label(tr("UI_NAME"), Vector2(464, 502), 24)
 	var edit := LineEdit.new()
@@ -180,6 +182,8 @@ func _build_maker() -> void:
 
 func _choose(id: String) -> void:
 	_class = id
+	if not Packs.has_hero(id): # Yazıyı okurken inmeye başlasın.
+		Packs.fetch(Packs.List.pack_of(id))
 	_rebuild()
 
 func _create() -> void:
@@ -188,9 +192,10 @@ func _create() -> void:
 		_name = NAMES.pick_random()
 		_rebuild()
 		return
-	Save.hold = false
-	if Roster.create(clean, _class, Save.PATH) > 0:
-		_reload()
+	Packs.open_hero(_class, func() -> void:
+		Save.hold = false
+		if Roster.create(clean, _class, Save.PATH) > 0:
+			_reload())
 
 ## Portre çerçevesi. Yolu henüz açılmamış sınıf karanlıkta bir gölgedir.
 func _portrait(ci: Control, id: String, box: Rect2, known: bool) -> void:

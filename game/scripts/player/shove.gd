@@ -37,6 +37,8 @@ func tick() -> void:
 		var out := way.cross(Vector3.UP) * (1.0 if gap.dot(way.cross(Vector3.UP)) >= 0.0 else -1.0) * float(cfg.get("savur", 0.8)) + way * 0.4
 		if swarm.boss_index() != i and swarm.ground.is_walkable(swarm.pos[i] + out) and not swarm.ground.is_blocked(swarm.pos[i] + out):
 			swarm.pos[i] += out
-		Harm.afflict(swarm, i, "sersem", 1.0, float(cfg.get("sersem", 0.4)))
 		bumped.emit(player.position + way * 0.6)
+		var who: Dictionary = swarm.mind[i]
 		swarm.hit(i, float(weapon_damage.call()) * float(cfg["hasar"]) if weapon_damage.is_valid() else 1.0)
+		if i < swarm.count() and is_same(who, swarm.mind[i]): # Ölmediyse sersemler.
+			Harm.afflict(swarm, i, "sersem", 1.0, float(cfg.get("sersem", 0.4)))

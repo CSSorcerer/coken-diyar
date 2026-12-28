@@ -7,6 +7,7 @@ const PackList := preload("res://game/scripts/core/pack_list.gd")
 const PoseBank := preload("res://game/scripts/enemies/pose_bank.gd")
 const Theme_ := preload("res://game/scripts/map/theme.gd")
 const Town := preload("res://game/scripts/town/town.gd")
+const Save := preload("res://game/scripts/core/save.gd")
 const MAIN := "res://game/scenes/main.tscn"
 const GOLD := Color("ffd894")
 
@@ -18,7 +19,8 @@ var _line: Label
 func _ready() -> void:
 	_draw_screen()
 	await _step(0.0, "UI_BOOT_PAINT")
-	var ids: Array = Models.at_start(Theme_.of(Db.get_data(Town.FIRST_MAP)["gorunum"]))
+	await _hero_here()
+	var ids: Array = Models.at_start(Theme_.of(Db.get_data(Town.FIRST_MAP)["gorunum"]), Save.active_class())
 	for i in ids.size():
 		_kept.append(load("res://assets/models/%s.glb" % ids[i]))
 		Models.paint(Models.SETS[ids[i]])
@@ -33,6 +35,15 @@ func _ready() -> void:
 		await _step(0.5 + 0.2 * n / beasts.size(), "UI_BOOT_BEASTS")
 	await _step(0.7, "UI_BOOT_TOWN")
 	_open()
+
+## Kayıttaki kahramanın dosyaları ayrı pakette olabilir (web): gelmeden sahne kurulmaz.
+func _hero_here() -> void:
+	var who := Save.active_class()
+	var pack: int = PackList.pack_of(who)
+	while not Packs.has_hero(who):
+		Packs.fetch(pack)
+		_tell(0.0, "UI_HERO_LOST" if Packs.lost else "UI_HERO_WAIT", int(Packs.ratio(pack) * 100.0))
+		await get_tree().create_timer(0.1).timeout
 
 func _open() -> void:
 	var tree := get_tree()
@@ -81,11 +92,11 @@ func _step(ratio: float, key: String) -> void:
 	_tell(ratio, key)
 	await get_tree().process_frame
 
-func _tell(ratio: float, key: String) -> void:
-	_bar.scale.x = maxf(ratio, 0.001)
-	_line.text = tr(key)
+func _tell(ratio: float, key: String, percent := -1) -> void:
+	_bar.scale.x = maxf(ratio if percent < 0 else percent / 100.0, 0.001)
+	_line.text = tr(key) if percent < 0 else tr(key) % percent
 	if OS.has_feature("web"):
-		JavaScriptBridge.eval("window.diyarAdim && window.diyarAdim(%f, %s)" % [ratio, JSON.stringify(tr(key))], true)
+		JavaScriptBridge.eval("window.diyarAdim && window.diyarAdim(%f, %s)" % [ratio, JSON.stringify(_line.text)], true)
 
 func _draw_screen() -> void:
 	_screen = ColorRect.new()

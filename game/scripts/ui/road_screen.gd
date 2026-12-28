@@ -1,13 +1,14 @@
 extends CanvasLayer
 ## Sıradaki perde inerken geçişte çıkan bekleme: kâğıtta yarım çizilmiş yol. Ayak izleri inen oran kadar kırmızıya boyanır.
-## Oyuncu beklemek zorunda değil: geri dönebilir, indirme arkada sürer.
+## Kahraman inerken aynı kâğıtta onun portresi durur (`face`). Oyuncu beklemek zorunda değil: geri dönebilir, indirme arkada sürer.
 
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const SHEET := Rect2(300, 250, 680, 220)
 const STEPS := 22
 
 var packs: Node ## core/packs.gd
-var act := 2
+var act := 2 ## Beklenen paket.
+var face := "" ## Beklenen kahraman; boşsa yol.
 var line: Label
 var _go: Callable
 var _panel: Control
@@ -36,9 +37,16 @@ func setup(owner_packs: Node, wanted: int, go: Callable) -> void:
 	_say()
 	Kit.enter(_panel)
 
+func set_back(on: bool) -> void:
+	_turn.visible = on
+
 func _paint(ci: Control) -> void:
 	Kit.nine(ci, "panel", SHEET.grow(16))
 	Kit.nine(ci, "kagit", SHEET)
+	if face != "":
+		Kit.draw(ci, "beyaz", Rect2(SHEET.position + Vector2(24, -36), Vector2(108, 128)), Color(0.13, 0.10, 0.16))
+		Kit.draw_fit(ci, Kit.figure("portre", face), Rect2(SHEET.position + Vector2(28, -32), Vector2(100, 120)))
+		Kit.nine(ci, "nad_benzersiz", Rect2(SHEET.position + Vector2(18, -42), Vector2(120, 140)))
 	var done: float = packs.ratio(act) * STEPS
 	for n in STEPS:
 		var t := (n + 0.5) / STEPS
@@ -50,7 +58,7 @@ func _say() -> void:
 	if packs.state == packs.STALE:
 		line.text = tr("UI_ROAD_STALE")
 	else:
-		line.text = tr("UI_ROAD_LOST" if packs.lost else "UI_ROAD_WAIT") % percent
+		line.text = tr(("UI_HERO_" if face != "" else "UI_ROAD_") + ("LOST" if packs.lost else "WAIT")) % percent
 	if _shown != percent:
 		_shown = percent
 		_trail.queue_redraw()

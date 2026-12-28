@@ -204,7 +204,7 @@ void fragment() {
 	} else if (k == 24) { // Kar: üç derinlikte eğik yağan taneler
 		float snow = 0.0;
 		for (int s = 0; s < 3; s++) {
-			vec2 g = UV * (7.0 + 5.0 * float(s)) + vec2(d.z * 7.0 + t * (1.5 + float(s)), -t * (9.0 - 2.0 * float(s)));
+			vec2 g = UV * (15.0 + 8.0 * float(s)) + vec2(d.z * 7.0 + t * (3.0 + 2.0 * float(s)), -t * (19.0 - 4.0 * float(s)));
 			vec2 c = floor(g);
 			float h = fract(sin(dot(c, vec2(12.99, 78.23))) * 43758.5);
 			vec2 o = vec2(0.3 + 0.4 * h, 0.3 + 0.4 * fract(h * 7.3));

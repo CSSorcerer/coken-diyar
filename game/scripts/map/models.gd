@@ -16,7 +16,7 @@ const SETS := {"MDL_024": "mezarlik", "MDL_025": "kurye", "MDL_026": "tumsek", "
 	"MDL_111": "sovalye", "MDL_117": "kiler"} ## Boyanmış modellerin atlası.
 
 const PackList := preload("res://game/scripts/core/pack_list.gd")
-const HEROES := {"kurye": 0.62, "tavuk": 1.05, "sovalye": 0.62} ## Kendi fenerinin altında duranların boya parlaklığı: patlamasın, kararmasın.
+const HEROES := {"kurye": 0.62, "tavuk": 1.05, "sovalye": 0.85} ## Kendi fenerinin altında duranların boya parlaklığı: patlamasın, kararmasın.
 const TOWN_KIT := "MDL_031" ## Kasaba hep kuruludur.
 
 static var kept: Array = [] ## Sahnedeki konağın takımları: bölge değişince de bellekte kalır (town/settlement.gd).
@@ -139,9 +139,9 @@ static func instance(id: String) -> Node3D:
 	return scene
 
 ## Açılışta yüklenenler: kahraman, kişiler, 1. perdenin canavarları, kasaba ve ilk bölgenin (`look`) takımı. Öbürleri bölgesine girilince.
-static func at_start(look: Dictionary) -> Array:
+static func at_start(look: Dictionary, class_id := "") -> Array:
 	return SETS.keys().filter(func(id: String) -> bool:
-		return not PackList.is_late(id) and (not SETS[id] in KITS or id in [TOWN_KIT, look["takim"], look["yikim"]["takim"]]))
+		return not PackList.is_late(id) and PackList.hero_of(id) in ["", class_id] and (not SETS[id] in KITS or id in [TOWN_KIT, look["takim"], look["yikim"]["takim"]]))
 
 ## Bölge değişirken: yalnız `kits` takımları ve kasaba bellekte kalır; başka bölgenin takımı ve ileri perdelerin modeli düşer.
 ## Bir daha gerekirse kendiliğinden yeniden yüklenir.

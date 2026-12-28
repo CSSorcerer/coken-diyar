@@ -3,6 +3,7 @@ extends Control
 
 const Hero := preload("res://game/scripts/core/hero.gd")
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
+## Son değer sınıfın kendi kaynağıdır: Mana, Warmth, Cold... (CHR `kaynak.ad`).
 const VALUES := [["guc", "UI_DAMAGE"], ["yuva_yan_el", "UI_DEFENSE"], ["canlilik", "UI_HEALTH"], ["enerji", "UI_MANA"]]
 
 var hero: RefCounted
@@ -66,7 +67,7 @@ func _build() -> void:
 	for k in 4:
 		var at := Vector2(266 + (k % 2) * 160, 506 + (k / 2) * 76)
 		Kit.label(stage, str(values[k]), at, 24, "Murekkep")
-		Kit.label(stage, tr(VALUES[k][1]), at + Vector2(0, 28), 18, "Murekkep", Color(Kit.INK, 0.7))
+		Kit.label(stage, tr(VALUES[k][1] if k < 3 else hero.base.get("kaynak", {}).get("ad", VALUES[k][1])), at + Vector2(0, 28), 18, "Murekkep", Color(Kit.INK, 0.7))
 	Kit.label(stage, "%s: %d" % [tr("UI_POINTS"), hero.points], Vector2(580, 84), 30, "MurekkepBaslik", Kit.WAX if hero.points > 0 else Kit.INK)
 	for k in Hero.ATTRIBUTES.size():
 		var attribute: String = Hero.ATTRIBUTES[k]

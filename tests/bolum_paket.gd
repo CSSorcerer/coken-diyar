@@ -101,6 +101,56 @@ func test_indirme_dener_ve_bekler() -> void:
 
 func test_bekleme_yazisi() -> void:
 	var text := FileAccess.get_file_as_string("res://localization/metin.csv")
-	for key: String in ["UI_ROAD_WAIT", "UI_ROAD_LOST", "UI_ROAD_BACK", "UI_ROAD_STALE", "UI_ROAD_RELOAD"]:
+	for key: String in ["UI_ROAD_WAIT", "UI_ROAD_LOST", "UI_ROAD_BACK", "UI_ROAD_STALE", "UI_ROAD_RELOAD", "UI_HERO_WAIT", "UI_HERO_LOST"]:
 		t.check(text.contains(key + ","), key + " yazısı yok")
 	t.check(TranslationServer.get_translation_object("en").get_message("UI_ROAD_WAIT") % 40 == "The road ahead is still being drawn… 40%", "bekleme cümlesi")
+
+## Kurye'den başka her açık kahramanın modeli, atlası, arayüzü ve sesi kendi paketindedir; portresi ana pakette kalır.
+func test_kahraman_paketi() -> void:
+	var db: Node = t._db()
+	var kit: GDScript = load("res://game/scripts/ui/ui_kit.gd")
+	var inside := {}
+	for id: String in db.registry:
+		if not id.begins_with("CHR_") or db.registry[id]["status"] != "active":
+			continue
+		var pack: int = PackList.pack_of(id)
+		t.check((pack == 0) == (id == "CHR_001"), id + " paketi: %d" % pack)
+		if pack == 0:
+			continue
+		var files: Array = PackList.plan()[str(pack)]["dosya"]
+		inside[id] = files
+		t.check(files.has("assets/models/%s.glb" % db.get_data(id)["model"]) and files.has("assets/arayuz/kahraman_%s.webp" % id), id + ": modeli ya da atlası pakette değil")
+		t.check(PackList.hero_of(db.get_data(id)["model"]) == id and not PackList.is_late(db.get_data(id)["model"]), id + ": bölge değişince bellekten düşmemeli")
+		t.check(kit.has("portre_" + id) and kit.sheet("portre_" + id).resource_path.ends_with("kahraman_portre.webp"), id + ": portre ana pakette olmalı")
+	t.check(not Models.at_start((load("res://game/scripts/map/theme.gd") as GDScript).of("mezarlik_yolu")).has("MDL_110"), "Kurye açılırken öteki kahraman yüklenmemeli")
+	t.check(Models.at_start((load("res://game/scripts/map/theme.gd") as GDScript).of("mezarlik_yolu"), "CHR_003").has("MDL_111"), "Şövalye'nin modeli açılışta hazırlanmalı")
+	# Paketteki ses yalnız o kahramanın olaylarında çalar; ortak olay onu isterse paket yokken susardı.
+	var voices := {}
+	for id: String in inside:
+		voices[id] = String(db.get_data(id)["govde"]["ses"])
+	var rules: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/ses_olaylari.json"))
+	for id: String in inside:
+		for path: String in inside[id]:
+			if path.get_extension() != "ogg":
+				continue
+			var sound := path.get_file().left(7)
+			for event: String in rules["olaylar"]:
+				if (rules["olaylar"][event]["ses"] as Array).has(sound):
+					# yetenek_*: yalnız yandaşı olan sınıfın (Tavuk) olayları.
+					var mine: bool = event.begins_with(voices[id] + "_") or event in ["civciv_bosta", "sovalye_savurur", "sovalye_keser", "buz_tutar", "buz_kirilir",
+						"yetenek_dogar", "yetenek_gagalar", "yetenek_yandas_olur", "yetenek_perde"] or db.get_data(event.left(7)).get("sinif", "") == id
+					t.check(mine, "%s sesi ortak olayda: %s" % [sound, event])
+			t.check(not JSON.stringify(rules["canavarlar"]).contains(sound) and not JSON.stringify(rules["bolgeler"]).contains(sound), sound + " bölgede ya da canavarda da çalıyor")
+	db.free()
+
+## Paketi inmemiş kahraman seçilirse beklenir; hazırsa hemen geçilir.
+func test_kahraman_beklenir() -> void:
+	var p := _bare()
+	p._here = {2: true, 3: true, 102: false, 103: true}
+	t.check(p.has_hero("CHR_001") and not p.has_hero("CHR_002") and p.has_hero("CHR_003"), "eldeki kahramanlar")
+	var gone := [0]
+	p.open_hero("CHR_003", func() -> void: gone[0] += 1)
+	t.check(gone[0] == 1, "hazır kahraman beklemez")
+	p.fetch(102)
+	t.check(p._queue == ([102] as Array[int]) and p.ratio(102) == 0.0, "eksik kahraman sıraya girer")
+	p.free()

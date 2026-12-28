@@ -150,6 +150,10 @@
    4
   ],
   "dosya": [
+   "assets/models/MDL_090.glb",
+   "assets/models/MDL_090_sade.glb",
+   "assets/textures/sehir_renk.jpg",
+   "assets/textures/sehir_kabartma.png",
    "assets/audio/SFX_195.ogg",
    "assets/audio/SFX_195_2.ogg",
    "assets/audio/SFX_196.ogg",

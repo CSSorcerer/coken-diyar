@@ -7,10 +7,10 @@ static func paint(where: Node3D, part: String, kind: float) -> void:
 		return
 	var mat: ShaderMaterial = (load("res://game/scripts/map/air.gd") as GDScript).shader("su")
 	var models: GDScript = where.room.painted.layers.Models
-	mat.set_shader_parameter("renk", (models.paint("sehir") as ShaderMaterial).get_shader_parameter("renk"))
+	mat.set_shader_parameter("renk", (models.paint(models.SETS[where.room.painted.layers.kit]) as ShaderMaterial).get_shader_parameter("renk"))
 	mat.set_shader_parameter("tur", kind)
 	mat.render_priority = -2 if kind > 1.5 else -1 # Olay resimleri hep suyun üstüne çizilir.
-	where.room.painted.layers.define(part, models.mesh("MDL_090:" + part), mat)
+	where.room.painted.layers.define(part, models.mesh("%s:%s" % [where.room.painted.layers.kit, part]), mat)
 
 static func put(where: Node3D, part: String, at: Vector3, basis := Basis.IDENTITY) -> Dictionary:
 	if where.room.painted == null:

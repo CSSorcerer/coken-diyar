@@ -112,8 +112,7 @@ func open_sides(at: Vector2i) -> Array:
 	return SIDES.filter(func(side: Vector2i) -> bool: return open_tiles.has(at + side))
 
 func _find_path(start: int, exit: int) -> void:
-	if exit < 0:
-		return
+	if exit < 0: return
 	var star := AStarGrid2D.new()
 	star.region = Rect2i(0, 0, grid.width, grid.height)
 	star.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER

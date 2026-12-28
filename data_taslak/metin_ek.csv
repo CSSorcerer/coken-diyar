@@ -3,19 +3,8 @@ BOS_001_SAY_1,Yer hazır. Yat.,Your place is ready. Lie down.
 BOS_001_SAY_2,Yarım bırakmam. Hiç bırakmadım.,I don't leave work half done. Never have.
 BOS_001_SAY_3,Herkese yer var. Herkese... yer var.,There's room for everyone. There's room... for everyone.
 BOS_001_DIE,Benimkini... biraz geniş kazdım.,I dug mine... a little wide.
-ENM_030_NAME,Boğulmuş Memur,Drowned Clerk
-ENM_031_NAME,Sahte Fener,False Lantern
-ENM_032_NAME,Midyeli Hamal,Barnacle Porter
-ENM_033_NAME,Kül Kâtibi,Ash Scribe
-ENM_034_NAME,Cüruf,Slag
-ENM_035_NAME,Tıkırdak,Ticker
-ENM_036_NAME,Saniye Kolu,Second Hand
-ENM_037_NAME,İmzasız,The Unsigned
 BOS_004_NAME,Son Posta Müdürü,The Last Postmaster
 MAP_019_NAME,Gelgit Konağı,Low Tide Relay
-MAP_004_NAME,Batık Şehir,Sunken City
-MAP_006_NAME,Kül Ocağı,Ash Furnace
-MAP_005_NAME,Saat Kulesi,Clock Tower
 MAP_021_NAME,Bir Dakika Kala,The Minute Before
 MAP_020_NAME,Ölü Mektuplar Dairesi,Dead Letter Office
 MAP_022_NAME,Kayıp Eşya,Lost Property
@@ -147,17 +136,6 @@ BOS_004_SAY_3,Bir dakika. Yalnız bir dakika istedim.,One minute. All I asked fo
 BOS_004_SAY_4,"Haber gelmezse, olmamıştır.","If the news never comes, it never happened."
 BOS_004_DIE,Kapıyı... çalabilirdin.,You could have... knocked.
 BOS_004_CHR_005,Usta. Bana durdurmayı öğrettin. Başlatmayı neden öğretmedin?,Master. You taught me how to stop it. Why did you never teach me how to start?
-ENM_030_TITLE_1,Alıcı Balık,Addressee: Fish
-ENM_031_TITLE_1,Tuzlu Rıza,Brine Riza
-ENM_032_TITLE_1,Kısmet'in Kaptanı,Captain of the Fortune
-ENM_033_TITLE_1,Emir On Üç,Order Thirteen
-ENM_034_TITLE_1,Közün Kızı,Ember's Daughter
-ENM_034_TITLE_2,Yanmayan,The One That Wouldn't Burn
-ENM_036_TITLE_1,Çeyrek Kala,Quarter To
-ENM_035_TITLE_1,Eksik Diş,Missing Tooth
-ENM_036_TITLE_2,Sabırlı,The Patient One
-ENM_036_TITLE_3,Numara Bir,Now Serving One
-ENM_035_TITLE_2,Teyzenin Saati,Auntie's Clock
 UI_UNIQUE_SOCK,Son Çorap,The Last Sock
 UI_RES_MINUTES,Dakika,Minutes
 UI_RES_DEBT,Borç,Owed

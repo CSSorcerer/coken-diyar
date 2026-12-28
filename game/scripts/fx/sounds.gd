@@ -9,6 +9,7 @@ const MAP := {
 	"kanat": "karga",
 	"can_son_ses": "can_son_ses", "kutuk_yarilir": "kutuk_yarilir", "sayfalar_birakilir": "sayfalar_birakilir", "sayfalar_iner": "sayfalar_iner", "kitap_kapandi": "kitap_kapandi",
 	"paydos_dudugu": "paydos_dudugu", "balyoz_birakilir": "balyoz_birakilir", "lamba_kisilir": "lamba_kisilir", "vardiya_cikar": "vardiya_cikar", "plaka_isim": "plaka_isim", "sarki_biter": "sarki_biter", "tekerlek_doner": "tekerlek_doner", "buz_boydan": "buz_boydan",
+	"cam_catlar": "cam_catlar", "son_tik": "son_tik", "altmis": "altmis", # 4. perdenin ölümleri.
 }
 
 ## Sesi başka dosyanın çaldığı olaylar; yeni bir istek ya buraya ya MAP'e yazılır (test bakar).

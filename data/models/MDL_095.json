@@ -14,5 +14,19 @@
   "hide",
   "rise"
  ],
- "kemik_en_cok": 32
+ "kemik_en_cok": 32,
+ "kesim": {
+  "fener": [
+   [
+    "fener"
+   ],
+   ""
+  ],
+  "cene": [
+   [
+    "dis_alt"
+   ],
+   ""
+  ]
+ }
 }

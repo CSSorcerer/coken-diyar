@@ -1457,3 +1457,25 @@ ITM_170_NAME,Önce Sen,After You
 ITM_170_LORE,"Kapıda karşılaşan iki ihtiyarın kavgası üstüne yazılı: önce sen, yok önce sen.","It carries the whole argument of two old people at a gate: after you. No, after you."
 TRP_016_NAME,Buhar Izgarası,Steam Grate
 TRP_017_NAME,Sarkaç,Pendulum
+ENM_030_NAME,Boğulmuş Memur,Drowned Clerk
+ENM_031_NAME,Sahte Fener,False Lantern
+ENM_032_NAME,Midyeli Hamal,Barnacle Porter
+ENM_033_NAME,Kül Kâtibi,Ash Scribe
+ENM_034_NAME,Cüruf,Slag
+ENM_035_NAME,Tıkırdak,Ticker
+ENM_036_NAME,Saniye Kolu,Second Hand
+ENM_037_NAME,İmzasız,The Unsigned
+MAP_004_NAME,Batık Şehir,Sunken City
+MAP_006_NAME,Kül Ocağı,Ash Furnace
+MAP_005_NAME,Saat Kulesi,Clock Tower
+ENM_030_TITLE_1,Alıcı Balık,Addressee: Fish
+ENM_031_TITLE_1,Tuzlu Rıza,Brine Riza
+ENM_032_TITLE_1,Kısmet'in Kaptanı,Captain of the Fortune
+ENM_033_TITLE_1,Emir On Üç,Order Thirteen
+ENM_034_TITLE_1,Közün Kızı,Ember's Daughter
+ENM_034_TITLE_2,Yanmayan,The One That Wouldn't Burn
+ENM_036_TITLE_1,Eksik Diş,Missing Tooth
+ENM_035_TITLE_1,Çeyrek Kala,Quarter To
+ENM_036_TITLE_2,Sabırlı,The Patient One
+ENM_036_TITLE_3,Numara Bir,Now Serving One
+ENM_035_TITLE_2,Teyzenin Saati,Auntie's Clock

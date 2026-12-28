@@ -32,7 +32,7 @@ func known(map: String) -> bool:
 ## Yeni açılan perdenin konağı: boss yenildiyse taşına dokunmadan da gidilir.
 func _new_hub() -> String:
 	var n: int = main.hero.journey.reach(Acts.all())
-	return Acts.act(n)["konak"] if n > 1 and Acts.is_open(db, n) else ""
+	return Acts.door(db, n) if n > 1 and Acts.is_open(db, n) else ""
 
 ## Sekmesi görünen perdeler: açık olanlar.
 func pages() -> Array:

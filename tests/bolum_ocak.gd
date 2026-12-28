@@ -194,11 +194,9 @@ func test_ortak_kiriklar() -> void:
 			t.check(Models._open(id).has(part), "%s: %s yok" % [id, part])
 	t.check(Dial.numeral_at(12).z < -11.0 and Dial.numeral_at(3).x > 11.0, "kadran: XII arkada, III sağda")
 
-## Canavarları gelene dek üç bölge taslaktadır: oyundan gidilmez.
-func test_ocak_kapali() -> void:
+## Son arena verisi gelene dek kuleden oraya merdiven konmaz; gelince kendiliğinden açılır.
+func test_arena_verisi_gelince_acilir() -> void:
+	var acts: GDScript = load("res://game/scripts/core/acts.gd")
 	var db: Node = t._db()
-	for id: String in WANT:
-		for other: String in db.registry:
-			if other.begins_with("MAP_") and db.has_id(other) and not db.has_id(id):
-				t.check(db.get_data(other).get("cikis", "") != id, "%s çıkışı henüz kapalı %s bölgesine gidiyor" % [other, id])
+	t.check(acts.leads(db, db.get_data("MAP_005")) == ("MAP_021" if db.has_id("MAP_021") else ""), "kulenin çıkışı")
 	db.free()

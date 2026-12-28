@@ -151,7 +151,7 @@ func tick(delta: float, player_pos: Vector3, _minutes: float) -> float:
 	hit = Harm.heavier(self, hit, BossBrain.move_slams(self, delta, player_pos), {})
 	return Mind.move_omens(self, delta, player_pos, hit)
 
-func damage_of(i: int) -> float: return 0.0 if mind[i].has("kopya") else float(defs[kind[i]]["hasar"]) * float(RANKS[champion[i]]["hasar"]) * damage_power * (1.25 if mind[i].has("cosku") else 1.0)
+func damage_of(i: int) -> float: return 0.0 if mind[i].has("kopya") else float(defs[kind[i]]["hasar"]) * float(RANKS[champion[i]]["hasar"]) * damage_power * (1.25 if mind[i].has("cosku") else 1.0) * float(mind[i].get("vurus_kat", 1.0))
 
 ## Gövdenin sıradan canavardan fazlası (boss).
 func girth(i: int) -> float: return maxf(float(defs[kind[i]].get("yaricap", RADIUS)) - RADIUS, 0.0)
@@ -183,7 +183,7 @@ func hit(i: int, amount: float, type := "fiziksel") -> void:
 ## Direnci, zaafı hesaplanmış darbe (birkaç türü olan silah darbesi doğrudan buraya gelir).
 func wound(i: int, amount: float) -> void:
 	if mind[i].has("dokunulmaz"):
-		return
+		return Act3.Act4.refused(self, i)
 	hp[i] -= amount
 	flash[i] = 0.1
 	if pack[i] >= 0:
@@ -212,7 +212,7 @@ func damage_points(points: Array[Vector3], radius: float, amount: float, type :=
 
 ## Son elemanı boşalan yere taşır; dolaşan kod sondan başa gitmeli.
 func _remove(i: int, fell: bool) -> void:
-	if not fell and Act3.keeps(self, i): return # Buz tuttu, kalkacak.
+	if not fell and Act3.keeps(self, i): return # Buz tuttu ya da ikiye ayrılıyor.
 	var at := pos[i]
 	var data: Dictionary = defs[kind[i]].merged({"look": look[i], "etkiler": fx[i].keys(), "boy": mind[i].get("boy", 1.0)})
 	data["tecrube"] *= RANKS[champion[i]]["tecrube"] * power

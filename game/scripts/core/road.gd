@@ -109,7 +109,7 @@ func way_on() -> String:
 	var act := Acts.arena_of(main.map_id)
 	if act == 0 or not Acts.is_open(Db, act + 1) or not main.hero.journey.bosses.has(Acts.act(act)["boss"]):
 		return ""
-	return Acts.act(act + 1)["konak"]
+	return Acts.door(Db, act + 1)
 
 func _open_way() -> void:
 	main.exit_at = main.room.farthest(main.start_at)

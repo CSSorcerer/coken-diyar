@@ -12,5 +12,19 @@
   "hit",
   "die"
  ],
- "kemik_en_cok": 32
+ "kemik_en_cok": 32,
+ "kesim": {
+  "kalem": [
+   [
+    "kalem"
+   ],
+   ""
+  ],
+  "yuz": [
+   [
+    "kafa"
+   ],
+   ""
+  ]
+ }
 }

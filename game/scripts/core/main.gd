@@ -128,9 +128,9 @@ func load_map(id: String) -> void:
 	var start: Array = map.get("baslangic", [0, 0])
 	start_at = room.nearest_safe(Vector3(start[0], 0, start[1])) if map.has("baslangic") else Vector3.ZERO
 	room.protect(start_at)
-	exit_at = room.farthest(start_at) if map.has("cikis") else Vector3.INF
-	exit_marker.visible = map.has("cikis")
-	if map.has("cikis"):
+	exit_at = room.farthest(start_at) if Acts.leads(Db, map) != "" else Vector3.INF
+	exit_marker.visible = exit_at != Vector3.INF
+	if exit_marker.visible:
 		room.protect(exit_at)
 		exit_marker.position = exit_at
 	traps.build(rows, Acts.living(Db, map, "tuzaklar"), map_seed + 3)

@@ -3,8 +3,7 @@ extends RefCounted
 ## Canavarın adımı da türünü anlatır: Toslayan yeri titretir, Gözcü değmeden soğuk bırakır, Tümsek tırnağıyla çizer.
 
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
-const Act2 := preload("res://game/scripts/fx/deaths_act2.gd")
-const Act3 := preload("res://game/scripts/fx/deaths_act3.gd")
+const Act4 := preload("res://game/scripts/fx/deaths_act4.gd") ## `kit`: gövdenin perdesi.
 const CONTACTS := [0.3, 0.8] ## Koşu klibinde ayağın yere bastığı anlar (0-1).
 const BEATS := {"kabuk": 4, "plaka": 2, "kefen": 1, "mezar": 2, "toprak": 2, "yas": 1, "kagit": 1} ## Koşu klibinde kaç basış.
 
@@ -146,4 +145,4 @@ func _track(body: String, at: Vector3, way: Vector3, beat: int, rush: bool, size
 			s.shaken.emit(0.07)
 			s.say("adim_toslayan")
 		_:
-			(Act3 if Act3.BODIES.has(body) else Act2).track(s, body, at, side, yaw, beat, rush, size)
+			Act4.kit(body).track(s, body, at, side, yaw, beat, rush, size)

@@ -1,0 +1,35 @@
+{
+ "id": "ENM_037",
+ "ad": "İmzasız",
+ "can": 31,
+ "hiz": 3.6,
+ "hasar": 16,
+ "tecrube": 1.5,
+ "model": "MDL_101",
+ "davranis": "yuru",
+ "ganimetsiz": true,
+ "direnc": {},
+ "olum": {
+  "tur": "cok",
+  "parca": 3,
+  "iz": "bos_uniforma"
+ },
+ "taktik": "kusat",
+ "akil": "imzasiz",
+ "yavru": "ENM_037",
+ "dogus_klip": "rise",
+ "atil": {
+  "menzil": 5.0,
+  "uyari": 0.5,
+  "bekleme": 3.0,
+  "hiz": 9.0,
+  "sure": 0.45,
+  "hasar": 1.0,
+  "etki": {
+   "bagli": [
+    1.0,
+    0.5
+   ]
+  }
+ }
+}

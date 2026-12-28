@@ -1,0 +1,63 @@
+{
+ "id": "MAP_004",
+ "ad": "Batık Şehir",
+ "perde": 4,
+ "gorunum": "batik_sehir",
+ "odalar": [
+  "ROM_045",
+  "ROM_046",
+  "ROM_047",
+  "ROM_048",
+  "ROM_049"
+ ],
+ "merkez_oda": "ROM_049",
+ "boyut": [
+  3,
+  3
+ ],
+ "baslangic": [
+  0,
+  30
+ ],
+ "dusmanlar": [
+  "ENM_030",
+  "ENM_031",
+  "ENM_032"
+ ],
+ "tuzaklar": [
+  "TRP_014"
+ ],
+ "coken": true,
+ "cokme_aralik": 10,
+ "guc": 4.7,
+ "cikis": "MAP_006",
+ "obek": {
+  "sayi": 26,
+  "boyut": [
+   3,
+   7
+  ],
+  "sampiyon_sans": 0.33,
+  "benzersiz": 2,
+  "en_az_uzaklik": 12
+ },
+ "mekanik": [
+  {
+   "tur": "asili_dalga",
+   "sayi": 6,
+   "yaricap": 3.0,
+   "uyari": 1.2
+  },
+  {
+   "tur": "su_perdesi",
+   "sayi": 5,
+   "mermi_durdurur": true
+  }
+ ],
+ "hedef_seviye": [
+  19,
+  21
+ ],
+ "dayanim": 4.2,
+ "esya_seviyesi": 28
+}

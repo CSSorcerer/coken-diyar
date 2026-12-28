@@ -5,6 +5,7 @@ extends RefCounted
 const Far := preload("res://game/scripts/enemies/act3_far.gd")
 const Beast := preload("res://game/scripts/enemies/act3_beast.gd")
 const Carts := preload("res://game/scripts/enemies/act3_carts.gd")
+const Act4 := preload("res://game/scripts/enemies/act4.gd")
 const HUSH := 0.25 ## Buz tutarken dokunulmaz: onu düşüren darbenin artığı heykeli de kırmasın.
 
 static func act(s: RefCounted, i: int, delta: float, hero: Vector3, data: Dictionary) -> void:
@@ -21,9 +22,12 @@ static func act(s: RefCounted, i: int, delta: float, hero: Vector3, data: Dictio
 			Beast.tub(s, i, delta, hero, data)
 		"at":
 			Beast.pony(s, i, delta, hero, data)
+		_: # 4. perde
+			Act4.act(s, i, delta, hero, data)
 
 ## Bölgeye konurken: Fener Yutan karanlıkta büzülür (act2.gd `pusu`), Sarkıt tavandadır.
 static func settle(s: RefCounted, i: int) -> void:
+	Act4.settle(s, i)
 	if s.defs[s.kind[i]]["akil"] == "sarkit":
 		s.mind[i].merge({"gizli": true, "klip": "fall", "klip_an": 0.0, "boy": 0.001, "dokunulmaz": true}, true) # Tavanda görünmez; yalnız yerdeki gölgesi haber verir.
 
@@ -61,6 +65,8 @@ static func dazzle(s: RefCounted, i: int, rule: Array) -> void:
 
 ## Vardiyası bitmeyen ölmez, buz tutar: true ise sürüden silinmez. Yanan donamaz; heykel ikinci darbede gerçekten kırılır.
 static func keeps(s: RefCounted, i: int) -> bool:
+	if Act4.Ash.parts(s, i): # Cüruf ikiye ayrılır.
+		return true
 	var rule: Dictionary = s.defs[s.kind[i]].get("yeniden_kalk", {})
 	var m: Dictionary = s.mind[i]
 	if rule.is_empty() or m.has("heykel") or m.has("sil") or m.has("kopya") or s.fx[i].has("yanik"):

@@ -28,17 +28,27 @@ static func damage_power(map: Dictionary) -> float:
 		_exponent = float(JSON.parse_string(FileAccess.get_file_as_string("res://data/denge.json"))["hasar_us"])
 	return pow(power, _exponent)
 
-## Oyunda açık mı: konağı ve ilk bölgesi veride, ikisi de deneme değil.
+## Perdenin kapısı: konağı; konak henüz veride yoksa ilk bölgesi (yol yarıda kalmaz, konak gelince kendiliğinden araya girer).
+static func door(db: Node, n: int) -> String:
+	var hub: String = act(n)["konak"]
+	return hub if hub == "" or db.has_id(hub) else String(act(n)["ilk"])
+
+## Bölgenin götürdüğü yer; henüz veride olmayan yere (son arena) merdiven konmaz.
+static func leads(db: Node, map: Dictionary) -> String:
+	var next: String = map.get("cikis", "")
+	return next if db.has_id(next) else ""
+
+## Oyunda açık mı: kapısı ve ilk bölgesi veride, ikisi de deneme değil.
 static func is_open(db: Node, n: int) -> bool:
 	if n < 1 or n > all().size():
 		return false
 	var plan := act(n)
-	return [plan["konak"], plan["ilk"]].all(func(id: String) -> bool: return id == "" or (db.has_id(id) and not db.get_data(id).has("deneme")))
+	return [door(db, n), plan["ilk"]].all(func(id: String) -> bool: return id == "" or (db.has_id(id) and not db.get_data(id).has("deneme")))
 
 ## Geçit taşı olan duraklar: önce konak ("" köy), sonra açık bölgeler.
 static func stops(db: Node, n: int) -> Array:
 	var plan := act(n)
-	return [plan["konak"]] + (plan["gecitler"] as Array).filter(func(id: String) -> bool: return db.has_id(id) and not db.get_data(id).has("deneme"))
+	return [plan["konak"]].filter(func(id: String) -> bool: return id == "" or db.has_id(id)) + (plan["gecitler"] as Array).filter(func(id: String) -> bool: return db.has_id(id) and not db.get_data(id).has("deneme"))
 
 ## Bu bölge bir perdenin arenasıysa o perde; değilse 0.
 static func arena_of(map: String) -> int:

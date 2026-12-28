@@ -99,7 +99,7 @@ func _fall_down(at: Vector3, data: Dictionary, fell: bool) -> void:
 	if fell or not d.has("size"):
 		return
 	d["from"] = Anim.row(d, PoseBank.of(data["model"])["clips"])
-	d.merge({"id": data["id"], "at": at, "clip": "die", "t": 0.0, "mix": 0.0}, true)
+	d.merge({"id": data["id"], "at": at, "clip": "die", "t": d.get("olum_an", 0.0), "mix": 0.0}, true)
 	_corpses.append(d)
 	if _corpses.size() > corpse_cap:
 		for old in _corpses: # En eskisi yerine batar, birden silinmez.

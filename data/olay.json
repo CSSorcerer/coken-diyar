@@ -52,7 +52,15 @@
   "ENM_024": "ocak_ati",
   "ENM_025": "buz_rahibe",
   "ENM_026": "madenci",
-  "BOS_003": "asansor"
+  "BOS_003": "asansor",
+  "ENM_030": "memur",
+  "ENM_031": "sahte_fener",
+  "ENM_032": "hamal",
+  "ENM_033": "katip",
+  "ENM_034": "curuf",
+  "ENM_035": "tazi",
+  "ENM_036": "saniye",
+  "ENM_037": "imzasiz"
  },
  "mermi": {
   "ITM_014": "posta",

@@ -1,0 +1,40 @@
+{
+ "id": "ENM_031",
+ "ad": "Sahte Fener",
+ "can": 48,
+ "hiz": 3.0,
+ "hasar": 22,
+ "tecrube": 3,
+ "model": "MDL_095",
+ "davranis": "pusu",
+ "pusu": {
+  "kilik": "fener",
+  "hazirlik": 0.5,
+  "yaricap": 1.5,
+  "hasar": 1.1
+ },
+ "yaricap": 0.55,
+ "sahte_ganimet": 0.25,
+ "direnc": {
+  "ates": 0.25
+ },
+ "olum": {
+  "tur": "devril",
+  "parca": 3,
+  "iz": "su_birikintisi"
+ },
+ "taktik": "kusat",
+ "uyanma_m": 2.8,
+ "adlar": 1,
+ "akil": "sahte_fener",
+ "yavru": "ENM_030",
+ "aralik_m": 5.0,
+ "obek_boyut": [
+  2,
+  3
+ ],
+ "yasak_ozellik": [
+  "isinlanan",
+  "cagiran"
+ ]
+}

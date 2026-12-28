@@ -24,6 +24,8 @@ static func dealt(s: RefCounted, i: int, amount: float, type: String) -> float:
 		s.Act3.dazzle(s, i, s.defs[s.kind[i]]["isiga_bakar"])
 	if s.Act3.exposed(s, i): # Yanan lambanın dibinde.
 		amount *= float(s.defs[s.kind[i]]["isik_zaaf"][1])
+	if s.mind[i].has("kabuk"): # Hamalın yükü önden geleni tutar.
+		amount = s.Act3.Act4.shell(s, i, amount)
 	if s.mind[i].has("okur") and s.packs.has(-9) and (s.mind[i]["yon"] as Vector3).dot(s.packs[-9]["yer"] - s.pos[i]) < 0.0: # Okuyan boss arkasını görmez.
 		amount *= float(s.defs[s.kind[i]].get("arkadan", 1.0))
 	return amount * (1.0 - resist(s, i, type)) * Status.weakness(s.fx[i])
@@ -39,6 +41,8 @@ static func afflict(s: RefCounted, i: int, kind: String, power: float, time: flo
 		return false
 	if s.mind[i].has("hamle") and Status.stopped(s.fx[i]): # Sersemleyen hamlesini yarıda bırakır.
 		s.Moves.cancel(s, i)
+	if fresh and kind in ["sersem", "donma"]:
+		s.Act3.Act4.stunned(s, i)
 	if fresh:
 		s.did.emit("etki_" + kind, s.pos[i], {"id": s.kind[i]})
 	return true
@@ -65,7 +69,7 @@ static func heavier(s: RefCounted, best: float, amount: float, how: Dictionary, 
 
 ## Değme hasarı.
 static func touch(s: RefCounted, i: int, best: float) -> float:
-	if s.mind[i].has("gizli") or s.mind[i].has("heykel") or Status.stopped(s.fx[i]):
+	if s.mind[i].has("gizli") or s.mind[i].has("heykel") or s.mind[i].has("durur") or Status.stopped(s.fx[i]):
 		return best
 	s.mind[i]["degdi"] = true
 	return heavier(s, best, s.damage_of(i), s.defs[s.kind[i]].get("vurus", {}), s.mind[i])

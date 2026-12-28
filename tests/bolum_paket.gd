@@ -9,9 +9,6 @@ const RoadScreen := preload("res://game/scripts/ui/road_screen.gd")
 
 var t: SceneTree ## tests/run.gd
 
-func _init(runner: SceneTree) -> void:
-	t = runner
-
 func _models_in(files: Array) -> Array:
 	return files.filter(func(f: String) -> bool: return f.ends_with(".glb")).map(func(f: String) -> String: return f.get_file().get_basename())
 

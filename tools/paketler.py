@@ -85,7 +85,7 @@ def cikar() -> dict:
         for i in perde[n]:
             if dosyalar(i):
                 ev.setdefault(i, n)
-    return {str(n): {"gerek": sorted({ev[i] for i in perde[n] if i in ev}), "dosya": [a for i in sorted(ev) if ev[i] == n for a in dosyalar(i)]} for n in PERDELER}
+    return {str(n): {"gerek": sorted({ev[i] for i in perde[n] if i in ev}), "dosya": list(dict.fromkeys(a for i in sorted(ev) if ev[i] == n for a in dosyalar(i)))} for n in PERDELER}
 
 
 # ================= Paket dosyası (Godot PCK, sürüm 3 ve 4; dizin sonda, dosya yerleri file_base'e göredir)

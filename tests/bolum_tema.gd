@@ -9,9 +9,6 @@ const FACING := ["ev_yikik", "kervan", "kamp", "posta_kutusu", "iskelet", "kulub
 
 var t: SceneTree ## tests/run.gd
 
-func _init(runner: SceneTree) -> void:
-	t = runner
-
 func test_orman_ve_maden_dosemesi() -> void:
 	var db: Node = t._db()
 	for id: String in MAPS:

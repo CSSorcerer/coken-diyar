@@ -29,6 +29,8 @@ static func act(s: RefCounted, i: int, delta: float, hero: Vector3, data: Dictio
 ## Bölgeye konurken ve yerine dönünce: Şapkacık yere oturup mantar, Kökayak gömülür, yalnız kök uçları görünür; Ödünç Ses sırtını döner.
 static func settle(s: RefCounted, i: int) -> void:
 	var m: Dictionary = s.mind[i]
+	if s.defs[s.kind[i]].has("akil"):
+		s.Act3.settle(s, i)
 	match s.defs[s.kind[i]].get("davranis", ""):
 		"pusu":
 			m["gizli"] = true
@@ -57,6 +59,7 @@ static func rests(s: RefCounted, i: int) -> bool:
 
 ## Ölürken arkasında bıraktığı bulut. Küf Hanım'ınki (benzersiz Çan Mantarı) yakınındakileri iyileştirir.
 static func dying(s: RefCounted, i: int) -> void:
+	s.Act3.dying(s, i)
 	var cloud: Dictionary = (s.defs[s.kind[i]].get("olum", {}) as Dictionary).get("bulut", {})
 	if cloud.is_empty():
 		return

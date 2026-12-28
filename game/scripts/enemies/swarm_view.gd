@@ -167,6 +167,8 @@ func _draw_swarm(delta: float) -> void:
 		(_layers[id] as MultiMesh).visible_instance_count = used[id]
 
 func _tint(i: int) -> Color:
+	if swarm.mind[i].has("heykel"):
+		return FX_TINTS["donma"]
 	for kind: String in FX_TINTS:
 		if swarm.fx[i].has(kind):
 			return FX_TINTS[kind]

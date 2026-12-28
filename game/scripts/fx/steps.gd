@@ -97,7 +97,7 @@ func _monsters() -> void:
 	var far: float = s.cfg["yurume"]["canavar_uzaklik"]
 	for i: int in swarm.count():
 		var d: Dictionary = swarm.look[i]
-		if not d.has("size") or swarm.falling[i] > 0.0 or not d["clip"] in ["run", "charge"] or not s.seen(swarm.pos[i], far):
+		if not d.has("size") or swarm.falling[i] > 0.0 or not d["clip"] in ["run", "charge", "crawl"] or not s.seen(swarm.pos[i], far):
 			continue
 		var body: String = s.cfg["beden"].get(swarm.kind[i], "kabuk")
 		var clip: float = {"kabuk": 0.5, "kefen": 1.0, "plaka": 0.4 if d["clip"] == "charge" else 0.8, "mezar": 1.2, "mantar": 0.5, "kutuk": 0.45 if d["clip"] == "charge" else 2.2, "tuy": 0.43}.get(body, 1.0)

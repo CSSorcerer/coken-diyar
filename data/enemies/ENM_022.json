@@ -16,7 +16,9 @@
    "yaricap": 14.0,
    "uyari": 1.4,
    "bekleme": 9.0,
-   "klip": "sing"
+   "klip": "sing",
+   "susma_can": 0.0,
+   "ofke": true
   },
   {
    "tur": "koni",
@@ -31,7 +33,8 @@
      0.5
     ]
    },
-   "klip": "attack"
+   "klip": "attack",
+   "olay": "koni_carpar"
   }
  ],
  "direnc": {
@@ -42,5 +45,24 @@
   "parca": 3,
   "iz": "kafes"
  },
- "adlar": 1
+ "adlar": 1,
+ "akil": "kanarya",
+ "obek_boyut": [
+  1,
+  3
+ ],
+ "yavru": "ENM_026",
+ "mermi_cizim": "nota",
+ "mermi": {
+  "tur": "buz",
+  "etki": {
+   "yavas": [
+    0.2,
+    1.2
+   ]
+  }
+ },
+ "yasak_ozellik": [
+  "tas"
+ ]
 }

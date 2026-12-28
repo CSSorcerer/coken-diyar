@@ -17,6 +17,7 @@ const Traits := preload("res://game/scripts/enemies/traits.gd")
 const Clouds := preload("res://game/scripts/enemies/clouds.gd")
 const Moves := preload("res://game/scripts/enemies/boss_moves.gd")
 const Act2 := preload("res://game/scripts/enemies/act2.gd")
+const Act3 := preload("res://game/scripts/enemies/act3.gd")
 const Steps := preload("res://game/scripts/enemies/steps.gd")
 const Status := preload("res://game/scripts/skills/status.gd")
 const FIELDS := ["pos", "kind", "hp", "falling", "flash", "home", "pack", "awake", "champion", "phase", "timer", "aim", "traits", "title", "look", "fx", "mind"]
@@ -123,8 +124,8 @@ func _think(i: int, delta: float, player_pos: Vector3) -> void:
 func tick(delta: float, player_pos: Vector3, _minutes: float) -> float:
 	_cells = Steps.cells(self)
 	Mind.survey(self, delta, player_pos)
-	Moves.tick_signs(self, delta)
 	tug = Vector3.ZERO
+	Moves.tick_signs(self, delta)
 	var hit := 0.0
 	var i := count() - 1
 	while i >= 0:
@@ -211,6 +212,7 @@ func damage_points(points: Array[Vector3], radius: float, amount: float, type :=
 
 ## Son elemanı boşalan yere taşır; dolaşan kod sondan başa gitmeli.
 func _remove(i: int, fell: bool) -> void:
+	if not fell and Act3.keeps(self, i): return # Buz tuttu, kalkacak.
 	var at := pos[i]
 	var data: Dictionary = defs[kind[i]].merged({"look": look[i], "etkiler": fx[i].keys(), "boy": mind[i].get("boy", 1.0)})
 	data["tecrube"] *= RANKS[champion[i]]["tecrube"] * power

@@ -1173,3 +1173,22 @@ UI_SK_PAY,Senin yerine aldığı,Harm taken for you
 UI_SK_SONSUZ,ölene kadar,until it falls
 UI_NEEDS_CLASS,Yalnız,Only for
 UI_RES_NEAR_LAMP,Fener yakınında iki kat hızlı dolar.,Returns twice as fast near a lantern.
+ENM_020_NAME,Vardiyacı,Shiftman
+ENM_021_NAME,Fener Yutan,Lamp Eater
+ENM_022_NAME,Kanarya,Canary
+ENM_023_NAME,Başıboş Vagon,Runaway Tub
+ENM_024_NAME,Ocak Atı,Pit Pony
+ENM_025_NAME,Sarkıt,Hanging Sister
+ENM_026_NAME,Yarım Vardiyacı,Half-Shift
+BOS_003_NAME,Aşağıdaki Ustabaşı,The Foreman Below
+BOS_003_SAY_1,Kart bas. Vardiya başladı.,Clock in. Shift's begun.
+BOS_003_SAY_2,Lambaları kısın. Yağ pahalı.,Turn the lamps down. Oil costs money.
+BOS_003_SAY_3,Kimse çıkmaz. Düdük çalmadı.,No one goes up. There's been no whistle.
+BOS_003_DIE,...Paydos.,...That's the whistle.
+ENM_020_TITLE_1,Öbür Osman,The Other Osman
+ENM_024_TITLE_1,Kırağı Baba,Old Hoarfrost
+ENM_023_TITLE_1,Fazla Mesai,Overtime
+ENM_022_TITLE_1,Kör Kanarya,The Blind Canary
+ENM_025_TITLE_1,Yedinci Damar,Seventh Seam
+ENM_020_TITLE_2,Paydossuz,No-Whistle
+ENM_021_TITLE_1,Fitil Sonu,Wick's End

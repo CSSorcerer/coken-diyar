@@ -249,7 +249,7 @@
  },
  "BOS_003": {
   "ad": "Aşağıdaki Ustabaşı",
-  "status": "planned"
+  "status": "active"
  },
  "BOS_004": {
   "ad": "Son Posta Müdürü",
@@ -2200,31 +2200,31 @@
  },
  "ENM_020": {
   "ad": "Vardiyacı",
-  "status": "planned"
+  "status": "active"
  },
  "ENM_021": {
   "ad": "Fener Yutan",
-  "status": "planned"
+  "status": "active"
  },
  "ENM_022": {
   "ad": "Kanarya",
-  "status": "planned"
+  "status": "active"
  },
  "ENM_023": {
   "ad": "Başıboş Vagon",
-  "status": "planned"
+  "status": "active"
  },
  "ENM_024": {
   "ad": "Ocak Atı",
-  "status": "planned"
+  "status": "active"
  },
  "ENM_025": {
   "ad": "Sarkıt",
-  "status": "planned"
+  "status": "active"
  },
  "ENM_026": {
   "ad": "Yarım Vardiyacı",
-  "status": "planned"
+  "status": "active"
  },
  "ENM_030": {
   "ad": "Boğulmuş Memur",

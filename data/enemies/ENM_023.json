@@ -27,5 +27,23 @@
   "iz": "komur_izi",
   "kir": "mermi"
  },
- "adlar": 1
+ "adlar": 1,
+ "akil": "vagon",
+ "sekme": 0,
+ "carpma_sersem": 2.0,
+ "obek_boyut": [
+  1,
+  2
+ ],
+ "yavru": "ENM_026",
+ "benzersiz_tekrar": 2,
+ "kir": {
+  "adet": 6,
+  "hiz": 7.0,
+  "sure": 0.6,
+  "hasar": 0.35
+ },
+ "yasak_ozellik": [
+  "isinlanan"
+ ]
 }

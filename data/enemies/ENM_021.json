@@ -13,7 +13,10 @@
  },
  "fener_ye": {
   "yaricap": 6.0,
-  "sure": 1.2
+  "sure": 1.2,
+  "bekleme": 8.0,
+  "susma_can": 0.2,
+  "sifa": 0.2
  },
  "karanlik_hizi": 1.3,
  "direnc": {
@@ -27,5 +30,26 @@
  },
  "taktik": "kusat",
  "uyanma_m": 4.5,
- "adlar": 1
+ "adlar": 1,
+ "akil": "yutan",
+ "isik_zaaf": [
+  3.0,
+  1.2
+ ],
+ "isikta_boy": 0.82,
+ "karanlik_m": 5.0,
+ "obek_boyut": [
+  2,
+  4
+ ],
+ "yavru": "ENM_026",
+ "vurus": {
+  "tur": "fiziksel",
+  "etki": {
+   "zayif": [
+    0.12,
+    2.0
+   ]
+  }
+ }
 }

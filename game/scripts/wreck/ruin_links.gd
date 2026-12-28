@@ -102,7 +102,7 @@ func _stage(stage: int) -> void:
 	w.breakables.strike(center, 3.0, w.cfg["guc"]["boss"])
 	w.puffs.dust(center, 8, 2.2, Vector3.ZERO, 0.6)
 	if stage == 2:
-		var lamps: Array = _props(func(p: Dictionary) -> bool: return p["tur"] == "fener" and not p.has("kirik"))
+		var lamps: Array = _props(func(p: Dictionary) -> bool: return p["tur"] == "fener" and not p.has("kirik") and not w.swarm.defs[w.swarm.kind[w.swarm.boss_index()]].has("isik_zaaf")) # Işıktan zayıflayan boss'un lambaları devrilmez, söner: yeniden yakılacak.
 		var pillars: Array = _rim().slice(0, int(cfg["evre2_sutun"]))
 		for n in mini(int(cfg["evre2_fener"]), lamps.size()):
 			# Birer atlayarak: arena büsbütün karanlık kalmaz.

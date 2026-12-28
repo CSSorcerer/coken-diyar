@@ -178,7 +178,7 @@ func tick(delta: float) -> void:
 		if s.seen(c["pos"], 17.0):
 			_cloud(c)
 	for shot: Dictionary in swarm.shots:
-		if shot.get("cizim", "") != "":
+		if shot.get("cizim", "") != "" and not shot["cizim"] in ["nota", "buz", "komur"]: # Onları act3_view.gd çizer.
 			_shot(shot)
 	for n in range(_calls.size() - 1, -1, -1):
 		_wind(_calls[n], delta)

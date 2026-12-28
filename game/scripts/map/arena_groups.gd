@@ -38,8 +38,8 @@ static func _reading(f: RefCounted) -> void:
 			if spot.is_empty():
 				continue
 			seats += 1
-			var part: String = "mantar_3" if seats == 23 else ["mantar_0", "mantar_2", "mantar_0"][seats % 3]
-			f.put(part, spot[0], spot[1].x, spot[1].y, 90.0 - rad_to_deg(angle) + 180.0 + f.rng.randf_range(-9, 9), f.rng.randf_range(0.85, 1.15))
+			var part: String = "mantar_3" if seats == 23 else ("mantar_2" if seats % 7 == 3 else "mantar_0")
+			f.put(part, spot[0], spot[1].x, spot[1].y, 90.0 - rad_to_deg(angle) + 180.0 + f.rng.randf_range(-9, 9), f.rng.randf_range(1.35, 1.75))
 	for angle: float in [0.35, PI - 0.35, PI * 0.5]:
 		var bench := _spot(f, angle, 6.3)
 		if not bench.is_empty():

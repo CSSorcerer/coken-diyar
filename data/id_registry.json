@@ -307,6 +307,94 @@
   "ad": "Mektup Güveleri",
   "status": "active"
  },
+ "ENM_010": {
+  "ad": "Şapkacık",
+  "status": "planned"
+ },
+ "ENM_011": {
+  "ad": "Çan Mantarı",
+  "status": "planned"
+ },
+ "ENM_012": {
+  "ad": "Kökayak",
+  "status": "planned"
+ },
+ "ENM_013": {
+  "ad": "Yitik Güvercin",
+  "status": "planned"
+ },
+ "ENM_014": {
+  "ad": "Kütük Yuvarlayan",
+  "status": "planned"
+ },
+ "ENM_015": {
+  "ad": "Ödünç Ses",
+  "status": "planned"
+ },
+ "ENM_016": {
+  "ad": "Spor Yavrusu",
+  "status": "planned"
+ },
+ "ENM_020": {
+  "ad": "Vardiyacı",
+  "status": "planned"
+ },
+ "ENM_021": {
+  "ad": "Fener Yutan",
+  "status": "planned"
+ },
+ "ENM_022": {
+  "ad": "Kanarya",
+  "status": "planned"
+ },
+ "ENM_023": {
+  "ad": "Başıboş Vagon",
+  "status": "planned"
+ },
+ "ENM_024": {
+  "ad": "Ocak Atı",
+  "status": "planned"
+ },
+ "ENM_025": {
+  "ad": "Sarkıt",
+  "status": "planned"
+ },
+ "ENM_026": {
+  "ad": "Yarım Vardiyacı",
+  "status": "planned"
+ },
+ "ENM_030": {
+  "ad": "Boğulmuş Memur",
+  "status": "planned"
+ },
+ "ENM_031": {
+  "ad": "Sahte Fener",
+  "status": "planned"
+ },
+ "ENM_032": {
+  "ad": "Midyeli Hamal",
+  "status": "planned"
+ },
+ "ENM_033": {
+  "ad": "Kül Kâtibi",
+  "status": "planned"
+ },
+ "ENM_034": {
+  "ad": "Cüruf",
+  "status": "planned"
+ },
+ "ENM_035": {
+  "ad": "Tıkırdak",
+  "status": "planned"
+ },
+ "ENM_036": {
+  "ad": "Saniye Kolu",
+  "status": "planned"
+ },
+ "ENM_037": {
+  "ad": "İmzasız",
+  "status": "planned"
+ },
  "ITM_001": {
   "ad": "Pirinç Tılsım",
   "status": "active"
@@ -907,6 +995,54 @@
   "ad": "Örnek Köşe",
   "status": "deprecated"
  },
+ "MAP_011": {
+  "ad": "Yosunkapı Konağı",
+  "status": "planned"
+ },
+ "MAP_012": {
+  "ad": "Spor Patikası",
+  "status": "active"
+ },
+ "MAP_013": {
+  "ad": "Kovuk",
+  "status": "planned"
+ },
+ "MAP_014": {
+  "ad": "Okuma Halkası",
+  "status": "planned"
+ },
+ "MAP_015": {
+  "ad": "Kuyubaşı Konağı",
+  "status": "planned"
+ },
+ "MAP_016": {
+  "ad": "Ayaz Yolu",
+  "status": "active"
+ },
+ "MAP_017": {
+  "ad": "Durgun Damar",
+  "status": "planned"
+ },
+ "MAP_018": {
+  "ad": "Lamba Gölü",
+  "status": "planned"
+ },
+ "MAP_019": {
+  "ad": "Gelgit Konağı",
+  "status": "planned"
+ },
+ "MAP_020": {
+  "ad": "Ölü Mektuplar Dairesi",
+  "status": "planned"
+ },
+ "MAP_021": {
+  "ad": "Bir Dakika Kala",
+  "status": "planned"
+ },
+ "MAP_022": {
+  "ad": "Kayıp Eşya",
+  "status": "planned"
+ },
  "MDL_001": {
   "ad": "Kurye",
   "status": "deprecated",
@@ -1102,6 +1238,178 @@
   "ad": "Kurye'nin yetenek eşyaları",
   "status": "active"
  },
+ "MDL_070": {
+  "ad": "Boyanmış orman takımı",
+  "status": "active"
+ },
+ "MDL_071": {
+  "ad": "Kırık parçalar: orman",
+  "status": "active"
+ },
+ "MDL_072": {
+  "ad": "Orman tuzakları ve geçişleri",
+  "status": "active"
+ },
+ "MDL_073": {
+  "ad": "Boyanmış Şapkacık",
+  "status": "active"
+ },
+ "MDL_074": {
+  "ad": "Boyanmış Çan Mantarı",
+  "status": "active"
+ },
+ "MDL_075": {
+  "ad": "Boyanmış Kökayak",
+  "status": "active"
+ },
+ "MDL_076": {
+  "ad": "Boyanmış Yitik Güvercin",
+  "status": "active"
+ },
+ "MDL_077": {
+  "ad": "Boyanmış Kütük Yuvarlayan",
+  "status": "active"
+ },
+ "MDL_078": {
+  "ad": "Boyanmış Ödünç Ses",
+  "status": "active"
+ },
+ "MDL_079": {
+  "ad": "Boyanmış Parşömen Ana",
+  "status": "active"
+ },
+ "MDL_080": {
+  "ad": "Boyanmış buz madeni takımı",
+  "status": "active"
+ },
+ "MDL_081": {
+  "ad": "Kırık parçalar: maden",
+  "status": "active"
+ },
+ "MDL_082": {
+  "ad": "Maden tuzakları ve geçişleri",
+  "status": "active"
+ },
+ "MDL_083": {
+  "ad": "Boyanmış Vardiyacı",
+  "status": "planned"
+ },
+ "MDL_084": {
+  "ad": "Boyanmış Fener Yutan",
+  "status": "planned"
+ },
+ "MDL_085": {
+  "ad": "Boyanmış Kanarya",
+  "status": "planned"
+ },
+ "MDL_086": {
+  "ad": "Boyanmış Başıboş Vagon",
+  "status": "planned"
+ },
+ "MDL_087": {
+  "ad": "Boyanmış Ocak Atı",
+  "status": "planned"
+ },
+ "MDL_088": {
+  "ad": "Boyanmış Sarkıt",
+  "status": "planned"
+ },
+ "MDL_089": {
+  "ad": "Boyanmış Aşağıdaki Ustabaşı",
+  "status": "planned"
+ },
+ "MDL_090": {
+  "ad": "Boyanmış batık şehir takımı",
+  "status": "planned"
+ },
+ "MDL_091": {
+  "ad": "Boyanmış pirinç ve kül takımı",
+  "status": "planned"
+ },
+ "MDL_092": {
+  "ad": "Kırık parçalar: şehir, ocak ve kule",
+  "status": "planned"
+ },
+ "MDL_093": {
+  "ad": "Dördüncü perde tuzakları",
+  "status": "planned"
+ },
+ "MDL_094": {
+  "ad": "Boyanmış Boğulmuş Memur",
+  "status": "planned"
+ },
+ "MDL_095": {
+  "ad": "Boyanmış Sahte Fener",
+  "status": "planned"
+ },
+ "MDL_096": {
+  "ad": "Boyanmış Midyeli Hamal",
+  "status": "planned"
+ },
+ "MDL_097": {
+  "ad": "Boyanmış Kül Kâtibi",
+  "status": "planned"
+ },
+ "MDL_098": {
+  "ad": "Boyanmış Cüruf",
+  "status": "planned"
+ },
+ "MDL_099": {
+  "ad": "Boyanmış Tıkırdak",
+  "status": "planned"
+ },
+ "MDL_100": {
+  "ad": "Boyanmış Saniye Kolu",
+  "status": "planned"
+ },
+ "MDL_101": {
+  "ad": "Boyanmış İmzasız",
+  "status": "planned"
+ },
+ "MDL_102": {
+  "ad": "Boyanmış Son Posta Müdürü",
+  "status": "planned"
+ },
+ "MDL_103": {
+  "ad": "Yol kişileri",
+  "status": "planned"
+ },
+ "MDL_104": {
+  "ad": "Boyanmış konak takımı",
+  "status": "planned"
+ },
+ "MDL_110": {
+  "ad": "Boyanmış Tavuk Büyücüsü",
+  "status": "planned"
+ },
+ "MDL_111": {
+  "ad": "Boyanmış Buzdolabı Şövalyesi",
+  "status": "planned"
+ },
+ "MDL_112": {
+  "ad": "Boyanmış Mezarcı Nine",
+  "status": "planned"
+ },
+ "MDL_113": {
+  "ad": "Boyanmış Saatçi",
+  "status": "planned"
+ },
+ "MDL_114": {
+  "ad": "Çağrılar: civciv ve kızıl horoz",
+  "status": "planned"
+ },
+ "MDL_115": {
+  "ad": "Çağrılar: fenerci ruh ve eller",
+  "status": "planned"
+ },
+ "MDL_116": {
+  "ad": "Kurulanlar: kule, serçe, çark",
+  "status": "planned"
+ },
+ "MDL_117": {
+  "ad": "Buzdolabı eşyaları ve kahraman mermileri",
+  "status": "planned"
+ },
  "MUS_001": {
   "ad": "sakin: mezarlık ağıdı",
   "status": "active"
@@ -1166,6 +1474,38 @@
   "ad": "Sandık",
   "status": "active"
  },
+ "NPC_005": {
+  "ad": "Konakçı İdris",
+  "status": "planned"
+ },
+ "NPC_006": {
+  "ad": "Otacı Sabiha",
+  "status": "planned"
+ },
+ "NPC_007": {
+  "ad": "Lambacı Zehra",
+  "status": "planned"
+ },
+ "NPC_008": {
+  "ad": "Dokuzparmak Cemal",
+  "status": "planned"
+ },
+ "NPC_009": {
+  "ad": "Kayıkçı Nazlı",
+  "status": "planned"
+ },
+ "NPC_010": {
+  "ad": "Ateşçi Yusuf",
+  "status": "planned"
+ },
+ "NPC_011": {
+  "ad": "Elif",
+  "status": "planned"
+ },
+ "NPC_012": {
+  "ad": "Gece Memuru",
+  "status": "planned"
+ },
  "QST_001": {
   "ad": "Mezarlık temizliği",
   "status": "active"
@@ -1197,6 +1537,74 @@
  "QST_008": {
   "ad": "Artık çalma",
   "status": "active"
+ },
+ "QST_010": {
+  "ad": "Yol Hatırlar",
+  "status": "planned"
+ },
+ "QST_011": {
+  "ad": "Okuduğuna Dikkat",
+  "status": "planned"
+ },
+ "QST_012": {
+  "ad": "Yosun Altındaki Çanlar",
+  "status": "planned"
+ },
+ "QST_013": {
+  "ad": "On Üçüncü Tabak",
+  "status": "planned"
+ },
+ "QST_014": {
+  "ad": "Parşömen Ana",
+  "status": "planned"
+ },
+ "QST_015": {
+  "ad": "Yirmi Üç Lamba",
+  "status": "planned"
+ },
+ "QST_016": {
+  "ad": "Makas",
+  "status": "planned"
+ },
+ "QST_017": {
+  "ad": "Şarkıyı Bitir",
+  "status": "planned"
+ },
+ "QST_018": {
+  "ad": "Gececilere Çorba",
+  "status": "planned"
+ },
+ "QST_019": {
+  "ad": "Aşağıdaki Ustabaşı",
+  "status": "planned"
+ },
+ "QST_020": {
+  "ad": "Gelgitin Sakladığı",
+  "status": "planned"
+ },
+ "QST_021": {
+  "ad": "Sahte Fenerler",
+  "status": "planned"
+ },
+ "QST_022": {
+  "ad": "Gönderen Adresi",
+  "status": "planned"
+ },
+ "QST_023": {
+  "ad": "Hiçbir Şeyi Kurma",
+  "status": "planned"
+ },
+ "QST_024": {
+  "ad": "Son Teslimat",
+  "status": "planned"
+ },
+ "QST_025": {
+  "ad": "Damgalı Kız",
+  "status": "planned"
+ },
+ "QST_026": {
+  "ad": "Ölü Mektuplar",
+  "status": "planned"
  },
  "ROM_001": {
   "ad": "Mezarlık odası 1",
@@ -1252,6 +1660,190 @@
  },
  "ROM_014": {
   "ad": "Zindan kapanı",
+  "status": "active"
+ },
+ "ROM_015": {
+  "ad": "Yosun kapısı",
+  "status": "active"
+ },
+ "ROM_016": {
+  "ad": "Eğri patika",
+  "status": "active"
+ },
+ "ROM_017": {
+  "ad": "Sayfa açıklığı",
+  "status": "active"
+ },
+ "ROM_018": {
+  "ad": "Devrik ulak arabası",
+  "status": "active"
+ },
+ "ROM_019": {
+  "ad": "Halka mantarlık",
+  "status": "active"
+ },
+ "ROM_020": {
+  "ad": "Bataklık gözü",
+  "status": "active"
+ },
+ "ROM_021": {
+  "ad": "Kök labirenti",
+  "status": "active"
+ },
+ "ROM_022": {
+  "ad": "Zıplama yarığı",
+  "status": "active"
+ },
+ "ROM_023": {
+  "ad": "Mektup ağacı",
+  "status": "active"
+ },
+ "ROM_024": {
+  "ad": "Eski posta çeşmesi",
+  "status": "active"
+ },
+ "ROM_025": {
+  "ad": "Kovuk dehlizi",
+  "status": "active"
+ },
+ "ROM_026": {
+  "ad": "Lif perdesi",
+  "status": "active"
+ },
+ "ROM_027": {
+  "ad": "Çürük taban",
+  "status": "active"
+ },
+ "ROM_028": {
+  "ad": "Okuma odası",
+  "status": "active"
+ },
+ "ROM_029": {
+  "ad": "Gövdenin kalbi",
+  "status": "active"
+ },
+ "ROM_030": {
+  "ad": "Kule ayağı",
+  "status": "active"
+ },
+ "ROM_031": {
+  "ad": "Donmuş dere",
+  "status": "active"
+ },
+ "ROM_032": {
+  "ad": "Vagon mezarlığı",
+  "status": "active"
+ },
+ "ROM_033": {
+  "ad": "Son lamba",
+  "status": "active"
+ },
+ "ROM_034": {
+  "ad": "Ray kavşağı",
+  "status": "active"
+ },
+ "ROM_035": {
+  "ad": "Direkli galeri",
+  "status": "active"
+ },
+ "ROM_036": {
+  "ad": "Çatlak göl",
+  "status": "active"
+ },
+ "ROM_037": {
+  "ad": "Kuyu ağzı",
+  "status": "active"
+ },
+ "ROM_038": {
+  "ad": "Yemek odası",
+  "status": "active"
+ },
+ "ROM_039": {
+  "ad": "Asansör sahanlığı",
+  "status": "active"
+ },
+ "ROM_040": {
+  "ad": "Durgun damar",
+  "status": "active"
+ },
+ "ROM_041": {
+  "ad": "Ayna salonu",
+  "status": "active"
+ },
+ "ROM_042": {
+  "ad": "Buz köprüsü",
+  "status": "active"
+ },
+ "ROM_043": {
+  "ad": "Nefes mahzeni",
+  "status": "active"
+ },
+ "ROM_044": {
+  "ad": "Donmuş vardiya",
+  "status": "active"
+ },
+ "ROM_045": {
+  "ad": "Batık sokak",
+  "status": "active"
+ },
+ "ROM_046": {
+  "ad": "Kurumuş kanal",
+  "status": "active"
+ },
+ "ROM_047": {
+  "ad": "Pazar meydanı",
+  "status": "active"
+ },
+ "ROM_048": {
+  "ad": "Asılı dalga",
+  "status": "active"
+ },
+ "ROM_049": {
+  "ad": "Posta sarayı",
+  "status": "active"
+ },
+ "ROM_050": {
+  "ad": "Okunmayan mektuplar",
+  "status": "active"
+ },
+ "ROM_051": {
+  "ad": "Kül hendeği",
+  "status": "active"
+ },
+ "ROM_052": {
+  "ad": "Ateşçi yolu",
+  "status": "active"
+ },
+ "ROM_053": {
+  "ad": "Izgara salonu",
+  "status": "active"
+ },
+ "ROM_054": {
+  "ad": "Ocağın ağzı",
+  "status": "active"
+ },
+ "ROM_055": {
+  "ad": "Dişli sahanlığı",
+  "status": "active"
+ },
+ "ROM_056": {
+  "ad": "Sarkaç kuyusu",
+  "status": "active"
+ },
+ "ROM_057": {
+  "ad": "Yay merdiveni",
+  "status": "active"
+ },
+ "ROM_058": {
+  "ad": "Çan katı",
+  "status": "active"
+ },
+ "ROM_059": {
+  "ad": "Kadran",
+  "status": "active"
+ },
+ "ROM_060": {
+  "ad": "Bekleme odası",
   "status": "active"
  },
  "SET_001": {
@@ -1750,6 +2342,66 @@
   "ad": "karga: leşin yerini bilir",
   "status": "active"
  },
+ "SFX_121": {
+  "ad": "kese şişer: solungaç",
+  "status": "active"
+ },
+ "SFX_122": {
+  "ad": "puf: kese kusar",
+  "status": "active"
+ },
+ "SFX_123": {
+  "ad": "spor patlar: boğuk gümleme",
+  "status": "active"
+ },
+ "SFX_124": {
+  "ad": "şapka fırlatır: derin bom",
+  "status": "active"
+ },
+ "SFX_125": {
+  "ad": "mektup fısıldar",
+  "status": "active"
+ },
+ "SFX_126": {
+  "ad": "kök fırlar ve kapanır",
+  "status": "active"
+ },
+ "SFX_127": {
+  "ad": "buz çatlar",
+  "status": "active"
+ },
+ "SFX_128": {
+  "ad": "buz kırılır, su açılır",
+  "status": "active"
+ },
+ "SFX_129": {
+  "ad": "buzda kayma gıcırtısı",
+  "status": "active"
+ },
+ "SFX_130": {
+  "ad": "ray titrer: uzaktan gelen uğultu",
+  "status": "active"
+ },
+ "SFX_131": {
+  "ad": "vagon geçer",
+  "status": "active"
+ },
+ "SFX_132": {
+  "ad": "tipi: üç perde uğultu",
+  "status": "active"
+ },
+ "SFX_133": {
+  "ad": "durgun an: uzayan tek nota",
+  "status": "active"
+ },
+ "SFX_134": {
+  "ad": "diş takırdar",
+  "status": "active"
+ },
+ "SFX_135": {
+  "ad": "derin nefes: ısınır",
+  "status": "active"
+ },
  "SKL_001": {
   "ad": "Koli Fırlat",
   "status": "active"
@@ -1905,574 +2557,6 @@
  "SKL_056": {
   "ad": "Kestirme",
   "status": "active"
- },
- "TRP_001": {
-  "ad": "Dikenli Plaka",
-  "status": "active"
- },
- "TRP_002": {
-  "ad": "Alev Çatlağı",
-  "status": "active"
- },
- "TRP_003": {
-  "ad": "Salınan Çan",
-  "status": "active"
- },
- "TRP_004": {
-  "ad": "Aç Mezar",
-  "status": "active"
- },
- "TRP_005": {
-  "ad": "Ölü Mektup Kutusu",
-  "status": "active"
- },
- "UPG_001": {
-  "ad": "Keskin Işık",
-  "status": "deprecated"
- },
- "UPG_002": {
-  "ad": "Hızlı Ayak",
-  "status": "deprecated"
- },
- "UPG_003": {
-  "ad": "Kalın Pelerin",
-  "status": "deprecated"
- },
- "UPG_004": {
-  "ad": "Çabuk El",
-  "status": "deprecated"
- },
- "UPG_005": {
-  "ad": "Mıknatıs",
-  "status": "deprecated"
- },
- "UPG_006": {
-  "ad": "Geniş Alan",
-  "status": "deprecated"
- },
- "UPG_007": {
-  "ad": "Dönen Koliler",
-  "status": "deprecated"
- },
- "UPG_008": {
-  "ad": "Posta Kuşu",
-  "status": "deprecated"
- },
- "UPG_009": {
-  "ad": "Fener Asası",
-  "status": "deprecated"
- },
- "WAV_001": {
-  "ad": "Mezarlık dalgaları",
-  "status": "deprecated"
- },
- "WPN_001": {
-  "ad": "Fener Asası",
-  "status": "active"
- },
- "WPN_002": {
-  "ad": "Dönen Koliler",
-  "status": "active"
- },
- "WPN_003": {
-  "ad": "Posta Kuşu",
-  "status": "active"
- },
- "MDL_070": {
-  "ad": "Boyanmış orman takımı",
-  "status": "active"
- },
- "MDL_071": {
-  "ad": "Kırık parçalar: orman",
-  "status": "active"
- },
- "ROM_015": {
-  "ad": "Yosun kapısı",
-  "status": "active"
- },
- "ROM_016": {
-  "ad": "Eğri patika",
-  "status": "active"
- },
- "ROM_017": {
-  "ad": "Sayfa açıklığı",
-  "status": "active"
- },
- "ROM_018": {
-  "ad": "Devrik ulak arabası",
-  "status": "active"
- },
- "ROM_019": {
-  "ad": "Halka mantarlık",
-  "status": "active"
- },
- "ROM_020": {
-  "ad": "Bataklık gözü",
-  "status": "active"
- },
- "ROM_021": {
-  "ad": "Kök labirenti",
-  "status": "active"
- },
- "ROM_022": {
-  "ad": "Zıplama yarığı",
-  "status": "active"
- },
- "ROM_023": {
-  "ad": "Mektup ağacı",
-  "status": "active"
- },
- "ROM_024": {
-  "ad": "Eski posta çeşmesi",
-  "status": "active"
- },
- "ROM_025": {
-  "ad": "Kovuk dehlizi",
-  "status": "active"
- },
- "ROM_026": {
-  "ad": "Lif perdesi",
-  "status": "active"
- },
- "ROM_027": {
-  "ad": "Çürük taban",
-  "status": "active"
- },
- "ROM_028": {
-  "ad": "Okuma odası",
-  "status": "active"
- },
- "ROM_029": {
-  "ad": "Gövdenin kalbi",
-  "status": "active"
- },
- "ROM_030": {
-  "ad": "Kule ayağı",
-  "status": "active"
- },
- "ROM_031": {
-  "ad": "Donmuş dere",
-  "status": "active"
- },
- "ROM_032": {
-  "ad": "Vagon mezarlığı",
-  "status": "active"
- },
- "ROM_033": {
-  "ad": "Son lamba",
-  "status": "active"
- },
- "ROM_034": {
-  "ad": "Ray kavşağı",
-  "status": "active"
- },
- "ROM_035": {
-  "ad": "Direkli galeri",
-  "status": "active"
- },
- "ROM_036": {
-  "ad": "Çatlak göl",
-  "status": "active"
- },
- "ROM_037": {
-  "ad": "Kuyu ağzı",
-  "status": "active"
- },
- "ROM_038": {
-  "ad": "Yemek odası",
-  "status": "active"
- },
- "ROM_039": {
-  "ad": "Asansör sahanlığı",
-  "status": "active"
- },
- "ROM_040": {
-  "ad": "Durgun damar",
-  "status": "active"
- },
- "ROM_041": {
-  "ad": "Ayna salonu",
-  "status": "active"
- },
- "ROM_042": {
-  "ad": "Buz köprüsü",
-  "status": "active"
- },
- "ROM_043": {
-  "ad": "Nefes mahzeni",
-  "status": "active"
- },
- "ROM_044": {
-  "ad": "Donmuş vardiya",
-  "status": "active"
- },
- "ROM_045": {
-  "ad": "Batık sokak",
-  "status": "active"
- },
- "ROM_046": {
-  "ad": "Kurumuş kanal",
-  "status": "active"
- },
- "ROM_047": {
-  "ad": "Pazar meydanı",
-  "status": "active"
- },
- "ROM_048": {
-  "ad": "Asılı dalga",
-  "status": "active"
- },
- "ROM_049": {
-  "ad": "Posta sarayı",
-  "status": "active"
- },
- "ROM_050": {
-  "ad": "Okunmayan mektuplar",
-  "status": "active"
- },
- "ROM_051": {
-  "ad": "Kül hendeği",
-  "status": "active"
- },
- "ROM_052": {
-  "ad": "Ateşçi yolu",
-  "status": "active"
- },
- "ROM_053": {
-  "ad": "Izgara salonu",
-  "status": "active"
- },
- "ROM_054": {
-  "ad": "Ocağın ağzı",
-  "status": "active"
- },
- "ROM_055": {
-  "ad": "Dişli sahanlığı",
-  "status": "active"
- },
- "ROM_056": {
-  "ad": "Sarkaç kuyusu",
-  "status": "active"
- },
- "ROM_057": {
-  "ad": "Yay merdiveni",
-  "status": "active"
- },
- "ROM_058": {
-  "ad": "Çan katı",
-  "status": "active"
- },
- "ROM_059": {
-  "ad": "Kadran",
-  "status": "active"
- },
- "ROM_060": {
-  "ad": "Bekleme odası",
-  "status": "active"
- },
- "ENM_010": {
-  "ad": "Şapkacık",
-  "status": "planned"
- },
- "ENM_011": {
-  "ad": "Çan Mantarı",
-  "status": "planned"
- },
- "ENM_012": {
-  "ad": "Kökayak",
-  "status": "planned"
- },
- "ENM_013": {
-  "ad": "Yitik Güvercin",
-  "status": "planned"
- },
- "ENM_014": {
-  "ad": "Kütük Yuvarlayan",
-  "status": "planned"
- },
- "ENM_015": {
-  "ad": "Ödünç Ses",
-  "status": "planned"
- },
- "ENM_016": {
-  "ad": "Spor Yavrusu",
-  "status": "planned"
- },
- "ENM_020": {
-  "ad": "Vardiyacı",
-  "status": "planned"
- },
- "ENM_021": {
-  "ad": "Fener Yutan",
-  "status": "planned"
- },
- "ENM_022": {
-  "ad": "Kanarya",
-  "status": "planned"
- },
- "ENM_023": {
-  "ad": "Başıboş Vagon",
-  "status": "planned"
- },
- "ENM_024": {
-  "ad": "Ocak Atı",
-  "status": "planned"
- },
- "ENM_025": {
-  "ad": "Sarkıt",
-  "status": "planned"
- },
- "ENM_026": {
-  "ad": "Yarım Vardiyacı",
-  "status": "planned"
- },
- "ENM_030": {
-  "ad": "Boğulmuş Memur",
-  "status": "planned"
- },
- "ENM_031": {
-  "ad": "Sahte Fener",
-  "status": "planned"
- },
- "ENM_032": {
-  "ad": "Midyeli Hamal",
-  "status": "planned"
- },
- "ENM_033": {
-  "ad": "Kül Kâtibi",
-  "status": "planned"
- },
- "ENM_034": {
-  "ad": "Cüruf",
-  "status": "planned"
- },
- "ENM_035": {
-  "ad": "Tıkırdak",
-  "status": "planned"
- },
- "ENM_036": {
-  "ad": "Saniye Kolu",
-  "status": "planned"
- },
- "ENM_037": {
-  "ad": "İmzasız",
-  "status": "planned"
- },
- "TRP_010": {
-  "ad": "Patlak Mantar",
-  "status": "active"
- },
- "TRP_011": {
-  "ad": "Kapan Kök",
-  "status": "active"
- },
- "TRP_012": {
-  "ad": "Sarkıt Rafı",
-  "status": "active"
- },
- "TRP_013": {
-  "ad": "Kaçak Vagon",
-  "status": "active"
- },
- "TRP_014": {
-  "ad": "Dönen Dalga",
-  "status": "planned"
- },
- "TRP_015": {
-  "ad": "İade Presi",
-  "status": "planned"
- },
- "TRP_016": {
-  "ad": "Buhar Izgarası",
-  "status": "planned"
- },
- "TRP_017": {
-  "ad": "Sarkaç",
-  "status": "planned"
- },
- "MAP_011": {
-  "ad": "Yosunkapı Konağı",
-  "status": "planned"
- },
- "MAP_012": {
-  "ad": "Spor Patikası",
-  "status": "active"
- },
- "MAP_013": {
-  "ad": "Kovuk",
-  "status": "planned"
- },
- "MAP_014": {
-  "ad": "Okuma Halkası",
-  "status": "planned"
- },
- "MAP_015": {
-  "ad": "Kuyubaşı Konağı",
-  "status": "planned"
- },
- "MAP_016": {
-  "ad": "Ayaz Yolu",
-  "status": "active"
- },
- "MAP_017": {
-  "ad": "Durgun Damar",
-  "status": "planned"
- },
- "MAP_018": {
-  "ad": "Lamba Gölü",
-  "status": "planned"
- },
- "MAP_019": {
-  "ad": "Gelgit Konağı",
-  "status": "planned"
- },
- "MAP_021": {
-  "ad": "Bir Dakika Kala",
-  "status": "planned"
- },
- "MAP_020": {
-  "ad": "Ölü Mektuplar Dairesi",
-  "status": "planned"
- },
- "MAP_022": {
-  "ad": "Kayıp Eşya",
-  "status": "planned"
- },
- "QST_010": {
-  "ad": "Yol Hatırlar",
-  "status": "planned"
- },
- "QST_011": {
-  "ad": "Okuduğuna Dikkat",
-  "status": "planned"
- },
- "QST_012": {
-  "ad": "Yosun Altındaki Çanlar",
-  "status": "planned"
- },
- "QST_013": {
-  "ad": "On Üçüncü Tabak",
-  "status": "planned"
- },
- "QST_014": {
-  "ad": "Parşömen Ana",
-  "status": "planned"
- },
- "QST_015": {
-  "ad": "Yirmi Üç Lamba",
-  "status": "planned"
- },
- "QST_016": {
-  "ad": "Makas",
-  "status": "planned"
- },
- "QST_017": {
-  "ad": "Şarkıyı Bitir",
-  "status": "planned"
- },
- "QST_018": {
-  "ad": "Gececilere Çorba",
-  "status": "planned"
- },
- "QST_019": {
-  "ad": "Aşağıdaki Ustabaşı",
-  "status": "planned"
- },
- "QST_020": {
-  "ad": "Gelgitin Sakladığı",
-  "status": "planned"
- },
- "QST_021": {
-  "ad": "Sahte Fenerler",
-  "status": "planned"
- },
- "QST_022": {
-  "ad": "Gönderen Adresi",
-  "status": "planned"
- },
- "QST_023": {
-  "ad": "Hiçbir Şeyi Kurma",
-  "status": "planned"
- },
- "QST_024": {
-  "ad": "Son Teslimat",
-  "status": "planned"
- },
- "QST_025": {
-  "ad": "Damgalı Kız",
-  "status": "planned"
- },
- "QST_026": {
-  "ad": "Ölü Mektuplar",
-  "status": "planned"
- },
- "NPC_005": {
-  "ad": "Konakçı İdris",
-  "status": "planned"
- },
- "NPC_006": {
-  "ad": "Otacı Sabiha",
-  "status": "planned"
- },
- "NPC_007": {
-  "ad": "Lambacı Zehra",
-  "status": "planned"
- },
- "NPC_008": {
-  "ad": "Dokuzparmak Cemal",
-  "status": "planned"
- },
- "NPC_009": {
-  "ad": "Kayıkçı Nazlı",
-  "status": "planned"
- },
- "NPC_010": {
-  "ad": "Ateşçi Yusuf",
-  "status": "planned"
- },
- "NPC_011": {
-  "ad": "Elif",
-  "status": "planned"
- },
- "NPC_012": {
-  "ad": "Gece Memuru",
-  "status": "planned"
- },
- "WPN_010": {
-  "ad": "Şafak Asası",
-  "status": "planned"
- },
- "WPN_011": {
-  "ad": "Rüzgâr Horozu",
-  "status": "planned"
- },
- "WPN_012": {
-  "ad": "Buz Maşası",
-  "status": "planned"
- },
- "WPN_013": {
-  "ad": "Kiler Satırı",
-  "status": "planned"
- },
- "WPN_014": {
-  "ad": "Mezarcı Küreği",
-  "status": "planned"
- },
- "WPN_015": {
-  "ad": "Kapı Demiri",
-  "status": "planned"
- },
- "WPN_016": {
-  "ad": "Akrep ve Yelkovan",
-  "status": "planned"
- },
- "WPN_017": {
-  "ad": "Sarkaç Asa",
-  "status": "planned"
- },
- "WPN_018": {
-  "ad": "Damga Çekici",
-  "status": "planned"
  },
  "SKL_100": {
   "ad": "İlk Işık",
@@ -2858,168 +2942,144 @@
   "ad": "Bir Dakika Önce",
   "status": "planned"
  },
- "MDL_072": {
-  "ad": "Orman tuzakları ve geçişleri",
+ "TRP_001": {
+  "ad": "Dikenli Plaka",
   "status": "active"
  },
- "MDL_073": {
-  "ad": "Boyanmış Şapkacık",
+ "TRP_002": {
+  "ad": "Alev Çatlağı",
   "status": "active"
  },
- "MDL_074": {
-  "ad": "Boyanmış Çan Mantarı",
+ "TRP_003": {
+  "ad": "Salınan Çan",
   "status": "active"
  },
- "MDL_075": {
-  "ad": "Boyanmış Kökayak",
+ "TRP_004": {
+  "ad": "Aç Mezar",
   "status": "active"
  },
- "MDL_076": {
-  "ad": "Boyanmış Yitik Güvercin",
+ "TRP_005": {
+  "ad": "Ölü Mektup Kutusu",
   "status": "active"
  },
- "MDL_077": {
-  "ad": "Boyanmış Kütük Yuvarlayan",
+ "TRP_010": {
+  "ad": "Patlak Mantar",
   "status": "active"
  },
- "MDL_078": {
-  "ad": "Boyanmış Ödünç Ses",
+ "TRP_011": {
+  "ad": "Kapan Kök",
   "status": "active"
  },
- "MDL_079": {
-  "ad": "Boyanmış Parşömen Ana",
+ "TRP_012": {
+  "ad": "Sarkıt Rafı",
   "status": "active"
  },
- "MDL_080": {
-  "ad": "Boyanmış buz madeni takımı",
+ "TRP_013": {
+  "ad": "Kaçak Vagon",
   "status": "active"
  },
- "MDL_081": {
-  "ad": "Kırık parçalar: maden",
+ "TRP_014": {
+  "ad": "Dönen Dalga",
+  "status": "planned"
+ },
+ "TRP_015": {
+  "ad": "İade Presi",
+  "status": "planned"
+ },
+ "TRP_016": {
+  "ad": "Buhar Izgarası",
+  "status": "planned"
+ },
+ "TRP_017": {
+  "ad": "Sarkaç",
+  "status": "planned"
+ },
+ "UPG_001": {
+  "ad": "Keskin Işık",
+  "status": "deprecated"
+ },
+ "UPG_002": {
+  "ad": "Hızlı Ayak",
+  "status": "deprecated"
+ },
+ "UPG_003": {
+  "ad": "Kalın Pelerin",
+  "status": "deprecated"
+ },
+ "UPG_004": {
+  "ad": "Çabuk El",
+  "status": "deprecated"
+ },
+ "UPG_005": {
+  "ad": "Mıknatıs",
+  "status": "deprecated"
+ },
+ "UPG_006": {
+  "ad": "Geniş Alan",
+  "status": "deprecated"
+ },
+ "UPG_007": {
+  "ad": "Dönen Koliler",
+  "status": "deprecated"
+ },
+ "UPG_008": {
+  "ad": "Posta Kuşu",
+  "status": "deprecated"
+ },
+ "UPG_009": {
+  "ad": "Fener Asası",
+  "status": "deprecated"
+ },
+ "WAV_001": {
+  "ad": "Mezarlık dalgaları",
+  "status": "deprecated"
+ },
+ "WPN_001": {
+  "ad": "Fener Asası",
   "status": "active"
  },
- "MDL_082": {
-  "ad": "Maden tuzakları ve geçişleri",
+ "WPN_002": {
+  "ad": "Dönen Koliler",
   "status": "active"
  },
- "MDL_083": {
-  "ad": "Boyanmış Vardiyacı",
+ "WPN_003": {
+  "ad": "Posta Kuşu",
+  "status": "active"
+ },
+ "WPN_010": {
+  "ad": "Şafak Asası",
   "status": "planned"
  },
- "MDL_084": {
-  "ad": "Boyanmış Fener Yutan",
+ "WPN_011": {
+  "ad": "Rüzgâr Horozu",
   "status": "planned"
  },
- "MDL_085": {
-  "ad": "Boyanmış Kanarya",
+ "WPN_012": {
+  "ad": "Buz Maşası",
   "status": "planned"
  },
- "MDL_086": {
-  "ad": "Boyanmış Başıboş Vagon",
+ "WPN_013": {
+  "ad": "Kiler Satırı",
   "status": "planned"
  },
- "MDL_087": {
-  "ad": "Boyanmış Ocak Atı",
+ "WPN_014": {
+  "ad": "Mezarcı Küreği",
   "status": "planned"
  },
- "MDL_088": {
-  "ad": "Boyanmış Sarkıt",
+ "WPN_015": {
+  "ad": "Kapı Demiri",
   "status": "planned"
  },
- "MDL_089": {
-  "ad": "Boyanmış Aşağıdaki Ustabaşı",
+ "WPN_016": {
+  "ad": "Akrep ve Yelkovan",
   "status": "planned"
  },
- "MDL_090": {
-  "ad": "Boyanmış batık şehir takımı",
+ "WPN_017": {
+  "ad": "Sarkaç Asa",
   "status": "planned"
  },
- "MDL_091": {
-  "ad": "Boyanmış pirinç ve kül takımı",
-  "status": "planned"
- },
- "MDL_092": {
-  "ad": "Kırık parçalar: şehir, ocak ve kule",
-  "status": "planned"
- },
- "MDL_093": {
-  "ad": "Dördüncü perde tuzakları",
-  "status": "planned"
- },
- "MDL_094": {
-  "ad": "Boyanmış Boğulmuş Memur",
-  "status": "planned"
- },
- "MDL_095": {
-  "ad": "Boyanmış Sahte Fener",
-  "status": "planned"
- },
- "MDL_096": {
-  "ad": "Boyanmış Midyeli Hamal",
-  "status": "planned"
- },
- "MDL_097": {
-  "ad": "Boyanmış Kül Kâtibi",
-  "status": "planned"
- },
- "MDL_098": {
-  "ad": "Boyanmış Cüruf",
-  "status": "planned"
- },
- "MDL_099": {
-  "ad": "Boyanmış Tıkırdak",
-  "status": "planned"
- },
- "MDL_100": {
-  "ad": "Boyanmış Saniye Kolu",
-  "status": "planned"
- },
- "MDL_101": {
-  "ad": "Boyanmış İmzasız",
-  "status": "planned"
- },
- "MDL_102": {
-  "ad": "Boyanmış Son Posta Müdürü",
-  "status": "planned"
- },
- "MDL_103": {
-  "ad": "Yol kişileri",
-  "status": "planned"
- },
- "MDL_104": {
-  "ad": "Boyanmış konak takımı",
-  "status": "planned"
- },
- "MDL_110": {
-  "ad": "Boyanmış Tavuk Büyücüsü",
-  "status": "planned"
- },
- "MDL_111": {
-  "ad": "Boyanmış Buzdolabı Şövalyesi",
-  "status": "planned"
- },
- "MDL_112": {
-  "ad": "Boyanmış Mezarcı Nine",
-  "status": "planned"
- },
- "MDL_113": {
-  "ad": "Boyanmış Saatçi",
-  "status": "planned"
- },
- "MDL_114": {
-  "ad": "Çağrılar: civciv ve kızıl horoz",
-  "status": "planned"
- },
- "MDL_115": {
-  "ad": "Çağrılar: fenerci ruh ve eller",
-  "status": "planned"
- },
- "MDL_116": {
-  "ad": "Kurulanlar: kule, serçe, çark",
-  "status": "planned"
- },
- "MDL_117": {
-  "ad": "Buzdolabı eşyaları ve kahraman mermileri",
+ "WPN_018": {
+  "ad": "Damga Çekici",
   "status": "planned"
  }
 }

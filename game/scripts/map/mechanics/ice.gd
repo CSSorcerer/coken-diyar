@@ -20,6 +20,9 @@ func place() -> void:
 		quad.size = Vector2.ONE * land.room.tile_size * 1.02
 		var mat: ShaderMaterial = (load("res://game/scripts/map/air.gd") as GDScript).shader("buz")
 		mat.render_priority = -1
+		var theme: Dictionary = land.room.painted.theme
+		var air: Color = Color(theme["ortam"]["renk"] as String) * (float(theme["ortam"]["guc"]) * 2.2) + Color(theme["ay"]["renk"] as String) * (float(theme["ay"]["guc"]) * 0.4)
+		mat.set_shader_parameter("hava", Vector3(minf(air.r, 1.0), minf(air.g, 1.0), minf(air.b, 1.0)))
 		land.room.painted.layers.define(LAYER, quad, mat)
 	var grid: RefCounted = land.room.grid
 	var want := int(grid.floor_count * float(cfg["oran"]))

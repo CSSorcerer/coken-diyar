@@ -6,6 +6,7 @@ global uniform vec3 kahraman_yer;
 global uniform vec4 bolge_derin : source_color;
 uniform sampler2D gurultu : repeat_enable, filter_linear_mipmap;
 uniform float su = 0.0;
+uniform vec3 hava = vec3(1.0); // Bölgenin ışığı: buz kendi kendine parlamaz.
 varying vec2 yer;
 varying flat vec4 c;
 void vertex() {
@@ -59,6 +60,7 @@ void fragment() {
 		// Yüzey parıltısı: gökten ince bir yansıma, ulağın fenerinden sıcak bir leke.
 		float cila = smoothstep(0.50, 0.66, texture(gurultu, yer * vec2(0.05, 0.16) + bak * 0.12).r);
 		buz += vec3(0.55, 0.62, 0.66) * cila * 0.7;
+		buz *= hava + vec3(0.42, 0.30, 0.18) * fener;
 		vec2 f = yer - kahraman_yer.xz - vec2(0.0, 0.9);
 		buz += vec3(1.0, 0.62, 0.28) * exp(-dot(f * vec2(1.5, 0.75), f * vec2(1.5, 0.75)) * 1.1) * (0.55 + 0.45 * n2);
 		buz += vec3(0.9, 0.97, 1.0) * step(0.985, texture(gurultu, yer * 1.7).r + 0.28 * fener) * fener * 0.6;

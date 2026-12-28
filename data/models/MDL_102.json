@@ -18,7 +18,10 @@
   "stage",
   "kneel",
   "receive",
-  "die"
+  "die",
+  "hurt",
+  "wait",
+  "stay"
  ],
  "kemik_en_cok": 32
 }

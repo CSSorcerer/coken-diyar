@@ -43,7 +43,7 @@ def resimler():
     def ilan(d): # Direğe yapıştırılmış kayıp ilanı: kaybolan bir sokak
         d.polygon([(8, 14), (376, 4), (380, 360), (300, 372), (12, 380)], fill=KAGIT); orta(d, 4, "LOST", 140, IS, 6); orta(d, 156, "one street", 84, INK, 3); orta(d, 240, "last seen", 62, INK, 1); orta(d, 296, "under sea", 62, INK, 1)
     def sandik(d): # Yukarı oku: deniz artık yukarıda
-        y = (22, 18, 20, 255); d.rectangle([8, 8, 376, 376], outline=y, width=14); orta(d, 22, "FORTUNE", 84, y, 3, SANS); orta(d, 112, "PIER 4", 76, y, 2, SANS); orta(d, 284, "SEA THIS WAY", 56, y, 2, SANS)
+        y = (238, 222, 180, 255); d.rectangle([8, 8, 376, 376], outline=y, width=14); orta(d, 22, "FORTUNE", 84, y, 3, SANS); orta(d, 112, "PIER 4", 76, y, 2, SANS); orta(d, 284, "SEA THIS WAY", 56, y, 2, SANS)
         for x in (110, 274): d.line([(x, 284), (x, 214)], fill=y, width=18); d.polygon([(x - 40, 226), (x, 188), (x + 40, 226)], fill=y)
     def yuz(d): # Kâtibin yüzü olan mektup: hitap okunur, gerisi okunamayacak kadar çok okunmuş
         orta(d, 14, "My dearest", 86, INK, 2); yazi(d, (40, 210, 344, 372), 4, INK, 9)
@@ -155,3 +155,7 @@ def acik(prof, mat, ic, n=9, sx=1.0, y=0.0):
         if cap: bm.faces.new(S[-1])
         bm.normal_update(); out.append(kabuk(bm, m, 50))
     return out
+
+def aydinlik(m, renk, k=.7):
+    """Yere bakan ama kaldırılınca okunması gereken yüz: pişen gölgesi hafifletilir."""
+    d = Dugum(m); c, h = d.boya(); return d.bitir(d.X(k, c, linear(renk)), h)

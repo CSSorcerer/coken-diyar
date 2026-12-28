@@ -13,7 +13,9 @@
   "die",
   "slam",
   "guard",
-  "break"
+  "break",
+  "bare",
+  "bare_run"
  ],
  "kemik_en_cok": 32
 }

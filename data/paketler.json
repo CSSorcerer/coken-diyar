@@ -145,9 +145,30 @@
  },
  "4": {
   "gerek": [
-   2
+   2,
+   4
   ],
-  "dosya": []
+  "dosya": [
+   "assets/models/MDL_094.glb",
+   "assets/textures/damgali_renk.jpg",
+   "assets/textures/damgali_kabartma.png",
+   "assets/models/MDL_095.glb",
+   "assets/models/MDL_096.glb",
+   "assets/textures/iskele_renk.jpg",
+   "assets/textures/iskele_kabartma.png",
+   "assets/models/MDL_097.glb",
+   "assets/models/MDL_098.glb",
+   "assets/textures/curuf_renk.jpg",
+   "assets/textures/curuf_kabartma.png",
+   "assets/models/MDL_099.glb",
+   "assets/models/MDL_100.glb",
+   "assets/textures/saniye_renk.jpg",
+   "assets/textures/saniye_kabartma.png",
+   "assets/models/MDL_101.glb",
+   "assets/models/MDL_102.glb",
+   "assets/textures/mudur_renk.jpg",
+   "assets/textures/mudur_kabartma.png"
+  ]
  },
  "102": {
   "gerek": [

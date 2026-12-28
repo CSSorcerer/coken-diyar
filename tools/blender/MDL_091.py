@@ -49,7 +49,7 @@ def floor_tile(n, vx, vz, ad="zemin", lay_=None):
             for u, v in ((.08, .1), (.92, .1), (.92, .9), (.08, .9)): p = at(u, v); objs.append(rivet((p.x, p.y, -.004), .026))
     elif kind == "cark": # Taşa gömülü çark: yarısı dışarıda, dişinde ezilmiş zarf
         for r in rows((.5,), (.5,)): lay(flag(P((r[0], r[1]), (r[2], r[1]), (r[2], r[3]), (r[0], r[3])), FLOOR, chip=.5, gap=.012), .03)
-        objs += gear(.74, 14, .06, BRASS, .74, 5, .22, .12, (c.x, c.y, -.032), (0, 0, .2)) + sheet_((c.x + .5, c.y + .42, .025), (.05, .1, .7), 1.0, BURN)
+        objs += gear(.74, 11, .06, BRASS, .74, 5, .22, .12, (c.x, c.y, -.032), (0, 0, .2)) + sheet_((c.x + .5, c.y + .42, .025), (.05, .1, .7), 1.0, BURN)
     elif kind == "yarik": # Basınçtan çatlamış döşeme: altındaki hat kızgın
         for r in ([(0, 0), (.42, 0), (.3, .45), (.46, 1), (0, 1)], [(.5, 0), (1, 0), (1, .55), (.44, .48)], [(.44, .52), (1, .59), (1, 1), (.56, 1)]): lay(flag(P(*r), FLOOR, gap=.012))
         objs.append(put(patch([at(.25, .02), at(.62, .02), at(.62, .98), at(.25, .98)], VOID if lay_ else EMBER, 0, 2), (0, 0, -.07))); hot = None if lay_ else ((*at(.43, .5), .05), .22)
@@ -62,8 +62,9 @@ def floor_tile(n, vx, vz, ad="zemin", lay_=None):
     add(f"{ad}_{n}", *objs, sicak=hot)
 for vz in range(4):
     for vx in range(4): floor_tile(vz * 4 + vx, vx, vz)
+# saat_5 ve saat_8: çarklı ve kapaklı karonun düz eşi, desen her sekiz metrede bir yinelenmesin (gorunum.json `zemin_es`).
 # Kulenin kendi karoları: korlu karoların yerine geçer (gorunum.json `zemin`): ocak kızıl, kule pirinçtir
-for n, k in ((2, ("izgara", 0)), (10, ("dakika", 0)), (13, ("izgara", 1)), (14, ("yarik", 0))): floor_tile(n, n % 4, n // 4, "saat", k)
+for n, k in ((2, ("izgara", 0)), (10, ("dakika", 0)), (13, ("izgara", 1)), (14, ("yarik", 0)), (5, ("tas", [(0, 0, .5, .44), (.5, 0, 1, .6), (0, .44, .5, 1), (.5, .6, 1, 1)])), (8, ("tas", [(0, 0, .38, .55), (.38, 0, 1, .48), (0, .55, .38, 1), (.38, .48, 1, 1)]))): floor_tile(n, n % 4, n // 4, "saat", k)
 # Camdan kadran karosu: üstü dümdüz (deseni gölgelendirici verir), derz ince; kırık kenarın kalınlığı altında kalır
 def glass_tile(n, vx, vz):
     q = quad_of(vx, vz); c = sum(q, V((0, 0))) / 4; bm = bmesh.new(); edge = []
@@ -193,8 +194,8 @@ def plate6(): # Kolların arasındaki ızgara: ayak boşa basmaz
         s = shell(bm, IRON if k % 2 else RUST, 30); c = V((math.cos((a0 + a1) / 2) * 1.5, math.sin((a0 + a1) / 2) * 1.5, .045)); u = V((-c.y, c.x, 0)).normalized(); carve(s, BAND, c, u * 1.5, u.cross(V((0, 0, 1))) * -1.6, (0, 0, 1)); o.append(s)
     return o
 add("disli_buyuk", big, plate6(), [rivet((math.cos(a) * 2.5, math.sin(a) * 2.5, .085), .035) for a in [math.tau * k / 12 for k in range(12)]], [put(lathe([(.3, .06), (.3, .1), (.24, .12)], GOLD, 10, 0), (math.cos(a) * 1.45, math.sin(a) * 1.45, 0)) for a in (.72, 2.82, 4.91)])
-add("disli_orta", move(gear(.78, 14, .13, BRASS, .7, 5, .22, .14, arka=True), (0, .1, .7), (1.24, 0, .1)), gear(.5, 11, .1, IRON, .66, 4, .24, .16, (.42, -.5, .02), (.05, .1, .3)), stones(3, -.3, -.3, .04, .3), ashfall(-.2, -.12, .5, .3, .08))
-add("disli_kucuk", gear(.32, 9, .07, BRASS, .62, 4, .3, .2, (0, 0, .01), (.06, .03, 0)), gear(.18, 7, .06, GOLD, .5, 0, .42, .2, (.38, .16, .01), (0, .1, 0)), gear(.14, 6, .05, COPPER, .5, 0, .42, .22, (-.3, -.2, .01)))
+add("disli_orta", move(gear(.78, 14, .13, BRASS, .7, 5, .22, .14, arka=True), (0, .1, .7), (1.24, 0, .1)), gear(.5, 9, .1, IRON, .66, 4, .24, .16, (.42, -.5, .02), (.05, .1, .3)), stones(3, -.3, -.3, .04, .3), ashfall(-.2, -.12, .5, .3, .08))
+add("disli_kucuk", gear(.32, 8, .07, BRASS, .62, 4, .3, .2, (0, 0, .01), (.06, .03, 0)), gear(.18, 7, .06, GOLD, .5, 0, .42, .2, (.38, .16, .01), (0, .1, 0)), gear(.14, 6, .05, COPPER, .5, 0, .42, .22, (-.3, -.2, .01)))
 def bob(): return [lathe([(.05, .0), (.3, .06), (.46, .13), (.5, .18), (.46, .23), (.3, .3), (.05, .36)], BRASS, 16, 0)]
 add("sarkac_agirlik", carve(move(bob(), (0, 0, 0), (1.18, 0, 0))[0].id_data if False else put(bob()[0], (0, .1, .34), (1.2, 0, .1)), SEAL, (0, -.02, .4), (.7, .07, 0), (0, .25, .66), (0, -1, .36)), tube([(V((-.02, .16, .86)), .035), (V((-.1, .5, 1.5)), .03), (V((-.12, .62, 1.72)), .012)], IRON, 6), put(block((.2, .12, .16), GOLD, .002, 0, .012), (-.02, .2, .94), (-.36, 0, 0)), stones(6, 0, 0, .04, .5, FLOOR, (.05, .11)), ashfall(.2, -.2, .5, .32, .05)) # Kopan sarkaç zemine saplanmış
 
@@ -232,7 +233,7 @@ def dial_fallen(r=1.32):
     rim_ = lathe([(r * 1.0, -.06), (r * 1.1, -.03), (r * 1.1, .07), (r * 1.02, .1), (r * .98, .06), (r * .97, -.05)], BRASS, 28, 0)
     o = [face, rim_] + [tube([(V((math.cos(a) * r * .2, math.sin(a) * r * .2, .07)), .02), (V((math.cos(a) * r, math.sin(a) * r, .07)), .02)], IRON, 4) for a in [math.tau * k / 6 + .26 for k in range(6)]] + [lathe([(.14, .05), (.13, .13), (.06, .16)], GOLD, 10, 0)]
     return o
-add("kadran_cam", move(dial_fallen(), (0, .28, 1.2), (1.12, 0, 0), 1.0), [put(block((.3 + .07 * k, .22, .02), GLASS, 0, 0, 0), (-.9 + .42 * k, -.85 + .07 * (k % 2), .03 + .02 * (k % 2)), (R(-.2, .2), R(-.15, .15), R(0, 3))) for k in range(5)], [beam((s * .9, 1.0, 0), (s * .74, .42, 1.5), .16, .16, "T", .008, 0) for s in (-1, 1)], stones(5, 0, -.7, .03, .9, None, (.05, .1)), ashfall(.6, -.6, .5, .26, .05))
+add("kadran_cam", move(dial_fallen(), (0, .28, 1.2), (1.12, 0, 0), 1.0), [put(block((.3 + .07 * k, .22, .02), GLASS, 0, 0, 0), (-.9 + .42 * k, -.85 + .07 * (k % 2), .03 + .02 * (k % 2)), (R(-.2, .2), R(-.15, .15), R(0, 3))) for k in range(5)], [beam((s * .9, 1.0, 0), (s * .74, .42, 1.5), .16, .16, "T", .008, 0) for s in (-1, 1)], stones(3, 0, -.7, .03, .9, None, (.05, .1)), ashfall(.6, -.6, .5, .26, .05))
 # ================= Düşmüş ibre: kütleye saplı duran yelkovan; bir dakikayı kendi ağırlığıyla tutuyor
 def hand_(l, w, mat=IRON):
     pts = [(-.10 * l, .5 * w), (0, w), (.12 * l, .55 * w), (.62 * l, .42 * w), (.72 * l, 1.15 * w), (.8 * l, .5 * w), (l, .02)]; bm = bmesh.new(); up = [bm.verts.new((x, y, .06)) for x, y in pts] ; dn = [bm.verts.new((x, -y, .06)) for x, y in pts]; mid = [bm.verts.new((x, 0, .13)) for x, y in pts]; b0 = [bm.verts.new((x, y, 0)) for x, y in pts]; b1 = [bm.verts.new((x, -y, 0)) for x, y in pts]
@@ -240,7 +241,7 @@ def hand_(l, w, mat=IRON):
         bm.faces.new((dn[k], dn[k + 1], mid[k + 1], mid[k])); bm.faces.new((mid[k], mid[k + 1], up[k + 1], up[k])); bm.faces.new((up[k], up[k + 1], b0[k + 1], b0[k])); bm.faces.new((b1[k], b1[k + 1], dn[k + 1], dn[k]))
     bm.faces.new((mid[0], up[0], b0[0], b1[0], dn[0])); return [shell(bm, mat, 30), lathe([(w * 1.3, 0), (w * 1.3, .15), (w * .8, .2), (w * .4, .2)], GOLD, 12, 0)]
 random.seed(926)
-add("ibre_buyuk", move(hand_(2.7, .17, BRASS), (-.98, .1, 1.5), (0, .62, -.12)), chunk(-.86, .12, .55, (.7, .7, 1.2), None, (.02, .04, .3)), chunk(-.35, .3, .25, (.6, .5, .6)), stones(6, .7, -.05, .04, .3, FLOOR, (.05, .12)), ashfall(-.5, -.3, .6, .26, .07))
+add("ibre_buyuk", move(hand_(2.7, .17, BRASS), (-.98, .1, 1.5), (0, .62, -.12)), chunk(-.86, .12, .55, (.7, .7, 1.2), None, (.02, .04, .3)), chunk(-.35, .3, .25, (.6, .5, .6)), stones(3, .7, -.05, .04, .3, FLOOR, (.05, .12)), ashfall(-.5, -.3, .6, .26, .07))
 
 # ================= Bekleme salonu: bank, unutulmuş bavul, katlanmış battaniye (biri gece kalmış), yanında tek çorap
 random.seed(927)
@@ -261,7 +262,7 @@ random.seed(930)
 def gate():
     o = [[brickbox(s * 2.0, 0, 0, 3.0, .9, .9, None, .04, 1), put(block((1.16, 1.16, .24), STONE, .02, 1, .03), (s * 2.0, 0, .1)), put(block((1.06, 1.06, .16), BRASS, .004, 0, .02), (s * 2.0, 0, 3.02)), put(block((.98, .98, .1), IRON, .004, 0, .02), (s * 2.0, 0, 1.5))] for s in (-1, 1)]
     for k in range(9): a = math.pi * (k + .5) / 9; o.append(put(block((.66, .7, .62), BRICK if k % 2 else STONE, .02, 0, .04), (math.cos(a) * 1.96, 0, 3.05 + math.sin(a) * 1.12), (0, math.pi / 2 - a, 0)))
-    o += [clock((0, -.42, 4.16), .62, (1.5, 0, 0), None, KADRAN, 16), move(gear(.72, 13, .12, BRASS, .72, 5, .2, .13), (-1.25, -.4, 3.72), (1.5, 0, 0)), move(gear(.5, 11, .1, COPPER, .68, 4, .22, .16), (1.12, -.4, 3.86), (1.5, 0, 0)), pipe(bend((2.55, -.2, .2), (2.55, -.2, 3.3), (1.7, -.2, 3.9), .4), .1, None, (0, 1)), [vent(s * 2.0, -.46, .55, .4, .5, 4) for s in (-1, 1)], ashfall(-.5, 0, .6, .3, .12, 4.42)]
+    o += [clock((0, -.42, 4.16), .62, (1.5, 0, 0), None, KADRAN, 16), move(gear(.72, 11, .12, BRASS, .72, 5, .2, .13), (-1.25, -.4, 3.72), (1.5, 0, 0)), move(gear(.5, 9, .1, COPPER, .68, 4, .22, .16), (1.12, -.4, 3.86), (1.5, 0, 0)), pipe(bend((2.55, -.2, .2), (2.55, -.2, 3.3), (1.7, -.2, 3.9), .4), .1, None, (0, 1)), [vent(s * 2.0, -.46, .55, .4, .5, 4) for s in (-1, 1)], ashfall(-.5, 0, .6, .3, .12, 4.42)]
     return o + [carve(put(block((1.5, .06, .34), GOLD, .003, 0, .012), (0, -.42, 3.2)), BAND, (0, -.42, 3.2), (1.44, 0, 0), (0, 0, .3), (0, -1, 0))] + chain([(-.6, -.42, 3.36), (-.6, -.42, 3.7)], RUST, .14, .015) + chain([(.6, -.42, 3.36), (.6, -.42, 3.7)], RUST, .14, .015)
 add("kemer", gate(), sicak=((0, -.9, .9), .8))
 

@@ -95,7 +95,10 @@ void fragment() {
 	g = m.x > g.x ? m : g;
 	float golge = max(max(cark(q + vec2(0.25, 0.4), vec2(-2.6, -8.4), 4.3, 22.0, -0.16).x, cark(q + vec2(0.25, 0.4), vec2(-3.4, 0.4), 4.5, 23.0, 0.153).x), cark(q + vec2(0.25, 0.4), vec2(5.2, 3.4), 4.7, 24.0, -0.146).x);
 	alt *= 1.0 - 0.6 * golge;
-	alt = mix(alt, mix(vec3(0.16, 0.085, 0.032), vec3(0.55, 0.34, 0.12), g.y) * (0.45 + 0.8 * isik), g.x);
+	float fir = noise(q * 1.3) * 0.55 + noise(q * vec2(5.0, 9.0)) * 0.45; // Fırça izi: çark düz boya görünmesin.
+	vec3 pir = mix(vec3(0.075, 0.042, 0.022), vec3(0.40, 0.25, 0.10), g.y * (0.35 + 0.9 * fir));
+	pir = mix(pir, vec3(0.045, 0.085, 0.080), smoothstep(0.55, 0.78, noise(q * 0.9 + 4.0)) * 0.65);
+	alt = mix(alt, pir * (0.45 + 0.8 * isik), g.x);
 
 	// Sırlı kadran: mine halkası sütlü, içi saydam cam; yüzyılın çizikleri ve kül.
 	float leke = noise(p * 0.7) * 0.6 + noise(p * 2.9) * 0.4;
@@ -132,6 +135,7 @@ void fragment() {
 	float pirinc = smoothstep(px, 0.0, cember);
 	float parlak = 0.5 + 0.5 * sin(a * 3.0 + 1.0) * noise(vec2(a * 14.0, r * 2.0));
 	vec3 metal = mix(vec3(0.13, 0.070, 0.026), vec3(0.62, 0.40, 0.15), parlak * (0.55 + 0.45 * leke));
+	metal *= 0.62 + 0.6 * noise(p * vec2(6.0, 9.0));
 	metal = mix(metal, vec3(0.05, 0.11, 0.10), smoothstep(0.58, 0.75, noise(p * 1.7)) * 0.6);
 	renk = mix(renk, metal, pirinc);
 	renk *= 1.0 - 0.45 * smoothstep(0.22, 0.0, cember) * (1.0 - pirinc);
@@ -154,7 +158,7 @@ void fragment() {
 	kol2 = min(kol2, abs(length(u2 - vec2(5.2, 0.0)) - 0.75) - 0.16);
 	float kol = min(kol1, min(kol2, r - 0.85));
 	renk *= 1.0 - 0.55 * smoothstep(0.35, 0.0, kol);
-	vec3 celik = mix(vec3(0.035, 0.040, 0.075), vec3(0.20, 0.24, 0.40), 0.5 + 0.5 * sin(a * 2.0 + r * 0.7) * leke);
+	vec3 celik = mix(vec3(0.020, 0.022, 0.040), vec3(0.17, 0.19, 0.29), leke * (0.45 + 0.75 * noise(vec2(u1.x * 0.8 + u2.x, (u1.y + u2.y) * 14.0))));
 	celik = mix(celik, metal * 1.1, smoothstep(px, 0.0, r - 0.62));
 	renk = mix(renk, celik, smoothstep(px, -px * 0.3, kol));
 	renk += vec3(0.30, 0.34, 0.46) * smoothstep(px * 2.0, 0.0, abs(kol + 0.03) - 0.012) * 0.45;
@@ -170,7 +174,7 @@ void fragment() {
 	renk = mix(renk, vec3(0.13, 0.12, 0.13), kul * 0.75);
 
 	// Karonun derzi ve kesiti
-	vec3 kesit = mix(vec3(0.05, 0.10, 0.13), vec3(0.30, 0.46, 0.50), smoothstep(-0.25, 0.0, yer.y) * noise(yer.xz * 5.0 + yer.y * 9.0));
+	vec3 kesit = mix(vec3(0.020, 0.030, 0.045), vec3(0.09, 0.14, 0.17), smoothstep(-0.25, 0.0, yer.y) * noise(yer.xz * 5.0 + yer.y * 9.0));
 	renk = mix(kesit, renk, ust);
 	renk = mix(renk, metal * 0.5, smoothstep(13.55, 13.6, r) * ust * 0.85);
 

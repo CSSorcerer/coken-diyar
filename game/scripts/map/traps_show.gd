@@ -56,7 +56,7 @@ static func pose(w: Node3D, trap: Dictionary, data: Dictionary, delta: float) ->
 			var high := 0.0
 			if trap["time"] >= quiet:
 				high = 1.0 + 0.15 * sin(trap["time"] * 23.0)
-			elif trap["time"] >= quiet - w.WARN:
+			elif trap["time"] >= quiet - w.WARN and data.get("gorunus", "") != "buhar": # Buharın uyarısı sızıntı ve kıvılcımdır (traps_fx.gd).
 				high = 0.18 + 0.05 * sin(trap["time"] * 40.0)
 			part.visible = high > 0.0
 			part.scale = Vector3(1.0, maxf(high, 0.01), 1.0)

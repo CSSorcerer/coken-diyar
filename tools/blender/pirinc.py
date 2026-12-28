@@ -181,7 +181,7 @@ def gear(r, teeth, th, mat, rim=.72, spokes=5, hub=.2, tooth=.13, p=(0, 0, 0), r
     o.append(lathe([(r * hub, 0), (r * hub, th * 1.15), (r * hub * .72, th * 1.35), (r * hub * .3, th * 1.35)], GOLD if mat is BRASS else mat, 10, 0))
     if seal is not None: carve(o[-1], seal, (0, 0, th * 1.35), (r * hub * 1.5, 0, 0), (0, r * hub * 1.5, 0), (0, 0, 1))
     return move(o, p, rot)
-def pipe(pts, r=.07, mat=None, flans=(), sides=8):
+def pipe(pts, r=.07, mat=None, flans=(), sides=7):
     """Boru; flans: yol oranları (0-1) yerine nokta sıraları."""
     pts = [V(p) for p in pts]; mat = mat or COPPER; o = [tube([(p, r) for p in pts], mat, sides)]
     for i in flans:
@@ -194,7 +194,7 @@ def bend(a, corner_, b, r=.16, n=3):
 def wheel(p, r, rot=(1.57, 0, 0), mat=None): # Vana çarkı
     o = [link((0, 0, 0), (1, 0, 0), (0, 1, 0), r * 2, r * 2, r * .13, mat or RED, 9)] + [put(block((r * 1.9, r * .16, r * .12), mat or RED, 0, 0, 0), (0, 0, 0), (0, 0, a)) for a in (.3, .3 + 2.094, .3 + 4.188)] + [orb(r * .2, GOLD, 1, 0)]
     return move(o, p, rot)
-def clock(p, r, rot=(1.57, 0, 0), mat=None, cell=KADRAN, sides=16): # Yüzü yerel +Z; dik duvar için rot 1.57
+def clock(p, r, rot=(1.57, 0, 0), mat=None, cell=KADRAN, sides=13): # Yüzü yerel +Z; dik duvar için rot 1.57
     o = [lathe([(r * 1.12, -.05), (r * 1.18, 0), (r * 1.14, .05), (r * 1.0, .055), (r * .97, .025), (r * .3, .025)], mat or BRASS, sides, 0), put(lathe([(r * .98, 0), (r * .98, .03), (r * .5, .034)], ENAMEL, sides, 0), (0, 0, 0))]
     carve(o[1], cell, (0, 0, .03), (r * 1.96, 0, 0), (0, r * 1.96, 0), (0, 0, 1)); return move(o, p, rot)
 def brickbox(x, y, z0, z1, w, d, mat=None, taper=0.0, cuts=1): return put(block((w, d, z1 - z0), mat or BRICK, .012, cuts, .025, 3.0, taper), (x, y, (z0 + z1) / 2))

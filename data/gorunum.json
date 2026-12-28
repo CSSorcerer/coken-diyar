@@ -1826,6 +1826,16 @@
   "kararti": 0.92,
   "mekanik": {
    "merdiven": "MDL_093:merdiven_4"
+  },
+  "zemin_es": {
+   "zemin_5": [
+    "saat_5",
+    0.65
+   ],
+   "zemin_8": [
+    "saat_8",
+    0.6
+   ]
   }
  },
  "saat_kulesi": {
@@ -1927,6 +1937,16 @@
    "zemin_10": "saat_10",
    "zemin_13": "saat_13",
    "zemin_14": "saat_14"
+  },
+  "zemin_es": {
+   "zemin_5": [
+    "saat_5",
+    0.6
+   ],
+   "zemin_8": [
+    "saat_8",
+    0.75
+   ]
   }
  },
  "bir_dakika_kala": {

@@ -38,11 +38,14 @@ func setup(owner_room: Node3D, look_id: String) -> void:
 	var ground: String = theme.get("zemin", "zemin") # `kadran`: camdan saat (son arena).
 	if ground == "kadran":
 		Dial.ready_floor(layers)
+	var twins: Dictionary = theme.get("zemin_es", {}) # Gösterişli karonun düz eşi ve payı: desen yinelenmesin.
 	for i: int in grid.state.size():
 		if grid.state[i] != TileGrid.BOSLUK:
 			var x: int = i % grid.width
 			var y: int = i / grid.width
 			var part := "%s_%d" % [ground, posmod(y, 4) * 4 + posmod(x, 4)]
+			if twins.has(part) and rng.randf() < float(twins[part][1]):
+				part = twins[part][0]
 			layers.add(theme.get("mekanik", {}).get(part, part), room.tile_center(i), Basis.IDENTITY) # Kulenin karosunda kor yerine çark var.
 	_build_towers()
 	if theme["ot"]["oran"] > 0.0:

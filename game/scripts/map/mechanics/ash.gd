@@ -5,7 +5,7 @@ extends "res://game/scripts/map/mechanics/kind.gd"
 const ASH := Color(0.42, 0.39, 0.40)
 const EMBER := Color(1.0, 0.45, 0.12)
 const RED := Color(1.0, 0.30, 0.10)
-const FLAKES := [2, 5, 6] ## Hazırlıkta, yağarken karede en çok; düşük kalitede yarısı.
+const FLAKES := [2, 5] ## Hazırlıkta ve yağarken, karede en çok.
 
 var thick := 0.0 ## 0 açık, 1 kül içinde.
 var _wait := 0.0
@@ -108,16 +108,16 @@ func draw(s: Node3D, delta: float) -> void:
 			elif rng.randf() < 0.10: # Yarısı okunan kâğıt.
 				s.sprites.fly(Sprites.LETTER, Sprites.TUMBLE, from, sway * 0.7, 2.8, 0.2, 0.12, Color(0.30, 0.25, 0.22), 0.05, 0.0, 0.6, 3.0)
 			else:
-				s.sprites.fly(Sprites.CHIP, Sprites.TUMBLE, from, sway, 2.4, rng.randf_range(0.05, 0.11), 0.05, ASH.darkened(rng.randf() * 0.4), 0.25, 0.0, 0.3, 2.0)
-		if rng.randf() < 0.10:
-			s.sprites.fly(Sprites.MIST + rng.randi_range(0, 1), Sprites.FACE, hero + Vector3(rng.randf_range(-9, 9), rng.randf_range(0.6, 2.4), rng.randf_range(-7, 4)), Vector3(-0.5, -0.25, 0), 2.6, 2.4, 4.2, Color(0.30, 0.26, 0.26, 0.34), 0.2)
+				s.sprites.fly(Sprites.CHIP, Sprites.TUMBLE, from, sway, 2.4, rng.randf_range(0.11, 0.24), 0.08, ASH.lightened(rng.randf() * 0.25), 0.45, 0.0, 0.3, 2.0)
+		if rng.randf() < 0.2:
+			s.sprites.fly(Sprites.MIST + rng.randi_range(0, 1), Sprites.FACE, hero + Vector3(rng.randf_range(-9, 9), rng.randf_range(0.6, 2.4), rng.randf_range(-7, 4)), Vector3(-0.5, -0.25, 0), 2.6, 2.4, 4.2, Color(0.36, 0.31, 0.31, 0.5), 0.3)
 	if _left > 0.0:
 		_patch -= delta
 		if _patch <= 0.0: # Kül tabakası: yer yer birikir, sonra adımlar açar.
 			_patch = 0.35
 			var spot := hero + Vector3(rng.randf_range(-7, 7), 0, rng.randf_range(-6, 4))
 			if s.standing(spot):
-				s.sprites.mark(Sprites.MIST, spot, rng.randf_range(1.8, 3.0), float(cfg["kalma"]) + 6.0, Color(0.34, 0.31, 0.32, 0.55), rng.randf() * TAU)
+				s.sprites.mark(Sprites.MIST, spot, rng.randf_range(1.8, 3.0), float(cfg["kalma"]) + 6.0, Color(0.46, 0.42, 0.43, 0.7), rng.randf() * TAU, 0.18)
 	if thick > 0.15:
 		for i: int in land.swarm.count():
 			if land.swarm.awake[i] and burns(land.swarm.defs[land.swarm.kind[i]]) and s.seen(land.swarm.pos[i], 15.0):

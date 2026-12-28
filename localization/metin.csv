@@ -260,3 +260,5 @@ UI_ROAD_LOST,Mürekkep yolda kaldı: bağlantı koptu. Yeniden deneniyor… %%%d
 UI_ROAD_BACK,Geri dön,Turn back
 UI_ROAD_STALE,"Sen yürürken yol yeniden çizildi. Yolculuğun kaydedildi; devam etmek için sayfayı yenile.","The road was redrawn while you walked. Your journey is saved; reload the page to go on."
 UI_ROAD_RELOAD,Sayfayı yenile,Reload the page
+MAP_012_NAME,Spor Patikası,Sporewood Path
+MAP_016_NAME,Ayaz Yolu,Frostbite Road

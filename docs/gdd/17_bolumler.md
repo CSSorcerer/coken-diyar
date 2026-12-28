@@ -220,3 +220,5 @@ Setler: Late Shift (3 parça, P3), Office Hours (4 parça, P4), Dawn College, Co
 
 ## Süs listesi (takım parçaları)
 Ortak parça adları her takımda aynıdır (`zemin_0..15, sutun, sutun_kirik, fener, mumlar, moloz_0..4, kule_0..2`), böylece döşeyici ve yıkım yeni tema için kod istemez. Tema parçaları `data_taslak/models/MDL_070, 080, 090, 091, 104.json: parcalar`. **Orman ve maden takımlarını yapan işçilerin gerçek parça adları farklıysa onlarınki geçerlidir;** döşeyici kartı listeyi GLB'den okur.
+**Döşeyici stilleri:** `orman` (`map/forest_groups.gd`) ve `maden` (`map/mine_groups.gd`); `#` karoda ne duracağı `furnisher.gd: STANDS`. Yatay iki dolu karoya kervan, ev ya da kulübe oturur. Yüzü olan parça ve madenin `duvar_1`, `duvar_3`'ü kameraya bakar (en çok 25°). Işık yalnız `fener`de kendiliğindendir, öbür alev `f.glow(yer)` ister. `ziplatan`, `spor_kesesi` ve oyunda işi olan ray süs diye konmaz: mekanik ve tuzak koyar.
+**Denenen bölge:** `"deneme": true` olan harita (MAP_012, MAP_016) `data/`dadır ama oyundan gidilmez, paketi inmez; 1. perdenin canavarıyla ölçülür, asıl listesi `asil` alanındadır. Canavarı gelince `asil` geri yazılır, `deneme` silinir.

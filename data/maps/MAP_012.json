@@ -19,12 +19,12 @@
   42
  ],
  "dusmanlar": [
-  "ENM_010",
-  "ENM_011",
-  "ENM_012"
+  "ENM_001",
+  "ENM_002",
+  "ENM_003"
  ],
  "tuzaklar": [
-  "TRP_010"
+  "TRP_001"
  ],
  "coken": false,
  "cokme_aralik": 0,
@@ -60,5 +60,16 @@
  "hedef_seviye": [
   9,
   10
- ]
+ ],
+ "deneme": true,
+ "asil": {
+  "dusmanlar": [
+   "ENM_010",
+   "ENM_011",
+   "ENM_012"
+  ],
+  "tuzaklar": [
+   "TRP_010"
+  ]
+ }
 }

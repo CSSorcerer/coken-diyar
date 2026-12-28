@@ -31,6 +31,23 @@ static func run(w: Node3D, prop: Dictionary, kind: String, way: Vector3) -> void
 			var worn: bool = prop["tur"] == "mezar_4"
 			_swap(w, prop, w.kit.name_of("toz_yigini_0" if worn else "mezar_kirik"), Basis.IDENTITY)
 			_burst(w, prop["at"] + Vector3(0, 0.6, 0), way, 7, 3.2, 0.8)
+		"posta_kutusu": # Direği kırılır, içindeki bütün mektuplar ortalığa saçılır.
+			_swap(w, prop, w.kit.name_of("mezar_kirik"), Basis.IDENTITY)
+			_burst(w, prop["at"] + Vector3(0, 1.0, 0), way, 9, 3.2, 0.7)
+		"mantar": # Et gibi dağılır: şapka söner, geriye tozu kalır.
+			var girth: float = (prop["durus"] as Basis).get_scale().x
+			_swap(w, prop, w.kit.name_of("toz_yigini_0"), Basis.from_scale(Vector3.ONE * 0.55))
+			w.debris.scatter(prop["at"] + Vector3(0, 0.3 * girth, 0), int(3 + 2 * girth), 2.2, way * 0.6, 0.6 * girth, 0.5)
+			w.puffs.dust(prop["at"] + Vector3(0, 0.5 * girth, 0), 4, 0.9 * girth, way * 0.3, 0.7)
+		"kristal": # Buz şıngırdayarak dağılır, kökü yerde kalır.
+			_swap(w, prop, "", Basis.from_scale(Vector3(0.9, 0.3, 0.9)))
+			w.debris.scatter(prop["at"] + Vector3(0, 0.4, 0), 7, 3.4, way * 0.6, 0.6, 0.5)
+			w.puffs.dust(prop["at"] + Vector3(0, 0.3, 0), 2, 0.6, way * 0.4, 0.4)
+		"buz_sutun": # Direk gibi devrilmez, olduğu yerde patlar; dibi yolu kesmeyi sürdürür.
+			_brace(w, prop["at"], STUMP, way, 0.3)
+			_swap(w, prop, "", Basis.from_scale(Vector3(1.05, 0.34, 1.05)))
+			_burst(w, prop["at"] + Vector3(0, 1.8, 0), way, 18, 4.0)
+			w.trace("iri_1_kirik", beside(w, prop["at"], way, 1.5), w.rng.randf() * TAU, 1.0)
 		"vazo":
 			_swap(w, prop, "MDL_030:vazo_kirik", Basis.IDENTITY)
 			_burst(w, prop["at"] + Vector3(0, 0.4, 0), way, 6, 3.0, 0.55)

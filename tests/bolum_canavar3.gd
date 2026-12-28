@@ -366,6 +366,38 @@ func test_boss3_evreleri_ve_olumu() -> void:
 	var drops: Array = t._loot().drops(got[0], 0.0)
 	t.check(drops.any(func(d: Dictionary) -> bool: return d["tur"] == "esya" and d["esya"]["nadirlik"] in ["benzersiz", "set", "nadir"]), "boss adlı eşya bırakmalı")
 
+## Lamba Gölü gerçek karolarıyla: lambalar söner, göl beş adaya bölünür, köprüler iki karodur, sağlam zemin hep tek parçadır.
+func test_boss3_arenasi() -> void:
+	var path := "res://data/maps/MAP_018.json" if FileAccess.file_exists("res://data/maps/MAP_018.json") else "res://data_taslak/maps/MAP_018.json"
+	var map: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	var bench: RefCounted = (load("res://tests/bolum_mekanik.gd") as GDScript).new()
+	bench.t = t
+	var w: Dictionary = bench._world(map["izgara"], [], "", 0.0)
+	var land: Node3D = w["land"]
+	land.build(null, {"mekanik": map["mekanik"], "cokme_gorunum": "buz"}, map["izgara"], 9)
+	var grid: RefCounted = w["room"].grid
+	t.check(land.by["ray"].lines.size() == 3, "üç hat olmalı: %d" % land.by["ray"].lines.size())
+	var whole := func() -> bool: return grid.is_connected_without([] as Array[int])
+	land.Floes.smash(land, Vector3(4, 0, 4))
+	t.check(grid.active.size() >= 3 and whole.call(), "balyoz buzu çatlatmalı: %d" % grid.active.size())
+	for n in 60 * 12:
+		grid.tick(STEP)
+	t.check(grid.active.is_empty() and grid.state[w["room"].tile_at(Vector3(4, 0, 4))] == grid.SAGLAM, "çatlayan yeniden donmalı")
+	grid.shrink(2)
+	land._sprout({"tur": "buz_kir", "yerler": []})
+	t.check(whole.call(), "göl tek parça kalmalı")
+	for n in 60 * 10:
+		grid.tick(STEP)
+	var left := 0
+	var isles := {}
+	for tile: int in grid.state.size():
+		if grid.state[tile] == grid.SAGLAM:
+			left += 1
+			isles[land.Floes.isle(grid, tile)] = true
+	t.check(whole.call() and isles.size() >= 5, "beş ada kalmalı: %s" % str(isles.keys()))
+	t.check(left > 85 and left < 140, "kalan karo: %d" % left)
+	bench._free(w)
+
 func test_perde3_her_ozellikle_calisir() -> void:
 	for id: String in IDS:
 		for gift: String in ["hizli", "zirhli", "atesli", "cagiran", "isinlanan", "aura", "vampir", "tas", "bolunen"]:

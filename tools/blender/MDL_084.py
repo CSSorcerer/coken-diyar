@@ -84,7 +84,7 @@ def eater():
         return p
     def ort(v):
         """v=1: karnını örtmüş, huniyi göğsüne sokmuş kömür yığını; ışık sızmaz."""
-        p = {"govde.p": (0, .06 * v, -.30 * v), "govde": (.30 * v, 0, 0), "gogus": (.42 * v, 0, 0), "boyun": (.55 * v, 0, 0), "kafa": (.65 * v, 0, 0), "dil": (.6 * v, 0, 0), "karin": (-.4 * v, 0, 0), "karin.s": 1 - .70 * v, "isik.s": max(.02, 1 - v), "but_sol": (-1.15 * v, 0, .3 * v), "but_sag": (-1.15 * v, 0, -.3 * v), "diz_sol": (1.2 * v, 0, 0), "diz_sag": (1.2 * v, 0, 0)}
+        p = {"govde.p": (0, .06 * v, -.30 * v), "govde": (.30 * v, 0, 0), "gogus": (.42 * v, 0, 0), "boyun": (.55 * v, 0, 0), "kafa": (.65 * v, 0, 0), "dil": (.6 * v, 0, 0), "karin": (-.4 * v, 0, 0), "karin.s": 1 - .88 * v, "isik.s": max(.02, 1 - v), "but_sol": (-1.15 * v, 0, .3 * v), "but_sag": (-1.15 * v, 0, -.3 * v), "diz_sol": (1.2 * v, 0, 0), "diz_sag": (1.2 * v, 0, 0)}
         for n, s in (("sol", 1), ("sag", -1)): p["kol_u" + n] = (-.15 * v, s * .80 * v, -s * .75 * v); p["on_u" + n] = (-.25 * v, s * .35 * v, -s * .70 * v); p["el_u" + n] = (.6 * v, 0, 0); p["kol_a" + n] = (-.75 * v, s * .1 * v, -s * .75 * v); p["on_a" + n] = (-.55 * v, 0, -s * .5 * v); p["el_a" + n] = (.7 * v, 0, 0)
         return p
     def hide(t): v = key(t, (0, 0), (.8, 1)); return ekle(ort(v), {"govde.p": (0, 0, .06 * key(t, (0, 0), (.2, 1), (.45, 0)))})

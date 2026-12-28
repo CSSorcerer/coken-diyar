@@ -82,11 +82,11 @@ def resimler():
     p = pathlib.Path(tempfile.mkdtemp()) / "ocak.png"; sheet.save(p); return str(p)
 posta._sheet[0] = resimler()
 
-def kiragi(m, guc=.8, yon=(-1, -.15, .45), renk="d8ecf6", olcek=1.0):
-    """Donmanın geldiği yana bakan yüzler ve üstler kırağı tutar; sınırı tüy tüy."""
+def kiragi(m, guc=.8, yon=(-.6, -.05, .85), renk="d8ecf6", olcek=1.0):
+    """Donmanın geldiği yana bakan yüzler ve üstler kırağı tutar; sınırı tüy tüy. guc: ne kadarının tuttuğu (1 = üstü hep kar, .3 = birkaç leke); solukluk değil."""
     d = Dugum(m); c, h = d.boya(); geo = d.nt.nodes.new("ShaderNodeNewGeometry"); n = d.n("ShaderNodeVectorMath", "DOT_PRODUCT", i0=geo.outputs["Normal"], i1=V(yon).normalized()).outputs["Value"]
-    f = d.noi(geo.outputs["Position"], 6.0 * olcek, 5.0, .7); g = d.noi(geo.outputs["Position"], 34.0 * olcek, 2.0, .7); a = d.S(d.M("ADD", n, d.M("MULTIPLY", d.M("SUBTRACT", f, .5), 2.2)), .42, .95)
-    a = d.M("MULTIPLY", d.M("MULTIPLY", a, d.M("ADD", .55, d.M("MULTIPLY", g, .9))), guc)
+    f = d.noi(geo.outputs["Position"], 6.0 * olcek, 5.0, .7); g = d.noi(geo.outputs["Position"], 34.0 * olcek, 2.0, .7); a = d.S(d.M("ADD", n, d.M("MULTIPLY", d.M("SUBTRACT", f, .5), 1.9)), .54 + (1 - guc) * .55, .74 + (1 - guc) * .55)
+    a = d.M("MULTIPLY", d.M("MULTIPLY", a, d.M("ADD", .82, d.M("MULTIPLY", g, .3))), .82)
     return d.bitir(d.X(a, c, linear(renk)), d.M("ADD", h, d.M("MULTIPLY", a, .8)))
 
 def buz(name, dark="0c2240", mid="4684ac", light_="eefaff", damar=.8, **kw):
@@ -136,3 +136,25 @@ def ekle(*ds):
     return out
 def kat(p, s): return {k: (tuple(1 + (x - 1) * s for x in (v if hasattr(v, "__len__") else (v,) * 3)) if k.endswith(".s") else tuple(x * s for x in v)) for k, v in p.items()}
 def arasi(a, b, s): return ekle(kat(a, 1 - s), kat(b, s))
+
+# ---------- Uzuv çözücü: eli ya da ayağı dünyadaki bir noktaya götürür (boss klipleri için)
+def dunya(p, zincir):
+    """Pozdaki kemik zincirinin dünya dönüşümü."""
+    M = Matrix.Identity(4)
+    for n in zincir:
+        h = iskelet._heads[n]; s = p.get(n + ".s", 1.0); s = s if hasattr(s, "__len__") else (s,) * 3
+        M = M @ Matrix.LocRotScale(h + V(p.get(n + ".p", (0, 0, 0))), Euler(p.get(n, (0, 0, 0)), 'XYZ'), V(s)) @ Matrix.Translation(-h)
+    return M
+def _cevir(a, b, bukum0, bukum1):
+    """a yönünü b'ye, bükülme düzlemini de birlikte taşıyan dönüş (el burkulmaz)."""
+    def tri(x, y): x = x.normalized(); z = x.cross(y); z = z.normalized() if z.length > 1e-5 else x.orthogonal().normalized(); return Matrix((x, z.cross(x), z)).transposed()
+    return tri(b, bukum1) @ tri(a, bukum0).transposed()
+def uzuv(p, zincir, uc, hedef, dirsek, son=None):
+    """zincir: üst kemikler; uc: (kol, ön, el) adları; hedef: elin dünya noktası; dirsek: dirseğin itildiği dünya yönü; son: elin dünya dönüşü (Euler)."""
+    M = dunya(p, zincir); Mi = M.inverted(); S, E, W = (iskelet._heads[n] for n in uc); T = Mi @ V(hedef); pole = (Mi.to_3x3() @ V(dirsek)).normalized()
+    l1, l2 = (E - S).length, (W - E).length; d = T - S; L = max(abs(l1 - l2) + .01, min(d.length, (l1 + l2) * .999)); u = d.normalized(); a = (l1 * l1 - l2 * l2 + L * L) / (2 * L); hgt = math.sqrt(max(0, l1 * l1 - a * a))
+    side = (pole - u * pole.dot(u)).normalized(); E1 = S + u * a + side * hgt; W1 = S + u * L; b0 = (E - (S + W) / 2); b1 = side
+    R1 = _cevir(E - S, E1 - S, b0, b1); R2 = _cevir(W - E, W1 - E1, b0, b1); R3 = (Mi.to_3x3().normalized() @ Euler(son).to_matrix()) if son is not None else R2
+    for n, R_ in zip(uc, (R1, R1.transposed() @ R2, R2.transposed() @ R3)): e = R_.to_euler('XYZ'); p[n] = (e.x, e.y, e.z)
+    return p
+def yol(t, *k): """(zaman, nokta) anahtarları arasında yumuşak yol."""; return V([key(t, *[(q, v[i]) for q, v in k]) for i in range(3)])

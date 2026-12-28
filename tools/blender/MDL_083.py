@@ -7,10 +7,10 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from ocak import *
 
 def shiftman():
-    COAT = kiragi(paint("s_ceket", "0e0b10", "3c2c26", "85644a", scale=2.2, stroke=(2, 2, .5), bump=.7, edge=.8, stain="2a2a58", crack=.2), .30)
-    PANTS = kiragi(paint("s_pantolon", "0f1118", "303648", "616b84", scale=2.4, stroke=(2, 2, .4), bump=.6, edge=.7), .28)
+    COAT = kiragi(paint("s_ceket", "0e0a0c", "472c1e", "9c6c44", scale=2.2, stroke=(2, 2, .5), bump=.7, edge=.8, stain="2a2a58", crack=.2), .7)
+    PANTS = kiragi(paint("s_pantolon", "0c0f1e", "28345c", "5f74a8", scale=2.4, stroke=(2, 2, .4), bump=.6, edge=.7), .6)
     BOOT = kiragi(paint("s_cizme", "0b090c", "2f2422", "6f5644", scale=2.6, edge=.9, crack=.4), .5); SKIN = kiragi(paint("s_deri", "33485c", "7f9aa8", "c8dce2", scale=2.6, edge=.6), .6)
-    HAT = kiragi(paint("s_kask", "1a130c", "5e4526", "a8824c", scale=2.4, edge=1.0, crack=.4, stain="4a2a20"), .28); SCARF = kiragi(paint("s_atki", "3c2a10", "8c6a2c", "d2ac5c", scale=2.8, stroke=(3, 3, .5), edge=.8), .35)
+    HAT = kiragi(paint("s_kask", "1a130c", "5e4526", "a8824c", scale=2.4, edge=1.0, crack=.4, stain="4a2a20"), .45); SCARF = kiragi(paint("s_atki", "3c2a10", "8c6a2c", "d2ac5c", scale=2.8, stroke=(3, 3, .5), edge=.8), .3)
     WOOD = paint("s_sap", "20150e", "6b4c30", "ad8658", scale=3, stroke=(2, 2, .4), edge=.9); IRON = kiragi(paint("s_demir", "14161c", "4a505c", "aeb6c0", scale=2.6, edge=1.0, stain="8a4a22"), .5)
     ICE = buz("s_buz"); DARK = paint("s_kara", "040408", "0a0a12", "14141e", edge=.1); BRASS = paint("s_pirinc", "3a2410", "9a6c2e", "f0c878", scale=3, edge=.9); PAPER = paint("s_kagit", "7a6c52", "c8b88e", "f2e6c2", scale=2, edge=.7, bump=.2); TEA = paint("s_cay", "3a1c0c", "8a5426", "e6c08a", scale=3, edge=1.0, bump=.3)
     EYE, FLAME = light("goz", "3dff9a"), light("alev", DONUK)

@@ -4,6 +4,7 @@ extends RefCounted
 signal changed
 
 const Sockets := preload("res://game/scripts/items/sockets.gd")
+const Growth := preload("res://game/scripts/items/growth.gd")
 const ClassGear := preload("res://game/scripts/items/class_gear.gd")
 const AFFIX_LEVEL := 0.75 ## Ekin istediği seviye, çıktığı seviyenin bu kadarıdır.
 const WIDTH := 10
@@ -121,6 +122,7 @@ func needs(item: Dictionary) -> Dictionary:
 	for gem: String in item.get("yuvalar", []):
 		if gem != "":
 			level = maxi(level, int(int(items[gem]["seviye"]) * AFFIX_LEVEL))
+	level = maxi(level, Growth.needs(int(item.get("seviye", 1))))
 	return {"seviye": level, "guc": int(data.get("gerekli_guc", 0))}
 
 func usable(item: Dictionary) -> bool:
@@ -141,6 +143,9 @@ func stats_of(item: Dictionary) -> Dictionary:
 	_sum(out, data.get("sabit", {}))
 	for rolled: Array in item["ekler"]:
 		_sum(out, {affixes[rolled[0]]["stat"]: rolled[1]})
+	out = Growth.apply(out, int(item.get("seviye", 1)))
+	if data["yuva"] == "silah" and Growth.hurt(int(item.get("seviye", 1))) > 1.0:
+		out["yetenek_gucu"] = Growth.hurt(int(item["seviye"])) - 1.0
 	for gem: String in item.get("yuvalar", []):
 		if gem != "":
 			_sum(out, Sockets.gift(items[gem], data["yuva"]))
@@ -160,7 +165,7 @@ func totals() -> Dictionary:
 	for id: String in sets:
 		for need: String in sets[id]["bonus"]:
 			if worn_pieces(id) >= int(need):
-				_sum(out, sets[id]["bonus"][need])
+				_sum(out, Growth.apply(sets[id]["bonus"][need], Growth.of_set(self, id)))
 	return out
 
 ## Kuşanılanların özel güçleri: tür -> veri. Aynı güç iki kez varsa kuvvetlisi geçer.
@@ -168,12 +173,12 @@ func effects() -> Dictionary:
 	var found: Array = []
 	for item: Dictionary in equipped.values():
 		if usable(item):
-			found.append(items[item["item"]].get("etki", {}))
+			found.append(Growth.effect(items[item["item"]].get("etki", {}), int(item.get("seviye", 1))))
 			found.append(Sockets.word_of(item, items, words).get("etki", {}))
 	for id: String in sets:
 		for need: String in sets[id].get("etki", {}):
 			if worn_pieces(id) >= int(need):
-				found.append(sets[id]["etki"][need])
+				found.append(Growth.effect(sets[id]["etki"][need], Growth.of_set(self, id)))
 	var out := {}
 	for one: Dictionary in found:
 		if one.is_empty():

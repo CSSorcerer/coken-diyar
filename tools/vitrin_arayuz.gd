@@ -145,6 +145,16 @@ func _open(what: String) -> void:
 			main.hero.journey.letters = ["LETTER_01", "LETTER_02", "LETTER_03", "LETTER_05", "LETTER_07", "LETTER_08", "LETTER_10"]
 			main.road.letters.open()
 			main.road.letters.pick("LETTER_10")
+		"zorluk", "zorluk1", "zorluk3": # Üç teslim denemesi: ikisi açık, yalnız ilki, hepsi.
+			main.menu.tiers.open({"zorluk": "kabus" if what == "zorluk3" else "normal", "denemeler": ["normal"] if what == "zorluk1" else (["normal", "kabus"] if what == "zorluk" else ["normal", "kabus", "cehennem"])}, func(_id: String) -> void: pass)
+			main.menu.tiers._look(2 if what == "zorluk3" else 1)
+		"gecit_z", "kahraman_z", "karakter_z":
+			main.hero.attempts = ["normal", "kabus"]
+			main.hero.difficulty = "kabus"
+			match what:
+				"gecit_z": main.town.travel_screen.open()
+				"karakter_z": ui.get_node("Karakter").toggle()
+				"kahraman_z": main.menu._heroes.open()
 		"olum": ui.get_node("Son").open()
 		"seviye": main.hero.leveled.emit()
 		"boss":

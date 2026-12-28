@@ -1,5 +1,6 @@
 extends RefCounted
 const Traits := preload("res://game/scripts/enemies/traits.gd")
+const Difficulty := preload("res://game/scripts/core/difficulty.gd")
 const Act1 := preload("res://game/scripts/enemies/act1.gd")
 
 ## Bölgeye öbek öbek canavar yerleştirir (GDD 03).
@@ -7,7 +8,7 @@ static func populate(s: RefCounted, cfg: Dictionary, types: Array, player_pos: V
 	for p in int(cfg["sayi"]):
 		var center: Vector3 = s.ground.spawn_point(s.rng, player_pos, cfg["en_az_uzaklik"])
 		var id: String = types[s.rng.randi_range(0, types.size() - 1)]
-		var rank := 1 if s.rng.randf() < float(cfg["sampiyon_sans"]) else 0
+		var rank := 1 if s.rng.randf() < float(cfg["sampiyon_sans"]) + Difficulty.value("sampiyon_art") else 0
 		if p < int(cfg.get("benzersiz", 0)):
 			rank = 2
 		var size: int = s.rng.randi_range(int(cfg["boyut"][0]), int(cfg["boyut"][1]))

@@ -2,6 +2,7 @@ extends RefCounted
 ## Canavarın aldığı ve verdiği hasar: tür, direnç, özellik, durum etkisi (GDD 03, 04). `s`: sürü, `i`: sıra.
 
 const Status := preload("res://game/scripts/skills/status.gd")
+const Difficulty := preload("res://game/scripts/core/difficulty.gd")
 const MOST := 0.75 ## Direncin üst sınırı.
 
 static func boss(s: RefCounted, i: int) -> String:
@@ -10,6 +11,8 @@ static func boss(s: RefCounted, i: int) -> String:
 ## Bir hasar türüne direnç; eksi değer zaaftır.
 static func resist(s: RefCounted, i: int, type: String) -> float:
 	var out := float((s.defs[s.kind[i]].get("direnc", {}) as Dictionary).get(type, 0.0))
+	if type != "fiziksel" and out >= 0.0: # Zorluk: zaaf zaaf olarak kalır (GDD 19).
+		out += Difficulty.value("canavar_direnc")
 	if s.champion[i] and s.traits[i].has("tas"):
 		out += 0.6 if type == "fiziksel" else 0.25
 	if type == "ates" and s.traits[i].has("atesli"): # Kendi ateşinden az yanar.

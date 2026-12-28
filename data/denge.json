@@ -132,6 +132,10 @@
   "benzersiz_sans": 0.1,
   "taban_yayilim": 4,
   "adli_pay": 2,
+  "buyume": {
+   "seviye": 31,
+   "us": 1.048
+  },
   "rutbe_seviye": [
    0,
    1,
@@ -378,5 +382,111 @@
   "isin_sn": 5.0,
   "isin_uyari_sn": 0.7,
   "bolunme_can": 0.3
+ },
+ "zorluk": {
+  "_": "GDD 19. guc = carpan * normal_guc^us; hasar_gucu = guc^hasar_us. Kâğıtlardaki sayılar da buradan okunur.",
+  "hasar_us": 0.66,
+  "siralama": [
+   "normal",
+   "kabus",
+   "cehennem"
+  ],
+  "normal": {
+   "ad": "UI_DIFF_NORMAL",
+   "alt": "UI_DIFF_NORMAL_SUB",
+   "carpan": 1.0,
+   "us": 1.0,
+   "seviye_siniri": 30,
+   "direnc_cezasi": 0.0,
+   "canavar_direnc": 0.0,
+   "olum_altin": 0.2,
+   "ek_nitelik": 0,
+   "sampiyon_art": 0.0,
+   "esya_seviyesi": [
+    1,
+    28
+   ]
+  },
+  "kabus": {
+   "ad": "UI_DIFF_NIGHTMARE",
+   "alt": "UI_DIFF_NIGHTMARE_SUB",
+   "acilis": {
+    "boss": "BOS_004",
+    "zorluk": "normal"
+   },
+   "carpan": 10.0,
+   "us": 0.44,
+   "hedef_seviye": 25,
+   "seviye_siniri": 45,
+   "direnc_cezasi": -0.25,
+   "canavar_direnc": 0.1,
+   "olum_altin": 0.25,
+   "ek_nitelik": 1,
+   "sampiyon_art": 0.08,
+   "esya_seviyesi": [
+    28,
+    46
+   ],
+   "boss_bekleme": 0.9,
+   "boss_tekrar": 0.35
+  },
+  "cehennem": {
+   "ad": "UI_DIFF_HELL",
+   "alt": "UI_DIFF_HELL_SUB",
+   "acilis": {
+    "boss": "BOS_004",
+    "zorluk": "kabus"
+   },
+   "carpan": 30.0,
+   "us": 0.41,
+   "hedef_seviye": 45,
+   "seviye_siniri": 60,
+   "direnc_cezasi": -0.5,
+   "canavar_direnc": 0.2,
+   "olum_altin": 0.3,
+   "ek_nitelik": 2,
+   "sampiyon_art": 0.15,
+   "esya_seviyesi": [
+    46,
+    62
+   ],
+   "boss_bekleme": 0.8,
+   "siradan_ozel": 0.12,
+   "boss_tekrar": 0.35
+  },
+  "nitelikler": {
+   "hizli": 1,
+   "zirhli": 1,
+   "atesli": 1,
+   "aura": 1,
+   "vampir": 1,
+   "bolunen": 1,
+   "tas": 1,
+   "cagiran": 1,
+   "isinlanan": 1,
+   "buzlu": 2,
+   "zehirli": 2,
+   "yansitan": 2,
+   "kalkanli": 2,
+   "golgeli": 3,
+   "zamansiz": 3,
+   "ikiz": 3
+  },
+  "ganimet": {
+   "kabus": {
+    "buyulu": 1.25,
+    "nadir": 1.5,
+    "set": 2.0,
+    "benzersiz": 2.0,
+    "altin": 3.0
+   },
+   "cehennem": {
+    "buyulu": 1.3,
+    "nadir": 2.0,
+    "set": 3.5,
+    "benzersiz": 3.5,
+    "altin": 7.0
+   }
+  }
  }
 }

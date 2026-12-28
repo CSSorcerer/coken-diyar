@@ -44,7 +44,7 @@ func reached(n: int) -> bool:
 ## Gidilecek tek yer varsa sormadan gider.
 func open() -> void:
 	var here: Array = main.hero.waypoints
-	if main.town.inside and main.town.settlement.place == "" and here.size() <= 1 and _lost() == "" and _new_hub() == "":
+	if main.town.inside and main.town.settlement.place == "" and here.size() <= 1 and _lost() == "" and _new_hub() == "" and not _choice():
 		go(here[0])
 		return
 	var lost := _lost()
@@ -75,6 +75,8 @@ func _build() -> void:
 	var title := Kit.label(stage, tr("UI_ACT_%d" % act) if tabs.size() > 1 else tr("UI_WAYPOINT"), Vector2(SHEET.position.x, 114), 40, "MurekkepBaslik", Color.TRANSPARENT, SHEET.size.x)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	Kit.closer(stage, close, Vector2(1110, 70))
+	if _choice() and main.town.inside:
+		Kit.button(stage, "%s: %s" % [tr("UI_DIFF"), tr(main.menu.tiers.rules_name(main.hero.difficulty))], Rect2(150, 600, 380, 72), _open_tiers, "Satir", 22)
 	var lost := _lost()
 	for stop in _stops:
 		var map: String = stop["harita"]
@@ -103,6 +105,21 @@ func _lost() -> String:
 	if not main.town.inside or fallen == "" or Acts.stops(db, Acts.of_map(db, fallen)).has(fallen):
 		return ""
 	return fallen
+
+## Başka bir teslim denemesi açık mı?
+func _choice() -> bool:
+	return main.hero.attempts.size() > 1
+
+## Konaktan zorluk değiştirme: kahraman o denemenin köyünde uyanır (kayıt yazılır, sahne yeniden kurulur).
+func _open_tiers() -> void:
+	close()
+	var tiers: Control = main.menu.tiers
+	tiers.on_close = open
+	tiers.open({"zorluk": main.hero.difficulty, "denemeler": main.hero.attempts}, func(id: String) -> void:
+		main.save_game()
+		main.Save.change_tier(id)
+		get_tree().paused = false
+		get_tree().reload_current_scene())
 
 func _paint(ci: Control) -> void:
 	Kit.nine(ci, "panel", SHEET.grow(16))

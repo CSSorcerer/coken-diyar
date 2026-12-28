@@ -4,6 +4,7 @@ extends Control
 const Settings := preload("res://game/scripts/core/settings.gd")
 const KeysScreen := preload("res://game/scripts/ui/keys_screen.gd")
 const HeroSelect := preload("res://game/scripts/ui/hero_select.gd")
+const DifficultyScreen := preload("res://game/scripts/ui/difficulty_screen.gd")
 const Save := preload("res://game/scripts/core/save.gd")
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const MenuScene := preload("res://game/scripts/ui/menu_scene.gd")
@@ -19,6 +20,7 @@ var _row := 0
 var _keys := KeysScreen.new()
 var _heroes := HeroSelect.new()
 var _scene := MenuScene.new()
+var tiers := DifficultyScreen.new() ## Zorluk seçimi; geçit haritası da bunu açar.
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -27,6 +29,9 @@ func _ready() -> void:
 	open_button = Kit.button(self, "", Rect2(24, 192, 72, 72), open.bind(false), "Duz")
 	get_parent().add_child.call_deferred(_keys)
 	get_parent().add_child.call_deferred(_heroes)
+	_heroes.tiers = tiers
+	tiers.name = "Zorluk"
+	get_parent().add_child.call_deferred(tiers)
 	add_child(_scene)
 	if not skip and DisplayServer.get_name() != "headless":
 		open(true)

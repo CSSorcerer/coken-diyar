@@ -7,7 +7,7 @@ var share := 0.2
 
 func setup(main_node: Node3D, denge: Dictionary) -> void:
 	main = main_node
-	share = denge["olum_altin_kaybi"]
+	share = main.Hero.Difficulty.value("olum_altin", denge["olum_altin_kaybi"])
 	add_to_group("olum")
 	main.player.health.died.connect(_fallen)
 

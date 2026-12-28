@@ -161,7 +161,7 @@ func test_eski_tek_kahraman_yeni_bicime_gecer() -> void:
 	old["kahraman"]["sandik"] = [{"esya": _item("ITM_003"), "x": 0, "y": 0}]
 	FileAccess.open(PATH, FileAccess.WRITE).store_string(JSON.stringify(old))
 	var data: Dictionary = save.read(PATH)
-	t.check(int(data["save_version"]) == 2 and data["kahraman"]["ad"] == "Courier" and int(data["kahraman"]["seviye"]) == 4, "geçiş: %s" % str(data).left(200))
+	t.check(int(data["save_version"]) == 3 and data["kahraman"]["ad"] == "Courier" and int(data["kahraman"]["seviye"]) == 4, "geçiş: %s" % str(data).left(200))
 	t.check(data["kahraman"]["sandik"].size() == 1, "sandık kayboldu")
 	t.check(FileAccess.file_exists("user://test_kadro_v1.json"), "eski dosyanın kopyası durmalı")
 	var b: RefCounted = t._book()

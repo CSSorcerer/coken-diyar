@@ -108,7 +108,7 @@ func vigor(id: String) -> float:
 	out *= 1.0 + minf(stats.total(s.get("hasar_turu", "fiziksel") + "_hasar") * float(gear_rules.get("yetenek_oge", 0.0)), float(gear_rules.get("yetenek_oge_en_cok", 0.0)))
 	if s.get("etiket", "") == "koli":
 		out *= 1.0 + stats.total("koli_hasar")
-	out *= Engine_.Kinds.boost(stats, s)
+	out *= Engine_.Kinds.boost(stats, s) * (1.0 + stats.total("yetenek_gucu"))
 	for other: String in s.get("sinerji", {}):
 		out *= 1.0 + float(s["sinerji"][other]) * rank(other)
 	return out
@@ -184,7 +184,7 @@ func _collected(at: Vector3, data: Dictionary, _fell: bool) -> void:
 	if "isaret" in data.get("etkiler", []) and rank("SKL_040") > 0:
 		var pay: float = Engine_.num(skills["SKL_040"], "odeme", rank("SKL_040"))
 		vitals.mana = minf(vitals.mana + Engine_.num(skills["SKL_040"], "geri_mana", rank("SKL_040")), vitals.max_mana)
-		acted.emit("tahsil", at, {"id": "SKL_040", "altin": roundi(pay * swarm.power)})
+		acted.emit("tahsil", at, {"id": "SKL_040", "altin": roundi(pay * preload("res://game/scripts/core/difficulty.gd").coin)})
 
 func tick(delta: float, at: Vector3) -> void:
 	if not _listening and swarm:

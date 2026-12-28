@@ -161,6 +161,8 @@ func _process(delta: float) -> void:
 	if _hold > 0.0:
 		return
 	var swinging := phase >= 0.0 and wanted.ends_with("attack")
+	if wanted == "attack": # Mızrak saplar, kürek savurur.
+		wanted = _body.get("silah_klibi", {}).get(_weapon, wanted)
 	if anim.current_animation != wanted:
 		anim.play(wanted, BLEND, 0.0 if swinging else 1.0)
 	if swinging:

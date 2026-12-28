@@ -48,6 +48,15 @@ static func run(w: Node3D, prop: Dictionary, kind: String, way: Vector3) -> void
 			_swap(w, prop, "", Basis.from_scale(Vector3(1.05, 0.34, 1.05)))
 			_burst(w, prop["at"] + Vector3(0, 1.8, 0), way, 18, 4.0)
 			w.trace("iri_1_kirik", beside(w, prop["at"], way, 1.5), w.rng.randf() * TAU, 1.0)
+		"midye": # Kabuklar açılıp saçılır; taşı kumda kalır.
+			_swap(w, prop, "moloz_3", Basis.from_scale(Vector3.ONE * 0.8))
+			w.debris.scatter(prop["at"] + Vector3(0, 0.4, 0), 6, 3.0, way * 0.6, 0.45, 0.5)
+			w.puffs.dust(prop["at"] + Vector3(0, 0.3, 0), 2, 0.6, way * 0.4, 0.4)
+		"dolap", "sepet": # Tahtası dağılır; ayrılmış mektuplar yeniden karışır.
+			var big: bool = kind == "dolap"
+			_swap(w, prop, "moloz_2" if big else "moloz_4", Basis.from_scale(Vector3.ONE * (1.0 if big else 0.6)))
+			_burst(w, prop["at"] + Vector3(0, 0.9 if big else 0.4, 0), way, 9 if big else 4, 3.0, 0.7 if big else 0.4)
+			w.heard.emit("mektup_sacilir", prop["at"])
 		"vazo":
 			_swap(w, prop, "MDL_030:vazo_kirik", Basis.IDENTITY)
 			_burst(w, prop["at"] + Vector3(0, 0.4, 0), way, 6, 3.0, 0.55)
@@ -57,6 +66,8 @@ static func run(w: Node3D, prop: Dictionary, kind: String, way: Vector3) -> void
 			w.puffs.embers(prop["at"] + Vector3(0, 0.25, 0), 3, 1.4)
 		"fener":
 			_lantern(w, prop, way)
+		"boru", "numara", "kadran", "disli", "mektup":
+			(load("res://game/scripts/wreck/collapse_brass.gd") as GDScript).run(w, prop, kind, way)
 
 ## Süsün yerine kalıntısını koyar; "" ise aynı parça ezilir.
 static func _swap(w: Node3D, prop: Dictionary, part: String, squash: Basis) -> void:

@@ -33,7 +33,7 @@ Sınır: `index.pck` ≤ 25 MB, her perde paketi ≤ 12 MB (`tools/boyut.sh`, a�
 - **Yeni doku ekleyen:** resmi koy → `godot --headless --import` → `python3 tools/doku_ayar.py` → yeniden `--import`. `--denetle` Actions'ta çalışır, ayarı bozuk doku derlemeyi kırar.
 - WebP ekran kartında açılmış durur: web belleği bilgisayarın yaklaşık iki katıdır (0.12'de 117 MB'a karşı 53 MB). Web de 256 MB'ı aşmaz. Basis Universal denendi: 2048 boya 14 MB iniyordu, seçilmedi.
 - **Açılış sayfası** `tools/web/kabuk.html`; resmi `tools/kapak.gd` + `tools/web/kapak.py`, son hâli `tools/web/bitir.py` (boylar, özetler, sıkışık motor `index.wasm.bin`). Sınaması `node tools/web/dene.mjs build/web`.
-- **Kahraman paketleri:** `paket_102.pck` (Chicken Mage), `paket_103.pck` (Fridge Knight): model, doku, arayüz atlası, ses. Kahraman seçilince ya da kaydı açılınca iner (1–2 MB); bağlantı koparsa bekleme satırı yazar ve yeniden dener. Portreler ana pakettedir.
+- **Kahraman paketleri:** `paket_102.pck` (Chicken Mage), `paket_103.pck` (Fridge Knight), `paket_104.pck` (Granny): model, doku, arayüz atlası, ses. Kahraman seçilince ya da kaydı açılınca iner (1–2 MB); bağlantı koparsa bekleme satırı yazar ve yeniden dener. Portreler ana pakettedir.
 - **İkinci açılış:** dosyalar tarayıcı deposunda içerik özetiyle durur. Sayfa her yayında yeni özet taşır, eskisi silinir; motor değişmediyse yalnız oyun paketi iner. Godot'nun PWA/servis işçisi bilerek kapalı: bütün sekmeler kapanmadan eski sürümü göstermeyi sürdürebilir.
 - **İlk sahne** `boot.tscn`: doku, canavar pozları ve kasabayı karelere bölerek hazırlar, canavar gölgelendiricisini perde arkasında derletir. Yeni ağır hazırlık buraya adım olarak eklenir.
 

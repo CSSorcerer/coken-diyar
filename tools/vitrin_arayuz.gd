@@ -41,6 +41,11 @@ func _fill() -> void:
 		book.slots.assign(["SKL_140", "SKL_141", "SKL_151", "SKL_160"])
 		bag.equipped["silah"] = {"item": "ITM_154", "nadirlik": "nadir", "ekler": [["AFX_002", 0.05]], "tanimli": true}
 		bag.changed.emit()
+	if main.class_id == "CHR_004":
+		book.ranks = {"SKL_180": 3, "SKL_181": 2, "SKL_182": 1, "SKL_190": 2, "SKL_191": 1, "SKL_193": 1, "SKL_200": 1, "SKL_201": 1}
+		book.slots.assign(["SKL_180", "SKL_190", "SKL_191", "SKL_200"])
+		bag.equipped["silah"] = {"item": "ITM_165", "nadirlik": "nadir", "ekler": [["AFX_002", 0.05]], "tanimli": true}
+		bag.changed.emit()
 	main.quests.state = {"QST_001": {"durum": "aktif", "sayi": 9}, "QST_002": {"durum": "bitti", "sayi": 3}, "QST_003": {"durum": "hazir", "sayi": 10}}
 	main.hero.waypoints = ["MAP_009", "MAP_001"]
 
@@ -55,9 +60,9 @@ func _open(what: String) -> void:
 		"yetenek", "yetenek2", "yetenek3":
 			ui.get_node("Agac").toggle()
 			if what == "yetenek2":
-				ui.get_node("Agac").select({"CHR_001": "SKL_001", "CHR_002": "SKL_110"}.get(main.class_id, "SKL_141"))
+				ui.get_node("Agac").select({"CHR_001": "SKL_001", "CHR_002": "SKL_110", "CHR_004": "SKL_190"}.get(main.class_id, "SKL_141"))
 			elif what == "yetenek3":
-				ui.get_node("Agac").select({"CHR_001": "SKL_036", "CHR_002": "SKL_117"}.get(main.class_id, "SKL_157"))
+				ui.get_node("Agac").select({"CHR_001": "SKL_036", "CHR_002": "SKL_117", "CHR_004": "SKL_196"}.get(main.class_id, "SKL_157"))
 		"gorev": main.town.journal.open("")
 		"gorev2": main.town.journal.open("QST_004")
 		"satici", "sandik": main.town.screen.open(what)

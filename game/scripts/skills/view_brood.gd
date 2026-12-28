@@ -13,12 +13,16 @@ var _sets := {}
 var _used := {}
 
 func _ready() -> void:
-	var scene := Models.instance(ID)
+	build(ID, UNITS, PARTS, {"horoz": 0.9}) # Ruhun kor yelesi ışır.
+
+## `units`: iskeletli yandaş -> en çok sayısı, `parts`: eşya -> en çok sayısı, `glow`: yandaş -> kendi ışığı.
+func build(id: String, units: Dictionary, parts: Dictionary, glow: Dictionary) -> void:
+	var scene := Models.instance(id)
 	var bones: Skeleton3D = scene.find_children("*", "Skeleton3D", true, false)[0]
 	var anim: AnimationPlayer = scene.find_children("*", "AnimationPlayer", true, false)[0]
 	var skin: Skin
 	for body: MeshInstance3D in scene.find_children("*", "MeshInstance3D", true, false):
-		if String(body.name) in UNITS:
+		if String(body.name) in units:
 			skin = body.skin
 	var rows: Array[PackedFloat32Array] = []
 	for clip: String in anim.get_animation_list():
@@ -33,12 +37,12 @@ func _ready() -> void:
 	var poses := ImageTexture.create_from_image(Image.create_from_data(skin.get_bind_count() * 3, rows.size(), false, Image.FORMAT_RGBAF, data.to_byte_array()))
 	for body: MeshInstance3D in scene.find_children("*", "MeshInstance3D", true, false):
 		var part := String(body.name)
-		if part in UNITS:
+		if part in units:
 			var mesh := PoseBank._mesh(body.mesh, poses)
-			(mesh.surface_get_material(0) as ShaderMaterial).set_shader_parameter("nur", 0.9 if part == "horoz" else 0.0) # Ruhun kor yelesi ışır.
-			_add(part, mesh, UNITS[part], true)
-		elif part in PARTS:
-			_add(part, body.mesh, PARTS[part], false)
+			(mesh.surface_get_material(0) as ShaderMaterial).set_shader_parameter("nur", glow.get(part, 0.0))
+			_add(part, mesh, units[part], true)
+		elif part in parts:
+			_add(part, body.mesh, parts[part], false)
 	scene.free()
 
 func _add(part: String, mesh: Mesh, most: int, posed: bool) -> void:

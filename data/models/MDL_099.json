@@ -1,0 +1,17 @@
+{
+ "id": "MDL_099",
+ "ad": "Boyanmış Tıkırdak",
+ "sahip": "ENM_035",
+ "betik": "tools/blender/MDL_099.py",
+ "dosya": "assets/models/MDL_099.glb",
+ "ucgen_butce": 1600,
+ "klipler": [
+  "idle",
+  "run",
+  "attack",
+  "hit",
+  "die",
+  "pause"
+ ],
+ "kemik_en_cok": 32
+}

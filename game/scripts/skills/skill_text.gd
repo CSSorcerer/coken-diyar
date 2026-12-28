@@ -8,7 +8,8 @@ const ROWS := [["mana", "MANA", ""], ["bekleme", "BEKLEME", "sn"], ["sure", "SUR
 	["menzil", "MENZIL", "m"], ["adet", "ADET", "tam"], ["ara", "ARA", "sn"], ["kalkan", "KALKAN", "tam"], ["geri", "GERI", "%"], ["hak", "HAK", "tam"],
 	["en_cok_kurulu", "KURULU", "tam"], ["hizlanma", "HIZLANMA", "%"], ["sifa", "SIFA", "%"], ["odeme", "ODEME", "tam"],
 	["can", "CAN", "tam"], ["dogus_sn", "DOGUS", "sn"], ["patla_yaricap", "PATLA", "m"], ["kalkan_oran", "PERDE", "%"], ["iyilestir", "SIFA", "%"], ["kor", "KOR", "%"], ["pay", "PAY", "%"],
-	["azalt", "AZALT", "%"], ["seker", "SEKER", "tam"], ["donmusa_carpan", "KIRIK", "%"], ["biriktir", "BIRIKTIR", "tam"], ["iyilestir_sn", "SIFA_SN", "%"]]
+	["azalt", "AZALT", "%"], ["seker", "SEKER", "tam"], ["donmusa_carpan", "KIRIK", "%"], ["biriktir", "BIRIKTIR", "tam"], ["iyilestir_sn", "SIFA_SN", "%"],
+	["mana_sn", "MANA_SN", ""], ["menzil_ates", "MENZIL_ATES", "m"], ["gom", "GOM", "%"], ["engel", "ENGEL", "sn"], ["dirilt", "DIRILT", "%"]]
 const SCALED := ["yaricap", "patla_yaricap"] ## Eşyadaki "alan" artışından etkilenenler.
 
 static func _t(key: String) -> String:
@@ -39,7 +40,7 @@ static func lines(book: RefCounted, id: String, rank: int) -> PackedStringArray:
 		out.append("%s: +%s" % [_t("UI_STAT_" + String(s["stat"]).to_upper()), String.num(per, 1).trim_suffix(".0") if plain else _shape(per, "%")])
 		return out
 	if Engine_.num(s, "hasar", rank) > 0.0:
-		var steady: bool = s["davranis"] in ["kanal", "aura", "iz", "alan", "nefes"]
+		var steady: bool = s["davranis"] in ["kanal", "aura", "iz", "alan", "nefes"] and not s.has("tek")
 		out.append("%s: %d %s" % [_t("UI_SK_HASAR_SN" if steady else "UI_SK_HASAR"), roundi(Engine_.num(s, "hasar", rank) * book.vigor(id)), _t("UI_TYPE_" + String(s.get("hasar_turu", "fiziksel")).to_upper())])
 	for row: Array in ROWS:
 		if not s.has(row[0]):
@@ -58,6 +59,14 @@ static func lines(book: RefCounted, id: String, rank: int) -> PackedStringArray:
 		if not stat.ends_with("_seviye") and not stat.ends_with("_tavan"):
 			var more := _shape(Engine_.num(s["statlar"], stat, rank), "%")
 			out.append("%s: %s" % [_t("UI_SK_ATIS"), more] if stat == "bekleme" else "%s: +%s" % [_t("UI_STAT_" + stat.to_upper()), more])
+	for word: String in ["catlat", "giremez"]:
+		if s.has(word):
+			out.append(_t("UI_SK_" + word.to_upper()))
+	if s.has("olunce"):
+		out.append("%s: %s" % [_t("UI_SK_OLUNCE_CAN"), _shape(s["olunce"]["iyilestir"], "%")])
+		out.append("%s: %d" % [_t("UI_SK_OLUNCE_TOPRAK"), int(s["olunce"]["toprak"])])
+	if s.has("toprak_harcar"):
+		out.append("%s: +%d%%" % [_t("UI_SK_TOPRAK"), roundi(float(book.hero.base.get("kaynak", {}).get("toprak", {}).get("sinif_carpan", 0.0)) * 100.0)])
 	var gift: Dictionary = s.get("cikar", {})
 	if gift.has("adet"):
 		out.append("%s: %d" % [_t("UI_SK_CIKAN"), int(gift["adet"])])

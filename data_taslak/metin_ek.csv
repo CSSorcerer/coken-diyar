@@ -3,7 +3,6 @@ BOS_001_SAY_1,Yer hazır. Yat.,Your place is ready. Lie down.
 BOS_001_SAY_2,Yarım bırakmam. Hiç bırakmadım.,I don't leave work half done. Never have.
 BOS_001_SAY_3,Herkese yer var. Herkese... yer var.,There's room for everyone. There's room... for everyone.
 BOS_001_DIE,Benimkini... biraz geniş kazdım.,I dug mine... a little wide.
-BOS_001_CHR_004,Geç kaldın hanım. Çay soğudu.,"You're late, my dear. The tea's gone cold."
 ENM_030_NAME,Boğulmuş Memur,Drowned Clerk
 ENM_031_NAME,Sahte Fener,False Lantern
 ENM_032_NAME,Midyeli Hamal,Barnacle Porter
@@ -13,10 +12,6 @@ ENM_035_NAME,Tıkırdak,Ticker
 ENM_036_NAME,Saniye Kolu,Second Hand
 ENM_037_NAME,İmzasız,The Unsigned
 BOS_004_NAME,Son Posta Müdürü,The Last Postmaster
-TRP_014_NAME,Dönen Dalga,The Returning Tide
-TRP_015_NAME,İade Presi,Return Press
-TRP_016_NAME,Buhar Izgarası,Steam Grate
-TRP_017_NAME,Sarkaç,Pendulum
 MAP_019_NAME,Gelgit Konağı,Low Tide Relay
 MAP_004_NAME,Batık Şehir,Sunken City
 MAP_006_NAME,Kül Ocağı,Ash Furnace
@@ -39,59 +34,9 @@ QST_026_DESC,Ölü Mektuplar Dairesi'nde bir katı temizle.,Clear one floor of t
 NPC_009_NAME,Kayıkçı Nazlı,Nazli the Ferrywoman
 NPC_010_NAME,Ateşçi Yusuf,Yusuf the Stoker
 NPC_012_NAME,Gece Memuru,The Night Clerk
-WPN_014_NAME,Mezarcı Küreği,Gravedigger's Spade
-WPN_015_NAME,Kapı Demiri,Cemetery Pike
 WPN_016_NAME,Akrep ve Yelkovan,Hour and Minute
 WPN_017_NAME,Sarkaç Asa,Pendulum Staff
 WPN_018_NAME,Damga Çekici,Postmaster's Stamp
-SKL_180_NAME,Küreğin Düzü,Flat of the Spade
-SKL_180_DESC,"Küreğin düzüyle vurur, sersemletir.",The polite side of the spade. Stuns.
-SKL_181_NAME,Toprağı Yar,Break Ground
-SKL_181_DESC,Önünde bir çizgi boyunca yeri yarar.,Split the earth in a line. Weak floor gives way.
-SKL_182_NAME,Sağlam Bel,Strong Back
-SKL_182_DESC,Hasarın artar.,Sixty years of digging. It adds up.
-SKL_183_NAME,Taş İndir,Headstone
-SKL_183_DESC,Mezar taşı düşürür; taş bir süre yolu keser.,"Drop a headstone. It stays a while, and so do they."
-SKL_184_NAME,Alttan,Under and Up
-SKL_184_DESC,"Yerin altından geçer, çıkarken savurur.",Dig in here. Come up there. Mind your heads.
-SKL_185_NAME,Nasır,Callused
-SKL_185_DESC,Savunman artar.,Skin like a good boot.
-SKL_186_NAME,Altüst,Upheaval
-SKL_186_DESC,Çevrende bütün zemini kaldırır.,Heave the whole plot over.
-SKL_187_NAME,Altı Ayak,Six Feet
-SKL_187_DESC,Çukur açar; canı azalan düşman gömülür.,Open a proper grave. Foes near their end do not climb out.
-SKL_190_NAME,Açık Mezar,Open Grave
-SKL_190_DESC,Düşeni tutan bir çukur kazar.,Dig a hole. Something will come along that fits.
-SKL_191_NAME,Mezar Mumu,Grave Candle
-SKL_191_DESC,Işık atan bir mum diker.,"Set a candle. It watches over you, in its way."
-SKL_192_NAME,İyi Toprak,Good Soil
-SKL_192_DESC,Çukur ve mumların güçlenir.,Your graves and candles bite harder.
-SKL_193_NAME,Rahat Uyu,Rest Now
-SKL_193_DESC,İşaretler; ölünce sana can ve toprak verir.,"Name a foe. When it lies down, you are given a little back."
-SKL_194_NAME,Ödünç Eller,Borrowed Hands
-SKL_194_DESC,Topraktan çıkan eller düşmanı tutar.,Hands come up out of the ground and ask them to wait.
-SKL_195_NAME,İsimleri Hatırla,Keep the Names
-SKL_195_DESC,İşaret ve yavaşlatma uzar.,You remember all of them. It makes everything last longer.
-SKL_196_NAME,Cenaze Alayı,Procession
-SKL_196_DESC,Dört fenerci ruh sıra olup yürür.,"Four lantern-bearers walk ahead of you, in step."
-SKL_197_NAME,Gömdüğüm Herkes,Everyone I Buried
-SKL_197_DESC,Gömdüğün herkes on saniye yanında durur.,"They were all fond of you. For ten seconds, they show it."
-SKL_200_NAME,Demli Çay,Strong Tea
-SKL_200_DESC,Can ve nefes yeniler.,Black as the pit and twice as good for you.
-SKL_201_NAME,Azar,Scolding
-SKL_201_DESC,Düşmanı kaçırır ve zayıflatır.,They have faced swords. They have not faced this.
-SKL_202_NAME,İnatçı,Stubborn
-SKL_202_DESC,Azami canın artar.,You will go when the work is done.
-SKL_203_NAME,Tuz Çemberi,Salt Circle
-SKL_203_DESC,Sıradan canavarların giremediği bir çember.,A ring of salt. Common things will not cross it.
-SKL_204_NAME,Güve Duası,Moth Prayer
-SKL_204_DESC,Çevrende ışıklı güveler döner ve yakar.,Bright moths circle your lamp and settle on your enemies.
-SKL_205_NAME,Yaşlı Gözler,Old Eyes
-SKL_205_DESC,Daha iyi ganimet.,You see what others walk past.
-SKL_206_NAME,Yerine Yatır,Lay to Rest
-SKL_206_DESC,Altın ışık düşmandan düşmana atlar.,"A thread of gold light passes from one to the next, tucking them in."
-SKL_207_NAME,Daha Değil,Not Yet
-SKL_207_DESC,Süre içinde ölürsen kalkarsın.,"If you fall while this holds, you get up again. You are busy."
 SKL_220_NAME,Tik,Tick
 SKL_220_DESC,Delip geri dönen bir saniye ibresi atar.,"Throw a second. It passes through, and comes back."
 SKL_221_NAME,Yavaş Dakika,Slow Minute
@@ -140,9 +85,6 @@ SKL_246_NAME,Çınlama,Chime
 SKL_246_DESC,Ses düşmandan düşmana sıçrar.,"One clear note, passed from foe to foe."
 SKL_247_NAME,Bir Dakika Önce,One Minute Earlier
 SKL_247_DESC,"Can dolar, bekleyen yetenekler hazırlanır.",The minute you would give anything to have back. Here it is.
-UI_TREE_KUREK,Kürek,Spade
-UI_TREE_GOMU,Gömü,Burial
-UI_TREE_ESKI,Eski Usul,Old Ways
 UI_TREE_SANIYE,Saniye,Seconds
 UI_TREE_ZEMBEREK,Zemberek,Springs
 UI_TREE_KESKE,Keşke,Regret
@@ -217,10 +159,8 @@ ENM_036_TITLE_2,Sabırlı,The Patient One
 ENM_036_TITLE_3,Numara Bir,Now Serving One
 ENM_035_TITLE_2,Teyzenin Saati,Auntie's Clock
 UI_UNIQUE_SOCK,Son Çorap,The Last Sock
-UI_RES_BREATH,Nefes,Breath
 UI_RES_MINUTES,Dakika,Minutes
 UI_RES_DEBT,Borç,Owed
-UI_RES_SOIL,Toprak,Soil
 UI_ST_YANIK,Yanıyor,Burning
 UI_ST_DONMA,Dondu,Frozen
 UI_ST_ZEHIR,Zehirli,Poisoned
@@ -249,14 +189,10 @@ UI_TRAIT_GOLGELI,Karartılmış,Redacted
 UI_TRAIT_ZAMANSIZ,Tarihsiz,Undated
 UI_TRAIT_IKIZ,İki nüsha,In duplicate
 CHR_001_INTRO,"On üçüncü ulak. Koliyi kapıda buldu ve kimin olduğunu sormadı, yalnız nerede olduğunu.","The thirteenth courier. Found the parcel on the step, and did not ask whose it was, only where."
-CHR_004_INTRO,"Köyde herkesi o gömdü. Kocası artık durmadan kazıyor. Küreğini aldı, onu eve götürecek.",She has buried everyone in the village. Now her husband will not stop digging. She has taken her spade and gone to bring him home.
 CHR_005_INTRO,Büyük Saat'i yaptı ve bir dosta onu nasıl durduracağını öğretti. Diyara bir dakika borçlu.,"Built the Great Clock, and once showed a friend how to stop it. Owes the realm one minute."
 CHR_001_HURT,Koli sağlam.,The parcel's fine.
-CHR_004_HURT,Daha değil.,Not yet.
 CHR_005_HURT,Bunu bir daha yaşamayacağım.,I shan't be doing that again.
 CHR_001_LOW,Bir kapı daha. Bir kapı daha.,One more door. One more door.
-CHR_004_LOW,Kendi yerimi seçtim ben. Burası değil.,I've picked my plot. This isn't it.
 CHR_005_LOW,"Bir dakika. Rica ederim, bir dakika.",One minute. Please. One minute.
 CHR_001_CHIME,Mektup sesi.,That's the sound of post.
-CHR_004_CHIME,Duydum. Sağır değilim.,"I heard. I'm old, not deaf."
 CHR_005_CHIME,O sesi ben yapmıştım.,I made that sound.

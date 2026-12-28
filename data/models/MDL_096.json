@@ -1,0 +1,21 @@
+{
+ "id": "MDL_096",
+ "ad": "Boyanmış Midyeli Hamal",
+ "sahip": "ENM_032",
+ "betik": "tools/blender/MDL_096.py",
+ "dosya": "assets/models/MDL_096.glb",
+ "ucgen_butce": 1600,
+ "klipler": [
+  "idle",
+  "run",
+  "attack",
+  "hit",
+  "die",
+  "slam",
+  "guard",
+  "break",
+  "bare",
+  "bare_run"
+ ],
+ "kemik_en_cok": 32
+}

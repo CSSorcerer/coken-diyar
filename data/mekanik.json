@@ -1,14 +1,156 @@
 {
  "not": "Bölge mekaniğinin sayıları (GDD 17). Haritanın `mekanik` satırındaki alan buradakinin üstüne yazar. Hasar ve zehir bölge gücüyle çarpılır.",
- "spor_bulutu": {"sayi": 10, "yaricap": 2.2, "sure": 5.0, "aralik": [7, 12], "uyari": 1.2, "ara": 0.5, "zehir": [1.1, 1.6], "patlama_hasar": 16, "patlama_canavar": 30, "patlama_kat": 1.3, "fitil": 0.28, "sakin_yaricap": 6.0, "yol_agirlik": 5.0},
- "ziplatan_sapka": {"sayi": 12, "mesafe": 7.0, "sure": 0.55, "coker": 0.16, "yukseklik": 2.7, "dokunma": 0.62, "bekleme": 0.7, "gorunme": 3.4, "yol_agirlik": 14.0},
- "parlak_mantar": {"sayi": 18, "kisilma_yaricap": 3.0, "en_kisik": 0.12, "fisilti_sn": 3.2},
- "kaygan_buz": {"oran": 0.2, "leke": [5, 12], "ivme": 0.35, "tutunma": 26.0, "atilma_kat": 1.3, "erime": 6.0},
- "buz_cokmesi": {"yavas": 0.4, "yavas_sn": 2.0, "ates_gecikme": 5.0},
+ "spor_bulutu": {
+  "sayi": 10,
+  "yaricap": 2.2,
+  "sure": 5.0,
+  "aralik": [
+   7,
+   12
+  ],
+  "uyari": 1.2,
+  "ara": 0.5,
+  "zehir": [
+   1.1,
+   1.6
+  ],
+  "patlama_hasar": 16,
+  "patlama_canavar": 30,
+  "patlama_kat": 1.3,
+  "fitil": 0.28,
+  "sakin_yaricap": 6.0,
+  "yol_agirlik": 5.0
+ },
+ "ziplatan_sapka": {
+  "sayi": 12,
+  "mesafe": 7.0,
+  "sure": 0.55,
+  "coker": 0.16,
+  "yukseklik": 2.7,
+  "dokunma": 0.62,
+  "bekleme": 0.7,
+  "gorunme": 3.4,
+  "yol_agirlik": 14.0
+ },
+ "parlak_mantar": {
+  "sayi": 18,
+  "kisilma_yaricap": 3.0,
+  "en_kisik": 0.12,
+  "fisilti_sn": 3.2
+ },
+ "kaygan_buz": {
+  "oran": 0.2,
+  "leke": [
+   5,
+   12
+  ],
+  "ivme": 0.35,
+  "tutunma": 26.0,
+  "atilma_kat": 1.3,
+  "erime": 6.0
+ },
+ "buz_cokmesi": {
+  "yavas": 0.4,
+  "yavas_sn": 2.0,
+  "ates_gecikme": 5.0
+ },
  "buz_ada": {},
- "ray": {"dikey": 1, "yatay": 1, "vagon_hiz_kat": 1.3},
- "karanlik": {"fener_oran": 0.6, "yakma_yaricap": 1.6, "yakma_sn": 0.8, "gorus": 5.0, "aydinlik": 6.5, "ortam_kat": 0.45},
- "ruzgar": {"aralik": [9, 14], "sure": 2.5, "guc": 2.2, "uyari": 1.4, "siper": 2.6, "mermi": 0.5, "sarkit_sans": 0.35},
- "durgun_balon": {"sayi": 9, "yaricap": 2.6, "yavas": 0.55, "mermi": 0.25},
- "soguk": {"isinma_yaricap": 4.0, "dolum": 45.0, "isinma": 4.0, "yavas": 0.25}
+ "ray": {
+  "dikey": 1,
+  "yatay": 1,
+  "vagon_hiz_kat": 1.3
+ },
+ "karanlik": {
+  "fener_oran": 0.6,
+  "yakma_yaricap": 1.6,
+  "yakma_sn": 0.8,
+  "gorus": 5.0,
+  "aydinlik": 6.5,
+  "ortam_kat": 0.45
+ },
+ "ruzgar": {
+  "aralik": [
+   9,
+   14
+  ],
+  "sure": 2.5,
+  "guc": 2.2,
+  "uyari": 1.4,
+  "siper": 2.6,
+  "mermi": 0.5,
+  "sarkit_sans": 0.35
+ },
+ "durgun_balon": {
+  "sayi": 9,
+  "yaricap": 2.6,
+  "yavas": 0.55,
+  "mermi": 0.25
+ },
+ "asili_dalga": {
+  "sayi": 6,
+  "yaricap": 3.0,
+  "uyari": 1.2,
+  "erken": 0.35,
+  "kalir": 4.5,
+  "toplanir": 3.0,
+  "hasar": 18,
+  "canavar": 34,
+  "savurma": 7.0,
+  "guc": 26
+ },
+ "su_perdesi": {
+  "sayi": 5,
+  "parca": 3,
+  "asili": 2.4,
+  "don_sn": 4.0,
+  "yol_agirlik": 30.0
+ },
+ "soguk": {
+  "isinma_yaricap": 4.0,
+  "dolum": 45.0,
+  "isinma": 4.0,
+  "yavas": 0.25
+ },
+ "bant": {
+  "sayi": 5,
+  "hiz": 2.0,
+  "boy": [
+   4,
+   7
+  ],
+  "en": 0.66,
+  "yol_agirlik": 3.0,
+  "iz_ara": 0.42
+ },
+ "kul_yagmuru": {
+  "aralik": [
+   14,
+   20
+  ],
+  "sure": 5.0,
+  "uyari": 1.5,
+  "gorus": 0.6,
+  "kalma": 9.0,
+  "tane": 0.16,
+  "adim": 0.55
+ },
+ "durus": {
+  "aralik": [
+   12,
+   18
+  ],
+  "sure": 2.0,
+  "uyari": 1.0,
+  "kayma": 0.12
+ },
+ "cark": {
+  "sayi": 6,
+  "hiz": 0.5,
+  "yaricap": 2.75,
+  "atlama": [
+   5,
+   9
+  ],
+  "ses_ara": 1.3
+ }
 }

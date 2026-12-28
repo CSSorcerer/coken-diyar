@@ -77,6 +77,7 @@ func reset(seed_value: int) -> void:
 	var look: Dictionary = room.painted.theme["yikim"]
 	if kit == null or kit.id != look["takim"]:
 		kit = Kit.new(look["takim"])
+	kit.swap = look.get("yerine", {})
 	topple.layers = room.painted.layers
 	kit.ready_layers(room.painted.layers)
 	var meshes: Array[Mesh] = []

@@ -1,0 +1,42 @@
+{
+ "id": "SKL_196",
+ "ad": "Cenaze Alayı",
+ "sinif": "CHR_004",
+ "agac": "gomu",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "yoldas",
+ "mana": 32,
+ "bekleme": 24,
+ "hasar": 22,
+ "hasar_seviye": 8,
+ "birim": "fenerci_ruh",
+ "adet": 4,
+ "can": 80,
+ "can_seviye": 20,
+ "sure": 16,
+ "desen": "sira",
+ "etki": {
+  "yanik": {
+   "guc": 4.4,
+   "sure": 2,
+   "guc_seviye": 1.6,
+   "hasarla": true
+  }
+ },
+ "gerekli_seviye": 18,
+ "on_kosul": "SKL_194",
+ "satir": 3,
+ "sutun": 0,
+ "hasar_turu": "isik",
+ "toprak_harcar": true,
+ "hiz": 5.6,
+ "ara": 1.0,
+ "menzil": 9,
+ "savurma": 1.7,
+ "klip": "cast",
+ "yara_payi": 0.35,
+ "sinerji": {
+  "SKL_191": 0.05
+ }
+}

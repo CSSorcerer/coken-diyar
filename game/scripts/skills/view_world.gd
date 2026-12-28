@@ -180,7 +180,10 @@ func _mark(at: Vector3, high: float, bag: Dictionary, wide: float, seed_: float)
 		"donma", "yavas":
 			fx.now(Fx.ICE, fx.flat(at, 1.6 + wide), COLD, 0.1, 1.0, seed_)
 		"isaret":
-			fx.now(Fx.STAMP, fx.facing(over, 0.62), Color(0.9, 0.22, 0.15), 0.0, 1.0, 0.2)
+			if main.class_id == "CHR_004": # Nine damga basmaz; papatyayı view_nine_live.gd çizer.
+				fx.now(Fx.GLOW, fx.facing(over, 0.9), Color(1.0, 0.8, 0.42), 0.1)
+			else:
+				fx.now(Fx.STAMP, fx.facing(over, 0.62), Color(0.9, 0.22, 0.15), 0.0, 1.0, 0.2)
 		"korku":
 			fx.now(Fx.RING, fx.facing(over, 0.8 + wide), COLD, fmod(Time.get_ticks_msec() * 0.0016 + seed_, 1.0), 1.0, seed_)
 		"bagli":

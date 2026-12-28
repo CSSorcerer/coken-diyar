@@ -1,0 +1,26 @@
+{
+ "id": "ITM_169",
+ "ad": "Kırk Yıllık Söz",
+ "yuva": "silah",
+ "sinif": "CHR_004",
+ "silah": "WPN_014",
+ "seviye": 8,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 8
+ },
+ "boyut": [
+  1,
+  3
+ ],
+ "simge": {
+  "tur": "spade",
+  "renk": "f0c060",
+  "malzeme": "gold,velvet"
+ },
+ "sabit": {
+  "tuzak_hasar": 0.2,
+  "etki_sure": 0.12,
+  "hasar": 0.1
+ }
+}

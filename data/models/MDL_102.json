@@ -1,0 +1,27 @@
+{
+ "id": "MDL_102",
+ "ad": "Boyanmış Son Posta Müdürü",
+ "sahip": "BOS_004",
+ "betik": "tools/blender/MDL_102.py",
+ "dosya": "assets/models/MDL_102.glb",
+ "ucgen_butce": 6000,
+ "klipler": [
+  "idle",
+  "run",
+  "throw",
+  "stamp",
+  "lunge",
+  "cast",
+  "sweep",
+  "stop",
+  "rewind",
+  "stage",
+  "kneel",
+  "receive",
+  "die",
+  "hurt",
+  "wait",
+  "stay"
+ ],
+ "kemik_en_cok": 32
+}

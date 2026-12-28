@@ -5,6 +5,7 @@ extends RefCounted
 ## borc {en_cok, can_orani, odeme_sn} (eksiye düşer, candan öder), toprak {en_cok, yaricap, sinif_carpan} (yakında ölen her canavar bir yük).
 
 signal gained(amount: float) ## Vuruştan ya da yaradan gelen kaynak.
+signal dug(at: Vector3) ## Yakında ölen canavardan sepete toprak geldi.
 
 const LOOK := 0.3 ## Fener arama aralığı.
 const HIT_GAP := 0.25 ## Aynı anda vurulan sürü kaynağı bir anda doldurmasın.
@@ -38,11 +39,16 @@ func setup(hero: Node3D, class_data: Dictionary, monsters: RefCounted) -> void:
 	if cfg.has("toprak"):
 		swarm.removed.connect(func(at: Vector3, _data: Dictionary, _fell: bool) -> void:
 			if at.distance_to(player.position) <= float(cfg["toprak"]["yaricap"]):
-				soil = mini(soil + 1, int(cfg["toprak"]["en_cok"])))
+				if soil < int(cfg["toprak"]["en_cok"]):
+					dug.emit(at)
+				add_soil(1))
 
 func gain(amount: float) -> void:
 	vitals.mana = minf(vitals.mana + amount, vitals.max_mana)
 	gained.emit(amount)
+
+func add_soil(count: int) -> void:
+	soil = mini(soil + count, int(cfg.get("toprak", {}).get("en_cok", 0)))
 
 ## Biriken toprağı harcar; dönen: hasar çarpanı.
 func take_soil() -> float:

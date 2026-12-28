@@ -3,6 +3,7 @@ render_mode unshaded, blend_premul_alpha, depth_draw_never, cull_disabled, shado
 // Yetenek görüntüleri tek çizimde (skills/view_fx.gd). INSTANCE_CUSTOM: tür, yaş (0-1), tohum, saydamlık. COLOR: ton.
 // 0 halka · 1 ışın · 2 zincir · 3 sersem yıldızları · 4 ödeme damgası · 5 yumuşak ışık · 6 hale · 7 yanan mektup · 8 buz · 9 kesik · 10 yelpaze · 11 can halkası · 12 bağ
 // Buzdolabı Şövalyesi: 21 kapalı ocak arması · 22 soğuk nefes (x boyunca genişler) · 23 emaye siper · 24 kar
+// Mezarcı Nine: 40 kazılmış çukur (yaş = açılma; yaw 0 çizilir) · 41 tuz çemberi (yaş = ne kadarı döküldü)
 // Tavuk Büyücüsü: 13 küçük güneş · 14 yanan sarı · 15 telek · 16 şafak (açılan gök) · 17 kanat · 18 göçen kuş (yaş = kanat çırpışı) · 19 pençe damgası · 20 gölge
 uniform sampler2D gurultu : repeat_enable, filter_linear_mipmap;
 varying flat vec4 d;
@@ -211,6 +212,35 @@ void fragment() {
 			snow += smoothstep(0.17, 0.03, length(fract(g) - o)) * step(0.45, h) * (1.0 - 0.22 * float(s));
 		}
 		light = mix(ton, vec3(1.0), 0.6) * snow * smoothstep(1.0, 0.55, r) * 0.85;
+	} else if (k == 40) { // Kazılmış çukur: kenarı kabarık, uzak duvarında kök ve taş katmanları, dibi serin karanlık
+		vec2 q = abs(p) - vec2(0.80, 0.80) + 0.34;
+		float torn = (texture(gurultu, UV * 0.55 + d.z).r - 0.5) * 0.20;
+		float open = smoothstep(0.0, 0.3, t);
+		float hole = length(max(q, vec2(0.0))) - 0.34 + torn + (1.0 - open) * 0.9;
+		vec2 f = abs(p - vec2(0.0, 0.36)) - vec2(0.72, 0.62) + 0.3;
+		float base = length(max(f, vec2(0.0))) - 0.3 + torn;
+		float inside = smoothstep(0.03, -0.03, hole);
+		float wall = inside * smoothstep(-0.05, 0.04, base);
+		float deep = clamp((p.y + 0.84) / 0.62, 0.0, 1.0);
+		float layer = texture(gurultu, vec2(UV.x * 1.4 + d.z, p.y * 1.9)).r;
+		float root = band(fract(p.x * 2.3 + (layer - 0.5) * 0.9 + d.z) - 0.5, 0.05) * smoothstep(0.75, 0.2, deep);
+		vec3 earth = mix(vec3(0.30, 0.19, 0.10), vec3(0.10, 0.065, 0.045), deep) * (0.55 + 0.9 * layer);
+		earth = mix(earth, vec3(0.42, 0.30, 0.17), root * 0.7);
+		float glow = smoothstep(0.75, 0.0, length(p - vec2(0.0, 0.32)));
+		light = earth * wall + ton * glow * inside * (1.0 - wall) * 0.16;
+		light = mix(light, vec3(0.17, 0.115, 0.07) * (0.5 + m), band(hole - 0.01, 0.10) * open);
+		dark = max(inside, band(hole - 0.02, 0.09) * 0.8 * open);
+	} else if (k == 41) { // Tuz çemberi: iki avuçta dökülmüş taneli çizgi, içeri doğru tek tük tane
+		float g1 = texture(gurultu, p * 3.1 + d.z).r;
+		float g2 = texture(gurultu, p * 7.3 - d.z).r;
+		float drawn = step(fract(a / 6.2832 + 0.25), t * 1.02);
+		float wob = 0.93 + 0.025 * sin(a * 5.0 + d.z * 9.0) + 0.012 * sin(a * 13.0);
+		float line = band(r - wob, 0.055) * smoothstep(0.30, 0.52, g2 * 0.6 + g1 * 0.5) + band(r - wob, 0.022);
+		float loose = smoothstep(0.70, 0.78, g2) * smoothstep(0.55, 0.9, r) * step(r, 1.0) * 0.8;
+		float shine = pow(max(sin(a * 2.0 - TIME * 1.3), 0.0), 12.0) * band(r - wob, 0.09);
+		float grain = clamp(line + loose, 0.0, 1.0) * drawn;
+		light = vec3(0.80, 0.84, 0.92) * grain * 0.85 + ton * shine * drawn * 0.9 + ton * smoothstep(0.6, 0.93, r) * step(r, wob) * 0.05;
+		dark = grain * 0.85;
 	} else { // Sicim / pranga
 		float loop = band(r - 0.72 - 0.05 * sin(a * 9.0), 0.09);
 		dark = loop;

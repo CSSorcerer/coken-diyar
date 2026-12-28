@@ -1,0 +1,26 @@
+{
+ "id": "SKL_184",
+ "ad": "Alttan",
+ "sinif": "CHR_004",
+ "agac": "kurek",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "tunel",
+ "mana": 14,
+ "bekleme": 6,
+ "hasar": 38,
+ "hasar_seviye": 14,
+ "mesafe": 6,
+ "gerekli_seviye": 12,
+ "on_kosul": "SKL_181",
+ "satir": 2,
+ "sutun": 1,
+ "hasar_turu": "fiziksel",
+ "hiz": 13,
+ "yaricap": 2.2,
+ "savur": 0.9,
+ "klip": "dig",
+ "sinerji": {
+  "SKL_180": 0.05
+ }
+}

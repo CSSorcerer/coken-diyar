@@ -10,7 +10,7 @@ const Surroundings := preload("res://game/scripts/enemies/surroundings.gd")
 const LIGHT := Color(1.0, 0.6, 0.2) ## Fener ağacı: sıcak ışık.
 const WAX := Color(0.86, 0.2, 0.13) ## Teslimat ağacı: mühür kırmızısı.
 const CHALK := Color(0.72, 0.86, 1.0) ## Yol ağacı: ay tozu, buz.
-const OWN := {"CHR_002": "res://game/scripts/skills/view_hen.gd", "CHR_003": "res://game/scripts/skills/view_frost.gd"}
+const OWN := {"CHR_002": "res://game/scripts/skills/view_hen.gd", "CHR_003": "res://game/scripts/skills/view_frost.gd", "CHR_004": "res://game/scripts/skills/view_nine.gd"}
 const TREE := {"fener": LIGHT, "teslimat": WAX, "yol": CHALK}
 
 var main: Node

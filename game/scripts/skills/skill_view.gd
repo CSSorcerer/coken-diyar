@@ -24,6 +24,7 @@ func _process(delta: float) -> void:
 	if resource == null and book.swarm:
 		resource = Resource_.new()
 		resource.setup(player, Db.get_data(Save.active_class()), book.swarm)
+		book.engine.set_meta("kaynak", resource) # Toprak harcayan yetenek (kinds/nine.gd).
 		var arsenal: RefCounted = $"../Silahlar".arsenal
 		shove.setup(player, Db.get_data(Save.active_class()), book.swarm, func() -> float: return arsenal.damage(arsenal.weapon(arsenal.levels.keys()[0])))
 	if resource:

@@ -199,8 +199,8 @@ def slab(corners, thick, mat, inset=0.035, sink=0.25):
     return make(bm, mat, 0.0, sharp=30)
 
 # ---------- Pişirme ve dışa aktarma
-def bake(objects, name, size=2048, samples=24):
-    """Bütün nesneleri tek atlasa açar; assets/textures/<name>_renk.jpg ve _kabartma.png yazar."""
+def bake(objects, name, size=2048, samples=24, yogun=None):
+    """Bütün nesneleri tek atlasa açar; assets/textures/<name>_renk.jpg ve _kabartma.png yazar. yogun: {malzeme adı: kat}; yazılı küçük yüzeye atlasta daha çok yer verir."""
     scene = bpy.context.scene
     for o in scene.objects: o.select_set(o in objects)
     bpy.context.view_layer.objects.active = objects[0]
@@ -210,6 +210,15 @@ def bake(objects, name, size=2048, samples=24):
     bpy.ops.uv.smart_project(angle_limit=math.radians(62), island_margin=0.0)
     bpy.ops.uv.select_all(action='SELECT')
     bpy.ops.uv.average_islands_scale()
+    if yogun:
+        bpy.ops.object.mode_set(mode='OBJECT')
+        for o in objects:
+            uv = o.data.uv_layers.active.data
+            for f in o.data.polygons:
+                k = yogun.get(o.data.materials[f.material_index].name)
+                if k:
+                    for i in f.loop_indices: uv[i].uv = uv[i].uv * k
+        bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT')
     bpy.ops.uv.pack_islands(margin=3.0 / size, rotate=True)
     bpy.ops.object.mode_set(mode='OBJECT')
     scene.render.engine = 'CYCLES'; scene.cycles.samples = samples; scene.cycles.use_denoising = False

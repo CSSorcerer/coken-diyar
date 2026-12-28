@@ -1,15 +1,20 @@
 extends RefCounted
 ## Bölgenin küçük hikâyeleri: mezar yeri, yas köşesi, mezarcının yarım işi, talan edilmiş lahit, boşluk kenarı.
-## Her öbek kendi karolarını kapatır; iki öbek üst üste binmez. Orman: forest_groups.gd, maden: mine_groups.gd.
+## Her öbek kendi karolarını kapatır; iki öbek üst üste binmez. Orman: forest_groups.gd, maden: mine_groups.gd, şehir: groups_city.gd.
 
 const Arena := preload("res://game/scripts/map/arena_groups.gd")
 
+## Süslerden önce dolu karolara yerleşen büyük parçalar.
 static func place(f: RefCounted) -> void:
 	match f.style:
 		"orman":
 			f.Forest.place(f)
 		"maden":
 			f.Mine.place(f)
+		"sehir":
+			f.City.place(f)
+		"ocak", "kule", "kadran_ustu":
+			f.Brass.place(f)
 		"mezarlik":
 			_mourning(f)
 			_plots(f, int(f.open_tiles.size() / 38.0))

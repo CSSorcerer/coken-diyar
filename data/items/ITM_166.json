@@ -1,0 +1,27 @@
+{
+ "id": "ITM_166",
+ "ad": "Demirci Kargısı",
+ "yuva": "silah",
+ "sinif": "CHR_004",
+ "silah": "WPN_015",
+ "kalite": "ustun",
+ "seviye": 18,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 13
+ },
+ "boyut": [
+  1,
+  3
+ ],
+ "yuva_sayisi": 3,
+ "simge": {
+  "tur": "pike",
+  "renk": "78849c",
+  "malzeme": "blacksteel,rivets"
+ },
+ "ozellik": {
+  "savunma": 6
+ },
+ "gerekli_seviye": 13
+}

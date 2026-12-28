@@ -9,6 +9,7 @@ const KINDS := {"parca": [4, 6, 8], "iri": [2, 3, 3], "catlak": [2, 4, 4], "toz_
 const SPARE := {"iri": 4, "kirik": 14, "catlak": 24, "toz_yigini": 24, "sutun_ust": 3, "sutun_alt": 8, "sutun_yatik": 8, "mezar_kirik": 10, "fener_kirik": 8}
 
 var id := ""
+var swap := {} ## Aynı takımı paylaşan bölgenin kendi taşı (gorunum.json `yikim.yerine`: sutun_alt -> mermer_alt).
 
 func _init(kit: String) -> void:
 	id = kit
@@ -17,12 +18,12 @@ static func variety(kind: String) -> int:
 	return KINDS[kind][Settings.quality()]
 
 func mesh(part: String) -> Mesh:
-	var full := Models.mesh("%s:%s" % [id, part])
+	var full := Models.mesh(name_of(part))
 	return Models.leaner(full, 0.15) if part.begins_with("parca") and Settings.quality() == 0 else full
 
 ## Büyük parçaları bölgenin çizim katmanına tanıtır; dönen ad orada geçerlidir.
 func name_of(part: String) -> String:
-	return "%s:%s" % [id, part]
+	return "%s:%s" % [id, swap.get(part, part)]
 
 func ready_layers(layers: Node3D) -> void:
 	for n in 4: # Her iri parçanın bir sahibi var (dal ağacın, kanat meleğin): hepsi hazır durur.

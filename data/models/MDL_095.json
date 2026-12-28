@@ -1,0 +1,18 @@
+{
+ "id": "MDL_095",
+ "ad": "Boyanmış Sahte Fener",
+ "sahip": "ENM_031",
+ "betik": "tools/blender/MDL_095.py",
+ "dosya": "assets/models/MDL_095.glb",
+ "ucgen_butce": 1600,
+ "klipler": [
+  "idle",
+  "run",
+  "attack",
+  "hit",
+  "die",
+  "hide",
+  "rise"
+ ],
+ "kemik_en_cok": 32
+}

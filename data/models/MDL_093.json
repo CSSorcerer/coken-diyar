@@ -1,0 +1,19 @@
+{
+ "id": "MDL_093",
+ "ad": "Dördüncü perde tuzakları",
+ "sahip": "TRP_014",
+ "betik": "tools/blender/MDL_093.py",
+ "dosya": "assets/models/MDL_093.glb",
+ "ucgen_butce": 8000,
+ "parcalar": [
+  "dalga_dip",
+  "dalga",
+  "pres_dip",
+  "pres",
+  "izgara",
+  "buhar",
+  "sarkac_kol",
+  "sarkac",
+  "merdiven_4"
+ ]
+}

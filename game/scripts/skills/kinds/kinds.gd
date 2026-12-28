@@ -9,7 +9,8 @@ const Ring := preload("res://game/scripts/skills/kinds/aura.gd")
 const Breath := preload("res://game/scripts/skills/kinds/nefes.gd")
 const Rattle := preload("res://game/scripts/skills/kinds/kiskirt.gd")
 const Larder := preload("res://game/scripts/skills/kinds/kiler.gd") ## Ek alanlar: azalt, olmez, bitince, seker, donmusa_carpan...
-const LIST := {"alan": Field, "yoldas": Mates, "aura": Ring, "nefes": Breath, "kiskirt": Rattle}
+const Nine := preload("res://game/scripts/skills/kinds/nine.gd") ## `tunel` ve toprak, gömme, engel, diriltme alanları.
+const LIST := {"tunel": Nine, "alan": Field, "yoldas": Mates, "aura": Ring, "nefes": Breath, "kiskirt": Rattle}
 const SUMMONS := ["yoldas", "cagir"] ## `cagri_hasar` bunları büyütür.
 const TRAPS := ["kapan", "mayin", "taret"] ## `tuzak_hasar` bunları büyütür.
 
@@ -63,6 +64,7 @@ static func after_nova(w: RefCounted, id: String, from: Vector3) -> void:
 			if e["tur"] == "yoldas":
 				Mates.mend(w, e)
 	hatch(w, id, from)
+	Nine.heave(w, id, from, w.book.reach(id))
 	if s.has("donmusa_carpan"):
 		Larder.shatter(w, id)
 	if s.has("kiskirt"):
@@ -103,7 +105,7 @@ static func ward(amount: float, w: RefCounted) -> float:
 			e["perde"] -= taken
 			left -= taken
 			w.book.acted.emit("perde", w.book.player.position if w.book.player else Vector3.ZERO, {"id": e["id"], "kalan": e["perde"]})
-	return amount - left + Mates.shelter(w, left)
+	return Nine.defy(w, amount, amount - left + Mates.shelter(w, left))
 
 ## Kahramanın darbeden kaçınma şansı: eşya ve yetenek (`kacinma`) ile içinde durulan `kor` alan.
 static func unseen(w: RefCounted, hero: Vector3) -> float:

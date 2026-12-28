@@ -55,5 +55,6 @@ if __name__ == "__main__":
     for k in range(FRAMES):
         pose(arm, "run", k / FRAMES); snap(sc, cam, eye, -68, .12, (0, 0, tall * .47), tall * 1.12, 96, 96, OUT / "_kare.png"); strip.paste(Image.open(OUT / "_kare.png"), (k * 96, 0))
     strip.save(OUT / f"yuruyen{TAG}.png")
+    tall = HERO.get("govde", {}).get("portre_boy", tall) # Boyundan uzun küreği olanın yüzü küçük kalmasın.
     pose(arm, "idle", .2); snap(sc, cam, eye, -24, .1, (0, 0, tall * .62), tall * .95, 320, 384, OUT / f"portre{TAG}.png"); snap(sc, cam, eye, -18, .16, (0, 0, tall * .47), tall * 1.16, 384, 480, OUT / f"boy{TAG}.png")
     (OUT / "_kare.png").unlink(); print("FIGUR", round(tall, 2))

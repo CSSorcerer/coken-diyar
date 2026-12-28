@@ -29,6 +29,7 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 - Arayüz: `python3 tools/arayuz/atlas.py --kahraman CHR_xxx` sınıfın kendi atlasını yapar; ortak atlas değişmez.
 - Yakın dövüş silahı: `tur: "savurma"`, `aci` (derece), `menzil` (`weapons/swings.gd`). Omuz atılma: `atilma.tur: "omuz"` + `hasar, genislik, savur, sersem` (`player/shove.gd`). Taban zırh: `savunma`. `kaynak.ocak_yaninda` ateş yanında erime.
 - S8'de gelen türler ve alanlar: `nefes` (tutulan koni, `biriktir`/`birikince`), `kiskirt`, `bitince: "halka"`, `azalt`, `olmez`, `iyilestir` (`hemen`), `iyilestir_sn`, `yansit_mermi`, `seker`, `donmusa_carpan` (`skills/kinds/nefes, kiskirt, kiler`).
+- S8a'da gelenler (`skills/kinds/nine.gd`): `tunel` türü (yerin altından geçer, çıkışta vurur); alanlar `toprak_harcar`, `tek` (alan bir kez vurur), `catlat`, `gom`, `engel`, `giremez`, `olunce {iyilestir, toprak}`, `dirilt`, `mana_sn`, `desen: sira`. Gövdede `silah_klibi {WPN: klip}` ve `portre_boy`. Yandaş görüntüsü: `view_brood.gd build()` başka modelle de kurulur (`view_grave_folk.gd`).
 - Portre ana pakettedir: `python3 tools/arayuz/atlas.py --portre` (bütün kahramanlar tek `kahraman_portre.webp`).
 - **Kahraman paketi:** Kurye dışındaki kahramanın modeli, dokusu, arayüz atlası ve sesleri `paket_1NN.pck` olur (NN = CHR numarası). `tools/paketler.py` listeyi yapar (sesler `SES_KAHRAMAN`), `core/packs.gd` seçilince ya da kayıttan açılınca indirir; inmeden oyun başlamaz, seçme ekranı paketsiz çalışır.
 - Deneme: `KAHRAMAN=CHR_xxx bash tools/vitrin_yetenek.sh ...`; denge: `tools/denge_dovus.gd`da `BUILDS` ve `HEN`/`KNIGHT` gibi bir liste.
@@ -128,21 +129,21 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 ## CHR_004 Granny Gravedigger (`MDL_112`, ruhlar `MDL_115`)
 **Görünüş:** 1,5 m, kamburu dik bir yaşlı kadın; koyu yün palto (cepleri dolu: ip, çivi, şeker), kırmızı çiçekli yazma, bilekte nazarlık, çamurlu erkek çizmesi (kocasının). Sırtında sepet. **Küreği** boyundan uzun, ağzı parlak; sapında fener asılı. Yüz: derin çizgi, sakin göz; kızgın değil, meşgul.
 **Hareket:** küreği baston gibi kullanır; koşunca omzuna atar, beklenmedik kadar çevik. `dig` tek hamle, `emerge` topraktan önce kürek çıkar, `scold` parmak sallar, `rest` küreğe yaslanıp paltosundan çay çıkarır. Mezar taşının yanından geçerken eliyle dokunur (4 m içinde, dakikada bir). `die`: "Not yet" der gibi oturur, kürek dik kalır.
-**Kaynak: Breath (Nefes)** + **Soil (Toprak):** 6 m içinde ölen her canavar 1 toprak verir (en çok 5, sepette görünür). Sıradaki Burial yeteneği hepsini harcar, toprak başına %12 güçlenir.
+**Kaynak: Breath (Nefes)** + **Soil (Toprak):** 6 m içinde ölen her canavar 1 toprak verir (en çok 5; sepette dolar, çevresinde filizli kesek olarak döner). Sıradaki Burial yeteneği hepsini harcar, toprak başına %12 güçlenir. Taban zırhı `savunma: 10`.
 **Farkı:** savaş yerini önce hazırlar; çukur, mum, tuz. Zemini kırabildiği için çöken bölgelerde en tehlikeli kahramandır (`catlat`).
 **Silah:** WPN_014 Gravedigger's Spade, WPN_015 Cemetery Pike (uzun, delen). **Başlangıç eşyası:** WPN_014, Yamalı Yelek, 3 can iksiri, bir demlik (süs; `rest`te görünür).
 
 **Spade** (Kürek, `kurek`)
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
 |---|---|---|---|---|---|
-| SKL_180 | Flat of the Spade | koni | 1 | Küreğin düzüyle vurur, sersemletir. | 8 kaynak, 1.4 sn, 22+9, sersem 0.5 sn |
-| SKL_181 | Break Ground | yer alanı | 6 | Önünde bir çizgi boyunca yeri yarar. | 14 kaynak, 3.5 sn, 28+11 |
+| SKL_180 | Flat of the Spade | koni | 1 | Küreğin düzüyle vurur, sersemletir. | 8 kaynak, 1.4 sn, 28+13, sersem 0.5 sn |
+| SKL_181 | Break Ground | yer alanı | 6 | Önünde bir çizgi boyunca yeri yarar. | 14 kaynak, 3.5 sn, 28+11, yavas 1.5 sn |
 | SKL_182 | Strong Back | pasif | 4 | Hasarın artar. | +0.06 hasar/puan |
-| SKL_183 | Headstone | yer alanı | 12 | Mezar taşı düşürür; taş bir süre yolu keser. | 18 kaynak, 6 sn, 56+19, sersem 0.8 sn |
-| SKL_184 | Under and Up | atılma vuruşu | 12 | Yerin altından geçer, çıkarken savurur. | 14 kaynak, 6 sn, 34+12 |
-| SKL_185 | Callused | pasif | 8 | Savunman artar. | +1 savunma/puan |
-| SKL_186 | Upheaval | halka | 18 | Çevrende bütün zemini kaldırır. | 22 kaynak, 7 sn, 66+22, sersem 0.5 sn |
-| SKL_187 | Six Feet | yer alanı | 24 | Çukur açar; canı azalan düşman gömülür. | 45 kaynak, 45 sn, 140+40 |
+| SKL_183 | Headstone | yer alanı | 12 | Mezar taşı düşürür; taş bir süre yolu keser. | 18 kaynak, 6 sn, 64+22, sersem 0.8 sn |
+| SKL_184 | Under and Up | tünel | 12 | Yerin altından geçer, çıkarken savurur. | 14 kaynak, 6 sn, 38+14 |
+| SKL_185 | Callused | pasif | 8 | Savunman artar. | +2 savunma/puan |
+| SKL_186 | Upheaval | halka | 18 | Çevrende bütün zemini kaldırır. | 22 kaynak, 7 sn, 60+20, sersem 0.5 sn |
+| SKL_187 | Six Feet | yer alanı | 24 | Çukur açar; canı azalan düşman gömülür. | 45 kaynak, 45 sn, 140+40, 3 sn açık, sınır %20+2 |
 
 **Burial** (Gömü, `gomu`)
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
@@ -151,7 +152,7 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 | SKL_191 | Grave Candle | kule | 6 | Işık atan bir mum diker. | 16 kaynak, 6 sn, 10+4, yanik 2 sn |
 | SKL_192 | Good Soil | pasif | 4 | Çukur ve mumların güçlenir. | +0.09 tuzak_hasar/puan |
 | SKL_193 | Rest Now | işaret | 6 | İşaretler; ölünce sana can ve toprak verir. | 8 kaynak, 5 sn, isaret 7 sn |
-| SKL_194 | Borrowed Hands | yer alanı | 12 | Topraktan çıkan eller düşmanı tutar. | 18 kaynak, 8 sn, 16+6, yavas 1 sn |
+| SKL_194 | Borrowed Hands | yer alanı | 12 | Topraktan çıkan eller düşmanı tutar. | 18 kaynak, 8 sn, 16+6, bagli 0.55 sn |
 | SKL_195 | Keep the Names | pasif | 8 | İşaret ve yavaşlatma uzar. | +0.06 etki_sure/puan |
 | SKL_196 | Procession | yoldaş | 18 | Dört fenerci ruh sıra olup yürür. | 32 kaynak, 24 sn, 22+8, yanik 2 sn |
 | SKL_197 | Everyone I Buried | yoldaş | 24 | Gömdüğün herkes on saniye yanında durur. | 50 kaynak, 60 sn, 34+10 |
@@ -159,16 +160,16 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 **Old Ways** (Eski Usul, `eski`)
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
 |---|---|---|---|---|---|
-| SKL_200 | Strong Tea | güçlenme | 1 | Can ve nefes yeniler. | 14 kaynak, 14 sn |
-| SKL_201 | Scolding | nara | 6 | Düşmanı kaçırır ve zayıflatır. | 12 kaynak, 9 sn, 10+4, korku 2 sn |
+| SKL_200 | Strong Tea | güçlenme | 1 | 8 sn boyunca can ve nefes yeniler. | 14 kaynak, 14 sn |
+| SKL_201 | Scolding | nara | 6 | Düşmanı kaçırır; 4 sn gelen darbe %20 azalır. | 12 kaynak, 9 sn, 10+4, korku 2 sn |
 | SKL_202 | Stubborn | pasif | 4 | Azami canın artar. | +0.06 can/puan |
 | SKL_203 | Salt Circle | yer alanı | 12 | Sıradan canavarların giremediği bir çember. | 20 kaynak, 14 sn, 12+5, yanik 1 sn |
 | SKL_204 | Moth Prayer | aura | 12 | Çevrende ışıklı güveler döner ve yakar. | 20 kaynak, 20 sn, 12+4, isaret 2 sn |
 | SKL_205 | Old Eyes | pasif | 8 | Daha iyi ganimet. | +0.05 sans/puan |
-| SKL_206 | Lay to Rest | zincir | 18 | Altın ışık düşmandan düşmana atlar. | 20 kaynak, 4 sn, 54+18, yavas 1 sn |
+| SKL_206 | Lay to Rest | zincir | 18 | Altın ışık düşmandan düşmana atlar. | 20 kaynak, 4 sn, 46+15, yavas 1 sn |
 | SKL_207 | Not Yet | güçlenme | 24 | Süre içinde ölürsen kalkarsın. | 40 kaynak, 90 sn |
 
-**Kurulumlar:** *Spade* 181 + 186 ile çatlat, düşür · *Burial* 190 çukurda tut, 191 mumlar vursun, 193 işaretle; 5 toprakla 196 · *Old Ways* 203 tuzun içinde 204 güvelerle dur, 206 ile yatır. BOS_001'e karşı özel söz ve sahne (16).
+**Kurulumlar:** *Spade* 181 + 186 ile çatlat, düşür · *Burial* 190 çukurda tut, 191 mumlar vursun, 193 işaretle; 5 toprakla 196 · *Old Ways* 203 tuzun içinde 204 güvelerle dur, 206 ile yatır. BOS_001'e karşı özel söz (`skills/view_nine_words.gd`): Bekçi "You're late, my dear" der, Nine cevap verir; canı %62 ve %30'a inince ve öldüğünde yine konuşur.
 
 ---
 ## CHR_005 Clockmaker (`MDL_113`, kurulumlar `MDL_116`)

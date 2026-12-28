@@ -1,0 +1,30 @@
+{
+ "id": "MDL_115",
+ "ad": "Nine'nin ruhları ve eşyaları",
+ "sahip": "CHR_004",
+ "betik": "tools/blender/MDL_115.py",
+ "dosya": "assets/models/MDL_115.glb",
+ "ucgen_butce": 5000,
+ "parcalar": [
+  "fenerci",
+  "komsu_a",
+  "komsu_b",
+  "komsu_c",
+  "eller",
+  "mum",
+  "tas",
+  "set",
+  "kesek",
+  "kanat",
+  "cay",
+  "cicek"
+ ],
+ "klipler": [
+  "idle",
+  "run",
+  "attack",
+  "hit",
+  "die"
+ ],
+ "kemik_en_cok": 24
+}

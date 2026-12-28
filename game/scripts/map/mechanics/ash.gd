@@ -2,10 +2,8 @@ extends "res://game/scripts/map/mechanics/kind.gd"
 ## Kül yağmuru (GDD 17): baca öksürür, yakılan mektupların külü beş saniye iner. Görüş daralır ama ateşli canavarın koru külün içinden parlar: kör eden, ele de verir.
 ## Hazırlık: baca öksürür, iri taneler. An: kül iner, uzak silinir. Çevre: fenerler kızarır. İz: yerde kül tabakası; üstünde herkesin adımı kalır. Ses: boğuk hışırtı.
 
-const ASH := Color(0.42, 0.39, 0.40)
 const EMBER := Color(1.0, 0.45, 0.12)
 const RED := Color(1.0, 0.30, 0.10)
-const FLAKES := [2, 5] ## Hazırlıkta ve yağarken, karede en çok.
 
 var thick := 0.0 ## 0 açık, 1 kül içinde.
 var _wait := 0.0
@@ -18,6 +16,7 @@ var _walked := {} ## Canavar beyni -> son izinin yeri.
 var _foot := Vector3.INF
 var _side := 1.0
 var _patch := 0.0
+var _flakes: CPUParticles3D ## İnen kül: yağarken tek ek çizim.
 
 func place() -> void:
 	_wait = rng.randf_range(cfg["aralik"][0], cfg["aralik"][1])
@@ -30,6 +29,54 @@ func affects(_at: Vector3) -> Dictionary:
 
 func clear() -> void:
 	left()
+	if _flakes:
+		_flakes.free()
+		_flakes = null
+
+## Yumuşak kenarlı kül tanesi yağmuru; ulağı izler.
+func _snow() -> CPUParticles3D:
+	var out := CPUParticles3D.new()
+	var disc := Gradient.new()
+	disc.set_color(0, Color.WHITE)
+	disc.set_color(1, Color(1, 1, 1, 0))
+	disc.set_offset(0, 0.55)
+	var soft := GradientTexture2D.new()
+	soft.gradient = disc
+	soft.fill = GradientTexture2D.FILL_RADIAL
+	soft.fill_from = Vector2(0.5, 0.5)
+	soft.fill_to = Vector2(1.0, 0.5)
+	soft.width = 32
+	soft.height = 32
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	mat.vertex_color_use_as_albedo = true
+	mat.albedo_texture = soft
+	var quad := QuadMesh.new()
+	quad.size = Vector2(0.17, 0.10)
+	quad.material = mat
+	out.mesh = quad
+	out.amount = 460
+	out.lifetime = 2.6
+	out.emitting = false
+	out.local_coords = false
+	out.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	out.emission_box_extents = Vector3(11, 0.6, 8)
+	out.direction = Vector3(-0.25, -1, 0.05)
+	out.spread = 14.0
+	out.gravity = Vector3.ZERO
+	out.initial_velocity_min = 1.5
+	out.initial_velocity_max = 2.6
+	out.angular_velocity_min = -90.0
+	out.angular_velocity_max = 90.0
+	out.scale_amount_min = 0.5
+	out.scale_amount_max = 1.7
+	var tones := Gradient.new()
+	tones.set_color(0, Color(0.13, 0.11, 0.11, 0.95))
+	tones.set_color(1, Color(0.40, 0.33, 0.30, 0.95))
+	out.color_initial_ramp = tones
+	return out
 
 func left() -> void:
 	thick = 0.0
@@ -96,21 +143,24 @@ static func burns(def: Dictionary) -> bool:
 func draw(s: Node3D, delta: float) -> void:
 	var hero: Vector3 = land.player.position
 	if _left > 0.0 or (_coughed and _wait > 0.0):
+		if _flakes == null:
+			_flakes = _snow()
+			land.add_child(_flakes)
+		_flakes.emitting = _left > 0.0
+		_flakes.position = hero + Vector3(0.8, 5.2, -1.5)
 		_next -= delta
-		var most: int = FLAKES[1] if _left > 0.0 else FLAKES[0]
-		while _next <= 0.0 and most > 0:
-			most -= 1
-			_next += float(cfg["tane"]) * (1.0 if _left > 0.0 else 5.0)
-			var from := hero + Vector3(rng.randf_range(-9.0, 9.0), rng.randf_range(3.2, 6.5), rng.randf_range(-8.0, 4.5))
-			var sway := Vector3(rng.randf_range(-0.5, 0.2), -rng.randf_range(1.5, 2.6), rng.randf_range(-0.2, 0.2))
-			if rng.randf() < 0.12: # Hâlâ yanan bir köşe.
-				s.sprites.fly(Sprites.SPARK, Sprites.FACE, from, sway * 0.8, 2.4, 0.13, 0.04, EMBER, 1.0)
-			elif rng.randf() < 0.10: # Yarısı okunan kâğıt.
-				s.sprites.fly(Sprites.LETTER, Sprites.TUMBLE, from, sway * 0.7, 2.8, 0.2, 0.12, Color(0.30, 0.25, 0.22), 0.05, 0.0, 0.6, 3.0)
-			else:
-				s.sprites.fly(Sprites.CHIP, Sprites.TUMBLE, from, sway, 2.4, rng.randf_range(0.11, 0.24), 0.08, ASH.lightened(rng.randf() * 0.25), 0.45, 0.0, 0.3, 2.0)
+		if _next <= 0.0:
+			_next = float(cfg["tane"]) * (1.0 if _left > 0.0 else 2.0)
+			var from := hero + Vector3(rng.randf_range(-8.0, 8.0), rng.randf_range(3.2, 5.5), rng.randf_range(-7.0, 4.0))
+			var sway := Vector3(rng.randf_range(-0.5, 0.2), -rng.randf_range(1.2, 2.0), rng.randf_range(-0.2, 0.2))
+			if rng.randf() < 0.6: # Hâlâ yanan bir köşe.
+				s.sprites.fly(Sprites.SPARK, Sprites.FACE, from, sway, 2.4, 0.16, 0.05, EMBER, 1.0)
+			else: # Yarısı okunan kâğıt.
+				s.sprites.fly(Sprites.LETTER, Sprites.TUMBLE, from, sway * 0.7, 2.8, 0.26, 0.16, Color(0.42, 0.34, 0.28), 0.12, 0.0, 0.6, 3.0)
 		if rng.randf() < 0.2:
 			s.sprites.fly(Sprites.MIST + rng.randi_range(0, 1), Sprites.FACE, hero + Vector3(rng.randf_range(-9, 9), rng.randf_range(0.6, 2.4), rng.randf_range(-7, 4)), Vector3(-0.5, -0.25, 0), 2.6, 2.4, 4.2, Color(0.36, 0.31, 0.31, 0.5), 0.3)
+	elif _flakes:
+		_flakes.emitting = false
 	if _left > 0.0:
 		_patch -= delta
 		if _patch <= 0.0: # Kül tabakası: yer yer birikir, sonra adımlar açar.

@@ -3,6 +3,8 @@ extends RefCounted
 ## yuksel: [dinlenme, kurulu, vuran y, hız] yerden çıkar (diken, el, kök). `yokla`: boştayken kıpırdayan payı.
 ## sis: şişer, patlayınca buruşur, dinlenirken dolar. in: [asılı y] yukarıdan iner (sarkıt, pres). alev: boyu uzar. sallan: sarkaç. kapak: menteşe.
 
+const Air := preload("res://game/scripts/map/air.gd")
+
 static func pose(w: Node3D, trap: Dictionary, data: Dictionary, delta: float) -> void:
 	var part: Node3D = trap["part"]
 	var move: Dictionary = data["oynama"]
@@ -52,6 +54,8 @@ static func pose(w: Node3D, trap: Dictionary, data: Dictionary, delta: float) ->
 					part.scale = Vector3.ONE
 			part.visible = part.scale.y > 0.02 and part.position.y > -1.6
 		"alev":
+			if delta == 0.0 and data.get("gorunus", "") == "buhar":
+				(part as MeshInstance3D).material_override = Air.shader("buhar")
 			var quiet: float = float(data["aralik"]) - float(data["aktif"])
 			var high := 0.0
 			if trap["time"] >= quiet:

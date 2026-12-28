@@ -98,7 +98,7 @@ void fragment() {
 	float fir = noise(q * 1.3) * 0.55 + noise(q * vec2(5.0, 9.0)) * 0.45; // Fırça izi: çark düz boya görünmesin.
 	vec3 pir = mix(vec3(0.075, 0.042, 0.022), vec3(0.40, 0.25, 0.10), g.y * (0.35 + 0.9 * fir));
 	pir = mix(pir, vec3(0.045, 0.085, 0.080), smoothstep(0.55, 0.78, noise(q * 0.9 + 4.0)) * 0.65);
-	alt = mix(alt, pir * (0.45 + 0.8 * isik), g.x);
+	alt = mix(alt, pir * (0.85 + 0.9 * isik), g.x);
 
 	// Sırlı kadran: mine halkası sütlü, içi saydam cam; yüzyılın çizikleri ve kül.
 	float leke = noise(p * 0.7) * 0.6 + noise(p * 2.9) * 0.4;
@@ -158,10 +158,10 @@ void fragment() {
 	kol2 = min(kol2, abs(length(u2 - vec2(5.2, 0.0)) - 0.75) - 0.16);
 	float kol = min(kol1, min(kol2, r - 0.85));
 	renk *= 1.0 - 0.55 * smoothstep(0.35, 0.0, kol);
-	vec3 celik = mix(vec3(0.020, 0.022, 0.040), vec3(0.17, 0.19, 0.29), leke * (0.45 + 0.75 * noise(vec2(u1.x * 0.8 + u2.x, (u1.y + u2.y) * 14.0))));
+	vec3 celik = mix(vec3(0.020, 0.022, 0.040), vec3(0.19, 0.185, 0.21), leke * (0.45 + 0.75 * noise(vec2(u1.x * 0.8 + u2.x, (u1.y + u2.y) * 14.0))));
 	celik = mix(celik, metal * 1.1, smoothstep(px, 0.0, r - 0.62));
 	renk = mix(renk, celik, smoothstep(px, -px * 0.3, kol));
-	renk += vec3(0.30, 0.34, 0.46) * smoothstep(px * 2.0, 0.0, abs(kol + 0.03) - 0.012) * 0.45;
+	renk += vec3(0.34, 0.31, 0.27) * smoothstep(px * 2.0, 0.0, abs(kol + 0.03) - 0.012) * 0.45;
 
 	// Cam çatlakları: her zaman birkaç kılcal; dövüşle göbekten yürür
 	vec2 k = p * 0.42 + vec2(noise(p * 0.8), noise(p * 0.8 + 7.0)) * 0.9;

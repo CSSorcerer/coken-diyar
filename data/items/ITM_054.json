@@ -1,0 +1,26 @@
+{
+ "id": "ITM_054",
+ "ad": "Bitmeyen Fitil",
+ "yuva": "silah",
+ "kalite": "seckin",
+ "seviye": 25,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 14
+ },
+ "boyut": [
+  1,
+  2
+ ],
+ "yuva_sayisi": 2,
+ "simge": {
+  "tur": "wand",
+  "renk": "f8e8c0",
+  "malzeme": "white wax"
+ },
+ "ozellik": {
+  "bekleme": -0.16,
+  "mana": 0.18
+ },
+ "gerekli_seviye": 19
+}

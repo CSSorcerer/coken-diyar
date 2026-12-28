@@ -1,0 +1,31 @@
+{
+ "id": "ITM_113",
+ "ad": "Dedikodu",
+ "yuva": "silah",
+ "seviye": 6,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 4
+ },
+ "boyut": [
+  1,
+  2
+ ],
+ "sabit": {
+  "bekleme": -0.15,
+  "isik_hasar": 3
+ },
+ "simge": {
+  "tur": "wand",
+  "renk": "fff0a0",
+  "malzeme": "storm glass"
+ },
+ "etki": {
+  "tur": "zincir",
+  "sans": 0.25,
+  "adet": 2,
+  "oran": 0.6,
+  "menzil": 4.5
+ },
+ "gerekli_seviye": 4
+}

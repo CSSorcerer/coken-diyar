@@ -1,0 +1,27 @@
+{
+ "id": "ENM_013",
+ "ad": "Yitik Güvercin",
+ "can": 18,
+ "hiz": 3.4,
+ "hasar": 10,
+ "tecrube": 2,
+ "model": "MDL_076",
+ "menzil": 6.5,
+ "atis_bekleme": 2.0,
+ "mermi_hizi": 7.5,
+ "davranis": "nisan",
+ "ucar": true,
+ "model_olcek": 0.7,
+ "direnc": {
+  "ates": -0.5
+ },
+ "olum": {
+  "tur": "dokul",
+  "parca": 4,
+  "iz": "tuy_ve_zarf"
+ },
+ "dusmez": true,
+ "isik_m": 7.0,
+ "bogma_sn": 4.0,
+ "adlar": 1
+}

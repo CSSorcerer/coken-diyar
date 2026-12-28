@@ -1,0 +1,14 @@
+{
+ "id": "AFX_013",
+ "ad": "Mezar Yaran",
+ "tur": "on",
+ "grup": "silah",
+ "stat": "silah_hasari",
+ "min": 6,
+ "max": 11,
+ "seviye": 21,
+ "yuvalar": [
+  "silah"
+ ],
+ "siklik": 5
+}

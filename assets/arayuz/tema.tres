@@ -26,11 +26,11 @@ opentype_features = {
 
 [sub_resource type="AtlasTexture" id="tut"]
 atlas = ExtResource("atlas")
-region = Rect2(1971, 745, 40, 40)
+region = Rect2(811, 1761, 40, 40)
 
 [sub_resource type="AtlasTexture" id="tut_ust"]
 atlas = ExtResource("atlas")
-region = Rect2(3, 823, 40, 40)
+region = Rect2(857, 1761, 40, 40)
 
 [sub_resource type="StyleBoxTexture" id="k_dugme_normal_0"]
 texture = ExtResource("cerceve")
@@ -182,7 +182,7 @@ axis_stretch_vertical = 2
 
 [sub_resource type="StyleBoxTexture" id="k_muhur_normal_10"]
 texture = ExtResource("atlas")
-region_rect = Rect2(1461, 455, 96, 96)
+region_rect = Rect2(1869, 1237, 96, 96)
 texture_margin_left = 0.0
 texture_margin_top = 0.0
 texture_margin_right = 0.0
@@ -196,7 +196,7 @@ axis_stretch_vertical = 2
 
 [sub_resource type="StyleBoxTexture" id="k_muhur_ust_11"]
 texture = ExtResource("atlas")
-region_rect = Rect2(1665, 455, 96, 96)
+region_rect = Rect2(105, 1339, 96, 96)
 texture_margin_left = 0.0
 texture_margin_top = 0.0
 texture_margin_right = 0.0
@@ -210,7 +210,7 @@ axis_stretch_vertical = 2
 
 [sub_resource type="StyleBoxTexture" id="k_muhur_bas_12"]
 texture = ExtResource("atlas")
-region_rect = Rect2(1359, 455, 96, 96)
+region_rect = Rect2(1767, 1237, 96, 96)
 texture_margin_left = 0.0
 texture_margin_top = 0.0
 texture_margin_right = 0.0
@@ -224,7 +224,7 @@ axis_stretch_vertical = 2
 
 [sub_resource type="StyleBoxTexture" id="k_muhur_soluk_13"]
 texture = ExtResource("atlas")
-region_rect = Rect2(1563, 455, 96, 96)
+region_rect = Rect2(3, 1339, 96, 96)
 texture_margin_left = 0.0
 texture_margin_top = 0.0
 texture_margin_right = 0.0
@@ -620,7 +620,7 @@ axis_stretch_vertical = 2
 
 [sub_resource type="StyleBoxTexture" id="k_cubuk_dolgu_40"]
 texture = ExtResource("atlas")
-region_rect = Rect2(661, 823, 128, 24)
+region_rect = Rect2(1515, 1761, 128, 24)
 texture_margin_left = 0.0
 texture_margin_top = 0.0
 texture_margin_right = 0.0

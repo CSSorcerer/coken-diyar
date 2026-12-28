@@ -1,0 +1,18 @@
+{
+ "id": "MDL_075",
+ "ad": "Boyanmış Kökayak",
+ "sahip": "ENM_012",
+ "betik": "tools/blender/MDL_075.py",
+ "dosya": "assets/models/MDL_075.glb",
+ "ucgen_butce": 1600,
+ "klipler": [
+  "idle",
+  "run",
+  "attack",
+  "hit",
+  "die",
+  "dive",
+  "burst"
+ ],
+ "kemik_en_cok": 32
+}

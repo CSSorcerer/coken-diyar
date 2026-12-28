@@ -1,0 +1,31 @@
+{
+ "id": "SET_004",
+ "ad": "Kış Turu",
+ "parcalar": [
+  "ITM_137",
+  "ITM_138",
+  "ITM_139",
+  "ITM_140"
+ ],
+ "bonus": {
+  "2": {
+   "direnc_buz": 0.2,
+   "savunma": 6
+  },
+  "3": {
+   "hiz": 0.08,
+   "can_dolum": 1.0
+  },
+  "4": {
+   "buz_hasar": 15,
+   "hasar": 0.25
+  }
+ },
+ "etki": {
+  "4": {
+   "tur": "donduran",
+   "sans": 0.2,
+   "sure": 1.5
+  }
+ }
+}

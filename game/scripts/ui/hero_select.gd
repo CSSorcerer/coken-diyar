@@ -1,0 +1,201 @@
+extends Control
+## Kahraman seçme ve oluşturma. Kahramanlar roster.gd'de; sınıf, verisi etkin olunca kendiliğinden açılır.
+
+const Save := preload("res://game/scripts/core/save.gd")
+const Roster := preload("res://game/scripts/core/roster.gd")
+const CLASSES := ["CHR_001", "CHR_002", "CHR_003", "CHR_004", "CHR_005"]
+const NAMES := ["Aldric", "Maren", "Tobias", "Ysolde", "Corwin", "Hester", "Emeric", "Wilda", "Osric", "Thea", "Lorcan", "Brida"]
+const Kit := preload("res://game/scripts/ui/ui_kit.gd")
+const DIM := Color(Kit.INK, 0.7)
+const SHEET := Rect2(428, 88, 824, 604) ## Seçilenin lonca kaydı; sol yanda kahramanların fişleri.
+
+var on_close := Callable() ## Seçmeden dönünce (menüye).
+var on_lost := Callable() ## Sahnedeki kahraman silindiyse: oyun menüden yeniden açılır.
+var _panel: Control
+var _stage: Control
+var _shown := 0 ## Listede seçilen kahraman.
+var _making := false
+var _class := "CHR_001"
+var _name := ""
+var _sure := false
+var _lost := false
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+static func is_ready(id: String) -> bool:
+	return Db.registry[id]["status"] == "active"
+
+func open() -> void:
+	get_tree().call_group("kayit", "save_game")
+	get_tree().paused = true
+	var data := Roster.open(Save.PATH)
+	_shown = int(data["secili"])
+	_making = (data["kahramanlar"] as Array).is_empty()
+	_name = NAMES.pick_random()
+	_sure = false
+	_build()
+	Kit.enter(_panel)
+
+func close() -> void:
+	Kit.leave(_panel)
+	_panel = null
+	get_tree().paused = false
+	if _lost:
+		on_lost.call()
+	elif on_close.is_valid():
+		on_close.call()
+
+func _rebuild() -> void:
+	_panel.queue_free()
+	_build()
+
+## Lonca defteri: solda kuryelerin fişleri, sağda açılan kayıt.
+func _build() -> void:
+	_panel = Kit.screen(self, 0.8)
+	_stage = Kit.stage(_panel)
+	Kit.layer(_stage, func(ci: Control) -> void:
+		Kit.nine(ci, "panel", Rect2(8, 72, 1264, 640))
+		Kit.nine(ci, "kagit", SHEET)
+		Kit.draw_fit(ci, "karakter", Rect2(30, 14, 54, 54)))
+	Kit.label(_stage, tr("UI_HEROES"), Vector2(96, 18), 38, "Baslik")
+	Kit.closer(_stage, close)
+	var heroes: Array = Roster.open(Save.PATH)["kahramanlar"]
+	var high := minf(588.0 / Roster.LIMIT, 80.0)
+	for n in heroes.size():
+		var hero: Dictionary = heroes[n]
+		var b := _button("", Rect2(32, 98 + n * high, 388, high - 3.0), _show_hero.bind(int(hero["no"])), "Satir")
+		b.disabled = not _making and int(hero["no"]) == _shown
+		Kit.layer(b, func(ci: Control) -> void:
+			Kit.draw_fit(ci, "karakter", Rect2(14, 8, 50, high - 20))
+			Kit.write(ci, Vector2(76, high * 0.5 - 3), hero["ad"], 290, 22, Kit.INK, HORIZONTAL_ALIGNMENT_LEFT, true, false)
+			Kit.write(ci, Vector2(76, high * 0.5 + 18), "%s · %s %d" % [tr(String(hero["sinif"]) + "_NAME"), tr("UI_LEVEL"), int(hero.get("seviye", 1))], 290, 17, DIM, HORIZONTAL_ALIGNMENT_LEFT, false, false))
+	if heroes.size() < Roster.LIMIT:
+		_button("+ " + tr("UI_NEW_HERO"), Rect2(32, 98 + heroes.size() * high, 388, high - 3.0), _start_making).disabled = _making
+	if _making:
+		_build_maker()
+	else:
+		_build_hero()
+
+func _show_hero(no: int) -> void:
+	_shown = no
+	_making = false
+	_sure = false
+	_rebuild()
+
+func _start_making() -> void:
+	_making = true
+	_rebuild()
+
+# --- Var olan kahraman ---
+
+func _build_hero() -> void:
+	for hero: Dictionary in Roster.open(Save.PATH)["kahramanlar"]:
+		if int(hero["no"]) != _shown:
+			continue
+		var id: String = hero["sinif"]
+		Kit.layer(_stage, func(ci: Control) -> void:
+			_portrait(ci, id, Rect2(470, 130, 236, 296), true)
+			Kit.draw_turned(ci, "damga", Vector2(700, 414), Vector2(116, 116), -0.28, Color(Kit.WAX, 0.72)))
+		_label(hero["ad"], Vector2(744, 126), 40, Kit.WAX, "MurekkepBaslik")
+		_label("%s · %s %d" % [tr(id + "_NAME"), tr("UI_LEVEL"), int(hero.get("seviye", 1))], Vector2(746, 180), 22, DIM)
+		var minutes := int(float(hero.get("oynama_sn", 0.0)) / 60.0)
+		var places: Array = hero.get("gecitler", ["MAP_009"])
+		var worn := (hero.get("kusanilan", {}) as Dictionary).size()
+		_label("%s: %d\n%s: %d:%02d\n%s: %s\n%s: %d / 10" % [tr("UI_GOLD"), int(hero.get("altin", 0)), tr("UI_TIME_PLAYED"), minutes / 60, minutes % 60, tr("UI_FARTHEST"), tr(String(places[-1]) + "_NAME"), tr("UI_WORN"), worn], Vector2(746, 230), 22)
+		_button(tr("UI_PLAY"), Rect2(744, 460, 440, 100), _play.bind(_shown)).add_theme_font_size_override("font_size", 32)
+		_button(tr("UI_DELETE_SURE" if _sure else "UI_DELETE"), Rect2(744, 576, 440, 72), _delete, "Satir")
+		return
+
+func _play(no: int) -> void:
+	Save.hold = false
+	Roster.select(no, Save.PATH)
+	_reload()
+
+## Son kayıt başka kahramanın üstüne yazılmasın diye sahne kayıtsız yeniden kurulur.
+func _reload() -> void:
+	get_tree().paused = false
+	get_tree().reload_current_scene()
+
+## İkinci basışta siler. Sandık bütün kahramanların olduğu için kalır.
+func _delete() -> void:
+	if not _sure:
+		_sure = true
+		_rebuild()
+		return
+	var was_current := int(Roster.open(Save.PATH)["secili"]) == _shown
+	Roster.remove(_shown, Save.PATH)
+	_lost = _lost or was_current
+	Save.hold = _lost # Silinen kahraman sahnede duruyor: kendini geri yazmasın.
+	_sure = false
+	_shown = int(Roster.open(Save.PATH)["secili"])
+	_making = _shown == 0
+	_rebuild()
+
+# --- Yeni kahraman ---
+
+func _build_maker() -> void:
+	_label(tr("UI_CHOOSE_CLASS"), Vector2(464, 112), 32, Kit.WAX, "MurekkepBaslik")
+	Kit.layer(_stage, func(ci: Control) -> void:
+		for n in CLASSES.size():
+			var id: String = CLASSES[n]
+			var box := Rect2(456 + n * 154, 164, 148, 180)
+			if id == _class:
+				Kit.draw(ci, "isik", box.grow(46), Color(1.0, 0.55, 0.15, 0.9))
+			_portrait(ci, id, box, is_ready(id))
+		for n in CLASSES.size():
+			var id: String = CLASSES[n]
+			var tint := Kit.WAX if id == _class else (Kit.INK if is_ready(id) else Color(Kit.INK, 0.55))
+			var words := tr(id + "_NAME").split(" ")
+			if not is_ready(id):
+				words.append("(%s)" % tr("UI_NOT_YET"))
+			for k in words.size():
+				Kit.write(ci, Vector2(456 + n * 154, 368 + k * 19), words[k], 148, 17, tint, HORIZONTAL_ALIGNMENT_CENTER, false, false))
+	for n in CLASSES.size():
+		_button("", Rect2(456 + n * 154, 164, 148, 250), _choose.bind(CLASSES[n]), "Duz").disabled = not is_ready(CLASSES[n])
+	_label(tr(_class + "_ROLE"), Vector2(464, 432), 20, Kit.INK, "Murekkep", 750.0)
+	_label(tr("UI_NAME"), Vector2(464, 502), 24)
+	var edit := LineEdit.new()
+	edit.text = _name
+	edit.max_length = Roster.NAME_LIMIT
+	edit.position = Vector2(556, 488)
+	edit.custom_minimum_size = Vector2(330, 60)
+	edit.add_theme_font_size_override("font_size", 24)
+	edit.text_changed.connect(func(text: String) -> void: _name = text)
+	edit.text_submitted.connect(func(_text: String) -> void: _create())
+	_stage.add_child(edit)
+	_button(tr("UI_ANOTHER_NAME"), Rect2(900, 484, 300, 68), func() -> void:
+		_name = NAMES.pick_random()
+		_rebuild(), "Satir")
+	_button(tr("UI_BEGIN"), Rect2(556, 570, 430, 98), _create).add_theme_font_size_override("font_size", 32)
+
+func _choose(id: String) -> void:
+	_class = id
+	_rebuild()
+
+func _create() -> void:
+	var clean := Roster.clean_name(_name)
+	if clean == "":
+		_name = NAMES.pick_random()
+		_rebuild()
+		return
+	Save.hold = false
+	if Roster.create(clean, _class, Save.PATH) > 0:
+		_reload()
+
+## Portre çerçevesi. Yolu henüz açılmamış sınıf karanlıkta bir gölgedir.
+func _portrait(ci: Control, id: String, box: Rect2, known: bool) -> void:
+	Kit.draw(ci, "beyaz", box, Color(0.13, 0.10, 0.16, 0.95))
+	if known:
+		Kit.draw_fit(ci, "portre", box.grow(-4))
+	else:
+		Kit.draw_fit(ci, "yer_bilinmez", box.grow(-34), Color(0.5, 0.46, 0.56, 0.5))
+	Kit.nine(ci, "nad_benzersiz" if known and id == _class else "nad_siradan", box.grow(7))
+
+func _button(text: String, rect: Rect2, action: Callable, kind := "") -> Button:
+	return Kit.button(_stage, text, rect, action, kind, 23)
+
+func _label(text: String, at: Vector2, size_px: int, tint := Kit.INK, kind := "Murekkep", width := 0.0) -> Label:
+	return Kit.label(_stage, text, at, size_px, kind, tint, width)

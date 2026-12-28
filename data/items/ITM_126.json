@@ -1,0 +1,30 @@
+{
+ "id": "ITM_126",
+ "ad": "İpin Ucu",
+ "yuva": "kemer",
+ "seviye": 13,
+ "temel": {
+  "stat": "savunma",
+  "artis": 6
+ },
+ "boyut": [
+  2,
+  1
+ ],
+ "sabit": {
+  "can": 0.1,
+  "can_dolum": 0.6
+ },
+ "simge": {
+  "tur": "chain",
+  "renk": "6a5a4a",
+  "malzeme": "knotted chain"
+ },
+ "etki": {
+  "tur": "son_gayret",
+  "esik": 0.35,
+  "hasar": 0.5
+ },
+ "gerekli_seviye": 10,
+ "gerekli_guc": 15
+}

@@ -1,0 +1,23 @@
+{
+ "id": "ITM_064",
+ "ad": "Çan Miğfer",
+ "yuva": "baslik",
+ "kalite": "normal",
+ "seviye": 5,
+ "temel": {
+  "stat": "savunma",
+  "artis": 4
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "yuva_sayisi": 1,
+ "simge": {
+  "tur": "helm",
+  "renk": "8a7a4a",
+  "malzeme": "bell bronze"
+ },
+ "gerekli_seviye": 4,
+ "gerekli_guc": 10
+}

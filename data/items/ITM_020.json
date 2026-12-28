@@ -13,5 +13,11 @@
  "sabit": {
   "mana": 0.1
  },
- "set": "SET_001"
+ "set": "SET_001",
+ "seviye": 3,
+ "simge": {
+  "tur": "cap",
+  "renk": "2a2a48",
+  "malzeme": "dark felt"
+ }
 }

@@ -1,0 +1,29 @@
+{
+ "id": "ITM_089",
+ "ad": "Parıltı Taşı",
+ "yuva": "tas",
+ "cins": "glint",
+ "kademe": 2,
+ "seviye": 11,
+ "boyut": [
+  1,
+  1
+ ],
+ "yuvada": {
+  "silah": {
+   "isik_hasar": 5
+  },
+  "zirh": {
+   "sans": 0.09
+  },
+  "yan_el": {
+   "direnc_isik": 0.14
+  }
+ },
+ "simge": {
+  "tur": "gem",
+  "renk": "ffe070",
+  "malzeme": "sun topaz"
+ },
+ "ust": "ITM_090"
+}

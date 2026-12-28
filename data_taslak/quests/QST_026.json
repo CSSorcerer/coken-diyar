@@ -1,0 +1,14 @@
+{
+ "id": "QST_026",
+ "ad": "Ölü Mektuplar",
+ "veren": "NPC_012",
+ "tur": "bitir",
+ "hedef": "MAP_020",
+ "sayi": 1,
+ "odul": {
+  "altin": 1200,
+  "esya": "nadir"
+ },
+ "harita": "MAP_020",
+ "tekrar": true
+}

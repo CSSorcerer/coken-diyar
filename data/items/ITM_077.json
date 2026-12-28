@@ -1,0 +1,27 @@
+{
+ "id": "ITM_077",
+ "ad": "Kor Yürüyen",
+ "yuva": "ayakkabi",
+ "kalite": "ustun",
+ "seviye": 17,
+ "temel": {
+  "stat": "savunma",
+  "artis": 5
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "treads",
+  "renk": "8a4a34",
+  "malzeme": "scorched steel"
+ },
+ "ozellik": {
+  "hiz": 0.05,
+  "direnc_ates": 0.08
+ },
+ "gerekli_seviye": 13,
+ "gerekli_guc": 25
+}

@@ -1,0 +1,29 @@
+{
+ "id": "ITM_128",
+ "ad": "Kırmızı İmzalı",
+ "yuva": "yuzuk",
+ "seviye": 11,
+ "temel": {
+  "stat": "hasar",
+  "artis": 0.12
+ },
+ "boyut": [
+  1,
+  1
+ ],
+ "sabit": {
+  "kritik": 0.04,
+  "kritik_hasar": 0.2
+ },
+ "simge": {
+  "tur": "ring",
+  "renk": "c02030",
+  "malzeme": "garnet"
+ },
+ "etki": {
+  "tur": "kan_bedeli",
+  "can": 1.0,
+  "hasar": 0.35
+ },
+ "gerekli_seviye": 8
+}

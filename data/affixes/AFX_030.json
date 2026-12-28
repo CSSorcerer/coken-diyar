@@ -1,0 +1,16 @@
+{
+ "id": "AFX_030",
+ "ad": "Ağır Yüklü",
+ "tur": "on",
+ "grup": "koli",
+ "stat": "koli_hasar",
+ "min": 0.12,
+ "max": 0.3,
+ "seviye": 5,
+ "yuvalar": [
+  "yan_el",
+  "kemer",
+  "eldiven"
+ ],
+ "siklik": 6
+}

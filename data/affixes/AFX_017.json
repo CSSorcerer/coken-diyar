@@ -1,0 +1,19 @@
+{
+ "id": "AFX_017",
+ "ad": "Dingin",
+ "tur": "on",
+ "grup": "mana",
+ "stat": "mana",
+ "min": 0.06,
+ "max": 0.12,
+ "seviye": 1,
+ "yuvalar": [
+  "yan_el",
+  "baslik",
+  "kemer",
+  "yuzuk",
+  "muska",
+  "silah"
+ ],
+ "siklik": 10
+}

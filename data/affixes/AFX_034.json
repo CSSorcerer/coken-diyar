@@ -1,0 +1,21 @@
+{
+ "id": "AFX_034",
+ "ad": "Meşenin",
+ "tur": "son",
+ "grup": "can",
+ "stat": "can",
+ "min": 0.26,
+ "max": 0.36,
+ "seviye": 13,
+ "yuvalar": [
+  "zirh",
+  "baslik",
+  "yan_el",
+  "eldiven",
+  "kemer",
+  "ayakkabi",
+  "yuzuk",
+  "muska"
+ ],
+ "siklik": 7
+}

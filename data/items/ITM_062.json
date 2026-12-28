@@ -1,0 +1,25 @@
+{
+ "id": "ITM_062",
+ "ad": "Madenci Lambası",
+ "yuva": "yan_el",
+ "kalite": "ustun",
+ "seviye": 15,
+ "temel": {
+  "stat": "isik_hasar",
+  "artis": 5
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "yuva_sayisi": 2,
+ "simge": {
+  "tur": "lamp",
+  "renk": "6a90a0",
+  "malzeme": "brass and mesh"
+ },
+ "ozellik": {
+  "alan": 0.08
+ },
+ "gerekli_seviye": 11
+}

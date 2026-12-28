@@ -13,6 +13,7 @@ var shots: Array[Dictionary] = []
 var aim := Vector3.INF ## Farenin gösterdiği yer; INF ise en yakına.
 var fired := 0
 var props: Object ## Kırılabilir süsler (wreck/breakables.gd); mermi onları kırıp geçer.
+var strike := Callable() ## (sıra, mermi): darbeyi kurallarıyla vurur (combat/blows.gd); yoksa düz hasar.
 var _cooldowns := {}
 
 func give(id: String) -> void:
@@ -61,7 +62,7 @@ func _shoot(w: Dictionary, from: Vector3, facing: Vector3) -> Vector3:
 		targets = [from + facing]
 	var first := targets[0] - from
 	first.y = 0.0
-	for n in int(w["adet"]):
+	for n in int(w["adet"]) + int(stats.total("mermi_adet")):
 		var to := targets[n % targets.size()] - from
 		to.y = 0.0
 		# Aynı hedefe gidenler hafif yelpaze olur.
@@ -69,7 +70,7 @@ func _shoot(w: Dictionary, from: Vector3, facing: Vector3) -> Vector3:
 		shots.append({
 			"pos": from + Vector3(0, HEIGHT, 0),
 			"vel": dir * float(w["mermi_hizi"]),
-			"damage": damage(w),
+			"damage": damage(w), "sira": fired, "delme": int(stats.total("delme")),
 			"left": stats.value("alan", w["menzil"]) * 1.3 / float(w["mermi_hizi"]),
 		})
 	return first.normalized()
@@ -85,10 +86,21 @@ func _move_shots(delta: float) -> void:
 		s["pos"] += s["vel"] * delta
 		s["left"] -= delta
 		var target: int = swarm.first_within(s["pos"], HIT_RADIUS)
+		# Delen mermi aynı canavara iki kez vurmaz.
+		if target >= 0 and (s.get("delinen", []) as Array).any(func(d: Dictionary) -> bool: return is_same(d, swarm.look[target])):
+			target = -1
 		if target >= 0:
-			swarm.hit(target, s["damage"])
+			if s.get("delme", 0) > 0:
+				s["delme"] -= 1
+				s["delinen"] = s.get("delinen", []) + [swarm.look[target]]
+			else:
+				s["left"] = 0.0
+			if strike.is_valid():
+				strike.call(target, s)
+			else:
+				swarm.hit(target, s["damage"])
 		if props:
 			props.bolt(s)
-		if target >= 0 or s["left"] <= 0.0:
+		if s["left"] <= 0.0:
 			shots.remove_at(i)
 		i -= 1

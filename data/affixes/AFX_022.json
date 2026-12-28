@@ -1,0 +1,17 @@
+{
+ "id": "AFX_022",
+ "ad": "Kırağılı",
+ "tur": "on",
+ "grup": "element",
+ "stat": "buz_hasar",
+ "min": 1,
+ "max": 2,
+ "seviye": 3,
+ "yuvalar": [
+  "silah",
+  "eldiven",
+  "yuzuk",
+  "muska"
+ ],
+ "siklik": 7
+}

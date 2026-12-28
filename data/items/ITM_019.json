@@ -13,5 +13,11 @@
  "sabit": {
   "toplama": 0.5,
   "hasar": 0.08
+ },
+ "seviye": 4,
+ "simge": {
+  "tur": "amulet",
+  "renk": "b8503a",
+  "malzeme": "wax and string"
  }
 }

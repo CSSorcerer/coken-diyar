@@ -5,12 +5,20 @@ const Swarm := preload("res://game/scripts/enemies/swarm.gd")
 const DangerView := preload("res://game/scripts/enemies/danger_view.gd")
 const PoseBank := preload("res://game/scripts/enemies/pose_bank.gd")
 const Anim := preload("res://game/scripts/enemies/swarm_anim.gd")
+const Harm := preload("res://game/scripts/enemies/harm.gd")
+
+
+const PackList := preload("res://game/scripts/core/pack_list.gd")
+const Remains := preload("res://game/scripts/fx/remains.gd")
 const Settings := preload("res://game/scripts/core/settings.gd")
 const CORPSES := 40 ## Yerde en çok bu kadar ölü durur; en eskisi batar. Düşük kalitede azı (data/olay.json).
 const SINK := 0.8
 ## Köşe rengiyle çarpılır: 1'den büyük değer parlatır.
 const CHAMPION_TINT := Color(7.0, 4.5, 1.0)
-const UNIQUE_TINTS := {"hizli": Color(1.5, 5.0, 9.0), "zirhli": Color(6.0, 6.0, 7.0), "atesli": Color(12.0, 3.0, 1.0)}
+const UNIQUE_TINTS := {"hizli": Color(1.5, 5.0, 9.0), "zirhli": Color(6.0, 6.0, 7.0), "atesli": Color(12.0, 3.0, 1.0),
+	"cagiran": Color(4.0, 9.0, 3.0), "isinlanan": Color(8.0, 3.0, 10.0), "aura": Color(10.0, 7.0, 2.0), "vampir": Color(9.0, 1.2, 2.5), "tas": Color(4.0, 4.2, 4.6), "bolunen": Color(2.0, 9.0, 6.5)}
+## Durum etkisinin gövdedeki rengi.
+const FX_TINTS := {"donma": Color(4.0, 10.0, 14.0), "yavas": Color(1.6, 3.2, 4.6), "yanik": Color(5.5, 2.4, 1.0), "zehir": Color(2.0, 4.6, 1.2), "zayif": Color(3.0, 2.8, 1.3)}
 const FLASH_TINT := Color(14.0, 14.0, 14.0)
 
 var swarm := Swarm.new()
@@ -26,9 +34,8 @@ var _layers := {} ## Canavar kimliği -> MultiMesh.
 func setup(defs: Dictionary, denge: Dictionary, tiles: Node, target: Node3D) -> void:
 	swarm.defs = defs
 	swarm.limit = denge["en_cok_dusman"]
-	swarm.hp_per_minute = denge["dusman_can_dakika"]
-	swarm.damage_per_minute = denge["dusman_hasar_dakika"]
 	swarm.ground = tiles
+	swarm.solids = tiles.solids
 	swarm.rng.randomize()
 	hurt_invuln = denge["dokunulmazlik_sn"]
 	room = tiles
@@ -37,7 +44,8 @@ func setup(defs: Dictionary, denge: Dictionary, tiles: Node, target: Node3D) -> 
 	add_child(danger)
 	danger.setup(swarm)
 	for id: String in defs:
-		_layers[id] = _layer(PoseBank.of(defs[id]["model"])["mesh"])
+		if not PackList.is_late(defs[id]["model"]): # İleri perdeninki bölgesinde kurulur (_meet).
+			_layers[id] = _layer(PoseBank.of(defs[id]["model"])["mesh"])
 	_build_shade()
 	swarm.removed.connect(_fall_down)
 	add_to_group("goruntu")
@@ -49,8 +57,31 @@ func apply_quality() -> void:
 	corpse_cap = int(rules["sinir"]["olu"][Settings.quality()])
 	lie = rules["olu_kalma_sn"]
 	for id: String in _layers:
-		var full: bool = Settings.quality() >= 2 or swarm.defs[id].has("evre_esikleri")
-		(_layers[id] as MultiMesh).mesh = PoseBank.of(swarm.defs[id]["model"])["mesh" if full else "lean"]
+		_dress(id)
+
+func _dress(id: String) -> void:
+	var full: bool = Settings.quality() >= 2 or swarm.defs[id].has("evre_esikleri")
+	(_layers[id] as MultiMesh).mesh = PoseBank.of(swarm.defs[id]["model"])["mesh" if full else "lean"]
+
+## Katmanı olmayan canavar ilk kez görülüyor: bölge kurulurken doğanlar yükleme anına denk gelir.
+func _meet() -> void:
+	for id in swarm.kind:
+		if not _layers.has(id):
+			_layers[id] = _layer(null)
+			_dress(id)
+
+## İleri perdelerin canavarı bölgesinden çıkınca bellekten düşer.
+func _part() -> void:
+	for id: String in _layers.keys():
+		var model: String = swarm.defs[id]["model"]
+		if PackList.is_late(model):
+			for node in get_children():
+				if node is MultiMeshInstance3D and (node as MultiMeshInstance3D).multimesh == _layers[id]:
+					node.free()
+					break
+			_layers.erase(id)
+			PoseBank.drop(model)
+			Remains.drop(model)
 
 ## Açılışta gölgelendiricisi önceden derlenecek katmanlar (boot.gd).
 func warm_layers() -> Array:
@@ -81,6 +112,7 @@ func _fall_down(at: Vector3, data: Dictionary, fell: bool) -> void:
 func clear() -> void:
 	swarm.clear()
 	_corpses.clear()
+	_part()
 
 func _build_shade() -> void:
 	var quad := PlaneMesh.new()
@@ -100,12 +132,12 @@ func _process(delta: float) -> void:
 	if player == null:
 		return
 	var hit := swarm.tick(delta, player.position, 0.0)
-	if hit > 0.0 and not player.is_dashing():
-		player.health.damage(hit, hurt_invuln)
+	Harm.strike_hero(player, swarm, hit, hurt_invuln)
 	_draw_swarm(delta)
 
 func _draw_swarm(delta: float) -> void:
 	var used := {}
+	_meet()
 	_shade.visible_instance_count = swarm.count() + 1
 	_shade.set_instance_transform(swarm.count(), Transform3D(Basis.IDENTITY, player.position + Vector3(0, 0.05, 0)))
 	for id: String in _layers:
@@ -118,6 +150,7 @@ func _draw_swarm(delta: float) -> void:
 		var d := swarm.look[i]
 		Anim.advance(d, swarm, i, delta, player.position)
 		d["tint"] = _tint(i)
+		size *= float(swarm.mind[i].get("boy", 1.0))
 		d["size"] = size * float(def.get("model_olcek", 1.0))
 		if not _seen(p):
 			_shade.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ZERO), p))
@@ -134,6 +167,9 @@ func _draw_swarm(delta: float) -> void:
 		(_layers[id] as MultiMesh).visible_instance_count = used[id]
 
 func _tint(i: int) -> Color:
+	for kind: String in FX_TINTS:
+		if swarm.fx[i].has(kind):
+			return FX_TINTS[kind]
 	if swarm.champion[i] == 2:
 		return UNIQUE_TINTS[swarm.traits[i][0]]
 	return CHAMPION_TINT if swarm.champion[i] == 1 else Color.WHITE

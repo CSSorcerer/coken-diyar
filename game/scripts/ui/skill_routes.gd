@@ -1,41 +1,37 @@
 extends RefCounted
-## Yetenek ağacını üç yola dizer: gerekli seviye yükseldikçe durak yukarı çıkar. Yeni yetenek kendiliğinden yer bulur.
+## Yetenek ağacını üç yola dizer: satır (seviye kapısı) yükseldikçe durak yukarı çıkar, sütun yolun iki yanıdır. Yer veridedir.
 
-const TOP := 172.0 ## İlk ve son durağın merkezi.
-const BOTTOM := 566.0
+const TOP := 146.0 ## İlk ve son durağın merkezi.
+const BOTTOM := 560.0
 const LANE := 276.0
 const LEFT := 178.0 ## İlk yolun ortası.
 const START_Y := 640.0
-const SIDE := 100.0 ## Yan yana durakların aralığı.
+const SIDE := 124.0 ## Yan yana durakların aralığı.
 
 var spots := {} ## Kimlik -> durağın merkezi.
 var links: Array[Dictionary] = [] ## {bas, son, kimlik}: ayak izleri.
 var node_size := 96.0
 
 func _init(skills: Dictionary, trees: Array) -> void:
-	for lane in trees.size():
-		var levels := {}
-		for id: String in skills:
-			if skills[id]["agac"] == trees[lane]:
-				var need := int(skills[id]["gerekli_seviye"])
-				levels[need] = levels.get(need, []) + [id]
-		var steps := levels.keys()
-		steps.sort()
-		var gap := (BOTTOM - TOP) / maxf(steps.size() - 1, 1.0)
-		if steps.size() > 1:
-			node_size = minf(node_size, maxf(gap - 8.0, 60.0))
-		for k in steps.size():
-			var row: Array = levels[steps[k]]
-			for n in row.size():
-				var x := (n - (row.size() - 1) * 0.5) * SIDE
-				# Tek duraklı basamak bir sağa bir sola: yol kıvrılır.
-				if row.size() == 1:
-					x = 30.0 if k % 2 == 0 else -34.0
-				spots[row[n]] = Vector2(LEFT + lane * LANE + x, BOTTOM - gap * k)
-	for id: String in spots:
-		var before: String = skills[id].get("on_kosul", "")
+	var rows := 1
+	for id: String in skills:
+		rows = maxi(rows, int(skills[id]["satir"]) + 1)
+	var gap := (BOTTOM - TOP) / maxf(rows - 1, 1.0)
+	node_size = clampf(gap - 14.0, 60.0, 96.0)
+	for id: String in skills:
 		var lane := trees.find(skills[id]["agac"])
-		links.append({"bas": spots[before] if spots.has(before) else Vector2(LEFT + lane * LANE, START_Y), "son": spots[id], "kimlik": id})
+		var row := int(skills[id]["satir"])
+		var side := (int(skills[id]["sutun"]) - 0.5) * SIDE
+		# Yol hafifçe kıvrılır: basamaklar bir sağa bir sola kayar.
+		spots[id] = Vector2(LEFT + lane * LANE + side + (9.0 if row % 2 == 0 else -9.0), BOTTOM - gap * row)
+	for id: String in spots:
+		var need: Variant = skills[id].get("on_kosul", [])
+		var before: Array = need if need is Array else [need]
+		if before.is_empty():
+			before = [""]
+		for from: String in before:
+			var lane := trees.find(skills[id]["agac"])
+			links.append({"bas": spots[from] if spots.has(from) else Vector2(LEFT + lane * LANE, START_Y), "son": spots[id], "kimlik": id})
 
 ## Bir bağın ayak izleri: hafif kıvrımlı yol üstünde [yer, açı].
 func steps_of(link: Dictionary) -> Array:

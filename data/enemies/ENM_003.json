@@ -1,7 +1,7 @@
 {
  "id": "ENM_003",
  "ad": "Toslayan",
- "can": 40,
+ "can": 34,
  "hiz": 2.0,
  "hasar": 18,
  "tecrube": 3,
@@ -11,5 +11,20 @@
  "hucum_sure": 0.6,
  "hucum_bekleme": 2.5,
  "hucum_menzil": 6,
- "model_olcek": 0.82
+ "model_olcek": 0.82,
+ "carpma_sersem": 2.2,
+ "direnc": {
+  "fiziksel": 0.2,
+  "ates": 0.3,
+  "buz": -0.25,
+  "isik": -0.1
+ },
+ "etki_direnc": {
+  "korku": 0.5
+ },
+ "olum": {
+  "tur": "yikil",
+  "parca": 9,
+  "iz": "levha"
+ }
 }

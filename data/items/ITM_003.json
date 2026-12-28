@@ -9,5 +9,13 @@
  "boyut": [
   2,
   3
- ]
+ ],
+ "kalite": "normal",
+ "seviye": 5,
+ "yuva_sayisi": 3,
+ "simge": {
+  "tur": "coat",
+  "renk": "5c7a4e",
+  "malzeme": "oilcloth"
+ }
 }

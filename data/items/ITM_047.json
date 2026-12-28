@@ -1,0 +1,25 @@
+{
+ "id": "ITM_047",
+ "ad": "Koli Koşumu",
+ "yuva": "kemer",
+ "kalite": "ustun",
+ "seviye": 12,
+ "temel": {
+  "stat": "mana",
+  "artis": 0.16
+ },
+ "boyut": [
+  2,
+  1
+ ],
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "strap",
+  "renk": "5c3c24",
+  "malzeme": "harness leather"
+ },
+ "ozellik": {
+  "savunma": 1
+ },
+ "gerekli_seviye": 9
+}

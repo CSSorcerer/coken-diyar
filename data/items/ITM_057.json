@@ -1,0 +1,26 @@
+{
+ "id": "ITM_057",
+ "ad": "Ufuk Mızrağı",
+ "yuva": "silah",
+ "kalite": "seckin",
+ "seviye": 28,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 18
+ },
+ "boyut": [
+  1,
+  4
+ ],
+ "yuva_sayisi": 4,
+ "simge": {
+  "tur": "pole",
+  "renk": "b0c0d8",
+  "malzeme": "silver ash"
+ },
+ "ozellik": {
+  "alan": 0.25
+ },
+ "gerekli_seviye": 21,
+ "gerekli_guc": 30
+}

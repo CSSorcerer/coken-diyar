@@ -39,7 +39,8 @@ func _draw() -> void:
 	for row in _items:
 		var b: Button = row["dugme"]
 		var lit := 1.35 if b.is_hovered() or b == selected else 1.0
-		Kit.nine(self, "nad_" + String(row["esya"]["nadirlik"]), b.get_rect().grow(-1), Color(lit, lit, lit, b.modulate.a))
+		var rank: String = row["esya"]["nadirlik"]
+		Kit.nine(self, "nad_" + (rank if Kit.has("nad_" + rank) else "siradan"), b.get_rect().grow(-1), Color(lit, lit, lit, b.modulate.a)) # Taş ve rün: rengi kendinde.
 	for w in _wells:
 		if not w["dolu"]:
 			var slot: String = EMPTY.get(w["yuva"], w["yuva"])

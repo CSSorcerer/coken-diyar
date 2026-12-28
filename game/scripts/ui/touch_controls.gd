@@ -7,7 +7,7 @@ const BUTTON_RADIUS := 84.0
 const DASH_RADIUS := 56.0
 const DASH_OFFSET := Vector2(-190.0, 40.0)
 const SKILL_RADIUS := 52.0
-const SKILL_OFFSETS := [Vector2(-150.0, -96.0), Vector2(-4.0, -166.0)]
+const SKILL_OFFSETS := [Vector2(-150.0, -96.0), Vector2(-4.0, -166.0), Vector2(-122.0, -222.0), Vector2(-268.0, -64.0)] ## Dört yetenek, saldırının çevresinde yay çizer.
 const BUTTON_MARGIN := Vector2(150.0, 140.0)
 const MOVES := ["move_left", "move_right", "move_up", "move_down"]
 
@@ -21,7 +21,7 @@ var _potion_fingers := [-1, -1]
 func potion_center(k: int) -> Vector2:
 	return Vector2(size.x * 0.5 + (-130.0 if k == 0 else 130.0), size.y - 170.0)
 var book: RefCounted
-var _skill_fingers := [-1, -1]
+var _skill_fingers := [-1, -1, -1, -1]
 var _last_touch := -100000
 var _stick_finger := -1
 var _dash_finger := -1
@@ -56,7 +56,7 @@ func _press(finger: int, pos: Vector2) -> void:
 			_potion_fingers[k] = finger
 			Input.action_press(POTIONS[k])
 			return
-	for slot in 2:
+	for slot: int in SKILL_OFFSETS.size():
 		if book and book.slots[slot] != "" and pos.distance_to(button_center() + SKILL_OFFSETS[slot]) <= SKILL_RADIUS * 1.1:
 			_skill_fingers[slot] = finger
 			Input.action_press("skill_%d" % (slot + 1))
@@ -102,7 +102,7 @@ func _release(finger: int) -> void:
 		if finger == _potion_fingers[k]:
 			_potion_fingers[k] = -1
 			Input.action_release(POTIONS[k])
-	for slot in 2:
+	for slot: int in SKILL_OFFSETS.size():
 		if finger == _skill_fingers[slot]:
 			_skill_fingers[slot] = -1
 			Input.action_release("skill_%d" % (slot + 1))
@@ -113,8 +113,8 @@ func _notification(what: int) -> void:
 		_release(_stick_finger)
 		_release(_dash_finger)
 		_release(_attack_finger)
-		_release(_skill_fingers[0])
-		_release(_skill_fingers[1])
+		for finger: int in _skill_fingers:
+			_release(finger)
 		_release(_potion_fingers[0])
 		_release(_potion_fingers[1])
 
@@ -133,22 +133,22 @@ func _draw() -> void:
 	_disc("halka_bas" if _attack_finger != -1 else "halka", a, BUTTON_RADIUS)
 	var ready: bool = player == null or player.cooldown_left <= 0.0
 	_disc("halka_bas" if _dash_finger != -1 else "halka", c, DASH_RADIUS)
-	for slot in 2:
+	for slot: int in SKILL_OFFSETS.size():
 		if book:
 			_disc("halka_bas" if _skill_fingers[slot] != -1 else "halka", a + SKILL_OFFSETS[slot], SKILL_RADIUS, Color.WHITE if book.slots[slot] != "" else Color(1, 1, 1, 0.45))
 	_disc("saldiri", a, BUTTON_RADIUS * 0.66)
 	_disc("atilma", c, DASH_RADIUS * 0.66, Color.WHITE if ready else Color(0.45, 0.45, 0.55))
 	if not ready:
 		arcs.append([c, DASH_RADIUS, 1.0 - player.cooldown_left / player.dash_cooldown])
-	for slot in 2:
+	for slot: int in SKILL_OFFSETS.size():
 		if book == null or book.slots[slot] == "":
 			continue
 		var id: String = book.slots[slot]
 		var left: float = book.cooldowns.get(id, 0.0)
-		var usable: bool = left <= 0.0 and book.vitals.mana >= float(book.skills[id]["mana"])
+		var usable: bool = left <= 0.0 and book.vitals.mana >= book.mana_of(id)
 		_disc(Kit.skill_icon(id), a + SKILL_OFFSETS[slot], SKILL_RADIUS * 0.76, Color.WHITE if usable else Color(0.4, 0.42, 0.6))
 		if left > 0.0:
-			arcs.append([a + SKILL_OFFSETS[slot], SKILL_RADIUS, 1.0 - left / float(book.skills[id]["bekleme"])])
+			arcs.append([a + SKILL_OFFSETS[slot], SKILL_RADIUS, 1.0 - left / book.wait_of(id)])
 	if inventory:
 		for k in 2:
 			var held: int = inventory.potions("can" if k == 0 else "mana")

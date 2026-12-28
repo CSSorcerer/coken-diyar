@@ -1,0 +1,19 @@
+{
+ "id": "MDL_077",
+ "ad": "Boyanmış Kütük Yuvarlayan",
+ "sahip": "ENM_014",
+ "betik": "tools/blender/MDL_077.py",
+ "dosya": "assets/models/MDL_077.glb",
+ "ucgen_butce": 1600,
+ "klipler": [
+  "idle",
+  "run",
+  "attack",
+  "hit",
+  "die",
+  "ready",
+  "charge",
+  "stunned"
+ ],
+ "kemik_en_cok": 32
+}

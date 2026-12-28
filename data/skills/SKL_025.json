@@ -6,6 +6,8 @@
  "tur": "pasif",
  "stat": "savunma",
  "artis": 1,
- "gerekli_seviye": 4,
- "on_kosul": "SKL_024"
+ "gerekli_seviye": 6,
+ "on_kosul": "SKL_024",
+ "satir": 1,
+ "sutun": 1
 }

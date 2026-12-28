@@ -7,5 +7,7 @@
  "stat": "koli_adet",
  "artis": 1,
  "gerekli_seviye": 6,
- "on_kosul": "SKL_022"
+ "on_kosul": "SKL_022",
+ "satir": 1,
+ "sutun": 1
 }

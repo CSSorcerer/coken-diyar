@@ -3,6 +3,8 @@ extends RefCounted
 
 signal changed
 
+const Sockets := preload("res://game/scripts/items/sockets.gd")
+const AFFIX_LEVEL := 0.75 ## Ekin istediği seviye, çıktığı seviyenin bu kadarıdır.
 const WIDTH := 10
 const HEIGHT := 4
 const SLOTS := ["silah", "yan_el", "baslik", "zirh", "eldiven", "kemer", "ayakkabi", "yuzuk1", "yuzuk2", "muska"]
@@ -18,6 +20,8 @@ var portals := 0 ## Dönüş tomarı.
 var height := HEIGHT ## Sandık daha yüksek.
 var belt: Array[String] = [] ## "can" / "mana"
 var belt_size := 4
+var words: Array = [] ## Rün sözleri (data/run_sozleri.json).
+var wearer: RefCounted ## Şartlara bakılan kahraman; yoksa (sandık, sınama) şart aranmaz.
 
 func size_of(item: Dictionary) -> Vector2i:
 	var s: Array = items[item["item"]]["boyut"]
@@ -34,12 +38,17 @@ func _fits(at: Vector2i, size: Vector2i) -> bool:
 
 ## İlk uyan yere koyar.
 func add(item: Dictionary) -> bool:
+	var ok := _put(item)
+	if ok:
+		changed.emit()
+	return ok
+
+func _put(item: Dictionary) -> bool:
 	var size := size_of(item)
 	for y in height:
 		for x in WIDTH:
 			if _fits(Vector2i(x, y), size):
 				bag.append({"esya": item, "x": x, "y": y})
-				changed.emit()
 				return true
 	return false
 
@@ -83,7 +92,7 @@ func equip(index: int, wanted := "") -> bool:
 	if not item["tanimli"]:
 		return false
 	var slot := slot_for(item) if wanted == "" else wanted
-	if not accepts(slot, item):
+	if not SLOTS.has(slot) or not accepts(slot, item) or not usable(item):
 		return false
 	var old: Dictionary = equipped.get(slot, {})
 	bag.remove_at(index)
@@ -101,34 +110,100 @@ func unequip(slot: String) -> bool:
 	changed.emit()
 	return true
 
-## Bir eşyanın verdiği artışlar: stat -> toplam.
-func stats_of(item: Dictionary) -> Dictionary:
-	var base: Dictionary = items[item["item"]]["temel"]
-	var out := {base["stat"]: float(base["artis"])}
-	var fixed: Dictionary = items[item["item"]].get("sabit", {})
-	for stat: String in fixed:
-		out[stat] = float(out.get(stat, 0.0)) + float(fixed[stat])
+## Eşyanın istediği {"seviye", "guc"}: tabanın ve eklerin en yükseği.
+func needs(item: Dictionary) -> Dictionary:
+	var data: Dictionary = items[item["item"]]
+	var level := int(data.get("gerekli_seviye", 0))
 	for rolled: Array in item["ekler"]:
-		var stat: String = affixes[rolled[0]]["stat"]
-		out[stat] = float(out.get(stat, 0.0)) + float(rolled[1])
+		level = maxi(level, int(int(affixes[rolled[0]].get("seviye", 1)) * AFFIX_LEVEL))
+	for gem: String in item.get("yuvalar", []):
+		if gem != "":
+			level = maxi(level, int(int(items[gem]["seviye"]) * AFFIX_LEVEL))
+	return {"seviye": level, "guc": int(data.get("gerekli_guc", 0))}
+
+func usable(item: Dictionary) -> bool:
+	if wearer == null:
+		return true
+	var need := needs(item)
+	return wearer.level >= need["seviye"] and int(wearer.spent["guc"]) >= need["guc"]
+
+## Bir eşyanın verdiği artışlar: stat -> toplam (taban, huy, sabit, ek, yuvadakiler, rün sözü).
+func stats_of(item: Dictionary) -> Dictionary:
+	var data: Dictionary = items[item["item"]]
+	var out := {}
+	if data.has("temel"):
+		_sum(out, {data["temel"]["stat"]: data["temel"]["artis"]})
+	_sum(out, data.get("ozellik", {}))
+	_sum(out, data.get("sabit", {}))
+	for rolled: Array in item["ekler"]:
+		_sum(out, {affixes[rolled[0]]["stat"]: rolled[1]})
+	for gem: String in item.get("yuvalar", []):
+		if gem != "":
+			_sum(out, Sockets.gift(items[gem], data["yuva"]))
+	_sum(out, Sockets.word_of(item, items, words).get("sabit", {}))
 	return out
 
+static func _sum(out: Dictionary, more: Dictionary) -> void:
+	for stat: String in more:
+		out[stat] = float(out.get(stat, 0.0)) + float(more[stat])
+
+## Şartı tutmayan (puan sıfırlanınca olur) eşya yerinde durur ama güç vermez.
 func totals() -> Dictionary:
 	var out := {}
 	for item: Dictionary in equipped.values():
-		var one := stats_of(item)
-		for stat: String in one:
-			out[stat] = float(out.get(stat, 0.0)) + one[stat]
+		if usable(item):
+			_sum(out, stats_of(item))
 	for id: String in sets:
 		for need: String in sets[id]["bonus"]:
 			if worn_pieces(id) >= int(need):
-				for stat: String in sets[id]["bonus"][need]:
-					out[stat] = float(out.get(stat, 0.0)) + float(sets[id]["bonus"][need][stat])
+				_sum(out, sets[id]["bonus"][need])
 	return out
+
+## Kuşanılanların özel güçleri: tür -> veri. Aynı güç iki kez varsa kuvvetlisi geçer.
+func effects() -> Dictionary:
+	var found: Array = []
+	for item: Dictionary in equipped.values():
+		if usable(item):
+			found.append(items[item["item"]].get("etki", {}))
+			found.append(Sockets.word_of(item, items, words).get("etki", {}))
+	for id: String in sets:
+		for need: String in sets[id].get("etki", {}):
+			if worn_pieces(id) >= int(need):
+				found.append(sets[id]["etki"][need])
+	var out := {}
+	for one: Dictionary in found:
+		if one.is_empty():
+			continue
+		var kept: Dictionary = out.get(one["tur"], {})
+		if kept.is_empty() or _weight(one) > _weight(kept):
+			out[one["tur"]] = one
+	return out
+
+static func _weight(effect: Dictionary) -> float:
+	return float(effect.get("sans", 1.0)) * float(effect.get("oran", effect.get("hasar", effect.get("can", effect.get("kat", effect.get("yavas", 1.0))))))
 
 func worn_pieces(set_id: String) -> int:
 	return equipped.values().filter(func(item: Dictionary) -> bool:
-		return items[item["item"]].get("set", "") == set_id).size()
+		return items[item["item"]].get("set", "") == set_id and usable(item)).size()
+
+## Çantayı toplar: büyükten küçüğe, aynı yuvadakiler yan yana. Sığmazsa eski hâli kalır.
+func sort() -> bool:
+	var before := bag.duplicate(true)
+	var order: Array = bag.map(func(e: Dictionary) -> Dictionary: return e["esya"])
+	order.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return _rank(a) < _rank(b))
+	bag.clear()
+	for item: Dictionary in order:
+		if not _put(item):
+			bag.assign(before)
+			changed.emit()
+			return false
+	changed.emit()
+	return true
+
+func _rank(item: Dictionary) -> String:
+	var size := size_of(item)
+	var slot := (SLOTS + ["yuzuk", "tas", "run"]).find(items[item["item"]]["yuva"])
+	return "%02d%02d%s" % [99 - size.x * size.y, slot, item["item"]]
 
 func add_potion(kind: String) -> bool:
 	if belt.size() >= belt_size:

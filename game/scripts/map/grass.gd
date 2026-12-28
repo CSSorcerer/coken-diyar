@@ -1,13 +1,14 @@
 extends RefCounted
 ## Boyanmış bölgenin otları: karo aralarında öbek öbek biter ve karosuyla birlikte düşer. Bölge başına tek çizim.
 
+const Settings := preload("res://game/scripts/core/settings.gd")
 const TileGrid := preload("res://game/scripts/map/tile_grid.gd")
 
 ## Otlu karoların oranı görünümde yazılıdır; boşluk kenarında ve sütun dibinde daha sık.
 static func plant(painted: Node3D) -> void:
 	var rng: RandomNumberGenerator = painted.rng
 	var grid: RefCounted = painted.room.grid
-	var rate: float = painted.theme["ot"]["oran"]
+	var rate: float = float(painted.theme["ot"]["oran"]) * (0.55 if Settings.quality() == 0 else 1.0)
 	var low := Color(painted.theme["ot"]["renk"][0] as String)
 	var dry := Color(painted.theme["ot"]["renk"][1] as String)
 	for i: int in grid.state.size():

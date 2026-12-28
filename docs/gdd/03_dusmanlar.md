@@ -5,12 +5,33 @@ Veri: `data/enemies/`, `data/bosses/`. Koyu gövde, parlayan yeşil göz; tehlik
 | ENM_001 | Tümsek | öbek halinde yaklaşır, yakından vurur |
 | ENM_002 | Gözcü | mesafe korur, yavaş mermi atar |
 | ENM_003 | Toslayan | hazırlanır (turuncu çizgi), düz hücum eder |
+| ENM_004 | Geri Dönen | teslim edemeden gömülen ulak: mezarda bekler, dibinden çıkar, kanatır; yaralanınca bir kez gömülüp yeniden çıkar |
+| ENM_005 | Yasçı | loncanın cenaze çancısı: uzak durur, çanı arkadaşlarını coşturur ve uyuyanı uyandırır; üçüncü çalışta mezardan birini kaldırır. Çalarken ağır darbe alırsa susar |
+| ENM_006 | Mektup Güveleri | mektup deposunun güveleri: uçar (boşluğa düşmez), zehirler, fenere çekilip onu boğar; ateşe zayıf |
 | BOS_001 | Mezar Bekçisi | kürek darbesi karo kırar · Tümsek çağırır · son evrede arena daralır |
+
+Perde 2-4 canavarları (ENM_010..037) ve bossları (BOS_002..004): 17. Yeşil göz "yolda kalmış" demektir (16).
 
 ## Kurallar
 - Sonsuz dalga YOK. Canavarlar bölgeye tohumla öbek öbek yerleştirilir (3-8 tane); öldürülen geri gelmez, yeni girişte harita ve öbekler yenilenir.
 - Uyanma: oyuncu görüş yarıçapına girince veya öbekten biri vurulunca. Uzaklaşınca yerine döner.
-- **Şampiyon:** daha güçlü, parlak çerçeveli. **Benzersiz:** adlı, 1-2 özel özellik (hızlı, zırhlı, ateşli). İkisi de iyi ganimet verir.
+- **Şampiyon:** daha güçlü, parlak çerçeveli. **Benzersiz:** adlı, 2 özellikli; yanındakiler onun adını taşır ve biraz dayanıklıdır. Şampiyon 1 özellik taşır. İkisi de iyi ganimet verir.
+- **Özellikler:** hızlı, zırhlı, ateşli (ölünce ateş saçar), çağıran, ışınlanan (belireceği yer önceden kararır), coşturan, kan emen, taş derili (fiziksele dirençli), bölünen. Sayılar `denge.json: ozellik`.
 - Can, hasar ve tecrübe bölge seviyesine göre artar.
 - Aynı anda uyanık canavar hedefi 40-60. Hareket: yönelme + itişme; canavar başına fizik gövdesi yok.
 - Çöken bölgede canavar da boşluğa düşer (tam tecrübe verir). Boss düşmez.
+
+## Öbek aklı (`enemies/mind.gd`, sayılar `denge.json: akil`)
+| Kural | Ne olur, oyuncu ne yapar |
+|---|---|
+| Sıra | Tümsek öbeğinden aynı anda en çok 3'ü atılır, ötekiler halka kurup kaçış yolunu tutar; vuran geri çekilir. Alan darbesi halkayı bozar |
+| Kaçış | 3 ve üstü öbekten tek kalan, en yakın öbeğe koşar, onu uyandırıp geri getirir. Kaçarken vurulmalı |
+| Uyanma zinciri | uyanan öbeğin sesi 7.5 m'deki öbeği yaklaşık 1 sn sonra uyandırır; zincir bir halkada biter |
+| Gözcü | sütun arkasından ateş etmez, görüş arar; her atıştan sonra kayar; ikinci atışı koşulan yeredir; öbek yaylım ateşi açar; canı azalınca bir kez siper alıp toparlanır |
+| Toslayan | yönü kilitlidir: sütuna çarparsa 2 sn sersemler (o sırada %50 fazla hasar alır), boşluğa düşer, tuzağa girer, yolundaki arkadaşını savurur |
+| Fener | ışığı sevmeyen Tümsek, uyanınca bazen yakındaki feneri devirir |
+| Tuzak | bir tuzağın çalıştığını gören öbek o karoya basmaz; kendi ayağıyla boşluğa da girmez. Çöken karo yine düşürür |
+
+- Yeni davranış: veride `davranis` alanı, kod `enemies/act1.gd` gibi bölüm dosyasında. Olaylar `swarm.did(ad, yer, veri)` ile duyurulur.
+- Ses adları veridedir: `ses: {"uyan": [SFX, perde]}`. Ölüm biçimi `olum`: `tur`, `parca`, `iz`.
+- Direnç `direnc` (eksi: zaaf), etkiye dayanıklılık `etki_direnc`, vuruşun türü ve etkisi `vurus`.

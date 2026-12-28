@@ -1,0 +1,28 @@
+{
+ "id": "ITM_104",
+ "ad": "Fener Rünü",
+ "yuva": "run",
+ "sira": 5,
+ "seviye": 8,
+ "boyut": [
+  1,
+  1
+ ],
+ "yuvada": {
+  "silah": {
+   "isik_hasar": 3
+  },
+  "zirh": {
+   "direnc_isik": 0.1
+  },
+  "yan_el": {
+   "direnc_isik": 0.12
+  }
+ },
+ "simge": {
+  "tur": "rune",
+  "renk": "c0a888",
+  "malzeme": "carved slate"
+ },
+ "ust": "ITM_105"
+}

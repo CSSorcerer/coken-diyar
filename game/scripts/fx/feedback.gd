@@ -34,7 +34,9 @@ static func _stage(main: Node, ruin: Node3D) -> void:
 
 static func connect_all(main: Node) -> void:
 	var swarm: RefCounted = main.swarm_view.swarm
-	_stage(main, _ruin(main))
+	var ruin := _ruin(main)
+	load("res://game/scripts/skills/view_cast.gd").attach(main) # Yeni yetenekler, canavar davranışı ve tuzak olayları.
+	_stage(main, ruin)
 	swarm.struck.connect(func(at: Vector3, amount: float) -> void:
 		main.numbers.add(at, amount))
 	swarm.removed.connect(func(_at: Vector3, _data: Dictionary, fell: bool) -> void:

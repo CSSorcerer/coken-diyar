@@ -137,6 +137,6 @@ func _target() -> Dictionary:
 	var swarm: RefCounted = main.swarm_view.swarm
 	if not _desktop or main.town.inside or not main.mouse.active or i < 0 or i >= swarm.count() or swarm.boss_index() >= 0:
 		return {}
-	var full: float = float(swarm.defs[swarm.kind[i]]["can"]) * float(swarm.RANKS[swarm.champion[i]]["can"]) * swarm.power
-	return {"oran": clampf(swarm.hp[i] / full, 0.0, 1.0), "ad": swarm.title[i] if swarm.title[i] != "" else tr(swarm.kind[i] + "_NAME"),
+	var full: float = swarm.mind[i]["tam"]
+	return {"oran": clampf(swarm.hp[i] / full, 0.0, 1.0), "ad": swarm.Traits.full_name(swarm, i),
 		"renk": [Kit.CREAM, Color(0.62, 0.76, 1.0), Color(1.0, 0.85, 0.4)][swarm.champion[i]]}

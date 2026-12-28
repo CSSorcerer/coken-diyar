@@ -1,0 +1,21 @@
+{
+ "id": "MDL_114",
+ "ad": "Çağrılar: civciv ve kızıl horoz",
+ "sahip": "CHR_002",
+ "betik": "tools/blender/MDL_114.py",
+ "dosya": "assets/models/MDL_114.glb",
+ "ucgen_butce": 4000,
+ "parcalar": [
+  "civciv",
+  "horoz",
+  "yumurta"
+ ],
+ "klipler": [
+  "idle",
+  "run",
+  "attack",
+  "hit",
+  "die"
+ ],
+ "kemik_en_cok": 24
+}

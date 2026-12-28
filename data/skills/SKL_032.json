@@ -1,0 +1,28 @@
+{
+ "id": "SKL_032",
+ "ad": "Zincir Işık",
+ "agac": "fener",
+ "en_cok": 10,
+ "tur": "aktif",
+ "gerekli_seviye": 12,
+ "satir": 2,
+ "sutun": 1,
+ "on_kosul": "SKL_030",
+ "davranis": "zincir",
+ "mana": 11,
+ "mana_seviye": 0.5,
+ "bekleme": 2.2,
+ "hasar": 19,
+ "hasar_seviye": 5.4,
+ "adet": 3,
+ "adet_seviye": 0.4,
+ "adet_tavan": 7,
+ "menzil": 8,
+ "sicrama_m": 4.5,
+ "azalma": 0.88,
+ "hasar_turu": "isik",
+ "sinerji": {
+  "SKL_030": 0.05,
+  "SKL_019": 0.04
+ }
+}

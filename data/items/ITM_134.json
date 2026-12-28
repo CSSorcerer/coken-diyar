@@ -1,0 +1,25 @@
+{
+ "id": "ITM_134",
+ "ad": "Çan",
+ "yuva": "baslik",
+ "seviye": 15,
+ "temel": {
+  "stat": "savunma",
+  "artis": 7
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "sabit": {
+  "direnc_isik": 0.12
+ },
+ "simge": {
+  "tur": "helm",
+  "renk": "d8b860",
+  "malzeme": "matched set"
+ },
+ "gerekli_seviye": 11,
+ "gerekli_guc": 10,
+ "set": "SET_003"
+}

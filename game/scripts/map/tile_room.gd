@@ -6,10 +6,16 @@ signal fell
 signal rebuilt(seed_value: int) ## Bölge baştan kuruldu: yıkım izleri de silinir.
 
 const Painted := preload("res://game/scripts/map/painted.gd")
+const Solids := preload("res://game/scripts/map/solids.gd")
+
+
+const Models := preload("res://game/scripts/map/models.gd")
+const Theme_ := preload("res://game/scripts/map/theme.gd")
 const TileGrid := preload("res://game/scripts/map/tile_grid.gd")
 const FALL_DEPTH := 7.0
 
 var grid := TileGrid.new()
+var solids := Solids.new() ## Süslere çarpma; süsler dizilince kurulur.
 var tile_size := 2.0
 var interval := 8.0 ## Çökme aralığı; 0: çökmeyen bölge.
 var target: Node3D
@@ -29,7 +35,11 @@ func build(rows: Array, karo_cfg: Dictionary, collapse_every: float, seed_value:
 	_next_collapse = interval
 
 	painted = null
+	solids.build(self, {})
 	if look != "":
+		var theme: Dictionary = Theme_.of(look)
+		if theme["takim"] != Models.TOWN_KIT: # Kasaba kurulurken bölge ayaktadır.
+			Models.hold([theme["takim"], theme.get("yikim", {}).get("takim", "")])
 		painted = Painted.new()
 		add_child(painted)
 		painted.setup(self, look)

@@ -1,68 +1,153 @@
 extends RefCounted
 ## Eşya üretimi ve düşen ganimet (GDD 05). Atılan değerler eşyada saklanır.
 
+const NAMED := ["benzersiz", "set"]
+
 var items := {} ## ITM kimliği -> veri.
 var affixes := {} ## AFX kimliği -> veri.
 var rules := {} ## denge.json: ganimet.
+var level := 12 ## Bölgenin eşya seviyesi; canavarın rütbesi üstüne eklenir.
+var gold_find := 0.0
 var rng := RandomNumberGenerator.new()
+
+## Bölge verisinden eşya seviyesi; yazılmamışsa bölge gücünden.
+static func level_of(map: Dictionary) -> int:
+	return int(map.get("esya_seviyesi", maxi(roundi(float(map.get("guc", 1.0)) * 6.0), 1)))
 
 ## `luck` sıradan dışındaki ağırlıkları artırır.
 func roll_rarity(luck: float) -> String:
 	var weights: Dictionary = rules["agirlik"].duplicate()
-	var total := 0.0
 	for key: String in weights:
 		if key != "siradan":
 			weights[key] *= 1.0 + luck
-		total += weights[key]
+	return _pick(weights)
+
+## Ağırlıklı seçim: anahtar -> ağırlık. Boşsa "".
+func _pick(weights: Dictionary) -> String:
+	var total := 0.0
+	for key: String in weights:
+		total += float(weights[key])
 	var roll := rng.randf() * total
 	for key: String in weights:
-		roll -= weights[key]
+		roll -= float(weights[key])
 		if roll <= 0.0:
 			return key
-	return "siradan"
+	return "" if weights.is_empty() else weights.keys()[-1]
 
 ## Sabit özellikli eşyalar: benzersiz (altın) ya da set (yeşil).
 func fixed_items(rarity: String) -> Array:
 	return items.keys().filter(func(id: String) -> bool:
 		return items[id].has("sabit") and items[id].has("set") == (rarity == "set"))
 
-func make_item(rarity: String) -> Dictionary:
-	if rarity == "benzersiz" or rarity == "set":
-		var named := fixed_items(rarity)
-		return {"item": named[rng.randi_range(0, named.size() - 1)], "nadirlik": rarity, "ekler": [], "tanimli": false}
-	var ids: Array = items.keys().filter(func(id: String) -> bool: return not items[id].has("sabit"))
-	var pool: Array = affixes.keys().filter(func(id: String) -> bool: return not (rules["kapali_ekler"] as Array).has(id))
-	var range_count: Array = rules["ek_sayisi"][rarity]
-	var rolled: Array = []
-	for n in mini(rng.randi_range(int(range_count[0]), int(range_count[1])), pool.size()):
-		var id: String = pool.pop_at(rng.randi_range(0, pool.size() - 1))
-		var a: Dictionary = affixes[id]
-		rolled.append([id, snappedf(rng.randf_range(a["min"], a["max"]), 0.01)])
-	return {"item": ids[rng.randi_range(0, ids.size() - 1)], "nadirlik": rarity, "ekler": rolled, "tanimli": rarity == "siradan"}
+## Taban olabilecekler: adlı değil, taş ya da rün değil.
+func base_items(slot := "") -> Array:
+	return items.keys().filter(func(id: String) -> bool:
+		return items[id].has("temel") and not items[id].has("sabit") and (slot == "" or items[id]["yuva"] == slot))
+
+## Seviyesi yeten eşyalardan; bölgeye yakın olan daha sık. Hiçbiri yetmezse en düşüğü.
+func _by_level(ids: Array, ilvl: int) -> String:
+	var weights := {}
+	var lowest: String = ids[0]
+	for id: String in ids:
+		var q := int(items[id].get("seviye", 1))
+		if q <= ilvl:
+			weights[id] = 1.0 / (1.0 + float(ilvl - q) / float(rules["taban_yayilim"]))
+		if q < int(items[lowest].get("seviye", 1)):
+			lowest = id
+	return _pick(weights) if not weights.is_empty() else lowest
+
+## `ilvl` verilmezse bölgenin seviyesi. `slot`: yalnız o yuvanın eşyası (kumar).
+func make_item(rarity: String, ilvl := 0, slot := "") -> Dictionary:
+	var at := ilvl if ilvl > 0 else level
+	if NAMED.has(rarity):
+		var named := fixed_items(rarity).filter(func(id: String) -> bool: return slot == "" or items[id]["yuva"] == slot)
+		named = named.filter(func(id: String) -> bool: return int(items[id].get("seviye", 1)) <= at + int(rules["adli_pay"]))
+		if named.is_empty():
+			named = fixed_items(rarity) if slot == "" else []
+		if not named.is_empty():
+			return {"item": _by_level(named, at + int(rules["adli_pay"])), "nadirlik": rarity, "ekler": [], "tanimli": false, "seviye": at}
+		rarity = "nadir"
+	var id := _by_level(base_items(slot), at)
+	var item := {"item": id, "nadirlik": rarity, "ekler": roll_affixes(items[id]["yuva"], rarity, at), "tanimli": rarity == "siradan", "seviye": at}
+	if rarity == "nadir":
+		item["ad"] = [rng.randi_range(1, 16), rng.randi_range(1, 16)]
+	var most := mini(int(items[id].get("yuva_sayisi", 0)), 1 + at / int(rules["yuva_seviye"]))
+	if most > 0 and rng.randf() < float(rules["yuva_sans"].get(rarity, 0.0)):
+		var holes: Array = []
+		holes.resize(rng.randi_range(1, most))
+		holes.fill("")
+		item["yuvalar"] = holes
+	return item
+
+## Ek çekme: seviye ve yuva süzer, aynı gruptan iki ek gelmez, ön ve son ek sayısı sınırlıdır.
+func roll_affixes(slot: String, rarity: String, ilvl: int) -> Array:
+	var span: Array = rules["ek_sayisi"][rarity]
+	var side_limit := 1 if rarity == "buyulu" else 2
+	var sides := {"on": 0, "son": 0}
+	var groups := {}
+	var out: Array = []
+	for n in rng.randi_range(int(span[0]), int(span[1])):
+		var pool := {}
+		for id: String in affixes:
+			var a: Dictionary = affixes[id]
+			if int(a["seviye"]) > ilvl or groups.has(a["grup"]) or sides[a["tur"]] >= side_limit or not (a["yuvalar"] as Array).has(slot) or (rules["kapali_ekler"] as Array).has(id):
+				continue
+			pool[id] = float(a["siklik"])
+		if pool.is_empty():
+			break
+		var picked := _pick(pool)
+		var a: Dictionary = affixes[picked]
+		groups[a["grup"]] = true
+		sides[a["tur"]] += 1
+		out.append([picked, roll_value(a)])
+	return out
+
+func roll_value(a: Dictionary) -> float:
+	var step := 1.0 if absf(float(a["max"])) >= 1.0 else (0.1 if a["stat"] == "can_dolum" else 0.01)
+	return snappedf(rng.randf_range(a["min"], a["max"]), step)
+
+## Taş ya da rün: seviyesi yetenlerden; üst kademe seyrek.
+func make_gem(kind: String, ilvl := 0) -> Dictionary:
+	var at := ilvl if ilvl > 0 else level
+	var ids: Array = items.keys().filter(func(id: String) -> bool: return items[id]["yuva"] == kind)
+	var weights := {}
+	for id: String in ids:
+		if int(items[id]["seviye"]) <= at:
+			weights[id] = 1.0 / float(items[id].get("sira", int(items[id].get("kademe", 1)) * 2))
+	return {"item": _pick(weights) if not weights.is_empty() else ids[0], "nadirlik": kind, "ekler": [], "tanimli": true}
+
+func _entry(item: Dictionary) -> Dictionary:
+	return {"tur": "esya", "esya": item}
 
 ## Ölen canavardan düşenler: {"tur": "altin"|"tomar"|"esya", ...}
 func drops(monster: Dictionary, luck: float) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var champion: bool = monster.get("sampiyon", false)
+	var unique: bool = monster.get("benzersiz", false)
+	var boss := monster.has("evre_esikleri")
+	var at := level + int(rules["rutbe_seviye"][3 if boss else (2 if unique else int(champion))])
 	if champion or rng.randf() < float(rules["altin_sans"]):
 		var amount := rng.randi_range(int(rules["altin"][0]), int(rules["altin"][1]))
-		out.append({"tur": "altin", "miktar": amount * int(monster["tecrube"])})
+		out.append({"tur": "altin", "miktar": maxi(int(amount * float(monster["tecrube"]) * (1.0 + gold_find)), 1)})
 	if rng.randf() < float(rules.get("iksir_sans", 0.0)):
 		out.append({"tur": "iksir", "cins": "can" if rng.randf() < 0.6 else "mana"})
 	if rng.randf() < float(rules.get("donus_sans", 0.0)):
 		out.append({"tur": "donus"})
 	if rng.randf() < float(rules["tomar_sans"]):
 		out.append({"tur": "tomar"})
-	var count := int(rules["benzersiz_adet" if monster.get("benzersiz", false) else "sampiyon_adet"]) if champion else int(rng.randf() < float(rules["dusman_sans"]))
+	for kind: String in ["tas", "run"]:
+		if rng.randf() < float(rules[kind + "_sans"]) * (float(rules["rutbe_tas"]) if champion else 1.0):
+			out.append(_entry(make_gem(kind, at)))
+	var count := int(rules["benzersiz_adet" if unique else "sampiyon_adet"]) if champion else int(rng.randf() < float(rules["dusman_sans"]))
 	for n in count:
 		var rarity := roll_rarity(luck)
 		# Şampiyonun ilk eşyası en az büyülü.
 		if champion and n == 0 and rarity == "siradan":
 			rarity = "buyulu"
-		if n == 0 and monster.get("benzersiz", false):
+		if n == 0 and unique:
 			rarity = "benzersiz" if rng.randf() < float(rules.get("benzersiz_sans", 0.0)) else "nadir"
 		# Boss her zaman adlı bir eşya bırakır.
-		if n == 0 and monster.has("evre_esikleri"):
+		if n == 0 and boss:
 			rarity = "benzersiz"
-		out.append({"tur": "esya", "esya": make_item(rarity)})
+		out.append(_entry(make_item(rarity, at)))
 	return out

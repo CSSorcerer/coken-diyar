@@ -15,8 +15,10 @@ Ekranlar: Ana menü · Kahraman seçimi/oluşturma · HUD · Envanter + kuşanma
 | Ayarlar | açılmış mektup, ses = ayak izi | ayar da bir haberdir |
 | Çanta | deri çanta, Kurye'nin üstünde yuvalar, altta eşyanın kâğıt etiketi | taşıdığını giyer |
 | Karakter | iki yapraklı lonca kimliği | damgasız kurye çalışamaz; nitelik puanı = mum mühür |
-| Yetenek | köyden çıkan üç yol; aktif = demir pul, pasif = posta pulu | öğrenilen durağa kırmızı ayak izi gider |
+| Yetenek | köyden çıkan üç yol, 5 basamak (yer veride: `satir`, `sutun`); aktif = demir pul, pasif = posta pulu | öğrenilen durağa kırmızı ayak izi gider |
 | Görev | iple bağlı teslim fişleri, damga = durum, çentik = sayım | iş, teslim edilince biter |
+| Kahramanlar | lonca defteri: solda fişler, sağda açılan kayıt | her kahraman kayıtlı bir kuryedir |
+| Tezgâh / Kapalı çıkın | Hüsnü'nün tahta tezgâhı, üç kâğıt / bağlı koliler, içindeki yalnız gölge | takılan taş çıkmaz, çıkının içini kimse bilmez |
 | Satıcı / Sandık | satıcının defteri / demir kuşaklı sandığın içi | alışveriş yazılır, emanet saklanır |
 | Geçit / Harita | rota haritası / mürekkepli katlı harita (Tab: küçük, büyük, kapalı) | gezilmeyen yer çizilmemiştir |
 | Ölüm | geri dönen koli, geç basılan damga | teslimat yarım kaldı |

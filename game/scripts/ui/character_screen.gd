@@ -57,7 +57,7 @@ func _build() -> void:
 	var stage := Kit.stage(_panel)
 	Kit.layer(stage, _paint)
 	Kit.closer(stage, toggle, Vector2(1086, 6))
-	var name_label := Kit.label(stage, tr("CHR_001_NAME"), Vector2(200, 354), 36, "MurekkepBaslik", Color.TRANSPARENT, 324.0)
+	var name_label := Kit.label(stage, (hero.title if hero.title != "" else tr(String(hero.base["id"]) + "_NAME")), Vector2(200, 354), 36, "MurekkepBaslik", Color.TRANSPARENT, 324.0)
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var level := Kit.label(stage, "%s %d   ·   %d / %d" % [tr("UI_LEVEL"), hero.level, int(hero.xp), int(hero.required())], Vector2(200, 474), 19, "Murekkep", Color.TRANSPARENT, 324.0)
 	level.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

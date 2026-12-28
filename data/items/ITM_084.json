@@ -1,0 +1,28 @@
+{
+ "id": "ITM_084",
+ "ad": "Kor Yüreği",
+ "yuva": "tas",
+ "cins": "ember",
+ "kademe": 3,
+ "seviye": 23,
+ "boyut": [
+  1,
+  1
+ ],
+ "yuvada": {
+  "silah": {
+   "ates_hasar": 10
+  },
+  "zirh": {
+   "can": 0.11
+  },
+  "yan_el": {
+   "direnc_ates": 0.22
+  }
+ },
+ "simge": {
+  "tur": "gem",
+  "renk": "e85a2a",
+  "malzeme": "fire opal"
+ }
+}

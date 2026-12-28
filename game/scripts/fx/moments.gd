@@ -6,7 +6,7 @@ const RED := Color(1.0, 0.25, 0.18) ## Kırmızı yalnız kahramanın (GDD 08).
 const BLUE := Color(0.35, 0.62, 1.0)
 const GOLD := Color(1.0, 0.74, 0.38)
 
-static var fell := false ## Son oyun ölümle bitti: bu açılış uyanıştır.
+var fell := false ## Son ölümden beri uyanılmadı.
 
 signal pulsed(amount: float) ## Düşük canın nabzı (0-1): arayüz de kullanabilir.
 
@@ -116,7 +116,6 @@ func _low(delta: float) -> void:
 # --- Ölüm ve uyanış ---
 
 func _died() -> void:
-	fell = true
 	s.lamp_out = 1.0 # Fener ağır ağır kısılır.
 	s.process_mode = Node.PROCESS_MODE_ALWAYS # Oyun dursa da son mektuplar yere insin.
 	var out: Sprites = s.sprites
@@ -128,6 +127,12 @@ func _died() -> void:
 		out.fly(Sprites.GHOST, Sprites.FACE, _hero(0.3), Vector3(0, 1.2, 0), 9.0, 0.6, 1.5, Color(GOLD, 0.9), 1.0, 0.0, 0.5, 0.15, 0.0))
 	s.shaken.emit(0.3)
 	s.say("olum")
+
+## Kasabada uyanıldı (core/fall.gd): sahne silinmediği için ölümün karanlığı burada geri alınır.
+func awake() -> void:
+	fell = true
+	s.lamp_out = 0.0
+	s.process_mode = Node.PROCESS_MODE_INHERIT
 
 ## Kasabada gözünü açar: ışık toplanır, doğrulur, üstünden toz dökülür.
 func _wake() -> void:
@@ -151,11 +156,13 @@ func _wake() -> void:
 func enter() -> void:
 	_portal.clear()
 	var town: Node3D = s.main.town
+	if fell:
+		fell = false
+		_first = false
+		_wake()
+		return
 	if _first:
 		_first = false
-		if fell:
-			fell = false
-			_wake()
 		return
 	if _near == "cikis":
 		_stairs()

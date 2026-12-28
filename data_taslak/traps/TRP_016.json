@@ -1,0 +1,21 @@
+{
+ "id": "TRP_016",
+ "ad": "Buhar Izgarası",
+ "model": "MDL_093",
+ "parca": [
+  "izgara",
+  "buhar"
+ ],
+ "davranis": "dongu",
+ "aralik": 4.5,
+ "uyari": 0.9,
+ "aktif": 1.8,
+ "hasar": 10,
+ "yaricap": 0.95,
+ "etki": {
+  "yanik": [
+   2.5,
+   2.0
+  ]
+ }
+}

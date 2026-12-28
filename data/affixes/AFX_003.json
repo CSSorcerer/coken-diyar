@@ -1,7 +1,21 @@
 {
  "id": "AFX_003",
- "ad": "Sağlam",
+ "ad": "Öküzün",
  "stat": "can",
  "min": 0.1,
- "max": 0.25
+ "max": 0.25,
+ "tur": "son",
+ "grup": "can",
+ "seviye": 1,
+ "yuvalar": [
+  "zirh",
+  "baslik",
+  "yan_el",
+  "eldiven",
+  "kemer",
+  "ayakkabi",
+  "yuzuk",
+  "muska"
+ ],
+ "siklik": 10
 }

@@ -13,6 +13,7 @@ const GOOD_ICONS := {"can": "iksir_can", "mana": "iksir_mana", "tomar": "tomar",
 var inventory: RefCounted
 var stash: RefCounted
 var prices := {}
+var bench: Control ## Tezgâh ekranı (bench_screen.gd).
 var stock: Array[Dictionary] = []
 var mode := "" ## "satici" / "sandik"
 var _panel: Control
@@ -88,6 +89,10 @@ func _build_shop(stage: Control) -> void:
 	for k in 3:
 		Kit.label(stage, held[k], Vector2(708 + k * 196, 442), 22, "Murekkep")
 		Kit.label(stage, tr(["UI_BELT", "UI_SCROLL_ID", "UI_SCROLL_TP"][k]), Vector2(708 + k * 196, 468), 18, "Murekkep", Color(Kit.INK, 0.7), 138.0)
+	if bench:
+		Kit.button(stage, "%s · %s" % [tr("UI_BENCH"), tr("UI_GAMBLE")], Rect2(652, 572, 420, 80), func() -> void:
+			close()
+			bench.open(), "", 24)
 
 ## Defter satırı: simge, ad, noktalar, fiyat.
 func _line(stage: Control, rect: Rect2, icon: String, title: String, note: String, price: int, tint: Color, action: Callable) -> Button:

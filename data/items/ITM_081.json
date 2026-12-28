@@ -1,0 +1,25 @@
+{
+ "id": "ITM_081",
+ "ad": "Derin Pınar Yüzüğü",
+ "yuva": "yuzuk",
+ "kalite": "seckin",
+ "seviye": 26,
+ "temel": {
+  "stat": "mana",
+  "artis": 0.3
+ },
+ "boyut": [
+  1,
+  1
+ ],
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "ring",
+  "renk": "60c0d0",
+  "malzeme": "blue silver"
+ },
+ "ozellik": {
+  "can_dolum": 0.8
+ },
+ "gerekli_seviye": 20
+}

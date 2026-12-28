@@ -1,13 +1,15 @@
 extends Control
-## Kürelerin arasındaki kurye kemeri: atılma, iki yetenek, dört iksir ilmeği; üstünde tecrübe yolu.
+## Kürelerin arasındaki kurye kemeri: atılma, dört yetenek, dört iksir ilmeği; üstünde tecrübe yolu.
 ## Yolda küçük Kurye yürür: yolun sonundaki fener yeni seviyedir. Dokunmatikte yalnız yol kalır (düğmeler büyük çizilir).
 
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const InputSetup := preload("res://game/scripts/core/input_setup.gd")
 const Pad := preload("res://game/scripts/ui/pad.gd")
-const PAD_NAMES := {"character": "◀", "inventory": "▶", "skills": "▲", "journal": "▼", "map": "Back", "portal": "R3", "menu": "Start", "dash": "A", "interact": "A", "quest": "X", "potion_hp": "LB", "potion_mp": "RB", "skill_1": "B", "skill_2": "Y"}
-const SLOT := 54.0
-const LOOP := 46.0
+const PAD_NAMES := {"character": "◀", "inventory": "▶", "skills": "▲", "journal": "▼", "map": "Back", "portal": "R3", "menu": "Start", "dash": "A", "interact": "A", "quest": "X", "potion_hp": "LB", "potion_mp": "RB", "skill_1": "B", "skill_2": "Y", "skill_3": "L3", "skill_4": "LT"}
+const SLOT := 52.0
+const PITCH := 55.0
+const HALF := 330.0 ## Kemerin yarı boyu.
+const LOOP := 48.0
 const FRAMES := 8
 
 var main: Node
@@ -20,7 +22,7 @@ func _touch() -> bool:
 	return main == null or main.touch.visible
 
 func _road() -> Rect2:
-	return Rect2(size.x * 0.5 - 68, size.y - 34, 136, 18) if _touch() else Rect2(size.x * 0.5 - 226, size.y - 104, 452, 20)
+	return Rect2(size.x * 0.5 - 68, size.y - 34, 136, 18) if _touch() else Rect2(size.x * 0.5 - 292, size.y - 104, 584, 20)
 
 func _process(delta: float) -> void:
 	if hero == null:
@@ -41,18 +43,21 @@ func _process(delta: float) -> void:
 
 func _slots() -> Array:
 	var y := size.y - 74.0
-	var x := size.x * 0.5
-	return [["dash", Vector2(x - 226, y)], ["skill_1", Vector2(x - 162, y)], ["skill_2", Vector2(x - 98, y)]]
+	var x := size.x * 0.5 - HALF + 14.0
+	var out := [["dash", Vector2(x, y)]]
+	for n in 4:
+		out.append(["skill_%d" % (n + 1), Vector2(x + PITCH * (n + 1), y)])
+	return out
 
 func _loop(k: int) -> Rect2:
-	return Rect2(size.x * 0.5 + 40 + k * (LOOP + 2), size.y - 70, LOOP, LOOP)
+	return Rect2(size.x * 0.5 + 58 + k * 64.0, size.y - 71, LOOP, LOOP)
 
 func _draw() -> void:
 	if main == null or hero == null:
 		return
 	var touch := _touch()
 	if not touch:
-		Kit.nine(self, "kemer", Rect2(size.x * 0.5 - 262, size.y - 88, 524, 82))
+		Kit.nine(self, "kemer", Rect2(size.x * 0.5 - HALF, size.y - 88, HALF * 2.0, 82))
 		for row: Array in _slots():
 			Kit.nine(self, "yuva", Rect2(row[1], Vector2(SLOT, SLOT)))
 	var road := _road()
@@ -94,8 +99,8 @@ func _draw_slots() -> void:
 			var id: String = book.slots[int(String(row[0]).right(1)) - 1]
 			if id == "":
 				continue
-			wait = clampf(book.cooldowns.get(id, 0.0) / float(book.skills[id]["bekleme"]), 0.0, 1.0)
-			Kit.draw(self, Kit.skill_icon(id), box, Color.WHITE if book.vitals.mana >= float(book.skills[id]["mana"]) else Color(0.35, 0.4, 0.75))
+			wait = clampf(book.cooldowns.get(id, 0.0) / book.wait_of(id), 0.0, 1.0)
+			Kit.draw(self, Kit.skill_icon(id), box, Color.WHITE if book.vitals.mana >= book.mana_of(id) else Color(0.35, 0.4, 0.75))
 		waits.append(Rect2(box.position, Vector2(box.size.x, box.size.y * wait)))
 	var belt: Array = main.inventory.belt
 	for k in int(main.inventory.belt_size):

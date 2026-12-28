@@ -1,0 +1,17 @@
+{
+ "id": "AFX_028",
+ "ad": "Bilgili",
+ "tur": "on",
+ "grup": "yetenek",
+ "stat": "yetenek_hasar",
+ "min": 0.06,
+ "max": 0.12,
+ "seviye": 4,
+ "yuvalar": [
+  "silah",
+  "yan_el",
+  "baslik",
+  "muska"
+ ],
+ "siklik": 7
+}

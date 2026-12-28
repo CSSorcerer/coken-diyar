@@ -1,0 +1,26 @@
+{
+ "id": "ITM_048",
+ "ad": "Sahipsiz Mektup Fişekliği",
+ "yuva": "kemer",
+ "kalite": "seckin",
+ "seviye": 24,
+ "temel": {
+  "stat": "mana",
+  "artis": 0.25
+ },
+ "boyut": [
+  2,
+  1
+ ],
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "strap",
+  "renk": "3a2c28",
+  "malzeme": "black leather"
+ },
+ "ozellik": {
+  "savunma": 2,
+  "yetenek_bekleme": -0.05
+ },
+ "gerekli_seviye": 18
+}

@@ -41,7 +41,7 @@ func _radius() -> float:
 	return 52.0 if main and main.touch.visible else 60.0
 
 func _center(side: int) -> Vector2:
-	var away := 130.0 if main and main.touch.visible else 300.0
+	var away := 130.0 if main and main.touch.visible else 392.0
 	return Vector2(size.x * 0.5 + away * side, size.y - _radius() - 22.0)
 
 func _process(delta: float) -> void:
@@ -77,7 +77,7 @@ func _draw_front() -> void:
 		var r := _radius()
 		Kit.draw(_front, "kure_el" if k == 0 else "kure_kok", Rect2(_center(k * 2 - 1) - Vector2(HOLD * 0.5, HOLD_UP) * r, Vector2(HOLD, HOLD) * r))
 	if boss >= 0:
-		var full: float = float(swarm.defs[swarm.kind[boss]]["can"]) * swarm.power
+		var full: float = swarm.mind[boss]["tam"]
 		_boss_shown = lerpf(_boss_shown, clampf(swarm.hp[boss] / full, 0.0, 1.0), 0.12)
 		Kit.draw(_front, "cubuk_dolgu", Rect2(bar.position + Vector2(39, 12), Vector2((bar.size.x - 78) * _boss_shown, 16)))
 		Kit.draw(_front, "kurukafa", Rect2(bar.position + Vector2(6, -2), Vector2(42, 42)))

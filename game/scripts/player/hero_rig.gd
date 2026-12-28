@@ -3,10 +3,11 @@ extends Node3D
 ## Fener ve asa kemiklerinin yeri olaylara verilir: ışık ve mermi oradan doğar (fx/).
 
 const Models := preload("res://game/scripts/map/models.gd")
+const Save := preload("res://game/scripts/core/save.gd")
 const LOOPS := ["idle", "run", "attack", "run_attack"]
 const BLEND := 0.12
 
-@export var model_id := "MDL_025"
+@export var model_id := "" ## Boşsa seçili kahramanın modeli.
 
 var anim: AnimationPlayer
 var _bones: Skeleton3D
@@ -18,6 +19,8 @@ var _swoosh := 0.0 ## Atılmada gövde öne yatar.
 var _empty := 0.0 ## Koli fırlatıldı: sırtına yenisi binene kadar yok.
 
 func _ready() -> void:
+	if model_id == "":
+		model_id = Db.get_data(Save.active_class())["model"]
 	var model := Models.instance(model_id)
 	add_child(model)
 	anim = model.find_children("*", "AnimationPlayer", true, false)[0]
@@ -63,8 +66,9 @@ func die() -> void:
 	_once("die")
 	_hold = INF
 
-## Ölümden sonra: yerden doğrulur.
+## Kasabada uyanınca yerden doğrulur (core/fall.gd).
 func rise() -> void:
+	process_mode = Node.PROCESS_MODE_INHERIT
 	_hold = 1.5
 	anim.stop(true)
 	anim.play("die", 0.0, -0.75, true)

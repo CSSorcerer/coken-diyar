@@ -1,0 +1,12 @@
+{
+ "id": "QST_008",
+ "ad": "Artık çalma",
+ "veren": "NPC_001",
+ "hedef": "ENM_003",
+ "sayi": 8,
+ "bolge": "MAP_001",
+ "odul": {
+  "altin": 200,
+  "tas": 2
+ }
+}

@@ -1,0 +1,170 @@
+extends Node3D
+## Görevlerin sahada aranan nesneleri (GDD 06): sahipsiz mektup, mezarcının lambası, adı silinmiş mezarlar.
+## Yaklaşınca ışığı kabarır, dokununca parlar, hikâyesini söyler; izi bölgede kalır. Kimi nesnenin başında bekleyen vardır.
+
+const Models := preload("res://game/scripts/map/models.gd")
+const Glow := preload("res://game/scripts/fx/glow.gd")
+const REACH := 1.35
+const NOTICE := 6.0 ## Bu kadar yakında ışığı kabarmaya başlar.
+const APART := 9.0
+
+var main: Node3D
+var things: Array[Dictionary] = [] ## {"id", "at", "node", "glow"}
+var caption := Label.new()
+var _told := 0.0
+var _time := 0.0
+var _place := ""
+
+func setup(main_node: Node3D) -> void:
+	main = main_node
+	process_mode = Node.PROCESS_MODE_ALWAYS # Duraklayınca söz ekranların üstünde kalmasın.
+	caption.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	caption.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	caption.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	caption.offset_bottom = -190.0
+	caption.custom_minimum_size = Vector2(760, 0)
+	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	caption.add_theme_font_size_override("font_size", 21)
+	caption.add_theme_color_override("font_color", Color(1.0, 0.9, 0.72))
+	caption.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	caption.add_theme_constant_override("outline_size", 8)
+	main.get_node("Ui").add_child(caption)
+
+## Ekranın altında, okunacak kadar duran hikâye satırı.
+func tell(text: String) -> void:
+	caption.text = text
+	_told = 2.5 + text.length() * 0.055
+
+func _process(delta: float) -> void:
+	caption.visible = not get_tree().paused
+	if get_tree().paused:
+		return
+	_told -= delta
+	caption.modulate.a = clampf(_told, 0.0, 1.0)
+	if main == null:
+		return
+	visible = not main.town.inside
+	if not visible:
+		return
+	var place := "%s%d" % [main.map_id, main.map_seed]
+	main.quests.place = main.map_id
+	if place != _place:
+		_place = place
+		clear()
+	_sync()
+	_time += delta
+	for n in range(things.size() - 1, -1, -1):
+		var thing := things[n]
+		var gap: float = thing["at"].distance_to(main.player.position)
+		var near := 1.0 - clampf((gap - REACH) / NOTICE, 0.0, 1.0)
+		thing["glow"].scale = Vector3.ONE * (0.75 + 0.5 * near + 0.08 * sin(_time * (3.0 + 5.0 * near)))
+		thing["label"].position.y = 1.7 + 0.1 * sin(_time * 2.2)
+		if gap <= REACH:
+			things.remove_at(n)
+			_find(thing)
+
+func clear() -> void:
+	for child in get_children():
+		child.queue_free()
+	things.clear()
+
+## Aktif görevlerin eksik nesnelerini yerleştirir; biten görevinkini kaldırır.
+func _sync() -> void:
+	var wanted: Dictionary = main.quests.wanted(main.map_id)
+	for id: String in wanted:
+		var here := things.filter(func(t: Dictionary) -> bool: return t["id"] == id).size()
+		for n in int(wanted[id]) - here:
+			var at := _spot(main.quests.defs[id]["nesne"]["yer"])
+			if at == Vector3.INF:
+				return
+			_place_thing(id, at)
+
+func _place_thing(id: String, at: Vector3) -> void:
+	var data: Dictionary = main.quests.defs[id]["nesne"]
+	var node := Node3D.new()
+	node.position = at
+	add_child(node)
+	var glow := Glow.disc(Color(Color(data["renk"] as String), 0.6), 2.4)
+	node.add_child(glow)
+	if data.has("parca"):
+		var piece := Models.build(data["parca"][0], [data["parca"][1]])
+		piece.scale = Vector3.ONE * float(data["olcek"])
+		node.add_child(piece)
+	var label := Label3D.new()
+	label.text = "!"
+	label.modulate = Color("ffd36b")
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.no_depth_test = true
+	label.font_size = 72
+	label.outline_size = 18
+	label.pixel_size = 0.008
+	node.add_child(label)
+	main.room.protect(at)
+	things.append({"id": id, "at": at, "node": node, "glow": glow, "label": label})
+
+## `mezar`: ayakta duran bir mezar taşının önü. `issiz`: girişten uzak, yoldan sapa bir yer.
+func _spot(kind: String) -> Vector3:
+	var room: Node3D = main.room
+	var rng := RandomNumberGenerator.new()
+	rng.seed = main.map_seed + things.size() * 31 + 7
+	var pool: Array[Vector3] = []
+	if kind == "mezar" and room.painted:
+		for cell: Vector2i in room.painted.props:
+			for prop: Dictionary in room.painted.props[cell]:
+				if String(prop["tur"]).begins_with("mezar"):
+					pool.append(prop["at"] + (prop["durus"] as Basis).z.normalized() * 0.95)
+	else:
+		for i: int in room.grid.state.size():
+			if room.tile_center(i).distance_to(main.start_at) > 22.0:
+				pool.append(room.tile_center(i))
+	pool = pool.filter(func(at: Vector3) -> bool: return _allowed(at))
+	return pool[rng.randi_range(0, pool.size() - 1)] if not pool.is_empty() else Vector3.INF
+
+func _allowed(at: Vector3) -> bool:
+	var room: Node3D = main.room
+	if absf(at.x) >= room.grid.width * room.tile_size * 0.5 or absf(at.z) >= room.grid.height * room.tile_size * 0.5:
+		return false
+	if not room.is_solid(at) or not room.solids.hit(at, 0.05).is_empty() or at.distance_to(main.start_at) < APART or at.distance_to(main.exit_at) < 4.0:
+		return false
+	# Bulunanların izi de yer tutar: aynı mezara iki kez gidilmez.
+	return get_children().all(func(n: Node3D) -> bool: return n.position.distance_to(at) > APART or n.is_queued_for_deletion())
+
+func _find(thing: Dictionary) -> void:
+	var id: String = thing["id"]
+	var data: Dictionary = main.quests.defs[id]["nesne"]
+	main.quests.on_found(id)
+	for child: Node in thing["node"].get_children():
+		child.queue_free()
+	thing["node"].add_child(Glow.disc(Color(Color(data["renk"] as String), 0.4 if data.has("sonra") else 0.14), 2.0))
+	if data.has("sonra"):
+		thing["node"].add_child(Models.build(data["sonra"][0], [data["sonra"][1]]))
+	Audio.play("SFX_007", 0.7)
+	main.camera.shake(0.05)
+	var props: Object = main.arsenal_view.arsenal.props
+	if props and props.w.alive:
+		props.w.puffs.embers(thing["at"] + Vector3(0, 0.4, 0), 10, 1.8)
+		props.w.puffs.dust(thing["at"], 3, 0.8, Vector3.ZERO, 0.35)
+	var step: int = main.quests.progress(id)
+	var key := "%s_FOUND_%d" % [id, step]
+	tell(tr(key) if tr(key) != key else tr(id + "_FOUND"))
+	_wake_guards(data.get("bekci", {}), thing["at"])
+	get_tree().call_group("kayit", "save_game")
+
+## Işığa toplanmış olanlar: nesne kalkınca çevreden doğrulurlar, hepsi uyanıktır.
+func _wake_guards(guards: Dictionary, at: Vector3) -> void:
+	var total := 0
+	for enemy: String in guards:
+		total += int(guards[enemy])
+	var n := 0
+	for enemy: String in guards:
+		for k in int(guards[enemy]):
+			var spot := at + Vector3(4.5, 0, 0).rotated(Vector3.UP, TAU * n / total)
+			n += 1
+			if not main.room.is_walkable(spot) or main.room.is_blocked(spot):
+				spot = main.room.nearest_safe(spot)
+			main.swarm_view.swarm.spawn(enemy, spot, 0.0, -1, 1 if n == 1 else 0)
+	if total > 0:
+		main.camera.shake(0.3)
+		Audio.play("SFX_011", 1.3)

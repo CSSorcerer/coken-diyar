@@ -1,0 +1,22 @@
+{
+ "id": "ITM_045",
+ "ad": "Takviyeli Eldiven",
+ "yuva": "eldiven",
+ "kalite": "ustun",
+ "seviye": 12,
+ "temel": {
+  "stat": "savunma",
+  "artis": 3
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "gloves",
+  "renk": "7a5a3a",
+  "malzeme": "studded hide"
+ },
+ "gerekli_seviye": 9
+}

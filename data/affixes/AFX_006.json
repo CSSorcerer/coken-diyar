@@ -1,7 +1,16 @@
 {
  "id": "AFX_006",
- "ad": "Geniş",
+ "ad": "Uzağın",
  "stat": "alan",
  "min": 0.08,
- "max": 0.2
+ "max": 0.2,
+ "tur": "son",
+ "grup": "alan",
+ "seviye": 1,
+ "yuvalar": [
+  "silah",
+  "muska",
+  "baslik"
+ ],
+ "siklik": 10
 }

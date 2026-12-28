@@ -13,5 +13,11 @@
  "sabit": {
   "bekleme": -0.08,
   "savunma": 2
+ },
+ "seviye": 4,
+ "simge": {
+  "tur": "boots",
+  "renk": "903a30",
+  "malzeme": "red leather"
  }
 }

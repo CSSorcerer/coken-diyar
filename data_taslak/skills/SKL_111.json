@@ -1,0 +1,28 @@
+{
+ "id": "SKL_111",
+ "ad": "Bütün Yumurta",
+ "sinif": "CHR_002",
+ "agac": "kulucka",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "mermi",
+ "mana": 12,
+ "bekleme": 2.5,
+ "hasar": 26,
+ "hasar_seviye": 10,
+ "menzil": 8,
+ "adet": 1,
+ "patla_yaricap": 1.8,
+ "cikar": {
+  "birim": "civciv",
+  "sans": 0.25
+ },
+ "sinerji": {
+  "SKL_110": 0.05
+ },
+ "gerekli_seviye": 6,
+ "satir": 1,
+ "sutun": 0,
+ "hasar_turu": "fiziksel",
+ "hiz": 11
+}

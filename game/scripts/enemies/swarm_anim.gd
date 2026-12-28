@@ -4,7 +4,7 @@ extends RefCounted
 const PoseBank := preload("res://game/scripts/enemies/pose_bank.gd")
 const BLEND := 0.12 ## Klipler arası geçiş (sn).
 const SHOT_LEAD := 0.5 ## Gözcü'nün patlatma anı, klibin başından (sn).
-const LOOPS := ["idle", "run", "ready", "charge"]
+const LOOPS := ["idle", "run", "ready", "charge", "yer", "pervane"]
 
 ## `d`: canavarın görünüm hafızası; ilk çağrıda dolar.
 static func advance(d: Dictionary, s: RefCounted, i: int, delta: float, player_pos: Vector3) -> void:
@@ -24,6 +24,8 @@ static func advance(d: Dictionary, s: RefCounted, i: int, delta: float, player_p
 	if delta > 0.0:
 		d["speed"] = lerpf(d["speed"], step.length() / delta, minf(delta * 12.0, 1.0))
 	d["face"] = lerp_angle(d["face"], _facing(d, s, i, to, step), minf(delta * 10.0, 1.0))
+	if s.fx[i].has("donma"): # Donan, olduğu karede kalır.
+		return
 	d["t"] += delta * (_pace(d, s, i) if d["clip"] == "run" else 1.0)
 	var wanted := _wanted(d, s, i, to, clips)
 	d["timer"] = s.timer[i]
@@ -50,6 +52,10 @@ static func _wanted(d: Dictionary, s: RefCounted, i: int, to: Vector3, clips: Di
 	var busy: bool = not LOOPS.has(d["clip"]) and d["t"] < clips[d["clip"]]["length"]
 	if s.falling[i] > 0.0:
 		return "run"
+	if s.mind[i].has("klip"): # Davranışın kendi klibi (act1.gd).
+		return s.mind[i]["klip"]
+	if s.fx[i].has("sersem") or s.fx[i].has("donma"):
+		return "hit" if s.fx[i].has("donma") else "idle"
 	if data.has("evre_esikleri"):
 		if not s.slams.is_empty() and float(s.slams[0]["left"]) > 0.4 and d["clip"] != "slam":
 			return "slam"
@@ -91,5 +97,5 @@ static func wound(d: Dictionary) -> float:
 	var deep: float = d.get("yara", 0.0)
 	if deep <= 0.0:
 		return 0.0
-	var side := int(fposmod(d["yara_yon"], TAU) / TAU * 16.0) % 16
+	var side := int(fposmod(d.get("yara_yon", 0.0), TAU) / TAU * 16.0) % 16
 	return ceilf(deep * 7.0) * 256.0 + side * 16.0 + roundf(clampf(d.get("sicak", 0.0), 0.0, 1.0) * 15.0)

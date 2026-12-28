@@ -1,0 +1,25 @@
+{
+ "id": "ITM_059",
+ "ad": "Borç Defteri",
+ "yuva": "yan_el",
+ "kalite": "ustun",
+ "seviye": 14,
+ "temel": {
+  "stat": "yetenek_hasar",
+  "artis": 0.18
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "yuva_sayisi": 2,
+ "simge": {
+  "tur": "ledger",
+  "renk": "4a3a5a",
+  "malzeme": "vellum"
+ },
+ "ozellik": {
+  "mana": 0.1
+ },
+ "gerekli_seviye": 10
+}

@@ -1,0 +1,25 @@
+{
+ "id": "ITM_139",
+ "ad": "Kış Turu Heybesi",
+ "yuva": "kemer",
+ "seviye": 26,
+ "temel": {
+  "stat": "mana",
+  "artis": 0.28
+ },
+ "boyut": [
+  2,
+  1
+ ],
+ "sabit": {
+  "can": 0.1,
+  "savunma": 3
+ },
+ "simge": {
+  "tur": "strap",
+  "renk": "a8d0e8",
+  "malzeme": "matched set"
+ },
+ "gerekli_seviye": 20,
+ "set": "SET_004"
+}

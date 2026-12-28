@@ -14,5 +14,11 @@
   "bekleme": 0.1,
   "alan": 0.15,
   "can": 0.1
+ },
+ "seviye": 8,
+ "simge": {
+  "tur": "spade",
+  "renk": "70706a",
+  "malzeme": "rusted iron"
  }
 }

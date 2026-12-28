@@ -3,8 +3,14 @@ extends RefCounted
 
 const MARGIN := 0.35 ## Gövdenin yarı genişliği.
 
-## `to` için şimdi yürünecek nokta. Yol yoksa hedefe en yakın yere götürür.
+## `to` için şimdi yürünecek nokta. Yol yoksa hedefe en yakın yere götürür; önündeki süsün yanından dolaşır.
 static func next_point(ground: Object, from: Vector3, to: Vector3) -> Vector3:
+	var solids: RefCounted = ground.get("solids")
+	if solids == null:
+		return _next_tile(ground, from, to)
+	return solids.around(from, _next_tile(ground, from, solids.rest(to, from)))
+
+static func _next_tile(ground: Object, from: Vector3, to: Vector3) -> Vector3:
 	if is_clear(ground, from, to):
 		return to
 	var grid: RefCounted = ground.grid

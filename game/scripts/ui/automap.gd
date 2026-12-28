@@ -122,6 +122,8 @@ func _draw_marks(ground: Node3D, to_map: Callable, area: Rect2) -> void:
 			if big:
 				names.append([at + Vector2(-90, 30), tr(person["veri"]["id"] + "_NAME")])
 	else:
+		for thing: Dictionary in main.get_node("Emanetler").things: # Aranan görev nesnesi.
+			_mark("anahtar", to_map.call(thing["at"]), 30, area)
 		if main.town._has_waypoint() and seen.has(ground.tile_at(main.start_at)):
 			_mark("gecit", to_map.call(main.start_at), 26, area)
 		if main.exit_at != Vector3.INF and seen.has(ground.tile_at(main.exit_at)):

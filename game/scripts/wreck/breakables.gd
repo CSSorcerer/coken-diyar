@@ -4,7 +4,7 @@ extends RefCounted
 
 const Collapse := preload("res://game/scripts/wreck/collapse.gd")
 const Painted := preload("res://game/scripts/map/painted.gd")
-const BIG := ["sutun", "sutun_kirik", "melek", "agac", "lahit", "duvar"] ## Yalnız ağır darbe yıkar.
+const BIG := ["sutun", "sutun_kirik", "melek", "agac", "lahit", "duvar", "buz_sutun"] ## Yalnız ağır darbe yıkar.
 const NEARBY := 1.9 ## Darbe yarıçapının bu katına kadar fener sallanır, mum titrer.
 const HEAVY := 40.0 ## Bundan güçlü darbe büyük yapının dibini çatlatır.
 
@@ -17,10 +17,12 @@ func clear() -> void:
 ## Süsün dayanım türü; kırılmıyorsa "".
 static func kind_of(prop: Dictionary) -> String:
 	var part: String = prop["tur"]
-	if part in ["sutun", "sutun_kirik", "melek", "agac", "lahit", "mumlar", "fener", "kitabe"]:
+	if part in ["sutun", "sutun_kirik", "melek", "agac", "lahit", "mumlar", "fener", "kitabe", "posta_kutusu", "buz_sutun"]:
 		return part
+	if part == "sarkit":
+		return "kristal"
 	var head := part.get_slice("_", 0)
-	return head if head in ["duvar", "mezar", "vazo"] and not part.ends_with("kirik") else ""
+	return head if head in ["duvar", "mezar", "vazo", "mantar", "kristal"] and not part.ends_with("kirik") and not part.begins_with("mantar_dev") else ""
 
 ## Bölgenin içinde, ayakta duran karodaki süsler.
 func near(at: Vector3, radius: float) -> Array[Dictionary]:
@@ -164,4 +166,4 @@ func bolt(shot: Dictionary) -> void:
 		if gap(prop, shot["pos"]) < 0.3 and not is_same(shot.get("carpti"), prop):
 			shot["carpti"] = prop
 			hit(prop, w.cfg["guc"]["mermi"], (shot["vel"] as Vector3).normalized(), true)
-			w.heard.emit("isik_tahtaya" if kind_of(prop) == "agac" else "isik_tasa", shot["pos"])
+			w.heard.emit("isik_tahtaya" if kind_of(prop) in ["agac", "posta_kutusu"] else "isik_tasa", shot["pos"])

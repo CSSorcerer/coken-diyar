@@ -1,0 +1,21 @@
+{
+ "id": "AFX_049",
+ "ad": "Semenderin",
+ "tur": "son",
+ "grup": "direnc_ates",
+ "stat": "direnc_ates",
+ "min": 0.08,
+ "max": 0.2,
+ "seviye": 2,
+ "yuvalar": [
+  "zirh",
+  "baslik",
+  "yan_el",
+  "eldiven",
+  "kemer",
+  "ayakkabi",
+  "yuzuk",
+  "muska"
+ ],
+ "siklik": 7
+}

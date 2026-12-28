@@ -1,0 +1,26 @@
+{
+ "id": "ITM_076",
+ "ad": "Demir Taban",
+ "yuva": "ayakkabi",
+ "kalite": "normal",
+ "seviye": 6,
+ "temel": {
+  "stat": "savunma",
+  "artis": 2
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "treads",
+  "renk": "5a5a60",
+  "malzeme": "iron"
+ },
+ "ozellik": {
+  "hiz": 0.03
+ },
+ "gerekli_seviye": 4,
+ "gerekli_guc": 10
+}

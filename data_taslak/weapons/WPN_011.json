@@ -1,0 +1,12 @@
+{
+ "id": "WPN_011",
+ "ad": "Rüzgâr Horozu",
+ "sinif": "CHR_002",
+ "hasar": 5,
+ "bekleme": 0.9,
+ "menzil": 6.0,
+ "tur": "yelpaze",
+ "aci": 35,
+ "mermi_hizi": 15,
+ "adet": 3
+}

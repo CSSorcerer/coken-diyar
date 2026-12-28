@@ -1,0 +1,11 @@
+{
+ "id": "MAP_019",
+ "ad": "Gelgit Konağı",
+ "perde": 4,
+ "guvenli": true,
+ "gorunum": "konak_gelgit",
+ "plan": "konaklar/MAP_019.json",
+ "coken": false,
+ "cokme_aralik": 0,
+ "guc": 0
+}

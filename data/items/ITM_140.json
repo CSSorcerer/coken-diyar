@@ -1,0 +1,24 @@
+{
+ "id": "ITM_140",
+ "ad": "Kış Turu Düdüğü",
+ "yuva": "muska",
+ "seviye": 27,
+ "temel": {
+  "stat": "can",
+  "artis": 0.18
+ },
+ "boyut": [
+  1,
+  1
+ ],
+ "sabit": {
+  "direnc_hepsi": 0.08
+ },
+ "simge": {
+  "tur": "amulet",
+  "renk": "a8d0e8",
+  "malzeme": "matched set"
+ },
+ "gerekli_seviye": 20,
+ "set": "SET_004"
+}

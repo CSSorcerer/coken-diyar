@@ -3,6 +3,7 @@ Kullanım: python3 tools/arayuz/simgeler.py [ad ...]  -> build/arayuz/<ad>.png (
 import hashlib, inspect, json, math, pathlib, random, sys
 import parca3b as p
 from parca3b import *
+import simge_ek
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "build/arayuz"
@@ -128,7 +129,9 @@ ITEMS = {
 }
 CLOTH = ["bez", "deri", "gece", "kizil", "yesil", "gri", "hardal", "mor"]; METAL = ["demir", "celik", "pirinc", "altin"]
 def auto_item(data, seed):
-    """Tarifi yazılmamış eşya: yuvasının kalıbı, kimliğinden seçilen malzeme."""
+    """Tarifi yazılmamış eşya: yuvasının kalıbı, kimliğinden seçilen malzeme. Veride `simge` ipucu varsa ona uyar (simge_ek.py)."""
+    hinted = simge_ek.by_hint(data, seed, sys.modules[__name__])
+    if hinted: return hinted
     r = random.Random(seed); c, c2, m = r.choice(CLOTH), r.choice(["deri", "deri_koyu", "bez"]), r.choice(METAL); slot = data.get("yuva", "")
     jewel = r.choice(["cam_k", "cam_m", "cam_y", "cam_s"]); tall = data["boyut"][1] >= 3
     return {"silah": lambda: r.choice([lambda: staff(hook_lantern("ffc04a", m)), lambda: staff(axe(r.choice(METAL))), lambda: staff(hammer(m)), lambda: staff(shovel), lambda: blade(m)])(), "yan_el": lambda: shield(r.choice(["agac", "deri", "demir"]), m, round_=r.random() < .7),
@@ -155,6 +158,7 @@ SKILLS = {
     "SKL_024": (YOL, lambda: one_boot("deri", "pirinc") + wing((-.3, -.32, .3), 1.35, "beyaz", -1) + streaks([((-1.3, .3, -.5), (-.5, .3, -.5)), ((-1.1, .3, -.2), (-.5, .3, -.2))], "a8e8f0")),
     "SKL_025": (YOL, lambda: [shape([(-.32, 1.1), (.05, 1.25), (.4, 1.05), (.45, .5), (.28, .05), (.32, -.6), (.2, -1.0), (-.1, -1.08), (-.34, -.85), (-.3, -.1), (-.45, .5)], M("deri"), .3, .1, rot=(0, .25, 0)), shape([(-.3, -.42), (-.31, -.8), (-.08, -1.0), (.18, -.92), (.28, -.6), (.26, -.38)], M("deri_koyu"), .2, .05, pos=(0, -.14, 0), rot=(0, .25, 0))] + [put(orb(.075, M("celik"), 2, 0), (x, -.19, z), scale=(1, .8, 1)) for x, z in [(math.cos(.25) * a + math.sin(.25) * b, -math.sin(.25) * a + math.cos(.25) * b) for a, b in ((-.25, .8), (.05, .95), (.25, .75), (-.28, .5), (.02, .6), (.28, .42), (-.12, .28), (.14, .2), (-.12, -.55), (.1, -.55), (0, -.8))]]),
 }
+SKILLS.update(simge_ek.skills(sys.modules[__name__]))
 STAT_ART = {"hasar": lambda: [put(q, (0, 0, -.1), (0, .7, 0), .8) for q in blade()], "can": lambda: SIGNS["canlilik"][2](), "mana": lambda: SIGNS["enerji"][2](), "hiz": lambda: one_boot() + wing((-.3, -.32, .3), 1.2, "beyaz", -1), "savunma": lambda: shield("agac"), "sans": lambda: finger_ring("altin", lambda: eye()), "alan": lambda: lantern((0, 0, -.4), 1.4) + rays(10, .7, 1.4), "bekleme": lambda: pocket_watch((0, 0, 0), 2.6), "yansitma": lambda: shield("demir", "celik")}
 def auto_skill(data, seed):
     """Tarifi yazılmamış yetenek: ağacın arka ışığı + stat ya da davranışa göre nesne."""
@@ -218,7 +222,7 @@ SIGNS["kure_el"] = (216, 216, iron_hand); SIGNS["kure_kok"] = (216, 216, roots)
 
 def jobs():
     """ad -> (genişlik, yükseklik, tarif, çekim ayarı)."""
-    out = {}; cell = 88
+    out = {}; cell = 72 # Bütün eşyalar tek 2048 atlasa sığsın (T-F09: 140 eşya).
     for kind, art in (("items", ITEMS), ("skills", SKILLS)):
         for f in sorted((ROOT / "data" / kind).glob("*.json")):
             d = json.loads(f.read_text()); id_ = d["id"]; seed = int(hashlib.md5(id_.encode()).hexdigest()[:6], 16)

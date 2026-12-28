@@ -2,7 +2,7 @@
 Bütün sesler kodla sentezlenir (`tools/ses/`); hazır kayıt yoktur. Her ses dünyadaki bir şeye aittir; bip yoktur.
 
 ## Nasıl çalar
-- `Audio.event("karo_duser", yer)`: olay adıyla. Hangi ses, güç (dB), perde payı, en çok kaç tane, bekleme, duyulma uzaklığı, önem, müziği kısma ve gecikmeli katmanlar `data/ses_olaylari.json`dadır. Yer verilirse uzaklık ve yön hesaplanır. `Audio.play("SFX_001")` eski, yersiz yoldur.
+- `Audio.event("karo_duser", yer)`: olay adıyla. Hangi ses, güç (dB), perde payı, en çok kaç tane, bekleme, duyulma uzaklığı, önem, müziği kısma ve gecikmeli katmanlar (`ton`: sesin temel perdesi; aynı dosya kalınlaşıp incelerek yeni canavar ya da yetenek sesi olur) `data/ses_olaylari.json`dadır. Yer verilirse uzaklık ve yön hesaplanır. `Audio.play("SFX_001")` eski, yersiz yoldur.
 - `data/audio/<kimlik>.json`: `dosya`, `cesit` (öbür çeşitler `<kimlik>_2.ogg` ...), `db`. Aynı çeşit üst üste gelmez. Dosya yoksa sessiz geçer.
 - Olayın `kapsar` listesi, aynı anda gelen eski `Audio.play` çağrısını susturur. `sound_events.gd` bu yüzden `feedback.gd`den önce kurulur.
 - Bağlar: `fx/sound_events.gd` (sinyaller), `fx/sound_watch.gd` (sinyali olmayan anlar), `fx/creature_sounds.gd` (canavarlar), yıkımda `ruin.gd: heard(olay, yer)`.

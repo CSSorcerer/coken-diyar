@@ -16,6 +16,7 @@ const Traps := preload("res://game/scripts/map/traps.gd")
 const Automap := preload("res://game/scripts/ui/automap.gd")
 const Hero := preload("res://game/scripts/core/hero.gd")
 const Feedback := preload("res://game/scripts/fx/feedback.gd")
+const GearLinks := preload("res://game/scripts/items/gear_links.gd")
 const SoundEvents := preload("res://game/scripts/fx/sound_events.gd")
 const Models := preload("res://game/scripts/map/models.gd")
 const Furnisher := preload("res://game/scripts/map/furnisher.gd")
@@ -30,6 +31,7 @@ const MapBuilder := preload("res://game/scripts/map/map_builder.gd")
 @onready var numbers: Control = $Ui/Sayilar
 
 var hero := Hero.new()
+var class_id := Save.active_class() ## Seçili kahramanın sınıfı.
 var map_seed := 0
 var mouse := MouseControl.new()
 var map_id := ""
@@ -53,7 +55,7 @@ func _ready() -> void:
 	InputSetup.ensure()
 	var denge: Dictionary = Db.read_json("res://data/denge.json")
 	karo = denge["karo"]
-	player.setup(Db.get_data("CHR_001"), 10.0)
+	player.setup(Db.get_data(class_id), 10.0)
 	player.fall_ratio = denge["dusme_can_orani"]
 	player.fall_invuln = denge["dusme_dokunulmazlik_sn"]
 	room.target = player
@@ -68,7 +70,7 @@ func _ready() -> void:
 	traps.swarm = swarm_view.swarm
 	add_child(traps)
 	load_map(Town.FIRST_MAP)
-	arsenal_view.setup(Db.all("WPN_"), swarm_view.swarm, player, Db.get_data("CHR_001")["silah"])
+	arsenal_view.setup(Db.all("WPN_"), swarm_view.swarm, player, Db.get_data(class_id)["silah"])
 	_setup_hero(denge)
 	_setup_loot(denge)
 	_setup_skills()
@@ -97,6 +99,7 @@ func _ready() -> void:
 	numbers.camera = camera
 	SoundEvents.hook(self, Audio) # Feedback'den önce: eski çağrıları susturur.
 	Feedback.connect_all(self)
+	GearLinks.connect_all(self, denge)
 	$Ui/Hud.player = player
 	$Ui/Hud.hero = hero
 	$Ui/Hud.main = self
@@ -132,6 +135,8 @@ func load_map(id: String) -> void:
 	var swarm: RefCounted = swarm_view.swarm
 	swarm_view.clear()
 	swarm.power = map["guc"]
+	swarm.tough = map.get("dayanim", 1.0)
+	loot.level = Loot.level_of(map)
 	if map.has("obek"):
 		swarm.populate(map["obek"], map["dusmanlar"], start_at)
 	if map.has("boss") and map.has("izgara"): # Arena
@@ -139,17 +144,17 @@ func load_map(id: String) -> void:
 		swarm.title[0] = tr(String(map["boss"]) + "_NAME")
 	ground_loot.clear()
 	arsenal_view.arsenal.shots.clear()
-	skill_view.book.trail.clear()
+	skill_view.book.clear()
 
 func _setup_hero(denge: Dictionary) -> void:
 	var arsenal: RefCounted = arsenal_view.arsenal
 	player.stats = arsenal.stats
-	hero.setup(Db.get_data("CHR_001"), denge, arsenal.stats, player.health)
+	hero.setup(Db.get_data(class_id), denge, arsenal.stats, player.health)
 	swarm_view.swarm.removed.connect(func(_at: Vector3, data: Dictionary, _fell: bool) -> void:
 		hero.gain(data["tecrube"]))
 	$Ui/Karakter.hero = hero
 	$Ui/Karakter.weapon_damage = func() -> float:
-		return arsenal.damage(arsenal.weapon(Db.get_data("CHR_001")["silah"]))
+		return arsenal.damage(arsenal.weapon(Db.get_data(class_id)["silah"]))
 
 func _setup_loot(denge: Dictionary) -> void:
 	loot.items = Db.all("ITM_")
@@ -169,11 +174,11 @@ func _setup_loot(denge: Dictionary) -> void:
 	ground_loot.player = player
 	ground_loot.camera = camera
 	ground_loot.inventory = inventory
-	ground_loot.radius = Db.get_data("CHR_001")["toplama_yaricap"]
+	ground_loot.radius = Db.get_data(class_id)["toplama_yaricap"]
 	# Kuşanılan değişince güç yeniden hesaplanır.
 	inventory.changed.connect(func() -> void:
 		player.stats.gear = inventory.totals()
-		ground_loot.radius = player.stats.value("toplama", Db.get_data("CHR_001")["toplama_yaricap"])
+		ground_loot.radius = player.stats.value("toplama", Db.get_data(class_id)["toplama_yaricap"])
 		hero.refresh())
 	swarm_view.swarm.removed.connect(func(at: Vector3, data: Dictionary, fell: bool) -> void:
 		var where: Vector3 = room.nearest_safe(at) if fell or not room.is_walkable(at) else at
@@ -213,10 +218,6 @@ func _setup_belt_and_save(denge: Dictionary) -> void:
 			inventory.add_potion("can")
 	else:
 		Save.apply(data, hero, inventory, skill_view.book, stash)
-	player.health.died.connect(func() -> void:
-		inventory.gold -= int(inventory.gold * float(denge["olum_altin_kaybi"]))
-		save_game()
-		$Ui/Son.open())
 	hero.leveled.connect(save_game)
 	var timer := Timer.new()
 	timer.wait_time = 10.0
@@ -225,8 +226,7 @@ func _setup_belt_and_save(denge: Dictionary) -> void:
 	add_child(timer)
 
 func save_game() -> void:
-	var v := FileAccess.get_file_as_string("res://version.txt").strip_edges()
-	Save.write(Save.snapshot(hero, inventory, skill_view.book, v, stash, quests.state))
+	Save.write(Save.snapshot(hero, inventory, skill_view.book, FileAccess.get_file_as_string("res://version.txt").strip_edges(), stash, quests.state))
 
 ## Uygulama arkaya atılınca ya da kapanınca kaydet.
 func _notification(what: int) -> void:

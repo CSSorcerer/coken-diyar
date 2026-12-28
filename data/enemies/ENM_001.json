@@ -5,5 +5,15 @@
  "hiz": 2.8,
  "hasar": 8,
  "tecrube": 1,
- "model": "MDL_026"
+ "model": "MDL_026",
+ "taktik": "kusat",
+ "direnc": {
+  "zehir": 0.4,
+  "ates": -0.25
+ },
+ "olum": {
+  "tur": "devril",
+  "parca": 5,
+  "iz": "diken"
+ }
 }

@@ -1,0 +1,28 @@
+{
+ "id": "ITM_107",
+ "ad": "Tuz Rünü",
+ "yuva": "run",
+ "sira": 8,
+ "seviye": 16,
+ "boyut": [
+  1,
+  1
+ ],
+ "yuvada": {
+  "silah": {
+   "zehir_hasar": 8
+  },
+  "zirh": {
+   "direnc_zehir": 0.15
+  },
+  "yan_el": {
+   "direnc_zehir": 0.18
+  }
+ },
+ "simge": {
+  "tur": "rune",
+  "renk": "c0a888",
+  "malzeme": "carved slate"
+ },
+ "ust": "ITM_108"
+}

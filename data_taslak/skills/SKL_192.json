@@ -1,0 +1,14 @@
+{
+ "id": "SKL_192",
+ "ad": "İyi Toprak",
+ "sinif": "CHR_004",
+ "agac": "gomu",
+ "en_cok": 10,
+ "tur": "pasif",
+ "stat": "tuzak_hasar",
+ "artis": 0.09,
+ "gerekli_seviye": 4,
+ "on_kosul": "SKL_190",
+ "satir": 1,
+ "sutun": 1
+}

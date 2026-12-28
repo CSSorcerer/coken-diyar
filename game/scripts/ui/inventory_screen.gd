@@ -68,6 +68,7 @@ func _build() -> void:
 	Kit.layer(stage, _paint)
 	Kit.closer(stage, toggle)
 	Kit.label(stage, tr("UI_BAG"), Vector2(BAG_AT.x + 4, 32), 38, "Baslik")
+	Kit.button(stage, tr("UI_SORT"), Rect2(1036, 30, 150, 60), _act.bind("topla"), "Satir", 20)
 	_board = ItemBoard.new(inventory)
 	stage.add_child(_board)
 	for slot: String in Inventory.SLOTS:
@@ -179,27 +180,47 @@ func _build_detail() -> void:
 	if item.is_empty():
 		Kit.label(stage, tr("UI_BAG_HINT" if ItemTip.enabled else "UI_BAG_HINT_TOUCH"), Vector2(560, 500), 20, "Murekkep", Color.TRANSPARENT, 480.0)
 		return
-	_describe(stage, item, Vector2(530, 408), "")
+	_describe(stage, item, Vector2(530, 404))
 	if _selected.has("yuva"):
 		Kit.button(stage, tr("UI_UNEQUIP"), Rect2(530, 622, 210, 72), _act.bind("cikar"))
 		return
 	var worn: Dictionary = inventory.equipped.get(inventory.slot_for(item), {})
 	if not worn.is_empty():
-		_describe(stage, worn, Vector2(880, 408), tr("UI_EQUIPPED"))
+		_compare(stage, item, worn, Vector2(880, 408))
 	var known: bool = item["tanimli"]
 	var b := Kit.button(stage, tr("UI_EQUIP" if known else "UI_IDENTIFY"), Rect2(530, 622, 210, 72), _act.bind("kusan" if known else "tanimla"))
-	b.disabled = not known and inventory.scrolls <= 0
+	b.disabled = inventory.scrolls <= 0 if not known else not inventory.usable(item) or not inventory.items[item["item"]].has("temel")
 	Kit.button(stage, tr("UI_DROP"), Rect2(756, 622, 210, 72), _act.bind("at"))
 
-## Kâğıda yazılı eşya kaydı.
-func _describe(stage: Control, item: Dictionary, at: Vector2, head: String) -> void:
-	Kit.label(stage, ItemText.title(item), at, 28, "MurekkepBaslik", ItemText.ink(item))
-	var kind := tr("UI_SLOT_" + String(inventory.items[item["item"]]["yuva"]).to_upper())
-	Kit.label(stage, kind if head == "" else "%s · %s" % [head, kind], at + Vector2(0, 38), 18, "Murekkep", Color(Kit.INK, 0.7))
-	Kit.label(stage, ItemText.lines(item, inventory), at + Vector2(0, 64), 19, "Murekkep", Color.TRANSPARENT, 330.0)
+## Kâğıda yazılı eşya kaydı. Uzun liste küçülür ki düğmelerin üstünde kalsın.
+func _describe(stage: Control, item: Dictionary, at: Vector2) -> void:
+	Kit.label(stage, ItemText.title(item), at, 26, "MurekkepBaslik", ItemText.ink(item))
+	Kit.label(stage, ItemText.kind_line(item, inventory), at + Vector2(0, 34), 17, "Murekkep", Color(Kit.INK, 0.7))
+	var text := ItemText.lines(item, inventory)
+	Kit.label(stage, text, at + Vector2(0, 58), _fitting(text), "Murekkep", Color.TRANSPARENT, 336.0)
+
+## Üstündekiyle fark: yeşil kazanç, kırmızı kayıp.
+func _compare(stage: Control, item: Dictionary, worn: Dictionary, at: Vector2) -> void:
+	Kit.label(stage, "%s · %s" % [tr("UI_EQUIPPED"), ItemText.title(worn)], at, 19, "Murekkep", ItemText.ink(worn), 220.0)
+	var rows := ItemText.compare(item, worn, inventory)
+	if rows.is_empty():
+		return
+	Kit.label(stage, tr("UI_IF_WORN"), at + Vector2(0, 54), 17, "Murekkep", Color(Kit.INK, 0.7))
+	var px := 18 if rows.size() <= 9 else 15
+	for n in mini(rows.size(), 12):
+		Kit.label(stage, rows[n]["yazi"], at + Vector2(0, 78 + n * (px + 5)), px, "Murekkep", ItemText.GOOD_INK if rows[n]["iyi"] else ItemText.BAD_INK)
+
+func _fitting(text: String) -> int:
+	var rows := 0
+	for line in text.split("\n"):
+		rows += 1 + int(line.length() / 44.0)
+	return clampi(int(150.0 / maxi(rows, 1)) - 2, 13, 19)
 
 func _act(what: String) -> void:
 	match what:
+		"topla":
+			_selected = {}
+			inventory.sort()
 		"cikar":
 			inventory.unequip(_selected["yuva"])
 			_selected = {}

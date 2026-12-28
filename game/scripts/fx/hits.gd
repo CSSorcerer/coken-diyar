@@ -2,7 +2,6 @@ extends RefCounted
 ## Vuruş (GDD 15): gövde darbe yönüne savrulur, kısa donar, türüne göre parça kopar, ışık yarada kalır. Hasar ve hız değişmez.
 
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
-const Swarm := preload("res://game/scripts/enemies/swarm.gd")
 
 var s: Node3D
 var swarm: RefCounted
@@ -29,7 +28,7 @@ func tick(delta: float) -> void:
 				d.erase("itme")
 
 func full_hp(i: int) -> float:
-	return float(swarm.defs[swarm.kind[i]]["can"]) * float(Swarm.RANKS[swarm.champion[i]]["can"]) * swarm.power
+	return swarm.mind[i]["tam"]
 
 func struck(at: Vector3, amount: float) -> void:
 	var i: int = swarm.pos.find(at)
@@ -42,7 +41,7 @@ func struck(at: Vector3, amount: float) -> void:
 		way = Vector3.RIGHT.rotated(Vector3.UP, s.rng.randf() * TAU)
 	var share := clampf(amount / full_hp(i), 0.05, 1.0)
 	var body := body_of(swarm.kind[i])
-	var weight: float = {"kabuk": 1.0, "kefen": 1.25, "plaka": 0.5, "mezar": 0.12}[body]
+	var weight: float = {"kabuk": 1.0, "kefen": 1.25, "plaka": 0.5, "mezar": 0.12, "toprak": 0.8, "yas": 0.7, "kagit": 1.6}[body]
 	d["itme"] = way * float(s.cfg["vurus"]["savrulma"]) * weight * (0.6 + 0.4 * share)
 	d["dur"] = s.cfg["vurus"]["donma_sn"]
 	d["yara"] = clampf(1.0 - swarm.hp[i] / full_hp(i), 0.15, 1.0)
@@ -53,7 +52,7 @@ func struck(at: Vector3, amount: float) -> void:
 	_fresh += 1
 	if _fresh > 5 or not s.seen(at):
 		return
-	var tall: float = {"kabuk": 0.55, "kefen": 0.95, "plaka": 0.8, "mezar": 1.7}[body]
+	var tall: float = {"kabuk": 0.55, "kefen": 0.95, "plaka": 0.8, "mezar": 1.7, "toprak": 0.9, "yas": 1.3, "kagit": 1.1}[body]
 	impact(body, at - way * 0.35 + Vector3(0, tall, 0), way, share)
 	s.say("vurus_" + body)
 
@@ -80,6 +79,18 @@ func impact(body: String, at: Vector3, way: Vector3, share := 0.4) -> void:
 			out.burst(Sprites.CLOD, Sprites.TUMBLE, at, 3, 2.8, 2.4, 0.24, Color.WHITE, 0.0, 13.0, -way)
 			out.burst(Sprites.BONE, Sprites.TUMBLE, at, 1, 3.0, 3.0, 0.32, Color.WHITE, 0.0, 12.0, -way)
 			out.burst(Sprites.MOSS, Sprites.TUMBLE, at, 1, 2.0, 2.4, 0.24, Color.WHITE, 0.0, 10.0, -way)
+		"toprak": # Geri Dönen: üstünden mezar toprağı dökülür, çantasından bir mektup düşer.
+			out.burst(Sprites.CLOD, Sprites.TUMBLE, at, 3, 2.6, 2.0, 0.17, Color.WHITE, 0.0, 13.0, way)
+			out.burst(Sprites.BONE, Sprites.TUMBLE, at, 1, 2.8, 2.6, 0.2, Color.WHITE, 0.0, 12.0, way)
+			if share > 0.3:
+				out.burst(Sprites.LETTER, Sprites.TUMBLE, at, 1, 1.8, 2.4, 0.24, Color.WHITE, 0.0, 3.5, way, 2.0)
+		"yas": # Yasçı: örtüsü yırtılır, mumlarından erimiş damla sıçrar.
+			out.burst(Sprites.CLOTH, Sprites.TUMBLE, at, 2, 2.2, 2.4, 0.28, Color(0.5, 0.46, 0.62), 0.0, 4.0, way, 1.8)
+			out.burst(Sprites.DROP, Sprites.STREAK, at, 3, 3.0, 1.8, 0.16, Color(1.0, 0.9, 0.7), 0.0, 13.0, way)
+			s.puff(at, 1, 0.5, 0.3, Color(0.55, 0.5, 0.8), way * 0.6)
+		"kagit": # Güveler: kanat tozu ve kemirilmiş kâğıt kırpıntısı.
+			out.burst(Sprites.LETTER, Sprites.TUMBLE, at, 2, 2.4, 2.0, 0.14, Color(1.0, 0.94, 0.8), 0.0, 3.0, way, 1.6)
+			out.burst(Sprites.PETAL, Sprites.TUMBLE, at, 3, 2.0, 1.6, 0.12, Color(0.72, 0.62, 0.5), 0.0, 2.0, way, 1.6)
 
 ## Boş giden ya da taşa çarpan ışık: düşer, yuvarlanır, söner.
 func fizzle(at: Vector3, way: Vector3) -> void:

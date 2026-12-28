@@ -9,5 +9,13 @@
  "boyut": [
   1,
   3
- ]
+ ],
+ "kalite": "normal",
+ "seviye": 1,
+ "yuva_sayisi": 2,
+ "simge": {
+  "tur": "staff",
+  "renk": "e0a04a",
+  "malzeme": "ash wood, iron, flame"
+ }
 }

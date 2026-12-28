@@ -1,0 +1,21 @@
+{
+ "id": "QST_007",
+ "ad": "Taşlardaki adlar",
+ "veren": "NPC_002",
+ "hedef": "bul",
+ "sayi": 3,
+ "bolge": "MAP_009",
+ "nesne": {
+  "yer": "mezar",
+  "sonra": [
+   "MDL_024",
+   "mumlar"
+  ],
+  "olcek": 1.0,
+  "renk": "9ab8ff"
+ },
+ "odul": {
+  "altin": 60,
+  "nitelik_puani": 3
+ }
+}

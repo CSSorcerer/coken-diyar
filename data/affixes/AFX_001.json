@@ -3,5 +3,14 @@
  "ad": "Güçlü",
  "stat": "hasar",
  "min": 0.05,
- "max": 0.15
+ "max": 0.15,
+ "tur": "on",
+ "grup": "hasar",
+ "seviye": 1,
+ "yuvalar": [
+  "silah",
+  "muska",
+  "yuzuk"
+ ],
+ "siklik": 10
 }

@@ -33,7 +33,7 @@ func _stand(at: Vector3, town: bool) -> void:
 	main.swarm_view.clear()
 	for i in 50:
 		var spot: Vector3 = at + Vector3.RIGHT.rotated(Vector3.UP, i * 0.7) * (3.0 + i * 0.12)
-		main.swarm_view.swarm.spawn("ENM_00%d" % (1 + i % 3), main.room.nearest_safe(spot), 0.0)
+		main.swarm_view.swarm.spawn("ENM_00%d" % (1 + i % 6), main.room.nearest_safe(spot), 0.0)
 
 ## Yıkımın en kalabalık anı: parça sınırı dolu, üç taş inmiş, biri iniyor, sütun devriliyor.
 func _wreck(at: Vector3) -> void:

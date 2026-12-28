@@ -7,6 +7,7 @@ signal changed
 const Stats := preload("res://game/scripts/player/stats.gd")
 const ATTRIBUTES := ["guc", "ceviklik", "canlilik", "enerji"]
 
+var title := "" ## Oyuncunun verdiği ad.
 var level := 1
 var max_level := 15
 var xp := 0.0
@@ -85,3 +86,5 @@ func refresh() -> void:
 	health.mana = clampf(health.mana + mana_gain, 0.0, health.max_mana)
 	health.mana_regen = stats.value("mana_dolum", base["mana_dolum"])
 	health.armor = stats.total("savunma")
+	for kind: String in ["fiziksel", "isik", "ates", "buz", "zehir"]:
+		health.resist[kind] = clampf(stats.total("direnc_" + kind) + (stats.total("direnc_hepsi") if kind != "fiziksel" else 0.0), -1.0, float(rules["savas"]["direnc_en_cok"]))

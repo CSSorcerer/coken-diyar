@@ -1,0 +1,15 @@
+{
+ "id": "AFX_039",
+ "ad": "Ufkun",
+ "tur": "son",
+ "grup": "alan",
+ "stat": "alan",
+ "min": 0.21,
+ "max": 0.32,
+ "seviye": 15,
+ "yuvalar": [
+  "silah",
+  "muska"
+ ],
+ "siklik": 5
+}

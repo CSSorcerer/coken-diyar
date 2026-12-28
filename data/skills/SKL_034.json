@@ -1,0 +1,13 @@
+{
+ "id": "SKL_034",
+ "ad": "Ağır Yanan Fitil",
+ "agac": "fener",
+ "en_cok": 10,
+ "tur": "pasif",
+ "gerekli_seviye": 18,
+ "satir": 3,
+ "sutun": 1,
+ "on_kosul": "SKL_020",
+ "stat": "isik_yak",
+ "artis": 0.12
+}

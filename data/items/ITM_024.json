@@ -1,0 +1,25 @@
+{
+ "id": "ITM_024",
+ "ad": "Cenaze Altını Tılsım",
+ "yuva": "muska",
+ "kalite": "seckin",
+ "seviye": 25,
+ "temel": {
+  "stat": "hasar",
+  "artis": 0.26
+ },
+ "boyut": [
+  1,
+  1
+ ],
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "amulet",
+  "renk": "e6b84a",
+  "malzeme": "grave gold"
+ },
+ "ozellik": {
+  "kritik": 0.03
+ },
+ "gerekli_seviye": 19
+}

@@ -13,7 +13,8 @@ func _files(id: String) -> Array:
 		out.append("res://" + String(data["dosya"]).replace(".ogg", ".ogg" if n == 0 else "_%d.ogg" % (n + 1)))
 	return out
 
-func run() -> void:
+func run(tree: SceneTree) -> void:
+	check = tree.check
 	_files_exist()
 	_names_exist()
 	_player()

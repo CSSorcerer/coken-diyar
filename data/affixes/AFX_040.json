@@ -1,0 +1,17 @@
+{
+ "id": "AFX_040",
+ "ad": "Keskin Gözün",
+ "tur": "son",
+ "grup": "kritik",
+ "stat": "kritik",
+ "min": 0.02,
+ "max": 0.04,
+ "seviye": 3,
+ "yuvalar": [
+  "silah",
+  "baslik",
+  "eldiven",
+  "yuzuk"
+ ],
+ "siklik": 8
+}

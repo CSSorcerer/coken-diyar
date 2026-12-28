@@ -3,6 +3,7 @@ extends Control
 
 const Settings := preload("res://game/scripts/core/settings.gd")
 const KeysScreen := preload("res://game/scripts/ui/keys_screen.gd")
+const HeroSelect := preload("res://game/scripts/ui/hero_select.gd")
 const Save := preload("res://game/scripts/core/save.gd")
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const MenuScene := preload("res://game/scripts/ui/menu_scene.gd")
@@ -13,10 +14,10 @@ static var skip := false ## Oyun bir kez açıldıysa (ölüm, yeni kahraman) me
 var open_button: Button
 var _panel: Control
 var _title := false ## Açılış menüsü mü, duraklatma mı.
-var _sure := false
 var _letter := false ## Ayar mektubu açık mı.
 var _row := 0
 var _keys := KeysScreen.new()
+var _heroes := HeroSelect.new()
 var _scene := MenuScene.new()
 
 func _ready() -> void:
@@ -25,6 +26,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	open_button = Kit.button(self, "", Rect2(24, 192, 72, 72), open.bind(false), "Duz")
 	get_parent().add_child.call_deferred(_keys)
+	get_parent().add_child.call_deferred(_heroes)
 	add_child(_scene)
 	if not skip and DisplayServer.get_name() != "headless":
 		open(true)
@@ -69,7 +71,6 @@ func open(title: bool) -> void:
 	if _panel or get_tree().paused:
 		return
 	_title = title
-	_sure = false
 	_letter = false
 	get_tree().paused = true
 	_build()
@@ -89,7 +90,6 @@ func _rebuild() -> void:
 
 func _toggle_letter() -> void:
 	_letter = not _letter
-	_sure = false
 	_rebuild()
 	get_node("/root/Audio").play("SFX_012", 0.8)
 
@@ -108,9 +108,10 @@ func _build() -> void:
 	if _title:
 		Kit.label(stage, tr("UI_TAGLINE"), Vector2(92, y - 6), 21, "", Kit.CREAM)
 		y += 38.0
-	var rows := [[tr("UI_CONTINUE" if saved or not _title else "UI_PLAY"), close, "kapi"]]
-	if _title and saved:
-		rows.append([tr("UI_NEW_HERO_SURE" if _sure else "UI_NEW_HERO"), _new_hero, "karakter"])
+	Save.hold = _title and not saved # Kahraman seçilmeden kayıt açılmasın.
+	var rows := [[tr("UI_CONTINUE" if saved or not _title else "UI_PLAY"), close if saved or not _title else _open_heroes, "kapi"]]
+	if saved:
+		rows.append([tr("UI_HEROES"), _open_heroes, "karakter"])
 	rows.append([tr("UI_SETTINGS"), _toggle_letter, "gorev"])
 	if OS.has_feature("pc"):
 		rows.append([tr("UI_QUIT"), _quit, "kapat"])
@@ -190,12 +191,10 @@ func _switch_language() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 
-## İkinci dokunuşta kahramanı siler.
-func _new_hero() -> void:
-	if not _sure:
-		_sure = true
-		_rebuild()
-		return
-	Save.erase()
-	get_tree().paused = false
-	get_tree().reload_current_scene()
+func _open_heroes() -> void:
+	close()
+	_heroes.on_close = open.bind(_title)
+	_heroes.on_lost = func() -> void:
+		skip = false
+		get_tree().reload_current_scene()
+	_heroes.open()

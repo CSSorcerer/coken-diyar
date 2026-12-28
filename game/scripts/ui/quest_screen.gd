@@ -36,6 +36,10 @@ func act() -> void:
 		Kit.label(Kit.stage(_panel), tr("UI_BAG_FULL"), Vector2(420, 654), 26, "Baslik")
 		return
 	get_node("/root/Audio").play("SFX_006", 0.9)
+	# Yan görevin kısa hikâyesi: alınca ve bitince birer söz.
+	var words := offered + ("_DONE" if quests.status(offered) == "bitti" else "_TOLD")
+	if tr(words) != words:
+		main.get_node("Emanetler").tell(tr(words))
 	close()
 
 ## Teslim fişleri: iple tutturulmuş kâğıtlar; durum damgayla basılır, sayım çentikle tutulur.
@@ -82,8 +86,8 @@ func _slip(rows: Control, id: String) -> void:
 	Kit.layer(slip, func(ci: Control) -> void:
 		Kit.nine(ci, "kagit", Rect2(Vector2.ZERO, SLIP), Color.WHITE if id == offered or status != "bitti" else Color(0.72, 0.72, 0.74))
 		Kit.draw(ci, "fiyonk", Rect2(500, -4, 60, 40))
-		# Çentikler: her beşincisi çapraz.
-		for k in mini(goal, 20):
+		# Çentikler: her beşincisi çapraz. Sayım dolunca yerini teslim edilecek kişinin adı alır.
+		for k in 0 if status == "hazir" else mini(goal, 20):
 			var at := Vector2(44 + k * 13 + (k / 5) * 8, 150)
 			Kit.draw_turned(ci, "murekkep_%d" % (k % 4), at if k % 5 < 4 else at - Vector2(34, 0), Vector2(26 if k % 5 < 4 else 58, 8), PI * 0.5 if k % 5 < 4 else -0.35, Color(Kit.INK if k < done else Color(Kit.INK, 0.22), 0.9 if k < done else 0.22))
 		Kit.draw_turned(ci, "damga_kare", Vector2(484, 136), Vector2(172, 54), -0.13, Color(tint, 0.85)))
@@ -92,6 +96,8 @@ func _slip(rows: Control, id: String) -> void:
 	Kit.label(slip, "%s: %s" % [tr("UI_REWARD"), _reward(quests.defs[id]["odul"])], Vector2(32, 100), 18, "Murekkep", Color(Kit.INK, 0.75), 370.0)
 	if status == "aktif":
 		Kit.label(slip, "%d / %d" % [done, goal], Vector2(330, 138), 20, "Murekkep")
+	elif status == "hazir": # Kime götürülecek?
+		Kit.label(slip, "→ " + tr(quests.receiver(id) + "_NAME"), Vector2(32, 134), 21, "Murekkep", Kit.WAX, 370.0)
 	var mark := Kit.label(slip, tr(STATUS[status]), Vector2(405, 130), 20, "MurekkepBaslik", tint)
 	mark.size = Vector2(160, 26)
 	mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -106,5 +112,9 @@ func _reward(reward: Dictionary) -> String:
 	if reward.has("nitelik_puani"):
 		out.append("%s +%d" % [tr("UI_STAT_POINTS"), int(reward["nitelik_puani"])])
 	if reward.has("esya"):
-		out.append(tr("UI_RARE_ITEM"))
+		out.append(tr("UI_RARE_ITEM" if reward["esya"] == "nadir" else "UI_MAGIC_ITEM"))
+	if reward.has("esya_kimlik"):
+		out.append(tr(reward["esya_kimlik"] + "_NAME"))
+	if reward.has("tas"):
+		out.append(tr("UI_SLOT_TAS"))
 	return ", ".join(out)

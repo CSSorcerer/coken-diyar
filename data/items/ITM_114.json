@@ -1,0 +1,29 @@
+{
+ "id": "ITM_114",
+ "ad": "Üçüncü Kürek",
+ "yuva": "silah",
+ "seviye": 10,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 12
+ },
+ "boyut": [
+  1,
+  3
+ ],
+ "sabit": {
+  "bekleme": 0.2,
+  "kritik": 0.05
+ },
+ "simge": {
+  "tur": "spade",
+  "renk": "807060",
+  "malzeme": "cold iron"
+ },
+ "etki": {
+  "tur": "her_ucuncu",
+  "kat": 2.5
+ },
+ "gerekli_seviye": 8,
+ "gerekli_guc": 20
+}

@@ -18,6 +18,7 @@ func setup(main_node: Node, player_of_sound: Node) -> void:
 	main = main_node
 	audio = player_of_sound
 	swarm = main.swarm_view.swarm
+	swarm.did.connect(_did)
 
 func plan(kind: String) -> Dictionary:
 	return audio.config["canavarlar"].get(kind, audio.config["canavarlar"]["varsayilan"])
@@ -28,6 +29,10 @@ func of(kind: String, what: String) -> String:
 		if audio.rules.has("%s_%s" % [head, what]):
 			return "%s_%s" % [head, what]
 	return ""
+
+## Davranış anı (gömülür, çanı kaldırır, ışığı boğar...): canavarın kendi olayı, yoksa genel canavarınki.
+func _did(what: String, at: Vector3, data: Dictionary) -> void:
+	audio.event(of(data.get("id", ""), what), at)
 
 ## Vuruş maddeye göre; ara sıra canavar da bağırır.
 func struck(at: Vector3, _amount: float) -> void:

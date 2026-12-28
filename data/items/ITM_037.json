@@ -1,0 +1,25 @@
+{
+ "id": "ITM_037",
+ "ad": "Mühürlü Pul",
+ "yuva": "muska",
+ "kalite": "ustun",
+ "seviye": 12,
+ "temel": {
+  "stat": "toplama",
+  "artis": 0.4
+ },
+ "boyut": [
+  1,
+  1
+ ],
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "amulet",
+  "renk": "a03a3a",
+  "malzeme": "red wax"
+ },
+ "ozellik": {
+  "sans": 0.05
+ },
+ "gerekli_seviye": 9
+}

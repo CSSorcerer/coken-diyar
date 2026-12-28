@@ -1,0 +1,28 @@
+{
+ "id": "SET_003",
+ "ad": "Çan, Kitap ve Mum",
+ "parcalar": [
+  "ITM_134",
+  "ITM_135",
+  "ITM_136"
+ ],
+ "bonus": {
+  "2": {
+   "mana": 0.15,
+   "yetenek_bekleme": -0.08
+  },
+  "3": {
+   "isik_hasar": 10,
+   "yetenek_hasar": 0.25
+  }
+ },
+ "etki": {
+  "3": {
+   "tur": "zincir",
+   "sans": 0.3,
+   "adet": 3,
+   "oran": 0.7,
+   "menzil": 5.0
+  }
+ }
+}

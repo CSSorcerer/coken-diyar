@@ -13,5 +13,11 @@
  "sabit": {
   "can": 0.08
  },
- "set": "SET_001"
+ "set": "SET_001",
+ "seviye": 3,
+ "simge": {
+  "tur": "strap",
+  "renk": "343450",
+  "malzeme": "dark leather"
+ }
 }

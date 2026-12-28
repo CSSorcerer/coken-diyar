@@ -1,0 +1,17 @@
+{
+ "id": "WPN_010",
+ "ad": "Şafak Asası",
+ "sinif": "CHR_002",
+ "hasar": 9,
+ "bekleme": 0.7,
+ "menzil": 7.5,
+ "tur": "mermi",
+ "mermi_hizi": 13,
+ "adet": 1,
+ "etki": {
+  "yanik": [
+   0.15,
+   2.0
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "ITM_039",
+ "ad": "Bekçi Feneri",
+ "yuva": "silah",
+ "kalite": "ustun",
+ "seviye": 12,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 9
+ },
+ "boyut": [
+  1,
+  3
+ ],
+ "yuva_sayisi": 3,
+ "simge": {
+  "tur": "staff",
+  "renk": "d08a34",
+  "malzeme": "black oak, brass"
+ },
+ "gerekli_seviye": 9
+}

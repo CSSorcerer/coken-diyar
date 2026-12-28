@@ -1,0 +1,25 @@
+{
+ "id": "ITM_035",
+ "ad": "Mavi Muhafız",
+ "yuva": "yuzuk",
+ "kalite": "ustun",
+ "seviye": 16,
+ "temel": {
+  "stat": "sans",
+  "artis": 0.22
+ },
+ "boyut": [
+  1,
+  1
+ ],
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "ring",
+  "renk": "2f62b4",
+  "malzeme": "layered glass"
+ },
+ "ozellik": {
+  "direnc_hepsi": 0.03
+ },
+ "gerekli_seviye": 12
+}

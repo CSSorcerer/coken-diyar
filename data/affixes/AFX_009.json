@@ -1,0 +1,15 @@
+{
+ "id": "AFX_009",
+ "ad": "Heybetli",
+ "tur": "on",
+ "grup": "hasar",
+ "stat": "hasar",
+ "min": 0.16,
+ "max": 0.28,
+ "seviye": 11,
+ "yuvalar": [
+  "silah",
+  "muska"
+ ],
+ "siklik": 8
+}

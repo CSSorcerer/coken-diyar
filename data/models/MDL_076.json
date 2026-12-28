@@ -1,0 +1,17 @@
+{
+ "id": "MDL_076",
+ "ad": "Boyanmış Yitik Güvercin",
+ "sahip": "ENM_013",
+ "betik": "tools/blender/MDL_076.py",
+ "dosya": "assets/models/MDL_076.glb",
+ "ucgen_butce": 1600,
+ "klipler": [
+  "idle",
+  "run",
+  "attack",
+  "hit",
+  "die",
+  "circle"
+ ],
+ "kemik_en_cok": 32
+}

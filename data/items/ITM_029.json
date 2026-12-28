@@ -1,0 +1,25 @@
+{
+ "id": "ITM_029",
+ "ad": "Kapitone Yelek",
+ "yuva": "zirh",
+ "kalite": "ustun",
+ "seviye": 12,
+ "temel": {
+  "stat": "can",
+  "artis": 0.18
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "yuva_sayisi": 2,
+ "simge": {
+  "tur": "vest",
+  "renk": "7c4a4a",
+  "malzeme": "quilted linen"
+ },
+ "ozellik": {
+  "hiz": 0.03
+ },
+ "gerekli_seviye": 9
+}

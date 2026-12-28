@@ -1,0 +1,24 @@
+{
+ "id": "ITM_133",
+ "ad": "Mezarcının Çizmesi",
+ "yuva": "ayakkabi",
+ "seviye": 6,
+ "temel": {
+  "stat": "savunma",
+  "artis": 3
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "sabit": {
+  "hiz": 0.08
+ },
+ "simge": {
+  "tur": "treads",
+  "renk": "8a7050",
+  "malzeme": "matched set"
+ },
+ "gerekli_seviye": 4,
+ "set": "SET_002"
+}

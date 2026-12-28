@@ -1,0 +1,29 @@
+{
+ "id": "ITM_120",
+ "ad": "Ölü Kâtibin Sabrı",
+ "yuva": "baslik",
+ "seviye": 8,
+ "temel": {
+  "stat": "savunma",
+  "artis": 5
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "sabit": {
+  "kritik": 0.06,
+  "mana": 0.1
+ },
+ "simge": {
+  "tur": "cap",
+  "renk": "50506a",
+  "malzeme": "dust and felt"
+ },
+ "etki": {
+  "tur": "durgun",
+  "sure": 1.0,
+  "hasar": 0.35
+ },
+ "gerekli_seviye": 6
+}

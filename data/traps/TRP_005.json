@@ -1,0 +1,18 @@
+{
+ "id": "TRP_005",
+ "ad": "Ölü Mektup Kutusu",
+ "hasar": 9,
+ "aralik": 5.0,
+ "uyari": 1.0,
+ "adet": 3,
+ "ara": 0.28,
+ "mermi_hizi": 8.5,
+ "menzil": 9.0,
+ "tur": "ates",
+ "etki": {
+  "yanik": [
+   3.0,
+   3.0
+  ]
+ }
+}

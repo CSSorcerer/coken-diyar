@@ -1,0 +1,171 @@
+{
+ "sozler": [
+  {
+   "anahtar": "UI_RW_COURTESY",
+   "runler": [
+    "ITM_100",
+    "ITM_101"
+   ],
+   "yuvalar": [
+    "silah",
+    "yan_el",
+    "baslik",
+    "zirh"
+   ],
+   "sabit": {
+    "kritik": 0.05,
+    "can": 0.08,
+    "savunma": 2
+   }
+  },
+  {
+   "anahtar": "UI_RW_NIGHTMAIL",
+   "runler": [
+    "ITM_104",
+    "ITM_102"
+   ],
+   "yuvalar": [
+    "silah"
+   ],
+   "sabit": {
+    "isik_hasar": 5,
+    "bekleme": -0.1,
+    "mana": 0.1
+   },
+   "etki": {
+    "tur": "durgun",
+    "sure": 1.0,
+    "hasar": 0.25
+   }
+  },
+  {
+   "anahtar": "UI_RW_BARRED",
+   "runler": [
+    "ITM_103",
+    "ITM_101"
+   ],
+   "yuvalar": [
+    "yan_el"
+   ],
+   "sabit": {
+    "blok": 0.12,
+    "savunma": 5,
+    "toparlanma": 0.2
+   },
+   "etki": {
+    "tur": "blok_dalgasi",
+    "hasar": 14,
+    "yaricap": 2.6
+   }
+  },
+  {
+   "anahtar": "UI_RW_VIGIL",
+   "runler": [
+    "ITM_102",
+    "ITM_104",
+    "ITM_100"
+   ],
+   "yuvalar": [
+    "zirh"
+   ],
+   "sabit": {
+    "can": 0.15,
+    "mana": 0.15,
+    "direnc_hepsi": 0.08
+   },
+   "etki": {
+    "tur": "solgun_cevre",
+    "yaricap": 3.0,
+    "yavas": 0.25
+   }
+  },
+  {
+   "anahtar": "UI_RW_TOLL",
+   "runler": [
+    "ITM_105",
+    "ITM_101",
+    "ITM_106"
+   ],
+   "yuvalar": [
+    "silah"
+   ],
+   "sabit": {
+    "kritik": 0.1,
+    "kritik_hasar": 0.4,
+    "silah_hasari": 5
+   },
+   "etki": {
+    "tur": "her_ucuncu",
+    "kat": 2.0
+   }
+  },
+  {
+   "anahtar": "UI_RW_SALTLINE",
+   "runler": [
+    "ITM_107",
+    "ITM_100",
+    "ITM_103"
+   ],
+   "yuvalar": [
+    "zirh",
+    "baslik"
+   ],
+   "sabit": {
+    "direnc_zehir": 0.25,
+    "yansitma": 0.6,
+    "savunma": 8
+   },
+   "etki": {
+    "tur": "son_gayret",
+    "esik": 0.4,
+    "hasar": 0.35
+   }
+  },
+  {
+   "anahtar": "UI_RW_HOUSEFIRE",
+   "runler": [
+    "ITM_108",
+    "ITM_110",
+    "ITM_105"
+   ],
+   "yuvalar": [
+    "silah"
+   ],
+   "sabit": {
+    "ates_hasar": 14,
+    "hasar": 0.3,
+    "kritik": 0.06
+   },
+   "etki": {
+    "tur": "patlayan_olu",
+    "sans": 0.8,
+    "oran": 0.35,
+    "yaricap": 2.8
+   }
+  },
+  {
+   "anahtar": "UI_RW_HOMEWARD",
+   "runler": [
+    "ITM_111",
+    "ITM_104",
+    "ITM_109",
+    "ITM_103"
+   ],
+   "yuvalar": [
+    "silah",
+    "zirh"
+   ],
+   "sabit": {
+    "hiz": 0.12,
+    "can": 0.2,
+    "can_calma": 0.03,
+    "direnc_hepsi": 0.12
+   },
+   "etki": {
+    "tur": "son_nefes",
+    "bekleme": 60,
+    "can": 0.5
+   }
+  }
+ ]
+}

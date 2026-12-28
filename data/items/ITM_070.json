@@ -1,0 +1,21 @@
+{
+ "id": "ITM_070",
+ "ad": "Keten Sargı",
+ "yuva": "eldiven",
+ "kalite": "normal",
+ "seviye": 3,
+ "temel": {
+  "stat": "bekleme",
+  "artis": -0.05
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "wraps",
+  "renk": "c8b898",
+  "malzeme": "linen"
+ }
+}

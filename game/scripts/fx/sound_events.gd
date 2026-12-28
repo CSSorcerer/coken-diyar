@@ -85,6 +85,10 @@ func _fight() -> void:
 	var book: RefCounted = main.skill_view.book
 	book.cast.connect(func(behavior: String) -> void: audio.event(behavior + "_salinir"))
 	book.landed.connect(func(at: Vector3, _radius: float, behavior: String) -> void: audio.event(behavior + "_carpar", at))
+	# Yeteneğin öbür anları: önce davranışın kendi olayı (cagir_dalis), yoksa hepsinin ortak olayı (yetenek_tahsil).
+	book.acted.connect(func(what: String, at: Vector3, data: Dictionary) -> void:
+		var own := "%s_%s" % [book.skills.get(data.get("id", ""), {}).get("davranis", ""), what]
+		audio.event(own if audio.rules.has(own) else "yetenek_" + what, at))
 	book.burned.connect(func(at: Vector3) -> void: audio.event("iz_yanar", at))
 
 # --- Zemin ve tuzak ---

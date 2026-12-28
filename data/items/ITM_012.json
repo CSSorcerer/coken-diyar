@@ -9,5 +9,13 @@
  "boyut": [
   2,
   2
- ]
+ ],
+ "kalite": "normal",
+ "seviye": 1,
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "gloves",
+  "renk": "9c7a4e",
+  "malzeme": "hide"
+ }
 }

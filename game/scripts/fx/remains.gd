@@ -19,6 +19,9 @@ static func of(model: String) -> Dictionary:
 		_done[model] = _cut(model)
 	return _done[model]
 
+static func drop(model: String) -> void:
+	_done.erase(model)
+
 static func _cut(model: String) -> Dictionary:
 	var out := {}
 	var scene := Models.instance(model)

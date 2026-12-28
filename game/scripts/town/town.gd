@@ -2,6 +2,8 @@ extends Node3D
 ## Fenerli Köy ve bölge geçişi. Kasabadayken saha durdurulup gizlenir;
 ## dönünce canavarlar ve ganimet bıraktığın gibidir.
 
+signal entered
+
 const TileRoom := preload("res://game/scripts/map/tile_room.gd")
 const Trade := preload("res://game/scripts/items/trade.gd")
 const QuestScreen := preload("res://game/scripts/ui/quest_screen.gd")
@@ -17,6 +19,7 @@ const TOWN_WAYPOINT := Vector3(0, 0, 6)
 
 var main: Node3D
 var inside := false
+var fallen := "" ## Kahramanın düştüğü bölge: geçidi olmasa da oraya dönülebilir.
 var return_at := Vector3.INF ## Kapıyla gelindiyse dönülecek yer.
 var people: Array[Dictionary] = []
 var screen := TownScreen.new()
@@ -48,10 +51,6 @@ func setup(main_node: Node3D, denge: Dictionary) -> void:
 	screen.inventory = main.inventory
 	screen.stash = main.stash
 	screen.prices = denge["fiyat"]
-	for rarity: String in denge["fiyat"]["stok"]:
-		var item: Dictionary = main.loot.make_item(rarity)
-		item["tanimli"] = true
-		screen.stock.append(item)
 	var ui: Node = main.get_node("Ui")
 	# Köşe düğmelerinin simgesi ve yeri: ui/desktop_layout.gd.
 	portal_button = Kit.button(ui, "", Rect2(24, 24, 72, 72), use_portal, "Duz")
@@ -69,6 +68,7 @@ func _add_person(data: Dictionary) -> void:
 	node.setup(data)
 	node.is_open = func() -> bool: return screen._panel != null and screen.mode == "sandik"
 	add_child(node)
+	_floor.solids.add(node.position, 0.42)
 	people.append({"veri": data, "konum": node.position, "etiket": node.label, "dugum": node})
 
 func _field_nodes() -> Array:
@@ -90,10 +90,11 @@ func _set_zone(town: bool) -> void:
 	var player: Node3D = main.player
 	player.ground = ground
 	player.is_blocked = ground.is_blocked
+	player.solids = ground.solids
 	player.half_extent = ground.grid.width * ground.tile_size * 0.5 - 0.4
 	player.half_depth = ground.grid.height * ground.tile_size * 0.5 - 0.4
 	player.push = Vector3.ZERO
-	main.skill_view.book.trail.clear()
+	main.skill_view.book.clear()
 	var v := FileAccess.get_file_as_string("res://version.txt").strip_edges()
 	main.get_node("Ui/Label").text = "%s\nv%s · #%06d" % [tr("UI_TOWN" if town else main.map_id + "_NAME"), v, main.map_seed]
 
@@ -102,13 +103,15 @@ func enter(back := Vector3.INF) -> void:
 	return_at = back
 	_set_zone(true)
 	_place(Vector3.ZERO)
+	entered.emit()
 
 func leave() -> void:
 	# Geçidi olmayan bölgeye (arena) yalnız kapıyla dönülür.
-	if return_at == Vector3.INF and not _has_waypoint():
+	if return_at == Vector3.INF and not _has_waypoint() and fallen != main.map_id:
 		main.load_map(FIRST_MAP)
 	_set_zone(false)
 	_place(main.start_at if return_at == Vector3.INF else return_at)
+	fallen = ""
 	# Döner dönmez vurulma olmasın.
 	main.player.health.invulnerable = 1.5
 
@@ -117,6 +120,8 @@ func current_floor() -> Node3D:
 
 ## Geçitle bir bölgeye gider. Son bölge bırakıldığı gibidir; başkası yeniden kurulur.
 func travel(map: String) -> void:
+	if not Packs.open_road(map, travel.bind(map)):
+		return
 	return_at = Vector3.INF
 	if map != main.map_id:
 		main.load_map(map)
@@ -126,7 +131,10 @@ func _has_waypoint() -> bool:
 	return not Db.get_data(main.map_id).has("gecitsiz")
 
 func descend() -> void:
-	main.load_map(Db.get_data(main.map_id)["cikis"])
+	var next: String = Db.get_data(main.map_id)["cikis"]
+	if not Packs.open_road(next, descend):
+		return
+	main.load_map(next)
 	return_at = Vector3.INF
 	_set_zone(false)
 	_place(main.start_at)

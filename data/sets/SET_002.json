@@ -1,0 +1,27 @@
+{
+ "id": "SET_002",
+ "ad": "Mezarcının Hakkı",
+ "parcalar": [
+  "ITM_131",
+  "ITM_132",
+  "ITM_133"
+ ],
+ "bonus": {
+  "2": {
+   "silah_hasari": 3,
+   "can": 0.1
+  },
+  "3": {
+   "kritik": 0.08,
+   "oldurme_can": 3
+  }
+ },
+ "etki": {
+  "3": {
+   "tur": "patlayan_olu",
+   "sans": 0.35,
+   "oran": 0.3,
+   "yaricap": 2.4
+  }
+ }
+}

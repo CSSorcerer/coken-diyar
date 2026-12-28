@@ -9,9 +9,6 @@ const SkillFx := preload("res://game/scripts/fx/skill_fx.gd")
 
 var t: SceneTree ## tests/run.gd
 
-func _init(runner: SceneTree) -> void:
-	t = runner
-
 func _cfg() -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_string("res://data/olay.json"))
 

@@ -1,0 +1,30 @@
+{
+ "id": "ITM_112",
+ "ad": "Tabut Taşıyanın Meşalesi",
+ "yuva": "silah",
+ "seviye": 4,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 5
+ },
+ "boyut": [
+  1,
+  3
+ ],
+ "sabit": {
+  "ates_hasar": 4,
+  "mana": 0.1
+ },
+ "simge": {
+  "tur": "staff",
+  "renk": "ff7a30",
+  "malzeme": "charred oak"
+ },
+ "etki": {
+  "tur": "patlayan_olu",
+  "sans": 0.5,
+  "oran": 0.25,
+  "yaricap": 2.2
+ },
+ "gerekli_seviye": 3
+}

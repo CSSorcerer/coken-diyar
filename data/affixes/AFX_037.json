@@ -1,0 +1,15 @@
+{
+ "id": "AFX_037",
+ "ad": "Son Dakikanın",
+ "tur": "son",
+ "grup": "bekleme",
+ "stat": "bekleme",
+ "min": -0.22,
+ "max": -0.17,
+ "seviye": 24,
+ "yuvalar": [
+  "silah",
+  "eldiven"
+ ],
+ "siklik": 4
+}

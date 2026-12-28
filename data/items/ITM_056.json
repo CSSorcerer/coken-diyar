@@ -1,0 +1,26 @@
+{
+ "id": "ITM_056",
+ "ad": "Ölçümcü Sırığı",
+ "yuva": "silah",
+ "kalite": "ustun",
+ "seviye": 16,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 8
+ },
+ "boyut": [
+  1,
+  4
+ ],
+ "yuva_sayisi": 3,
+ "simge": {
+  "tur": "pole",
+  "renk": "607080",
+  "malzeme": "oak and brass"
+ },
+ "ozellik": {
+  "alan": 0.18
+ },
+ "gerekli_seviye": 12,
+ "gerekli_guc": 15
+}

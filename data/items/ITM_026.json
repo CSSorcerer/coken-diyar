@@ -1,0 +1,25 @@
+{
+ "id": "ITM_026",
+ "ad": "Gören Mercek",
+ "yuva": "yuzuk",
+ "kalite": "seckin",
+ "seviye": 24,
+ "temel": {
+  "stat": "sans",
+  "artis": 0.27
+ },
+ "boyut": [
+  1,
+  1
+ ],
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "ring",
+  "renk": "7fe0e8",
+  "malzeme": "crystal"
+ },
+ "ozellik": {
+  "altin_bulma": 0.2
+ },
+ "gerekli_seviye": 18
+}

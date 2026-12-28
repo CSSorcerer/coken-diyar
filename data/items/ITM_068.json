@@ -1,0 +1,27 @@
+{
+ "id": "ITM_068",
+ "ad": "Anıt Mezar Zırhı",
+ "yuva": "zirh",
+ "kalite": "ustun",
+ "seviye": 18,
+ "temel": {
+  "stat": "savunma",
+  "artis": 14
+ },
+ "boyut": [
+  2,
+  3
+ ],
+ "yuva_sayisi": 3,
+ "simge": {
+  "tur": "plate",
+  "renk": "7a7a80",
+  "malzeme": "carved steel"
+ },
+ "ozellik": {
+  "can": 0.1,
+  "hiz": -0.03
+ },
+ "gerekli_seviye": 14,
+ "gerekli_guc": 35
+}

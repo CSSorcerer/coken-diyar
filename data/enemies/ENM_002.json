@@ -9,5 +9,21 @@
  "model": "MDL_027",
  "atis_bekleme": 2.4,
  "mermi_hizi": 6,
- "model_olcek": 0.8
+ "model_olcek": 0.8,
+ "mermi": {
+  "tur": "isik"
+ },
+ "direnc": {
+  "isik": 0.3,
+  "zehir": 0.5,
+  "buz": -0.2
+ },
+ "etki_direnc": {
+  "kanama": 1.0
+ },
+ "olum": {
+  "tur": "bosal",
+  "parca": 3,
+  "iz": "bez"
+ }
 }

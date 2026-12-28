@@ -1,0 +1,42 @@
+{
+ "id": "ENM_004",
+ "ad": "Geri Dönen",
+ "can": 24,
+ "hiz": 3.1,
+ "hasar": 9,
+ "tecrube": 3,
+ "model": "MDL_060",
+ "model_olcek": 0.86,
+ "davranis": "gomulu",
+ "uyanma_m": 4.6,
+ "cikma_sn": 0.9,
+ "gomulme_can": 0.45,
+ "gomme_sn": 0.7,
+ "yeralti_sn": 1.7,
+ "vurus": {
+  "tur": "fiziksel",
+  "etki": {
+   "kanama": [
+    2.0,
+    3.0
+   ]
+  }
+ },
+ "direnc": {
+  "zehir": 0.6,
+  "isik": -0.25
+ },
+ "obek_boyut": [
+  2,
+  4
+ ],
+ "adlar": 2,
+ "olum": {
+  "tur": "kapan",
+  "parca": 6,
+  "iz": "mektup"
+ },
+ "yasak_ozellik": [
+  "isinlanan"
+ ]
+}

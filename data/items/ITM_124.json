@@ -1,0 +1,30 @@
+{
+ "id": "ITM_124",
+ "ad": "Meşgul Eller",
+ "yuva": "eldiven",
+ "seviye": 7,
+ "temel": {
+  "stat": "bekleme",
+  "artis": -0.1
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "sabit": {
+  "can_calma": 0.02,
+  "savunma": 3
+ },
+ "simge": {
+  "tur": "wraps",
+  "renk": "b08a70",
+  "malzeme": "stained linen"
+ },
+ "etki": {
+  "tur": "hasat",
+  "basamak": 0.04,
+  "en_cok": 10,
+  "sure": 5.0
+ },
+ "gerekli_seviye": 5
+}

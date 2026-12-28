@@ -1,0 +1,30 @@
+{
+ "id": "ENM_024",
+ "ad": "Ocak Atı",
+ "can": 51,
+ "hiz": 3.0,
+ "hasar": 20,
+ "tecrube": 3,
+ "model": "MDL_087",
+ "davranis": "sicra",
+ "sicra": {
+  "menzil": 6.5,
+  "uyari": 0.7,
+  "yaricap": 1.4,
+  "bekleme": 2.6
+ },
+ "buz_izi": {
+  "sure": 3.0,
+  "genislik": 0.8
+ },
+ "yaricap": 0.55,
+ "direnc": {
+  "buz": 0.75
+ },
+ "olum": {
+  "tur": "cok",
+  "parca": 4,
+  "iz": "nal_izi"
+ },
+ "adlar": 1
+}

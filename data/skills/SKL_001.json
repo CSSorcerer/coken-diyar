@@ -7,9 +7,18 @@
  "davranis": "koli",
  "mana": 15,
  "bekleme": 4,
- "hasar": 30,
- "hasar_seviye": 12,
+ "hasar": 22,
+ "hasar_seviye": 8,
  "yaricap": 2.5,
  "adet": 1,
- "gerekli_seviye": 2
+ "gerekli_seviye": 1,
+ "satir": 0,
+ "sutun": 0,
+ "hasar_turu": "fiziksel",
+ "etiket": "koli",
+ "menzil": 10,
+ "sinerji": {
+  "SKL_041": 0.05,
+  "SKL_043": 0.04
+ }
 }

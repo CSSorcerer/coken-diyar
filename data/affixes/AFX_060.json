@@ -1,0 +1,16 @@
+{
+ "id": "AFX_060",
+ "ad": "Dikenliğin",
+ "tur": "son",
+ "grup": "yansitma",
+ "stat": "yansitma",
+ "min": 0.21,
+ "max": 0.45,
+ "seviye": 11,
+ "yuvalar": [
+  "zirh",
+  "yan_el",
+  "kemer"
+ ],
+ "siklik": 5
+}

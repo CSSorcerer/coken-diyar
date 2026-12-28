@@ -41,6 +41,12 @@ func open(item: Dictionary, inventory: RefCounted, extra := "", compare := true)
 	var worn: Dictionary = inventory.equipped.get(inventory.slot_for(item), {}) if compare else {}
 	if not worn.is_empty():
 		_column(worn, inventory, tr("UI_EQUIPPED"), "")
+		var change := ItemText.compare(item, worn, inventory)
+		if not change.is_empty():
+			var box := _row.get_child(0)
+			_text(box, tr("UI_IF_WORN"), 15, Kit.FADED)
+			for row in change:
+				_text(box, row["yazi"], 16, row["renk"])
 	visible = true
 	reset_size()
 	queue_redraw()
@@ -66,14 +72,20 @@ func _column(item: Dictionary, inventory: RefCounted, head: String, extra: Strin
 	var box := VBoxContainer.new()
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_theme_constant_override("separation", 3)
+	box.custom_minimum_size.x = 300.0
 	_row.add_child(box)
 	if head != "":
 		_text(box, head, 15, Kit.FADED)
 	_text(box, ItemText.title(item), 24, ItemText.color(item), "Baslik")
-	_text(box, tr("UI_SLOT_" + String(inventory.items[item["item"]]["yuva"]).to_upper()), 15, Kit.FADED)
+	_text(box, ItemText.kind_line(item, inventory), 15, Kit.FADED)
 	_text(box, ItemText.lines(item, inventory), 18, Color(0.76, 0.83, 1.0))
+	for need: Dictionary in ItemText.needs(item, inventory):
+		if need["tamam"]: # Tutmayan şart satırların içinde yazar.
+			_text(box, need["yazi"], 15, Kit.FADED)
+	if ItemText.lore(item) != "":
+		_text(box, ItemText.lore(item), 15, ItemText.LORE).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if extra != "":
 		_text(box, extra, 18, Kit.GOLD)
 
-func _text(box: Control, text: String, px: int, tint: Color, kind := "") -> void:
-	Kit.label(box, text, Vector2.ZERO, px, kind, tint)
+func _text(box: Control, text: String, px: int, tint: Color, kind := "") -> Label:
+	return Kit.label(box, text, Vector2.ZERO, px, kind, tint)

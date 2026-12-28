@@ -9,9 +9,14 @@ func _init() -> void:
 			var before := fails
 			call(m.name)
 			print(("OK   " if fails == before else "HATA ") + str(m.name))
-	for file in DirAccess.get_files_at("res://tests"): # Ayrı dosyadaki bölümler: tests/bolum_*.gd
+	# Bölüm sınamaları: tests/bolum_*.gd (`t`: bu betik). Topluca koşan (`run`) da, tek tek sayılan (`test_*`) da olur.
+	for file in DirAccess.get_files_at("res://tests"):
 		if file.begins_with("bolum_") and file.ends_with(".gd"):
-			var part: RefCounted = load("res://tests/" + file).new(self)
+			var part: Object = (load("res://tests/" + file) as GDScript).new()
+			if part.has_method("run"):
+				part.run(self)
+				continue
+			part.t = self
 			for m in part.get_method_list():
 				if str(m.name).begins_with("test_"):
 					var before := fails
@@ -307,7 +312,7 @@ func test_seviye_atlama() -> void:
 	check(h.level == 2 and h.points == 5 and h.skill_points == 1, "seviye %d puan %d" % [h.level, h.points])
 	check(h.health.hp == h.health.max_hp, "seviye atlayınca can dolmalı")
 	h.gain(100000.0)
-	check(h.level == 15 and h.xp == 0.0, "seviye sınırı")
+	check(h.level == h.max_level and h.xp == 0.0, "seviye sınırı")
 
 func test_nitelik_gucu_degistirir() -> void:
 	var h := _hero()
@@ -379,13 +384,13 @@ func test_esya_uretimi_ve_oranlar() -> void:
 	var counts := {"siradan": 0, "buyulu": 0, "nadir": 0, "set": 0, "benzersiz": 0}
 	for n in 10000:
 		counts[l.roll_rarity(0.0)] += 1
-	check(absf(counts["siradan"] / 10000.0 - 0.64) < 0.02 and counts["benzersiz"] > 20 and counts["benzersiz"] < 140 and absf(counts["nadir"] / 10000.0 - 0.08) < 0.01, "oranlar: %s" % str(counts))
+	check(absf(counts["siradan"] / 10000.0 - 0.68) < 0.02 and counts["benzersiz"] > 20 and counts["benzersiz"] < 140 and absf(counts["nadir"] / 10000.0 - 0.052) < 0.01, "oranlar: %s" % str(counts))
 	for n in 200:
 		var item: Dictionary = l.make_item("nadir")
 		var seen := {}
 		for rolled: Array in item["ekler"]:
 			seen[rolled[0]] = true
-		check(seen.size() == item["ekler"].size() and seen.size() >= 3 and not seen.has("AFX_008") and not item["tanimli"], "nadir eşya: %s" % str(item))
+		check(seen.size() == item["ekler"].size() and seen.size() >= 3 and not item["tanimli"], "nadir eşya: %s" % str(item))
 	var champion: Array = l.drops({"tecrube": 3, "sampiyon": true}, 0.0).filter(func(d: Dictionary) -> bool: return d["tur"] == "esya")
 	check(champion.size() == 2 and champion[0]["esya"]["nadirlik"] != "siradan", "şampiyon ganimeti")
 
@@ -430,14 +435,14 @@ func _book() -> RefCounted:
 
 func test_yetenek_ogrenme() -> void:
 	var b := _book()
-	check(b.blocked("SKL_001") == "seviye", "seviye şartı")
+	check(b.blocked("SKL_030") == "seviye", "seviye şartı")
 	b.hero.level = 6
 	b.hero.skill_points = 3
 	check(b.blocked("SKL_022") == "kosul", "ön koşul")
 	check(b.learn("SKL_019") and b.slots[0] == "SKL_019", "öğrenince yuvaya gelmeli")
 	check(b.learn("SKL_001") and b.slots[1] == "SKL_001", "ikinci yuva")
 	b.assign("SKL_001", 0)
-	check(b.slots == ["SKL_001", "SKL_019"], "yuva değişimi: %s" % str(b.slots))
+	check(b.slots.slice(0, 2) == ["SKL_001", "SKL_019"], "yuva değişimi: %s" % str(b.slots))
 	check(b.learn("SKL_022") and b.hero.skill_points == 0 and not b.learn("SKL_022"), "puan bitti")
 
 func test_yetenek_kullanimi() -> void:
@@ -1294,12 +1299,3 @@ func test_acilis_sahnesi() -> void:
 	check(view.has_method("warm_layers"), "sürü ısıtma katmanı vermiyor")
 	view.free()
 
-
-func test_arayuz() -> void:
-	load("res://tests/bolum_arayuz.gd").new().run(check)
-
-
-func test_sesler() -> void:
-	var part: RefCounted = load("res://tests/bolum_ses.gd").new()
-	part.check = check
-	part.run()

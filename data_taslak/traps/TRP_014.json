@@ -1,0 +1,16 @@
+{
+ "id": "TRP_014",
+ "ad": "Dönen Dalga",
+ "model": "MDL_093",
+ "parca": [
+  "dalga_dip",
+  "dalga"
+ ],
+ "davranis": "dongu",
+ "aralik": 6.0,
+ "uyari": 1.1,
+ "aktif": 0.8,
+ "hasar": 14,
+ "yaricap": 2.0,
+ "savurma": 6
+}

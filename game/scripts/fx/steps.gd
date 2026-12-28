@@ -4,7 +4,7 @@ extends RefCounted
 
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
 const CONTACTS := [0.3, 0.8] ## Koşu klibinde ayağın yere bastığı anlar (0-1).
-const BEATS := {"kabuk": 4, "plaka": 2, "kefen": 1, "mezar": 2} ## Koşu klibinde kaç basış.
+const BEATS := {"kabuk": 4, "plaka": 2, "kefen": 1, "mezar": 2, "toprak": 2, "yas": 1, "kagit": 1} ## Koşu klibinde kaç basış.
 
 var s: Node3D
 var _rig: Node3D
@@ -97,7 +97,7 @@ func _monsters() -> void:
 		if not d.has("size") or swarm.falling[i] > 0.0 or not d["clip"] in ["run", "charge"] or not s.seen(swarm.pos[i], far):
 			continue
 		var body: String = s.cfg["beden"].get(swarm.kind[i], "kabuk")
-		var clip: float = {"kabuk": 0.5, "kefen": 1.0, "plaka": 0.4 if d["clip"] == "charge" else 0.8, "mezar": 1.2}[body]
+		var clip: float = {"kabuk": 0.5, "kefen": 1.0, "plaka": 0.4 if d["clip"] == "charge" else 0.8, "mezar": 1.2}.get(body, 1.0)
 		var beat := int(d["t"] / clip * BEATS[body])
 		if beat == d.get("adim", -1):
 			continue
@@ -125,6 +125,15 @@ func _track(body: String, at: Vector3, way: Vector3, beat: int, rush: bool, size
 		"kefen": # Yere değmez: geçtiği yerde kırağı ve soğuk buğu kalır.
 			out.mark(Sprites.FROST, at, 0.7 * size, 4.0, Color(0.35, 0.75, 0.7, 0.24), out.rng.randf() * TAU, 1.0, 1.3)
 			out.fly(Sprites.MIST, Sprites.FACE, at + Vector3(0, 0.25, 0), -way * 0.4, 1.4, 0.5, 1.2, Color(0.5, 0.85, 0.8, 0.2), 0.0, 0.0, 1.0, 0.4)
+		"toprak": # Geri Dönen bastığı yere mezarının toprağını bırakır.
+			out.mark(Sprites.SOLE, at + side, 0.34 * size, 5.0, Color(0.08, 0.05, 0.03, 0.5), yaw)
+			if beat % 4 == 0:
+				out.burst(Sprites.CLOD, Sprites.TUMBLE, at + side, 1, 1.0, 0.9, 0.12, Color.WHITE, 0.0, 12.0)
+		"yas": # Mumları damlar: geçtiği yol mumla işaretlidir.
+			out.mark(Sprites.RIPPLE, at + side, 0.2 * size, 9.0, Color(0.95, 0.88, 0.72, 0.6), yaw)
+		"kagit": # Uçar; ardından kırpıntı süzülür.
+			if out.rng.randf() < 0.4:
+				out.burst(Sprites.LETTER, Sprites.TUMBLE, at + Vector3(0, 1.0, 0), 1, 0.5, 0.2, 0.12, Color(1.0, 0.94, 0.8), 0.0, 1.4, -way, 1.8)
 		"mezar":
 			out.mark(Sprites.CRACK, at + side * 2.0, 1.1, 7.0, Color(0.0, 0.0, 0.0, 0.6), out.rng.randf() * TAU)
 			s.puff(at + side * 2.0, 3, 1.0, 0.4)

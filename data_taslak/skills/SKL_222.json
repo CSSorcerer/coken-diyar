@@ -1,0 +1,14 @@
+{
+ "id": "SKL_222",
+ "ad": "Sakin El",
+ "sinif": "CHR_005",
+ "agac": "saniye",
+ "en_cok": 10,
+ "tur": "pasif",
+ "stat": "bekleme",
+ "artis": -0.03,
+ "gerekli_seviye": 4,
+ "on_kosul": "SKL_220",
+ "satir": 1,
+ "sutun": 1
+}

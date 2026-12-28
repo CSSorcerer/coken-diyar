@@ -1,0 +1,28 @@
+{
+ "id": "ITM_096",
+ "ad": "Yürek Kemiği",
+ "yuva": "tas",
+ "cins": "bone",
+ "kademe": 3,
+ "seviye": 23,
+ "boyut": [
+  1,
+  1
+ ],
+ "yuvada": {
+  "silah": {
+   "can_calma": 0.03
+  },
+  "zirh": {
+   "savunma": 6
+  },
+  "yan_el": {
+   "yansitma": 0.4
+  }
+ },
+ "simge": {
+  "tur": "gem",
+  "renk": "e0d8c0",
+  "malzeme": "polished bone"
+ }
+}

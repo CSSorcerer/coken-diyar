@@ -1,0 +1,20 @@
+{
+ "id": "MDL_079",
+ "ad": "Boyanmış Parşömen Ana",
+ "sahip": "BOS_002",
+ "betik": "tools/blender/MDL_079.py",
+ "dosya": "assets/models/MDL_079.glb",
+ "ucgen_butce": 6000,
+ "klipler": [
+  "idle",
+  "run",
+  "fan",
+  "slam",
+  "cast",
+  "read",
+  "hurt",
+  "stage",
+  "die"
+ ],
+ "kemik_en_cok": 32
+}

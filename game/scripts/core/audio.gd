@@ -100,7 +100,7 @@ func event(what: String, at := Vector3.INF, boost := 0.0, pitch := 1.0) -> bool:
 	heard[what] = int(heard.get(what, 0)) + 1
 	var spread: float = rule.get("perde", 0.06)
 	var job := {"ad": what, "onem": int(rule.get("onem", 1)), "db": float(rule.get("db", 0.0)) + boost + place["db"], "yan": place["yan"],
-		"perde": pitch * randf_range(1.0 - spread, 1.0 + spread), "yol": "Efekt" if rule.has("arayuz") else "Dunya"}
+		"perde": pitch * float(rule.get("ton", 1.0)) * randf_range(1.0 - spread, 1.0 + spread), "yol": "Efekt" if rule.has("arayuz") else "Dunya"}
 	for id: String in rule["ses"]:
 		job["dosya"] = _pick(id)
 		_start(job)
@@ -196,6 +196,12 @@ func load_file(path: String) -> AudioStream:
 	if not _streams.has(path):
 		_streams[path] = load(path) if path != "" and ResourceLoader.exists(path) else null
 	return _streams[path]
+
+## Sonradan inen perde paketinin sesleri: bulunamadı diye sessiz sayılanlar yeniden aranır.
+func forget_missing() -> void:
+	for path: String in _streams.keys():
+		if _streams[path] == null:
+			_streams.erase(path)
 
 func _process(_delta: float) -> void:
 	if not _cold.is_empty():

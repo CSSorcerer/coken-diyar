@@ -1,0 +1,13 @@
+{
+ "id": "NPC_006",
+ "ad": "Otacı Sabiha",
+ "gorev": "sifaci",
+ "harita": "MAP_011",
+ "konum": [
+  5,
+  -3
+ ],
+ "renk": "70b878",
+ "model": "MDL_103",
+ "parca": "sabiha"
+}

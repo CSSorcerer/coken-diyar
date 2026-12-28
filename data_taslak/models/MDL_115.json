@@ -1,0 +1,21 @@
+{
+ "id": "MDL_115",
+ "ad": "Çağrılar: fenerci ruh ve eller",
+ "sahip": "CHR_004",
+ "betik": "tools/blender/MDL_115.py",
+ "dosya": "assets/models/MDL_115.glb",
+ "ucgen_butce": 4000,
+ "parcalar": [
+  "fenerci_ruh",
+  "kalabalik",
+  "eller",
+  "mezar_mumu"
+ ],
+ "klipler": [
+  "idle",
+  "run",
+  "attack",
+  "die"
+ ],
+ "kemik_en_cok": 24
+}

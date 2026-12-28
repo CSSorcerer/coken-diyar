@@ -1,0 +1,19 @@
+{
+ "id": "AFX_019",
+ "ad": "Dipsiz",
+ "tur": "on",
+ "grup": "mana",
+ "stat": "mana",
+ "min": 0.21,
+ "max": 0.32,
+ "seviye": 22,
+ "yuvalar": [
+  "yan_el",
+  "baslik",
+  "kemer",
+  "yuzuk",
+  "muska",
+  "silah"
+ ],
+ "siklik": 5
+}

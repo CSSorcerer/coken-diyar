@@ -1,0 +1,25 @@
+{
+ "id": "ITM_040",
+ "ad": "Deniz Feneri Asası",
+ "yuva": "silah",
+ "kalite": "seckin",
+ "seviye": 24,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 20
+ },
+ "boyut": [
+  1,
+  3
+ ],
+ "yuva_sayisi": 3,
+ "simge": {
+  "tur": "staff",
+  "renk": "ffd070",
+  "malzeme": "white oak, crystal"
+ },
+ "ozellik": {
+  "isik_hasar": 4
+ },
+ "gerekli_seviye": 18
+}

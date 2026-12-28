@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Kaba tempo tahmini: seviye ve gereken/olası hasar. Oyun denemesinin yerini tutmaz."""
-import json,pathlib
+import json,pathlib,sys
+if sys.argv[1:2]==["ganimet"]: # Ganimet ve ekonomi: ayrı dosyada.
+    import ganimet_sim;ganimet_sim.main(int(sys.argv[2]) if len(sys.argv)>2 else 60);sys.exit()
 R=pathlib.Path(__file__).resolve().parent.parent/"data"
 j=lambda p:json.loads((R/p).read_text(encoding="utf-8"))
 b=j("denge.json");w=j("waves/WAV_001.json");E={f.stem:json.loads(f.read_text(encoding="utf-8")) for f in (R/"enemies").glob("*.json")}

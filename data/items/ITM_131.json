@@ -1,0 +1,26 @@
+{
+ "id": "ITM_131",
+ "ad": "Mezarcının Küreği",
+ "yuva": "silah",
+ "seviye": 7,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 8
+ },
+ "boyut": [
+  1,
+  3
+ ],
+ "sabit": {
+  "bekleme": 0.1,
+  "savunma": 2
+ },
+ "simge": {
+  "tur": "spade",
+  "renk": "8a7050",
+  "malzeme": "matched set"
+ },
+ "gerekli_seviye": 5,
+ "gerekli_guc": 10,
+ "set": "SET_002"
+}

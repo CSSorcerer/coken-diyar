@@ -1,0 +1,26 @@
+{
+ "id": "ITM_075",
+ "ad": "Diyarın Son Halkası",
+ "yuva": "kemer",
+ "kalite": "seckin",
+ "seviye": 27,
+ "temel": {
+  "stat": "savunma",
+  "artis": 10
+ },
+ "boyut": [
+  2,
+  1
+ ],
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "chain",
+  "renk": "90a0b0",
+  "malzeme": "star iron"
+ },
+ "ozellik": {
+  "can": 0.12
+ },
+ "gerekli_seviye": 20,
+ "gerekli_guc": 40
+}

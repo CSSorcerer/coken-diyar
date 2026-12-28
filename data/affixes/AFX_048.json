@@ -1,0 +1,15 @@
+{
+ "id": "AFX_048",
+ "ad": "Mahşerin",
+ "tur": "son",
+ "grup": "oldurme_can",
+ "stat": "oldurme_can",
+ "min": 3,
+ "max": 5,
+ "seviye": 17,
+ "yuvalar": [
+  "silah",
+  "muska"
+ ],
+ "siklik": 4
+}

@@ -1,0 +1,27 @@
+{
+ "id": "ITM_069",
+ "ad": "Bekçi Siperi",
+ "yuva": "zirh",
+ "kalite": "seckin",
+ "seviye": 30,
+ "temel": {
+  "stat": "savunma",
+  "artis": 26
+ },
+ "boyut": [
+  2,
+  3
+ ],
+ "yuva_sayisi": 4,
+ "simge": {
+  "tur": "plate",
+  "renk": "50586a",
+  "malzeme": "tomb steel"
+ },
+ "ozellik": {
+  "can": 0.18,
+  "hiz": -0.03
+ },
+ "gerekli_seviye": 22,
+ "gerekli_guc": 60
+}

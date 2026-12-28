@@ -1,0 +1,25 @@
+{
+ "id": "ITM_071",
+ "ad": "Kırıkçı Sargısı",
+ "yuva": "eldiven",
+ "kalite": "ustun",
+ "seviye": 14,
+ "temel": {
+  "stat": "bekleme",
+  "artis": -0.08
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "yuva_sayisi": 0,
+ "simge": {
+  "tur": "wraps",
+  "renk": "a89a80",
+  "malzeme": "waxed linen"
+ },
+ "ozellik": {
+  "kritik": 0.02
+ },
+ "gerekli_seviye": 10
+}

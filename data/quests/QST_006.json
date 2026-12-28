@@ -1,0 +1,25 @@
+{
+ "id": "QST_006",
+ "ad": "Mezarcının lambası",
+ "veren": "NPC_003",
+ "hedef": "bul",
+ "sayi": 1,
+ "bolge": "MAP_001",
+ "nesne": {
+  "yer": "issiz",
+  "parca": [
+   "MDL_024",
+   "fener"
+  ],
+  "olcek": 0.42,
+  "renk": "ff9a3a",
+  "bekci": {
+   "ENM_001": 4,
+   "ENM_002": 2
+  }
+ },
+ "odul": {
+  "altin": 80,
+  "esya_kimlik": "ITM_117"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "id": "AFX_023",
+ "ad": "Donuk",
+ "tur": "on",
+ "grup": "element",
+ "stat": "buz_hasar",
+ "min": 3,
+ "max": 6,
+ "seviye": 13,
+ "yuvalar": [
+  "silah",
+  "eldiven",
+  "yuzuk",
+  "muska"
+ ],
+ "siklik": 5
+}

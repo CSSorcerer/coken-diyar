@@ -1,0 +1,17 @@
+{
+ "id": "AFX_029",
+ "ad": "Bilge",
+ "tur": "on",
+ "grup": "yetenek",
+ "stat": "yetenek_hasar",
+ "min": 0.13,
+ "max": 0.24,
+ "seviye": 16,
+ "yuvalar": [
+  "silah",
+  "yan_el",
+  "baslik",
+  "muska"
+ ],
+ "siklik": 5
+}

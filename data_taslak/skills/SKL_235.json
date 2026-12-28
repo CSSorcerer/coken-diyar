@@ -1,0 +1,14 @@
+{
+ "id": "SKL_235",
+ "ad": "Yedek Parça",
+ "sinif": "CHR_005",
+ "agac": "zemberek",
+ "en_cok": 2,
+ "tur": "pasif",
+ "stat": "cagri_adet",
+ "artis": 1,
+ "gerekli_seviye": 8,
+ "on_kosul": "SKL_232",
+ "satir": 2,
+ "sutun": 2
+}

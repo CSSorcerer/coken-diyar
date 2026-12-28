@@ -15,6 +15,11 @@ static func of(id: String) -> Dictionary:
 		_sets[id] = _bake(id)
 	return _sets[id]
 
+## İleri perdenin canavarı bölgesinden çıkınca bellekten düşer.
+static func drop(id: String) -> void:
+	_sets.erase(id)
+	Models.drop(id)
+
 static func _bake(id: String) -> Dictionary:
 	var scene := Models.instance(id)
 	var body := scene.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
@@ -125,5 +130,8 @@ static func _posed(mat: Material, texture: Texture2D) -> ShaderMaterial:
 	out.shader = load("res://game/shaders/boya_poz.gdshader")
 	for key: String in ["renk", "kabartma", "kenar", "parlak"]:
 		out.set_shader_parameter(key, (mat as ShaderMaterial).get_shader_parameter(key))
+	var glow: Variant = (mat as ShaderMaterial).get_shader_parameter("nur") # Boyasının mavi ve kehribar yeri ışıyan canavarlar (2. perde).
+	if glow != null:
+		out.set_shader_parameter("nur", glow)
 	out.set_shader_parameter("pozlar", texture)
 	return out

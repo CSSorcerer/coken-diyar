@@ -1,0 +1,29 @@
+{
+ "id": "ITM_082",
+ "ad": "Kor Kırığı",
+ "yuva": "tas",
+ "cins": "ember",
+ "kademe": 1,
+ "seviye": 1,
+ "boyut": [
+  1,
+  1
+ ],
+ "yuvada": {
+  "silah": {
+   "ates_hasar": 2
+  },
+  "zirh": {
+   "can": 0.04
+  },
+  "yan_el": {
+   "direnc_ates": 0.08
+  }
+ },
+ "simge": {
+  "tur": "gem",
+  "renk": "e85a2a",
+  "malzeme": "fire opal"
+ },
+ "ust": "ITM_083"
+}

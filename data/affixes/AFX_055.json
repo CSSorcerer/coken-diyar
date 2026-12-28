@@ -1,0 +1,17 @@
+{
+ "id": "AFX_055",
+ "ad": "Hazinenin",
+ "tur": "son",
+ "grup": "altin",
+ "stat": "altin_bulma",
+ "min": 0.26,
+ "max": 0.5,
+ "seviye": 14,
+ "yuvalar": [
+  "eldiven",
+  "ayakkabi",
+  "yuzuk",
+  "muska"
+ ],
+ "siklik": 5
+}

@@ -5,7 +5,8 @@ const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const Routes := preload("res://game/scripts/ui/skill_routes.gd")
 const Pad := preload("res://game/scripts/ui/pad.gd")
 
-func run(check: Callable) -> void:
+func run(tree: SceneTree) -> void:
+	var check: Callable = tree.check
 	_icons(check)
 	_theme(check)
 	_routes(check)
@@ -49,8 +50,8 @@ func _routes(check: Callable) -> void:
 		if data.has("agac"):
 			skills[data["id"]] = data
 	# Ağaç büyüse de duraklar birbirine binmez, kâğıttan taşmaz.
-	for k in 9:
-		skills["SKL_9%02d" % k] = {"agac": "yol", "gerekli_seviye": 2 + k * 2, "tur": "pasif"}
+	for k in 4:
+		skills["SKL_9%02d" % k] = {"agac": "yol", "satir": 5 + k / 2, "sutun": k % 2, "tur": "pasif"}
 	var routes := Routes.new(skills, ["fener", "teslimat", "yol"])
 	check.call(routes.spots.size() == skills.size(), "her yeteneğin durağı olmalı")
 	for id: String in routes.spots:

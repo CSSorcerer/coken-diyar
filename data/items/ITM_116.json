@@ -1,0 +1,24 @@
+{
+ "id": "ITM_116",
+ "ad": "Yola İki Lamba",
+ "yuva": "silah",
+ "seviye": 24,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 22
+ },
+ "boyut": [
+  1,
+  3
+ ],
+ "sabit": {
+  "mermi_adet": 1,
+  "hasar": -0.1
+ },
+ "simge": {
+  "tur": "staff",
+  "renk": "ffd890",
+  "malzeme": "twin brass"
+ },
+ "gerekli_seviye": 18
+}

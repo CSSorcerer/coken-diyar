@@ -1,0 +1,15 @@
+{
+ "id": "AFX_036",
+ "ad": "Çalar Saatin",
+ "tur": "son",
+ "grup": "bekleme",
+ "stat": "bekleme",
+ "min": -0.16,
+ "max": -0.11,
+ "seviye": 12,
+ "yuvalar": [
+  "silah",
+  "eldiven"
+ ],
+ "siklik": 6
+}

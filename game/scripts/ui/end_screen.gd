@@ -46,4 +46,5 @@ func _paint(ci: Control) -> void:
 
 func _retry() -> void:
 	get_tree().paused = false
-	get_tree().reload_current_scene()
+	# Bölge silinmez: kasabada uyanılır (core/fall.gd).
+	get_tree().call_group("olum", "revive")

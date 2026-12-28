@@ -1,0 +1,29 @@
+{
+ "id": "ITM_122",
+ "ad": "Gönderilmemiş Mektuplar Paltosu",
+ "yuva": "zirh",
+ "seviye": 12,
+ "temel": {
+  "stat": "can",
+  "artis": 0.3
+ },
+ "boyut": [
+  2,
+  3
+ ],
+ "sabit": {
+  "direnc_zehir": 0.2,
+  "savunma": 5
+ },
+ "simge": {
+  "tur": "coat",
+  "renk": "d8c8a0",
+  "malzeme": "paper and thread"
+ },
+ "etki": {
+  "tur": "mana_kalkani",
+  "oran": 0.35,
+  "verim": 2.0
+ },
+ "gerekli_seviye": 9
+}

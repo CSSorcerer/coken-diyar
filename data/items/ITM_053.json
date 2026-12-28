@@ -1,0 +1,26 @@
+{
+ "id": "ITM_053",
+ "ad": "Nöbet Mumu",
+ "yuva": "silah",
+ "kalite": "ustun",
+ "seviye": 13,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 6
+ },
+ "boyut": [
+  1,
+  2
+ ],
+ "yuva_sayisi": 2,
+ "simge": {
+  "tur": "wand",
+  "renk": "d8b070",
+  "malzeme": "beeswax"
+ },
+ "ozellik": {
+  "bekleme": -0.13,
+  "mana": 0.12
+ },
+ "gerekli_seviye": 10
+}

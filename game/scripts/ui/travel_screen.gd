@@ -16,7 +16,8 @@ func _ready() -> void:
 
 ## Gidilecek tek yer varsa sormadan gider.
 func open() -> void:
-	if main.town.inside and main.hero.waypoints.size() <= 1:
+	var lost := _lost()
+	if main.town.inside and main.hero.waypoints.size() <= 1 and lost == "":
 		go(main.hero.waypoints[0])
 		return
 	get_tree().paused = true
@@ -31,17 +32,25 @@ func open() -> void:
 		var map: String = stop["harita"]
 		var text := tr("UI_TOWN") if map == "" else (tr(map + "_NAME") if stop["acik"] else tr("UI_UNKNOWN_PLACE"))
 		var b := Kit.button(stage, text, Rect2(stop["yer"] + Vector2(-124, 34), Vector2(248, 74)), go.bind(map), "Satir", 21)
+		if map == lost and lost != "":
+			b.text = "%s\n%s" % [tr("UI_WHERE_FELL"), text]
+			b.add_theme_font_size_override("font_size", 18)
 		b.disabled = not stop["acik"] or stop["burada"]
 	Kit.enter(_panel)
 
 ## Duraklar kâğıdın üstünde kıvrılan yola eşit aralıkla dizilir.
 func _plan() -> void:
 	_stops.clear()
-	var all := [""] + MAPS
+	var lost := _lost()
+	var all := [""] + MAPS + ([lost] if lost != "" else [])
 	for n in all.size():
 		var t := float(n) / maxf(all.size() - 1, 1.0)
 		var at := Vector2(lerpf(260, 1020, t), 336.0 + (112.0 if n % 2 == 0 else -86.0))
-		_stops.append({"harita": all[n], "yer": at, "acik": all[n] == "" or main.hero.waypoints.has(all[n]), "burada": main.town.inside if all[n] == "" else (not main.town.inside and main.map_id == all[n])})
+		_stops.append({"harita": all[n], "yer": at, "acik": all[n] == "" or main.hero.waypoints.has(all[n]) or all[n] == lost, "burada": main.town.inside if all[n] == "" else (not main.town.inside and main.map_id == all[n])})
+
+## Geçidi olmayan yerde (arena) düştüyse oraya dönüş yolu; yoksa "".
+func _lost() -> String:
+	return main.town.fallen if main.town.inside and not MAPS.has(main.town.fallen) else ""
 
 func _paint(ci: Control) -> void:
 	Kit.nine(ci, "panel", SHEET.grow(16))
@@ -54,7 +63,8 @@ func _paint(ci: Control) -> void:
 		for k in range(2, count - 1):
 			var t := float(k) / count
 			var at := a.lerp(b, t) + Vector2(0, -24 + sin(t * TAU) * 22.0)
-			if absf(at.x - a.x) > 60 and absf(at.x - b.x) > 60:
+			var clear := _stops.all(func(stop: Dictionary) -> bool: return not Rect2(stop["yer"] + Vector2(-136, 24), Vector2(272, 94)).has_point(at)) # Ayak izi yazının altından geçmez.
+			if clear and absf(at.x - a.x) > 48 and absf(at.x - b.x) > 48:
 				Kit.draw_turned(ci, "adim", at, Vector2(26, 26), (b - a).angle() + cos(t * TAU) * 0.4, Color(Kit.WAX, 0.9) if known else Color(Kit.INK, 0.25))
 	for stop in _stops:
 		var mark: String = Kit.MARKS.get(stop["harita"], "yer_mezar") if stop["acik"] else "yer_bilinmez"

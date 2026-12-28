@@ -18,5 +18,6 @@ python3 tools/doku_ayar.py --web "$K"
 godot --headless --path "$K" --import 2>&1 | tail -3
 godot --headless --path "$K" --import 2>&1 | tail -3
 godot --headless --path "$K" --export-release Web "$PWD/build/web/index.html" 2>&1 | tail -5
+python3 tools/paketler.py --ayir build/web/index.pck # 2-4. perdenin dosyaları ayrı pakete: oyunda sonra iner
 python3 tools/web/bitir.py build/web
 test -s build/web/index.pck && test -s build/windows/CokenDiyar.exe && echo "DERLEME TAMAM"

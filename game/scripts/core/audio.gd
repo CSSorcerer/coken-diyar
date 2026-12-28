@@ -81,8 +81,12 @@ func enter(look: String) -> void:
 func music(mood: String) -> void:
 	music_box.change(mood)
 
+var voice := "" ## Kahramanın ses adı (CHR `govde.ses`): `<ad>_<olay>` varsa onun yerine o çalar.
+
 ## Olayı çalar. `at`: olduğu yer (yersizse ortada), `boost`: ek güç (dB), `pitch`: ek perde.
 func event(what: String, at := Vector3.INF, boost := 0.0, pitch := 1.0) -> bool:
+	if voice != "" and rules.has(voice + "_" + what):
+		what = voice + "_" + what
 	var rule: Dictionary = rules.get(what, {})
 	if rule.is_empty():
 		return false

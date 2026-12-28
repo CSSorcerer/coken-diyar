@@ -72,6 +72,9 @@ func _hook() -> void:
 	if _hooked or main == null:
 		return
 	_hooked = true
+	swarm.did.connect(func(what: String, _at: Vector3, data: Dictionary) -> void:
+		if what == "arena":
+			_sprout(data))
 	main.town.entered.connect(func() -> void:
 		for kind: RefCounted in by.values():
 			if kind.has_method("left"):
@@ -101,6 +104,20 @@ func _gate() -> void:
 	made.get_child(0).reparent(main.exit_marker, false)
 	made.free()
 	main.exit_marker.set_meta("parca", id)
+
+## Boss evresinin bitirdikleri (boss_moves.gd): sönen fenerin yerine parlak mantar, çöken kenardan kaçış için zıplatan şapka.
+func _sprout(data: Dictionary) -> void:
+	var kind: String = data.get("yerine", data.get("birakir", ""))
+	if not KINDS.has(kind):
+		return
+	var made := open(kind, {"sayi": 0})
+	for at: Vector3 in data["yerler"]:
+		var tile: int = room.tile_at(at)
+		if free_tile(tile):
+			if kind == "ziplatan_sapka":
+				made.put(tile, true)
+			else:
+				made._grow(tile)
 
 func active() -> bool:
 	return main == null or not main.town.inside

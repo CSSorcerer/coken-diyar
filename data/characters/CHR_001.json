@@ -17,5 +17,10 @@
   "bekleme": 2.5,
   "iz": "SKL_002"
  },
- "toplama_yaricap": 2.0
+ "toplama_yaricap": 2.0,
+ "agaclar": [
+  "fener",
+  "teslimat",
+  "yol"
+ ]
 }

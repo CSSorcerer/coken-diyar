@@ -22,6 +22,13 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 | Zorluk | kolay | orta | kolay | orta | zor |
 
 ---
+### Yeni kahraman nasıl eklenir (S8'de kuruldu)
+- `CHR_xxx.json`: `agaclar`, `kaynak` (ad, renk, huy: `fener_yaninda`, `vurunca`, `hasar_alinca`, `borc`, `toprak`; `player/resource.gd`), `govde` (kemikler, ayak izi, `ses`; `player/hero_rig.gd`). `govde.ses` "tavuk" ise `tavuk_<olay>` sesi ortak olayın yerine çalar.
+- Yeni yetenek türü `skills/kinds/`: `alan` (yerde süren), `yoldas` (çağrı; en çok sayısı veride), `aura`. Görüntü: `view_cast.gd` `OWN` tablosuna sınıfın `view_*.gd` dosyası; ses `SKL_xxx_salinir`, `SKL_xxx_<olay>` (`data/ses_olaylari.json`).
+- Sınıf silahı ve eşyası: eşyada `sinif` ve `silah` (`items/class_gear.gd`); başka sınıfa düşmez.
+- Arayüz: `python3 tools/arayuz/atlas.py --kahraman CHR_xxx` sınıfın kendi atlasını yapar; ortak atlas değişmez.
+- Deneme: `KAHRAMAN=CHR_xxx bash tools/vitrin_yetenek.sh ...`; denge: `tools/denge_dovus.gd`da `BUILDS` ve `HEN` gibi bir liste.
+
 ## CHR_002 Chicken Mage (`MDL_110`, çağrılar `MDL_114`)
 **Görünüş:** 1,45 m dik duran, geniş gövdeli yaşlı tavuk; gri-altın tüy, uçları yıpranmış lacivert medrese cübbesi (içi yıldız haritası işlemeli, bazı yıldızlar sökülmüş), kırmızı atkı, boynunda söndürülmemiş küçük fener. İbiği düşük bir **alev gibi** yanar; kaynağı azalınca kısılır. Kanat uçları el gibi asa tutar. Gözlük yok, şapka yok: gülünç değil, *kıdemli*. Asa: ucunda sönük güneş taşı tutan kıvrık çoban değneği (WPN_010) ya da rüzgâr horozu (WPN_011).
 **Hareket:** yürürken baş geride kalıp sonra yetişir; koşarken eteği toplar; durunca toprağı bir kez eşeler, utanıp bırakır. `glide` süzülme, `call` ötüş (göğüs şişer, gök bir an açılır), `channel` huzme, `rest` tek ayak, baş kanatta. `die`: tüyler yukarı çıkar, cübbe yavaş iner.

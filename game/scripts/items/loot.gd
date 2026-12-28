@@ -6,6 +6,9 @@ const NAMED := ["benzersiz", "set"]
 var items := {} ## ITM kimliği -> veri.
 var affixes := {} ## AFX kimliği -> veri.
 var rules := {} ## denge.json: ganimet.
+const ClassGear := preload("res://game/scripts/items/class_gear.gd")
+
+var class_id := "" ## Yalnız bu sınıfın silahı düşer; boşsa hepsi.
 var level := 12 ## Bölgenin eşya seviyesi; canavarın rütbesi üstüne eklenir.
 var gold_find := 0.0
 var rng := RandomNumberGenerator.new()
@@ -37,12 +40,16 @@ func _pick(weights: Dictionary) -> String:
 ## Sabit özellikli eşyalar: benzersiz (altın) ya da set (yeşil).
 func fixed_items(rarity: String) -> Array:
 	return items.keys().filter(func(id: String) -> bool:
-		return items[id].has("sabit") and items[id].has("set") == (rarity == "set"))
+		return items[id].has("sabit") and items[id].has("set") == (rarity == "set") and _ours(id))
 
 ## Taban olabilecekler: adlı değil, taş ya da rün değil.
 func base_items(slot := "") -> Array:
 	return items.keys().filter(func(id: String) -> bool:
-		return items[id].has("temel") and not items[id].has("sabit") and (slot == "" or items[id]["yuva"] == slot))
+		return items[id].has("temel") and not items[id].has("sabit") and (slot == "" or items[id]["yuva"] == slot) and _ours(id))
+
+## Başka sınıfın silahı düşmez.
+func _ours(id: String) -> bool:
+	return ClassGear.fits(items[id], class_id if class_id != "" else "CHR_001")
 
 ## Seviyesi yeten eşyalardan; bölgeye yakın olan daha sık. Hiçbiri yetmezse en düşüğü.
 func _by_level(ids: Array, ilvl: int) -> String:

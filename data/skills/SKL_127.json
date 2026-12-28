@@ -1,0 +1,30 @@
+{
+ "id": "SKL_127",
+ "ad": "Büyük Göç",
+ "sinif": "CHR_002",
+ "agac": "tuy",
+ "en_cok": 5,
+ "tur": "aktif",
+ "davranis": "kanal",
+ "mana": 72,
+ "bekleme": 35,
+ "hasar": 60,
+ "hasar_seviye": 18,
+ "menzil": 12,
+ "genislik": 5,
+ "etki": {
+  "yavas": {
+   "guc": 0.4,
+   "sure": 1
+  }
+ },
+ "gerekli_seviye": 24,
+ "on_kosul": "SKL_126",
+ "satir": 4,
+ "sutun": 0,
+ "hasar_turu": "buz",
+ "ara": 0.3,
+ "sure": 5,
+ "agir": 0.5,
+ "klip": "channel"
+}

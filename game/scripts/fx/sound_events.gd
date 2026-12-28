@@ -22,6 +22,7 @@ func setup(main_node: Node, player_of_sound: Node) -> void:
 	audio = player_of_sound
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	audio.listener = main.player
+	audio.voice = main.player.get_node("Model").body_word("ses")
 	audio.music_box.hush()
 	audio.music_box.stage = 1
 	audio.ambience.lamps = lit_lamps
@@ -83,10 +84,16 @@ func _fight() -> void:
 	main.player.dashed.connect(func() -> void: audio.event("atilma"))
 	main.hero.leveled.connect(func() -> void: audio.event("seviye"))
 	var book: RefCounted = main.skill_view.book
-	book.cast.connect(func(behavior: String) -> void: audio.event(behavior + "_salinir"))
+	book.cast.connect(func(behavior: String) -> void:
+		var own: String = book.casting + "_salinir"
+		audio.event(own if audio.rules.has(own) else behavior + "_salinir"))
 	book.landed.connect(func(at: Vector3, _radius: float, behavior: String) -> void: audio.event(behavior + "_carpar", at))
 	# Yeteneğin öbür anları: önce davranışın kendi olayı (cagir_dalis), yoksa hepsinin ortak olayı (yetenek_tahsil).
 	book.acted.connect(func(what: String, at: Vector3, data: Dictionary) -> void:
+		var mine := "%s_%s" % [data.get("id", ""), what]
+		if audio.rules.has(mine):
+			audio.event(mine, at)
+			return
 		var own := "%s_%s" % [book.skills.get(data.get("id", ""), {}).get("davranis", ""), what]
 		audio.event(own if audio.rules.has(own) else "yetenek_" + what, at))
 	book.burned.connect(func(at: Vector3) -> void: audio.event("iz_yanar", at))

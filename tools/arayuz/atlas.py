@@ -1,5 +1,6 @@
 """Arayüz atlası ve teması: cerceve.py + simgeler.py + figur.py çıktılarını tek 2048 atlasa toplar.
 python3 tools/arayuz/atlas.py  -> assets/arayuz/atlas.webp, data/arayuz.json (ad -> yer), assets/arayuz/tema.tres
+python3 tools/arayuz/atlas.py --kahraman CHR_002 -> assets/arayuz/kahraman_CHR_002.webp: o sınıfın yetenek ve silah simgeleri, portresi, yürüyen resmi (yalnız gerekince yüklenir).
 Eksik simge varsa önce simgeler.py çalıştırılır. Tek atlas = az çizim çağrısı (GDD 11)."""
 import json, pathlib, subprocess, sys
 import numpy as np
@@ -37,16 +38,23 @@ def hollow(a):
     """Boş yuvanın deriye basılı gölgesi."""
     g = a[..., :3].mean(-1); s = shade(blur(g * 5 + a[..., 3] * 3, 0.7), np.ones(a.shape[:2] + (3,)) * rgb("7a6350"), a[..., 3] * 0.42, 0, 1.0, wear=0.2, ambient=0.3); return s
 
-def pieces():
+def owner(stem):
+    """Simgenin sınıfı; ortak simgede ""."""
+    if "_CHR_" in stem: return stem[stem.index("CHR_"):][:7]
+    f = next((ROOT / "data").glob("*/%s.json" % stem), None)
+    return json.loads(f.read_text()).get("sinif", "") if f else ""
+
+def pieces(who=""):
     out, margin = {}, {}
-    for name, make in cerceve.PARTS.items():
+    for name, make in cerceve.PARTS.items() if not who else ():
         a, m = make(); out[name] = a
         if m: margin[name] = list(m)
     for f in sorted(ART.glob("*.png")):
-        if f.stem == "yuruyen":
+        if owner(f.stem) != who: continue
+        if f.stem.startswith("yuruyen"):
             strip = from_image(Image.open(f)); n = strip.shape[1] // 96
-            for k in range(n): out["yuruyen_%d" % k] = outline(fit(strip[:, k * 96:k * 96 + 96], 56, 56), 1.0, 0.8)
-        elif f.stem in ("portre", "boy"): a = from_image(Image.open(f)); out[f.stem] = outline(fit(a, a.shape[1] * 11 // 20, a.shape[0] * 11 // 20), 1.6)
+            for k in range(n): out["yuruyen%s_%d" % (f.stem[7:], k)] = outline(fit(strip[:, k * 96:k * 96 + 96], 56, 56), 1.0, 0.8)
+        elif f.stem.split("_CHR")[0] in ("portre", "boy"): a = from_image(Image.open(f)); out[f.stem] = outline(fit(a, a.shape[1] * 11 // 20, a.shape[0] * 11 // 20), 1.6)
         else: out[f.stem] = icon(f)
         if f.stem.startswith("yuva_"): out["bos_" + f.stem[5:]] = hollow(fit(out[f.stem], out[f.stem].shape[1] * 3 // 4, out[f.stem].shape[0] * 3 // 4))
     return out, margin
@@ -111,12 +119,24 @@ def theme(spots, margin):
     body = "\n\n".join(boxes.values()); rows = sorted(l.replace("//base_type", "/base_type") for l in lines)
     (OUT / "tema.tres").write_text("\n".join(head) + "\n" + body + '\n\n[resource]\ndefault_font = SubResource("yazi")\ndefault_font_size = 18\n' + "\n".join(rows) + "\n")
 
+def hero_sheet(who):
+    """Sınıfın kendi küçük atlası: ortak atlas dolmaz, başka sınıf oynanırken belleğe girmez."""
+    subprocess.run([sys.executable, str(HERE / "simgeler.py"), "--kahraman", who], check=True, stdout=subprocess.DEVNULL)
+    if not (ART / f"portre_{who}.png").exists(): subprocess.run([sys.executable, str(HERE / "figur.py"), who], check=True, stdout=subprocess.DEVNULL)
+    parts, _ = pieces(who); sheet, spots, used = pack(parts, 1024)
+    to_image(sheet).save(OUT / f"kahraman_{who}.webp", lossless=True, method=4)
+    path = ROOT / "data/arayuz.json"; data = json.loads(path.read_text()); data.setdefault("kahraman", {})[who] = dict(sorted(spots.items())); write(data); print("ATLAS %s: %d parça, %d px" % (who, len(spots), used))
+
+def write(data):
+    (ROOT / "data/arayuz.json").write_text(json.dumps(data, separators=(",", ":")).replace('"pay"', '\n"pay"').replace('"kahraman"', '\n"kahraman"').replace('],"', '],\n"') + "\n")
+
 if __name__ == "__main__":
+    if "--kahraman" in sys.argv: hero_sheet(sys.argv[sys.argv.index("--kahraman") + 1]); sys.exit()
     if "--simgesiz" not in sys.argv:
         for script in ("simgeler.py", "figur.py"):
             if script == "simgeler.py" or not (ART / "portre.png").exists(): subprocess.run([sys.executable, str(HERE / script)], check=True, stdout=subprocess.DEVNULL)
     parts, margin = pieces(); sheet, spots, used = pack({n: a for n, a in parts.items() if not is_frame(n)}, SIZE); edge, more, tall = pack({n: a for n, a in parts.items() if is_frame(n)}, 1024); spots.update(more)
     for name, a in (("atlas", sheet), ("cerceve", edge)): to_image(a).save(OUT / (name + ".webp"), lossless=True, method=4)
     data = {"dilim": dict(sorted(spots.items())), "pay": dict(sorted(margin.items())), "cerceve": sorted(more)}
-    (ROOT / "data/arayuz.json").write_text(json.dumps(data, separators=(",", ":")).replace('"pay"', '\n"pay"').replace('],"', '],\n"') + "\n")
+    data["kahraman"] = json.loads((ROOT / "data/arayuz.json").read_text()).get("kahraman", {}); write(data)
     theme(spots, margin); glass(); print("ATLAS %d parça, %d / %d px dolu; çerçeve %d px" % (len(spots), used, sheet.shape[0], tall))

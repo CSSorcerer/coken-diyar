@@ -131,6 +131,7 @@ func _burn(at: Vector3, part: String) -> void:
 	main.room.painted.furnish([[part, at.x, at.z, spots.turn_at(at), 1.05]])
 	main.room.protect(at)
 	lit.append(at)
+	main.traps.land.soothe(at, 6.0) # Yanan yol fenerinin çevresinde spor bulutu oluşmaz.
 
 ## Aktif görevlerin eksik nesnelerini yerleştirir; biten görevinkini kaldırır.
 func _sync() -> void:

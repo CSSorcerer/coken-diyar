@@ -16,7 +16,9 @@ var STAGES := { ## Seviye -> bölge ve ortalama eşya.
 	7: ["MAP_001", {"savunma": 12.0, "silah_hasari": 3.2, "zehir_hasar": 4.0, "isik_hasar": 2.3, "ates_hasar": 1.0, "hasar": 0.13, "can": 0.2}],
 	10: ["MAP_001", {"savunma": 20.0, "silah_hasari": 3.8, "zehir_hasar": 7.0, "isik_hasar": 3.4, "ates_hasar": 1.7, "buz_hasar": 1.0, "hasar": 0.18, "can": 0.27, "yetenek_hasar": 0.07}],
 	13: ["MAP_007", {"savunma": 24.0, "silah_hasari": 6.2, "zehir_hasar": 6.5, "isik_hasar": 6.0, "ates_hasar": 4.5, "buz_hasar": 0.5, "hasar": 0.15, "can": 0.36, "yetenek_hasar": 0.11}],
-}
+	20: ["MAP_007", {"savunma": 38.0, "silah_hasari": 11.0, "zehir_hasar": 9.0, "isik_hasar": 9.0, "ates_hasar": 8.0, "buz_hasar": 3.0, "hasar": 0.25, "can": 0.5, "yetenek_hasar": 0.18}, 2.4],
+	27: ["MAP_007", {"savunma": 52.0, "silah_hasari": 17.0, "zehir_hasar": 13.0, "isik_hasar": 13.0, "ates_hasar": 12.0, "buz_hasar": 6.0, "hasar": 0.35, "can": 0.65, "yetenek_hasar": 0.25}, 3.6],
+} ## Üçüncü değer: haritanın gücü yerine geçer (2. ve 3. bölümün taslak güçleri; eşya aynı eğimle uzatıldı).
 var BOSS := ["BOS_001", 13, "MAP_008"]
 var PACKS := {"Tümsek": ["ENM_001", 6], "Gözcü": ["ENM_002", 4], "Toslayan": ["ENM_003", 3], "Geri Dönen": ["ENM_004", 3], "Yasçı": ["ENM_005", 1], "Güve": ["ENM_006", 5]}
 const BUILDS := {
@@ -24,6 +26,15 @@ const BUILDS := {
 	"fener": ["SKL_019", "SKL_030", "SKL_032", "SKL_033", "SKL_020", "SKL_034", "SKL_035", "SKL_036"],
 	"teslimat": ["SKL_001", "SKL_041", "SKL_042", "SKL_043", "SKL_022", "SKL_040", "SKL_045", "SKL_046"],
 	"yol": ["SKL_002", "SKL_052", "SKL_051", "SKL_024", "SKL_055", "SKL_050", "SKL_053", "SKL_056"],
+	"yalnız gaga asası": [],
+	"safak": ["SKL_100", "SKL_102", "SKL_101", "SKL_104", "SKL_105", "SKL_106", "SKL_107", "SKL_103"],
+	"kulucka": ["SKL_110", "SKL_112", "SKL_111", "SKL_115", "SKL_113", "SKL_116", "SKL_114", "SKL_117"],
+	"tuy": ["SKL_120", "SKL_121", "SKL_122", "SKL_125", "SKL_123", "SKL_124", "SKL_126", "SKL_127"],
+}
+const HEN := ["yalnız gaga asası", "safak", "kulucka", "tuy"] ## Tavuk Büyücü'nün ağaçları.
+const SLOTS := { ## 20. seviyeden sonra dört yuvada duranlar (önce büyük olan denenir).
+	"fener": ["SKL_033", "SKL_032", "SKL_030", "SKL_019"], "teslimat": ["SKL_043", "SKL_041", "SKL_001", "SKL_042"], "yol": ["SKL_052", "SKL_051", "SKL_002", "SKL_053"],
+	"safak": ["SKL_107", "SKL_106", "SKL_104", "SKL_100"], "kulucka": ["SKL_116", "SKL_110", "SKL_113", "SKL_111"], "tuy": ["SKL_126", "SKL_123", "SKL_124", "SKL_120"],
 }
 
 var db: Node
@@ -38,7 +49,7 @@ func _init() -> void:
 		args.pop_front()
 		_late()
 	var tries := int(args[1]) if args.size() > 1 else 3
-	print("%-11s %3s  %s" % ["ağaç", "sv", "  ".join((PACKS.keys() + ["Şampiyon", "Boss"]).map(func(k: String) -> String: return "%-12s" % k))])
+	print("%-17s %3s  %s" % ["ağaç", "sv", "  ".join((PACKS.keys() + ["Şampiyon", "Boss"]).map(func(k: String) -> String: return "%-12s" % k))])
 	for build: String in BUILDS:
 		if args.size() > 0 and args[0] != "hepsi" and args[0] != build:
 			continue
@@ -49,7 +60,7 @@ func _init() -> void:
 			cells.append(_cell(build, level, [PACKS.values()[-1][0], 1], tries, 1))
 			if level >= 10 and (BOSS[0] == "BOS_001" or level == 15):
 				cells.append(_cell(build, BOSS[1], [BOSS[0], 1], 1 if BOSS[0] == "BOS_001" else tries, 0))
-			print("%-11s %3d  %s" % [build, level, "  ".join(cells)])
+			print("%-17s %3d  %s" % [build, level, "  ".join(cells)])
 	for level: int in STAGES:
 		var w := _hero(level, "yalnız asa")
 		var rows := PackedStringArray()
@@ -99,18 +110,19 @@ func _hero(level: int, build: String) -> Dictionary:
 	s.ground = kit.Yard.new()
 	var rules: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/denge.json"))
 	var map: Dictionary = db.get_data(STAGES[level][0])
-	s.power = map["guc"]
-	s.damage_power = load("res://game/scripts/core/acts.gd").damage_power(map)
+	s.power = STAGES[level][2] if STAGES[level].size() > 2 else map["guc"]
+	s.damage_power = load("res://game/scripts/core/acts.gd").damage_power(map) if STAGES[level].size() < 3 else pow(s.power, 0.66)
 	s.tough = map["dayanim"]
+	var who := "CHR_002" if build in HEN else "CHR_001"
 	var p: Node3D = load("res://game/scripts/player/player.gd").new()
-	p.setup(db.get_data("CHR_001"), 400.0)
+	p.setup(db.get_data(who), 400.0)
 	var h: RefCounted = load("res://game/scripts/core/hero.gd").new()
 	var arsenal: RefCounted = load("res://game/scripts/weapons/arsenal.gd").new()
-	h.setup(db.get_data("CHR_001"), rules, arsenal.stats, p.health)
+	h.setup(db.get_data(who), rules, arsenal.stats, p.health)
 	p.stats = arsenal.stats
 	arsenal.defs = db.all("WPN_")
 	arsenal.swarm = s
-	arsenal.give("WPN_001")
+	arsenal.give("WPN_010" if build in HEN else "WPN_001")
 	arsenal.stats.gear = STAGES[level][1]
 	var blows: RefCounted = load("res://game/scripts/combat/blows.gd").new()
 	blows.cfg = rules["savas"]
@@ -124,7 +136,7 @@ func _hero(level: int, build: String) -> Dictionary:
 		h.spend(["ceviklik", "canlilik", "enerji"][k % 3])
 	var b: RefCounted = load("res://game/scripts/skills/skill_book.gd").new()
 	for id: String in db.registry:
-		if id.begins_with("SKL_") and db.registry[id]["status"] == "active":
+		if id.begins_with("SKL_") and db.registry[id]["status"] == "active" and db.get_data(id).get("sinif", "CHR_001") == who:
 			b.skills[id] = db.get_data(id)
 	b.hero = h
 	b.gear_rules = rules["savas"]
@@ -139,10 +151,14 @@ func _hero(level: int, build: String) -> Dictionary:
 		for id: String in BUILDS[build]:
 			any = b.learn(id) or any
 		if not any:
-			for id: String in ["SKL_022", "SKL_031", "SKL_030", "SKL_042", "SKL_051"]: # Eksik ön koşullar.
-				any = (build != "yalnız asa" and b.skills[id]["agac"] == build and b.learn(id)) or any
+			for id: String in ["SKL_022", "SKL_031", "SKL_030", "SKL_042", "SKL_051"] if who == "CHR_001" else []: # Eksik ön koşullar.
+				any = (not BUILDS[build].is_empty() and b.skills[id]["agac"] == build and b.learn(id)) or any
 		if not any:
 			break
+	if level >= 20:
+		var ready: Array = SLOTS.get(build, []).filter(func(id: String) -> bool: return b.ranks.get(id, 0) > 0)
+		for k in ready.size():
+			b.assign(ready[k], k)
 	h.refresh()
 	p.health.hp = p.health.max_hp
 	p.health.mana = p.health.max_mana

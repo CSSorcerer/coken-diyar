@@ -3,7 +3,7 @@ Yazar: assets/audio/<kimlik>[_n].ogg, data/audio/<kimlik>.json, registry kaydı.
 import json, sys, pathlib
 from concurrent.futures import ProcessPoolExecutor
 import sentez as s
-import sesler_dunya, sesler_varlik, sesler_esya, sesler_bolge, sesler_orman
+import sesler_dunya, sesler_varlik, sesler_esya, sesler_bolge, sesler_orman, sesler_tavuk
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT, DATA = ROOT / "assets/audio", ROOT / "data/audio"

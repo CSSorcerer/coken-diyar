@@ -5,6 +5,7 @@ extends RefCounted
 
 const Harm := preload("res://game/scripts/enemies/harm.gd")
 const Live := preload("res://game/scripts/skills/engine_live.gd")
+const Kinds := preload("res://game/scripts/skills/kinds/kinds.gd") ## alan, yoldas, aura ve ek alanlar.
 const PLACED := ["mayin", "kapan", "taret"]
 
 var book: RefCounted
@@ -62,6 +63,8 @@ func cast(id: String, from: Vector3, facing: Vector3) -> void:
 			_slow_hero(n(id, "agir", 0.5))
 		"isaret":
 			strike(id, spot, n(id, "yaricap"), damage(id))
+		_:
+			Kinds.cast(self, id, s, from, spot, way)
 	book.acted.emit("kullan", from, {"id": id, "yer": spot, "yon": way})
 
 func damage(id: String) -> float:
@@ -99,7 +102,7 @@ func touch(id: String, i: int, amount: float, from: Vector3) -> void:
 	for kind: String in s.get("etki", {}):
 		var e: Dictionary = s["etki"][kind]
 		var power: float = num(e, "guc", book.rank(id), 1.0) * (book.vigor(id) if e.has("hasarla") else 1.0)
-		Harm.afflict(swarm, i, kind, power, num(e, "sure", book.rank(id), 1.0))
+		Harm.afflict(swarm, i, kind, power, num(e, "sure", book.rank(id), 1.0) * (1.0 + stats.total("etki_sure")))
 	if amount <= 0.0:
 		return
 	if type == "isik" and stats.total("isik_yak") > 0.0:
@@ -110,7 +113,7 @@ func touch(id: String, i: int, amount: float, from: Vector3) -> void:
 		Harm.afflict(swarm, i, "yavas", minf(stats.total("kis_yolu"), 0.6), 2.5)
 	if s.has("savur"):
 		var out := Vector3(swarm.pos[i].x - from.x, 0, swarm.pos[i].z - from.z).normalized() * float(s["savur"])
-		if swarm.boss_index() != i and not swarm.ground.is_blocked(swarm.pos[i] + out) and swarm.ground.is_walkable(swarm.pos[i] + out):
+		if swarm.boss_index() != i and not swarm.ground.is_blocked(swarm.pos[i] + out) and (s.has("bosluga_iter") or swarm.ground.is_walkable(swarm.pos[i] + out)):
 			swarm.pos[i] += out
 	swarm.hit(i, amount, type)
 
@@ -161,6 +164,7 @@ func _nova(id: String, from: Vector3, way: Vector3) -> void:
 	if s.has("sifa"):
 		book.vitals.heal(book.vitals.max_hp * n(id, "sifa"))
 	strike(id, from, book.reach(id), amount, way, n(id, "koni"))
+	Kinds.after_nova(self, id, from)
 	book.acted.emit("nova", from, {"id": id, "yari": book.reach(id), "yon": way, "koni": n(id, "koni"), "fenerler": lamps})
 	book.landed.emit(from, book.reach(id), "patlama")
 
@@ -195,6 +199,7 @@ func _empower(id: String, gift: Dictionary) -> void:
 	if book.player:
 		book.player.haste += haste
 	live.append({"tur": "guclen", "id": id, "pos": Vector3.ZERO, "left": num(gift, "sure", book.rank(id)), "statlar": given, "hizlanma": haste, "kalkan": int(num(gift, "kalkan", book.rank(id)))})
+	Kinds.veil(self, id, live[-1])
 	if gift.has("kalkan") and book.player:
 		book.player.guard = _shield
 
@@ -235,8 +240,10 @@ func _slow_hero(amount: float) -> void:
 func tick(delta: float, hero: Vector3) -> void:
 	Live.tick(self, delta, hero)
 
-## Bölge değişince kurulan, uçan ve güçlendiren her şey biter.
+## Bölge değişince kurulan, uçan ve güçlendiren her şey biter; süresiz yandaşlar kalır.
 func clear() -> void:
+	var kept := live.filter(Kinds.stays)
 	for e in live:
-		Live.close(self, e, "")
-	live.clear()
+		if not Kinds.stays(e):
+			Live.close(self, e, "")
+	live.assign(kept)

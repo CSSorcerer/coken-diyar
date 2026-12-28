@@ -56,12 +56,14 @@ func _clear(tile: int) -> bool:
 func put(tile: int, rise := false) -> void:
 	var at: Vector3 = land.room.tile_center(tile)
 	land.keep(tile, true)
+	land.swarm.springs.append(at)
 	caps.append({"at": at, "sus": land.prop("ziplatan", at, rng.randf() * TAU, rng.randf_range(0.95, 1.08)), "bekle": 0.0, "t": rng.randf() * 9.0, "ezik": 1.0 if rise else 0.0, "sallan": 0.0})
 	land.cost(self, caps.reduce(func(sum: Dictionary, c: Dictionary) -> Dictionary: return sum.merged({land.room.tile_at(c["at"]): float(cfg["yol_agirlik"])}), {}))
 
 func clear() -> void:
 	left()
 	caps.clear()
+	land.swarm.springs.clear()
 	land.cost(self, {})
 
 ## Bölgeden çıkıldı: havada kalan kahraman yere bırakılır.
@@ -134,6 +136,8 @@ func _step_on(c: Dictionary) -> void:
 		if not s.awake[i] or s.falling[i] > 0.0 or s.mind[i].has("havada") or s.mind[i].has("gizli") or s.girth(i) > 0.0 or s.defs[s.kind[i]].has("ucar") or land.flat(s.pos[i], c["at"]) > float(cfg["dokunma"]):
 			continue
 		if s.phase[i] == 2 and s.defs[s.kind[i]].has("hucum_hizi"): # Hücumda yuvarlanan sekerek yön değiştirir.
+			if s.defs[s.kind[i]].has("sekme"): # Kütük kendi seker (enemies/act2_log.gd, `swarm.springs`).
+				continue
 			var out: Vector3 = (s.pos[i] - c["at"]) * Vector3(1, 0, 1)
 			s.aim[i] = (s.aim[i] as Vector3).bounce(out.normalized()) if out.length() > 0.05 else -s.aim[i]
 			s.did.emit("seker", s.pos[i], {"id": s.kind[i]})

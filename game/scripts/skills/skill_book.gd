@@ -26,6 +26,7 @@ var player: Node3D ## Işınlanma ve atılma için; testte boş olabilir.
 var engine := Engine_.new()
 var auras := {} ## Öğrenilmiş haleler: SKL kimliği -> sıradaki vuruşa kalan süre.
 var aim := Vector3.INF ## Farenin gösterdiği yer.
+var casting := "" ## Son kullanılan yetenek (ses ve görüntü adını buradan alır).
 var _trail_left := 0.0
 var _trail_hit := 0.0
 var _listening := false
@@ -107,6 +108,7 @@ func vigor(id: String) -> float:
 	out *= 1.0 + minf(stats.total(s.get("hasar_turu", "fiziksel") + "_hasar") * float(gear_rules.get("yetenek_oge", 0.0)), float(gear_rules.get("yetenek_oge_en_cok", 0.0)))
 	if s.get("etiket", "") == "koli":
 		out *= 1.0 + stats.total("koli_hasar")
+	out *= Engine_.Kinds.boost(stats, s)
 	for other: String in s.get("sinerji", {}):
 		out *= 1.0 + float(s["sinerji"][other]) * rank(other)
 	return out
@@ -135,6 +137,7 @@ func use(slot: int, from: Vector3, facing: Vector3) -> bool:
 	if not vitals.spend(mana_of(id)):
 		return false
 	cooldowns[id] = wait_of(id)
+	casting = id
 	match s["davranis"]:
 		"patlama":
 			engine.strike(id, from, reach(id), damage_of(id))
@@ -188,6 +191,7 @@ func tick(delta: float, at: Vector3) -> void:
 		_listening = true
 		swarm.removed.connect(_collected)
 	engine.tick(delta, at)
+	vitals.dodge = Engine_.Kinds.unseen(engine, at)
 	for id: String in cooldowns:
 		cooldowns[id] = maxf(cooldowns[id] - delta, 0.0)
 	var s: Dictionary = skills.get("SKL_002", {})

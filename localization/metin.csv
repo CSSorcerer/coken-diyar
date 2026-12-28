@@ -1076,3 +1076,100 @@ ENM_015_CALL_1,Buradayım. Sana yer ayırdım.,Over here. I saved you a seat.
 ENM_015_CALL_2,Neden yazmadın? Bekledim.,Why didn't you write? I waited.
 ENM_015_CALL_3,"Gel, üşümüşsündür. Çorba sıcak.","Come in, you must be cold. The soup is hot."
 ENM_015_CALL_4,Bana kapıyı aç. Benim.,Open the door for me. It's only me.
+WPN_010_NAME,Şafak Asası,Dawn Crook
+WPN_011_NAME,Rüzgâr Horozu,Weathercock Rod
+SKL_100_NAME,İlk Işık,First Light
+SKL_100_DESC,Yakan bir ışık kıvılcımı atar.,Hurls a spark of the morning that never came. It burns.
+SKL_101_NAME,Güneş Tohumu,Sunseed
+SKL_101_DESC,Yere sarısı yanan bir yumurta kırar.,Cracks an egg on the ground. The yolk keeps burning.
+SKL_102_NAME,Ilık Eller,Warm Hands
+SKL_102_DESC,Ateş hasarı artar.,Your fire burns hotter.
+SKL_103_NAME,Ötüş,Cockcrow
+SKL_103_DESC,Güneşi çağırır; karanlıkta doğanlar kaçar.,"You call the sun. It does not come, but things born in the dark still run."
+SKL_104_NAME,Tan Halkası,Daybreak Ring
+SKL_104_DESC,Çevrene genişleyen bir şafak halkası yayar.,A ring of dawn opens around you and rolls outward.
+SKL_105_NAME,Erkenci,Early Riser
+SKL_105_DESC,Sıcaklık daha çabuk dolar.,Warmth returns sooner.
+SKL_106_NAME,Huzme,Sunbeam
+SKL_106_DESC,Tuttuğun sürece yakan bir ışık huzmesi.,Hold to pour a beam of late light through everything in line.
+SKL_107_NAME,Kısa Bir Güneş,"The Sun, Briefly"
+SKL_107_DESC,"Küçük bir güneş doğar, beş saniye kalır.","A small sun rises. It stays five seconds, and nobody who sees it forgets."
+SKL_110_NAME,Civcivler,Hatchlings
+SKL_110_DESC,Yanında savaşan civcivler çıkarır.,Two hatchlings follow you. They are small and entirely without fear.
+SKL_111_NAME,Bütün Yumurta,Thrown Egg
+SKL_111_DESC,Patlayan yumurta; bazen içinden civciv çıkar.,"An egg that bursts. Now and then, something hatches from the ruin."
+SKL_112_NAME,Kuluçka Sıcağı,Brooding Heat
+SKL_112_DESC,Çağırdıkların daha sert vurur.,Your brood strikes harder.
+SKL_113_NAME,Gömülü Yumurta,Buried Egg
+SKL_113_DESC,Basınca patlayan bir yumurta gömer.,Bury an egg. The next foe to step there will meet it.
+SKL_114_NAME,Ana Kanadı,Mother's Wing
+SKL_114_DESC,Sana ve civcivlerine kalkan verir.,Folds a warm wing over you and your brood. It soaks up harm.
+SKL_115_NAME,Kalabalık Yuva,Full Clutch
+SKL_115_DESC,Bir civciv daha.,One more hatchling walks with you.
+SKL_116_NAME,Kızıl İbik,Old Redcomb
+SKL_116_DESC,Dev bir horoz ruhu iner ve seni korur.,The first cock that ever crowed comes down to stand guard.
+SKL_117_NAME,Her Şey Çıkar,Everything Hatches
+SKL_117_DESC,Bütün yumurtalar aynı anda çatlar.,"Every egg in the realm cracks at once. For a moment, the world is loud with beginnings."
+SKL_120_NAME,Tüy Yelpazesi,Quill Fan
+SKL_120_DESC,Kanatan tüyler savurur.,A fan of quills that leaves foes bleeding.
+SKL_121_NAME,Pırpır,Flutter
+SKL_121_DESC,"Boşluğun üstünden süzülür, ardında ağır tüyler bırakır.","Glide over the drop, shedding feathers that slow what follows."
+SKL_122_NAME,İçi Boş Kemik,Hollow Bones
+SKL_122_DESC,Daha hızlı yürürsün.,You were built to leave the ground. Almost.
+SKL_123_NAME,Tüy Dökümü,Moulting Cloud
+SKL_123_DESC,"Tüy bulutu: içindeki canavar yavaşlar, içinde duran sen zor görünürsün.","A cloud of down. Foes inside slow, and blows aimed into it often miss you."
+SKL_124_NAME,Gagalama Sırası,Pecking Order
+SKL_124_DESC,Hedefi işaretler: herkes ona saldırır.,Mark a foe. Your brood knows whose turn it is.
+SKL_125_NAME,Astar Kürk,Down Coat
+SKL_125_DESC,Savunman artar.,"Soft, and very hard to get through."
+SKL_126_NAME,Kabarma,Updraft
+SKL_126_DESC,Çevreni geri iter; kenardakiler düşer.,"Wings open. Foes are thrown back, and some of them find no floor."
+SKL_127_NAME,Büyük Göç,The Long Migration
+SKL_127_DESC,Hayalet sürü ekranı boydan boya geçer.,Ten thousand ghosts fly home through whatever stands in the way.
+UI_TREE_SAFAK,Şafak,Dawn
+UI_TREE_KULUCKA,Kuluçka,Brood
+UI_TREE_TUY,Tüy,Feather
+UI_RES_WARMTH,Sıcaklık,Warmth
+CHR_002_INTRO,Şafak Medresesi'nin son hocası. Güneşi her sabah çağırdı. Güneş gelmiyor; o da gidip almaya karar verdi.,"Last Magister of the Dawn College. Called up the sun each morning. It no longer comes, so she is going to fetch it."
+CHR_002_HURT,Tüy yeniden çıkar.,Feathers grow back.
+CHR_002_LOW,Daha sabah olmadı.,It isn't morning yet.
+CHR_002_CHIME,Çok geç. Ya da çok erken. İkisi de benim işim.,"Too late, or too early. Either is my profession."
+ITM_141_NAME,Şafak Değneği,Dawn Crook
+ITM_141_LORE,Taşı sabahı hatırlar. Tutunca hâlâ ılık.,The stone remembers the morning. It is still warm to hold.
+ITM_142_NAME,Rüzgâr Horozu,Weathercock Rod
+ITM_142_LORE,Medresenin çatısından söküldü. Artık rüzgâr yok; o yine de döner.,Taken down from the college roof. There is no wind now. It turns anyway.
+ITM_143_NAME,Tünek Asası,Perch Staff
+ITM_143_LORE,Üstünde üç kuşak uyudu. Tırnak izleri duruyor.,Three generations slept on it. The claw marks are still there.
+ITM_144_NAME,Sabah Duası Değneği,Matins Crook
+ITM_144_LORE,İlk derse geç kalan bununla uyandırılırdı.,Whoever slept through first lesson was woken with this.
+ITM_145_NAME,Fırtına Yelkovanı,Storm Vane
+ITM_145_LORE,Fırtınayı bir gün önceden bilirdi. Son fırtınayı söylemedi.,It knew every storm a day ahead. It kept quiet about the last one.
+ITM_146_NAME,Kargalık Sırığı,Rookery Pole
+ITM_146_LORE,Kargalar buna kendi kuşu gibi davranır.,Crows treat it as one of their own.
+ITM_147_NAME,Tepe Noktası,Zenith
+ITM_147_LORE,Öğle vaktini gören son şey.,The last thing that saw noon.
+ITM_148_NAME,Dört Yel,Four Winds
+ITM_148_LORE,Dört yönü de gösterir. Dördü de aşağı.,It points in all four directions. All of them are down.
+ITM_149_NAME,Son Ders,The Last Lecture
+ITM_149_LORE,Sınıfta yalnız bir öğrenci vardı. O da uyuyordu.,One student came. He was asleep.
+ITM_150_NAME,İlk Yumurtanın Çivisi,Nail of the First Egg
+ITM_150_LORE,Hangisinin önce geldiğini bilen tek nesne. Söylemiyor.,The only thing that knows which came first. It isn't telling.
+UI_STAT_ATES_YUZDE,Ateş yetenekleri,Fire skill damage
+UI_STAT_BUZ_YUZDE,Buz yetenekleri,Frost skill damage
+UI_STAT_CAGRI_HASAR,Yandaş hasarı,Companion damage
+UI_STAT_CAGRI_ADET,Yandaş sayısı,Companions
+UI_STAT_TUZAK_HASAR,Tuzak ve kurulan hasarı,Trap damage
+UI_STAT_ETKI_SURE,Etki süresi,Effect duration
+UI_STAT_KACINMA,Darbeden kaçınma,Chance to evade
+UI_SK_YANDAS,Yandaş,Companions
+UI_SK_CAN,Yandaşın canı,Companion health
+UI_SK_PERDE,"Karşılanan hasar, azami candan","Harm absorbed, of max health"
+UI_SK_KOR,Görünmezlik: darbe boşa gider,Chance that blows miss you
+UI_SK_DOGUS,Yeniden çıkma,Hatches again after
+UI_SK_PATLA,Patlama yarıçapı,Burst radius
+UI_SK_CIKAR,Civciv çıkma şansı,Chance to hatch a chick
+UI_SK_CIKAN,Çıkan civciv,Chicks hatched
+UI_SK_PAY,Senin yerine aldığı,Harm taken for you
+UI_SK_SONSUZ,ölene kadar,until it falls
+UI_NEEDS_CLASS,Yalnız,Only for
+UI_RES_NEAR_LAMP,Fener yakınında iki kat hızlı dolar.,Returns twice as fast near a lantern.

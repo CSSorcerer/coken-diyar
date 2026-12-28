@@ -4,6 +4,7 @@ extends RefCounted
 signal changed
 
 const Sockets := preload("res://game/scripts/items/sockets.gd")
+const ClassGear := preload("res://game/scripts/items/class_gear.gd")
 const AFFIX_LEVEL := 0.75 ## Ekin istediği seviye, çıktığı seviyenin bu kadarıdır.
 const WIDTH := 10
 const HEIGHT := 4
@@ -21,6 +22,7 @@ var height := HEIGHT ## Sandık daha yüksek.
 var belt: Array[String] = [] ## "can" / "mana"
 var belt_size := 4
 var words: Array = [] ## Rün sözleri (data/run_sozleri.json).
+var class_id := "" ## Sınıf kısıtı; boşsa (sandık, sınama) bakılmaz.
 var wearer: RefCounted ## Şartlara bakılan kahraman; yoksa (sandık, sınama) şart aranmaz.
 
 func size_of(item: Dictionary) -> Vector2i:
@@ -122,6 +124,8 @@ func needs(item: Dictionary) -> Dictionary:
 	return {"seviye": level, "guc": int(data.get("gerekli_guc", 0))}
 
 func usable(item: Dictionary) -> bool:
+	if not ClassGear.fits(items[item["item"]], class_id):
+		return false
 	if wearer == null:
 		return true
 	var need := needs(item)

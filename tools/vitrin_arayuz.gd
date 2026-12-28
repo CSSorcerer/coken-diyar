@@ -31,6 +31,11 @@ func _fill() -> void:
 	var book: RefCounted = main.skill_view.book
 	book.ranks = {"SKL_001": 3, "SKL_022": 1, "SKL_019": 2, "SKL_020": 1, "SKL_031": 1, "SKL_050": 1}
 	book.slots.assign(["SKL_001", "SKL_019", "SKL_031", "SKL_050"])
+	if main.class_id == "CHR_002":
+		book.ranks = {"SKL_100": 3, "SKL_110": 2, "SKL_120": 1, "SKL_101": 2, "SKL_103": 1, "SKL_122": 1}
+		book.slots.assign(["SKL_100", "SKL_110", "SKL_103", "SKL_120"])
+		bag.equipped["silah"] = {"item": "ITM_145", "nadirlik": "nadir", "ekler": [["AFX_002", 0.05]], "tanimli": true}
+		bag.changed.emit()
 	main.quests.state = {"QST_001": {"durum": "aktif", "sayi": 9}, "QST_002": {"durum": "bitti", "sayi": 3}, "QST_003": {"durum": "hazir", "sayi": 10}}
 	main.hero.waypoints = ["MAP_009", "MAP_001"]
 
@@ -45,9 +50,9 @@ func _open(what: String) -> void:
 		"yetenek", "yetenek2", "yetenek3":
 			ui.get_node("Agac").toggle()
 			if what == "yetenek2":
-				ui.get_node("Agac").select("SKL_001")
+				ui.get_node("Agac").select("SKL_001" if main.class_id == "CHR_001" else "SKL_110")
 			elif what == "yetenek3":
-				ui.get_node("Agac").select("SKL_036")
+				ui.get_node("Agac").select("SKL_036" if main.class_id == "CHR_001" else "SKL_117")
 		"gorev": main.town.journal.open("")
 		"gorev2": main.town.journal.open("QST_004")
 		"satici", "sandik": main.town.screen.open(what)
@@ -71,6 +76,7 @@ func _open(what: String) -> void:
 		"kahraman", "yeni":
 			main.menu._heroes.open()
 			if what == "yeni":
+				main.menu._heroes._class = main.class_id
 				main.menu._heroes._start_making()
 		"tus": main.menu._keys.open()
 		"ayar":
@@ -139,6 +145,7 @@ func _process(_delta: float) -> bool:
 		TranslationServer.set_locale(settings.values["language"])
 		list = ALL if args[0] == "hepsi" else Array(args[0].split(","))
 		(load("res://game/scripts/ui/menu.gd") as GDScript).skip = args[0] != "baslik"
+		(load("res://tools/kahraman.gd") as GDScript).pick()
 		main = (load("res://game/scenes/main.tscn") as PackedScene).instantiate()
 		root.add_child(main)
 		return false

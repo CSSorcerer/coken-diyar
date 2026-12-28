@@ -1,0 +1,27 @@
+{
+ "id": "ITM_145",
+ "ad": "Fırtına Yelkovanı",
+ "yuva": "silah",
+ "sinif": "CHR_002",
+ "silah": "WPN_011",
+ "kalite": "ustun",
+ "seviye": 14,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 8
+ },
+ "boyut": [
+  1,
+  3
+ ],
+ "yuva_sayisi": 3,
+ "simge": {
+  "tur": "vane",
+  "renk": "8fb0c0",
+  "malzeme": "green brass"
+ },
+ "ozellik": {
+  "kritik": 0.04
+ },
+ "gerekli_seviye": 10
+}

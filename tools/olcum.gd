@@ -114,6 +114,7 @@ func _process(_delta: float) -> bool:
 		seed(5)
 		(load("res://game/scripts/core/settings.gd") as GDScript).values["kalite"] = float(args[1])
 		(load("res://game/scripts/ui/menu.gd") as GDScript).skip = true
+		(load("res://tools/kahraman.gd") as GDScript).pick()
 		main = (load("res://game/scenes/main.tscn") as PackedScene).instantiate()
 		root.add_child(main)
 		return false

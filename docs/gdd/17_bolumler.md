@@ -115,8 +115,8 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 | ENM_020 | Shiftman (Vardiyacı) | 21 | 2.5 | 12 | 1 | yakın, yeniden kalkar | kazmalı, kasklı, beli bükük | vardiyası bitmeyen madenci. %60 olasılıkla donup heykel olur, 3,5 sn sonra kalkar; heykele bir kez daha vur | buz heykel olup kırılır, plakası düşer |
 | ENM_021 | Lamp Eater (Fener Yutan) | 32 | 3.6 | 14 | 3 | pusu, karanlık | dört kollu, gözsüz, karnı içeriden parlar | sönen lambaların yağını içer; ışıkta küçülür | karnındaki ışık patlar, çevre 3 sn aydınlanır |
 | ENM_022 | Canary (Kanarya) | 26 | 2.0 | 13 | 3 | uyandıran, koni | insan boyu kuş kafesi, içinde tüylü boşluk | ötmeyi kimse bitirtmedi. Şarkısı 14 m'deki öbekleri uyandırır; 1,4 sn içinde vurulursa susar | kafes kapısı açılır, sessizlik |
-| ENM_023 | Runaway Tub (Başıboş Vagon) | 88 | 1.6 | 26 | 4 | ağır hücumcu | tekerlekli kömür vagonu, önünden iki donmuş el | durdurulamayan yük. Rayda 1,3 kat hızlı; kırığı mermi gibi saçılır | devrilir, tekerlek döner |
-| ENM_024 | Pit Pony (Ocak Atı) | 51 | 3.0 | 20 | 3 | sıçrayan, buz izi | kısa bacaklı, gözleri bağlı at | güneşi hiç görmedi; Tavuk Büyücüsü'nün ışığına bir an bakar | diz çöker, yavaşça yatar |
+| ENM_023 | Runaway Tub (Başıboş Vagon) | 68 | 1.6 | 26 | 4 | ağır hücumcu | tekerlekli kömür vagonu, önünden iki donmuş el | durdurulamayan yük. Rayda 1,3 kat hızlı; kırığı mermi gibi saçılır | devrilir, tekerlek döner |
+| ENM_024 | Pit Pony (Ocak Atı) | 46 | 3.0 | 20 | 3 | sıçrayan, buz izi | kısa bacaklı, gözleri bağlı at | güneşi hiç görmedi; Tavuk Büyücüsü'nün ışığına bir an bakar | diz çöker, yavaşça yatar |
 | ENM_025 | Hanging Sister (Sarkıt) | 42 | 0.0 | 17 | 3 | tavandan inen kule | baş aşağı rahibe gibi sarkıt, elleri kavuşuk | tavanda dua eden buz; gölgesi büyür, iner, orada kalıp üçlü atar | boyuna çatlar, düşer |
 | ENM_026 | Half-Shift (Yarım Vardiyacı) | 10 | 2.0 | 9 | 0.5 | çağrılan | belden yukarısı | asansörden yarısı çıkan | ufalanır |
 

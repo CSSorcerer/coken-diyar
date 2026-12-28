@@ -123,5 +123,5 @@ static func _fly(s: RefCounted, i: int, delta: float, data: Dictionary) -> void:
 		s.pos[i] = m["nereye"]
 		for key: String in ["sicrar", "nereden", "nereye", "yon"]:
 			m.erase(key)
-		s.Moves.play(m, "land", 0.45)
+		s.Moves.play(m, "land", 0.6)
 		s.Act3.slick(s, s.pos[i], float(data["buz_izi"]["inis"]), float(data["buz_izi"]["sure"]))

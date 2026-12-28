@@ -6,9 +6,12 @@ const Sprites := preload("res://game/scripts/fx/sprites.gd")
 const Remains := preload("res://game/scripts/fx/remains.gd")
 const Act1 := preload("res://game/scripts/fx/deaths_act1.gd")
 const Act2 := preload("res://game/scripts/fx/deaths_act2.gd")
+const Act3 := preload("res://game/scripts/fx/deaths_act3.gd")
+const Foreman := preload("res://game/scripts/fx/deaths_foreman.gd")
 const Vellum := preload("res://game/scripts/fx/deaths_vellum.gd")
 const Keeper := preload("res://game/scripts/fx/deaths_keeper.gd")
 const Act2View := preload("res://game/scripts/enemies/act2_view.gd")
+const Act3View := preload("res://game/scripts/enemies/act3_view.gd")
 const PackList := preload("res://game/scripts/core/pack_list.gd")
 const Settings := preload("res://game/scripts/core/settings.gd")
 const EYE := Color(0.24, 1.0, 0.6)
@@ -20,12 +23,16 @@ var _slots := {} ## "model:parça" -> yıkım havuzundaki sıra.
 var _cooling: Array[Dictionary] = [] ## Rengi sönen parçalar: göz, fener.
 var _boss := {} ## Bekçi'nin ölüm sahnesi.
 var vellum := Vellum.new()
+var foreman := Foreman.new()
+var deeds3 := Act3View.new() ## 3. bölüm canavarlarının yaptıkları.
 var deeds := Act2View.new() ## 2. bölüm canavarlarının yaptıkları.
 
 func start() -> void:
 	s.main.swarm_view.swarm.removed.connect(_died)
 	deeds.start(s)
 	vellum.start(s)
+	deeds3.start(s)
+	foreman.start(s)
 	_gather()
 
 func enter() -> void:
@@ -33,6 +40,8 @@ func enter() -> void:
 	_boss.clear()
 	vellum.clear()
 	deeds.enter()
+	foreman.clear()
+	deeds3.enter()
 	_gather()
 
 ## Kopan parçaların listesi: 1. perdenin canavarları hep, ileri perdelerinki yalnız kendi bölgesinde (paketi inmemiş olabilir).
@@ -59,6 +68,8 @@ func _gather() -> void:
 func tick(delta: float) -> void:
 	deeds.tick(delta)
 	vellum.tick(delta)
+	deeds3.tick(delta)
+	foreman.tick(delta)
 	for n in range(_cooling.size() - 1, -1, -1):
 		var c := _cooling[n]
 		c["t"] += delta
@@ -119,6 +130,10 @@ func _died(at: Vector3, data: Dictionary, fell: bool) -> void:
 			_boss = {"t": 0.0, "at": at, "d": d, "sira": 0}
 		"kitap":
 			vellum.begin(at, d)
+		"asansor":
+			foreman.begin(at, d)
+		_ when Act3.BODIES.has(body):
+			Act3.died(self, body, at, d)
 		_:
 			Act2.died(self, body, at, d)
 

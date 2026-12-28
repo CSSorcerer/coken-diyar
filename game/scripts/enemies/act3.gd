@@ -126,7 +126,9 @@ static func _eater(s: RefCounted, i: int, delta: float, hero: Vector3, data: Dic
 		if m["kalk"] <= 0.0:
 			m.erase("gizli")
 			m.erase("kalk")
-			s.Moves.play(m, "rise", 0.35)
+			s.Moves.play(m, "rise", 0.55)
+			if s.pos[i].distance_to(hero) < 2.6: # Açılırken kollarını savurur.
+				s.Moves.area(s, i, m, "kapar", s.pos[i], float(data["pusu"]["yaricap"]), float(data["pusu"]["hazirlik"]), float(data["pusu"]["hasar"]))
 			s.did.emit("kalk", s.pos[i], {"id": s.kind[i]})
 		return
 	var rule: Dictionary = data["fener_ye"]
@@ -151,7 +153,7 @@ static func _eater(s: RefCounted, i: int, delta: float, hero: Vector3, data: Dic
 			m["yudum"] = float(rule["sure"])
 			m["yudum_can"] = s.hp[i]
 			m["yon"] = s.Moves.flat_way(s.pos[i], at)
-			s.Moves.play(m, "swallow", float(rule["sure"]) + 0.2)
+			s.Moves.play(m, "swallow", float(rule["sure"]) + 0.5)
 			s.did.emit("yudum", s.pos[i], {"id": s.kind[i], "yer": lamp["yer"], "sure": rule["sure"]})
 		else:
 			s.walk(i, delta, at, 1.15)
@@ -177,7 +179,7 @@ static func _drink(s: RefCounted, i: int, delta: float, rule: Dictionary) -> voi
 		s.look[i]["yuttu"] = m["yuttu"] # Ölünce karnından çıkan ışık bununla büyür (fx/deaths_act3.gd).
 		s.hp[i] = minf(s.hp[i] + float(m["tam"]) * float(rule["sifa"]), m["tam"])
 		s.did.emit("fener_yut", lamp["yer"], {"id": s.kind[i]})
-	for key: String in ["yudum", "yudum_can", "yon", "klip", "klip_sn"]:
+	for key: String in ["yudum", "yudum_can", "yon"] + (["klip", "klip_sn"] if choked else []): # Yuttuysa karnı şişene kadar durur.
 		m.erase(key)
 	m["lamba"] = {}
 	m["ac"] = float(rule["bekleme"])

@@ -7,6 +7,7 @@ const Wreck := preload("res://tools/vitrin_yikim.gd")
 const Events := preload("res://tools/vitrin_olay.gd")
 const Land := preload("res://tools/vitrin_mekanik.gd")
 const Act2 := preload("res://tools/vitrin_perde2.gd")
+const Act3 := preload("res://tools/vitrin_perde3.gd")
 const Beasts := preload("res://tools/vitrin_canavar.gd")
 
 var main: Node
@@ -62,7 +63,7 @@ func _process(_delta: float) -> bool:
 			if root.get_node("Db").get_data(args[0]).has("guvenli"): # Konak
 				main.town.enter(Vector3.INF, args[0])
 			else:
-				if args[0] == "MAP_014":
+				if args[0] in ["MAP_014", "MAP_018"]:
 					Act2.lend(args[0])
 				main.load_map(args[0])
 				main.town.return_at = Vector3.INF
@@ -90,6 +91,8 @@ func _process(_delta: float) -> bool:
 			Land.start(main, args[1].get_slice(":", 1))
 		if args[1].begins_with("perde2:"):
 			Act2.start(main, args[1].trim_prefix("perde2:"))
+		if args[1].begins_with("perde3:"):
+			Act3.start(main, args[1].trim_prefix("perde3:"))
 		if args[1].begins_with("canavar:"):
 			Beasts.show(main, args[1])
 		if args[1] == "ganimet":
@@ -121,6 +124,9 @@ func _process(_delta: float) -> bool:
 	if args[1].begins_with("perde2:"):
 		Act2.step(main, args[1].trim_prefix("perde2:"), n)
 		Act2.look(main, args[1].trim_prefix("perde2:"))
+	if args[1].begins_with("perde3:"):
+		Act3.step(main, args[1].trim_prefix("perde3:"), n)
+		Act3.look(main, args[1].trim_prefix("perde3:"))
 	if args[1] == "olum" and n == 30:
 		swarm.damage_area(hero.position, 30.0, 99999.0)
 	if args[1] == "sira":

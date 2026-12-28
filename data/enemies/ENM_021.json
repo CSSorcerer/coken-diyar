@@ -9,7 +9,9 @@
  "davranis": "pusu",
  "pusu": {
   "kilik": "karanlik",
-  "hazirlik": 0.4
+  "hazirlik": 0.4,
+  "yaricap": 1.4,
+  "hasar": 0.8
  },
  "fener_ye": {
   "yaricap": 6.0,

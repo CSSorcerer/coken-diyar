@@ -52,21 +52,17 @@ static func sister(s: RefCounted, i: int, delta: float, hero: Vector3, data: Dic
 					s.home[i] = s.pos[i]
 				s.phase[i] = GOLGE
 				m["evre"] = float(rule["uyari"])
+				m["boy"] = 1.0
+				s.Moves.play(m, "fall", m["evre"] + 0.4) # Klibin ilk karesi 5,5 m yukarıdadır; 1. saniyede saplanır.
 				s.Moves.area(s, i, m, "sarkit_iner", s.pos[i], float(rule["yaricap"]), m["evre"], 1.0, {"tur": "buz", "etki": {"sersem": [1.0, 0.5]}})
 				s.did.emit("tavan_catlar", s.pos[i], {"id": s.kind[i], "sure": m["evre"]})
 		GOLGE:
+			s.Moves.playing(m, delta)
 			m["evre"] -= delta
-			var fall := float(rule["dusus"])
-			if m["evre"] <= fall:
-				m["boy"] = 1.0
-				m.erase("klip_an")
-				s.pos[i].y = 9.0 * pow(maxf(m["evre"], 0.0) / fall, 2.0)
 			if m["evre"] <= 0.0:
-				s.pos[i].y = 0.0
 				m.erase("gizli")
 				m.erase("dokunulmaz")
 				s.phase[i] = YER
-				s.Moves.play(m, "fall", 0.35)
 				s.timer[i] = 0.9
 		YER:
 			_triple(s, i, delta, hero, data)

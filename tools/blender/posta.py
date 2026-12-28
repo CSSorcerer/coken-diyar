@@ -142,10 +142,10 @@ class Beden:
     def klip(self, name, sec, f): self.clips.append((name, sec, f))
     def kapat(self): self.body = join(self.o, "govde_" + self.mid); return self
 
-def pisir(atlas, bodies, size=1024, budget=1600):
+def pisir(atlas, bodies, size=1024, budget=1600, yogun=None):
     print([sum(len(p.vertices) - 2 for o in [b.body] + b.g for p in o.data.polygons) for b in bodies])
     """Bedenler tek atlası paylaşır: iki canavar, bir indirme."""
-    bake([b.body for b in bodies], atlas, size // 2 if FAST else size, 6 if FAST else 14)
+    bake([b.body for b in bodies], atlas, size // 2 if FAST else size, 6 if FAST else 14, yogun)
     for b in bodies:
         iskelet._heads.clear(); iskelet._heads.update(b.eklem) # Uzuv çözücü kendi iskeletinin eklemlerini okusun
         for n, sec, f in b.clips: clip(b.arm, n, sec, f)

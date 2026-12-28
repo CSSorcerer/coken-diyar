@@ -168,3 +168,22 @@ static func paint(atlas: String) -> ShaderMaterial:
 			mat.set_shader_parameter("nur", 1.15)
 		_paints[atlas] = mat
 	return _paints[atlas]
+
+## Aynı ağın az üçgenli hâli: içe aktarırken hazırlanan sade listelerden `share` payını koruyan en küçüğü (küçük uçan parçalar için).
+static func leaner(source: Mesh, share: float) -> Mesh:
+	var arrays := source.surface_get_arrays(0)
+	var full: int = (arrays[Mesh.ARRAY_INDEX] as PackedInt32Array).size()
+	var info := RenderingServer.mesh_get_surface(source.get_rid(), 0)
+	for lod: Dictionary in info.get("lods", []):
+		var bytes: PackedByteArray = lod["index_data"]
+		if int(info["vertex_count"]) > 65536 or bytes.size() / 2 < full * share or bytes.size() / 2 >= (arrays[Mesh.ARRAY_INDEX] as PackedInt32Array).size():
+			continue
+		var list := PackedInt32Array()
+		list.resize(bytes.size() / 2)
+		for n in list.size():
+			list[n] = bytes.decode_u16(n * 2)
+		arrays[Mesh.ARRAY_INDEX] = list
+	var out := ArrayMesh.new()
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	out.surface_set_material(0, source.surface_get_material(0))
+	return out

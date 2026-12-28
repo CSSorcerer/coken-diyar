@@ -31,14 +31,15 @@ static func plant(painted: Node3D) -> void:
 static func tuft() -> ArrayMesh:
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for n in 7:
-		var a := n * 0.9 + 0.3
+	var lean := Settings.quality() == 0 ## Düşükte daha az, daha geniş yaprak.
+	for n in (5 if lean else 7):
+		var a := n * (1.26 if lean else 0.9) + 0.3
 		var out := Vector3(cos(a), 0, sin(a))
-		var side := Vector3(-out.z, 0, out.x) * 0.022
+		var side := Vector3(-out.z, 0, out.x) * (0.032 if lean else 0.022)
 		var root := out * 0.05
 		var high := 0.2 + (n * 5 % 7) * 0.035
 		var points: Array = [[root - side, 0.0], [root + side, 0.0], [root + out * 0.05 + Vector3(0, high * 0.6, 0) + side * 0.7, 0.6], [root + out * 0.05 + Vector3(0, high * 0.6, 0) - side * 0.7, 0.6], [root + out * 0.16 + Vector3(0, high, 0), 1.0]]
-		for k: int in [0, 1, 2, 0, 2, 3, 3, 2, 4]:
+		for k: int in ([0, 1, 4] if lean else [0, 1, 2, 0, 2, 3, 3, 2, 4]):
 			tool.set_uv(Vector2(0, points[k][1]))
 			tool.set_normal(Vector3.UP)
 			tool.add_vertex(points[k][0])

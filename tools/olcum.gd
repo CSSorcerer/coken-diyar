@@ -8,6 +8,7 @@ var main: Node
 var n := 0
 var total_ms := 0.0
 var ticks := 0
+var real := 0 ## Bilgi: sayaçta görünmeyen kopyalarla birlikte (bütçe sayaca göredir).
 var stops: Array[Vector3] = []
 var worst := {"cizim": 0, "ucgen": 0, "doku_mb": 0.0, "yikim_ms": 0.0}
 
@@ -66,6 +67,33 @@ func _events(at: Vector3) -> void:
 	for k in 5: # Atılma hayali.
 		stage.parts["dash_fx"]._stamp()
 
+## Gerçek üçgen: motorun sayacı, sade hâli (LOD) olan çoklu ağı kaç kopya olursa olsun bir kez sayar. Burada görünen kopya x seçilen sade hâl toplanır.
+func _real() -> int:
+	var camera := root.get_camera_3d()
+	var front := -camera.global_basis.z
+	var wide := tan(deg_to_rad(camera.fov) * 0.5) * 1280.0 / 720.0
+	var total := 0
+	for node: Node in root.find_children("*", "GeometryInstance3D", true, false):
+		var many := node is MultiMeshInstance3D
+		if not (many or node is MeshInstance3D) or not node.is_visible_in_tree():
+			continue
+		var mesh: Mesh = (node.multimesh.mesh if node.multimesh else null) if many else node.mesh
+		if mesh == null:
+			continue
+		var copies: int = 1 if not many else (node.multimesh.visible_instance_count if node.multimesh.visible_instance_count >= 0 else node.multimesh.instance_count)
+		var box: AABB = node.global_transform * (node.custom_aabb if node.custom_aabb.has_volume() else node.get_aabb())
+		if not many and not camera.is_position_in_frustum(box.get_center()):
+			continue
+		var near := (box.get_support(-front) - camera.global_position).dot(front)
+		for s in mesh.get_surface_count():
+			var info := RenderingServer.mesh_get_surface(mesh.get_rid(), s)
+			var count: int = info["index_count"] if int(info.get("index_count", 0)) > 0 else info["vertex_count"]
+			for lod: Dictionary in info.get("lods", []):
+				if near > 0.0 and float(lod["edge_length"]) * node.lod_bias / (near * wide) <= 1.0 / 1280.0:
+					count = lod["index_data"].size() / (4 if int(info["vertex_count"]) > 65536 else 2)
+			total += count / 3 * copies
+	return total
+
 func _process(_delta: float) -> bool:
 	var args := OS.get_cmdline_user_args()
 	if main == null:
@@ -98,6 +126,7 @@ func _process(_delta: float) -> bool:
 			ticks += 1
 			worst["yikim_ms"] = total_ms / ticks
 	if n % 30 == 29:
+		real = maxi(real, _real())
 		worst["cizim"] = maxi(worst["cizim"], RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
 		worst["ucgen"] = maxi(worst["ucgen"], RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
 		worst["doku_mb"] = maxf(worst["doku_mb"], RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TEXTURE_MEM_USED) / 1048576.0)
@@ -109,6 +138,6 @@ func _process(_delta: float) -> bool:
 	for key: String in BUDGET:
 		if worst[key] > BUDGET[key] and args[1] == "0":
 			over += " %s AŞTI" % key
-	print("OLCUM %s kalite %s: çizim %d · üçgen %d · doku %.0f MB · yıkım %.2f ms%s" % [args[0], args[1], worst["cizim"], worst["ucgen"], worst["doku_mb"], worst["yikim_ms"], over])
+	print("OLCUM %s kalite %s: çizim %d · üçgen %d · gerçek %dk · doku %.0f MB · yıkım %.2f ms%s" % [args[0], args[1], worst["cizim"], worst["ucgen"], real / 1000, worst["doku_mb"], worst["yikim_ms"], over])
 	quit(1 if over != "" else 0)
 	return true

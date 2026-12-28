@@ -34,6 +34,7 @@ func start() -> void:
 		node.multimesh = mm
 		node.custom_aabb = AABB(Vector3(-400, -60, -400), Vector3(800, 120, 800))
 		_root.add_child(node)
+		node.name = part
 		_layers[part] = mm
 	loot.taken.connect(_taken)
 
@@ -52,6 +53,7 @@ func tick(delta: float) -> void:
 		_fill(n, delta)
 	for part: String in _layers:
 		_layers[part].visible_instance_count = _used[part]
+		(_root.get_node(part) as Node3D).visible = _used[part] > 0
 
 func _put(part: String, at: Transform3D) -> void:
 	var mm: MultiMesh = _layers[part]

@@ -1,12 +1,13 @@
 extends Control
-## Konuşan kişinin sözü: başının üstünde tek kâğıt parçası. Kâğıt, kuyruk ve ad tek katmanda çizilir; yazı harf harf belirir.
+## Konuşan kişinin sözü: düğmelerin yanında, kuyruğu konuşana dönük tek kâğıt parçası. Kâğıt, kuyruk ve ad tek katmanda çizilir; yazı harf harf belirir.
 ## Aynı anda tek söz vardır: yenisi eskisinin yerine geçer.
 
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
-const WIDE := 430.0
+const WIDE := 376.0
 const PER_LETTER := 0.021
 const PAD := Vector2(26, 18)
 
+var dodge: Control ## Yanındaki işin düğmesi: söz onun sağına ya da soluna yazılır, üstüne binmez.
 var speaker := "" ## Konuşan kişinin kimliği.
 var _at := Vector3.ZERO ## Başının üstü.
 var _text := ""
@@ -49,9 +50,10 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var a := clampf(minf(_t / 0.16, (_life - _t) / 0.25), 0.0, 1.0)
-	var box := Vector2(WIDE, _tall + 62.0)
+	var box := Vector2(WIDE, _tall + 76.0)
 	var tip := _camera.unproject_position(_at)
-	var from := Vector2(clampf(tip.x - WIDE * 0.5, 110.0, size.x - WIDE - 110.0), clampf(tip.y - box.y - 16.0, 14.0, size.y - box.y - 210.0))
+	var free := dodge.get_global_rect()
+	var from := Vector2(free.position.x - WIDE - 12.0 if tip.x <= size.x * 0.5 else free.end.x + 12.0, free.position.y)
 	from.y += (1.0 - a) * 8.0
 	Kit.draw_turned(self, "beyaz", Vector2(clampf(tip.x, from.x + 40, from.x + WIDE - 40), from.y + box.y - 8.0), Vector2(22, 22), PI * 0.25, Color(0.72, 0.6, 0.42, a))
 	Kit.nine(self, "kagit", Rect2(from, box), Color(1, 1, 1, a))

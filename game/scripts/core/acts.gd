@@ -67,3 +67,18 @@ static func style(theme: Dictionary) -> String:
 		return wanted
 	var kit: String = Models.SETS.get(theme["takim"], "")
 	return kit if Rim.TALL.has(kit) else "mezarlik"
+
+## Bu yerde oturanlar, `konum`u o yere göre: köyde haritası olmayan kişiler, konakta planın yazdıkları.
+static func residents(db: Node, id: String) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var plan: Dictionary = {} if id == "" else db.get_data(id)
+	for npc: String in db.registry:
+		if not npc.begins_with("NPC_") or not db.has_id(npc):
+			continue
+		var data: Dictionary = db.get_data(npc)
+		if data.get("harita", "") == id and not data.has("duraklar"):
+			out.append(data)
+		elif (plan.get("kisiler", []) as Array).has(npc):
+			var spot: Array = plan["sandik"] if data["gorev"] == "sandik" else data.get("duraklar", {}).get(id, data["konum"])
+			out.append(data.merged({"konum": spot}, true))
+	return out

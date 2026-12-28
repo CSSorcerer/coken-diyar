@@ -66,10 +66,11 @@ func _build() -> void:
 	var tabs := pages()
 	for k in tabs.size() if tabs.size() > 1 else 0:
 		var n: int = tabs[k]
-		var tab := Kit.button(stage, tr("UI_ACT") + " " + ["I", "II", "III", "IV"][n - 1], Rect2(150 + k * 176, 22 if n == act else 30, 168, 78), turn_to.bind(n), "", 26)
+		var tab := Kit.button(stage, tr("UI_ACT") + " " + ["I", "II", "III", "IV"][n - 1], Rect2(150 + k * 176, 16 if n == act else 26, 168, 78), turn_to.bind(n), "", 26)
 		tab.disabled = n == act or not reached(n)
 		if n == act:
 			tab.add_theme_color_override("font_disabled_color", Kit.GOLD)
+			tab.add_theme_stylebox_override("disabled", Kit.THEME.get_stylebox("hover", "Button"))
 	Kit.layer(stage, _paint)
 	var title := Kit.label(stage, tr("UI_ACT_%d" % act) if tabs.size() > 1 else tr("UI_WAYPOINT"), Vector2(SHEET.position.x, 114), 40, "MurekkepBaslik", Color.TRANSPARENT, SHEET.size.x)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -125,7 +126,7 @@ func _paint(ci: Control) -> void:
 		if stop["burada"]:
 			Kit.draw(ci, "yuruyen_0", Rect2(stop["yer"] + Vector2(34, -66), Vector2(84, 84)))
 	Kit.draw_turned(ci, "damga", SHEET.end - Vector2(98, 92), Vector2(130, 130), 0.3, Color(Kit.WAX, 0.4))
-	Kit.draw(ci, "fiyonk", Rect2(SHEET.position + Vector2(24, -20), Vector2(96, 64)))
+	Kit.draw(ci, "fiyonk", Rect2(SHEET.position + Vector2(24 if pages().size() < 2 else 780, -20), Vector2(96, 64)))
 	for stop in _stops: # Son: ayrı dokudan, tek çizimde.
 		if PLACES.has(stop["harita"]) and stop["acik"]:
 			Ink.draw(ci, PLACES[stop["harita"]], Rect2(stop["yer"] - Vector2(76, 106), Vector2(152, 152)), Color(Kit.INK, 0.95))

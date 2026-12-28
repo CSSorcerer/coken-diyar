@@ -140,7 +140,7 @@ def kagit(w, h, cok, seed, ton=(222, 200, 152)):
     n = np.asarray(Image.fromarray((r.random((h // 6 + 1, w // 6 + 1)) * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)) / 255.; ic = np.asarray(m.filter(ImageFilter.GaussianBlur(4 * S))) / 255.
     return np.dstack([np.ones((H, W, 3)) * np.array(ton) * (.62 + .22 * n + .28 * np.clip(ic * 1.4 - .5, 0, 1))[..., None], np.asarray(m)]).clip(0, 255).astype(np.uint8)
 def ust(im, f):
-    p = Image.fromarray(im, "RGBA"); f(ImageDraw.Draw(p, "RGBA")); return p
+    p = Image.fromarray(im, "RGBA"); q = Image.new("RGBA", p.size); f(ImageDraw.Draw(q)); p.alpha_composite(q); return p
 def mum(d, x, y, r, sc=S):
     rr = random.Random(5); pts = [(x + math.cos(t) * r * rr.uniform(.92, 1.12), y + math.sin(t) * r * rr.uniform(.92, 1.12)) for t in np.linspace(0, 6.283, 22)[:-1]]
     d.polygon([((u + .8) * sc, (v + 1.6) * sc) for u, v in pts], fill=(20, 6, 6, 120)); d.polygon([(u * sc, v * sc) for u, v in pts], fill=(142, 28, 26, 255)); d.ellipse([(x - r * .7) * sc, (y - r * .7) * sc, (x + r * .7) * sc, (y + r * .7) * sc], outline=(84, 10, 12, 255), width=int(sc * r * .1) or 1)
@@ -151,7 +151,7 @@ def zarf_kapali():
     w, h = 92, 70; im = kagit(w, h, [(6, 9), (85, 7), (87, 61), (7, 63)], 3)
     def f(d):
         L = lambda p, c, e: d.line([(x * S, y * S) for x, y in p], fill=c, width=int(e * S), joint="curve")
-        d.polygon([(x * S, y * S) for x, y in ((6, 9), (85, 7), (46, 40))], fill=(255, 238, 196, 60)); L([(7, 63), (37, 34)], (110, 78, 46, 150), 1); L([(87, 61), (54, 34)], (110, 78, 46, 150), 1); L([(6, 9), (46, 41), (85, 7)], (92, 60, 34, 235), 1.7); L([(6, 10), (46, 43), (85, 9)], (255, 240, 205, 120), .8); d.rectangle([68 * S, 44 * S, 80 * S, 57 * S], fill=(70, 98, 104, 210), outline=(240, 226, 190, 230), width=S); L([(70, 54), (74, 48), (78, 54)], (230, 220, 190, 220), 1.1); [L([(14, 50 + n * 4), (14 + 20 - n * 5, 50 + n * 4)], (70, 44, 30, 170), 1) for n in range(3)]; mum(d, 46, 38, 9.5)
+        d.polygon([(x * S, y * S) for x, y in ((6, 9), (85, 7), (46, 40))], fill=(255, 238, 196, 90)); L([(7, 63), (37, 34)], (110, 78, 46, 150), 1); L([(87, 61), (54, 34)], (110, 78, 46, 150), 1); L([(6, 9), (46, 41), (85, 7)], (92, 60, 34, 235), 1.7); L([(6, 10), (46, 43), (85, 9)], (255, 240, 205, 120), .8); d.rectangle([68 * S, 44 * S, 80 * S, 57 * S], fill=(70, 98, 104, 210), outline=(240, 226, 190, 230), width=S); L([(70, 54), (74, 48), (78, 54)], (230, 220, 190, 220), 1.1); [L([(14, 50 + n * 4), (14 + 20 - n * 5, 50 + n * 4)], (70, 44, 30, 170), 1) for n in range(3)]; mum(d, 46, 38, 9.5)
     return bitir(ust(im, f), w, h)
 def zarf_acik():
     w, h = 92, 84; im = kagit(w, h, [(6, 34), (46, 6), (86, 33), (87, 77), (7, 79)], 4, (196, 168, 118))

@@ -1,8 +1,8 @@
 extends SceneTree
 ## Arayüz ekranlarının oyun içi resimleri: `bash tools/vitrin_arayuz.sh <ekran,ekran|hepsi> <klasör> [dokun] [tr] [MAP_xxx]`.
-## Ekranlar: baslik ayar hud canta canta2 karakter yetenek yetenek2 gorev gorev2 satici sandik gecit tus ipucu kol yok (arayüzsüz: çizim farkı için) harita harita2 olum seviye bolge boss. Her resimde o andaki çizim çağrısını da yazar.
+## Ekranlar: baslik ayar hud canta canta2 karakter yetenek yetenek2 gorev gorev2 satici sandik gecit tus ipucu kol yok (arayüzsüz: çizim farkı için) harita harita2 acilis kapanis gecit2 mektup konakgorev soz olum seviye bolge boss. Her resimde o andaki çizim çağrısını da yazar.
 
-const ALL := ["hud", "bolge", "seviye", "canta", "canta2", "karakter", "yetenek", "yetenek2", "gorev", "gorev2", "satici", "sandik", "gecit", "dustu", "tus", "ayar", "harita", "harita2", "tezgah", "kumar", "kahraman", "yeni", "yetenek3", "boss", "ipucu", "kol", "olum"]
+const ALL := ["hud", "bolge", "seviye", "canta", "canta2", "karakter", "yetenek", "yetenek2", "gorev", "gorev2", "satici", "sandik", "gecit", "dustu", "tus", "ayar", "harita", "harita2", "tezgah", "kumar", "kahraman", "yeni", "yetenek3", "boss", "ipucu", "kol", "acilis", "kapanis", "gecit2", "mektup", "konakgorev", "soz", "olum"]
 
 var main: Node
 var n := 0
@@ -90,6 +90,25 @@ func _open(what: String) -> void:
 				if map.get("seen") != null:
 					map.visible = true
 					map.big = what == "harita2"
+		"acilis", "kapanis":
+			main.road.act_screen.open("ACT_2_OPEN" if what == "acilis" else "ACT_1_CLOSE")
+			main.road.act_screen._t = 9.0
+		"gecit2", "konakgorev", "soz":
+			main.hero.journey.bosses = ["BOS_001"]
+			main.hero.journey.seen = ["ACT_2_OPEN"]
+			main.hero.waypoints = ["MAP_009", "MAP_001", "MAP_007", "MAP_011", "MAP_002"]
+			main.town.enter(Vector3.INF, "MAP_011")
+			main.town.fallen = "MAP_012" if what == "gecit2" else ""
+			if what == "gecit2":
+				main.town.travel_screen.open()
+			elif what == "konakgorev":
+				main.town.journal.open("QST_010")
+			else:
+				main.town._place(Vector3(-4, 0, -1.2))
+		"mektup":
+			main.hero.journey.letters = ["LETTER_01", "LETTER_02", "LETTER_03", "LETTER_05", "LETTER_07", "LETTER_08", "LETTER_10"]
+			main.road.letters.open()
+			main.road.letters.pick("LETTER_10")
 		"olum": ui.get_node("Son").open()
 		"seviye": main.hero.leveled.emit()
 		"boss":
@@ -134,10 +153,10 @@ func _process(_delta: float) -> bool:
 				main.town.return_at = Vector3.INF
 				main.town._set_zone(false)
 				main.town._place(main.start_at)
-	RenderingServer.render_loop_enabled = n - wait > 40
+	RenderingServer.render_loop_enabled = n - wait > (40 if at < 0 or list[at] != "soz" else 150)
 	if n < 12:
 		return false
-	if at < 0 or n - wait >= 46:
+	if at < 0 or n - wait >= (46 if at < 0 or list[at] != "soz" else 156):
 		if at >= 0:
 			var path := "%s/%s.png" % [args[1], list[at]]
 			root.get_texture().get_image().save_png(path)

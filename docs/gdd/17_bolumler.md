@@ -11,7 +11,7 @@ Hikâyesi 16'da. Sayıların tek yeri veri dosyalarıdır (taslak: `data_taslak/
 
 **Karar:** planlı üç tema (Batık Şehir, Kül Ocağı, Saat Kulesi) tek perdede birleşti. Kıyı → mektupların yakıldığı ocak → ocağın döndürdüğü saat: aynı makinenin üç katı. Finalin adı MAP_021. BOS_005 ve BOS_006 planlı kalır (BOS_005 oyun sonuna ayrıldı: "Addressee Unknown", 19).
 
-**Fenerli Köy ana ev olarak kalır:** nitelik sıfırlama, büyük sandık ve bilge yalnız oradadır. Her perdede küçük bir **konak** (relay) vardır: 12x12, savaşsız, satıcı + şifacı + sandık + geçit taşı + Elif. Konak düzeni `data_taslak/konaklar/`; kod kasabayla aynı yoldan geçer (`town.gd` bir plan dosyası alır). Boss ölünce sonraki konağın geçidi açılır: `ACT_n_CLOSE` → `ACT_n+1_OPEN` → konak.
+**Fenerli Köy ana ev olarak kalır:** nitelik sıfırlama, büyük sandık ve bilge yalnız oradadır. Her perdede küçük bir **konak** (relay) vardır: 12x12, savaşsız, satıcı + şifacı + sandık + geçit taşı + Elif. Konağın planı haritasının kendi dosyasındadır (`data/maps/MAP_011.json`: `izgara, sus, kisiler, sandik, gecit, kapi, tabela`; taslaktan `taslak_tasi.py` birleştirir); köyle aynı yoldan kurulur (`town/settlement.gd`). Perdelerin sırası `data/perdeler.json`da: konak, ilk bölge, geçitler, arena, boss. Boss ölünce sonraki konağın geçidi açılır: `ACT_n_CLOSE` → `ACT_n+1_OPEN` → konak.
 
 **Geçit taşları (sıra):** Lantern Village · MAP_009 · MAP_001 · MAP_007 · MAP_011 · MAP_002 · MAP_013 · MAP_015 · MAP_003 · MAP_017 · MAP_019 · MAP_004 · MAP_006 · MAP_005 · MAP_020 (oyun sonu). İlk giriş bölgeleri (MAP_012, 016) konağın yanıdır, taş yok. Arenalarda taş yok.
 
@@ -216,7 +216,8 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 Setler: Late Shift (3 parça, P3), Office Hours (4 parça, P4), Dawn College, Cold Hearth, Sexton's Sunday Best, Regulator's Apprentice (kahraman setleri, Kâbus'tan sonra).
 
 ## Görev türleri (yeni sözleşme)
-`tur`: `oldur` (bugünkü), `topla` (yerden ya da `dusurur` canavarından), `etkiles` (haritada `nesne`; `sayi` tane tohumla konur, çıkış yolundan en çok 8 karo uzak), `tasi` (`sure` içinde götür), `bitir` (haritayı bitir). Alan `tur` yoksa `oldur`. `sonuc` görev bitince bölge mekaniğini ya da tuzağı kapatır. Sözler `QST_nnn_TALK` (verirken), `_BACK` (teslimde), `_FIND/_DONE` (yerinde). Eski dört görevin de sözü taslaktadır.
+`tur`: `oldur` (bugünkü), `topla` (yerden ya da `dusurur` canavarından), `etkiles` (haritada `nesne`; `sayi` tane tohumla konur, çıkış yolundan en çok 8 karo uzak), `tasi` (`sure` içinde götür), `bitir` (haritayı bitir). Alan `tur` yoksa `oldur`. `sonuc` görev bitince bölge mekaniğini ya da tuzağı kapatır. Sözler `QST_nnn_TALK` (verirken), `_BACK` (teslimde), `_FIND/_DONE` (yerinde). Ek sözler: `_WAIT` (iş sürerken), `_DO` (kullanma düğmesi), `_FOUND_n` (n. nesnede), `_WHISPER_n` (taşınırken; veride `fisilti`: kaç tane). `nesne`: `yer` (yol, merkez, issiz, mezar), `parca`, `yanar` (kullanınca takımın yanan parçası olur, kalıcıdır), `kalir`, `sonra`, `isik`. `haritalar`: her bölgede bir tane. Boss'u önceden yenen kahraman boss görevini hazır alır. Boss, okunan mektup, duyulan söz kayıtta `yolculuk` alanındadır.
+**Henüz verisi olmayan canavar:** haritadaki `yedek` listesi kullanılır (`core/acts.gd: living`); asıl kimliklerden biri bile gelince kendiliğinden düşer.
 
 ## Süs listesi (takım parçaları)
 Ortak parça adları her takımda aynıdır (`zemin_0..15, sutun, sutun_kirik, fener, mumlar, moloz_0..4, kule_0..2`), böylece döşeyici ve yıkım yeni tema için kod istemez. Tema parçaları `data_taslak/models/MDL_070, 080, 090, 091, 104.json: parcalar`. **Orman ve maden takımlarını yapan işçilerin gerçek parça adları farklıysa onlarınki geçerlidir;** döşeyici kartı listeyi GLB'den okur.

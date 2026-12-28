@@ -182,7 +182,7 @@ QST_004_NAME,Mezar Bekçisi,The Grave Warden
 QST_004_DESC,Yeraltı Mezarı'ndan geç ve Mezar Bekçisi'ni yen.,Cross the Buried Crypt and slay the Grave Warden.
 UI_WAYPOINT,Geçit,Waypoint
 UI_DESCEND,İn,Descend
-UI_ACT_DONE,Mezar Bekçisi yenildi!,The Grave Warden is slain!
+UI_ACT_DONE,%s yenildi,%s is slain
 UI_MENU,Menü,Menu
 UI_GAME_NAME,Çöken Diyar,Crumbling Realm
 UI_TAGLINE,Son koli teslim edilmeden zemin dayanmayacak.,The ground will fail before the last delivery.

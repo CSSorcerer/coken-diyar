@@ -5,6 +5,7 @@ extends Node3D
 
 const Models := preload("res://game/scripts/map/models.gd")
 const Spots := preload("res://game/scripts/quests/keepsake_spots.gd")
+const Props := preload("res://game/scripts/town/town_props.gd")
 const Glow := preload("res://game/scripts/fx/glow.gd")
 const REACH := 1.35
 const NOTICE := 6.0 ## Bu kadar yakında ışığı kabarmaya başlar.
@@ -164,6 +165,8 @@ func _put(id: String, data: Dictionary, at: Vector3, by_hand: bool) -> void:
 		piece.name = "Parca"
 		piece.scale = Vector3.ONE * float(data["olcek"])
 		piece.rotation.y = deg_to_rad(spots.turn_at(at)) if data.has("yanar") else 0.0
+		if data.has("yanar"):
+			Props.unlit(piece.get_child(0), "%s:%s" % data["parca"])
 		node.add_child(piece)
 		tall = maxf(1.5, (piece.get_child(0) as MeshInstance3D).mesh.get_aabb().size.y + 0.5)
 	var label := Label3D.new()

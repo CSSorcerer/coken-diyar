@@ -44,6 +44,10 @@ func setup(main_node: Node3D) -> void:
 		_cue(0.4, "ACT_1_OPEN")
 	main.swarm_view.swarm.removed.connect(_fell)
 	main.town.entered.connect(_arrived)
+	_dodge.call_deferred()
+
+func _dodge() -> void:
+	speech.dodge = main.town.talk_button
 
 func _setup_quests() -> void:
 	var quests: RefCounted = main.quests

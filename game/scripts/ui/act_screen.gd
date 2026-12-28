@@ -27,7 +27,7 @@ func open(key: String) -> void:
 	_panel = Kit.screen(self, 0.985)
 	var stage := Kit.stage(_panel)
 	_art = Kit.layer(stage, _paint)
-	_text = Kit.label(stage, tr(key), Vector2(250, 372), 27, "", Color("efe3c6"), 780.0)
+	_text = Kit.label(stage, tr(key), Vector2(230, 384), 30, "", Color("efe3c6"), 820.0)
 	_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_text.visible_characters = 0
 	Kit.enter(_panel, "SFX_007")

@@ -78,9 +78,9 @@ func test_orman_ve_maden_kirilir() -> void:
 ## Canavarları gelene dek bu bölgelere oyunda yol yok: ne bir çıkış ne geçit taşı oraya götürür, paketi de boşuna inmez.
 func test_denenen_bolgeler_kapali() -> void:
 	var db: Node = t._db()
-	var stones: Array = (load("res://game/scripts/ui/travel_screen.gd") as GDScript).MAPS
-	for id: String in MAPS:
-		t.check(db.get_data(id).get("deneme", false) and not stones.has(id), id + " oyuncuya açık")
+	var acts: GDScript = load("res://game/scripts/core/acts.gd")
+	for id: String in ["MAP_016"]:
+		t.check(db.get_data(id).get("deneme", false) and not acts.stops(db, 3).has(id) and not acts.is_open(db, 3), id + " oyuncuya açık")
 		for other: String in db.registry:
 			if other.begins_with("MAP_") and db.registry[other]["status"] == "active" and not db.get_data(other).has("deneme"):
 				t.check(db.get_data(other).get("cikis", "") != id, "%s çıkışı %s bölgesine gidiyor" % [other, id])

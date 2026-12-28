@@ -21,6 +21,9 @@ Ekranlar: Ana menü · Kahraman seçimi/oluşturma · HUD · Envanter + kuşanma
 | Tezgâh / Kapalı çıkın | Hüsnü'nün tahta tezgâhı, üç kâğıt / bağlı koliler, içindeki yalnız gölge | takılan taş çıkmaz, çıkının içini kimse bilmez |
 | Satıcı / Sandık | satıcının defteri / demir kuşaklı sandığın içi | alışveriş yazılır, emanet saklanır |
 | Geçit / Harita | rota haritası / mürekkepli katlı harita (Tab: küçük, büyük, kapalı) | gezilmeyen yer çizilmemiştir |
+| Perde ekranı | gece, perdenin gravürü, fenere yürüyen kurye | yol uzundur, ışık hep bir adım öndedir |
+| Mektuplar | posta gözü ve açılan mektup; okunmayanın yeri kesik çizgi | geç geldi, yine de geldi |
+| Söz | konuşanın yanında tek kâğıt parçası | kimse uzun konuşmaz |
 | Ölüm | geri dönen koli, geç basılan damga | teslimat yarım kaldı |
 | Tecrübe | taş yol, sonunda fener | seviye = bir sonraki fener |
 - Küre: vurulunca çalkalanır, azalınca kararıp kalp gibi atar, %30 altında camı çatlar (`kure.gdshader`).
@@ -41,6 +44,8 @@ Kit.closer(stage, close); Kit.enter(_panel)   # kapatırken: Kit.leave(_panel); 
 - Yazı türleri: "" (koyu zemin), "Baslik", "Soluk"; kâğıt üstünde "Murekkep", "MurekkepBaslik". Kutular: PanelContainer türleri "Kagit", "Tahta", "Ipucu", "Etiket". Kaydırma, sürgü, yazı kutusu temadan gelir.
 - Eşya ızgarası ve yuva: `item_board.gd` (`grid`, `well`, `add`); eşya sayısı artsa da çizim çağrısı artmaz. Yuvalı eşyanın taşı da `add` ile üstüne konur.
 - Çerçeveler `cerceve.webp`, geri kalanı `atlas.webp`tedir; adlar `data/arayuz.json`. HUD'a yeni düğüm değil, var olan katmana çizim ekle.
+
+- Perde gravürü, rota yeri, zarf: `tools/arayuz/yol.py` -> `yol.webp` (ana atlastan ayrı), oyunda `ui/road_ink.gd`.
 
 ### Yeni simge (`tools/arayuz/`)
 - Hiçbir şey yapmasan da olur: yeni `data/items` ve `data/skills` kaydı `python3 tools/arayuz/atlas.py` çalışınca yuvasına ya da ağacına göre kendiliğinden çizilir (malzemesi kimliğinden seçilir). Betik çalışmadıysa oyun yuvanın genel simgesini gösterir.

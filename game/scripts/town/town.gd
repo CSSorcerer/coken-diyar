@@ -230,7 +230,7 @@ func _process(delta: float) -> void:
 		person["etiket"].text = (mark + " " if mark != "" else "") + tr(id + "_NAME")
 	_message_left -= delta
 	talk_button.visible = near != "" or _message_left > 0.0
-	talk_button.text = _message if _message_left > 0.0 else reach.text()
+	talk_button.text = _message if _message_left > 0.0 and near != "cikis" else reach.text()
 	portal_button.disabled = not inside and main.inventory.portals <= 0
 	if Input.is_action_just_pressed("portal"):
 		use_portal()

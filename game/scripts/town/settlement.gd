@@ -7,6 +7,7 @@ const Furnisher := preload("res://game/scripts/map/furnisher.gd")
 const Models := preload("res://game/scripts/map/models.gd")
 const Theme_ := preload("res://game/scripts/map/theme.gd")
 const Glow := preload("res://game/scripts/fx/glow.gd")
+const Acts := preload("res://game/scripts/core/acts.gd")
 const Props := preload("res://game/scripts/town/town_props.gd")
 const Villager := preload("res://game/scripts/town/villager.gd")
 
@@ -46,7 +47,7 @@ func build(id: String, field: Dictionary) -> void:
 	floor_room.build(plan["izgara"], _karo, 0.0, 1, plan["gorunum"])
 	floor_room.painted.furnish(Furnisher.surround(floor_room.grid, floor_room.tile_size, plan.get("kenar", plan["gorunum"]), 7) + plan["sus"])
 	Models.kept = own
-	for person: Dictionary in residents(Db, id):
+	for person: Dictionary in Acts.residents(Db, id):
 		_add_person(person)
 	var stone: Array = plan.get("gecit", [0, 6])
 	waypoint_at = Vector3(stone[0], 0, stone[1])
@@ -62,28 +63,13 @@ func build(id: String, field: Dictionary) -> void:
 	if id == "": # Köy tek takımla çizilir; konağın takımları artık gerekmez.
 		Models.hold(out_there)
 
-## Bu yerde oturanlar, `konum`u o yere göre: köyde haritası olmayan kişiler, konakta planın yazdıkları.
-static func residents(db: Node, id: String) -> Array[Dictionary]:
-	var out: Array[Dictionary] = []
-	var plan: Dictionary = {} if id == "" else db.get_data(id)
-	for npc: String in db.registry:
-		if not npc.begins_with("NPC_") or not db.has_id(npc):
-			continue
-		var data: Dictionary = db.get_data(npc)
-		if data.get("harita", "") == id and not data.has("duraklar"):
-			out.append(data)
-		elif (plan.get("kisiler", []) as Array).has(npc):
-			var spot: Array = plan["sandik"] if data["gorev"] == "sandik" else data.get("duraklar", {}).get(id, data["konum"])
-			out.append(data.merged({"konum": spot}, true))
-	return out
-
 ## Konağın kendi parçalarının ve kişilerinin modelleri.
 static func _models_in(plan: Dictionary, id: String) -> Array:
 	var out := {}
 	for prop: Array in plan["sus"]:
 		if String(prop[0]).contains(":"):
 			out[String(prop[0]).get_slice(":", 0)] = true
-	for person in residents(Db, id):
+	for person: Dictionary in Acts.residents(Db, id):
 		out[person["model"]] = true
 	return out.keys()
 

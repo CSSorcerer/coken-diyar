@@ -61,8 +61,10 @@ func road() -> Array[Vector3]:
 func _by_road(t: float) -> Vector3:
 	var way := road()
 	var first := int(t * way.size())
-	for step in way.size():
+	for step in way.size() * 2: # İlk turda yanan fenerin dibine konmaz.
 		var mid := way[(first + step) % way.size()]
+		if step < way.size() and main.room.painted.lanterns.any(func(lamp: Dictionary) -> bool: return lamp["yer"].distance_to(mid) < 5.0):
+			continue
 		for side: Vector3 in [Vector3(2, 0, 0), Vector3(-2, 0, 0), Vector3(0, 0, 2), Vector3(0, 0, -2)]:
 			if not way.has(mid + side) and _allowed(mid + side) and not host.lit.has(mid + side):
 				return mid + side
@@ -76,6 +78,15 @@ func turn_at(at: Vector3) -> float:
 			best = spot
 	return rad_to_deg(atan2(-(best.z - at.z), best.x - at.x)) if best != Vector3.INF else 0.0
 
+## Önünü ya da kendisini örten süs var mı?
+func _crowded(at: Vector3) -> bool:
+	for list: Array in main.room.painted.props.values():
+		for prop: Dictionary in list:
+			var gap: Vector3 = prop["at"] - at
+			if gap.z > -0.6 and Vector2(gap.x, gap.z).length() < 2.6:
+				return true
+	return false
+
 func _middle() -> Vector3:
 	var room: Node3D = main.room
 	var best := Vector3.INF
@@ -86,7 +97,7 @@ func _middle() -> Vector3:
 			continue
 		var back: int = i - room.grid.width
 		var walled: bool = back >= 0 and room.grid.state[back] == TileGrid.SUTUN
-		var cost := at.length() + (0.0 if walled else 12.0)
+		var cost := at.length() + (0.0 if walled else 12.0) + (9.0 if _crowded(at) else 0.0)
 		if cost < score:
 			score = cost
 			best = at

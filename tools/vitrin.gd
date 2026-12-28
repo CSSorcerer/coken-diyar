@@ -1,5 +1,5 @@
 extends SceneTree
-## Modellerin oyun içi resmini çeker: `tools/vitrin.sh <harita> <sahne> <resim> [kareler]`. Harita `kasaba` olabilir. Sahne: sira | dovus | olum | boss | kurye:<klip>:<0-1> | gez:<x>:<z> (oyun kamerası; `gez:yol:0.5` giriş-çıkış yolunun ortası, `gez:parca:kamp` o süsün önü) | ganimet | tuzak:<TRP kimliği> | yikim:<sutun|melek|agac|tavan|fener|tuzak|karo|boss|boss3> (vitrin_yikim.gd) | olay:<ad> (vitrin_olay.gd) | canavar:<MDL+MDL>:<klip>:<0-1> (vitrin_canavar.gd). Birden çok kare virgülle: resim_1.png ...
+## Modellerin oyun içi resmini çeker: `tools/vitrin.sh <harita> <sahne> <resim> [kareler]`. Harita `kasaba` olabilir. Sahne: sira | dovus | olum | boss | kurye:<klip>:<0-1> | gez:<x>:<z> (oyun kamerası; `gez:yol:0.5` giriş-çıkış yolunun ortası, `gez:parca:kamp` o süsün önü) | ganimet | tuzak:<TRP kimliği> | yikim:<sutun|melek|agac|tavan|fener|tuzak|karo|boss|boss3> (vitrin_yikim.gd) | olay:<ad> (vitrin_olay.gd) | gorev:<QST kimliği>[:bul] | canavar:<MDL+MDL>:<klip>:<0-1> (vitrin_canavar.gd). Birden çok kare virgülle: resim_1.png ...
 
 const LINE := {"ENM_001": Vector3(-2.6, 0, 0.6), "ENM_002": Vector3(1.9, 0, -1.7), "ENM_003": Vector3(3.0, 0, 0.9)}
 
@@ -65,6 +65,14 @@ func _process(_delta: float) -> bool:
 			(layer as CanvasLayer).visible = false
 		if args[1].begins_with("gez:"):
 			main.town._place(_spot(args[1]))
+		if args[1].begins_with("gorev:"): # Görev nesnesinin önü: gorev:QST_013 (sona :bul eklenirse bulunmuş hâli)
+			main.quests.accept(args[1].get_slice(":", 1))
+			main.get_node("Emanetler")._process(0.01)
+			var thing: Dictionary = main.get_node("Emanetler").things[0]
+			main.town._place(thing["at"] + Vector3(-1.7, 0, 1.2))
+			if args[1].ends_with(":bul"):
+				main.get_node("Emanetler").things.erase(thing)
+				main.get_node("Emanetler")._find(thing)
 		if args[1].begins_with("yikim:"):
 			Wreck.start(main, args[1].get_slice(":", 1))
 		if args[1].begins_with("olay:"):

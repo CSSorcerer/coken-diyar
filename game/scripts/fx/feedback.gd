@@ -66,4 +66,4 @@ static func connect_all(main: Node) -> void:
 			main.room.grid.shrink(2))
 	main.swarm_view.swarm.removed.connect(func(_at: Vector3, data: Dictionary, _fell: bool) -> void:
 		if data.has("evre_esikleri"):
-			main.town.say(TranslationServer.translate("UI_ACT_DONE"), 6.0))
+			main.town.say(TranslationServer.translate("UI_ACT_DONE") % TranslationServer.translate(String(data["id"]) + "_NAME"), 4.0))

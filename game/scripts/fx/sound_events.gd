@@ -70,10 +70,10 @@ func _fight() -> void:
 		else:
 			audio.event(creatures.of(data["id"], "olur"), at, 2.0 if data.has("sampiyon") else 0.0, 0.88 if data.has("sampiyon") else 1.0)
 		if data.has("evre_esikleri"):
-			_stinger = 4.6)
-	swarm.slammed.connect(func(at: Vector3, _radius: float) -> void: audio.event("bekci_darbe", at))
+			_stinger = 4.6 if not data.has("arena") else 9.4) # Parşömen Ana'nın sessizliği bölünmez.
+	swarm.slammed.connect(func(at: Vector3, _radius: float) -> void: audio.event(creatures.boss("darbe"), at))
 	swarm.boss_stage.connect(func(stage: int) -> void:
-		audio.event("bekci_evre")
+		audio.event(creatures.boss("evre"))
 		audio.music_box.stage = stage)
 	swarm.rammed.connect(func(at: Vector3, _way: Vector3) -> void: audio.event("toslayan_carpar", at))
 	var health: RefCounted = main.player.health

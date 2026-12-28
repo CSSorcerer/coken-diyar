@@ -13,9 +13,11 @@ static func act(s: RefCounted, i: int, delta: float, player_pos: Vector3) -> voi
 	var data: Dictionary = s.defs[s.kind[i]]
 	s.timer[i] = maxf(s.timer[i] - delta, 0.0)
 	if data.has("evre_esikleri"):
-		load("res://game/scripts/enemies/boss_brain.gd").act(s, i, delta, player_pos, data)
+		(s.Moves if data.get("beyin", "") == "hamle" else s.BossBrain).act(s, i, delta, player_pos, data)
 	elif Act1.KNOWN.has(data.get("davranis", "")):
 		Act1.act(s, i, delta, player_pos, data)
+	elif s.Act2.KNOWN.has(data.get("davranis", "")):
+		s.Act2.act(s, i, delta, player_pos, data)
 	elif data.has("menzil"):
 		_shooter(s, i, delta, player_pos, data)
 	elif data.has("hucum_hizi"):
@@ -107,9 +109,9 @@ static func _cover(s: RefCounted, i: int, delta: float, hero: Vector3, m: Dictio
 		m.erase("siper")
 	return true
 
-static func shoot(s: RefCounted, i: int, direction: Vector3, how := {}) -> void:
+static func shoot(s: RefCounted, i: int, direction: Vector3, how := {}, extra := {}) -> void:
 	s.shots.append({"pos": s.pos[i] + Vector3(0, 0.8, 0), "dir": direction, "nasil": s.defs[s.kind[i]].get("mermi", {}) if how.is_empty() else how,
-		"speed": float(s.defs[s.kind[i]].get("mermi_hizi", 6.0)), "damage": s.damage_of(i), "left": SHOT_LIFE})
+		"speed": float(s.defs[s.kind[i]].get("mermi_hizi", 6.0)), "damage": s.damage_of(i), "left": SHOT_LIFE, "cizim": s.defs[s.kind[i]].get("mermi_cizim", "")}.merged(extra, true))
 
 ## Hazırlanır (yön kilitlenir, turuncu çizgi), sonra düz hücum eder. Yönünü değiştiremez:
 ## sütuna, tuzağa ve boşluğa çekilebilir. Toslayınca sersemler.

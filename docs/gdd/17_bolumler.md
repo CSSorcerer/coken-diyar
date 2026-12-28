@@ -73,11 +73,11 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 | Kimlik | Ad | Can | Hız | Hasar | Tec. | Rol | Silüet | Anlamı ve davranışı | Ölümü |
 |---|---|---|---|---|---|---|---|---|---|
 | ENM_010 | Capling (Şapkacık) | 14 | 3.1 | 9 | 1 | pusu, öbek | minik şapka; yerde duran mantardan ayrılmaz | çocuk mektuplarının üstünde bitti, alnında pul var | puf diye söner, küçük bulut |
-| ENM_011 | Bellcap (Çan Mantarı) | 51 | 1.5 | 12 | 3 | destek, ağır | üstü yosunlu çan, iki kısa bacak, sallanınca dil görünür | şapelin yutulan çanı; ses vermeden iyileştirir ve zehirler | çan devrilir, son bir gerçek ses çıkar, büyük bulut |
-| ENM_012 | Rootwalker (Kökayak) | 36 | 2.2 | 18 | 3 | dalgıç | kök yumağı, sırtında yön levhası | adresi arayan kök; yerin altından gider, altında belirir | düğüm çözülür, yerde delik kalır |
+| ENM_011 | Bellcap (Çan Mantarı) | 40 | 1.5 | 12 | 3 | destek, ağır | üstü yosunlu çan, iki kısa bacak, sallanınca dil görünür | şapelin yutulan çanı; ses vermeden iyileştirir ve zehirler | çan devrilir, son bir gerçek ses çıkar, büyük bulut |
+| ENM_012 | Rootwalker (Kökayak) | 31 | 2.2 | 18 | 3 | dalgıç | kök yumağı, sırtında yön levhası | adresi arayan kök; yerin altından gider, altında belirir | düğüm çözülür, yerde delik kalır |
 | ENM_013 | Lost Pigeon (Yitik Güvercin) | 18 | 3.4 | 10 | 2 | uçan nişancı, ışığa gelir | yosunlu güvercin, bacağında zarf tüpü | adresi bulamayan posta güvercini; tek işaret olarak ışığın çevresinde döner, feneri söndürür | tüy saçılır, zarf açılır |
-| ENM_014 | Log Drover (Kütük Yuvarlayan) | 66 | 1.9 | 23 | 4 | hücumcu, seker | tekerlek gibi yuvarlanan kütük, iki yanında kol | posta arabasının tekerleği içinde büyüyen ağaç; duvardan ve şapkadan 2 kez seker | boyuna yarılır, içinden dingil çıkar |
-| ENM_015 | Borrowed Voice (Ödünç Ses) | 45 | 2.4 | 16 | 4 | tuzakçı nişancı | arkadan kapüşonlu bir insan; önden boş, içi mantar | okuduğu mektubun sahibinin sesini takınır, çağırır ve çeker | ses dağılır, boş pelerin yere iner |
+| ENM_014 | Log Drover (Kütük Yuvarlayan) | 50 | 1.9 | 23 | 4 | hücumcu, seker | tekerlek gibi yuvarlanan kütük, iki yanında kol | posta arabasının tekerleği içinde büyüyen ağaç; duvardan ve şapkadan 2 kez seker | boyuna yarılır, içinden dingil çıkar |
+| ENM_015 | Borrowed Voice (Ödünç Ses) | 34 | 2.4 | 16 | 4 | tuzakçı nişancı | arkadan kapüşonlu bir insan; önden boş, içi mantar | okuduğu mektubun sahibinin sesini takınır, çağırır ve çeker | ses dağılır, boş pelerin yere iner |
 | ENM_016 | Sporeling (Spor Yavrusu) | 6 | 3.8 | 5 | 0.3 | çağrılan sürü | bir karış | bosun harfleri | küçük puf |
 
 **Şampiyon ve benzersizler:** şampiyonun gözü değil *mührü* parlar (alnında pul). Adlar `ENM_nnn_TITLE_n` (T-F11 düzeni). Bölgeye özgü: Lady Mildew (Bellcap) öldüğünde bulutları iyileştirir, Echo Emine (Borrowed Voice) iki yanıltıcı kopya bırakır.

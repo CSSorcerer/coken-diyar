@@ -14,7 +14,12 @@
  },
  "olum": {
   "tur": "puf",
-  "parca": 0
+  "parca": 0,
+  "iz": "spor_leke"
  },
- "taktik": "kusat"
+ "taktik": "kusat",
+ "dogus_klip": "rise",
+ "etki_direnc": {
+  "zehir": 1.0
+ }
 }

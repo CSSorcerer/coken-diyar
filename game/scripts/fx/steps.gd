@@ -97,8 +97,8 @@ func _monsters() -> void:
 		if not d.has("size") or swarm.falling[i] > 0.0 or not d["clip"] in ["run", "charge"] or not s.seen(swarm.pos[i], far):
 			continue
 		var body: String = s.cfg["beden"].get(swarm.kind[i], "kabuk")
-		var clip: float = {"kabuk": 0.5, "kefen": 1.0, "plaka": 0.4 if d["clip"] == "charge" else 0.8, "mezar": 1.2}.get(body, 1.0)
-		var beat := int(d["t"] / clip * BEATS[body])
+		var clip: float = {"kabuk": 0.5, "kefen": 1.0, "plaka": 0.4 if d["clip"] == "charge" else 0.8, "mezar": 1.2, "mantar": 0.5, "kutuk": 0.45 if d["clip"] == "charge" else 2.2, "tuy": 0.43}.get(body, 1.0)
+		var beat := int(d["t"] / clip * BEATS.get(body, 2))
 		if beat == d.get("adim", -1):
 			continue
 		d["adim"] = beat
@@ -140,3 +140,5 @@ func _track(body: String, at: Vector3, way: Vector3, beat: int, rush: bool, size
 			out.burst(Sprites.CLOD, Sprites.TUMBLE, at + side * 2.0, 2, 2.4, 1.8, 0.22, Color.WHITE, 0.0, 12.0)
 			s.shaken.emit(0.07)
 			s.say("adim_toslayan")
+		_:
+			load("res://game/scripts/fx/deaths_act2.gd").track(s, body, at, side, yaw, beat, rush, size)

@@ -167,7 +167,7 @@ func _swing(trap: Dictionary, data: Dictionary) -> void:
 	var bell: Vector3 = trap["node"].position + axis * sin(angle) * ARM
 	var way := axis * signf(cos(TAU * trap["time"] / float(data["periyot"])))
 	if _flat(player.position, bell) < 0.85 and _can_hurt():
-		player.health.damage(float(data["hasar"]) * swarm.power, INVULN)
+		player.health.damage(float(data["hasar"]) * swarm.damage_power, INVULN)
 		player.push = way * float(data["savurma"])
 		_fire(trap, bell)
 	if trap["wait"] > 0.0:
@@ -221,9 +221,9 @@ func _strike(at: Vector3, data: Dictionary) -> void:
 func hurt_hero(data: Dictionary) -> void:
 	if not _can_hurt() or player.health.invulnerable > 0.0:
 		return
-	player.health.damage(float(data["hasar"]) * swarm.power, INVULN, false, data.get("tur", "fiziksel"))
+	player.health.damage(float(data["hasar"]) * swarm.damage_power, INVULN, false, data.get("tur", "fiziksel"))
 	for kind: String in data.get("etki", {}):
-		player.afflict(kind, float(data["etki"][kind][0]) * (swarm.power if Harm.Status.rules()[kind].has("tur") else 1.0), float(data["etki"][kind][1]))
+		player.afflict(kind, float(data["etki"][kind][0]) * (swarm.damage_power if Harm.Status.rules()[kind].has("tur") else 1.0), float(data["etki"][kind][1]))
 
 func hurt_monster(i: int, data: Dictionary) -> void:
 	for kind: String in data.get("etki", {}):

@@ -23,5 +23,16 @@
  "dusmez": true,
  "isik_m": 7.0,
  "bogma_sn": 4.0,
- "adlar": 1
+ "adlar": 1,
+ "isikta_m": 3.2,
+ "nisan_sn": 0.55,
+ "mermi_cizim": "zarf",
+ "obek_boyut": [
+  3,
+  5
+ ],
+ "yavru": "ENM_016",
+ "yasak_ozellik": [
+  "tas"
+ ]
 }

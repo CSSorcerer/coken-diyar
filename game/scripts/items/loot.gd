@@ -122,6 +122,8 @@ func _entry(item: Dictionary) -> Dictionary:
 ## Ölen canavardan düşenler: {"tur": "altin"|"tomar"|"esya", ...}
 func drops(monster: Dictionary, luck: float) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
+	if monster.has("ganimetsiz"): # Çağrılan yavru, yankı.
+		return out
 	var champion: bool = monster.get("sampiyon", false)
 	var unique: bool = monster.get("benzersiz", false)
 	var boss := monster.has("evre_esikleri")

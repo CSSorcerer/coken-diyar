@@ -82,7 +82,7 @@ static func _summon(s: RefCounted, i: int) -> void:
 		var at: Vector3 = s.pos[i] + Vector3(1.6, 0, 0).rotated(Vector3.UP, s.rng.randf() * TAU)
 		if have + n >= int(rules()["cagri_sinir"]) or not s.ground.is_walkable(at) or s.ground.is_blocked(at):
 			continue
-		if s.spawn("ENM_001", at, 0.0, s.pack[i]):
+		if s.spawn(s.defs[s.kind[i]].get("yavru", "ENM_001"), at, 0.0, s.pack[i]):
 			var j: int = s.count() - 1
 			s.awake[j] = 1
 			follow(s, j, s.title[i])
@@ -113,6 +113,7 @@ static func _blink(s: RefCounted, i: int, delta: float, hero: Vector3) -> void:
 static func dying(s: RefCounted, i: int, fell: bool) -> Dictionary:
 	if fell:
 		return {}
+	s.Act2.dying(s, i)
 	if s.traits[i].has("atesli"):
 		Brain.burst(s, i)
 	if s.traits[i].has("bolunen"):

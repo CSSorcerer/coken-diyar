@@ -8,8 +8,9 @@
  "model": "MDL_073",
  "davranis": "pusu",
  "pusu": {
-  "kilik": "sapka_kucuk",
-  "hazirlik": 0.35
+  "hazirlik": 0.42,
+  "yaricap": 1.05,
+  "hasar": 0.6
  },
  "model_olcek": 0.75,
  "direnc": {
@@ -33,5 +34,14 @@
  },
  "taktik": "kusat",
  "uyanma_m": 3.5,
- "adlar": 2
+ "adlar": 2,
+ "yavru": "ENM_016",
+ "etki_direnc": {
+  "zehir": 0.75
+ },
+ "obek_boyut": [
+  5,
+  8
+ ],
+ "dogus_klip": "rise"
 }

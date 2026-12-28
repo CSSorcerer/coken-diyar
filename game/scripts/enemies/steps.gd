@@ -32,7 +32,7 @@ static func walk(s: RefCounted, i: int, delta: float, goal: Vector3, pace: float
 		if s.ground.is_walkable(s.pos[i] + axis) if careful else not s.ground.is_blocked(s.pos[i] + axis):
 			s.pos[i] += axis
 	# Süsler: Bekçi ezip geçer, güve üstünden uçar, gömülü olan altından geçer.
-	if s.solids and s.girth(i) <= 0.0 and not flies and not s.mind[i].has("gizli"):
+	if s.solids and s.girth(i) < 0.5 and not flies and not s.mind[i].has("gizli"):
 		var at: Vector3 = s.solids.climb(before, s.pos[i])
 		if not careful or s.ground.is_walkable(at):
 			s.pos[i] = at

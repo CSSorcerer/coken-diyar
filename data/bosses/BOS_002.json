@@ -36,7 +36,9 @@
    "klip": "fan",
    "adet": 7,
    "aci": 85,
-   "mermi_hizi": 6.5
+   "mermi_hizi": 6.5,
+   "klip_sn": 1.3,
+   "cizim": "sayfa"
   },
   {
    "tur": "alan",
@@ -46,7 +48,8 @@
    "hasar": 0.9,
    "klip": "slam",
    "yaricap": 2.4,
-   "adet": 1
+   "adet": 1,
+   "klip_sn": 1.6
   },
   {
    "tur": "spor_bulutu",
@@ -62,7 +65,9 @@
      6.0,
      3.0
     ]
-   }
+   },
+   "klip_sn": 1.5,
+   "adet": 2
   },
   {
    "tur": "cagir",
@@ -72,7 +77,8 @@
    "hasar": 0.0,
    "klip": "cast",
    "kim": "ENM_016",
-   "adet": 6
+   "adet": 6,
+   "klip_sn": 1.5
   },
   {
    "tur": "oku",
@@ -84,29 +90,35 @@
    "mermi_hizi": 5.0,
    "adet": 14,
    "desen": "satir",
-   "bosluk": 2
+   "bosluk": 2,
+   "klip_sn": 3.0
   },
   {
    "tur": "kok_vur",
    "evre": 3,
-   "uyari": 0.9,
+   "uyari": 1.0,
    "bekleme": 5.0,
    "hasar": 1.0,
    "klip": "slam",
    "yaricap": 1.6,
    "adet": 4,
-   "desen": "kovala"
+   "desen": "kovala",
+   "klip_sn": 1.6,
+   "ara_sn": 0.55
   },
   {
    "tur": "cekme",
    "evre": 3,
-   "uyari": 1.2,
+   "uyari": 1.4,
    "bekleme": 10.0,
-   "hasar": 0.0,
    "klip": "read",
    "guc": 4.0,
    "sure": 2.0,
-   "sonra": "alan"
+   "sonra": "alan",
+   "klip_sn": 3.4,
+   "menzil": 11.0,
+   "sonra_yaricap": 3.6,
+   "sonra_hasar": 1.2
   }
  ],
  "arena": [
@@ -114,14 +126,22 @@
    "evre": 2,
    "tur": "fener_sonsun",
    "adet": 4,
-   "yerine": "parlak_mantar"
+   "yerine": "parlak_mantar",
+   "yer_m": 9.5
   },
   {
    "evre": 3,
    "tur": "kenar_cok",
    "halka": 2,
    "birakir": "ziplatan_sapka",
-   "adet": 4
+   "adet": 4,
+   "yer_m": 6.0
   }
- ]
+ ],
+ "arkadan": 1.5,
+ "gecis_sn": 2.2,
+ "uyanma_m": 13,
+ "etki_direnc": {
+  "zehir": 1.0
+ }
 }

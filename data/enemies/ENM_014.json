@@ -1,7 +1,7 @@
 {
  "id": "ENM_014",
  "ad": "Kütük Yuvarlayan",
- "can": 66,
+ "can": 50,
  "hiz": 1.9,
  "hasar": 23,
  "tecrube": 4,
@@ -23,5 +23,17 @@
   "parca": 7,
   "iz": "talas"
  },
- "adlar": 1
+ "adlar": 1,
+ "carpma_sersem": 2.0,
+ "obek_boyut": [
+  1,
+  2
+ ],
+ "yavru": "ENM_016",
+ "yasak_ozellik": [
+  "isinlanan"
+ ],
+ "etki_direnc": {
+  "yavas": 0.4
+ }
 }

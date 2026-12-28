@@ -33,9 +33,22 @@ func _stand(at: Vector3, town: bool) -> void:
 	if town:
 		return
 	main.swarm_view.clear()
+	var swarm: RefCounted = main.swarm_view.swarm
+	if main.map_id == "MAP_014": # Boss arenası: Ana okurken yavrular ve bulutlar.
+		swarm.spawn("BOS_002", main.room.nearest_safe(at + Vector3(0, 0, -5)), 0.0, 0)
+		swarm.wake(0)
+		swarm.Moves.begin(swarm, 0, swarm.defs["BOS_002"]["hamleler"].filter(func(m: Dictionary) -> bool: return m["tur"] == "oku")[0], at)
+		for k in 14:
+			swarm.spawn("ENM_016", main.room.nearest_safe(at + Vector3.RIGHT.rotated(Vector3.UP, k) * 3.0), 0.0)
+		for k in 3:
+			swarm.Clouds.add(swarm, at + Vector3(k * 3 - 3, 0, -2), 2.6, 9.0)
+		return
+	var late: bool = int(map_of(main.map_id).get("perde", 1)) == 2
 	for i in 50:
 		var spot: Vector3 = at + Vector3.RIGHT.rotated(Vector3.UP, i * 0.7) * (3.0 + i * 0.12)
-		main.swarm_view.swarm.spawn("ENM_00%d" % (1 + i % 6), main.room.nearest_safe(spot), 0.0)
+		main.swarm_view.swarm.spawn("ENM_01%d" % (i % 6) if late else "ENM_00%d" % (1 + i % 6), main.room.nearest_safe(spot), 0.0)
+
+func map_of(id: String) -> Dictionary: return root.get_node("Db").get_data(id)
 
 ## Yıkımın en kalabalık anı: parça sınırı dolu, üç taş inmiş, biri iniyor, sütun devriliyor.
 func _wreck(at: Vector3) -> void:
@@ -111,6 +124,8 @@ func _process(_delta: float) -> bool:
 		main.player.health.setup(100000.0)
 		if args[0] != "kasaba" and not root.get_node("Db").has_id(args[0]): # Taslaktaki harita da ölçülür.
 			(load("res://tools/vitrin_mekanik.gd") as GDScript).draft(args[0], root.get_node("Db"))
+		if args[0] != "kasaba":
+			(load("res://tools/vitrin_perde2.gd") as GDScript).lend(args[0])
 		safe = args[0] == "kasaba" or root.get_node("Db").get_data(args[0]).has("guvenli")
 		if safe and args[0] != "kasaba": # Konak
 			main.town.enter(Vector3.INF, args[0])

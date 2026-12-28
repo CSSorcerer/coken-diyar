@@ -4,7 +4,7 @@ extends RefCounted
 const PoseBank := preload("res://game/scripts/enemies/pose_bank.gd")
 const BLEND := 0.12 ## Klipler arası geçiş (sn).
 const SHOT_LEAD := 0.5 ## Gözcü'nün patlatma anı, klibin başından (sn).
-const LOOPS := ["idle", "run", "ready", "charge", "yer", "pervane"]
+const LOOPS := ["idle", "run", "ready", "charge", "yer", "pervane", "circle", "stunned"]
 
 ## `d`: canavarın görünüm hafızası; ilk çağrıda dolar.
 static func advance(d: Dictionary, s: RefCounted, i: int, delta: float, player_pos: Vector3) -> void:
@@ -12,7 +12,9 @@ static func advance(d: Dictionary, s: RefCounted, i: int, delta: float, player_p
 	var at: Vector3 = s.pos[i]
 	var to := player_pos - at
 	if not d.has("clip"):
-		d.merge({"clip": "idle", "t": randf() * 1.5, "from": 0.0, "mix": 1.0, "at": at, "speed": 0.0, "face": atan2(to.x, to.z), "timer": s.timer[i]})
+		d.merge({"clip": "idle", "t": randf() * 1.5, "from": 0.0, "mix": 1.0, "at": at, "speed": 0.0, "face": atan2(to.x, to.z) + (PI if s.mind[i].has("arkadan") else 0.0), "timer": s.timer[i]})
+		if s.mind[i].has("klip"): # Kılıkta doğan, yerine oturmuş başlar.
+			d.merge({"clip": s.mind[i]["klip"], "t": 9.0}, true)
 	if d.get("dur", 0.0) > 0.0: # Vuruş donması: yalnız duruş bekler, oyun akar.
 		d["dur"] -= delta
 		d["at"] = at
@@ -29,16 +31,23 @@ static func advance(d: Dictionary, s: RefCounted, i: int, delta: float, player_p
 	d["t"] += delta * (_pace(d, s, i) if d["clip"] == "run" else 1.0)
 	var wanted := _wanted(d, s, i, to, clips)
 	d["timer"] = s.timer[i]
-	if wanted != d["clip"]:
+	var again: bool = s.mind[i].erase("klip_bas") and wanted == d["clip"] # Aynı klip baştan.
+	if wanted != d["clip"] or again:
 		d["from"] = row(d, clips)
 		d["mix"] = 0.0
 		d["clip"] = wanted
 		d["t"] = 0.0
+	if s.mind[i].has("klip_an"): # Pusuda tek karede durur.
+		d["t"] = s.mind[i]["klip_an"]
 	d["mix"] = minf(d["mix"] + delta / BLEND, 1.0)
 
 static func _facing(d: Dictionary, s: RefCounted, i: int, to: Vector3, step: Vector3) -> float:
 	if s.phase[i] > 0 and s.defs[s.kind[i]].has("hucum_hizi"):
 		return atan2(s.aim[i].x, s.aim[i].z)
+	if s.mind[i].has("yon"): # Hamlesinin yönüne kilitli.
+		return atan2(s.mind[i]["yon"].x, s.mind[i]["yon"].z)
+	if s.mind[i].has("arkadan"): # Arkadan bakınca bir meslektaş.
+		return atan2(-to.x, -to.z)
 	if s.awake[i]:
 		return atan2(to.x, to.z)
 	return atan2(step.x, step.z) if d["speed"] > 0.3 else float(d["face"])
@@ -55,7 +64,11 @@ static func _wanted(d: Dictionary, s: RefCounted, i: int, to: Vector3, clips: Di
 	if s.mind[i].has("klip"): # Davranışın kendi klibi (act1.gd).
 		return s.mind[i]["klip"]
 	if s.fx[i].has("sersem") or s.fx[i].has("donma"):
-		return "hit" if s.fx[i].has("donma") else "idle"
+		return "hit" if s.fx[i].has("donma") else ("stunned" if clips.has("stunned") else "idle")
+	if data.get("beyin", "") == "hamle":
+		if s.flash[i] > 0.0 and not busy and randf() < 0.08:
+			return "hurt"
+		return d["clip"] if busy else _stride(d)
 	if data.has("evre_esikleri"):
 		if not s.slams.is_empty() and float(s.slams[0]["left"]) > 0.4 and d["clip"] != "slam":
 			return "slam"

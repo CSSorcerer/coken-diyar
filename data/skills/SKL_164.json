@@ -15,9 +15,9 @@
  "menzil": 8,
  "etki": {
   "zehir": {
-   "guc": 5.4,
+   "guc": 4.5,
    "sure": 4,
-   "guc_seviye": 2.1,
+   "guc_seviye": 1.5,
    "hasarla": true
   }
  },

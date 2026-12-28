@@ -3,12 +3,12 @@
 # Aşınca önce en büyük dosyalara bak (liste aşağıda basılır); sınırı ancak bilerek yükselt.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-SINIR_MB=27 # index.pck için üst sınır (motorun ~10 MB'ı ayrı: toplam 30).
+SINIR_MB=25 # index.pck için üst sınır (motorun ~10 MB'ı ayrı). 0.17: kahramanlar ayrı pakete çıkınca 24,1 MB.
 D="${1:-build/web}"
 B=$(stat -c %s "$D/index.pck"); W=$(stat -c %s "$D/index.wasm.bin" 2>/dev/null || echo 0)
 echo "BOYUT: pck $((B / 1000000)) MB (sınır $SINIR_MB) · motor $((W / 1000000)) MB · toplam $(((B + W) / 1000000)) MB"
 python3 tools/web/pck_liste.py "$D/index.pck"
-PERDE_MB=12 # Perde paketi başına sınır (paket_2.pck...): önceki perdede arkada iner.
+PERDE_MB=12 # Perde ve kahraman paketi başına sınır (paket_2.pck, paket_102.pck...): oyun sürerken iner.
 for P in "$D"/paket_*.pck; do
   [ -f "$P" ] || continue
   N=$(stat -c %s "$P"); echo "$(basename "$P"): $((N / 1000000)) MB (sınır $PERDE_MB)"; python3 tools/web/pck_liste.py "$P"

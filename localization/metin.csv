@@ -1206,7 +1206,7 @@ SKL_155_DESC,Darbeyi kesme şansı.,A growing chance to stop a blow outright.
 SKL_156_NAME,Parlak Yüzey,Polished Front
 SKL_156_DESC,Mermiler atana döner.,You are polished to a mirror. Shots go home.
 SKL_157_NAME,Nöbet,Standing Order
-SKL_157_DESC,Süre boyunca ölemezsin.,"You were told to keep the door. For a while, nothing can make you leave it."
+SKL_157_DESC,"Kapıda kalman söylendi. Nöbet sürdükçe düşemezsin.","You were told to keep the door. Until the watch ends, you cannot fall."
 SKL_160_NAME,Sıcak Tabak,Warm Plate
 SKL_160_DESC,Canını zamanla doldurur.,"A covered plate, still warm. Restores health over a few breaths."
 SKL_161_NAME,Konserve,Tinned Goods
@@ -1256,3 +1256,6 @@ UI_SK_KIRIK,Donmuşa vuruş gücü,Damage to frozen foes
 UI_SK_BIRIKTIR,Donduran nefes,Freezes on breath
 UI_HERO_WAIT,Zırhı getiriliyor… %%%d,Fetching their armour… %d%%
 UI_HERO_LOST,"Bağlantı koptu, yolda bekliyor… %%%d","Connection lost, waiting on the road… %d%%"
+UI_TREE_SOGUK,Soğuk,Cold
+UI_TREE_KAPAK,Kapak,Door
+UI_TREE_KILER,Kiler,Larder

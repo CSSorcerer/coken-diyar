@@ -73,7 +73,10 @@ func _build() -> void:
 		var attribute: String = Hero.ATTRIBUTES[k]
 		var y := 158.0 + k * 118
 		Kit.label(stage, "%s  %d" % [tr("UI_ATTR_" + attribute.to_upper()), hero.spent[attribute]], Vector2(674, y + 6), 28, "MurekkepBaslik", Kit.INK)
-		Kit.label(stage, tr("UI_ATTR_%s_INFO" % attribute.to_upper()), Vector2(674, y + 46), 19, "Murekkep", Color(Kit.INK, 0.75))
+		var info := tr("UI_ATTR_%s_INFO" % attribute.to_upper())
+		if hero.base.get("kaynak", {}).has("ad"):
+			info = info.replacen("mana", tr(hero.base["kaynak"]["ad"]))
+		Kit.label(stage, info, Vector2(674, y + 46), 19, "Murekkep", Color(Kit.INK, 0.75))
 		var plus := Kit.button(stage, "+", Rect2(978, y, 88, 88), _spend.bind(attribute), "Muhur", 40)
 		plus.disabled = hero.points <= 0
 

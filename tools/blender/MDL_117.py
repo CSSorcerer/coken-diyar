@@ -25,7 +25,7 @@ WAX = paint("mum", "a08a60", "e8dcb0", "fffbe8", scale=4, edge=.6)
 FLAME, STEAM, COLD = light("alev", "ffc85a"), light("sicak", "ffdf9a"), light("soguk", "bfe8ff")
 P, L = {}, {}
 
-P["buz_kupu"] = block((.24, .24, .24), ICE, .008, 0, .03)
+P["buz_kupu"] = join([block((.24, .24, .24), ICE, .008, 0, .03)], "buz_kupu")
 P["kiymik"] = join([put(lathe([(.09, 0), (.05, .16), (.004, .3)], ICE, 4, .015), (0, 0, -.1), (.2, .1, 0))], "kiymik")
 def spike(x, y, h, r, tilt): return put(lathe([(r, 0), (r * .8, h * .3), (r * .42, h * .72), (.004, h)], ICE, 5, .014, 5), (x, y, 0), tilt)
 P["sarkit"] = join([spike(0, 0, .62, .1, (.1, .05, 0)), spike(.13, .05, .38, .07, (-.1, .3, 0)), spike(-.11, .06, .3, .06, (-.15, -.35, 0)), spike(.02, -.12, .26, .06, (.4, 0, 0))], "sarkit")

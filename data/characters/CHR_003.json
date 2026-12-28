@@ -1,7 +1,8 @@
 {
  "id": "CHR_003",
  "ad": "Buzdolabı Şövalyesi",
- "can": 150,
+ "can": 160,
+ "savunma": 10,
  "mana": 60,
  "mana_dolum": 0.6,
  "hiz": 5.2,

@@ -30,11 +30,17 @@ const BUILDS := {
 	"safak": ["SKL_100", "SKL_102", "SKL_101", "SKL_104", "SKL_105", "SKL_106", "SKL_107", "SKL_103"],
 	"kulucka": ["SKL_110", "SKL_112", "SKL_111", "SKL_115", "SKL_113", "SKL_116", "SKL_114", "SKL_117"],
 	"tuy": ["SKL_120", "SKL_121", "SKL_122", "SKL_125", "SKL_123", "SKL_124", "SKL_126", "SKL_127"],
+	"yalnız maşa": [],
+	"soguk": ["SKL_140", "SKL_142", "SKL_141", "SKL_143", "SKL_144", "SKL_145", "SKL_146", "SKL_147"],
+	"kapak": ["SKL_150", "SKL_152", "SKL_154", "SKL_151", "SKL_153", "SKL_155", "SKL_156", "SKL_157"],
+	"kiler": ["SKL_160", "SKL_161", "SKL_164", "SKL_162", "SKL_163", "SKL_165", "SKL_166", "SKL_167"],
 }
 const HEN := ["yalnız gaga asası", "safak", "kulucka", "tuy"] ## Tavuk Büyücü'nün ağaçları.
+const KNIGHT := ["yalnız maşa", "soguk", "kapak", "kiler"] ## Şövalye'nin: dibine girer, çekilmez, iyileşmesi kayıptan düşer.
 const SLOTS := { ## 20. seviyeden sonra dört yuvada duranlar (önce büyük olan denenir).
 	"fener": ["SKL_033", "SKL_032", "SKL_030", "SKL_019"], "teslimat": ["SKL_043", "SKL_041", "SKL_001", "SKL_042"], "yol": ["SKL_052", "SKL_051", "SKL_002", "SKL_053"],
 	"safak": ["SKL_107", "SKL_106", "SKL_104", "SKL_100"], "kulucka": ["SKL_116", "SKL_110", "SKL_113", "SKL_111"], "tuy": ["SKL_126", "SKL_123", "SKL_124", "SKL_120"],
+	"soguk": ["SKL_147", "SKL_146", "SKL_141", "SKL_140"], "kapak": ["SKL_151", "SKL_154", "SKL_150", "SKL_156"], "kiler": ["SKL_160", "SKL_166", "SKL_164", "SKL_161"],
 }
 
 var db: Node
@@ -113,7 +119,7 @@ func _hero(level: int, build: String) -> Dictionary:
 	s.power = STAGES[level][2] if STAGES[level].size() > 2 else map["guc"]
 	s.damage_power = load("res://game/scripts/core/acts.gd").damage_power(map) if STAGES[level].size() < 3 else pow(s.power, 0.66)
 	s.tough = map["dayanim"]
-	var who := "CHR_002" if build in HEN else "CHR_001"
+	var who := "CHR_002" if build in HEN else ("CHR_003" if build in KNIGHT else "CHR_001")
 	var p: Node3D = load("res://game/scripts/player/player.gd").new()
 	p.setup(db.get_data(who), 400.0)
 	var h: RefCounted = load("res://game/scripts/core/hero.gd").new()
@@ -122,7 +128,7 @@ func _hero(level: int, build: String) -> Dictionary:
 	p.stats = arsenal.stats
 	arsenal.defs = db.all("WPN_")
 	arsenal.swarm = s
-	arsenal.give("WPN_010" if build in HEN else "WPN_001")
+	arsenal.give({"CHR_001": "WPN_001", "CHR_002": "WPN_010", "CHR_003": "WPN_012"}[who])
 	arsenal.stats.gear = STAGES[level][1]
 	var blows: RefCounted = load("res://game/scripts/combat/blows.gd").new()
 	blows.cfg = rules["savas"]
@@ -184,6 +190,14 @@ func _fight(build: String, level: int, pack: Array, seed_: int, rank: int) -> Ar
 		for k in 4:
 			s.spawn("ENM_001", Vector3(9, 0, k - 2.0), 0.0, 0)
 	s.wake(0)
+	var knight: bool = build in KNIGHT
+	var cold: RefCounted = null
+	if knight:
+		cold = load("res://game/scripts/player/resource.gd").new()
+		cold.setup(p, db.get_data("CHR_003"), s)
+	var full: float = p.health.max_hp * (0.7 if knight else 1.0) # Şövalye iyileşir: ölçülsün diye tam canla durmaz.
+	p.health.hp = full
+	p.health.block = minf(p.stats.total("blok"), 0.5) if knight else 0.0
 	var lost := 0.0
 	var time := 0.0
 	while time < (300.0 if boss else 60.0) and s.count() > 0:
@@ -192,7 +206,9 @@ func _fight(build: String, level: int, pack: Array, seed_: int, rank: int) -> Ar
 		var way := Vector2.ZERO
 		if not near.is_empty():
 			var out: Vector3 = p.position - near[0]
-			if out.length() < 2.0:
+			if knight:
+				way = -Vector2(out.x, out.z).normalized() if out.length() > 1.9 else Vector2.ZERO
+			elif out.length() < 2.0:
 				way = Vector2(out.x, out.z).normalized().rotated(0.6)
 			for o: Dictionary in s.omens:
 				var off: Vector3 = p.position - o["pos"]
@@ -217,10 +233,13 @@ func _fight(build: String, level: int, pack: Array, seed_: int, rank: int) -> Ar
 		p.step(STEP, way, false)
 		w["arsenal"].tick(STEP, p.position, not near.is_empty() and way == Vector2.ZERO or fmod(time, 1.0) < 0.5)
 		b.tick(STEP, p.position)
+		if knight:
+			cold.tick(STEP)
+			lost = maxf(lost - (p.health.hp - full), 0.0) # Yetenekle gelen can.
 		var before: float = p.health.hp
 		s.Harm.strike_hero(p, s, s.tick(STEP, p.position, 0.0), 0.5)
 		lost += maxf(before - p.health.hp, 0.0)
-		p.health.hp = p.health.max_hp
+		p.health.hp = full
 	var ratio: float = lost / p.health.max_hp
 	b.clear()
 	p.free()

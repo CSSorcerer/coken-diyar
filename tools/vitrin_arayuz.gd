@@ -36,6 +36,11 @@ func _fill() -> void:
 		book.slots.assign(["SKL_100", "SKL_110", "SKL_103", "SKL_120"])
 		bag.equipped["silah"] = {"item": "ITM_145", "nadirlik": "nadir", "ekler": [["AFX_002", 0.05]], "tanimli": true}
 		bag.changed.emit()
+	if main.class_id == "CHR_003":
+		book.ranks = {"SKL_140": 3, "SKL_141": 2, "SKL_143": 1, "SKL_142": 1, "SKL_150": 2, "SKL_151": 1, "SKL_160": 1, "SKL_161": 1}
+		book.slots.assign(["SKL_140", "SKL_141", "SKL_151", "SKL_160"])
+		bag.equipped["silah"] = {"item": "ITM_154", "nadirlik": "nadir", "ekler": [["AFX_002", 0.05]], "tanimli": true}
+		bag.changed.emit()
 	main.quests.state = {"QST_001": {"durum": "aktif", "sayi": 9}, "QST_002": {"durum": "bitti", "sayi": 3}, "QST_003": {"durum": "hazir", "sayi": 10}}
 	main.hero.waypoints = ["MAP_009", "MAP_001"]
 
@@ -50,9 +55,9 @@ func _open(what: String) -> void:
 		"yetenek", "yetenek2", "yetenek3":
 			ui.get_node("Agac").toggle()
 			if what == "yetenek2":
-				ui.get_node("Agac").select("SKL_001" if main.class_id == "CHR_001" else "SKL_110")
+				ui.get_node("Agac").select({"CHR_001": "SKL_001", "CHR_002": "SKL_110"}.get(main.class_id, "SKL_141"))
 			elif what == "yetenek3":
-				ui.get_node("Agac").select("SKL_036" if main.class_id == "CHR_001" else "SKL_117")
+				ui.get_node("Agac").select({"CHR_001": "SKL_036", "CHR_002": "SKL_117"}.get(main.class_id, "SKL_157"))
 		"gorev": main.town.journal.open("")
 		"gorev2": main.town.journal.open("QST_004")
 		"satici", "sandik": main.town.screen.open(what)
@@ -160,6 +165,10 @@ func _process(_delta: float) -> bool:
 				main.town.return_at = Vector3.INF
 				main.town._set_zone(false)
 				main.town._place(main.start_at)
+	if n < 30 and Array(args).any(func(a: String) -> bool: return a.begins_with("MAP_")): # Perde açılış yazısı resmi örtmesin.
+		main.road._cues.clear()
+		main.road.act_screen.visible = false
+		paused = false
 	RenderingServer.render_loop_enabled = n - wait > (40 if at < 0 or list[at] != "soz" else 150)
 	if n < 12:
 		return false

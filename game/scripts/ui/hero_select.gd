@@ -158,13 +158,13 @@ func _build_maker() -> void:
 				Kit.write(ci, Vector2(456 + n * 154, 368 + k * 19), words[k], 148, 17, tint, HORIZONTAL_ALIGNMENT_CENTER, false, false))
 	for n in CLASSES.size():
 		_button("", Rect2(456 + n * 154, 164, 148, 250), _choose.bind(CLASSES[n]), "Duz").disabled = not is_ready(CLASSES[n])
-	_label(tr(_class + "_ROLE"), Vector2(464, 428), 20, Kit.INK, "Murekkep", 750.0)
+	_label(tr(_class + "_ROLE"), Vector2(464, 420), 20, Kit.INK, "Murekkep", 750.0)
 	if tr(_class + "_INTRO") != _class + "_INTRO": # Neden yola çıktığı (GDD 18).
 		var told := tr(_class + "_INTRO")
 		var res: Dictionary = Db.get_data(_class).get("kaynak", {})
 		if res.has("huy"): # Kaynağının huyu.
 			told += " %s: %s" % [tr(res["ad"]), tr(res["huy"])]
-		_label(told, Vector2(464, 454), 17, DIM, "Murekkep", 760.0).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_label(told, Vector2(464, 444), 16, DIM, "Murekkep", 760.0).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_label(tr("UI_NAME"), Vector2(464, 502), 24)
 	var edit := LineEdit.new()
 	edit.text = _name

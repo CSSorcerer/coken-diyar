@@ -329,6 +329,8 @@ func test_kaynak_adi_ve_ses() -> void:
 			t.check(TranslationServer.get_translation_object("en").get_message(key) != "", key + " çevrilmemiş")
 	var sheet := FileAccess.get_file_as_string("res://game/scripts/ui/character_screen.gd")
 	t.check(sheet.contains("\"kaynak\""), "karakter kâğıdı kaynağın adını yazmalı")
+	for tree: String in db.get_data(KNIGHT)["agaclar"]:
+		t.check(TranslationServer.get_translation_object("en").get_message("UI_TREE_" + tree.to_upper()) != "", tree + " ağacının adı yok")
 	var rules: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/ses_olaylari.json"))["olaylar"]
 	for id: String in t._book(KNIGHT).skills:
 		if t._book(KNIGHT).skills[id]["tur"] == "aktif":
@@ -338,3 +340,8 @@ func test_kaynak_adi_ve_ses() -> void:
 		t.check((model.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer).has_animation(name), name + " klibi yok")
 		model.free()
 	db.free()
+
+func test_kiler_esyalari_modelde_var() -> void:
+	var models: GDScript = load("res://game/scripts/map/models.gd")
+	for part: String in (load("res://game/scripts/skills/view_larder.gd") as GDScript).PARTS:
+		t.check((models.mesh("MDL_117:" + part) as Mesh).get_surface_count() > 0, "MDL_117 içinde %s yok" % part)

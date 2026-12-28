@@ -1,6 +1,6 @@
 shader_type spatial;
 render_mode unshaded, blend_premul_alpha, depth_draw_never, shadows_disabled, fog_disabled;
-// Yerdeki lekeler tek çizimde: 0 düşen parçanın gölgesi, 1 yanık, 2 toz halkası, 3 devrilme şeridi, 4 boss küreğinin ineceği yer, 5 hücum yolu.
+// Yerdeki lekeler tek çizimde: 0 düşen parçanın gölgesi, 1 yanık, 2 toz halkası, 3 devrilme şeridi, 4 boss küreğinin ineceği yer, 5 hücum yolu, 6 okunan satır (beyaz: tehlikeli kelime, renkli: geçilecek boşluk), 7 çağrı: içe çeken halka.
 // INSTANCE_CUSTOM: tür, ilerleme (0-1), tohum, güç.
 uniform sampler2D gurultu : repeat_enable, filter_linear_mipmap;
 varying flat vec4 d;
@@ -31,6 +31,30 @@ void fragment() {
 		float edge = sqrt(t) * 0.86;
 		dark = smoothstep(0.26, 0.0, abs(r - edge)) * (1.0 - t) * (0.6 + n);
 		light = ton * dark;
+	} else if (d.x > 6.5) { // Çağrı: ses halkaları içe akar, kenarı turuncu.
+		float rim = smoothstep(0.03, 0.0, abs(r - 0.97));
+		float kol = smoothstep(0.62, 0.95, sin(atan(p.y, p.x) * 9.0 + r * 9.0 + n * 3.0) * 0.5 + 0.5);
+		float dalga = smoothstep(0.35, 0.0, abs(fract(r * 5.0 + TIME * 1.3) - 0.5)) * smoothstep(1.0, 0.7, r);
+		dark = step(r, 1.0) * (0.12 + 0.2 * r * r) + rim * 0.5;
+		light = TEHLIKE * step(r, 1.0) * (rim * 1.1 * blink + kol * dalga * 0.75 * (0.35 + 0.65 * r)) + vec3(1.0, 0.45, 0.12) * dalga * 0.05;
+	} else if (d.x > 5.5) { // Satır: kelime yol boyunca alt alta yazılır; sayfa gibi okunur.
+		float yol = 1.0 - UV.y;
+		float yazildi = smoothstep(yol, yol + 0.08, t * 1.7);
+		bool bosluk = ton.b < 0.9;
+		float sira = yol * 13.0;
+		float no = floor(sira) + d.z * 37.0;
+		float yan = p.x * (7.0 + 3.0 * fract(no * 0.37));
+		float egri = (sin(yan * 2.1 + no * 1.7) * 0.6 + sin(yan * 4.7 + no * 3.1) * 0.4) * 0.17 * step(0.2, fract(p.x * 1.6 + no * 0.23));
+		float harf = smoothstep(0.075, 0.02, abs(fract(sira) - 0.5 - egri)) * smoothstep(0.93, 0.8, abs(p.x));
+		float uc = smoothstep(1.0, 0.9, yol);
+		if (bosluk) {
+			float kiyi = smoothstep(0.7, 0.95, abs(p.x));
+			dark = 0.22 * uc * yazildi;
+			light = ton * uc * yazildi * (0.16 + 0.5 * kiyi + 0.3 * smoothstep(0.3, 0.0, abs(fract(sira * 0.5 + TIME * 1.2) - 0.5)) * smoothstep(0.6, 0.1, abs(p.x)));
+		} else {
+			dark = (0.42 + 0.3 * harf) * uc * yazildi;
+			light = TEHLIKE * blink * uc * yazildi * (harf * 1.35 + 0.05);
+		}
 	} else if (d.x > 4.5) { // Hücum yolu: yeri tarayan pençe izleri, dolunca gelir.
 		float yol = 1.0 - UV.y;
 		float kir = n * 0.5;

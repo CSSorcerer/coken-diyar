@@ -14,6 +14,9 @@ const Packs := preload("res://game/scripts/enemies/packs.gd")
 const Harm := preload("res://game/scripts/enemies/harm.gd")
 const Mind := preload("res://game/scripts/enemies/mind.gd")
 const Traits := preload("res://game/scripts/enemies/traits.gd")
+const Clouds := preload("res://game/scripts/enemies/clouds.gd")
+const Moves := preload("res://game/scripts/enemies/boss_moves.gd")
+const Act2 := preload("res://game/scripts/enemies/act2.gd")
 const Steps := preload("res://game/scripts/enemies/steps.gd")
 const Status := preload("res://game/scripts/skills/status.gd")
 const FIELDS := ["pos", "kind", "hp", "falling", "flash", "home", "pack", "awake", "champion", "phase", "timer", "aim", "traits", "title", "look", "fx", "mind"]
@@ -54,6 +57,11 @@ var hero_way := Vector3.ZERO ## Kahramanın hızı.
 var world: RefCounted ## Çevre: mezar, fener, tuzak (surroundings.gd); testte boş.
 var shots: Array[Dictionary] = [] ## Canavar mermileri.
 var slams: Array[Dictionary] = [] ## Boss darbeleri: uyarı süresi dolunca iner.
+var clouds: Array[Dictionary] = [] ## Spor bulutları (clouds.gd).
+var signs: Array[Dictionary] = [] ## Yerdeki tehlike uyarıları (boss_moves.gd); danger_view.gd çizer.
+var breath: Array = [] ## Bu karede kahramana bulaşan etkiler: {ad: [güç, süre]}. Darbe değildir (harm.gd).
+var tug := Vector3.ZERO ## Kahramanı çeken hız.
+var springs: Array[Vector3] = [] ## Zıplatan şapkalar: kütük bunlardan da seker. Bölge mekaniği doldurur.
 var boss_moves := 0
 var power := 1.0 ## Bölge gücü: can, hasar, tecrübe çarpanı.
 var tough := 1.0 ## Bölgenin ek can çarpanı (`dayanim`): eşya güçlendikçe vuruş sayısı aynı kalsın.
@@ -113,6 +121,8 @@ func _think(i: int, delta: float, player_pos: Vector3) -> void:
 func tick(delta: float, player_pos: Vector3, _minutes: float) -> float:
 	_cells = Steps.cells(self)
 	Mind.survey(self, delta, player_pos)
+	Moves.tick_signs(self, delta)
+	tug = Vector3.ZERO
 	var hit := 0.0
 	var i := count() - 1
 	while i >= 0:
@@ -124,16 +134,21 @@ func tick(delta: float, player_pos: Vector3, _minutes: float) -> float:
 				_remove(i, true)
 		elif fx[i].is_empty() or Harm.tick(self, i, delta):
 			_think(i, delta, player_pos)
-			if not ground.is_walkable(pos[i]) and not defs[kind[i]].has("dusmez"):
+			if mind[i].has("sil"):
+				_remove(i, false)
+			elif not ground.is_walkable(pos[i]) and not defs[kind[i]].has("dusmez"):
 				falling[i] = FALL_TIME
 			elif pos[i].distance_to(player_pos) <= TOUCH + girth(i):
 				hit = Harm.touch(self, i, hit)
 		i -= 1
 	hit = Brain.move_shots(self, delta, player_pos, hit)
+	Clouds.tick(self, delta, player_pos)
 	hit = Harm.heavier(self, hit, BossBrain.move_slams(self, delta, player_pos), {})
 	return Mind.move_omens(self, delta, player_pos, hit)
 
-func damage_of(i: int) -> float: return float(defs[kind[i]]["hasar"]) * float(RANKS[champion[i]]["hasar"]) * power * (1.25 if mind[i].has("cosku") else 1.0)
+## Bölgenin hasar gücü candan yavaş büyür: yoksa ileri bölgede iki darbede ölünür (GDD 17).
+func damage_power() -> float: return pow(power, 0.66)
+func damage_of(i: int) -> float: return 0.0 if mind[i].has("kopya") else float(defs[kind[i]]["hasar"]) * float(RANKS[champion[i]]["hasar"]) * damage_power() * (1.25 if mind[i].has("cosku") else 1.0)
 
 ## Gövdenin sıradan canavardan fazlası (boss).
 func girth(i: int) -> float: return maxf(float(defs[kind[i]].get("yaricap", RADIUS)) - RADIUS, 0.0)
@@ -157,10 +172,15 @@ func first_within(at: Vector3, radius: float) -> int:
 	return -1
 
 ## `type`: fiziksel, isik, ates, buz, zehir.
-func hit(i: int, amount: float, type := "fiziksel") -> void: wound(i, Harm.dealt(self, i, amount, type))
+func hit(i: int, amount: float, type := "fiziksel") -> void:
+	if type == "ates" and not clouds.is_empty():
+		Clouds.ignite(self, pos[i], 0.0)
+	wound(i, Harm.dealt(self, i, amount, type))
 
 ## Direnci, zaafı hesaplanmış darbe (birkaç türü olan silah darbesi doğrudan buraya gelir).
 func wound(i: int, amount: float) -> void:
+	if mind[i].has("dokunulmaz"):
+		return
 	hp[i] -= amount
 	flash[i] = 0.1
 	if pack[i] >= 0:
@@ -175,6 +195,9 @@ func damage_area(at: Vector3, radius: float, amount: float, type := "fiziksel") 
 
 ## Noktalardan herhangi birine yakın olan her canavar bir kez hasar alır.
 func damage_points(points: Array[Vector3], radius: float, amount: float, type := "fiziksel") -> void:
+	if type == "ates" and not clouds.is_empty():
+		for p in points:
+			Clouds.ignite(self, p, radius)
 	var i := count() - 1
 	while i >= 0:
 		if falling[i] <= 0.0:
@@ -189,9 +212,12 @@ func _remove(i: int, fell: bool) -> void:
 	var at := pos[i]
 	var data: Dictionary = defs[kind[i]].merged({"look": look[i], "etkiler": fx[i].keys(), "boy": mind[i].get("boy", 1.0)})
 	data["tecrube"] *= RANKS[champion[i]]["tecrube"] * power
+	if mind[i].has("kopya"):
+		data.merge({"ganimetsiz": true, "tecrube": 0.0}, true)
 	if champion[i]:
 		data["sampiyon"] = true
 		data["benzersiz"] = champion[i] == 2
+	Moves.forget(self, i)
 	var heirs := Traits.dying(self, i, fell)
 	var last := count() - 1
 	for field: String in FIELDS:
@@ -208,9 +234,13 @@ func clear() -> void:
 		var values: Variant = get(field)
 		values.clear()
 		set(field, values)
-	for list: Variant in [shots, slams, omens, packs]:
+	for list: Variant in [shots, slams, omens, packs, clouds, signs, breath, springs]:
 		list.clear()
 	boss_moves = 0
 
 ## Boss'un sırası; yoksa -1.
-func boss_index() -> int: return kind.find("BOS_001")
+func boss_index() -> int:
+	for i in count():
+		if kind[i].begins_with("BOS_"):
+			return i
+	return -1

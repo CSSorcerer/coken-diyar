@@ -843,3 +843,22 @@ UI_ROAD_STALE,"Sen yürürken yol yeniden çizildi. Yolculuğun kaydedildi; deva
 UI_ROAD_RELOAD,Sayfayı yenile,Reload the page
 MAP_012_NAME,Spor Patikası,Sporewood Path
 MAP_016_NAME,Ayaz Yolu,Frostbite Road
+ENM_010_NAME,Şapkacık,Capling
+ENM_011_NAME,Çan Mantarı,Bellcap
+ENM_012_NAME,Kökayak,Rootwalker
+ENM_013_NAME,Yitik Güvercin,Lost Pigeon
+ENM_014_NAME,Kütük Yuvarlayan,Log Drover
+ENM_015_NAME,Ödünç Ses,Borrowed Voice
+ENM_016_NAME,Spor Yavrusu,Sporeling
+BOS_002_NAME,Parşömen Ana,Mother Vellum
+BOS_002_SAY_1,Sevgili yolcu. Umarım bu satırlar seni iyi bulur.,Dear traveller. I hope these lines find you well.
+BOS_002_SAY_2,Gel. Yaklaş. Sesimi tanıdın.,Come. Closer. You know my voice.
+BOS_002_SAY_3,Hepsini okudum. Hiçbiri bana değildi.,I have read them all. Not one of them was for me.
+BOS_002_DIE,Cevabını... bekliyorum.,I await... your reply.
+ENM_013_TITLE_1,Okunaksız,Illegible
+ENM_011_TITLE_1,Küf Hanım,Lady Mildew
+ENM_010_TITLE_1,Üçüncü Mektup,The Third Letter
+ENM_012_TITLE_1,Kök Yutan,Rootgullet
+ENM_015_TITLE_1,Yankı Emine,Echo Emine
+ENM_010_TITLE_2,Çürük Mühür,Rotten Seal
+ENM_014_TITLE_1,Kopuk Dingil,Dead Axle

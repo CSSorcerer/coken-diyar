@@ -170,7 +170,7 @@ static func sleep(s: RefCounted, i: int, delta: float, distance: float) -> void:
 	var data: Dictionary = s.defs[s.kind[i]]
 	if distance <= float(data.get("uyanma_m", s.WAKE)):
 		wake(s, s.pack[i])
-	elif data.get("davranis", "") != "gomulu":
+	elif data.get("davranis", "") != "gomulu" and not s.Act2.rests(s, i):
 		s.walk(i, delta, s.home[i], 0.6)
 
 ## Öbek uyanır. `loud`: sesi yakın öbekler de duyar; zincir bir halkadan öteye gitmez.
@@ -246,5 +246,5 @@ static func move_omens(s: RefCounted, delta: float, hero: Vector3, best: float) 
 			s.omens.remove_at(n)
 			if Vector2(o["pos"].x - hero.x, o["pos"].z - hero.z).length() <= o["yari"]:
 				best = Harm.heavier(s, best, o["hasar"], o["nasil"])
-			s.did.emit(o["ad"], o["pos"], {"yari": o["yari"]})
+			s.did.emit(o["ad"], o["pos"], {"yari": o["yari"], "id": o.get("id", "")})
 	return best

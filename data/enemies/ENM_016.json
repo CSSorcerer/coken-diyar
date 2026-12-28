@@ -16,5 +16,9 @@
   "tur": "puf",
   "parca": 0
  },
- "taktik": "kusat"
+ "taktik": "kusat",
+ "dogus_klip": "rise",
+ "etki_direnc": {
+  "zehir": 1.0
+ }
 }

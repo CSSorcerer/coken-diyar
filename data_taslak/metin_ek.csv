@@ -12,28 +12,14 @@ ENM_035_NAME,Tıkırdak,Ticker
 ENM_036_NAME,Saniye Kolu,Second Hand
 ENM_037_NAME,İmzasız,The Unsigned
 BOS_004_NAME,Son Posta Müdürü,The Last Postmaster
-MAP_019_NAME,Gelgit Konağı,Low Tide Relay
 MAP_004_NAME,Batık Şehir,Sunken City
 MAP_006_NAME,Kül Ocağı,Ash Furnace
 MAP_005_NAME,Saat Kulesi,Clock Tower
 MAP_021_NAME,Bir Dakika Kala,The Minute Before
 MAP_020_NAME,Ölü Mektuplar Dairesi,Dead Letter Office
 MAP_022_NAME,Kayıp Eşya,Lost Property
-QST_020_NAME,Gelgitin Sakladığı,What the Tide Kept
-QST_020_DESC,Batık Şehir'de 5 gemi çanı topla.,Recover five ship's bells from the Sunken City.
-QST_021_NAME,Sahte Fenerler,False Lanterns
-QST_021_DESC,8 Sahte Fener söndür.,Put out eight False Lanterns before they lure anyone else.
-QST_022_NAME,Gönderen Adresi,Return Address
-QST_022_DESC,Kül Ocağı'ndaki 6 ağızdan yanmamış mektupları kurtar.,Pull the unburnt letters from six furnace mouths.
-QST_023_NAME,Hiçbir Şeyi Kurma,Wind Nothing
-QST_023_DESC,Saat Kulesi'ndeki 3 regülatörü durdur.,Jam the three governors inside the Clock Tower.
-QST_024_NAME,Son Teslimat,The Last Delivery
-QST_024_DESC,Koliyi sahibine ver.,Deliver the parcel.
 QST_026_NAME,Ölü Mektuplar,Dead Letters
 QST_026_DESC,Ölü Mektuplar Dairesi'nde bir katı temizle.,Clear one floor of the Dead Letter Office.
-NPC_009_NAME,Kayıkçı Nazlı,Nazli the Ferrywoman
-NPC_010_NAME,Ateşçi Yusuf,Yusuf the Stoker
-NPC_012_NAME,Gece Memuru,The Night Clerk
 WPN_016_NAME,Akrep ve Yelkovan,Hour and Minute
 WPN_017_NAME,Sarkaç Asa,Pendulum Staff
 WPN_018_NAME,Damga Çekici,Postmaster's Stamp
@@ -88,7 +74,6 @@ SKL_247_DESC,"Can dolar, bekleyen yetenekler hazırlanır.",The minute you would
 UI_TREE_SANIYE,Saniye,Seconds
 UI_TREE_ZEMBEREK,Zemberek,Springs
 UI_TREE_KESKE,Keşke,Regret
-ACT_4_OPEN,Dalga şehrin üstünde duruyor. İneceği anda durdurdular. Balıklar bekliyor. Kulenin tepesinde biri de bekliyor.,"The wave stands over the city. They stopped it on the moment it would fall. The fish are waiting. At the top of the tower, so is someone else."
 ACT_4_CLOSE,Saat bir kez vurdu.,The clock struck once.
 END_NORMAL_1,"Müdür dizinin üstüne çöktü. Koliye baktı, adını okudu, eli uzandı. Sonra yelkovana uzandı.","The Postmaster went down on one knee. He looked at the parcel, and read his own name, and reached out. Then he reached past it, for the minute hand."
 END_NORMAL_2,Kapıda bir kâğıt vardı: BİRİNCİ DENEME. EVDE YOKTUNUZ.,There was a slip on the door. FIRST ATTEMPT. SORRY WE MISSED YOU.
@@ -105,40 +90,6 @@ END_DELIVER_3,"Düşen yerler geri gelmedi. Ama bir daha hiçbir yer düşmedi. 
 END_RETURN_1,"Koliyi açmadın. Basamakta bekleyen kıza götürdün. Aldı, güldü, ve feneri tanıdı.","You did not open it. You took it back down the stairs, to the girl who had been waiting on every step. She took it, and laughed, because she knew the lantern."
 END_RETURN_2,Yolu artık görüyordu. Eve gitti.,She could see the way now. She went home.
 END_RETURN_3,Yukarıda bir sandalye boş kaldı. Birinin diyarın mektuplarını taşıması gerekir. Kapıya senin adını yazdılar.,Upstairs there was an empty chair. Someone has to carry the realm's letters. They have painted your name on the door.
-NPC_009_IDLE_1,Kayığım hazır. Deniz değil.,My boat's ready. It's the sea that isn't.
-NPC_009_IDLE_2,Yukarı bakma. Bakarsan ıslanmış gibi yürürsün.,Don't look up. You'll walk as if you're already wet.
-NPC_009_IDLE_3,O balığı doğduğumdan beri tanırım. Aynı balık. Aynı yer.,I've known that fish since I was a girl. Same fish. Same spot.
-NPC_010_IDLE_1,Emir şuydu: okunmayanı yak. Okumadım. Yaktım. En kötüsü de bu.,The order was: burn what can't be delivered. I didn't read them. I burned them. That's the worst of it.
-NPC_010_IDLE_2,"Yanığa kül iyi gelmez. Bana söylediler, dinlemedim.",Ash is no good on a burn. They told me. I didn't listen.
-NPC_010_IDLE_3,"Ocağa bir kere daha uğrarsan, kapağı kapat. Çocuklar için.","If you pass the furnace again, shut the door. For the children's letters."
-NPC_012_IDLE_1,Lütfen sıra numaranızı alınız. Bugün 1 numarayı kabul ediyoruz. Uzun süredir.,Kindly take a number. We are now serving number one. We have been for some time.
-NPC_012_IDLE_2,Şikâyetler üst kattadır. Üst kat düşmüştür.,Complaints are handled on the upper floor. The upper floor has fallen.
-NPC_012_IDLE_3,Ben bir palto askısı değilim efendim. Askı benim makamımdır.,I am not a coat stand. The stand is my office.
-NPC_009_HI_CHR_001,"Bilet yok, pul olur. Pulun da yoksa hikâye olur.",No ticket? A stamp will do. No stamp? Then a story.
-NPC_009_HI_CHR_002,"Martılar senden çekinir. Haklılar, sen onların profesörüsün.",The gulls are shy of you. Quite right. You're practically faculty.
-NPC_009_HI_CHR_003,"Seni karşıya geçiremem, batarız. Yanında yürürüm.","I can't ferry you, we'd sink. I'll walk beside you instead."
-NPC_009_HI_CHR_004,Denizde mezar kazılmaz Nine. Bizimkiler o yüzden dolaşır.,"You can't dig a grave in the sea, Granny. That's why ours wander."
-NPC_009_HI_CHR_005,O dalgayı sen astın. Güzel asmışsın. Şimdi indir.,You hung that wave up there. Neat work. Now take it down.
-NPC_010_HI_CHR_001,"Sana ait on dört mektup yaktım. Say, bir gün hesabını sorarsın.",I burned fourteen of yours. Keep the count. You'll want to ask me about it one day.
-NPC_010_HI_CHR_002,Ateş senden utanıyor Hocam. Seninki bir şeyi başlatıyor. Benimki hep bitirdi.,"The fire's ashamed in front of you, Magister. Yours starts things. Mine only ever finished them."
-NPC_010_HI_CHR_003,Kapağın kapalı kalsın. Burada her şey yanar.,Keep that door shut. Everything burns in here.
-NPC_010_HI_CHR_004,"Külü gömer misin? Hangisi kimindi, bilmiyorum.",Would you bury ash? I couldn't tell you whose it was.
-NPC_010_HI_CHR_005,Ocak kuleyi döndürsün diye kuruldu. Yani ikimiz aynı makineyiz.,The furnace was built to turn your tower. So you and I are one machine.
-NPC_012_HI_CHR_001,"Personel girişi arkadadır. Arka, düşmüştür.",Staff entrance is at the rear. The rear has fallen.
-NPC_012_HI_CHR_002,Kümes hayvanları yönetmeliği... burada. Siz muafsınız Hocam.,"Regulations concerning poultry... here. You are exempt, Magister."
-NPC_012_HI_CHR_003,"Bozulabilir gönderi. Dik tutunuz. Anladım efendim, tutuyoruz.",Perishable. Keep upright. Understood. We shall.
-NPC_012_HI_CHR_004,Alıcısı vefat etmiş gönderiler sizin masanıza hanımefendi.,"Items for the deceased go to your desk, madam."
-NPC_012_HI_CHR_005,Mesai saatinin bitmesini siz mi önlediniz efendim? Bir dilekçem var.,"Was it you, sir or madam, who prevented the end of office hours? I have a letter."
-QST_020_TALK,"Beş gemi, beş çan. Deniz durunca çanlar yere düştü. Getir, adlarıyla anayım.","Five ships, five bells. When the sea stopped they simply fell. Bring them, and I'll say each one's name."
-QST_020_BACK,Umut. Kısmet. Ana Hatun. Dönüş. Bir de adı silinen. En çok onu çalacağım.,Hope. Fortune. Lady Mother. The Return. And one worn blank. I'll ring that one most.
-QST_021_TALK,Her ışığa güvenme. Bazıları ağız.,Don't trust every lamp. Some of them are mouths.
-QST_021_BACK,"Bu sabah kıyıda üç kişi buldum. Yürüyorlardı. Aç, ıslak, sağ.","Found three people on the shore this morning. Walking. Hungry, wet, alive."
-QST_022_TALK,"Ocağın altı ağzı var. Dibinde yanmamış olanlar kalır. Ben elimi sokamıyorum artık. Bak, neden.","The furnace has six mouths. Some letters fall to the bottom and don't burn. I can't put my hands in any more. Look, and you'll see why."
-QST_022_BACK,"Altı mektup. Altı. Kaç bin yaktım, sen altı getirdin. Yine de altı.","Six letters. Six. I burned them in thousands, and you've brought me six. Still. Six."
-QST_023_TALK,"Üç regülatör kuleyi durduruyor. Durdurmayı durdur. Kulağa saçma geliyor, saatçiler böyle konuşur.",Three governors hold the tower still. Stop them from stopping it. Sounds daft. That's how clock people talk.
-QST_023_BACK,Kule nefes aldı. Duydun mu? Tik. Tak yok daha.,The tower took a breath. Hear it? Tick. No tock yet.
-QST_024_TALK,"Yukarıda bir adam var. Koli onun. Kavga eder, sen yine de ver.",There's a man at the top. It's his parcel. He'll fight you. Give it to him anyway.
-QST_024_BACK,Denize bir damla düştü. Bir damla. Saydım.,A drop fell from the sea. One drop. I counted.
 QST_026_TALK,Dairede yerine ulaşmamış bir gönderi tespit edilmiştir. Hepsi öyledir. Birinden başlayınız.,"The Office has identified one undelivered item. In fact, all of them. Kindly begin with one."
 QST_026_BACK,"Teslim edildi. Makbuzunuz. Bir sonraki, mümkünse, biraz daha derindedir.","Delivered. Your receipt. The next one is, if convenient, slightly further down."
 BOS_004_SAY_1,Mesai bitti. Daha doğrusu bitmeyecek. Yarın gelin.,"We are closed. Or rather, we will never close. Come back tomorrow."

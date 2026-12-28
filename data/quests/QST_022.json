@@ -1,0 +1,21 @@
+{
+ "id": "QST_022",
+ "ad": "Gönderen Adresi",
+ "veren": "NPC_010",
+ "tur": "etkiles",
+ "hedef": "ocak_agzi",
+ "sayi": 6,
+ "odul": {
+  "altin": 1700,
+  "yetenek_puani": 1
+ },
+ "harita": "MAP_006",
+ "nesne": {
+  "yer": "duvar",
+  "parca": ["MDL_105", "agiz_acik"],
+  "olcek": 1.0,
+  "renk": "ff8a3a",
+  "sonra": ["MDL_105", "agiz_kapali"],
+  "ses": "ocak_kapagi"
+ }
+}

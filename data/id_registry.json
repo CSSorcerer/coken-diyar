@@ -2324,7 +2324,7 @@
  },
  "MAP_019": {
   "ad": "Gelgit Konağı",
-  "status": "planned"
+  "status": "active"
  },
  "MAP_021": {
   "ad": "Bir Dakika Kala",
@@ -2380,23 +2380,23 @@
  },
  "QST_020": {
   "ad": "Gelgitin Sakladığı",
-  "status": "planned"
+  "status": "active"
  },
  "QST_021": {
   "ad": "Sahte Fenerler",
-  "status": "planned"
+  "status": "active"
  },
  "QST_022": {
   "ad": "Gönderen Adresi",
-  "status": "planned"
+  "status": "active"
  },
  "QST_023": {
   "ad": "Hiçbir Şeyi Kurma",
-  "status": "planned"
+  "status": "active"
  },
  "QST_024": {
   "ad": "Son Teslimat",
-  "status": "planned"
+  "status": "active"
  },
  "QST_025": {
   "ad": "Damgalı Kız",
@@ -2424,11 +2424,11 @@
  },
  "NPC_009": {
   "ad": "Kayıkçı Nazlı",
-  "status": "planned"
+  "status": "active"
  },
  "NPC_010": {
   "ad": "Ateşçi Yusuf",
-  "status": "planned"
+  "status": "active"
  },
  "NPC_011": {
   "ad": "Elif",
@@ -2436,7 +2436,7 @@
  },
  "NPC_012": {
   "ad": "Gece Memuru",
-  "status": "planned"
+  "status": "active"
  },
  "WPN_010": {
   "ad": "Şafak Asası",
@@ -2988,6 +2988,10 @@
  },
  "MDL_104": {
   "ad": "Boyanmış konak takımı",
+  "status": "active"
+ },
+ "MDL_105": {
+  "ad": "Gelgit Konağı ve 4. perde eşyaları",
   "status": "active"
  },
  "MDL_110": {

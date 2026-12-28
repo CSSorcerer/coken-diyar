@@ -12,5 +12,12 @@
  "harita": "MAP_005",
  "sonuc": {
   "mekanik_kapat": "durus"
+ },
+ "nesne": {
+  "yer": "regulator",
+  "renk": "ffd890",
+  "sonra": ["MDL_105", "takoz"],
+  "sonra_yer": [0, 1.05, 0, 1.0],
+  "ses": "regulator_durur"
  }
 }

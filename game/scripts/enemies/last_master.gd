@@ -24,6 +24,13 @@ static func angle_of(at: Vector3) -> float:
 # --- Her kare (boss_moves.gd tick_signs) ---
 
 static func tick(s: RefCounted, delta: float) -> void:
+	for i: int in s.count(): # Diz çökmüşün üstünde etki kalmaz; sayacı sersemlikten etkilenmez.
+		if s.mind[i].has("diz"):
+			s.fx[i].clear()
+			s.hp[i] = 1.0
+			s.mind[i]["diz"] += delta
+			if s.mind[i]["klip"] == "kneel" and s.mind[i]["diz"] >= 2.4:
+				s.Moves.play(s.mind[i], "wait", INF)
 	if not s.packs.has(KEY):
 		return
 	var b := book(s)
@@ -32,7 +39,7 @@ static func tick(s: RefCounted, delta: float) -> void:
 		_hold(s, delta, b["dur"] <= 0.0)
 	if not (b["guvenli"] as Dictionary).is_empty():
 		b["guvenli"]["left"] -= delta
-		if b["guvenli"]["left"] <= 0.0:
+		if b["guvenli"]["left"] <= 0.0 or not s.omens.any(func(o: Dictionary) -> bool: return o["ad"] == "asili_iner"): # Hepsi indi ya da hamle kesildi.
 			b["guvenli"] = {}
 	for n in range(b["kol"].size() - 1, -1, -1):
 		var hand: Dictionary = b["kol"][n]
@@ -92,9 +99,6 @@ static func holds(s: RefCounted, i: int, delta: float) -> bool:
 	if s.kind[i] != "BOS_004":
 		return false
 	if m.has("diz"):
-		m["diz"] += delta
-		if m["klip"] == "kneel" and m["diz"] >= 2.4:
-			s.Moves.play(m, "wait", INF)
 		return true
 	var b := book(s)
 	b["ara"] -= delta

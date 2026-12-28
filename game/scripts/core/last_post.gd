@@ -20,6 +20,7 @@ var main: Node3D
 var screen := EndingScreen.new()
 var state := FIGHT
 var ending := "" ## "teslim" ya da "iade"; ilk iki denemede "".
+var forced := -1 ## Sınama ve resim araçları denemeyi buradan verir.
 var _place := ""
 var _left := 0.0
 var _parts := {} ## Masa, zarf, kanatlar, ışık.
@@ -35,6 +36,8 @@ func setup(main_node: Node3D) -> void:
 
 ## Kaçıncı deneme (0-2): kahramanın zorluğu. Zorluk seçimi (T-F15 D1) gelene dek hep ilk denemedir.
 func attempt() -> int:
+	if forced >= 0:
+		return forced
 	return clampi(int(main.hero.get("zorluk")), 0, 2) if "zorluk" in main.hero else 0
 
 func _process(delta: float) -> void:

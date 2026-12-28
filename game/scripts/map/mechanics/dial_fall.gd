@@ -11,13 +11,18 @@ var hours := 0 ## Dökülen saat dilimi (sınama ve ses).
 var _queue: Array[Dictionary] = [] ## {"t", "karo", "saat"}: sırası gelince çatlayacak dilimler.
 var _goal := {} ## Kadranın yürüyen değerleri: ad -> [hedef, saniyede değişim].
 var _lit := 0
+var _office := {} ## Masanın ve kapının hiç düşmeyen karoları.
 
 func place() -> void:
 	for z: float in [DOOR.z, DESK.z, DESK.z + 2.0]:
 		for x: float in [-2.0, 0.0, 2.0]:
-			land.keep(land.room.tile_at(Vector3(x, 0, z)), true)
+			_hold(Vector3(x, 0, z))
 	for x: float in [-4.0, 4.0]:
-		land.keep(land.room.tile_at(Vector3(x, 0, DESK.z)), true)
+		_hold(Vector3(x, 0, DESK.z))
+
+func _hold(at: Vector3) -> void:
+	_office[land.room.tile_at(at)] = true
+	land.keep(land.room.tile_at(at), true)
 
 ## Masanın ve kapının karosuna basılmaz. Döşeyici dolu karoya duvar dikmesin diye süslerden sonra yazılır.
 func settle() -> void:
@@ -40,6 +45,7 @@ func turn(what: String) -> void:
 			for hour in 12: # I'den başlar, XII en son: masanın iki yanı.
 				_queue.append({"t": hour * float(cfg["saat_sn"]), "karo": slice(hour + 1), "saat": hour + 1})
 		"kadran_kir":
+			_free_start()
 			_goal["kirik"] = [1.0, 0.6]
 			_goal["isik"] = [0.55, 0.3]
 			var rings := {}
@@ -67,16 +73,24 @@ func slice(hour: int) -> Array:
 ## Son evrede ayakta kalan: göbek ve dört kol.
 func stays(tile: int) -> bool:
 	var at: Vector3 = land.room.tile_center(tile)
-	if far(tile) <= float(cfg["gobek_m"]) or land.room.grid.protected.has(tile):
+	if far(tile) <= float(cfg["gobek_m"]) or _office.has(tile):
 		return true
 	return (absf(at.x) < 0.5 or absf(at.z) < 0.5 or (at.z < 0.0 and absf(at.x) < 2.5)) and far(tile) < float(cfg["kasnak_m"])
 
-## Merdivenin karosu da kasnaktadır: korunmaz, düşen artık göbekte uyanır.
+## Odanınkinden başka korunan karo kalmaz: merdivenin karosu düşer (ölüp dönen artık göbekte uyanır), kıyıda kalmış mektup göbeğe savrulur.
+## Yoksa tek korunan karo ada olur ve güvenlik kuralı bütün çöküşü durdurur.
 func _free_start() -> void:
+	var grid: RefCounted = land.room.grid
+	for tile: int in grid.protected.keys():
+		if not _office.has(tile):
+			grid.protected.erase(tile)
 	if land.main == null:
 		return
-	land.room.grid.protected.erase(land.room.tile_at(land.main.start_at))
-	land.main.start_at = land.room.nearest_safe(Vector3(0, 0, 4))
+	land.main.start_at = Vector3(0, 0, 4)
+	for thing: Dictionary in land.main.get_node("Emanetler").things:
+		if land.flat(thing["at"], Vector3.ZERO) > float(cfg["gobek_m"]):
+			thing["at"] = (thing["at"] as Vector3).normalized() * (float(cfg["gobek_m"]) - 1.6)
+			thing["node"].position = thing["at"]
 
 func tick(delta: float) -> void:
 	for n in range(_queue.size() - 1, -1, -1):

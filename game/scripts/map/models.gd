@@ -25,7 +25,7 @@ const SETS := {"MDL_024": "mezarlik", "MDL_025": "kurye", "MDL_026": "tumsek", "
 	"MDL_112": "nine", "MDL_115": "gomu"} ## Boyanmış modellerin atlası.
 
 const PackList := preload("res://game/scripts/core/pack_list.gd")
-const HEROES := {"kurye": 0.62, "tavuk": 1.05, "sovalye": 0.85, "nine": 0.98} ## Kendi fenerinin altında duranların boya parlaklığı: patlamasın, kararmasın.
+const HEROES := {"kurye": 0.62, "tavuk": 1.05, "sovalye": 0.85, "nine": 0.98, "mudur": 2.1} ## Kendi fenerinin altında duranların boya parlaklığı: patlamasın, kararmasın. Müdür'ün lacivert ceketi siyah camda okunsun.
 const THIN := "_sade"
 const TOWN_KIT := "MDL_031" ## Kasaba hep kuruludur.
 

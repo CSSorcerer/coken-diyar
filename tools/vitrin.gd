@@ -147,7 +147,7 @@ func _process(_delta: float) -> bool:
 		rig.anim.play(args[1].get_slice(":", 1), 0.0)
 		rig.anim.seek(rig.anim.current_animation_length * float(args[1].get_slice(":", 2)), true)
 	var cam: Camera3D = main.camera
-	if not args[1] in ["dovus", "olum"] and not args[1].begins_with("gez") and not args[1].begins_with("yikim") and not args[1].begins_with("olay") and not args[1].begins_with("mekanik") and not args[1].begins_with("perde2"):
+	if not args[1] in ["dovus", "olum"] and not args[1].begins_with("gez") and not args[1].begins_with("yikim") and not args[1].begins_with("olay") and not args[1].begins_with("mekanik") and not args[1].begins_with("perde2") and not args[1].begins_with("son:"):
 		var back := 7.4 if args[1] == "boss" else (4.4 if args[1].begins_with("kurye") else 6.6)
 		cam.set_process(false)
 		cam.global_position = hero.position + Vector3(0, 0.62, 0.78).normalized() * back + Vector3(0, 0.7, -0.6)

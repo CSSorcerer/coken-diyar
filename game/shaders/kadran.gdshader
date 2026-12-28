@@ -170,10 +170,20 @@ void fragment() {
 	renk += vec3(0.34, 0.31, 0.27) * smoothstep(px * 2.0, 0.0, abs(kol + 0.03) - 0.012) * 0.45;
 
 	// Cam çatlakları: her zaman birkaç kılcal; dövüşle göbekten yürür
-	vec2 k = p * 0.42 + vec2(noise(p * 0.8), noise(p * 0.8 + 7.0)) * 0.9;
-	float cat = abs(noise(k * 1.0) - 0.5);
-	float acik = smoothstep(0.62 - 0.55 * kirik, 0.70 - 0.50 * kirik, noise(p * 0.21 + 2.0));
-	float ciz = smoothstep(0.006 + 0.016 * kirik, 0.001, cat) * acik * (1.0 - pirinc);
+	vec2 k = p * 0.36 + vec2(noise(p * 0.8), noise(p * 0.8 + 7.0)) * 0.35;
+	float acik = smoothstep(0.66 - 0.62 * kirik, 0.72 - 0.55 * kirik, noise(p * 0.21 + 2.0));
+	float ciz = 0.0;
+	if (acik > 0.01) { // Kırık cam: hücrelerin ortak kenarı, düz ve sivri
+		vec2 ev = floor(k);
+		float en1 = 9.0;
+		float en2 = 9.0;
+		for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+			vec2 h2 = ev + vec2(float(i), float(j));
+			float u2 = distance(k, h2 + vec2(hash(h2), hash(h2 + 17.0)));
+			if (u2 < en1) { en2 = en1; en1 = u2; } else en2 = min(en2, u2);
+		}
+		ciz = smoothstep(0.010 + 0.016 * kirik, 0.002, en2 - en1) * acik * (0.35 + 0.65 * noise(p * 3.0)) * (1.0 - pirinc);
+	}
 	renk = mix(renk, vec3(0.62, 0.74, 0.82) * (0.45 + isik * 0.6), ciz * 0.7);
 	parla += ciz * kirik * 0.4;
 	float kul = smoothstep(0.60, 0.86, noise(p * 0.33 + 21.0) * 0.7 + noise(p * 4.0) * 0.3);

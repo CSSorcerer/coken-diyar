@@ -168,6 +168,11 @@ func tick(delta: float) -> void:
 	if not (b.get("guvenli", {}) as Dictionary).is_empty():
 		_shelter(b["guvenli"])
 	_turn_hands(b.get("kol", []), delta)
+	var boss: int = swarm.boss_index()
+	if boss >= 0 and swarm.kind[boss] == "BOS_004": # Fenerinin olması gereken yerde soluk bir ışık: siyah camda silüeti okunur.
+		var foot: Vector3 = swarm.pos[boss]
+		s.sprites.now(Sprites.GLOW, Sprites.FLAT, Vector3(foot.x, 0.12, foot.z), 4.2, 0.0, Color(0.55, 0.72, 0.95, 0.55), 1.0)
+		s.sprites.now(Sprites.GLOW, Sprites.FACE, foot + Vector3(0, 1.5, -0.6), 3.0, 0.0, Color(0.42, 0.6, 0.85, 0.30), 1.0)
 
 ## Turuncu mühürlü mektup: kâğıdın kendisi beyaz, tehlikesi turuncu.
 func _letter(shot: Dictionary) -> void:
@@ -177,7 +182,7 @@ func _letter(shot: Dictionary) -> void:
 	var spin: float = float(shot.get_or_add("tohum", s.rng.randf() * TAU)) + (0.0 if shot.has("hizi") else out.clock * 7.0)
 	out.now(Sprites.GLOW, Sprites.FLAT, Vector3(at.x, 0.12, at.z), 1.0, 1.0, Color(DANGER, 0.5), 1.0)
 	out.now(Sprites.TRAIL, Sprites.STREAK, at - way * 0.45, 1.3, 1.3, Color(DANGER, 0.8), 1.0, 0.0, way)
-	out.now(Sprites.ENVELOPE, Sprites.FACE, at, 0.56, 0.56, Color.WHITE, 0.35, sin(spin) * 0.9)
+	out.now(Sprites.ENVELOPE, Sprites.FACE, at, 0.56, 0.56, Color(1.0, 0.96, 0.88), 0.9, sin(spin) * 0.9)
 	out.now(Sprites.SPARK, Sprites.FACE, at + Vector3(0, 0, 0.05), 0.26, 0.26, Color(DANGER, 1.0), 1.0, spin)
 
 ## Havada asılı kalan mektup: gölgesi yerde, kendisi üç metre yukarıda; zaman akınca iner.
@@ -186,7 +191,7 @@ func _hanging(omen: Dictionary) -> void:
 	var drop := clampf(left / 0.22, 0.0, 1.0)
 	var born := clampf((3.0 - left) * 2.0, 0.0, 1.0)
 	var at: Vector3 = omen["pos"] + Vector3(0, 0.3 + 3.0 * drop + (0.0 if _still > 0.0 else 0.12 * sin(s.sprites.clock * 5.0 + omen["pos"].x)), 0)
-	s.sprites.now(Sprites.ENVELOPE, Sprites.FACE, at, 0.85 * born, 0.85 * born, Color.WHITE, 0.4, fmod(omen["pos"].x * 1.7, 1.2) - 0.6)
+	s.sprites.now(Sprites.ENVELOPE, Sprites.FACE, at, 1.0 * born, 1.0 * born, Color(1.0, 0.96, 0.88), 0.95, fmod(omen["pos"].x * 1.7, 1.2) - 0.6)
 	s.sprites.now(Sprites.SPARK, Sprites.FACE, at + Vector3(0, 0, 0.06), 0.4 * born, 0.4 * born, Color(DANGER, 1.0), 1.0)
 
 ## Güvenli yer: fener ışığı renginde, tehlikenin turuncusundan ayrı durur; içe doğru soluyan halka.

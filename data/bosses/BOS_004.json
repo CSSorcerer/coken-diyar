@@ -1,9 +1,9 @@
 {
  "id": "BOS_004",
  "ad": "Son Posta Müdürü",
- "can": 3800,
+ "can": 1250,
  "hiz": 2.2,
- "hasar": 30,
+ "hasar": 25,
  "evre_esikleri": [
   0.75,
   0.5,
@@ -24,7 +24,8 @@
   1.5
  ],
  "direnc": {
-  "zehir": 0.5
+  "zehir": 0.5,
+  "ates": 0.5
  },
  "etki_direnc": {
   "kanama": 0.5,

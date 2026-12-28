@@ -3,7 +3,10 @@ extends CanvasLayer
 ## (tools/web/kabuk.html: diyarAdim, diyarHazir); bilgisayarda kendi karanlık ekranını çizer.
 
 const Models := preload("res://game/scripts/map/models.gd")
+const PackList := preload("res://game/scripts/core/pack_list.gd")
 const PoseBank := preload("res://game/scripts/enemies/pose_bank.gd")
+const Theme_ := preload("res://game/scripts/map/theme.gd")
+const Town := preload("res://game/scripts/town/town.gd")
 const MAIN := "res://game/scenes/main.tscn"
 const GOLD := Color("ffd894")
 
@@ -15,7 +18,7 @@ var _line: Label
 func _ready() -> void:
 	_draw_screen()
 	await _step(0.0, "UI_BOOT_PAINT")
-	var ids: Array = Models.SETS.keys()
+	var ids: Array = Models.at_start(Theme_.of(Db.get_data(Town.FIRST_MAP)["gorunum"]))
 	for i in ids.size():
 		_kept.append(load("res://assets/models/%s.glb" % ids[i]))
 		Models.paint(Models.SETS[ids[i]])
@@ -24,7 +27,8 @@ func _ready() -> void:
 	beasts.merge(Db.all("BOS_"))
 	var n := 0
 	for id: String in beasts:
-		PoseBank.of(beasts[id]["model"])
+		if not PackList.is_late(beasts[id]["model"]):
+			PoseBank.of(beasts[id]["model"])
 		n += 1
 		await _step(0.5 + 0.2 * n / beasts.size(), "UI_BOOT_BEASTS")
 	await _step(0.7, "UI_BOOT_TOWN")

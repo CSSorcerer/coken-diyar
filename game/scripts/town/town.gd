@@ -117,6 +117,8 @@ func current_floor() -> Node3D:
 
 ## Geçitle bir bölgeye gider. Son bölge bırakıldığı gibidir; başkası yeniden kurulur.
 func travel(map: String) -> void:
+	if not Packs.open_road(map, travel.bind(map)):
+		return
 	return_at = Vector3.INF
 	if map != main.map_id:
 		main.load_map(map)
@@ -126,7 +128,10 @@ func _has_waypoint() -> bool:
 	return not Db.get_data(main.map_id).has("gecitsiz")
 
 func descend() -> void:
-	main.load_map(Db.get_data(main.map_id)["cikis"])
+	var next: String = Db.get_data(main.map_id)["cikis"]
+	if not Packs.open_road(next, descend):
+		return
+	main.load_map(next)
 	return_at = Vector3.INF
 	_set_zone(false)
 	_place(main.start_at)

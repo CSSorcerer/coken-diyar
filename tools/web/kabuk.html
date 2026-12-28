@@ -114,7 +114,7 @@ function hata(baslik, metin, dugme) {
 // Depo anahtarı dosyanın özetidir. Yeni sürümün sayfası yeni özet taşır: eski dosya bulunmaz, silinir. Bayat kalma olmaz.
 const DEPO = 'crumbling-realm';
 const asilFetch = window.fetch.bind(window);
-const inen = {}; // dosya -> inen bayt
+const inen = {}; // açılışta beklenen dosya -> inen bayt
 let toplam = 0, basla = 0, agdan = 0, kopuk = false;
 
 function indirmeYaz() {
@@ -133,13 +133,14 @@ const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
 async function depo() { try { return await caches.open(DEPO); } catch (e) { return null; } }
 
 // Dosyanın bütün baytlarını akıtır; `ver` her parçayı alır.
-async function akit(ad, p, ver) {
+// `say`: ilerlemeyi yazar (açılış çubuğu ya da oyundaki bekleme ekranı).
+async function akit(ad, p, ver, say = (n) => { inen[ad] = n; indirmeYaz(); }) {
  const url = `${ad}${p.gz ? '.bin' : ''}?h=${p.h}`;
  const d = await depo();
  const eski = d && await d.match(url).catch(() => null);
  if (eski) {
   const b = new Uint8Array(await eski.arrayBuffer());
-  if (b.length === p.b) { inen[ad] = p.b; indirmeYaz(); ver(b); return; }
+  if (b.length === p.b) { say(p.b); ver(b); return; }
   await d.delete(url);
  }
  const parcalar = [];
@@ -161,13 +162,13 @@ async function akit(ad, p, ver) {
     atla -= value.length - v.length;
     if (!v.length) continue;
     parcalar.push(v); ver(v);
-    n += v.length; agdan += v.length; inen[ad] = n; deneme = 0; kopuk = false;
-    indirmeYaz();
+    n += v.length; agdan += v.length; deneme = 0; kopuk = false;
+    say(n);
    }
    if (n < p.b) throw new Error('eksik');
   } catch (e) {
    if (e.kalici || ++deneme > 40) throw e;
-   kopuk = true; indirmeYaz();
+   kopuk = true; say(n);
    await bekle(Math.min(8000, 700 * deneme));
   }
  }
@@ -178,6 +179,7 @@ async function akit(ad, p, ver) {
   const o = new Uint8Array(await crypto.subtle.digest('SHA-256', await blob.arrayBuffer()));
   saglam = Array.from(o.subarray(0, 8), (x) => x.toString(16).padStart(2, '0')).join('') === p.h;
  }
+ if (!saglam && p.sonra) throw Object.assign(new Error('eski'), { eski: true }); // Oyun ortasında sayfa kendiliğinden yenilenmez.
  if (!saglam) return tazele();
  if (d) {
   for (const k of await d.keys()) if (new URL(k.url).pathname.endsWith('/' + url.split('?')[0]) && !k.url.endsWith(p.h)) await d.delete(k);
@@ -196,7 +198,7 @@ function tazele() {
 // Motor dosyalarını kendi isteğiyle ister; araya girip yukarıdaki yoldan veririz.
 if (PAKET && window.ReadableStream) {
  if (!window.DecompressionStream) for (const p of Object.values(PAKET)) if (p.gz) { delete p.gz; p.b = p.ham; p.h = p.hamh; }
- for (const [ad, p] of Object.entries(PAKET)) { toplam += p.b; inen[ad] = 0; }
+ for (const [ad, p] of Object.entries(PAKET)) if (!p.sonra) { toplam += p.b; inen[ad] = 0; }
  window.fetch = (istek, ayar) => {
   const p = PAKET[istek];
   if (!p) return asilFetch(istek, ayar);
@@ -210,6 +212,21 @@ if (PAKET && window.ReadableStream) {
   return Promise.resolve(new Response(govde, { headers: { 'Content-Type': istek.endsWith('.wasm') ? 'application/wasm' : 'application/octet-stream' } }));
  };
 }
+
+// --- Perde paketleri: oyuncu önceki perdedeyken arkada iner (game/scripts/core/packs.gd). Aynı depo, aynı özet, aynı kaldığı yerden sürme.
+// Durum: 0-1 iniyor, 3-4 aynısı ama bağlantı kopuk, 2 oyunun dosya sisteminde, -1 olmadı (oyun yeniden ister), -2 yayın yenilendi.
+const perde = {};
+window.diyarPaket = (no) => {
+ const ad = `paket_${no}.pck`, p = PAKET && PAKET[ad];
+ if (perde[no] >= 0) return; // İniyor ya da indi.
+ if (!p) { perde[no] = -1; return; }
+ perde[no] = 0;
+ const parcalar = [];
+ akit(ad, p, (v) => parcalar.push(v), (n) => { perde[no] = Math.min(n / p.b, 0.999) + (kopuk ? 3 : 0); })
+  .then(async () => { window.diyarYaz('/' + ad, await new Blob(parcalar).arrayBuffer()); perde[no] = 2; })
+  .catch((e) => { console.warn(ad, e); perde[no] = e && e.eski ? -2 : -1; });
+};
+window.diyarPaketDurum = (no) => perde[no] ?? -1;
 
 function coktu(e) {
  console.error(e);
@@ -242,6 +259,7 @@ window.diyarHazir = () => {
  const eksik = Engine.getMissingFeatures({ threads: $GODOT_THREADS_ENABLED });
  if (eksik.length) { hata('Something is missing', eksik.join('\n'), 'Try again'); return; }
  const motor = new Engine(AYAR);
+ window.diyarYaz = (yol, bayt) => motor.copyToFS(yol, bayt);
  motor.startGame({ onProgress: (n, t) => { if (!PAKET && t > 0) cubuk(0.85 * n / t, `${MB(n)} / ${MB(t)} MB`); } })
   .then(() => { bekci = bekci || setTimeout(window.diyarHazir, 30000); }, coktu);
 })();

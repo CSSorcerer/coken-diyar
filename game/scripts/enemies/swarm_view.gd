@@ -5,6 +5,8 @@ const Swarm := preload("res://game/scripts/enemies/swarm.gd")
 const DangerView := preload("res://game/scripts/enemies/danger_view.gd")
 const PoseBank := preload("res://game/scripts/enemies/pose_bank.gd")
 const Anim := preload("res://game/scripts/enemies/swarm_anim.gd")
+const PackList := preload("res://game/scripts/core/pack_list.gd")
+const Remains := preload("res://game/scripts/fx/remains.gd")
 const Settings := preload("res://game/scripts/core/settings.gd")
 const CORPSES := 40 ## Yerde en çok bu kadar ölü durur; en eskisi batar. Düşük kalitede azı (data/olay.json).
 const SINK := 0.8
@@ -37,7 +39,8 @@ func setup(defs: Dictionary, denge: Dictionary, tiles: Node, target: Node3D) -> 
 	add_child(danger)
 	danger.setup(swarm)
 	for id: String in defs:
-		_layers[id] = _layer(PoseBank.of(defs[id]["model"])["mesh"])
+		if not PackList.is_late(defs[id]["model"]): # İleri perdeninki bölgesinde kurulur (_meet).
+			_layers[id] = _layer(PoseBank.of(defs[id]["model"])["mesh"])
 	_build_shade()
 	swarm.removed.connect(_fall_down)
 	add_to_group("goruntu")
@@ -49,8 +52,31 @@ func apply_quality() -> void:
 	corpse_cap = int(rules["sinir"]["olu"][Settings.quality()])
 	lie = rules["olu_kalma_sn"]
 	for id: String in _layers:
-		var full: bool = Settings.quality() >= 2 or swarm.defs[id].has("evre_esikleri")
-		(_layers[id] as MultiMesh).mesh = PoseBank.of(swarm.defs[id]["model"])["mesh" if full else "lean"]
+		_dress(id)
+
+func _dress(id: String) -> void:
+	var full: bool = Settings.quality() >= 2 or swarm.defs[id].has("evre_esikleri")
+	(_layers[id] as MultiMesh).mesh = PoseBank.of(swarm.defs[id]["model"])["mesh" if full else "lean"]
+
+## Katmanı olmayan canavar ilk kez görülüyor: bölge kurulurken doğanlar yükleme anına denk gelir.
+func _meet() -> void:
+	for id in swarm.kind:
+		if not _layers.has(id):
+			_layers[id] = _layer(null)
+			_dress(id)
+
+## İleri perdelerin canavarı bölgesinden çıkınca bellekten düşer.
+func _part() -> void:
+	for id: String in _layers.keys():
+		var model: String = swarm.defs[id]["model"]
+		if PackList.is_late(model):
+			for node in get_children():
+				if node is MultiMeshInstance3D and (node as MultiMeshInstance3D).multimesh == _layers[id]:
+					node.free()
+					break
+			_layers.erase(id)
+			PoseBank.drop(model)
+			Remains.drop(model)
 
 ## Açılışta gölgelendiricisi önceden derlenecek katmanlar (boot.gd).
 func warm_layers() -> Array:
@@ -81,6 +107,7 @@ func _fall_down(at: Vector3, data: Dictionary, fell: bool) -> void:
 func clear() -> void:
 	swarm.clear()
 	_corpses.clear()
+	_part()
 
 func _build_shade() -> void:
 	var quad := PlaneMesh.new()
@@ -106,6 +133,7 @@ func _process(delta: float) -> void:
 
 func _draw_swarm(delta: float) -> void:
 	var used := {}
+	_meet()
 	_shade.visible_instance_count = swarm.count() + 1
 	_shade.set_instance_transform(swarm.count(), Transform3D(Basis.IDENTITY, player.position + Vector3(0, 0.05, 0)))
 	for id: String in _layers:

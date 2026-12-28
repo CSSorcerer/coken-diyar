@@ -9,10 +9,13 @@ const yer = process.argv[2];
 const html = fs.readFileSync(`${yer}/index.html`, 'utf8');
 const kod = html.match(/<script>\n'use strict';([\s\S]*?)<\/script>/)[1];
 const dosya = { '/index.pck': fs.readFileSync(`${yer}/index.pck`), '/index.wasm.bin': fs.readFileSync(`${yer}/index.wasm.bin`), '/index.wasm': fs.readFileSync(`${yer}/index.wasm`) };
+for (const ad of fs.readdirSync(yer)) if (/^paket_\d+\.pck$/.test(ad)) dosya['/' + ad] = fs.readFileSync(`${yer}/${ad}`);
+const PERDE = Object.keys(dosya).map((a) => /paket_(\d+)/.exec(a)).filter(Boolean).map((m) => Number(m[1]));
 let istek = 0, aralik = 0, kes = 0;
 const sunucu = http.createServer((q, r) => {
  const b = dosya[q.url.split('?')[0]];
  istek++;
+ if (!b) { r.writeHead(404); r.end(); return; }
  const m = /bytes=(\d+)-/.exec(q.headers.range || '');
  const bas = m ? Number(m[1]) : 0;
  if (m) aralik++;
@@ -66,5 +69,38 @@ s.window.fetch('index.pck').then((r) => r.arrayBuffer()).catch(() => {});
 await new Promise((r) => setTimeout(r, 1500));
 bak('yayın anında uyuşmayan dosya saklanmaz, sayfa tazelenir', kasa.size === 0 && String(s.yenilendi).startsWith('/?t='));
 bak('ilerleme yazısı', /MB|lantern/.test(s.ogeler.sol.textContent));
+// Perde paketleri: açılışta istenmez; oyundan istenince iner, kopunca sürer, depodan gelir, sayfa kapansa da çubuğa dokunmaz.
+const bekleDurum = async (s, no) => { const g = []; for (let k = 0; k < 400; k++) { const d = s.window.diyarPaketDurum(no); g.push(d); if (d === 2 || d < 0) break; await new Promise((r) => setTimeout(r, 25)); } return g; };
+dosya['/index.pck'] = eski;
+for (const no of PERDE) {
+ const ad = `paket_${no}.pck`;
+ kasa.clear(); istek = 0;
+ const fs2 = {}, yaz = (y, b) => { fs2[y] = Buffer.from(b); };
+ s = sayfa(); s.window.diyarYaz = yaz;
+ await ayni(s); await bitti();
+ bak(`${ad} açılışta inmez`, istek === 2 && s.window.diyarPaketDurum(no) === -1);
+ const sahte = s.document.getElementById; s.document.getElementById = () => null; // Açılış ekranı çoktan silinmiştir.
+ kes = 1; aralik = 0;
+ s.window.diyarPaket(no); s.window.diyarPaket(no);
+ const g = await bekleDurum(s, no);
+ s.document.getElementById = sahte;
+ bak(`${ad} oyundan istenince iner, birebir`, g.at(-1) === 2 && fs2['/' + ad]?.equals(dosya['/' + ad]) && (dosya['/' + ad].length <= 3e6 || aralik === 1));
+ await bitti();
+ istek = 0; s = sayfa(); s.window.diyarYaz = yaz; delete fs2['/' + ad];
+ s.window.diyarPaket(no); await bekleDurum(s, no);
+ bak(`${ad} ikinci kez depodan gelir`, istek === 0 && fs2['/' + ad]?.equals(dosya['/' + ad]));
+ // Oyun sürerken yayın yenilendi: sayfa kendiliğinden tazelenmez, oyuna -2 döner.
+ const asil = dosya['/' + ad]; dosya['/' + ad] = Buffer.concat([asil.subarray(0, asil.length - 4), Buffer.from('yeni')]);
+ kasa.clear(); s = sayfa(); s.window.diyarYaz = yaz;
+ s.window.diyarPaket(no);
+ bak(`${ad} yayın yenilenince -2`, (await bekleDurum(s, no)).at(-1) === -2 && !s.yenilendi && kasa.size === 0);
+ dosya['/' + ad] = asil;
+ // Dosya yayında yok: -1; geri gelince yeniden istenebilir.
+ delete dosya['/' + ad];
+ s = sayfa(); s.window.diyarYaz = yaz; s.window.diyarPaket(no);
+ const yokken = (await bekleDurum(s, no)).at(-1); dosya['/' + ad] = asil; s.window.diyarPaket(no);
+ bak(`${ad} bulunamazsa -1, yeniden istenir`, yokken === -1 && (await bekleDurum(s, no)).at(-1) === 2);
+}
+bak('listede olmayan perde -1', (s.window.diyarPaket(9), s.window.diyarPaketDurum(9)) === -1);
 sunucu.close(); sunucu.closeAllConnections();
 process.exit(bozuk ? 1 : 0);

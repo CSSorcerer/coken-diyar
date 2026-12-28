@@ -1,0 +1,35 @@
+{
+ "2": {
+  "gerek": [
+   2
+  ],
+  "dosya": [
+   "assets/models/MDL_070.glb",
+   "assets/textures/orman_renk.jpg",
+   "assets/textures/orman_kabartma.png",
+   "assets/models/MDL_071.glb",
+   "assets/textures/kirik_orman_renk.jpg",
+   "assets/textures/kirik_orman_kabartma.png"
+  ]
+ },
+ "3": {
+  "gerek": [
+   2,
+   3
+  ],
+  "dosya": [
+   "assets/models/MDL_080.glb",
+   "assets/textures/maden_renk.jpg",
+   "assets/textures/maden_kabartma.png",
+   "assets/models/MDL_081.glb",
+   "assets/textures/kirik_maden_renk.jpg",
+   "assets/textures/kirik_maden_kabartma.png"
+  ]
+ },
+ "4": {
+  "gerek": [
+   2
+  ],
+  "dosya": []
+ }
+}

@@ -255,3 +255,8 @@ UI_STASH_STORY,"Kapağın içine kazınmış: Sahibi dönene dek saklanır.","Ca
 UI_SKILL_HINT,"Üç yol da köyden çıkar. Bir durağa dokun, ne öğrettiğini oku.","All three roads leave from the village. Choose a stop to read what it teaches."
 UI_UNDELIVERED,Teslim edilemedi,Undelivered
 UI_DEATH_NOTE,Koli köye geri döndü. Sen de.,The parcel came back to the village. So did you.
+UI_ROAD_WAIT,Öndeki yol hâlâ çiziliyor… %%%d,The road ahead is still being drawn… %d%%
+UI_ROAD_LOST,Mürekkep yolda kaldı: bağlantı koptu. Yeniden deneniyor… %%%d,The ink ran dry: connection lost. Trying again… %d%%
+UI_ROAD_BACK,Geri dön,Turn back
+UI_ROAD_STALE,"Sen yürürken yol yeniden çizildi. Yolculuğun kaydedildi; devam etmek için sayfayı yenile.","The road was redrawn while you walked. Your journey is saved; reload the page to go on."
+UI_ROAD_RELOAD,Sayfayı yenile,Reload the page

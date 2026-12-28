@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 
 Db="*res://game/scripts/core/db.gd"
 Audio="*res://game/scripts/core/audio.gd"
+Packs="*res://game/scripts/core/packs.gd"
 
 [display]
 

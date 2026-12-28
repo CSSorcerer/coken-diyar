@@ -133,3 +133,10 @@ def midye(p, n, r, h, mat, ic, k=6):
 def yigin(mat, r=.42, h=.10, n=9):
     """Kül ya da cüruf öbeği; ölünce büyür."""
     return tube([(V((0, 0, .003)), r), (V((.02, 0, h * .45)), r * .62), (V((.0, .01, h)), r * .12)], mat, n, .02)
+
+def curuf(name, dark="060508", mid="1c1a22", light_="5a5a6c", olcek=5.0, kalin=.07, **kw):
+    """Soğuyan cüruf: üstü kara cam, çatlaklarında hâlâ akan kor; alta indikçe kor artar."""
+    m = paint(name, dark, mid, light_, **{**dict(scale=2.0, bump=.8, edge=1.0, stain="3a2a5a"), **kw}); d = Dugum(m); c, h = d.boya(); geo = d.nt.nodes.new("ShaderNodeNewGeometry"); w = d.n("ShaderNodeVectorMath", "ADD", i0=geo.outputs["Position"], i1=d.at("kayma")).outputs[0]
+    q = d.n("ShaderNodeVectorMath", "ADD", i0=w, i1=d.n("ShaderNodeVectorMath", "SCALE", i0=d.n("ShaderNodeTexNoise", i0=w, i2=4.0).outputs[1], i3=.16).outputs[0]).outputs[0]; e = d.vor(q, olcek, True).outputs[0]; z = d.sep(geo.outputs["Position"])[2]
+    gen = d.M("ADD", kalin * .45, d.M("MULTIPLY", d.S(z, .55, .02), kalin)); yer = d.S(d.M("ADD", d.noi(w, 2.2, 3.0), d.M("MULTIPLY", d.S(z, .7, .0), .30)), .46, .60); a = d.M("MULTIPLY", d.S(d.M("DIVIDE", e, gen), 1.0, .35), yer); oz = d.M("MULTIPLY", d.S(d.M("DIVIDE", e, gen), .45, .05), yer)
+    c = d.X(a, c, linear("c8480c")); return d.bitir(d.X(oz, c, linear("ffc452")), d.M("SUBTRACT", h, d.M("MULTIPLY", a, 1.2)))

@@ -154,10 +154,11 @@ func _setup_hero(denge: Dictionary) -> void:
 		hero.gain(data["tecrube"]))
 	$Ui/Karakter.hero = hero
 	$Ui/Karakter.weapon_damage = func() -> float:
-		return arsenal.damage(arsenal.weapon(Db.get_data(class_id)["silah"]))
+		return arsenal.damage(arsenal.weapon(arsenal.levels.keys()[0]))
 
 func _setup_loot(denge: Dictionary) -> void:
 	loot.items = Db.all("ITM_")
+	loot.class_id = class_id
 	loot.affixes = Db.all("AFX_")
 	inventory.sets = Db.all("SET_")
 	loot.rules = denge["ganimet"]
@@ -175,8 +176,10 @@ func _setup_loot(denge: Dictionary) -> void:
 	ground_loot.camera = camera
 	ground_loot.inventory = inventory
 	ground_loot.radius = Db.get_data(class_id)["toplama_yaricap"]
-	# Kuşanılan değişince güç yeniden hesaplanır.
+	# Kuşanılan değişince güç yeniden hesaplanır; sınıf silahı saldırı türünü de değiştirir.
+	inventory.class_id = class_id
 	inventory.changed.connect(func() -> void:
+		arsenal_view.arsenal.wield(Inventory.ClassGear.weapon_id(inventory, Db.get_data(class_id)["silah"]))
 		player.stats.gear = inventory.totals()
 		ground_loot.radius = player.stats.value("toplama", Db.get_data(class_id)["toplama_yaricap"])
 		hero.refresh())
@@ -194,7 +197,7 @@ func _setup_loot(denge: Dictionary) -> void:
 func _setup_skills() -> void:
 	var book: RefCounted = skill_view.book
 	for id: String in Db.registry:
-		if id.begins_with("SKL_") and Db.has_id(id) and Db.registry[id]["status"] == "active":
+		if id.begins_with("SKL_") and Db.has_id(id) and Db.registry[id]["status"] == "active" and Db.get_data(id).get("sinif", "CHR_001") == class_id:
 			book.skills[id] = Db.get_data(id)
 	book.hero = hero
 	book.vitals = player.health
@@ -214,8 +217,7 @@ func _setup_belt_and_save(denge: Dictionary) -> void:
 	touch.inventory = inventory
 	var data := Save.read()
 	if data.is_empty():
-		for n in int(potion["baslangic"]):
-			inventory.add_potion("can")
+		Inventory.ClassGear.start(inventory, Db.get_data(class_id).get("baslangic", {"iksir": {"can": potion["baslangic"]}}))
 	else:
 		Save.apply(data, hero, inventory, skill_view.book, stash)
 	hero.leveled.connect(save_game)

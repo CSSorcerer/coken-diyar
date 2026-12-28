@@ -12,13 +12,18 @@
  "hasar_seviye": 3,
  "birim": "civciv",
  "adet": 2,
- "adet_her": 3,
- "adet_en_cok": 5,
  "can": 30,
  "can_seviye": 12,
  "sure": 0,
  "gerekli_seviye": 1,
  "satir": 0,
  "sutun": 0,
- "hasar_turu": "fiziksel"
+ "hasar_turu": "fiziksel",
+ "adet_seviye": 0.34,
+ "adet_tavan": 5,
+ "hiz": 7.2,
+ "ara": 0.9,
+ "menzil": 8,
+ "dogus_sn": 6,
+ "yara_payi": 0.6
 }

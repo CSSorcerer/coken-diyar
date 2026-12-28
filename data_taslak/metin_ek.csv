@@ -542,13 +542,6 @@ UI_TRAIT_KALKANLI,Taahhütlü,Registered
 UI_TRAIT_GOLGELI,Karartılmış,Redacted
 UI_TRAIT_ZAMANSIZ,Tarihsiz,Undated
 UI_TRAIT_IKIZ,İki nüsha,In duplicate
-UI_STAT_ATES_YUZDE,Ateş hasarı,Fire damage
-UI_STAT_BUZ_YUZDE,Soğuk hasarı,Cold damage
-UI_STAT_CAGRI_HASAR,Çağrı ve kurulum hasarı,Summon and device damage
-UI_STAT_CAGRI_ADET,Çağrı sayısı,Summons
-UI_STAT_TUZAK_HASAR,Çukur ve mum hasarı,Grave and candle damage
-UI_STAT_ETKI_SURE,Etki süresi,Effect duration
-UI_STAT_KACINMA,Kaçınma,Evasion
 CHR_001_INTRO,"On üçüncü ulak. Koliyi kapıda buldu ve kimin olduğunu sormadı, yalnız nerede olduğunu.","The thirteenth courier. Found the parcel on the step, and did not ask whose it was, only where."
 CHR_003_INTRO,"Soğuk Ocak Tarikatı'ndan bir zırh. ""Akşama dönerim"" diyen biri için bir tabak yemek saklıyor. Kapısı hiç açılmadı.","An armour of the Order of the Cold Hearth, keeping one plate of supper for someone who said they would be back by evening. The door has stayed shut."
 CHR_004_INTRO,"Köyde herkesi o gömdü. Kocası artık durmadan kazıyor. Küreğini aldı, onu eve götürecek.",She has buried everyone in the village. Now her husband will not stop digging. She has taken her spade and gone to bring him home.

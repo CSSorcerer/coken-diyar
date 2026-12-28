@@ -19,8 +19,13 @@ var _cooldowns := {}
 func give(id: String) -> void:
 	levels[id] = mini(int(levels.get(id, 0)) + 1, max_level(id))
 
+## Tek silah kuşanır (kahramanın silahı değişince).
+func wield(id: String) -> void:
+	if not levels.has(id):
+		levels = {id: 1}
+
 func max_level(id: String) -> int:
-	return (defs[id]["seviyeler"] as Array).size() + 1
+	return (defs[id].get("seviyeler", []) as Array).size() + 1
 
 ## Seviye satırları sırayla temel veriye uygulanır.
 func weapon(id: String) -> Dictionary:
@@ -35,7 +40,7 @@ func tick(delta: float, from: Vector3, attacking := true, facing := Vector3.ZERO
 	for id: String in levels:
 		var w := weapon(id)
 		_cooldowns[id] = maxf(float(_cooldowns.get(id, 0.0)) - delta, 0.0)
-		if not attacking or _cooldowns[id] > 0.0 or w.get("tur", "") != "mermi":
+		if not attacking or _cooldowns[id] > 0.0 or not w.get("tur", "") in ["mermi", "yelpaze"]:
 			continue
 		var direction := _shoot(w, from, facing)
 		if direction != Vector3.ZERO:
@@ -62,16 +67,20 @@ func _shoot(w: Dictionary, from: Vector3, facing: Vector3) -> Vector3:
 		targets = [from + facing]
 	var first := targets[0] - from
 	first.y = 0.0
-	for n in int(w["adet"]) + int(stats.total("mermi_adet")):
+	var spread := deg_to_rad(float(w.get("aci", 0.0))) if w["tur"] == "yelpaze" else 0.0
+	var count := int(w["adet"]) + int(stats.total("mermi_adet"))
+	for n in count:
 		var to := targets[n % targets.size()] - from
 		to.y = 0.0
 		# Aynı hedefe gidenler hafif yelpaze olur.
 		var dir := to.normalized().rotated(Vector3.UP, 0.15 * (n / targets.size()))
+		if spread > 0.0: # Yelpaze: hepsi tek yöne, eşit aralıkla.
+			dir = first.normalized().rotated(Vector3.UP, spread * ((n + 0.5) / count - 0.5))
 		shots.append({
 			"pos": from + Vector3(0, HEIGHT, 0),
 			"vel": dir * float(w["mermi_hizi"]),
 			"damage": damage(w), "sira": fired, "delme": int(stats.total("delme")),
-			"left": stats.value("alan", w["menzil"]) * 1.3 / float(w["mermi_hizi"]),
+			"left": stats.value("alan", w["menzil"]) * 1.3 / float(w["mermi_hizi"]), "etki": w.get("etki", {}),
 		})
 	return first.normalized()
 

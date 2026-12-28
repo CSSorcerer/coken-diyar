@@ -12,10 +12,11 @@
  "etki": {
   "isaret": {
    "guc": 0.2,
-   "sure": 8
+   "sure": 8,
+   "guc_seviye": 0.02,
+   "guc_tavan": 0.38
   }
  },
- "etki_seviye": 0.02,
  "cagri_hedef": true,
  "gerekli_seviye": 12,
  "on_kosul": "SKL_120",

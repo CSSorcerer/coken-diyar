@@ -47,7 +47,7 @@ func _theme(check: Callable) -> void:
 func _routes(check: Callable) -> void:
 	var skills := {}
 	for data: Dictionary in _read("skills"):
-		if data.has("agac"):
+		if data.has("agac") and data.get("sinif", "CHR_001") == "CHR_001":
 			skills[data["id"]] = data
 	# Ağaç büyüse de duraklar birbirine binmez, kâğıttan taşmaz.
 	for k in 4:

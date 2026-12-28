@@ -17,7 +17,12 @@
  "kaynak": {
   "tur": "mana",
   "ad": "UI_RES_WARMTH",
-  "fener_yaninda": 2.0
+  "fener_yaninda": 2.0,
+  "renk": [
+   "3a0e04",
+   "b8520e",
+   "ffd46a"
+  ]
  },
  "yetenekler": [
   "SKL_100"
@@ -36,5 +41,27 @@
    "can": 2,
    "mana": 3
   }
+ },
+ "govde": {
+  "isik_kemik": "ibik",
+  "isik_yer": [
+   0,
+   1.52,
+   0.07
+  ],
+  "namlu_kemik": "asa_tas",
+  "namlu_yer": [
+   -0.47,
+   1.555,
+   0.37
+  ],
+  "alev": [
+   "ibik"
+  ],
+  "silah_basi": {
+   "WPN_010": "asa_tas",
+   "WPN_011": "asa_horoz"
+  },
+  "hayal": "3a4c9c"
  }
 }

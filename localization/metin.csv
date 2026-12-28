@@ -884,7 +884,7 @@ SKL_121_DESC,"Boşluğun üstünden süzülür, ardında ağır tüyler bırakı
 SKL_122_NAME,İçi Boş Kemik,Hollow Bones
 SKL_122_DESC,Daha hızlı yürürsün.,You were built to leave the ground. Almost.
 SKL_123_NAME,Tüy Dökümü,Moulting Cloud
-SKL_123_DESC,Canavarların göremediği bir tüy bulutu.,A cloud of down. Foes inside slow and lose sight of you.
+SKL_123_DESC,"Tüy bulutu: içindeki canavar yavaşlar, içinde duran sen zor görünürsün.","A cloud of down. Foes inside slow, and blows aimed into it often miss you."
 SKL_124_NAME,Gagalama Sırası,Pecking Order
 SKL_124_DESC,Hedefi işaretler: herkes ona saldırır.,Mark a foe. Your brood knows whose turn it is.
 SKL_125_NAME,Astar Kürk,Down Coat
@@ -901,3 +901,43 @@ CHR_002_INTRO,Şafak Medresesi'nin son hocası. Güneşi her sabah çağırdı. 
 CHR_002_HURT,Tüy yeniden çıkar.,Feathers grow back.
 CHR_002_LOW,Daha sabah olmadı.,It isn't morning yet.
 CHR_002_CHIME,Çok geç. Ya da çok erken. İkisi de benim işim.,"Too late, or too early. Either is my profession."
+ITM_141_NAME,Şafak Değneği,Dawn Crook
+ITM_141_LORE,Taşı sabahı hatırlar. Tutunca hâlâ ılık.,The stone remembers the morning. It is still warm to hold.
+ITM_142_NAME,Rüzgâr Horozu,Weathercock Rod
+ITM_142_LORE,Medresenin çatısından söküldü. Artık rüzgâr yok; o yine de döner.,Taken down from the college roof. There is no wind now. It turns anyway.
+ITM_143_NAME,Tünek Asası,Perch Staff
+ITM_143_LORE,Üstünde üç kuşak uyudu. Tırnak izleri duruyor.,Three generations slept on it. The claw marks are still there.
+ITM_144_NAME,Sabah Duası Değneği,Matins Crook
+ITM_144_LORE,İlk derse geç kalan bununla uyandırılırdı.,Whoever slept through first lesson was woken with this.
+ITM_145_NAME,Fırtına Yelkovanı,Storm Vane
+ITM_145_LORE,Fırtınayı bir gün önceden bilirdi. Son fırtınayı söylemedi.,It knew every storm a day ahead. It kept quiet about the last one.
+ITM_146_NAME,Kargalık Sırığı,Rookery Pole
+ITM_146_LORE,Kargalar buna kendi kuşu gibi davranır.,Crows treat it as one of their own.
+ITM_147_NAME,Tepe Noktası,Zenith
+ITM_147_LORE,Öğle vaktini gören son şey.,The last thing that saw noon.
+ITM_148_NAME,Dört Yel,Four Winds
+ITM_148_LORE,Dört yönü de gösterir. Dördü de aşağı.,It points in all four directions. All of them are down.
+ITM_149_NAME,Son Ders,The Last Lecture
+ITM_149_LORE,Sınıfta yalnız bir öğrenci vardı. O da uyuyordu.,One student came. He was asleep.
+ITM_150_NAME,İlk Yumurtanın Çivisi,Nail of the First Egg
+ITM_150_LORE,Hangisinin önce geldiğini bilen tek nesne. Söylemiyor.,The only thing that knows which came first. It isn't telling.
+UI_STAT_ATES_YUZDE,Ateş yetenekleri,Fire skill damage
+UI_STAT_BUZ_YUZDE,Buz yetenekleri,Frost skill damage
+UI_STAT_CAGRI_HASAR,Yandaş hasarı,Companion damage
+UI_STAT_CAGRI_ADET,Yandaş sayısı,Companions
+UI_STAT_TUZAK_HASAR,Tuzak ve kurulan hasarı,Trap damage
+UI_STAT_ETKI_SURE,Etki süresi,Effect duration
+UI_STAT_KACINMA,Darbeden kaçınma,Chance to evade
+UI_SK_YANDAS,Yandaş,Companions
+UI_SK_CAN,Yandaşın canı,Companion health
+UI_SK_PERDE,"Karşılanan hasar, azami candan","Harm absorbed, of max health"
+UI_SK_KOR,Görünmezlik: darbe boşa gider,Chance that blows miss you
+UI_SK_DOGUS,Yeniden çıkma,Hatches again after
+UI_SK_PATLA,Patlama yarıçapı,Burst radius
+UI_SK_CIKAR,Civciv çıkma şansı,Chance to hatch a chick
+UI_SK_CIKAN,Çıkan civciv,Chicks hatched
+UI_SK_PAY,Senin yerine aldığı,Harm taken for you
+UI_SK_SONSUZ,ölene kadar,until it falls
+UI_NEEDS_CLASS,Yalnız,Only for
+UI_EVADED,Iska,Missed
+UI_RES_NEAR_LAMP,Fener yakınında iki kat hızlı dolar.,Returns twice as fast near a lantern.

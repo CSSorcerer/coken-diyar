@@ -107,6 +107,7 @@ func vigor(id: String) -> float:
 	out *= 1.0 + minf(stats.total(s.get("hasar_turu", "fiziksel") + "_hasar") * float(gear_rules.get("yetenek_oge", 0.0)), float(gear_rules.get("yetenek_oge_en_cok", 0.0)))
 	if s.get("etiket", "") == "koli":
 		out *= 1.0 + stats.total("koli_hasar")
+	out *= Engine_.Kinds.boost(stats, s)
 	for other: String in s.get("sinerji", {}):
 		out *= 1.0 + float(s["sinerji"][other]) * rank(other)
 	return out
@@ -188,6 +189,7 @@ func tick(delta: float, at: Vector3) -> void:
 		_listening = true
 		swarm.removed.connect(_collected)
 	engine.tick(delta, at)
+	vitals.dodge = Engine_.Kinds.unseen(engine, at)
 	for id: String in cooldowns:
 		cooldowns[id] = maxf(cooldowns[id] - delta, 0.0)
 	var s: Dictionary = skills.get("SKL_002", {})

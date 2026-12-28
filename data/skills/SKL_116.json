@@ -27,5 +27,12 @@
  "on_kosul": "SKL_114",
  "satir": 3,
  "sutun": 0,
- "hasar_turu": "fiziksel"
+ "hasar_turu": "fiziksel",
+ "hiz": 6.2,
+ "ara": 1.35,
+ "menzil": 9,
+ "savurma": 1.9,
+ "pay": 0.35,
+ "yara_payi": 0.35,
+ "klip": "call"
 }

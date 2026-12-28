@@ -5,6 +5,7 @@ signal changed
 signal hurt(amount: float)
 signal died
 signal blocked(amount: float) ## Kalkan darbeyi bütünüyle tuttu.
+signal dodged(amount: float) ## Darbe boşa gitti.
 
 const RESIST_MOST := 0.75 ## Hiçbir tür bundan çok azalmaz (denge.json: savas.direnc_en_cok ile aynı).
 
@@ -22,6 +23,9 @@ var block := 0.0 ## Kalkanın tutma şansı.
 var recovery := 0.0 ## Darbeden sonraki dokunulmazlığı uzatır.
 var raw := 0.0 ## Son darbenin zırhtan önceki hâli (diken hasarı bunu yansıtır).
 var absorb := Callable() ## Hasarın başka yerden ödenen payı (mana kalkanı).
+var ward := Callable() ## Yeteneğin perdesi ve siper olan yandaş (skills/kinds/kinds.gd): karşılanan miktar.
+var dodge := 0.0 ## Darbeden kaçınma şansı.
+var debt := 0.0 ## Kaynak bu kadar eksiye düşebilir (player/resource.gd).
 var cheat := Callable() ## Ölümcül darbede: true ise ayakta kalır.
 var rng := RandomNumberGenerator.new()
 
@@ -34,6 +38,10 @@ func damage(amount: float, invuln: float, pierce := false, kind := "fiziksel") -
 	if hp <= 0.0 or invulnerable > 0.0:
 		return
 	if not pierce:
+		if invuln > 0.0 and dodge > 0.0 and rng.randf() < dodge:
+			invulnerable = invuln * 0.6
+			dodged.emit(amount)
+			return
 		if invuln > 0.0 and block > 0.0 and rng.randf() < block: # Süreli hasar kalkana takılmaz.
 			invulnerable = invuln * 0.6
 			blocked.emit(amount)
@@ -44,6 +52,11 @@ func damage(amount: float, invuln: float, pierce := false, kind := "fiziksel") -
 		amount = maxf(amount - (armor + extra_armor) * (1.0 if kind == "fiziksel" else 0.5), amount * 0.25)
 		if absorb.is_valid():
 			amount -= absorb.call(amount)
+		if ward.is_valid():
+			amount -= ward.call(amount)
+			if amount <= 0.01: # Hepsi karşılandı: yara yok.
+				invulnerable = maxf(invulnerable, invuln * 0.6)
+				return
 	hp = maxf(hp - amount, 0.0)
 	invulnerable = maxf(invulnerable, invuln * (1.0 + recovery))
 	if hp <= 0.0 and cheat.is_valid():
@@ -64,7 +77,7 @@ func setup_mana(value: float, regen: float) -> void:
 
 ## Yeterli mana varsa harcar.
 func spend(cost: float) -> bool:
-	if mana < cost:
+	if mana + debt < cost:
 		return false
 	mana -= cost
 	return true

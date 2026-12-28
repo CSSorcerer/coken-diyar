@@ -30,5 +30,6 @@
  "hasar_turu": "ates",
  "ara": 0.25,
  "sure": 1.6,
- "agir": 0.5
+ "agir": 0.5,
+ "klip": "channel"
 }

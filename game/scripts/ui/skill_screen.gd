@@ -5,12 +5,12 @@ const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const Routes := preload("res://game/scripts/ui/skill_routes.gd")
 const SkillText := preload("res://game/scripts/skills/skill_text.gd")
 const HudBelt := preload("res://game/scripts/ui/hud_belt.gd")
-const TREES := ["fener", "teslimat", "yol"]
-const TREE_ICONS := {"fener": "menu", "teslimat": "koli", "yol": "atilma"}
+const Save := preload("res://game/scripts/core/save.gd")
 const CARD := Vector2(922, 0) ## Sağdaki bilgi kâğıdının sol kenarı.
 
 var book: RefCounted
 var open_button: Button
+var trees: Array = Db.get_data(Save.active_class())["agaclar"] ## Sınıfın üç yolu.
 var _panel: Control
 var _selected := ""
 var in_town := func() -> bool: return true ## Sıfırlama yalnız kasabada.
@@ -49,7 +49,7 @@ func select(id: String) -> void:
 func _build() -> void:
 	_panel = Kit.screen(self)
 	var stage := Kit.stage(_panel)
-	_routes = Routes.new(book.skills, TREES)
+	_routes = Routes.new(book.skills, trees)
 	_nodes = {}
 	Kit.layer(stage, _paint_ground)
 	var map := Kit.layer(stage, _paint_nodes)
@@ -60,8 +60,8 @@ func _build() -> void:
 		b.mouse_exited.connect(map.queue_redraw)
 		_nodes[id] = b
 	Kit.closer(stage, toggle)
-	for k in TREES.size():
-		var name_label := Kit.label(stage, tr("UI_TREE_" + String(TREES[k]).to_upper()), Vector2(Routes.LEFT + k * Routes.LANE - 90, 50), 30, "MurekkepBaslik", Color.TRANSPARENT, 180.0)
+	for k in trees.size():
+		var name_label := Kit.label(stage, tr("UI_TREE_" + String(trees[k]).to_upper()), Vector2(Routes.LEFT + k * Routes.LANE - 90, 50), 30, "MurekkepBaslik", Color.TRANSPARENT, 180.0)
 		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var points: int = book.hero.skill_points
 	Kit.label(stage, "%s: %d" % [tr("UI_SKILL_POINTS"), points], CARD + Vector2(6, 32), 28, "Baslik", Kit.GOLD if points > 0 else Kit.FADED)

@@ -1,0 +1,12 @@
+{
+ "id": "WPN_015",
+ "ad": "Kapı Demiri",
+ "sinif": "CHR_004",
+ "hasar": 20,
+ "bekleme": 1.1,
+ "menzil": 3.0,
+ "tur": "saplama",
+ "aci": 28,
+ "adet": 1,
+ "deler": true
+}

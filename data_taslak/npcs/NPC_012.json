@@ -1,0 +1,13 @@
+{
+ "id": "NPC_012",
+ "ad": "Gece Memuru",
+ "gorev": "sozlesme",
+ "harita": "MAP_019",
+ "konum": [
+  5,
+  3
+ ],
+ "renk": "8088a8",
+ "model": "MDL_103",
+ "parca": "memur"
+}

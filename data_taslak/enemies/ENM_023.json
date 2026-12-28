@@ -1,0 +1,31 @@
+{
+ "id": "ENM_023",
+ "ad": "Başıboş Vagon",
+ "can": 88,
+ "hiz": 1.6,
+ "hasar": 26,
+ "tecrube": 4,
+ "model": "MDL_086",
+ "davranis": "hucum",
+ "hucum_hizi": 13,
+ "hazirlik": 1.0,
+ "hucum_sure": 0.9,
+ "hucum_bekleme": 3.2,
+ "hucum_menzil": 9,
+ "yaricap": 0.7,
+ "ray_hizi": 1.3,
+ "direnc": {
+  "buz": 0.5,
+  "zehir": 1.0
+ },
+ "etki_direnc": {
+  "kanama": 1.0
+ },
+ "olum": {
+  "tur": "devril",
+  "parca": 8,
+  "iz": "komur_izi",
+  "kir": "mermi"
+ },
+ "adlar": 1
+}

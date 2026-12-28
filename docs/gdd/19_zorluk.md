@@ -1,0 +1,85 @@
+# 19 Zorluk ve oyun sonu
+Hikâyesi 16: üç zorluk koliyi teslim etmenin üç denemesidir. Sayılar `data_taslak/zorluk.json` (T-F15'te `denge.json: zorluk` olur).
+
+## Üç zorluk
+| | Normal (*First attempt*) | Nightmare (*Second attempt*) | Hell (*Final notice*) |
+|---|---|---|---|
+| Açılır | baştan | BOS_004 Normal'de yenilince | BOS_004 Nightmare'de yenilince |
+| Kahraman seviyesi | 1-25 (sınır 30) | 25-45 (sınır 45) | 45-60 (sınır 60) |
+| Bölge gücü | haritadaki `guc` (0,7-6,4) | `10 x guc^0,44` (8,5-22,6) | `30 x guc^0,41` (26-64) |
+| Bölge hasar gücü | güç^0,66 | aynı | aynı |
+| Direnç cezası (oyuncu) | 0 | -25 | -50 |
+| Canavar direnci | - | +10 | +20 (eksi dirençler kalır) |
+| Ölünce altın kaybı | %20 | %25 | %30 |
+| Şampiyon / benzersiz | taban | +%8 şampiyon, özellik +1 | +%15, özellik +2; sıradanların %12'si tek özellikli |
+| Boss | - | hamle arası x0,9 | x0,8 ve bir evre önceki hamleleri de karıştırır |
+| Eşya seviyesi | 1-28 | 28-46 | 46-62 |
+
+**Neden düz çarpan değil:** düz çarpan 1. perdeyi çok kolay, 4. perdeyi aşılmaz yapar. Üslü eğri her zorluğu düzgün bir yokuş yapar ve sonraki zorluk öncekinin sonundan bir adım yukarıda başlar.
+**Direnç:** oyuncu direnci en çok %75. Hell'de cezayı kapatmak eşyanın asıl işi olur; hiçbir bölge dirençsiz geçilmez değildir, yalnız yavaştır. Canavarda bağışıklık yok (%100 yazılan direnç motorda %75'te kesilir): her kahraman her yeri tek yetenek ağacıyla geçebilir.
+**Kurallar:** zorluk kahramana bağlıdır, konaklarda ya da ana menüde seçilir; görevler ve geçitler her zorlukta ayrı tutulur; eşya, altın, sandık ortaktır. Yetenek ve nitelik ödüllü görevler her zorlukta yeniden ödül verir. Nitelik sıfırlama zorluk başına bir kez.
+
+## Hesaplanan yokuş (`python3 tools/denge_tam.py`; kaba hesap, oyunda ölçülmedi)
+| | Normal | Nightmare | Hell |
+|---|---|---|---|
+| sıradan canavar ölür | 0,6-2,6 sn | 0,8-2,7 sn | 0,7-2,5 sn |
+| şampiyon ölür | 1,8-7,7 sn | 2,4-8,1 sn | 2,0-7,5 sn |
+| boss (1/2/3/4) | 44 / 99 / 110 / 141 sn | 92 / 149 / 136 / 144 | 79 / 125 / 112 / 166 |
+| en ağır canavar kaç vuruşta öldürür | 6-20 | 3,4-6,5 (ilk bölge 24) | 2,3-4,6 (ilk bölge 15) |
+İlk bölge (MAP_009) her zorlukta ısınmadır.
+
+## Dünyada ne değişir (sayı değil görüntü)
+| | Nightmare | Hell |
+|---|---|---|
+| gök | doğu ufku bir ton açık; ay daha alçak | doğuda ince bir şerit; ay yok |
+| köy | nüfus tahtasında yeni bir sayı; Rıfat takvim tutmaya başlar | herkes pencereden doğuya bakar |
+| canavar | yeşil gözde altın benek | altın çoğunlukta; ölünce daha uzun parlar (*varmaya* yakınlar) |
+| koli | ipi değişmiş, ikinci damga vurulmuş | üç damga, köşesi ezik, daha sıcak |
+| Elif | bir basamak daha yakın durur | elini koliye değdirir |
+| son konak | Night Clerk "number two" der | askı boştur: üniforma işe çıkmış |
+
+## Canavar özellikleri
+T-F11'in dokuzu her zorlukta vardır: `hizli zirhli atesli cagiran isinlanan aura vampir tas bolunen` (`enemies/traits.gd`). Zorlukla gelen yedi yeni (`UI_TRAIT_*`):
+| Kimlik | Ad | Etki | En erken |
+|---|---|---|---|
+| buzlu | Frostbound | vurunca yavaşlatır, ölünce 1,2 sn sonra donduran halka (önceden belli) | Nightmare |
+| zehirli | Mouldered | ardında zehir izi | Nightmare |
+| yansitan | Return to sender | 4 sn'de bir 1 sn mermi yansıtır (yüzeyi parlar) | Nightmare |
+| kalkanli | Registered | öbek arkadaşları ölmeden %50 az hasar; aralarında kırmızı ip görünür | Nightmare |
+| golgeli | Redacted | adı ve can çubuğu siyah şeritli, yakınındaki fenerler kısılır | Hell |
+| zamansiz | Undated | yavaşlatma ve sersemletme yarı süre | Hell |
+| ikiz | In duplicate | iki tane; canları ortak | Hell |
+Birlikte gelmez: `yansitan + atesli`, `isinlanan + ikiz`, `kalkanli + tas` (haksız ölüm olmasın); `traits.gd: CLASH`a eklenir.
+
+## Ganimet
+- Nightmare: büyülü x1,25, nadir x1,5, set ve benzersiz x2, altın x3. Hell: x1,3 / x2 / x3,5 / x7.
+- Eşya seviyesi bölge gücünden: `s = canavar bölgesinin hedef seviyesi + 1` (şampiyon +2, benzersiz ve boss +3).
+- **Akıllı düşüş:** silahların %60'ı oynanan sınıfın silahıdır.
+- Boss ilk kesişte zorluk başına bir garanti benzersiz; tekrar kesişte %35.
+- Üst sürüm benzersizler yok: her benzersiz her zorlukta düşebilir, seviyesi düştüğü yere göre atılır; böylece sevilen eşya eskimez.
+- Kahraman setleri (17) Nightmare'tan, "Final Notice" adlı 6 benzersiz yalnız Hell'den.
+
+## Oyun sonu
+1. **Dead Letter Office (MAP_020):** Night Clerk'ten görev (QST_026, tekrarlı). Rastgele odalı katlar, ocak ve kule takımıyla. Her kat bir öncekinden %12 güçlü; 3 katta bir bütün katı etkileyen **şerh** eklenir ("Handle with Care": kırılan her şey patlar · "Do Not Bend": ışınlanan yok ama hepsi zırhlı · "Postage Due": altın düşmez, eşya iki kat). Kat bitince kahraman ya iner ya ödülünü alıp çıkar; ölürse yalnız o katın ödülü gider. En derin kat kayıtta ve kahraman ekranında durur.
+2. **Teslim edilen mektuplar:** her kat bir `LETTER_nn` parçası; 24'ü tamamlanınca BOS_005 "Addressee Unknown" (planlı) çağrılır.
+3. **Bölge tekrarı:** temizlenen bölgeler yeni tohumla kurulur, günde değil istendiğinde.
+4. **Beş kahraman, tek sandık:** ikinci kahraman yarı sürede büyür (sandıktaki eşya). Son sahneler her kahramanda farklı bir cümle taşır.
+Süre, seri ya da "her gün gir" zorlaması yok.
+
+## Hedef süreler
+| | İlk oyun | Alışmış oyuncu |
+|---|---|---|
+| Perde 1 | 1,5-2 saat | 45 dk |
+| Perde 2 | 2,5 saat | 1 saat |
+| Perde 3 | 2,5 saat | 1 saat |
+| Perde 4 | 3 saat | 1,2 saat |
+| **Normal** | **~10 saat** | ~4 saat |
+| Nightmare | 8 saat | 4,5 saat |
+| Hell | 9 saat | 5,5 saat |
+| 60. seviye ve kat 20 | +10 saat | |
+Ölçü: bölge başına 12-20 dk, boss 1,5-3 dk, konakta 2-4 dk. (Vizyondaki "15+ saat" karşılanır.)
+
+## Kod sözleşmesi (T-F15)
+- `hero.difficulty: String`; kayıt sürümü artar, eski kayıt `normal` olur. `gorevler`, `gecitler` zorluk başına sözlük; göç eskisini `normal` altına koyar (`tests/kayitlar`).
+- `core/difficulty.gd` (yeni, durağan): `power(map)`, `damage_power(map)`, `resist_penalty()`, `loot_factor(rarity)`, `trait_count(rank)`. Çağıranlar: `main.gd load_map` (`swarm.power`, `swarm.damage_power`), `loot.gd`, `traits.gd`, `health.gd`.
+- `swarm.damage_of` ve `traps` hasarı `damage_power` kullanır; can ve tecrübe `power`.

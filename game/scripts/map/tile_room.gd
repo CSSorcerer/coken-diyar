@@ -7,6 +7,10 @@ signal rebuilt(seed_value: int) ## Bölge baştan kuruldu: yıkım izleri de sil
 
 const Painted := preload("res://game/scripts/map/painted.gd")
 const Solids := preload("res://game/scripts/map/solids.gd")
+
+
+const Models := preload("res://game/scripts/map/models.gd")
+const Theme_ := preload("res://game/scripts/map/theme.gd")
 const TileGrid := preload("res://game/scripts/map/tile_grid.gd")
 const FALL_DEPTH := 7.0
 
@@ -33,6 +37,9 @@ func build(rows: Array, karo_cfg: Dictionary, collapse_every: float, seed_value:
 	painted = null
 	solids.build(self, {})
 	if look != "":
+		var theme: Dictionary = Theme_.of(look)
+		if theme["takim"] != Models.TOWN_KIT: # Kasaba kurulurken bölge ayaktadır.
+			Models.hold([theme["takim"], theme.get("yikim", {}).get("takim", "")])
 		painted = Painted.new()
 		add_child(painted)
 		painted.setup(self, look)

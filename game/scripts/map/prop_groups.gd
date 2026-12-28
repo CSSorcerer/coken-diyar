@@ -1,22 +1,26 @@
 extends RefCounted
 ## Bölgenin küçük hikâyeleri: mezar yeri, yas köşesi, mezarcının yarım işi, talan edilmiş lahit, boşluk kenarı.
-## Her öbek kendi karolarını kapatır; iki öbek üst üste binmez.
+## Her öbek kendi karolarını kapatır; iki öbek üst üste binmez. Orman: forest_groups.gd, maden: mine_groups.gd.
 
 static func place(f: RefCounted) -> void:
 	match f.style:
+		"orman":
+			f.Forest.place(f)
+		"maden":
+			f.Mine.place(f)
 		"mezarlik":
 			_mourning(f)
 			_plots(f, int(f.open_tiles.size() / 38.0))
 			_fences(f)
 			_diggers(f, 1 + int(f.open_tiles.size() / 260.0))
-			_wreckage(f)
+			wreckage(f)
 			_fallen(f, 0.05)
 		"zindan":
 			_crypts(f)
 			_shrines(f, 2 + int(f.open_tiles.size() / 120.0))
 			_corners(f)
 			_diggers(f, 2)
-			_wreckage(f)
+			wreckage(f)
 			_fallen(f, 0.07)
 		"arena":
 			_ritual(f)
@@ -40,7 +44,7 @@ static func _plots(f: RefCounted, count: int) -> void:
 		if count <= 0:
 			return
 		var length: int = f.rng.randi_range(2, 4)
-		if not range(length).all(func(n: int) -> bool: return _roomy(f, spot + Vector2i(n, 0))):
+		if not range(length).all(func(n: int) -> bool: return roomy(f, spot + Vector2i(n, 0))):
 			continue
 		count -= 1
 		var kinds: Array = f.shuffled(["mezar_1", "mezar_2", "mezar_3", "mezar_4"])
@@ -59,7 +63,7 @@ static func _plots(f: RefCounted, count: int) -> void:
 			f.open_tiles.erase(at)
 
 ## Yolda, tuzakta ve başka öbekte olmayan karo.
-static func _roomy(f: RefCounted, at: Vector2i) -> bool:
+static func roomy(f: RefCounted, at: Vector2i) -> bool:
 	return f.open_tiles.has(at) and not f.path.has(at)
 
 ## Parmaklık boşluk ve bölge kenarı boyunca koşar; aralıkları kopmuştur, kopan yerde taş yatar.
@@ -88,7 +92,7 @@ static func _diggers(f: RefCounted, count: int) -> void:
 	for at: Vector2i in f.shuffled(f.open_tiles.keys()):
 		if count <= 0:
 			return
-		if not _roomy(f, at):
+		if not roomy(f, at):
 			continue
 		count -= 1
 		f.put("MDL_030:aletler", at, -0.3, 0.1)
@@ -97,7 +101,7 @@ static func _diggers(f: RefCounted, count: int) -> void:
 		f.open_tiles.erase(at)
 
 ## Kırık sütunun ve çukurun yanında taş dökülmüştür: neyin yıkıldığı bellidir.
-static func _wreckage(f: RefCounted) -> void:
+static func wreckage(f: RefCounted) -> void:
 	for at: Vector2i in f.solid:
 		if not (f.solid[at] as String).ends_with("kirik"):
 			continue
@@ -142,7 +146,7 @@ static func _shrines(f: RefCounted, count: int) -> void:
 	for at: Vector2i in f.shuffled(f.open_tiles.keys()):
 		if count <= 0:
 			return
-		if not _roomy(f, at) or not (f.solid.get(at + Vector2i.UP, "") as String).begins_with("duvar"):
+		if not roomy(f, at) or not (f.solid.get(at + Vector2i.UP, "") as String).begins_with("duvar"):
 			continue
 		count -= 1
 		f.put("kitabe", at, -0.1, -0.62, f.rng.randf_range(-8, 8))

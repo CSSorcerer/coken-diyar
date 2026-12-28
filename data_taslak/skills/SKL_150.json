@@ -1,0 +1,27 @@
+{
+ "id": "SKL_150",
+ "ad": "Kapı Çarpması",
+ "sinif": "CHR_003",
+ "agac": "kapak",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "atil",
+ "mana": 10,
+ "bekleme": 4,
+ "hasar": 22,
+ "hasar_seviye": 8,
+ "mesafe": 4,
+ "etki": {
+  "sersem": {
+   "guc": 1.0,
+   "sure": 0.8
+  }
+ },
+ "savur": 1.0,
+ "gerekli_seviye": 1,
+ "satir": 0,
+ "sutun": 0,
+ "hasar_turu": "fiziksel",
+ "hiz": 20,
+ "genislik": 1.2
+}

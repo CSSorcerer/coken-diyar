@@ -3,10 +3,17 @@ extends RefCounted
 
 const Paint := preload("res://game/shaders/boya.gdshader")
 const KitPaint := preload("res://game/shaders/boya_takim.gdshader")
-const KITS := ["mezarlik", "zindan", "kasaba", "kirik_mezarlik", "kirik_zindan", "tuzak_mezar"] ## Yer ve süs takımları.
+const KITS := ["mezarlik", "zindan", "kasaba", "kirik_mezarlik", "kirik_zindan", "tuzak_mezar", "orman", "kirik_orman",
+	"maden", "kirik_maden"] ## Yer ve süs takımları.
+const GLOWING := ["orman", "kirik_orman"] ## Boyasının doygun yeri kendiliğinden ışır (boya.gdshaderinc `nur`).
 const SETS := {"MDL_024": "mezarlik", "MDL_025": "kurye", "MDL_026": "tumsek", "MDL_027": "gozcu", "MDL_028": "toslayan", "MDL_029": "bekci",
 	"MDL_030": "zindan", "MDL_031": "kasaba", "MDL_032": "satici", "MDL_033": "sifaci", "MDL_034": "bilge", "MDL_035": "esya", "MDL_036": "tuzak", "MDL_037": "kirik_mezarlik", "MDL_038": "kirik_zindan",
-	"MDL_060": "geri_donen", "MDL_061": "yasci", "MDL_062": "guve", "MDL_063": "tuzak_mezar", "MDL_064": "yetenek"} ## Boyanmış modellerin atlası.
+	"MDL_060": "geri_donen", "MDL_061": "yasci", "MDL_062": "guve", "MDL_063": "tuzak_mezar", "MDL_064": "yetenek",
+	"MDL_070": "orman", "MDL_071": "kirik_orman",
+	"MDL_080": "maden", "MDL_081": "kirik_maden"} ## Boyanmış modellerin atlası.
+
+const PackList := preload("res://game/scripts/core/pack_list.gd")
+const TOWN_KIT := "MDL_031" ## Kasaba hep kuruludur.
 
 static var _kits := {} ## Takım -> {parça: ağ}.
 static var _spots := {} ## `takım:parça` -> takımdaki duruşu.
@@ -126,6 +133,26 @@ static func instance(id: String) -> Node3D:
 				mat.emission_enabled = false
 	return scene
 
+## Açılışta yüklenenler: kahraman, kişiler, 1. perdenin canavarları, kasaba ve ilk bölgenin (`look`) takımı. Öbürleri bölgesine girilince.
+static func at_start(look: Dictionary) -> Array:
+	return SETS.keys().filter(func(id: String) -> bool:
+		return not PackList.is_late(id) and (not SETS[id] in KITS or id in [TOWN_KIT, look["takim"], look["yikim"]["takim"]]))
+
+## Bölge değişirken: yalnız `kits` takımları ve kasaba bellekte kalır; başka bölgenin takımı ve ileri perdelerin modeli düşer.
+## Bir daha gerekirse kendiliğinden yeniden yüklenir.
+static func hold(kits: Array) -> void:
+	for id: String in SETS:
+		if id != TOWN_KIT and not kits.has(id) and (SETS[id] in KITS or PackList.is_late(id)):
+			drop(id)
+
+static func drop(id: String) -> void:
+	_kits.erase(id)
+	_paints.erase(SETS.get(id, ""))
+	for cache: Dictionary in [_lit, _spots]:
+		for key: String in cache.keys():
+			if key.begins_with(id + ":"):
+				cache.erase(key)
+
 ## Bir atlasın ortak malzemesi: aynı takım tek malzemeyle çizilir.
 static func paint(atlas: String) -> ShaderMaterial:
 	if not _paints.has(atlas):
@@ -136,5 +163,7 @@ static func paint(atlas: String) -> ShaderMaterial:
 		mat.set_shader_parameter("kenar", 0.12 if atlas in KITS else 0.32)
 		# Kurye hep kendi fenerinin altında: boyası patlamasın.
 		mat.set_shader_parameter("parlak", 1.35 if atlas in KITS else (0.62 if atlas == "kurye" else 1.1))
+		if atlas in GLOWING:
+			mat.set_shader_parameter("nur", 1.15)
 		_paints[atlas] = mat
 	return _paints[atlas]

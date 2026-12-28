@@ -1,0 +1,33 @@
+{
+ "id": "SKL_101",
+ "ad": "Güneş Tohumu",
+ "sinif": "CHR_002",
+ "agac": "safak",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "alan",
+ "mana": 16,
+ "bekleme": 4,
+ "hasar": 24,
+ "hasar_seviye": 10,
+ "yaricap": 2.2,
+ "sure": 4,
+ "menzil": 9,
+ "etki": {
+  "yanik": {
+   "guc": 4.8,
+   "sure": 2,
+   "guc_seviye": 2.0,
+   "hasarla": true
+  }
+ },
+ "sinerji": {
+  "SKL_100": 0.05
+ },
+ "gerekli_seviye": 6,
+ "on_kosul": "SKL_100",
+ "satir": 1,
+ "sutun": 0,
+ "hasar_turu": "ates",
+ "ara": 0.5
+}

@@ -4,6 +4,7 @@
 - index.wasm.bin üretir (gzip; sunucu sıkıştırmasa da motor 40 MB yerine 10 MB iner).
 - index.html içine dosyaların gerçek boyunu ve içerik özetini yazar: ilerleme çubuğu doğru sayar,
   tarayıcı deposu yeni sürümü özetinden tanır (bayat dosya kalmaz).
+- Perde paketlerini (paket_2.pck...) aynı listeye `sonra` işaretiyle ekler.
 - Açılış resmini sayfanın içine gömer.
 """
 import base64
@@ -27,6 +28,10 @@ def main() -> None:
         "index.wasm": {"b": len(gz), "h": ozet(gz), "gz": True, "ham": len(wasm), "hamh": ozet(wasm)},
         "index.pck": {"b": len(pck), "h": ozet(pck)},
     }
+    # Perde paketleri (tools/paketler.py --ayir): açılışta beklenmez, oyun içinden istenir.
+    for p in sorted(yer.glob("paket_*.pck")):
+        b = p.read_bytes()
+        paket[p.name] = {"b": len(b), "h": ozet(b), "sonra": True}
     kapak = base64.b64encode(pathlib.Path(__file__).with_name("kapak.webp").read_bytes()).decode()
     html = (yer / "index.html").read_text()
     for eski, yeni in {
@@ -38,7 +43,7 @@ def main() -> None:
             sys.exit(f"index.html içinde '{eski}' bir kez olmalı ({html.count(eski)} bulundu)")
         html = html.replace(eski, yeni)
     (yer / "index.html").write_text(html)
-    print(f"WEB: pck {len(pck) / 1e6:.1f} MB + motor {len(gz) / 1e6:.1f} MB (ham {len(wasm) / 1e6:.1f}) + sayfa {len(html) / 1e3:.0f} KB")
+    print(f"WEB: pck {len(pck) / 1e6:.1f} MB + motor {len(gz) / 1e6:.1f} MB (ham {len(wasm) / 1e6:.1f}) + sayfa {len(html) / 1e3:.0f} KB" + "".join(f" · {ad} {p['b'] / 1e6:.1f} MB (sonra)" for ad, p in paket.items() if p.get("sonra")))
 
 
 if __name__ == "__main__":

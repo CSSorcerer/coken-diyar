@@ -1,0 +1,16 @@
+{
+ "id": "MDL_088",
+ "ad": "Boyanmış Sarkıt",
+ "sahip": "ENM_025",
+ "betik": "tools/blender/MDL_088.py",
+ "dosya": "assets/models/MDL_088.glb",
+ "ucgen_butce": 2200,
+ "klipler": [
+  "idle",
+  "fall",
+  "attack",
+  "hit",
+  "die"
+ ],
+ "kemik_en_cok": 32
+}

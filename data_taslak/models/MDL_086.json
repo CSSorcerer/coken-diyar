@@ -1,0 +1,19 @@
+{
+ "id": "MDL_086",
+ "ad": "Boyanmış Başıboş Vagon",
+ "sahip": "ENM_023",
+ "betik": "tools/blender/MDL_086.py",
+ "dosya": "assets/models/MDL_086.glb",
+ "ucgen_butce": 2800,
+ "klipler": [
+  "idle",
+  "run",
+  "attack",
+  "hit",
+  "die",
+  "ready",
+  "charge",
+  "stunned"
+ ],
+ "kemik_en_cok": 32
+}

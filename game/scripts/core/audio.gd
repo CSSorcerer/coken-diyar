@@ -197,6 +197,12 @@ func load_file(path: String) -> AudioStream:
 		_streams[path] = load(path) if path != "" and ResourceLoader.exists(path) else null
 	return _streams[path]
 
+## Sonradan inen perde paketinin sesleri: bulunamadı diye sessiz sayılanlar yeniden aranır.
+func forget_missing() -> void:
+	for path: String in _streams.keys():
+		if _streams[path] == null:
+			_streams.erase(path)
+
 func _process(_delta: float) -> void:
 	if not _cold.is_empty():
 		for path: String in files_of(_cold.pop_back()):

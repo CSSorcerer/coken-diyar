@@ -1,0 +1,13 @@
+{
+ "id": "QST_010",
+ "ad": "Yol Hatırlar",
+ "veren": "NPC_005",
+ "tur": "etkiles",
+ "hedef": "yol_feneri",
+ "sayi": 5,
+ "odul": {
+  "altin": 500,
+  "yetenek_puani": 1
+ },
+ "harita": "MAP_012"
+}

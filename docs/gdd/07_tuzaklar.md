@@ -11,4 +11,4 @@ Bölge verisindeki `tuzaklar` listesinden, odadaki her `T` için tohumla biri se
 **Her tuzak çalışınca çevresi de parçalanır:** karolar çatlar, üstteki tavan, kemer ya da dallardan parça düşer; büyük parça gölgesiyle haber verir ve hasar verir (15).
 Her çalışmada: kum dökülür, yeni bir çatlak açılır (tuzak başına en çok 4), yakındaki fener sallanır, mum söner, sütun yıpranır; 0.4 olasılıkla büyük taş düşer (tuzak başına en çok 3: üstte dökülecek taş kalmaz). Alev çatlağı çevresini kalıcı olarak yakar. Sayılar `denge.json: yikim.tuzak`.
 Mezar ve kutu `map/traps_act1.gd` içindedir; uyarı `traps.stirred` ile duyurulur. Kutu ağzını en uzun açık yola çevirir.
-Tam sürüm: her temaya 2 yeni tuzak.
+Tam sürüm: TRP_010..017 (17); `traps.gd` kimliğe değil `davranis` alanına bakar.

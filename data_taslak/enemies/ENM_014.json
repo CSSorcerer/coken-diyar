@@ -1,0 +1,27 @@
+{
+ "id": "ENM_014",
+ "ad": "Kütük Yuvarlayan",
+ "can": 66,
+ "hiz": 1.9,
+ "hasar": 23,
+ "tecrube": 4,
+ "model": "MDL_077",
+ "davranis": "hucum",
+ "hucum_hizi": 10,
+ "hazirlik": 1.1,
+ "hucum_sure": 1.1,
+ "hucum_bekleme": 3.0,
+ "hucum_menzil": 8,
+ "sekme": 2,
+ "yaricap": 0.6,
+ "direnc": {
+  "zehir": 0.5,
+  "ates": -0.25
+ },
+ "olum": {
+  "tur": "yaril",
+  "parca": 7,
+  "iz": "talas"
+ },
+ "adlar": 1
+}

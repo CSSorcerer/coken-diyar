@@ -1,0 +1,19 @@
+{
+ "id": "MDL_100",
+ "ad": "Boyanmış Saniye Kolu",
+ "sahip": "ENM_036",
+ "betik": "tools/blender/MDL_100.py",
+ "dosya": "assets/models/MDL_100.glb",
+ "ucgen_butce": 2800,
+ "klipler": [
+  "idle",
+  "run",
+  "attack",
+  "hit",
+  "die",
+  "lunge",
+  "parry",
+  "blink"
+ ],
+ "kemik_en_cok": 32
+}

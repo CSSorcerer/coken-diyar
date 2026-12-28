@@ -1,0 +1,21 @@
+{
+ "id": "SKL_163",
+ "ad": "Cesaret Sütü",
+ "sinif": "CHR_003",
+ "agac": "kiler",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "guclen",
+ "mana": 18,
+ "bekleme": 18,
+ "sure": 8,
+ "gerekli_seviye": 12,
+ "on_kosul": "SKL_160",
+ "satir": 2,
+ "sutun": 0,
+ "statlar": {
+  "hiz": 0.15,
+  "hasar": 0.15,
+  "hasar_seviye": 0.02
+ }
+}

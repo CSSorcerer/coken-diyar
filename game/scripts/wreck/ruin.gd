@@ -91,6 +91,9 @@ func apply_quality() -> void:
 	if not alive or _level == Settings.quality():
 		return
 	_level = Settings.quality()
+	restock()
+
+func restock() -> void:
 	var meshes: Array[Mesh] = []
 	for n in Kit.variety("parca"):
 		meshes.append(kit.mesh("parca_%d" % n))

@@ -1,0 +1,13 @@
+{
+ "id": "NPC_007",
+ "ad": "Lambacı Zehra",
+ "gorev": "sifaci",
+ "harita": "MAP_015",
+ "konum": [
+  5,
+  -3
+ ],
+ "renk": "90b8e0",
+ "model": "MDL_103",
+ "parca": "zehra"
+}

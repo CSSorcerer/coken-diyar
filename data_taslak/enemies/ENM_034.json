@@ -1,0 +1,40 @@
+{
+ "id": "ENM_034",
+ "ad": "Cüruf",
+ "can": 82,
+ "hiz": 1.8,
+ "hasar": 20,
+ "tecrube": 4,
+ "model": "MDL_098",
+ "davranis": "yuru",
+ "iz_birak": {
+  "ara": 0.8,
+  "etki": {
+   "yanik": [
+    4.0,
+    3.0
+   ]
+  }
+ },
+ "olunce_bol": {
+  "adet": 2,
+  "can": 0.35,
+  "olcek": 0.6,
+  "nesil": 1
+ },
+ "yaricap": 0.6,
+ "direnc": {
+  "ates": 1.0,
+  "buz": -0.5
+ },
+ "etki_direnc": {
+  "kanama": 1.0
+ },
+ "olum": {
+  "tur": "sogu",
+  "parca": 5,
+  "iz": "cam_leke"
+ },
+ "taktik": "kusat",
+ "adlar": 2
+}

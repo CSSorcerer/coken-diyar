@@ -1,0 +1,20 @@
+{
+ "id": "TRP_012",
+ "ad": "Sarkıt Rafı",
+ "model": "MDL_082",
+ "parca": [
+  "sarkit_raf",
+  "sarkit"
+ ],
+ "davranis": "basinca",
+ "gecikme": 0.9,
+ "hasar": 18,
+ "yaricap": 1.5,
+ "dinlen": 7.0,
+ "etki": {
+  "donma": [
+   1.0,
+   0.8
+  ]
+ }
+}

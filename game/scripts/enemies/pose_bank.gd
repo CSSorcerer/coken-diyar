@@ -15,6 +15,11 @@ static func of(id: String) -> Dictionary:
 		_sets[id] = _bake(id)
 	return _sets[id]
 
+## İleri perdenin canavarı bölgesinden çıkınca bellekten düşer.
+static func drop(id: String) -> void:
+	_sets.erase(id)
+	Models.drop(id)
+
 static func _bake(id: String) -> Dictionary:
 	var scene := Models.instance(id)
 	var body := scene.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D

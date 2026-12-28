@@ -1,0 +1,14 @@
+{
+ "id": "SKL_245",
+ "ad": "Sonradan Akıl",
+ "sinif": "CHR_005",
+ "agac": "keske",
+ "en_cok": 10,
+ "tur": "pasif",
+ "stat": "kacinma",
+ "artis": 0.02,
+ "gerekli_seviye": 8,
+ "on_kosul": "SKL_242",
+ "satir": 2,
+ "sutun": 2
+}

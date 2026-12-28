@@ -1,0 +1,14 @@
+{
+ "id": "SKL_182",
+ "ad": "Sağlam Bel",
+ "sinif": "CHR_004",
+ "agac": "kurek",
+ "en_cok": 10,
+ "tur": "pasif",
+ "stat": "hasar",
+ "artis": 0.06,
+ "gerekli_seviye": 4,
+ "on_kosul": "SKL_180",
+ "satir": 1,
+ "sutun": 1
+}

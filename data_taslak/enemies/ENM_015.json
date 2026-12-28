@@ -1,0 +1,38 @@
+{
+ "id": "ENM_015",
+ "ad": "Ödünç Ses",
+ "can": 45,
+ "hiz": 2.4,
+ "hasar": 16,
+ "tecrube": 4,
+ "model": "MDL_078",
+ "davranis": "nisan",
+ "menzil": 8.5,
+ "atis_bekleme": 3.2,
+ "mermi_hizi": 6.0,
+ "hamleler": [
+  {
+   "tur": "cekme",
+   "menzil": 7.0,
+   "uyari": 1.0,
+   "bekleme": 7.0,
+   "guc": 5.0,
+   "etki": {
+    "yavas": [
+     0.4,
+     1.5
+    ]
+   },
+   "klip": "call"
+  }
+ ],
+ "direnc": {
+  "zehir": 0.5
+ },
+ "olum": {
+  "tur": "cok",
+  "parca": 0,
+  "iz": "bos_pelerin"
+ },
+ "adlar": 1
+}

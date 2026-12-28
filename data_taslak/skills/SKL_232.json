@@ -1,0 +1,14 @@
+{
+ "id": "SKL_232",
+ "ad": "Yağlı Dişliler",
+ "sinif": "CHR_005",
+ "agac": "zemberek",
+ "en_cok": 10,
+ "tur": "pasif",
+ "stat": "cagri_hasar",
+ "artis": 0.1,
+ "gerekli_seviye": 4,
+ "on_kosul": "SKL_230",
+ "satir": 1,
+ "sutun": 1
+}

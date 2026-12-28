@@ -5,14 +5,24 @@ extends RefCounted
 const TileGrid := preload("res://game/scripts/map/tile_grid.gd")
 const Groups := preload("res://game/scripts/map/prop_groups.gd")
 const Rim := preload("res://game/scripts/map/rim.gd")
-const SOLID := ["melek", "agac", "sutun", "sutun_kirik", "lahit", "lahit_kirik", "duvar_0", "duvar_1", "duvar_2", "duvar_3"] ## Yol keser.
+const Forest := preload("res://game/scripts/map/forest_groups.gd")
+const Mine := preload("res://game/scripts/map/mine_groups.gd")
+const SOLID := ["melek", "agac", "sutun", "sutun_kirik", "lahit", "lahit_kirik", "duvar_0", "duvar_1", "duvar_2", "duvar_3",
+	"kervan", "ev_yikik", "buz_sutun", "asansor", "makara", "kulube", "vagon_devrik"] ## Yol keser.
+const WALLS := ["duvar_0", "duvar_1", "duvar_2", "duvar_3"]
+## `#` karoda ne durur: "tek" yalnız, "bitisik" komşulu; "on" yüzü kameraya (+Z) dönük kalması gereken duvarlar.
+const STANDS := {
+	"mezarlik": {"tek": ["melek", "agac", "sutun", "sutun_kirik", "sutun_kirik"]},
+	"zindan": {"tek": ["sutun", "sutun", "sutun_kirik", "lahit", "lahit_kirik"], "bitisik": WALLS},
+	"orman": {"tek": ["sutun", "sutun", "agac", "sutun_kirik"], "bitisik": WALLS, "on": ["duvar_2", "duvar_3"]},
+	"maden": {"tek": ["sutun", "buz_sutun", "sutun_kirik", "buz_sutun"], "bitisik": WALLS, "on": ["duvar_1", "duvar_3"]}}
 const LAMP_EVERY := 5 ## Yol boyunca kaç karoda bir fener.
 const SIDES: Array[Vector2i] = [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.DOWN, Vector2i.UP]
 
 var rng := RandomNumberGenerator.new()
 var grid: RefCounted
 var size := 2.0
-var style := "" ## mezarlik | zindan | arena
+var style := "" ## mezarlik | zindan | arena | orman | maden
 var open_tiles := {} ## Süs konabilecek karolar.
 var path := {} ## Giriş-çıkış yolu; büyük öbek konmaz.
 var walk: Array[Vector2i] = []
@@ -32,6 +42,11 @@ static func run(rows: Array, tiles: RefCounted, tile_size: float, look: String, 
 		if tiles.state[i] == TileGrid.SAGLAM and i != start and i != exit and (rows[cell.y] as String)[cell.x] != "T":
 			me.open_tiles[cell] = true
 	me._find_path(start, exit)
+	match look:
+		"orman":
+			Forest.landmarks(me)
+		"maden":
+			Mine.landmarks(me)
 	me._stand_solids()
 	me._light_path()
 	Groups.place(me)
@@ -101,27 +116,63 @@ func _find_path(start: int, exit: int) -> void:
 	for at in walk:
 		path[at] = true
 
-## `#` karolar: bitişikse duvar (zindan), tekse sütun, lahit, heykel ya da ağaç. Komşular hep farklıdır.
+## `#` karolar: bitişikse duvar (zindan, orman, maden), tekse sütun, lahit, heykel ya da ağaç. Komşular hep farklıdır.
+## Önceden yer tutan büyük parça (`landmarks`) atlanır.
 func _stand_solids() -> void:
+	var plan: Dictionary = STANDS.get(style, STANDS["mezarlik"])
 	for i: int in grid.state.size():
-		if grid.state[i] != TileGrid.SUTUN:
-			continue
 		var at := cell(i)
-		var joined := SIDES.any(func(side: Vector2i) -> bool: return state_at(at + side) == TileGrid.SUTUN)
-		var kinds: Array
-		if style == "zindan":
-			kinds = ["duvar_0", "duvar_1", "duvar_2", "duvar_3"] if joined else ["sutun", "sutun", "sutun_kirik", "lahit", "lahit_kirik"]
-		else:
-			kinds = ["melek", "agac", "sutun", "sutun_kirik", "sutun_kirik"]
+		if grid.state[i] != TileGrid.SUTUN or solid.has(at):
+			continue
+		var wall: bool = plan.has("bitisik") and SIDES.any(func(side: Vector2i) -> bool: return state_at(at + side) == TileGrid.SUTUN)
+		var kinds: Array = plan["bitisik" if wall else "tek"]
+		if wall and plan.has("on") and state_at(at + Vector2i.DOWN) == TileGrid.SUTUN: # Önü kapalı: yüzündeki hikâye görünmez.
+			kinds = kinds.filter(func(kind: String) -> bool: return not plan["on"].has(kind))
 		var near: Array = []
 		for side: Vector2i in SIDES + ([Vector2i(1, -1), Vector2i(-1, -1), Vector2i(2, 0), Vector2i(0, -2)] as Array[Vector2i]):
 			near.append(solid.get(at + side, ""))
 		var fresh := kinds.filter(func(kind: String) -> bool: return not near.has(kind))
 		solid[at] = pick(fresh if not fresh.is_empty() else kinds)
-		if joined and style == "zindan":
-			_wall(at)
-		else:
+		if not wall:
 			_stand(at, solid[at])
+		elif plan.has("on") and plan["on"].has(solid[at]):
+			put(solid[at], at, 0, 0, 0.0, 1.0)
+		else:
+			_wall(at)
+
+## Yatay iki dolu karo, başka komşusu yok ve önü açık: araba, ev ya da kulübe sığar. Sol karoları döner.
+func wide_spots() -> Array:
+	var list: Array = []
+	for i: int in grid.state.size():
+		var at := cell(i)
+		var right := at + Vector2i.RIGHT
+		if state_at(at) != TileGrid.SUTUN or state_at(right) != TileGrid.SUTUN or solid.has(at):
+			continue
+		var alone: bool = [Vector2i.LEFT, Vector2i.UP, Vector2i(2, 0), Vector2i(1, -1)].all(func(s: Vector2i) -> bool: return state_at(at + s) != TileGrid.SUTUN)
+		if alone and open_tiles.has(at + Vector2i.DOWN) and open_tiles.has(right + Vector2i.DOWN):
+			list.append(at)
+	return shuffled(list)
+
+## Yalnız duran, önü açık `#` karolar.
+func lone_spots() -> Array:
+	var list: Array = []
+	for i: int in grid.state.size():
+		var at := cell(i)
+		if state_at(at) == TileGrid.SUTUN and not solid.has(at) and open_tiles.has(at + Vector2i.DOWN) and not SIDES.any(func(s: Vector2i) -> bool: return state_at(at + s) == TileGrid.SUTUN):
+			list.append(at)
+	return shuffled(list)
+
+## İki karoluk yapıyı koyar; yüzü kameraya (+Z) dönüktür.
+func wide(part: String, at: Vector2i, back: float, swing: float, scale: float) -> void:
+	solid[at] = part
+	solid[at + Vector2i.RIGHT] = part
+	put(part, at, size * 0.5, back, rng.randf_range(-swing, swing), scale)
+
+## Işık yalnız fenerde kendiliğindendir; öbür alevlere ayrı kayıt gerekir. `flame`: parçanın kendi içindeki yeri.
+func glow(flame: Vector3, power := 0.8) -> void:
+	var prop: Array = out.back()
+	var spot := Vector3(prop[1], prop[5], prop[2]) + (Basis(Vector3.UP, deg_to_rad(prop[3])) * flame) * float(prop[4])
+	out.append(["isik", spot.x, spot.z, 0.0, power, spot.y])
 
 ## Duvar parçası çeyrek döner; aynı çeşit yan yana gelirse dönüşü komşusununkinden farklıdır.
 func _wall(at: Vector2i) -> void:
@@ -136,6 +187,8 @@ func _stand(at: Vector2i, kind: String) -> void:
 	if kind == "melek":
 		# Yas tutan melek yola bakar.
 		put(kind, at, 0, 0, rng.randf_range(-35, 35))
+	elif style in ["orman", "maden"]:
+		put(kind, at, 0, 0, rng.randf_range(-40, 40) if kind != "sutun" else INF)
 	elif kind.begins_with("lahit"):
 		put(kind, at, 0, 0, rng.randf_range(-14, 14), rng.randf_range(0.94, 1.04))
 	else:

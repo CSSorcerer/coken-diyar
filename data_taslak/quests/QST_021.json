@@ -1,0 +1,12 @@
+{
+ "id": "QST_021",
+ "ad": "Sahte Fenerler",
+ "veren": "NPC_009",
+ "tur": "oldur",
+ "hedef": "ENM_031",
+ "sayi": 8,
+ "odul": {
+  "altin": 1600,
+  "esya": "nadir"
+ }
+}

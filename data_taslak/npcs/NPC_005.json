@@ -1,0 +1,13 @@
+{
+ "id": "NPC_005",
+ "ad": "Konakçı İdris",
+ "gorev": "satici",
+ "harita": "MAP_011",
+ "konum": [
+  -5,
+  -3
+ ],
+ "renk": "c89050",
+ "model": "MDL_103",
+ "parca": "idris"
+}

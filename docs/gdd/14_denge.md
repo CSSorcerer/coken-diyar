@@ -7,5 +7,6 @@ Sayılar: `data/`. Kodda sabit denge sayısı yok.
 - Ölçülen (benzetim, 2., 4., 7., 10., 13. seviye): asa vuruşu Tümsek 2-3, Güve 3-4, Gözcü 3-5, Geri Dönen 3-5, Toslayan ve Yasçı 5-9; yetenekle öbek 2-7 sn; boss üç ağaçla 102-118 sn.
 - Tahmin: `python3 tools/denge_sim.py ganimet` (kahramanı oynatır; gerçek denemenin yerini tutmaz).
 - İksir tek dövüşte 1-2 tane gerektirsin; altın her kasaba dönüşünde kemeri doldurmaya yetsin.
+- Dört perde ve üç zorluğun hesabı: `python3 tools/denge_tam.py` (17, 19).
 - Denge değişikliği: tek seferde tek değer, DEGISIKLIKLER.md'ye eski → yeni.
 - **Dövüş benzetimi:** `godot --headless --script tools/denge_dovus.gd` gerçek sürü ve yetenek koduyla silah darbesi ve ortalama eşyayla her ağacı 5 basamakta 6 öbeğe, bir şampiyona ve boss'a karşı dövüştürür (süre, can kaybı, asa vuruşu). Uzun deneme: `tools/dayanim.gd`. Kaba bir akıl oynar; sonuç karşılaştırma içindir, oynamanın yerini tutmaz.

@@ -24,7 +24,9 @@ Kare bütçesi (Düşük kalite, en kalabalık an): çizim çağrısı ≤ 150 �
 - Yakınlık için uzaysal ızgara (hücre 2 m). Çarpışma = daire mesafesi.
 
 ## Web açılışı (telefon, yavaş bağlantı)
-Sınır: `index.pck` ≤ 20 MB (`tools/boyut.sh`, aşarsa derleme kırılır) + motor ~10 MB.
+Sınır: `index.pck` ≤ 24 MB, her perde paketi ≤ 12 MB (`tools/boyut.sh`, aşarsa derleme kırılır) + motor ~10 MB.
+- **Perde paketleri:** 2, 3 ve 4. perdenin yalnız kendisinin kullandığı takım, canavar ve müzik `paket_2.pck`, `paket_3.pck`... olur; ana paket onlarsız açılır. Liste `data/paketler.json`; **yeni model, takım, canavar ya da müzik ekleyen `python3 tools/paketler.py` çalıştırır** (`--denetle` Actions'ta). `core/packs.gd`, oyuncu önceki perdedeyken arkada indirir, koparsa dener; yetişmezse geçişte `ui/road_screen.gd` bekletir. Yeni bir geçiş yolu `Packs.open_road(harita, yeniden)` sorar. Bilgisayar ve Android'de her dosya içeridedir. Betik ve sahne bu dosyaları `preload` ile istemez.
+- **Bellek:** takımın atlası bölgesine girilince yüklenir, başka bölgeye geçince düşer (`Models.hold`); kasabanınki durur.
 - **İki doku ayarı, tek kaynak `tools/doku_ayar.py`.** Tür dosya adından anlaşılır: `_renk` boya, `_kabartma` kabartma. Depodaki `.import`lar bilgisayar ayarıdır (ekran kartı biçimi: 2048 dokuda boya 2,8 MB, kabartma 5,6 MB bellek). Web ayarı kayıplı WebP + yarı boy kabartma + gölge ağı olmayan modeldir; yalnız `tools/build.sh`in geçici kopyasında uygulanır.
 - **Yeni doku ekleyen:** resmi koy → `godot --headless --import` → `python3 tools/doku_ayar.py` → yeniden `--import`. `--denetle` Actions'ta çalışır, ayarı bozuk doku derlemeyi kırar.
 - WebP ekran kartında açılmış durur: web belleği bilgisayarın yaklaşık iki katıdır (0.12'de 117 MB'a karşı 53 MB). Web de 256 MB'ı aşmaz. Basis Universal denendi: 2048 boya 14 MB iniyordu, seçilmedi.

@@ -5,6 +5,9 @@ extends RefCounted
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
 const Remains := preload("res://game/scripts/fx/remains.gd")
 const Act1 := preload("res://game/scripts/fx/deaths_act1.gd")
+
+
+const PackList := preload("res://game/scripts/core/pack_list.gd")
 const Settings := preload("res://game/scripts/core/settings.gd")
 const EYE := Color(0.24, 1.0, 0.6)
 const EMBER := Color(1.0, 0.45, 0.12)
@@ -17,18 +20,33 @@ var _boss := {} ## Bekçi'nin ölüm sahnesi.
 
 func start() -> void:
 	s.main.swarm_view.swarm.removed.connect(_died)
-	for id: String in s.main.swarm_view.swarm.defs:
-		var model: String = s.main.swarm_view.swarm.defs[id]["model"]
-		var cut := Remains.of(model)
-		for part: String in cut:
-			_slots["%s:%s" % [model, part]] = s.wreck.debris.extra.size()
-			s.wreck.debris.extra.append(cut[part]["ag"])
-	if s.wreck.alive:
-		s.wreck.reset(0)
+	_gather()
 
 func enter() -> void:
 	_cooling.clear()
 	_boss.clear()
+	_gather()
+
+## Kopan parçaların listesi: 1. perdenin canavarları hep, ileri perdelerinki yalnız kendi bölgesinde (paketi inmemiş olabilir).
+func _gather() -> void:
+	var swarm: RefCounted = s.main.swarm_view.swarm
+	var models := {}
+	for id: String in swarm.defs:
+		if not PackList.is_late(swarm.defs[id]["model"]) or swarm.kind.has(id):
+			models[swarm.defs[id]["model"]] = true
+	var slots := {}
+	var extra: Array[Mesh] = []
+	for model: String in models:
+		var cut := Remains.of(model)
+		for part: String in cut:
+			slots["%s:%s" % [model, part]] = extra.size()
+			extra.append(cut[part]["ag"])
+	if slots == _slots:
+		return
+	_slots = slots
+	s.wreck.debris.extra = extra
+	if s.wreck.alive:
+		s.wreck.restock()
 
 func tick(delta: float) -> void:
 	for n in range(_cooling.size() - 1, -1, -1):
@@ -92,9 +110,9 @@ func _died(at: Vector3, data: Dictionary, fell: bool) -> void:
 
 ## Parçayı gövdedeki yerinden koparır; havuz numarası döner.
 func shed(d: Dictionary, part: String, at: Vector3, power: float, up: float, sticks := false, offset := Vector3.ZERO, spun := 0.0) -> int:
-	if not s.wreck.alive:
-		return -1
 	var model: String = s.main.swarm_view.swarm.defs[d["id"]]["model"]
+	if not s.wreck.alive or not _slots.has("%s:%s" % [model, part]):
+		return -1
 	var middle: Vector3 = Remains.of(model)[part]["orta"]
 	var turn := Basis(Vector3.UP, d["face"] + spun)
 	var from: Vector3 = at + turn * ((middle + offset) * float(d["size"]))

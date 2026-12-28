@@ -1,0 +1,46 @@
+{
+ "id": "ENM_022",
+ "ad": "Kanarya",
+ "can": 26,
+ "hiz": 2.0,
+ "hasar": 13,
+ "tecrube": 3,
+ "model": "MDL_085",
+ "menzil": 7.0,
+ "atis_bekleme": 2.8,
+ "mermi_hizi": 8,
+ "davranis": "nisan",
+ "hamleler": [
+  {
+   "tur": "cagir_uyandir",
+   "yaricap": 14.0,
+   "uyari": 1.4,
+   "bekleme": 9.0,
+   "klip": "sing"
+  },
+  {
+   "tur": "koni",
+   "aci": 50,
+   "menzil": 5.0,
+   "uyari": 0.8,
+   "bekleme": 4.5,
+   "hasar": 0.8,
+   "etki": {
+    "sersem": [
+     1.0,
+     0.5
+    ]
+   },
+   "klip": "attack"
+  }
+ ],
+ "direnc": {
+  "buz": 0.5
+ },
+ "olum": {
+  "tur": "acil",
+  "parca": 3,
+  "iz": "kafes"
+ },
+ "adlar": 1
+}

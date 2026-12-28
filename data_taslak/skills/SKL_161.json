@@ -1,0 +1,27 @@
+{
+ "id": "SKL_161",
+ "ad": "Konserve",
+ "sinif": "CHR_003",
+ "agac": "kiler",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "mermi",
+ "mana": 9,
+ "bekleme": 1.5,
+ "hasar": 28,
+ "hasar_seviye": 11,
+ "menzil": 8,
+ "adet": 1,
+ "seker": 2,
+ "etki": {
+  "sersem": {
+   "guc": 1.0,
+   "sure": 0.3
+  }
+ },
+ "gerekli_seviye": 6,
+ "satir": 1,
+ "sutun": 0,
+ "hasar_turu": "fiziksel",
+ "hiz": 14
+}

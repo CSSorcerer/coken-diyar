@@ -1,0 +1,13 @@
+{
+ "id": "QST_014",
+ "ad": "Parşömen Ana",
+ "veren": "NPC_005",
+ "tur": "oldur",
+ "hedef": "BOS_002",
+ "sayi": 1,
+ "odul": {
+  "altin": 900,
+  "yetenek_puani": 2,
+  "esya": "nadir"
+ }
+}

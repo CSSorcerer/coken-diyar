@@ -3,9 +3,11 @@ extends RefCounted
 ## Oyuncu buraya çıkamaz; ön kenara yalnız alçak parça konur ki görüşü kapatmasın.
 
 const TALL := {"mezarlik": ["agac", "melek", "sutun", "sutun_kirik", "sutun_kirik"], "arena": ["melek", "melek", "sutun_kirik", "sutun", "agac"],
-	"zindan": ["sutun", "sutun_kirik", "sutun"], "kasaba": ["agac", "agac", "sutun"]}
+	"zindan": ["sutun", "sutun_kirik", "sutun"], "kasaba": ["agac", "agac", "sutun"],
+	"orman": ["mantar_dev_0", "mantar_dev_1", "agac", "sutun", "sutun_kirik"], "maden": ["buz_sutun", "sutun", "kristal_1", "buz_sutun", "sutun_kirik"]}
 const LOW := {"mezarlik": ["mezar_1", "mezar_2", "mezar_3", "mezar_4"], "arena": ["kemikler", "mezar_4", "sutun_kirik"], "zindan": ["lahit_kirik", "vazo_kirik", "moloz_2"],
-	"kasaba": ["cit", "moloz_1", "odun", "moloz_2"]}
+	"kasaba": ["cit", "moloz_1", "odun", "moloz_2"], "orman": ["mantar_0", "mantar_2", "egrelti", "kutuk", "moloz_2"], "maden": ["kristal_1", "sarkit", "moloz_1", "moloz_4"]}
+const GATE := {"orman": "kok_kemer"} ## Bölgeye giren eski kapı; öbürlerinde `kemer`.
 
 static func place(f: RefCounted) -> void:
 	var w: int = f.grid.width
@@ -30,7 +32,10 @@ static func _chunk(f: RefCounted, at: Vector2i, ring: int, front: bool) -> void:
 	f.put("zemin_%d" % f.rng.randi_range(0, 15), at, 0, 0, turn, f.rng.randf_range(0.85, 1.0), y, f.rng.randf_range(-7, 7))
 	if f.chance(0.38):
 		var kinds: Array = (LOW if front or f.chance(0.5) else TALL)[f.style]
-		f.put(f.pick(kinds), at, f.rng.randf_range(-0.3, 0.3), f.rng.randf_range(-0.3, 0.3), f.rng.randf_range(-30, 30), 0.0, y, f.rng.randf_range(-8, 8))
+		var kind: String = f.pick(kinds)
+		if kind.begins_with("mantar_dev") and at.y >= 0: # Dev şapka yalnız arkada: önde ve yanda oyuncunun üstünü örter.
+			kind = "agac"
+		f.put(kind, at, f.rng.randf_range(-0.3, 0.3), f.rng.randf_range(-0.3, 0.3), f.rng.randf_range(-30, 30), 0.0, y, f.rng.randf_range(-8, 8))
 
 ## Zindanın arka duvarı: kesintili, köşelere doğru yıkılmış.
 static func _back_wall(f: RefCounted) -> void:
@@ -50,7 +55,7 @@ static func _gate(f: RefCounted) -> void:
 		var back := -3 if f.style == "zindan" else -2
 		for side in range(-1, 3):
 			f.put("zemin_%d" % f.rng.randi_range(0, 15), Vector2i(x + side - 1, back), 0, 0, 0.0, 1.0, -0.12)
-		f.put("kemer", Vector2i(x, back), -1.0, 0, f.rng.randf_range(-5, 5), 1.0, -0.12)
+		f.put(GATE.get(f.style, "kemer"), Vector2i(x, back), -1.0, 0, f.rng.randf_range(-5, 5), 1.0, -0.12)
 
 ## Aşağıda ve uzakta kopuk adalar.
 static func _islands(f: RefCounted) -> void:

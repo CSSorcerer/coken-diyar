@@ -1,0 +1,17 @@
+{
+ "id": "MDL_078",
+ "ad": "Boyanmış Ödünç Ses",
+ "sahip": "ENM_015",
+ "betik": "tools/blender/MDL_078.py",
+ "dosya": "assets/models/MDL_078.glb",
+ "ucgen_butce": 2800,
+ "klipler": [
+  "idle",
+  "run",
+  "attack",
+  "hit",
+  "die",
+  "call"
+ ],
+ "kemik_en_cok": 32
+}

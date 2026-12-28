@@ -24,7 +24,6 @@ func draw(delta: float) -> void:
 				_beam(e, delta)
 			"guclen":
 				_wing(e)
-	_bits(delta)
 	for i: int in h.main.swarm_view.swarm.count(): # Gagalama Sırası: işaretlinin başında pençe döner.
 		if h.main.swarm_view.swarm.fx[i].has("isaret"):
 			h.fx.now(Fx.PECK, h.fx.facing(h.main.swarm_view.swarm.pos[i] + Vector3(0, 2.35 + 0.1 * sin(_time * 4.0 + i), 0), 0.75), Color(1.0, 0.34, 0.16), 0.0, 1.0, 0.4)
@@ -33,7 +32,7 @@ func draw(delta: float) -> void:
 func _mate(e: Dictionary, delta: float) -> void:
 	var at: Vector3 = e["pos"]
 	var chick: bool = e["birim"] == "civciv"
-	var size := (0.95 + 0.07 * float(e["sira"] % 4)) * (1.25 if chick else 1.0)
+	var size := (0.95 + 0.07 * float(e["sira"] % 4)) * (1.4 if chick else 1.0)
 	if e["hal"] == "yumurta": # İçeriden vuruldukça sallanır; çıkmaya yakın hızlanır.
 		var near: float = e["yas"] / h.book.engine.n(e["id"], "dogus_sn")
 		var knock: float = 0.16 * near * sin(_time * (9.0 + 14.0 * near)) * step(0.4, fmod(e["yas"], 1.3))
@@ -138,22 +137,22 @@ func _field(e: Dictionary, delta: float) -> void:
 			var high := at + Vector3(0, lerpf(0.2, 2.5, rise * rise) * (0.4 + 0.6 * set_) + 0.08 * sin(_time * 1.7), 0)
 			var size: float = lerpf(0.7, 3.9, rise) * set_
 			h.fx.now(Fx.SUN, h.fx.facing(high, size), h.DAWN, 0.0, 1.0, 0.6)
-			h.fx.now(Fx.GLOW, h.fx.facing(high, size * 2.4), h.GOLD, 0.45)
+			h.fx.now(Fx.GLOW, h.fx.facing(high, size * 1.9), h.DAWN, 0.35, 0.5)
 			h.fx.now(Fx.HALO, h.fx.flat(at, wide), h.DAWN, 0.0, near)
-			h.fx.now(Fx.GLOW, h.fx.flat(at, wide * 1.3), h.GOLD, 0.25, near)
+			h.fx.now(Fx.GLOW, h.fx.flat(at, wide * 1.2), h.DAWN, 0.35, 0.45 * near)
 			e["parla"] = float(e.get("parla", 0.0)) - delta
 			if e["parla"] <= 0.0: # Küçük güneş gerçekten aydınlatır.
 				e["parla"] = 0.25
-				h.stage.flash(high + Vector3(0, 0.6, 0), h.GOLD, 6.5 * rise * set_ + 0.1, 1.6, 13.0)
+				h.stage.flash(high + Vector3(0, 0.6, 0), h.GOLD, 2.6 * rise * set_ + 0.1, 1.6, 13.0)
 				h.out().fly(Sprites.PETAL, Sprites.FACE, high + Vector3(randf_range(-0.7, 0.7), -0.4, 0), Vector3(randf_range(-0.6, 0.6), -1.0, 0), 1.0, 0.3, 0.08, Color(h.GOLD, 1.0), 1.0, 1.0, 0.5, 3.0)
 		"SKL_123":
 			h.fx.now(Fx.HALO, h.fx.flat(at, wide), h.SKY, 0.0, 0.6 * near)
-			for k in 22:
+			for k in 30:
 				var a := _time * (0.5 + 0.05 * (k % 5)) + k * 2.4
 				var far := wide * 0.5 * (0.25 + 0.75 * fmod(k * 0.618, 1.0))
 				var spot := at + Vector3(cos(a) * far, 0.35 + 0.9 * fmod(k * 0.37, 1.0) + 0.15 * sin(_time * 1.3 + k), sin(a) * far)
 				var turn := Basis.from_euler(Vector3(-0.9 + 0.5 * sin(_time + k), a, 0.6 * sin(_time * 1.7 + k * 2.0)))
-				h.fx.now(Fx.QUILL, Transform3D(turn.scaled_local(Vector3(0.62, 0.34, 1.0)), spot), RIM, 0.0, near, fmod(k * 0.21, 1.0))
+				h.fx.now(Fx.QUILL, Transform3D(turn.scaled_local(Vector3(0.85, 0.46, 1.0)), spot), RIM, 0.0, near, fmod(k * 0.21, 1.0))
 			if randf() < delta * 7.0:
 				h.out().fly(Sprites.MIST + randi() % 2, Sprites.FACE, at + Vector3(randf_range(-1, 1), 0.2, randf_range(-1, 1)).normalized() * wide * 0.3 * randf(), Vector3(randf_range(-0.4, 0.4), 0.3, 0), 1.6, 1.2, 2.2, Color(0.75, 0.76, 0.82, 0.3), 0.0, 0.0, 0.6, 0.4)
 
@@ -176,7 +175,7 @@ func _beam(e: Dictionary, delta: float) -> void:
 		var far: Vector3 = hero + way * maxf(e["uzun"], 1.0) + Vector3(0, 0.7, 0)
 		var thick: float = h.book.engine.n(e["id"], "genislik") * 2.6
 		h.fx.now(Fx.BEAM, h.fx.between(hand, far, thick), h.DAWN)
-		h.fx.now(Fx.BEAM, h.fx.between(hand, far, thick * 0.45), h.GOLD, 0.0, 1.0, 0.8)
+		h.fx.now(Fx.BEAM, h.fx.between(hand, far, thick * 0.4), h.GOLD, 0.0, 0.55, 0.8)
 		h.fx.now(Fx.SUN, h.fx.facing(hand, 1.35 + 0.1 * sin(_time * 17.0)), h.DAWN)
 		h.fx.now(Fx.FLASH, h.fx.facing(far, 2.4), h.GOLD, 0.2, 1.0, fmod(_time * 3.0, 1.0))
 		h.fx.now(Fx.YOLK, h.fx.flat(far, 1.6), h.DAWN, 0.25, 0.8, 0.4)
@@ -187,11 +186,11 @@ func _beam(e: Dictionary, delta: float) -> void:
 	var fade: float = clampf(e["left"] / 0.6, 0.0, 1.0) * clampf((h.book.engine.n(e["id"], "sure") - e["left"]) / 0.4, 0.0, 1.0)
 	var face: Basis = h.fx._face
 	var lean := atan2(-(way.dot(face.x)), way.dot(face.y)) # Ekrandaki uçuş yönü.
-	for k in 46:
-		var go := fmod(_time * (0.62 + 0.13 * fmod(k * 0.618, 1.0)) + k * 0.617, 1.0)
-		var row := (fmod(k * 0.381, 1.0) - 0.5) * 2.0
+	for k in 52:
+		var row := fmod(k * 0.7549, 1.0) * 2.0 - 1.0
+		var go := fmod(_time * 0.7 + k * 0.5698 - absf(row) * 0.22 + 1.0, 1.0)
 		var spot := hero + way * lerpf(-7.0, 13.5, go) + side * row * width * (0.8 + 0.25 * go) + Vector3(0, 1.1 + 0.9 * fmod(k * 0.27, 1.0) + 0.2 * sin(_time * 2.0 + k), 0)
-		var size := 0.9 + 0.7 * fmod(k * 0.73, 1.0)
+		var size := 1.1 + 0.8 * fmod(k * 0.33, 1.0)
 		var turn := Transform3D((face * Basis(Vector3.BACK, lean)).scaled_local(Vector3(size, size, 1)), spot)
 		h.fx.now(Fx.BIRD, turn, h.SKY, fmod(_time * 2.1 + k * 0.29, 1.0), fade * sin(go * PI))
 	for k in 6:
@@ -214,48 +213,3 @@ func _wing(e: Dictionary) -> void:
 		var where := Transform3D(turn.scaled_local(Vector3(side * 1.9, 2.0, 1.0)), at + face.x * side * (0.78 + beat) + face.y * 0.15 + face.z * 0.4)
 		h.fx.now(Fx.WING, where, h.DOWNY, 0.0, 0.35 + 0.65 * left)
 	h.fx.now(Fx.HALO, h.fx.flat(at, 2.4), h.DOWNY, 0.0, 0.6 * left)
-
-## Savrulan kabuk düşer ve kalır, telek süzülür ya da saplanır, yumurtalar sırayla çatlar.
-func _bits(delta: float) -> void:
-	for n in range(h.bits.size() - 1, -1, -1):
-		var b: Dictionary = h.bits[n]
-		b["left"] -= delta
-		b["yas"] += delta
-		if b["left"] <= 0.0:
-			h.bits.remove_at(n)
-			if b["tur"] == "yumurta":
-				h.shells(b["at"], 2, 2.4, 0.7)
-				h.fx.sprite(Fx.FLASH, b["at"] + Vector3(0, 0.3, 0), 1.6, 0.25, h.DOWNY)
-				h.fx.ground(Fx.YOLK, b["at"], 1.1, 1.8, h.DAWN)
-				if n % 3 == 0:
-					h.feathers(b["at"] + Vector3(0, 0.3, 0), 2, 2.0, Vector3.ZERO, 0.2)
-			continue
-		match b["tur"]:
-			"kabuk":
-				if b["at"].y > 0.06 or b["vel"].y > 0.0:
-					b["vel"].y -= 12.0 * delta
-					b["at"] += b["vel"] * delta
-					if b["at"].y <= 0.06 and h.main.room.is_walkable(b["at"]):
-						b["at"].y = 0.06
-						b["vel"] = b["vel"] * 0.35 * Vector3(1, -1, 1)
-						b["spin"] *= 0.4
-						if b["vel"].y < 0.7:
-							b["vel"] = Vector3.ZERO
-							b["spin"] = 0.0
-					elif b["at"].y < -8.0:
-						b["left"] = 0.0
-				b["aci"] = float(b.get("aci", 0.0)) + b["spin"] * delta
-				h.brood.put("kabuk", Transform3D(Basis(b["axis"], b["aci"]).scaled(Vector3.ONE * b["size"] * clampf(b["left"] * 2.0, 0.01, 1.0)), b["at"]))
-			"telek":
-				b["at"] += b["vel"] * delta
-				b["at"].y = maxf(b["at"].y, 0.04)
-				var tilt := Basis(Vector3.RIGHT, -1.15) if b.has("dik") else Basis(Vector3.BACK, 0.5 * sin(b["yas"] * 4.0) * step(0.1, b["at"].y))
-				h.brood.put("tuy", Transform3D((Basis(Vector3.UP, b["yaw"]) * tilt).scaled(Vector3.ONE * clampf(b["left"] * 2.0, 0.01, 1.0)), b["at"]))
-			"yumurta":
-				var up: float = clampf(b["yas"] / 0.15, 0.1, 1.0)
-				h.brood.put("yumurta", Transform3D((Basis(Vector3.UP, b["yaw"]) * Basis(Vector3.BACK, 0.2 * sin(b["yas"] * 45.0))).scaled(Vector3.ONE * up * 1.2), b["at"]))
-			"atilan":
-				var t: float = clampf(b["yas"] / 0.18, 0.0, 1.0)
-				var spot: Vector3 = (b["from"] as Vector3).lerp(b["at"], t) + Vector3(0, sin(t * PI) * 1.2, 0)
-				h.brood.put("yumurta", Transform3D(Basis(Vector3.RIGHT, _time * 14.0), spot))
-				h.fx.now(Fx.GLOW, h.fx.facing(spot, 0.9), h.DAWN, 0.3)

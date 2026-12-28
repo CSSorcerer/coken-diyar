@@ -189,7 +189,7 @@ def rope(pts): return tube([(V(*p), .011) for p in pts], ROPE, 4)
 P["koli"] = bind(join([put(block((w, d, h), PARCEL, .008, 1, .016), (cx, cy, cz), (0, .12, 0)), rope([(cx - w * .53, cy, cz - h * .55), (cx + w * .5, cy, cz - h * .52), (cx + w * .56, cy, cz + h * .5), (cx - w * .46, cy, cz + h * .55), (cx - w * .53, cy, cz - h * .55)]), rope([(cx + .0, cy - d * .53, cz + h * .54), (cx + .02, cy + d * .53, cz + h * .54), (cx, cy + d * .53, cz - h * .54), (cx - .01, cy - d * .53, cz - h * .54), (cx, cy - d * .53, cz + h * .54)]),
     put(lathe([(.032, 0), (.028, .012)], SKIN, 8, .003), (cx + w * .56, cy, cz), (0, math.pi / 2, 0))], "koli_"), "koli")
 L["koli"] = bind(join([put(solid((.006, d * .62, .012), SEAM, 0), (cx + w * .56, cy + .02, cz + h * .22)), put(solid((w * .6, .006, .01), SEAM, 0), (cx, cy - d * .515, cz + .03))], "koli_i"), "koli")
-bake(list(P.values()), "tavuk", 512 if FAST else 1024, 6 if FAST else 14)
+bake(list(P.values()), "tavuk", 512 if FAST else 1024, 6 if FAST else 32)
 body = join(list(P.values()) + list(L.values()), "tavuk")
 
 # ---------- Klipler. Uzuv -x öne kalkar; kanat y ekseninde yana açılır (sol -y, sağ +y yukarı).

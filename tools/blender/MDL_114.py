@@ -80,7 +80,7 @@ P["tuy"] = join([feather((0, .3, 0), (0, -1, 0), .6, .15, QUILL, (0, 0, 1), .12,
 P["kazik"] = join([blob(.24, SOIL, 9, .3, .05)] + [put(orb(R(.03, .055), SOIL, 1, .01), (math.cos(a) * .19, math.sin(a) * .19, .035)) for a in [math.tau * k / 6 + .3 for k in range(6)]], "kazik")
 SMALL = {"civciv": 3.4, "yumurta": 2.2, "kabuk": 2.2, "tuy": 1.3}
 for n, k in SMALL.items(): P[n].data.transform(Matrix.Scale(k, 4)) # Küçükler atlasta büyük yer alsın.
-bake(list(P.values()), "kulucka", 512 if FAST else 1024, 6 if FAST else 14)
+bake(list(P.values()), "kulucka", 512 if FAST else 1024, 6 if FAST else 32)
 for n, k in SMALL.items(): P[n].data.transform(Matrix.Scale(1 / k, 4))
 for n in ("horoz",): P[n] = join([P[n], L[n]], n)
 

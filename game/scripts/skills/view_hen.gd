@@ -6,6 +6,8 @@ const Fx := preload("res://game/scripts/skills/view_fx.gd")
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
 const Brood := preload("res://game/scripts/skills/view_brood.gd")
 const Alive := preload("res://game/scripts/skills/view_hen_live.gd")
+const Hits := preload("res://game/scripts/skills/view_hen_hits.gd")
+const Bits := preload("res://game/scripts/skills/view_hen_bits.gd")
 const DAWN := Color(1.0, 0.50, 0.16) ## Şafak: kordan altına.
 const GOLD := Color(1.0, 0.78, 0.36)
 const DOWNY := Color(0.96, 0.82, 0.52) ## Kuluçka: hav ve kabuk.
@@ -19,6 +21,8 @@ var fx: Node3D
 var brood := Brood.new()
 var stage: Node3D ## Olay sahnesi (fx/stage.gd); bizden sonra kurulur.
 var live := Alive.new()
+var hits := Hits.new()
+var loose := Bits.new()
 var bits: Array[Dictionary] = [] ## Savrulan kabuklar, yere saplanan telekler, sıralı yumurtalar.
 
 func setup(view: Node3D) -> void:
@@ -27,7 +31,8 @@ func setup(view: Node3D) -> void:
 	book = v.book
 	fx = v.fx
 	v.add_child(brood)
-	live.h = self
+	for part: RefCounted in [live, hits, loose]:
+		part.h = self
 	main.room.rebuilt.connect(func(_seed: int) -> void: bits.clear())
 
 func rig() -> Node3D:
@@ -44,13 +49,14 @@ func out() -> Node3D:
 func draw(delta: float) -> void:
 	brood.begin()
 	live.draw(delta)
+	loose.draw(delta)
 	brood.flush()
 
 # --- Ortak parçalar ---
 
 ## Tüy savrulur: her Tavuk yeteneğinin ortak izi. `way`: ağırlıklı yön.
 func feathers(at: Vector3, count: int, power: float, way := Vector3.ZERO, size := 0.3) -> void:
-	out().burst(Sprites.FEATHER, Sprites.TUMBLE, at, count, power, 4.5, size, Color(0.95, 0.92, 0.85), 0.0, 1.5, way, 2.4)
+	out().burst(Sprites.FEATHER, Sprites.TUMBLE, at, count, power, 4.5, size, Color(2.6, 2.4, 2.1), 0.0, 1.5, way, 2.4)
 
 func shells(at: Vector3, count: int, power: float, size := 0.8) -> void:
 	for k in count:
@@ -74,6 +80,7 @@ func acted(what: String, at: Vector3, data: Dictionary) -> void:
 	var id: String = data.get("id", "")
 	if id == "" or not book.skills.has(id):
 		return
+	out() # Olay sahnesi bizden sonra kurulur; ilk olayda bulunur.
 	match what:
 		"kullan":
 			_begin(id, at, data)
@@ -89,14 +96,14 @@ func acted(what: String, at: Vector3, data: Dictionary) -> void:
 			else:
 				tongues(at, 3, 1.4)
 		"dogar":
-			_hatch(at, data["birim"])
+			hits.hatch(at, data["birim"])
 		"kur": # Gömülü yumurta: toprağı eşer, bırakır, örter.
 			v._dust(at, 5, 0.7)
 			out().burst(Sprites.CLOD, Sprites.TUMBLE, at + Vector3(0, 0.1, 0), 6, 2.4, 5.0, 0.17, Color.WHITE, 0.0, 9.0)
 		"patla", "kapan":
-			_burst(id, at, data["yari"])
+			hits.burst(id, at, data["yari"])
 		"carpma":
-			_impact(id, at)
+			hits.impact(id, at)
 		"gagalar":
 			fx.sprite(Fx.GLOW, at + Vector3(0, 0.35, 0), 0.8 if data["birim"] == "civciv" else 2.0, 0.14, GOLD)
 			out().burst(Sprites.FEATHER if data["birim"] == "civciv" else Sprites.SPARK, Sprites.TUMBLE if data["birim"] == "civciv" else Sprites.STREAK, at + Vector3(0, 0.3, 0), 1 if data["birim"] == "civciv" else 6, 2.0, 1.6, 0.13 if data["birim"] == "civciv" else 0.3, DOWNY, 0.0 if data["birim"] == "civciv" else 1.0, 2.0)
@@ -106,7 +113,7 @@ func acted(what: String, at: Vector3, data: Dictionary) -> void:
 		"yandas_olur":
 			feathers(at + Vector3(0, 0.3, 0), 5 if data["birim"] == "civciv" else 16, 2.2, Vector3.ZERO, 0.2)
 		"yandas_gider":
-			_leave(at, data["birim"])
+			hits.leave(at, data["birim"])
 		"yumurta":
 			fx.ground(Fx.RING, at, 1.3, 0.5, DOWNY)
 			v._dust(at, 2, 0.4)
@@ -122,7 +129,7 @@ func acted(what: String, at: Vector3, data: Dictionary) -> void:
 			if randf() < 0.5:
 				out().fly(Sprites.TONGUE, Sprites.FACE, at + Vector3(0, 0.3, 0), Vector3(0, 1.0, 0), 0.5, 0.6, 0.15, Color(DAWN, 1.0), 1.0)
 		"son":
-			_end(id, at, data)
+			hits.end(id, at, data)
 
 ## Yükleme: her ağacın kendi hareketi, her yeteneğin kendi klibi.
 func _begin(id: String, at: Vector3, data: Dictionary) -> void:
@@ -135,10 +142,10 @@ func _begin(id: String, at: Vector3, data: Dictionary) -> void:
 			out().fly(Sprites.SWIRL, Sprites.FACE, staff, Vector3.ZERO, 0.26, 1.2, 0.3, Color(GOLD, 1.0), 1.0, 0.0, 0.0, 12.0)
 			fx.sprite(Fx.SUN, staff, 1.1, 0.24, DAWN)
 		"SKL_103", "SKL_117", "SKL_116":
-			stage.lamp_boost = 3.4
-			fx.ground(Fx.GLOW, at, 5.0, 0.8, GOLD, 0.6)
+			stage.lamp_boost = 1.3
+			fx.ground(Fx.GLOW, at, 5.0, 0.8, GOLD, 0.22)
 		"SKL_107":
-			stage.lamp_boost = 2.4
+			stage.lamp_boost = 1.0
 		"SKL_111", "SKL_113":
 			feathers(at + Vector3(0, 0.9, 0), 2, 1.6)
 		"SKL_114":
@@ -170,16 +177,16 @@ func _nova(id: String, at: Vector3, data: Dictionary) -> void:
 		"SKL_103": # Ötüş: gök bir an açılır, ses halka halka gider.
 			fx.sprite(Fx.DAWN, at + Vector3(0, 3.0, -1.2), 11.0, 1.5, GOLD)
 			for k in 3:
-				stage.later(0.12 * k, func() -> void: fx.ground(Fx.TOLL, at, wide * (0.8 + 0.2 * k), 0.8, GOLD))
+				stage.later(0.12 * k, func() -> void: fx.ground(Fx.TOLL, at, wide * (0.8 + 0.2 * k), 0.8, GOLD, 0.5))
 			feathers(at + Vector3(0, 1.6, 0), 6, 2.4)
 			stage.gust(at, wide, 1.1, 0.9)
 			main.camera.shake(0.18)
 		"SKL_104": # Tan Halkası: ufuk çizgisi çevreye yayılır.
 			fx.ground(Fx.RING, at, wide * 1.15, 0.7, DAWN)
 			fx.ground(Fx.RING, at, wide * 0.8, 0.5, GOLD)
-			fx.sprite(Fx.FLASH, at + Vector3(0, 0.9, 0), wide * 0.8, 0.35, GOLD)
+			fx.sprite(Fx.FLASH, at + Vector3(0, 0.9, 0), wide * 0.7, 0.3, DAWN, 0.6)
 			tongues(at, 18, data["yari"] * 3.4, 0.6)
-			stage.flash(at + Vector3(0, 1.4, 0), DAWN, 5.0, 0.6, wide)
+			stage.flash(at + Vector3(0, 1.4, 0), DAWN, 2.8, 0.6, wide)
 			out().mark(Sprites.MIST, at, wide * 0.9, 7.0, Color(0.05, 0.03, 0.02, 0.5), randf() * TAU)
 			main.camera.shake(0.22)
 		"SKL_117": # Her Şey Çıkar: çevrede yumurtalar belirir, içten dışa çatlar.
@@ -188,7 +195,7 @@ func _nova(id: String, at: Vector3, data: Dictionary) -> void:
 				var far: float = 1.4 + (k % 3) * data["yari"] * 0.3
 				bits.append({"tur": "yumurta", "at": at + Vector3.RIGHT.rotated(Vector3.UP, k * 2.4) * far, "left": 0.25 + far * 0.09, "yas": 0.0, "yaw": k * 1.3})
 			fx.ground(Fx.RING, at, wide * 1.1, 0.8, DOWNY)
-			stage.flash(at + Vector3(0, 2.0, 0), GOLD, 7.0, 0.9, wide)
+			stage.flash(at + Vector3(0, 2.0, 0), GOLD, 3.4, 0.9, wide)
 			main.camera.shake(0.35)
 		"SKL_126": # Kabarma: iki kanat açılır, hava dibinden kalkar.
 			fx.ground(Fx.RING, at, wide * 1.25, 0.45, SKY)
@@ -221,70 +228,6 @@ func _start(id: String, at: Vector3, radius: float) -> void:
 			stage.flash(at + Vector3(0, 0.8, 0), DAWN, 3.6, 0.5, 5.0))
 	elif id == "SKL_107":
 		fx.ground(Fx.RING, at, radius * 2.3, 0.7, GOLD)
-		fx.sprite(Fx.FLASH, at + Vector3(0, 2.4, 0), radius * 1.6, 0.5, GOLD)
+		fx.sprite(Fx.FLASH, at + Vector3(0, 2.4, 0), radius * 1.4, 0.4, DAWN, 0.6)
 		tongues(at, 22, radius * 2.6, 0.8)
 		main.camera.shake(0.4)
-
-func _hatch(at: Vector3, unit: String) -> void:
-	if unit == "civciv":
-		shells(at, 2, 1.6, 0.55)
-		fx.sprite(Fx.GLOW, at + Vector3(0, 0.3, 0), 1.5, 0.35, DOWNY)
-		out().burst(Sprites.FEATHER, Sprites.TUMBLE, at + Vector3(0, 0.25, 0), 2, 1.4, 2.0, 0.13, DOWNY, 0.0, 1.5)
-		return
-	# Old Redcomb: ışık sütunundan iner; ilk ötüşünde yer titrer.
-	out().fly(Sprites.BEAM, Sprites.STAND, at, Vector3.ZERO, 1.2, 2.6, 7.0, Color(DAWN, 0.9), 1.0)
-	fx.sprite(Fx.DAWN, at + Vector3(0, 2.2, -0.8), 8.0, 1.6, DAWN)
-	fx.ground(Fx.PECK, at, 3.4, 2.4, DAWN)
-	fx.ground(Fx.RING, at, 5.0, 0.6, GOLD)
-	tongues(at, 14, 5.0, 0.7)
-	feathers(at + Vector3(0, 1.6, 0), 12, 3.6, Vector3.ZERO, 0.42)
-	v._dust(at, 8, 1.6)
-	stage.flash(at + Vector3(0, 2.0, 0), DAWN, 6.0, 0.9, 8.0)
-	main.camera.shake(0.35)
-
-func _leave(at: Vector3, unit: String) -> void:
-	var high := 0.3 if unit == "civciv" else 1.4
-	for k in 3 if unit == "civciv" else 12:
-		out().fly(Sprites.SPARK, Sprites.FACE, at + Vector3(randf_range(-0.4, 0.4), high * randf_range(0.4, 1.6), randf_range(-0.4, 0.4)), Vector3(0, randf_range(0.8, 2.0), 0), 1.4, 0.24, 0.06, Color(GOLD, 1.0), 1.0, -0.2, 0.4, 3.0)
-	feathers(at + Vector3(0, high, 0), 1 if unit == "civciv" else 9, 1.4, Vector3.ZERO, 0.16 if unit == "civciv" else 0.4)
-
-func _burst(id: String, at: Vector3, radius: float) -> void:
-	shells(at, 4 if id == "SKL_111" else 6, 3.4)
-	fx.ground(Fx.RING, at, radius * 2.3, 0.4, GOLD)
-	fx.sprite(Fx.FLASH, at + Vector3(0, 0.6, 0), radius * 1.5, 0.3, DOWNY)
-	fx.ground(Fx.YOLK, at, radius * 1.3, 3.2, DAWN) # Sarısı bir süre yerde kalır.
-	feathers(at + Vector3(0, 0.4, 0), 5, 2.8)
-	if id == "SKL_113":
-		out().burst(Sprites.CLOD, Sprites.TUMBLE, at, 12, 5.0, 6.0, 0.24, Color.WHITE, 0.0, 11.0)
-		out().mark(Sprites.CRACK, at, radius * 1.4, 9.0, Color(0, 0, 0, 0.75), randf() * TAU)
-		stage.flash(at + Vector3(0, 0.6, 0), GOLD, 4.0, 0.35, 6.0)
-	v._dust(at, 4, radius * 0.5)
-	main.camera.shake(0.2 if id == "SKL_113" else 0.13)
-
-func _impact(id: String, at: Vector3) -> void:
-	fx.sprite(Fx.GLOW, at, 1.4, 0.2, tone(id))
-	if id == "SKL_100":
-		fx.sprite(Fx.FLASH, at, 1.7, 0.26, DAWN)
-		out().burst(Sprites.PETAL, Sprites.FACE, at, 5, 2.4, 0.8, 0.22, Color(GOLD, 1.0), 1.0, 1.0)
-		scorch(Vector3(at.x, 0, at.z), 0.8)
-	elif id == "SKL_120": # Tüy saplanır kalır.
-		feathers(at, 2, 1.8, Vector3.ZERO, 0.22)
-		bits.append({"tur": "telek", "at": Vector3(at.x + randf_range(-0.4, 0.4), 0.05, at.z + randf_range(-0.4, 0.4)), "vel": Vector3.ZERO, "left": 3.5, "yaw": randf() * TAU, "yas": 0.0, "dik": true})
-
-func _end(id: String, at: Vector3, data: Dictionary) -> void:
-	match id:
-		"SKL_100":
-			if data["neden"] == "bit":
-				fx.sprite(Fx.GLOW, at, 1.0, 0.3, DAWN)
-				out().burst(Sprites.SPARK, Sprites.FACE, at, 3, 1.2, 0.8, 0.16, Color(GOLD, 1.0), 1.0, 2.0)
-		"SKL_101", "SKL_107":
-			scorch(at, book.reach(id) * 1.3)
-			if v.ruin and v.ruin.alive:
-				v.ruin.puffs.smoke(at + Vector3(0, 0.3, 0), 0.6)
-			if id == "SKL_107":
-				tongues(at + Vector3(0, 2.0, 0), 10, 1.4, 0.9)
-		"SKL_121":
-			feathers(at + Vector3(0, 0.5, 0), 5, 2.0)
-			v._dust(at, 5, 1.0)
-		"SKL_114":
-			feathers(at if at != Vector3.ZERO else main.player.position + Vector3(0, 1.0, 0), 6, 1.6)

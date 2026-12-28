@@ -63,7 +63,7 @@ def key(t, *points):
 def wave(t, turns=1, shift=0.0): return math.sin(math.tau * (t * turns + shift))
 
 def clip(arm, name, seconds, pose):
-    """pose(t 0..1) -> {kemik: (rx, ry, rz)} ve {kemik + '.p': (x, y, z)}, {kemik + '.s': ölçek}."""
+    """pose(t 0..1) -> {kemik: (rx, ry, rz)} ve {kemik + '.p': (x, y, z)}, {kemik + '.s': ölçek ya da (x, y, z) ezilme}."""
     if not arm.animation_data: arm.animation_data_create()
     act = bpy.data.actions.new(name); arm.animation_data.action = act
     n = max(2, round(seconds * FPS))
@@ -79,7 +79,7 @@ def clip(arm, name, seconds, pose):
             last[pb.name] = q
             pb.rotation_quaternion = q
             pb.location = rest.inverted() @ Vector(p.get(pb.name + ".p", (0, 0, 0)))
-            s = p.get(pb.name + ".s", 1.0); pb.scale = (s, s, s)
+            s = p.get(pb.name + ".s", 1.0); pb.scale = (s[0], s[2], s[1]) if hasattr(s, "__len__") else (s, s, s) # Kemik yukarı bakar: yerel Y = dünya Z
             for ch in ("rotation_quaternion", "location", "scale"): pb.keyframe_insert(ch, frame=f)
     track = arm.animation_data.nla_tracks.new(); track.name = name
     strip = track.strips.new(name, 0, act); strip.name = name

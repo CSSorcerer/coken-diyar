@@ -1,7 +1,7 @@
 # DURUM
 Aşama: TAM SÜRÜM, Aşama 1 (Diablo 2 tarzı ARPG; 2026-12-27'de GDD çevrildi)
-Sıradaki kart: T-F09..T-F11 birleştirmesi (dallar hazır), sonra T-F12
-Son yapılan: T-F06 olaylar, T-F07 arayüz, T-F08 sesler (0.14.0).
+Sıradaki kart: T-F12 K1..K3 ve S işleri (TAM.md)
+Son yapılan: T-F09..T-F11 (0.15.0); perde 2 canavar modelleri, MAP_012 ve MAP_016 kapalı deneme bölgesi.
 Yarım kalan: yok
 Açık hatalar: yok
 Kararlar: Godot 4.7.2 + Blender. Hedef Windows (en zayıfında da akıcı), kontrol fare + klavye (kullanıcı, 2026-12-27). Kullanıcı telefondan web linkiyle dener; dokunmatik deneme için kalır.

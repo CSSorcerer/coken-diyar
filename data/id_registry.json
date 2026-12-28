@@ -2284,11 +2284,11 @@
  },
  "TRP_016": {
   "ad": "Buhar Izgarası",
-  "status": "planned"
+  "status": "active"
  },
  "TRP_017": {
   "ad": "Sarkaç",
-  "status": "planned"
+  "status": "active"
  },
  "MAP_011": {
   "ad": "Yosunkapı Konağı",
@@ -2936,15 +2936,15 @@
  },
  "MDL_091": {
   "ad": "Boyanmış pirinç ve kül takımı",
-  "status": "planned"
+  "status": "active"
  },
  "MDL_092": {
   "ad": "Kırık parçalar: şehir, ocak ve kule",
-  "status": "planned"
+  "status": "active"
  },
  "MDL_093": {
   "ad": "Dördüncü perde tuzakları",
-  "status": "planned"
+  "status": "active"
  },
  "MDL_094": {
   "ad": "Boyanmış Boğulmuş Memur",

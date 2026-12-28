@@ -1357,3 +1357,5 @@ UI_HERO_LOST,"Bağlantı koptu, yolda bekliyor… %%%d","Connection lost, waitin
 UI_TREE_SOGUK,Soğuk,Cold
 UI_TREE_KAPAK,Kapak,Door
 UI_TREE_KILER,Kiler,Larder
+TRP_016_NAME,Buhar Izgarası,Steam Grate
+TRP_017_NAME,Sarkaç,Pendulum

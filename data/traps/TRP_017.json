@@ -9,5 +9,13 @@
  "davranis": "salinim",
  "periyot": 2.8,
  "hasar": 24,
- "savurma": 7
+ "savurma": 7,
+ "gorunus": "sarkac",
+ "ses": {
+  "an": "sarkac_carpar",
+  "gecer": "sarkac_gecer"
+ },
+ "oynama": {
+  "tur": "sallan"
+ }
 }

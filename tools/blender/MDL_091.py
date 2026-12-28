@@ -15,8 +15,8 @@ LAY = [("tas", [(0, 0, .55, .42), (.55, 0, 1, .55), (0, .42, .55, 1), (.55, .55,
     ("tas", [(0, 0, .46, .5), (.46, 0, 1, .32), (0, .5, .46, 1), (.46, .32, 1, 1)]), ("izgara", 1), ("yarik", 0), ("plaka", 3)]
 def frame_(q): at = lambda u, v: (q[0].lerp(q[1], u)).lerp(q[3].lerp(q[2], u), v); return at, lambda *uv: [tuple(at(*p)) for p in uv]
 def quad_of(vx, vz): return [corner(0, 1, vx, vz), corner(1, 1, vx, vz), corner(1, 0, vx, vz), corner(0, 0, vx, vz)]
-def floor_tile(n, vx, vz):
-    q = quad_of(vx, vz); at, P = frame_(q); kind, a = LAY[n]; c = at(.5, .5); hot = None
+def floor_tile(n, vx, vz, ad="zemin", lay_=None):
+    q = quad_of(vx, vz); at, P = frame_(q); kind, a = lay_ or LAY[n]; c = at(.5, .5); hot = None
     objs = [put(apron(slab([tuple(p) for p in q], R(.5, .8), DIP, .004, .22), (*q[0].lerp(q[2], .5), 0)), (0, 0, -.17), (0, 0, 0), (1.05, 1.05, 1))]
     def lay(o, sink=0.0, tilt=.014):
         t = (R(-tilt, tilt), R(-tilt, tilt)); z = R(-.024, .006) - sink
@@ -28,13 +28,14 @@ def floor_tile(n, vx, vz):
         o = flag(P((0, 0), (1, 0), (1, 1), (0, 1)), HOT if a else BRICK, chip=.2, gap=.012); lay(o, .01)
         if a: hot = ((c.x, c.y, .2), .10)
     elif kind == "izgara": # Altı kor: ocağın soluğu buradan çıkar; mektubun biri düşerken takılmış
-        k = .13; inner = [at(k, k), at(1 - k, k), at(1 - k, 1 - k), at(k, 1 - k)]; objs.append(put(patch(inner, EMBER, .05, 4), (0, 0, -.16)))
+        k = .13; inner = [at(k, k), at(1 - k, k), at(1 - k, 1 - k), at(k, 1 - k)]; objs.append(put(patch(inner, VOID if lay_ else EMBER, .05, 4), (0, 0, -.16)))
+        if lay_: objs += gear(.56, 12, .05, BRASS, .7, 4, .24, .16, (c.x - .16, c.y + .1, -.15)) + gear(.3, 8, .05, COPPER, .6, 0, .3, .2, (c.x + .5, c.y - .42, -.15)) # Kulede ızgaranın altında kor değil, saatin çarkları vardır
         for r in ([(0, 0), (1, 0), (1 - k, k), (k, k)], [(1, 0), (1, 1), (1 - k, 1 - k), (1 - k, k)], [(1, 1), (0, 1), (k, 1 - k), (1 - k, 1 - k)], [(0, 1), (0, 0), (k, k), (k, 1 - k)]): lay(flag(P(*r), IRON if a else FLOOR, .16, .008, .8, .1, .02), 0, .004)
         d = (q[1] - q[0]).angle_signed(V((1, 0))) if (q[1] - q[0]).length else 0
         for j in range(7): p, r = at(k + (1 - 2 * k) * (j + .5) / 7, k - .01), at(k + (1 - 2 * k) * (j + .5) / 7, 1.01 - k); objs.append(beam((*p, -.035), (*r, -.035), .055, .05, "IRON", 0, 0, 0))
         for v in (.36, .66): p, r = at(k - .01, v), at(1.01 - k, v); objs.append(beam((*p, -.055), (*r, -.055), .06, .04, "RUST", 0, 0, 0))
         if a: p = at(.4, .55); objs += letter((p.x, p.y, .012), (.5, .25, .4), 1.1, BURN)
-        hot = ((c.x, c.y, -.02), .55)
+        hot = None if lay_ else ((c.x, c.y, -.02), .55)
     elif kind == "plaka":
         if a == 2: # İki pirinç levha, arasında dakika çizgisi
             lay(flag(P((0, 0), (.46, 0), (.46, 1), (0, 1)), IRON, .1, .008, .9, .1, .015), 0, .005); lay(flag(P((.54, 0), (1, 0), (1, 1), (.54, 1)), IRON, .1, .008, .9, .1, .015), 0, .005); lay(flag(P((.46, 0), (.54, 0), (.54, 1), (.46, 1)), BRASS, .1, .006, .9, 0, .01), .005, 0)
@@ -51,19 +52,24 @@ def floor_tile(n, vx, vz):
         objs += gear(.74, 14, .06, BRASS, .74, 5, .22, .12, (c.x, c.y, -.032), (0, 0, .2)) + sheet_((c.x + .5, c.y + .42, .025), (.05, .1, .7), 1.0, BURN)
     elif kind == "yarik": # Basınçtan çatlamış döşeme: altındaki hat kızgın
         for r in ([(0, 0), (.42, 0), (.3, .45), (.46, 1), (0, 1)], [(.5, 0), (1, 0), (1, .55), (.44, .48)], [(.44, .52), (1, .59), (1, 1), (.56, 1)]): lay(flag(P(*r), FLOOR, gap=.012))
-        objs.append(put(patch([at(.25, .02), at(.62, .02), at(.62, .98), at(.25, .98)], EMBER, 0, 2), (0, 0, -.07))); hot = ((*at(.43, .5), .05), .22)
+        objs.append(put(patch([at(.25, .02), at(.62, .02), at(.62, .98), at(.25, .98)], VOID if lay_ else EMBER, 0, 2), (0, 0, -.07))); hot = None if lay_ else ((*at(.43, .5), .05), .22)
+    elif kind == "dakika": # Taşa gömülü dakika yolu: her karo beş dakika, altıncı çentik hep silik
+        for r in rows((.42,), (.42,)): lay(flag(P((r[0], r[1]), (r[2], r[1]), (r[2], r[3]), (r[0], r[3])), FLOOR, chip=.3, gap=.012))
+        objs += [put(lathe([(.72, -.05), (.72, .006), (.70, .012), (.63, .012), (.61, .006), (.61, -.05)], BRASS, 24, 0), (*c, 0)), carve(put(lathe([(.5, -.05), (.5, .004), (.05, .008)], ENAMEL, 20, 0), (*c, 0)), KADRAN, (*c, 0), (1.0, 0, 0), (0, 1.0, 0), (0, 0, 1))]
     if n in (4, 11, 7): p = at(R(.25, .75), R(.25, .75)); objs.append(ashfall(p.x, p.y, .45, .32, .03, -.012))
     if n == 6: p = at(.4, .6); objs += letter((p.x, p.y, .006), (.02, .02, 2.0), 1.0) # Kaçan tek zarf
     if n == 12: p = at(.6, .4); objs += [pebble((p.x + R(-.4, .4), p.y + R(-.3, .3), .0), R(.02, .045), COAL) for _ in range(5)]
-    add(f"zemin_{n}", *objs, sicak=hot)
+    add(f"{ad}_{n}", *objs, sicak=hot)
 for vz in range(4):
     for vx in range(4): floor_tile(vz * 4 + vx, vx, vz)
+# Kulenin kendi karoları: korlu karoların yerine geçer (gorunum.json `zemin`): ocak kızıl, kule pirinçtir
+for n, k in ((2, ("izgara", 0)), (10, ("dakika", 0)), (13, ("izgara", 1)), (14, ("yarik", 0))): floor_tile(n, n % 4, n // 4, "saat", k)
 # Camdan kadran karosu: üstü dümdüz (deseni gölgelendirici verir), derz ince; kırık kenarın kalınlığı altında kalır
 def glass_tile(n, vx, vz):
     q = quad_of(vx, vz); c = sum(q, V((0, 0))) / 4; bm = bmesh.new(); edge = []
     for k in range(4):
         a, b = q[k], q[(k + 1) % 4]
-        for t in (0, .33, .67): p = a.lerp(b, t); edge.append(p if t == 0 else p)
+        for t in (0, .5): p = a.lerp(b, t); edge.append(p if t == 0 else p)
     def ring(pull, z, w=0.0): return [bm.verts.new((*(p + (c - p).normalized() * (pull + (R(0, w)))), z - R(0, w) * .5)) for p in edge]
     rs = [ring(.022, 0), ring(.004, -.03), ring(.03, -.2, .05), ring(.2, -.34, .16)]; top = bm.verts.new((*c, 0)); m = len(edge)
     for k in range(m): bm.faces.new((top, rs[0][k], rs[0][(k + 1) % m]))
@@ -223,7 +229,7 @@ add("can_buyuk", [beam((s * .92, -.05, 0), (s * .8, -.05, 2.36), .2, .24, "T", .
 random.seed(925)
 def dial_fallen(r=1.32):
     face = put(lathe([(r, 0), (r, .05), (r * .5, .06)], ENAMEL, 28, 0), (0, 0, 0)); carve(face, KADRAN, (0, 0, .06), (r * 2.02, 0, 0), (0, r * 2.02, 0), (0, 0, 1))
-    rim_ = lathe([(r * 1.0, -.06), (r * 1.1, -.03), (r * 1.1, .07), (r * 1.02, .1), (r * .98, .06)], BRASS, 28, 0)
+    rim_ = lathe([(r * 1.0, -.06), (r * 1.1, -.03), (r * 1.1, .07), (r * 1.02, .1), (r * .98, .06), (r * .97, -.05)], BRASS, 28, 0)
     o = [face, rim_] + [tube([(V((math.cos(a) * r * .2, math.sin(a) * r * .2, .07)), .02), (V((math.cos(a) * r, math.sin(a) * r, .07)), .02)], IRON, 4) for a in [math.tau * k / 6 + .26 for k in range(6)]] + [lathe([(.14, .05), (.13, .13), (.06, .16)], GOLD, 10, 0)]
     return o
 add("kadran_cam", move(dial_fallen(), (0, .28, 1.2), (1.12, 0, 0), 1.0), [put(block((.3 + .07 * k, .22, .02), GLASS, 0, 0, 0), (-.9 + .42 * k, -.85 + .07 * (k % 2), .03 + .02 * (k % 2)), (R(-.2, .2), R(-.15, .15), R(0, 3))) for k in range(5)], [beam((s * .9, 1.0, 0), (s * .74, .42, 1.5), .16, .16, "T", .008, 0) for s in (-1, 1)], stones(5, 0, -.7, .03, .9, None, (.05, .1)), ashfall(.6, -.6, .5, .26, .05))
@@ -253,9 +259,9 @@ add("merdiven_doner", put(block((1.7, 1.7, .12), STONE, .02, 1, .03), (0, 0, .04
 # ================= Bölge kapısı: makinenin çatı kemeri; ortasında bir dakika kalayı gösteren saat
 random.seed(930)
 def gate():
-    o = [[brickbox(s * 2.0, 0, 0, 3.0, .9, .9, None, .04, 3), put(block((1.16, 1.16, .24), STONE, .02, 1, .03), (s * 2.0, 0, .1)), put(block((1.06, 1.06, .16), BRASS, .004, 0, .02), (s * 2.0, 0, 3.02)), put(block((.98, .98, .1), IRON, .004, 0, .02), (s * 2.0, 0, 1.5))] for s in (-1, 1)]
+    o = [[brickbox(s * 2.0, 0, 0, 3.0, .9, .9, None, .04, 1), put(block((1.16, 1.16, .24), STONE, .02, 1, .03), (s * 2.0, 0, .1)), put(block((1.06, 1.06, .16), BRASS, .004, 0, .02), (s * 2.0, 0, 3.02)), put(block((.98, .98, .1), IRON, .004, 0, .02), (s * 2.0, 0, 1.5))] for s in (-1, 1)]
     for k in range(9): a = math.pi * (k + .5) / 9; o.append(put(block((.66, .7, .62), BRICK if k % 2 else STONE, .02, 0, .04), (math.cos(a) * 1.96, 0, 3.05 + math.sin(a) * 1.12), (0, math.pi / 2 - a, 0)))
-    o += [clock((0, -.42, 4.16), .62, (1.5, 0, 0), None, KADRAN, 22), move(gear(.72, 15, .12, BRASS, .72, 5, .2, .13), (-1.25, -.4, 3.72), (1.5, 0, 0)), move(gear(.5, 11, .1, COPPER, .68, 4, .22, .16), (1.12, -.4, 3.86), (1.5, 0, 0)), pipe(bend((2.55, -.2, .2), (2.55, -.2, 3.3), (1.7, -.2, 3.9), .4), .1, None, (0, 1)), [vent(s * 2.0, -.46, .55, .4, .5, 4) for s in (-1, 1)], ashfall(-.5, 0, .6, .3, .12, 4.42)]
+    o += [clock((0, -.42, 4.16), .62, (1.5, 0, 0), None, KADRAN, 16), move(gear(.72, 13, .12, BRASS, .72, 5, .2, .13), (-1.25, -.4, 3.72), (1.5, 0, 0)), move(gear(.5, 11, .1, COPPER, .68, 4, .22, .16), (1.12, -.4, 3.86), (1.5, 0, 0)), pipe(bend((2.55, -.2, .2), (2.55, -.2, 3.3), (1.7, -.2, 3.9), .4), .1, None, (0, 1)), [vent(s * 2.0, -.46, .55, .4, .5, 4) for s in (-1, 1)], ashfall(-.5, 0, .6, .3, .12, 4.42)]
     return o + [carve(put(block((1.5, .06, .34), GOLD, .003, 0, .012), (0, -.42, 3.2)), BAND, (0, -.42, 3.2), (1.44, 0, 0), (0, 0, .3), (0, -1, 0))] + chain([(-.6, -.42, 3.36), (-.6, -.42, 3.7)], RUST, .14, .015) + chain([(.6, -.42, 3.36), (.6, -.42, 3.7)], RUST, .14, .015)
 add("kemer", gate(), sicak=((0, -.9, .9), .8))
 
@@ -287,6 +293,6 @@ far("kule_1", bx(0, 1.4, 0, 16, 6, 3, STONE, .1), upgear(-1.4, -.4, 12.2, 4.2, 1
 far("kule_2", bx(0, 0, 0, 15, 4.4, 4.4, STONE, .06), bx(0, 0, 14.4, 15.2, 5.2, 5.2, IRON), bx(0, 0, 15, 19.4, 4.4, 4.4), put(lathe([(1.75, 0), (1.75, .2), (.3, .22)], ENAMEL, 18, 0), (0, -2.2, 17.2), (1.57, 0, 0)), put(lathe([(1.95, -.05), (2.0, .1), (1.75, .24)], BRASS, 18, 0), (0, -2.2, 17.2), (1.57, 0, 0)), put(block((.16, .1, 1.6), IRON, 0, 0, 0), (-.08, -2.48, 17.9), (0, -.1, 0)), put(block((.2, .1, 1.1), IRON, 0, 0, 0), (0, -2.48, 17.65)), put(lathe([(3.2, 19.3), (2.6, 20.4), (1.0, 23.6), (.12, 26.5)], COPPER, 8, .05)), [bx(s * 1.8, s2 * 1.8, 15, 20.6, .7, .7, STONE) for s in (-1, 1) for s2 in (-1, 1)]) # Yüzü aydınlık saat: on ikiye bir var
 for n, o in KAD.items(): parts[n] = o; far(n, o)
 for o in parts.values():
-    for a in ("oyma", "yon", "kayma", "acik", "pay", "resim", "nur_soguk", "nur_sicak", "nur_guc"):
+    for a in ("oyma", "yon", "kayma", "acik", "pay", "resim", "nur_soguk", "nur_sicak", "nur_guc", "kul_kenar"):
         if a in o.data.attributes: o.data.attributes.remove(o.data.attributes[a])
 export(list(parts.values()), "assets/models/MDL_091.glb", 45000)

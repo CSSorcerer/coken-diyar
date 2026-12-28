@@ -99,7 +99,7 @@ def ek(m, kul=0.0, is_=0.0, kor=0.0, tugla=0.0, yanik=0.0, ates=0.0, silik=0.0):
         lim = .76 - .5 * kul; n = M("ADD", noi(1.4, d=6.0), M("MULTIPLY", S(ao, .95, .3), .22))
         area = M("MULTIPLY", S(n, lim, lim + .14), S(M("ADD", up, M("MULTIPLY", M("SUBTRACT", noi(9.0), .5), .5)), .45, .8))
         ash = X(S(noi(4.2, d=6.0), .36, .64), (.048, .044, .052, 1), (.155, .140, .140, 1)); ash = X(M("MULTIPLY", S(noi(34.0, d=2.0), .60, .68), .7), ash, (.36, .33, .32, 1)); ash = X(M("MULTIPLY", S(noi(29.0, d=2.0), .36, .30), .6), ash, (.012, .010, .012, 1))
-        ash = X(1.0, ash, X(S(ao, .2, .95), (.25, .23, .32, 1), (1, 1, 1, 1)), "MULTIPLY"); color = X(M("MULTIPLY", area, .94), color, ash); height = M("ADD", height, M("MULTIPLY", area, .6))
+        ash = X(S(N("ShaderNodeSeparateXYZ", i0=at("kul_kenar")).outputs[0], .2, 1.0), ash, (.030, .027, .034, 1)); ash = X(1.0, ash, X(S(ao, .2, .95), (.25, .23, .32, 1), (1, 1, 1, 1)), "MULTIPLY"); color = X(M("MULTIPLY", area, .94), color, ash); height = M("ADD", height, M("MULTIPLY", area, .6))
     to = N("ShaderNodeVectorMath", "SUBTRACT", i0=at("nur_sicak"), i1=P).outputs[0]; dist = N("ShaderNodeVectorMath", "LENGTH", i0=to).outputs["Value"]
     lam = N("ShaderNodeVectorMath", "DOT_PRODUCT", i0=N("ShaderNodeVectorMath", "NORMALIZE", i0=to).outputs[0], i1=Nor).outputs["Value"]
     g = M("MULTIPLY", M("DIVIDE", M("ADD", M("MULTIPLY", M("MAXIMUM", lam, 0.0), .75), .25), M("ADD", .2, M("MULTIPLY", M("MULTIPLY", dist, dist), 3.2))), N("ShaderNodeSeparateXYZ", i0=at("nur_guc")).outputs[1])
@@ -123,6 +123,7 @@ RUST = ek(crypt("pas", "180b08", "4e291c", "94583a", scale=2.4, bump=.6, edge=.7
 TX, TY, TZ = [ek(crypt("ahsap" + n, "120806", "3e1e14", "80482c", scale=1.6, bump=.6, edge=.6, stroke=s, engrave=True), kul=.12, is_=.5) for n, s in (("x", (.25, 1.7, 1.7)), ("y", (1.7, .25, 1.7)), ("z", (1.7, 1.7, .25)))]
 PX, PY, PZ = TX, TY, TZ
 PAPER = ek(crypt("kagit", "6c604a", "bcae8c", "ece0be", scale=2.0, edge=.35, bump=.15, engrave=True, vary=.2), is_=.25)
+HEART_ = ek(crypt("kagit_oz", "2a2218", "6e6048", "a8987a", scale=2.6, stroke=(.5, .5, 5), edge=.3, bump=.7, vary=.3), is_=.5) # Yığının içi: sıkışmış kâğıt kenarları, gölgede
 BURN = ek(crypt("kagit_yanik", "4a3a26", "927a54", "c8b488", scale=2.2, edge=.3, bump=.3, engrave=True, vary=.2), yanik=1.0)
 CHAR = ek(crypt("komurlesmis", "060507", "1a171c", "4c464c", scale=2.4, edge=.6, bump=.6, engrave=True), kor=.5, kul=.3)
 COAL = ek(crypt("komur", "060507", "17141a", "4a434a", scale=2.2, edge=.7, bump=.6), kor=.35, kul=.1)
@@ -155,7 +156,7 @@ def sheet_(p, rot=(0, 0, 0), s=1.0, mat=None):
     return move([carve(shell(bm, mat or PAPER, 80), TABLET if R(0, 1) < .5 else ZARF, (0, 0, 0), (.24, 0, 0), (0, .18, 0), (0, 0, 1))], p, rot, s)
 def heap(x, y, rx, ry, h, n, mat=PAPER, burn=.3, z=0.0, core=None, s=1.0):
     """Mektup yığını: altta sıkışmış öz, üstünde kayan zarflar. burn: yanık payı."""
-    o = [put(orb(1, core or mat, 2, .10, 3, (rx * .92, ry * .92, h * .9)), (x, y, z - h * .05))]
+    o = [put(orb(1, core or (HEART_ if mat is PAPER else mat), 2, .16, 4, (rx * .92, ry * .92, h * .9)), (x, y, z - h * .05))]
     for k in range(n):
         a, d = k * 2.4 + R(-.3, .3), math.sqrt((k + .4) / n); q = V((x + math.cos(a) * d * rx, y + math.sin(a) * d * ry, z + h * max(.02, 1 - d * d) * .9 + .02))
         o += (letter if R(0, 1) < .55 else sheet_)(q, (math.sin(a) * -d * .8 + R(-.25, .25), math.cos(a) * d * .8 + R(-.25, .25), R(0, 6)), s * R(.85, 1.15), BURN if R(0, 1) < burn else PAPER)
@@ -198,7 +199,16 @@ def clock(p, r, rot=(1.57, 0, 0), mat=None, cell=KADRAN, sides=16): # Yüzü yer
     carve(o[1], cell, (0, 0, .03), (r * 1.96, 0, 0), (0, r * 1.96, 0), (0, 0, 1)); return move(o, p, rot)
 def brickbox(x, y, z0, z1, w, d, mat=None, taper=0.0, cuts=1): return put(block((w, d, z1 - z0), mat or BRICK, .012, cuts, .025, 3.0, taper), (x, y, (z0 + z1) / 2))
 def coals(n, x, y, z, w, d=None, r=(.04, .09), mat=None): return [pebble((x + R(-w, w), y + R(-(d or w), d or w), z), R(*r), mat or COAL) for _ in range(n)]
-def ashfall(x, y, rx, ry, h=.05, z=0.0): return mound(x, y, rx, ry, h, ASH, 11, R(0, 3), z)
+def ashfall(x, y, rx, ry, h=.05, z=0.0):
+    """Kül: rüzgârın bıraktığı üç dilli yığın; kenarı tırtıklı ve isli (yere karışsın), sırtı açık."""
+    k = R(0, 90); n = 16; bm = bmesh.new(); top = bm.verts.new((R(-.1, .1), R(-.1, .1), 1)); rs = []
+    for f, hz in ((.42, .78), (.8, .3), (1.0, 0)):
+        rs.append([])
+        for j in range(n): a = math.tau * j / n; u = V((math.cos(a), math.sin(a), k)); w = 1 + .42 * noise.noise(u * 1.5) + (.2 * noise.noise(u * 5) if f > .5 else 0) + (.10 * (-1) ** j * R(.2, 1) if f == 1 else 0); rs[-1].append(bm.verts.new((u.x * f * w, u.y * f * w, hz)))
+    for j in range(n): bm.faces.new((top, rs[0][j], rs[0][(j + 1) % n])); [bm.faces.new((a[j], b[j], b[(j + 1) % n], a[(j + 1) % n])) for a, b in zip(rs, rs[1:])]
+    o = shell(bm, ASH, 80); o.data.attributes.new("kul_kenar", 'FLOAT', 'POINT').data.foreach_set("value", [1 - v.co.z for v in o.data.vertices])
+    for v in o.data.vertices: v.co.x *= rx; v.co.y *= ry; v.co.z *= h
+    return put(o, (x, y, z), (0, 0, R(-.4, .4)))
 def vent(x, y, z, w, h, n=4): # Ateşin göründüğü ızgaralı ağız; yüzü -Y
     o = [quad((x - w / 2, y + .05, z), (x + w / 2, y + .05, z), (x + w / 2, y + .05, z + h), (x - w / 2, y + .05, z + h), EMBER, (0, -1, 0))]
     o += [put(block((w + .14, .1, .07), IRON, 0, 0, .012), (x, y, zz)) for zz in (z - .02, z + h + .02)] + [put(block((.07, .1, h), IRON, 0, 0, .012), (x + s * (w / 2 + .03), y, z + h / 2)) for s in (-1, 1)]

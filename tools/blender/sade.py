@@ -3,7 +3,7 @@ Ekranı dolduran parçaların (karo, duvar, kule, küçük mantar) az üçgenli 
 taşı ve karı yutuyordu; burada her taş ayrı ayrı azaltılır, boyanın yeri (UV) korunur. Aynı atlası kullanır; oyun bunu yalnız düşük kalitede yükler (map/models.gd: lean)."""
 import bpy, bmesh, math, pathlib, sys
 K = pathlib.Path(__file__).resolve().parents[2]
-HEDEF = {"zemin": 105, "duvar": 260, "kule": 210, "mantar": 110, "fener": 380, "agac": 620} # parça başına üçgen (dev mantar dışında)
+HEDEF = {"zemin": 105, "saat": 120, "duvar": 260, "kule": 210, "mantar": 110, "fener": 380, "agac": 620} # parça başına üçgen (dev mantar dışında)
 AYRI = {"MDL_070": {"zemin": 116, "duvar": 325, "mantar": 120}} # Ormanın karosu dört beş ayrı taş ve kök taşır
 
 def azalt(o, hedef):

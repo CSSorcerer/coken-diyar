@@ -126,7 +126,7 @@ def foam(o, f): # f(köşe) -> köpük payı 0..1
     a = o.data.attributes.new("kopuk", 'FLOAT_VECTOR', 'POINT')
     for v, d in zip(o.data.vertices, a.data): d.vector = (max(0, min(1, f(v.co))), 0, 0)
     return o
-def cek(cell, objs, c, way, up, size, tone=(6, 74, 88), k=.72, blur=1.2, alpha=.86):
+def cek(cell, objs, c, way, up, size, tone=(1, 22, 34), k=.80, blur=1.0, alpha=.94, lit=None):
     """Suyun içindeki karaltı: gerçek model çizilir, suyun rengine çekilir."""
     sc = bpy.context.scene; cam = bpy.data.cameras.new("c"); cam.type = 'ORTHO'; cam.ortho_scale = size; eye = bpy.data.objects.new("c", cam); sc.collection.objects.link(eye); sc.camera = eye
     w, u = V(way).normalized(), V(up).normalized(); x = u.cross(w).normalized(); eye.matrix_world = Matrix((x, w.cross(x), w)).transposed().to_4x4(); eye.location = V(c) + w * 6
@@ -136,10 +136,13 @@ def cek(cell, objs, c, way, up, size, tone=(6, 74, 88), k=.72, blur=1.2, alpha=.
     bpy.data.objects.remove(eye); im = Image.open(p).convert("RGBA").filter(ImageFilter.GaussianBlur(blur)); r, g, b, a = im.split()
     ink = Image.merge("RGB", [ch.point(lambda v, t=t: int(min(255, v * 1.5 * (1 - k) + t * k))) for ch, t in zip((r, g, b), tone)])
     out = Image.merge("RGBA", (*ink.split(), a.point(lambda v: int(v * alpha)))); edge = Image.new("L", im.size, 0); ImageDraw.Draw(edge).rectangle([16, 16, RES - 16, RES - 16], fill=255)
+    if lit: # Suyun içinde hâlâ yanan lamba
+        g_ = Image.new("L", im.size, 0); ImageDraw.Draw(g_).ellipse([lit[0] - lit[2], lit[1] - lit[2] * 1.25, lit[0] + lit[2], lit[1] + lit[2] * 1.25], fill=255)
+        for rgb, bl, q in (((150, 210, 120), 1.5, .75), ((255, 214, 110), .3, 1.0)): m_ = g_.filter(ImageFilter.GaussianBlur(lit[2] * bl)); out = Image.alpha_composite(out, Image.merge("RGBA", (*Image.new("RGB", im.size, rgb).split(), m_.point(lambda v, q=q: int(v * q)))))
     out.putalpha(ImageChops.multiply(out.getchannel("A"), edge.filter(ImageFilter.GaussianBlur(7)))); pics.paste(out, ((cell % 4) * RES, (3 - cell // 4) * RES))
 def fish(p, l=.3, yaw=0.0, mat=None, roll=0.0, fat=1.0):
     """Başı +X'e bakan balık."""
-    mat = mat or FISH; o = tube([(V((l * .5, 0, 0)), l * .03), (V((l * .4, 0, .0)), l * .12), (V((l * .1, 0, .01 * l)), l * .19), (V((-l * .25, 0, 0)), l * .10), (V((-l * .42, 0, 0)), l * .035)], mat, 6)
+    mat = mat or FISH; o = tube([(V((l * .5, 0, 0)), l * .03), (V((l * .4, 0, .0)), l * .12), (V((l * .1, 0, .01 * l)), l * .19), (V((-l * .25, 0, 0)), l * .10), (V((-l * .42, 0, 0)), l * .035)], mat, 5)
     for v in o.data.vertices: v.co.y *= .52 * fat; v.co.z *= 1.15
     fin = lambda pts: (lambda bm: shell((bm.faces.new([bm.verts.new(q) for q in pts]), bm.faces.new([bm.verts.new((q[0], q[1] + .004, q[2])) for q in reversed(pts)]), bm)[2], mat))(bmesh.new())
     return move([o, fin([(-l * .38, 0, 0), (-l * .66, 0, l * .2), (-l * .56, 0, 0), (-l * .66, 0, -l * .17)]), fin([(l * .15, 0, l * .2), (-l * .05, 0, l * .34), (-l * .2, 0, l * .12)])], p, (roll, 0, yaw))
@@ -150,7 +153,7 @@ def cat(p, turn, s=1.0):
     o += [tube([(V((s_ * .045, -.045, .2)), .026), (V((s_ * .04, -.085, .02)), .024)], FUR, 5) for s_ in (-1, 1)] + [tube([(V((.05, .12, .03)), .028), (V((.17, .1, .025)), .026), (V((.2, -.02, .025)), .022), (V((.13, -.1, .03)), .01)], FUR, 5)]
     return move(o, p, (0, 0, turn), s)
 def mussel(p, r, way=None): # İki kabuk, ağzı aralık
-    a = shared("midye", 4, lambda: [put(lathe([(.02, 0), (.05, .05), (.045, .11), (.004, .17)], SHELL, 5, .004), scale=(1, .48, 1))])[0]; w = V(way or (R(-.6, .6), R(-.6, .6), 1)); return put(a, p, (w.to_track_quat('Z', 'Y') @ Matrix.Rotation(R(0, 6), 3, 'Z').to_quaternion()).to_euler(), r * 10)
+    a = shared("midye", 4, lambda: [put(lathe([(.02, 0), (.05, .06), (.04, .12), (.004, .17)], SHELL, 4, .004), scale=(1, .48, 1))])[0]; w = V(way or (R(-.6, .6), R(-.6, .6), 1)); return put(a, p, (w.to_track_quat('Z', 'Y') @ Matrix.Rotation(R(0, 6), 3, 'Z').to_quaternion()).to_euler(), r * 10)
 def barn(p, r, way=(0, 0, 1)): return put(shared("kaya_midyesi", 3, lambda: [lathe([(.06, 0), (.035, .05), (.02, .045), (.015, .02)], PEARL, 6, .004)])[0], p, V(way).to_track_quat('Z', 'Y').to_euler(), r * 16)
 def crust(n, x, y, z, w, d=None): return [(mussel if k % 3 else barn)((x + R(-w, w), y + R(-(d or w), d or w), z), R(.06, .12)) for k in range(n)]
 def starfish(p, r, turn=0.0):
@@ -162,7 +165,7 @@ def kelp(p, l, n=4, lean=None): # Suyun içindeymiş gibi yukarı süzülen yosu
     for k in range(n + 1): t = k / n; c = q + V((0, 0, l * t)) + d * (.10 * math.sin(t * 5 + a) + .12 * t) * l; w = l * .085 * (1 - t * .85) * (1 + .3 * math.sin(k * 2.4)); tw = s.lerp(d, .5 + .5 * math.sin(t * 4 + a)).normalized(); g.append((bm.verts.new(c - tw * w), bm.verts.new(c + tw * w)))
     for a_, b_ in zip(g, g[1:]): bm.faces.new((a_[0], a_[1], b_[1], b_[0])); bm.faces.new([bm.verts.new(v.co + V((.004, .004, 0))) for v in (b_[0], b_[1], a_[1], a_[0])])
     return shell(bm, KELP)
-def drop(p, r, long=1.35): return foam(put(lathe([(.012, -1.0), (.7, -.45), (1.0, 0.1), (.62, .75), (.02, 1.25 * long)], WATER, 6, 0), p, (0, 0, R(0, 6)), r), lambda c: .3)
+def drop(p, r, long=1.35): return foam(put(sanat.lathe([(.05, -1.0), (.95, -.15), (.62, .75), (.02, 1.25 * long)], WATER, 5, 0), p, (0, 0, R(0, 6)), r), lambda c: .3)
 def dune(x, y, rx, ry, h, turn=0.0, z=0.0): return mound(x, y, rx, ry, h, SAND, 13, turn, z)
 def rope(a, b, sag=.0, r=.014, n=4, mat=None): a, b = V(a), V(b); return tube([(a.lerp(b, k / n) + V((0, 0, -sag * 4 * (k / n) * (1 - k / n))), r) for k in range(n + 1)], mat or CORD, 4)
 def paper(p, rot, s=1.0): return letter(p, rot, s)
@@ -190,7 +193,7 @@ def chimney(x, y, z, h=.34): return [put(block((.2, .2, h), WALL, .006, 0, .012)
 def wave(W, H, D, picture_=None, mat=None, n=13, seed=0.0, curl=1.0):
     """Asılı dalga: kesiti x boyunca süpürülür; tepesi öne (-Y) devrilirken durmuş. Köpük tepede ve dipte."""
     prof = [(.95, 0), (.93, .28), (.84, .52), (.66, .74), (.36, .92), (.0, 1.0), (-.36, .985), (-.66, .90), (-.86, .77), (-.90, .69), (-.74, .765), (-.46, .80), (-.14, .72), (.10, .54), (.18, .36), (.10, .18), (-.14, .06), (-.46, .0)]
-    fr = [0, 0, 0, .1, .25, .45, .7, .9, 1.0, 1.0, .75, .3, .05, 0, 0, .1, .5, .9]; bm = bmesh.new(); lay = bm.verts.layers.float.new("kf"); rs = []
+    fr = [0, 0, 0, .05, .12, .24, .40, .70, 1.0, 1.0, .62, .2, .0, 0, 0, 0, .28, .9]; bm = bmesh.new(); lay = bm.verts.layers.float.new("kf"); rs = []
     for i in range(n):
         x = (i / (n - 1) - .5) * W; e = abs(i / (n - 1) - .5) * 2; row = []; hi = 1 - .16 * e ** 3 + .10 * noise.noise(V((x * .9, seed, 0)))
         for (y, z), f in zip(prof, fr):

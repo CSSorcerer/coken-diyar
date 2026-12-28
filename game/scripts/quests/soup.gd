@@ -9,7 +9,8 @@ const Glow := preload("res://game/scripts/fx/glow.gd")
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
 const HEARTH := 2.9 ## Ocağa bu kadar yaklaşınca tas dolar (m).
 const HOLD := Vector3(0.0, 0.92, 0.46) ## Kahramanın önünde, iki elinin arasında.
-const BAR := Vector2(300, 16)
+const BAR := Vector2(300, 9)
+const UP := 176.0
 const HURRY := 30.0 ## Son saniyelerde çubuk kızarır.
 
 var main: Node3D
@@ -107,8 +108,9 @@ func _draw() -> void:
 	if id == "":
 		return
 	var left := float(main.quests.state[id]["kalan"])
-	var at := Vector2((size.x - BAR.x) * 0.5, 74)
+	var at := Vector2((size.x - BAR.x) * 0.5, get_viewport_rect().size.y - UP) # Sözün altında, kemerin üstünde.
 	var warm := clampf(left / float(main.quests.defs[id]["sure"]), 0.0, 1.0)
-	Kit.draw(self, "cubuk_dolgu", Rect2(at, BAR), Color(0, 0, 0, 0.6))
-	Kit.draw(self, "cubuk_dolgu", Rect2(at, Vector2(BAR.x * warm, BAR.y)), Color(1.0, 0.5, 0.35).lerp(Color(1.0, 0.86, 0.5), warm) if left > HURRY else Color(1.0, 0.45, 0.4).lerp(Color.WHITE, 0.5 + 0.5 * sin(left * 8.0)))
-	Kit.write(self, at + Vector2(0, 38), "%s  %d" % [tr("UI_SOUP"), ceili(left)], BAR.x, 19, Kit.CREAM, HORIZONTAL_ALIGNMENT_CENTER)
+	var tint := Color("6aa8d8").lerp(Color("ffb04a"), warm) if left > HURRY else Color("ff6a4a").lerp(Color("ffe0c0"), 0.5 + 0.5 * sin(left * 8.0))
+	draw_rect(Rect2(at - Vector2(3, 3), BAR + Vector2(6, 6)), Color(0.04, 0.03, 0.03, 0.8))
+	draw_rect(Rect2(at, Vector2(BAR.x * warm, BAR.y)), tint)
+	Kit.write(self, at + Vector2(0, 32), "%s  %d" % [tr("UI_SOUP"), ceili(left)], BAR.x, 19, Kit.CREAM, HORIZONTAL_ALIGNMENT_CENTER)

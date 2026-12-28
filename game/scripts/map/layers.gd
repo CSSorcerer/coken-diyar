@@ -67,6 +67,8 @@ func add(part: String, at: Vector3, basis: Basis, color := Color.WHITE, cell := 
 	var entry := _known(part)
 	var place := cell if cell != Vector2i.MAX else cell_of(at)
 	var item := {"tur": entry, "durus": basis, "kayma": at - center(place), "yer": Transform3D(basis, at), "renk": color, "sira": -1, "hucre": place}
+	if entry["yatik"] and basis.get_scale().x < 1.05 and at.y > -0.5: # Kenarın büyütülmüş ve alçalmış karosu geniş payda kalır.
+		item["yatik"] = true
 	entry["var"] += 1
 	entry["adet"] = maxi(entry["adet"], entry["var"])
 	if color != Color.WHITE:
@@ -182,7 +184,7 @@ func fill(planes: Array[Plane]) -> void:
 		for x in range(span.x, span.y + 1):
 			var edge := x < flat.x or x > flat.y
 			for item: Dictionary in _cells.get(Vector2i(x, y), []):
-				if not item.has("iri") and not (edge and item["tur"]["yatik"]):
+				if not item.has("iri") and not (edge and item.has("yatik")):
 					_show(item)
 	for item in _bulky:
 		var at: Vector3 = center(item["hucre"]) + item["kayma"] + Vector3(0, item["iri"] * 0.7, 0)

@@ -209,7 +209,7 @@ func _find(thing: Dictionary) -> void:
 	if data.has("sonra"):
 		var left := Models.build(data["sonra"][0], [data["sonra"][1]])
 		var on: Array = data.get("sonra_yer", [0, 0, 0])
-		left.position = Vector3(on[0], on[1], on[2])
+		left.transform = Transform3D(Basis.from_scale(Vector3.ONE * float(on[3] if on.size() > 3 else 1.0)), Vector3(on[0], on[1], on[2]))
 		thing["node"].add_child(left)
 	if data.has("isik"):
 		var spot: Vector3 = thing["at"] + Vector3(data["isik"][0], 0, data["isik"][2])

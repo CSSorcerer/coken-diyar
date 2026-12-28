@@ -21,7 +21,8 @@ Kare bütçesi (Düşük kalite, en kalabalık an): çizim çağrısı ≤ 150 �
 - Kaliteler aynı oyunu gösterir; gölge, parlama, parça sayısı ve çözünürlük değişir. İlk açılışta kalite kendiliğinden seçilir; kare hızı düşerse çözünürlük kendiliğinden iner.
 - Her görsel kartta bütçe otomatik ölçülür; aşan kart bitmiş sayılmaz. Gerçek zayıf bilgisayarda deneme yapılmadan "hızlı" denmez.
 - Ölçüm: `bash tools/olcum.sh <MAP_xxx|kasaba> <kalite 0-2> [resim.png]`. Boyanmış modeller: `tools/blender/sanat.py`, tek atlas; `--hizli` taslak pişirir.
-- Godot üçgen sayacı, uzak hali (LOD) olan çoklu ağı kaç kopya olursa olsun bir kez sayar. Bütçe sayaca göredir; `olcum` gerçek toplamı da "gerçek" diye yazar.
+- Godot üçgen sayacı, uzak hali (LOD) olan çoklu ağı kaç kopya olursa olsun bir kez sayar. Bütçe sayaca göredir; `olcum` gerçek toplamı da "gerçek" diye yazar. `AYRINTI=30 bash tools/olcum.sh MAP_013 0` onu parça parça döker.
+- **Sade takım** (düşük kalite, hedef gerçek üçgen <= 200 bin): ekranı dolduran karo, duvar, kule, fener ve küçük mantarın az üçgenli hâli `MDL_nnn_sade.glb`dedir; `python3 tools/blender/sade.py MDL_070` asılından üretir (takım değişince yeniden çalıştır, `.import` [params] asılınınkiyle aynı olmalı). Aynı atlası kullanır, `Models.lean` seçer; sadesi olmayan takım eskisi gibi çizilir. Godot'nun kendi sade ağı karonun üstündeki taşı ve karı yuttuğu için karoda kullanılmaz.
 - Yakınlık için uzaysal ızgara (hücre 2 m). Çarpışma = daire mesafesi.
 
 ## Web açılışı (telefon, yavaş bağlantı)

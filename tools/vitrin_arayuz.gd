@@ -1,6 +1,6 @@
 extends SceneTree
 ## Arayüz ekranlarının oyun içi resimleri: `bash tools/vitrin_arayuz.sh <ekran,ekran|hepsi> <klasör> [dokun] [tr] [MAP_xxx]`.
-## Ekranlar: baslik ayar hud canta canta2 karakter yetenek yetenek2 gorev gorev2 satici sandik gecit tus ipucu kol yok (arayüzsüz: çizim farkı için) harita harita2 acilis kapanis gecit2 mektup konakgorev soz olum seviye bolge boss. Her resimde o andaki çizim çağrısını da yazar.
+## Ekranlar: baslik ayar hud canta canta2 karakter yetenek yetenek2 gorev gorev2 satici sandik gecit tus ipucu kol yok (arayüzsüz: çizim farkı için) harita harita2 acilis kapanis gecit2 mektup (3. perde: acilis3 kapanis3 gecit3 konakgorev3 soz3 mektup3 corba) konakgorev soz olum seviye bolge boss. Her resimde o andaki çizim çağrısını da yazar.
 
 const ALL := ["hud", "bolge", "seviye", "canta", "canta2", "karakter", "yetenek", "yetenek2", "gorev", "gorev2", "satici", "sandik", "gecit", "dustu", "tus", "ayar", "harita", "harita2", "tezgah", "kumar", "kahraman", "yeni", "yetenek3", "boss", "ipucu", "kol", "acilis", "kapanis", "gecit2", "mektup", "konakgorev", "soz", "olum"]
 
@@ -99,6 +99,26 @@ func _open(what: String) -> void:
 		"acilis", "kapanis":
 			main.road.act_screen.open("ACT_2_OPEN" if what == "acilis" else "ACT_1_CLOSE")
 			main.road.act_screen._t = 9.0
+		"acilis3", "kapanis3":
+			main.road.act_screen.open("ACT_3_OPEN" if what == "acilis3" else "ACT_3_CLOSE")
+			main.road.act_screen._t = 9.0
+		"gecit3", "konakgorev3", "soz3", "mektup3", "corba": # 3. perde
+			main.hero.journey.bosses = ["BOS_001", "BOS_002"]
+			main.hero.journey.seen = ["ACT_2_OPEN", "ACT_3_OPEN"]
+			main.hero.waypoints = ["MAP_009", "MAP_001", "MAP_007", "MAP_011", "MAP_002", "MAP_013", "MAP_015", "MAP_003", "MAP_017"]
+			main.town.enter(Vector3.INF, "MAP_015")
+			main.town.fallen = "MAP_016" if what == "gecit3" else ""
+			match what:
+				"gecit3": main.town.travel_screen.open()
+				"konakgorev3": main.town.journal.open("QST_015")
+				"soz3": main.town._place(Vector3(4, 0, -1.4))
+				"mektup3":
+					main.hero.journey.letters = ["LETTER_01", "LETTER_07", "LETTER_12", "LETTER_13", "LETTER_16"]
+					main.road.letters.open()
+					main.road.letters.pick("LETTER_16")
+				"corba":
+					main.quests.accept("QST_018")
+					main.town.travel("MAP_017")
 		"gecit2", "konakgorev", "soz":
 			main.hero.journey.bosses = ["BOS_001"]
 			main.hero.journey.seen = ["ACT_2_OPEN"]

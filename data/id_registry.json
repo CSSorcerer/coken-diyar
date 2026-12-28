@@ -1400,7 +1400,7 @@
  },
  "MDL_090": {
   "ad": "Boyanmış batık şehir takımı",
-  "status": "planned"
+  "status": "active"
  },
  "MDL_091": {
   "ad": "Boyanmış pirinç ve kül takımı",
@@ -3296,11 +3296,11 @@
  },
  "TRP_014": {
   "ad": "Dönen Dalga",
-  "status": "planned"
+  "status": "active"
  },
  "TRP_015": {
   "ad": "İade Presi",
-  "status": "planned"
+  "status": "active"
  },
  "TRP_016": {
   "ad": "Buhar Izgarası",

@@ -69,7 +69,7 @@ def sehir(m, gel=0.0, tuz=0.0, kiremit=0.0, su=0.0, resim=False, h=.62):
         b = vor(17.0, "F1"); pick = node("ShaderNodeSeparateColor", i0=b.outputs[1]).outputs[0]; r = M("MULTIPLY", smooth(pick, .72, 1.0), .30); d = b.outputs[0]
         color = mix(M("MULTIPLY", M("MULTIPLY", M("LESS_THAN", d, r), smooth(M("DIVIDE", d, M("ADD", r, .001)), .3, .95, .2, 1.0)), .75), color, (.72, 1.0, .94, 1)) # Asılı kalmış kabarcık
         foam = node("ShaderNodeSeparateXYZ", i0=attr("kopuk")).outputs[0]; lace = smooth(M("ADD", M("MULTIPLY", foam, 1.05), M("SUBTRACT", noi(6.5, detail=6.0), .5)), .52, .66)
-        color = mix(lace, color, mix(smooth(noi(11.0, detail=4.0), .36, .64), (.30, .56, .60, 1), (.90, .98, .95, 1))); height = M("ADD", height, lace)
+        color = mix(lace, color, mix(smooth(noi(9.0, (1, .4, .4), detail=5.0), .40, .66), (.10, .44, .50, 1), (.86, .98, .95, 1))); height = M("ADD", height, lace)
     if resim:
         s = node("ShaderNodeSeparateXYZ", i0=attr("resim")); cell = M("FLOOR", M("ADD", s.outputs[2], .5))
         on = M("MULTIPLY", M("GREATER_THAN", s.outputs[2], -.5), smooth(node("ShaderNodeVectorMath", "DOT_PRODUCT", i0=Nor, i1=attr("resim_yon")).outputs["Value"], .1, .4))
@@ -85,15 +85,15 @@ def sehir(m, gel=0.0, tuz=0.0, kiremit=0.0, su=0.0, resim=False, h=.62):
         gain = node("ShaderNodeVectorMath", "SCALE", i0=V(tint[:3])); L(g, gain.inputs[3]); lit = mix(1.0, mix(.12, color, (.5, .5, .5, 1)), gain.outputs[0], "MULTIPLY"); color = node("ShaderNodeVectorMath", "ADD", i0=color, i1=lit).outputs[0]
     L(color, emit.inputs["Color"]); L(height, bump.inputs["Height"]); return m
 _z = (1, 1, .4)
-PAVE = sehir(crypt("doseme", "3c5258", "93a8a4", "e4ecdf", crack=.7, stain="5c8c8a", edge=.55, bump=.5, vary=.2, engrave=True), tuz=.35, resim=True) # Cadde taşı: soluk mermer
-STONE = sehir(crypt("mermer", "4a6066", "a9bab2", "f0f2e4", crack=.45, stroke=_z, edge=.75, bump=.45, vary=.12, engrave=True), gel=1.0, tuz=.7)
+PAVE = sehir(crypt("doseme", "1d2e36", "50686c", "9cb0a8", crack=.7, stain="2f5a5c", edge=.7, bump=.5, vary=.2, engrave=True), tuz=.35, resim=True) # Cadde taşı: soluk mermer
+STONE = sehir(crypt("mermer", "35494f", "8a9c98", "e2e6d8", crack=.45, stroke=_z, edge=.75, bump=.45, vary=.12, engrave=True), gel=1.0, tuz=.7)
 WALL = sehir(crypt("siva", "6a4c1c", "bc9040", "ecc87c", crack=.55, stain="7a6a50", edge=.6, bump=.4, vary=.1), gel=1.0, tuz=.9) # Posta sarısı
 PALE = sehir(crypt("siva_soluk", "5a666a", "b4bab0", "ecead8", crack=.55, stain="8a9a90", edge=.6, bump=.4, vary=.1), gel=1.0, tuz=.9)
 ROOF = sehir(crypt("kiremit", "162c40", "2f5670", "76a4b0", edge=.6, bump=.7, vary=.1), kiremit=4.2, tuz=.4) # Arduvaz mavisi pul çatı
 COPPER = sehir(crypt("bakir", "17423e", "3f8a7c", "a4d8c0", scale=1.6, stain="5a3820", stroke=_z, edge=.95, bump=.3, engrave=True), tuz=.3)
 BRONZE = sehir(crypt("tunc", "0e2a2c", "2c5c58", "84b8a4", scale=1.8, stain="8a5a28", edge=1.0, bump=.35, engrave=True), gel=.6, tuz=.4)
 DIP = crypt("dip", "0a181c", "20383a", "486866", scale=1.4, bump=.7, edge=.35)
-SAND = sehir(crypt("kum", "5a5440", "a2946c", "dccfa0", scale=.9, stroke=(.5, 2.4, 1), edge=.25, bump=.5), tuz=.2)
+SAND = sehir(crypt("kum", "3a3428", "7c6c4a", "bca878", scale=.9, stroke=(.5, 2.4, 1), edge=.25, bump=.5), tuz=.2)
 WATER = sehir(crypt("su", "0a5464", "1ba0a4", "6fe4d8", scale=.7, edge=.7, bump=.25), su=1.0, resim=True)
 POOL = sehir(crypt("ayna", "06303c", "0e5a66", "3aa8ac", scale=.6, edge=.2, bump=.1), su=.7) # Yerde kalan su: ayna gibi
 _wood = dict(scale=1.6, bump=.7, edge=.65)
@@ -193,7 +193,7 @@ def chimney(x, y, z, h=.34): return [put(block((.2, .2, h), WALL, .006, 0, .012)
 def wave(W, H, D, picture_=None, mat=None, n=13, seed=0.0, curl=1.0):
     """Asılı dalga: kesiti x boyunca süpürülür; tepesi öne (-Y) devrilirken durmuş. Köpük tepede ve dipte."""
     prof = [(.95, 0), (.93, .28), (.84, .52), (.66, .74), (.36, .92), (.0, 1.0), (-.36, .985), (-.66, .90), (-.86, .77), (-.90, .69), (-.74, .765), (-.46, .80), (-.14, .72), (.10, .54), (.18, .36), (.10, .18), (-.14, .06), (-.46, .0)]
-    fr = [0, 0, 0, .05, .12, .24, .40, .70, 1.0, 1.0, .62, .2, .0, 0, 0, 0, .28, .9]; bm = bmesh.new(); lay = bm.verts.layers.float.new("kf"); rs = []
+    fr = [0, 0, 0, .0, .08, .16, .30, .46, .78, 1.0, .5, .1, .0, 0, 0, 0, .2, .8]; bm = bmesh.new(); lay = bm.verts.layers.float.new("kf"); rs = []
     for i in range(n):
         x = (i / (n - 1) - .5) * W; e = abs(i / (n - 1) - .5) * 2; row = []; hi = 1 - .16 * e ** 3 + .10 * noise.noise(V((x * .9, seed, 0)))
         for (y, z), f in zip(prof, fr):

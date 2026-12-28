@@ -145,9 +145,32 @@
  },
  "4": {
   "gerek": [
-   2
+   2,
+   3,
+   4
   ],
-  "dosya": []
+  "dosya": [
+   "assets/audio/SFX_195.ogg",
+   "assets/audio/SFX_195_2.ogg",
+   "assets/audio/SFX_196.ogg",
+   "assets/audio/SFX_196_2.ogg",
+   "assets/audio/SFX_196_3.ogg",
+   "assets/audio/SFX_197.ogg",
+   "assets/audio/SFX_197_2.ogg",
+   "assets/audio/SFX_197_3.ogg",
+   "assets/audio/SFX_198.ogg",
+   "assets/audio/SFX_198_2.ogg",
+   "assets/audio/SFX_198_3.ogg",
+   "assets/audio/SFX_199.ogg",
+   "assets/audio/SFX_199_2.ogg",
+   "assets/audio/SFX_200.ogg",
+   "assets/audio/SFX_200_2.ogg",
+   "assets/audio/SFX_201.ogg",
+   "assets/audio/SFX_201_2.ogg",
+   "assets/audio/SFX_202.ogg",
+   "assets/audio/SFX_202_2.ogg",
+   "assets/audio/SFX_202_3.ogg"
+  ]
  },
  "102": {
   "gerek": [

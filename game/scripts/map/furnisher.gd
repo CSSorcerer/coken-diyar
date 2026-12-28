@@ -7,8 +7,10 @@ const Groups := preload("res://game/scripts/map/prop_groups.gd")
 const Rim := preload("res://game/scripts/map/rim.gd")
 const Forest := preload("res://game/scripts/map/forest_groups.gd")
 const Mine := preload("res://game/scripts/map/mine_groups.gd")
+const City := preload("res://game/scripts/map/groups_city.gd")
 const SOLID := ["melek", "agac", "sutun", "sutun_kirik", "lahit", "lahit_kirik", "duvar_0", "duvar_1", "duvar_2", "duvar_3",
-	"kervan", "ev_yikik", "buz_sutun", "asansor", "makara", "kulube", "vagon_devrik", "kutsal_buz"] ## Yol keser.
+	"kervan", "ev_yikik", "buz_sutun", "asansor", "makara", "kulube", "vagon_devrik", "kutsal_buz",
+	"ev_cephe_0", "ev_cephe_1", "dalga_duvari_0", "dalga_duvari_1", "pazar_tezgahi", "heykel_ulak", "gemi_direk", "kayik_asili", "merdiven_mermer", "zincir_capa"] ## Yol keser.
 const WALLS := ["duvar_0", "duvar_1", "duvar_2", "duvar_3"]
 ## `#` karoda ne durur: "tek" yalnız, "bitisik" komşulu; "on" yüzü kameraya (+Z) dönük kalması gereken duvarlar.
 const STANDS := {
@@ -16,6 +18,7 @@ const STANDS := {
 	"zindan": {"tek": ["sutun", "sutun", "sutun_kirik", "lahit", "lahit_kirik"], "bitisik": WALLS},
 	"orman": {"tek": ["sutun", "sutun", "agac", "sutun_kirik"], "bitisik": WALLS, "on": ["duvar_2", "duvar_3"]},
 	"maden": {"tek": ["sutun", "buz_sutun", "sutun_kirik", "buz_sutun"], "bitisik": WALLS, "on": ["duvar_1", "duvar_3"]},
+	"sehir": {"tek": ["sutun", "sutun_kirik", "sutun"], "bitisik": WALLS, "on": ["duvar_1", "duvar_3"]},
 	"kovuk": {"tek": ["sutun", "sutun_kirik", "sutun"], "bitisik": ["duvar_0", "duvar_1", "duvar_0", "duvar_1", "duvar_3"], "on": ["duvar_1", "duvar_3"]}}
 ## Aynı takımın başka havası: kovuk ormanın, damar madenin öbeklerini kullanır ama kendine göre seçer (`mood`). Arenalar arena_groups.gd'dedir.
 const BASE := {"kovuk": "orman", "damar": "maden"}
@@ -25,7 +28,7 @@ const SIDES: Array[Vector2i] = [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.DOWN, Ve
 var rng := RandomNumberGenerator.new()
 var grid: RefCounted
 var size := 2.0
-var style := "" ## mezarlik | zindan | arena | orman | maden | okuma_halkasi | lamba_golu
+var style := "" ## mezarlik | zindan | arena | orman | maden | sehir | okuma_halkasi | lamba_golu
 var mood := "" ## Görünümün kendi adı: kovuk, damar; öbürlerinde `style` ile aynı.
 var open_tiles := {} ## Süs konabilecek karolar.
 var path := {} ## Giriş-çıkış yolu; büyük öbek konmaz.
@@ -52,6 +55,8 @@ static func run(rows: Array, tiles: RefCounted, tile_size: float, look: String, 
 			Forest.landmarks(me)
 		"maden":
 			Mine.landmarks(me)
+		"sehir":
+			City.landmarks(me)
 	me._stand_solids()
 	if look != "kovuk": # Kovukta fener yanmaz: tek ışık mantarlardır.
 		me._light_path()
@@ -218,7 +223,7 @@ func _stand(at: Vector2i, kind: String) -> void:
 	if kind == "melek":
 		# Yas tutan melek yola bakar.
 		put(kind, at, 0, 0, rng.randf_range(-35, 35))
-	elif style in ["orman", "maden"]:
+	elif style in ["orman", "maden", "sehir"]:
 		put(kind, at, 0, 0, rng.randf_range(-40, 40) if kind != "sutun" else INF)
 	elif kind.begins_with("lahit"):
 		put(kind, at, 0, 0, rng.randf_range(-14, 14), rng.randf_range(0.94, 1.04))

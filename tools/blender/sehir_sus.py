@@ -90,7 +90,7 @@ def wavewall(name, cells, seed):
         left = v.co.x < 0; u = (v.co.x + 1.02 if left else v.co.x - 1.02) / 1.95 + .5; low = v.co.y < .3 and v.co.z < 2.2
         d.vector = ((u - .5) * 1.35 + .5, (v.co.z - .10) / 1.45, cells[0 if left else 1] if low else -1); e.vector = (0, -1, 0)
     add(name, o, fingers(4.1, 3.3, 1.0, 9), [dune(R(-1.7, 1.7), -.95, .6, .22, .1) for _ in range(3)], [fish((R(-1.6, 1.6), -1.1, R(1.0, 2.0)), .34, R(-.3, .3)) for _ in range(2)], letter((R(-1, 1), -1.15, 1.3), (1.1, .3, .2), 1.3), soguk=((0, -1.3, 1.6), 1.1))
-wavewall("dalga_duvari_0", (IS_LAMBA, IS_BALIK), 3.0); wavewall("dalga_duvari_1", (IS_MEKTUP, IS_ODA), 9.0)
+wavewall("dalga_duvari_0", (IS_LAMBA, IS_BALIK), 3.0); wavewall("dalga_duvari_1", (IS_MEKTUP, IS_BALIK), 9.0)
 
 # ================= Su perdesi (2 m): çatıdan dökülürken durmuş ince su. Mekanik kendi saydam boyasıyla çizer.
 def sheet(W, H, seed, pic):
@@ -113,8 +113,8 @@ add("su_perdesi", sheet(2.04, 2.5, .5, IS_BALIK), soguk=((0, -.9, 1.2), .5))
 # Asılı su (yarıçap 1): mekaniğin tavanda bekleyen dalgası; oyun `yaricap` kadar büyütür. Dibi sarkmış, üstü köpüklü.
 bl = put(orb(1.0, WATER, 3, 0), (0, 0, 0))
 for v in bl.data.vertices: q = noise.noise(v.co * 1.5 + V((5, 0, 0))); v.co *= 1 + .16 * q; v.co.z = v.co.z * (.34 if v.co.z > 0 else .46) + (.10 * noise.noise(v.co * 4))
-foam(bl, lambda c: .9 * max(0, min(1, (math.hypot(c.x, c.y) - .72) * 4)) if c.z > -.16 else .15 * max(0, noise.noise(c * 3)))
-picture(bl, IS_BALIK, (0, -.2, 0), (1.5, 0, 0), (0, 1.5, 0), (0, -.35, .95)); add("asili_su", bl, soguk=((0, 0, 1.0), .5))
+foam(bl, lambda c: .62 * max(0, min(1, (math.hypot(c.x, c.y) - .80) * 4)) + .30 * max(0, noise.noise(c * 3)))
+add("asili_su", bl, soguk=((0, 0, 1.0), .5))
 # Birikinti: dalga indikten sonra kalan ayna; içinde bir balık pulu ışığı.
 def puddle():
     bm = bmesh.new(); ks = []; c = bm.verts.new((0, 0, .02)); rs = []
@@ -122,8 +122,10 @@ def puddle():
     for k in range(22): bm.faces.new((c, rs[0][k], rs[0][(k + 1) % 22]))
     for a, b in zip(rs, rs[1:]):
         for k in range(22): bm.faces.new((a[k], b[k], b[(k + 1) % 22], a[(k + 1) % 22]))
-    return foam(make(bm, POOL, 0), lambda c: max(0, (math.hypot(c.x, c.y) - .8) * 2.2))
+    return foam(make(bm, POOL, 0), lambda c: max(0, (math.hypot(c.x, c.y) - .9) * 2.6))
 add("birikinti", puddle(), soguk=((0, 0, 1), .3))
+
+add("balik", fish((0, 0, 0), .5), soguk=((0, -1, 0), .5)) # Tek balık: perdede döner, inen dalgadan sıçrar
 
 # ================= Midye kümesi, sepet, çekmeceli dolap (kırılabilir)
 o = [chunk(0, 0, .2, (.62, .5, .44)), chunk(.34, .14, .12, (.34, .3, .26))] + [mussel((math.cos(a) * r, math.sin(a) * r * .8 - .04, .40 - r * r * 1.1), R(.12, .2), (math.cos(a) * r * 3, math.sin(a) * r * 3, .9)) for a, r in [(R(0, 6.2), R(.02, .36)) for _ in range(16)]] + crust(5, 0, -.3, .1, .3, .05)

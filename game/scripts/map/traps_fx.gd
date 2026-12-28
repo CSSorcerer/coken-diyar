@@ -3,12 +3,17 @@ extends RefCounted
 
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
 const SPORE := Color(0.72, 0.8, 0.28)
+const WATER := Color(0.62, 1.0, 0.95)
+const INK := Color(0.42, 0.08, 0.1)
 const ICE := Color(0.72, 0.92, 1.0)
 
 static func _say(w: Node3D, data: Dictionary, key: String, at: Vector3) -> void:
 	var name_: String = (data.get("ses", {}) as Dictionary).get(key, "")
 	if name_ != "":
 		w.land.say(name_, at)
+
+static func ruin_of(w: Node3D) -> Node3D:
+	return w.land.ruin()
 
 static func stirred(w: Node3D, id: String, at: Vector3, time: float, data: Dictionary) -> void:
 	if not data.has("gorunus"):
@@ -28,6 +33,16 @@ static func stirred(w: Node3D, id: String, at: Vector3, time: float, data: Dicti
 			s.puff(at, 3, 0.8)
 			if ruin:
 				ruin.debris.scatter(at + Vector3(0, 0.1, 0), 4, 1.8, Vector3.ZERO, 0.6, 0.4)
+		"burgac": # Su çevreden içeri çekilir.
+			for n in 9:
+				s.later(time * n / 10.0, func() -> void:
+					var way := Vector3.RIGHT.rotated(Vector3.UP, n * 1.9)
+					s.sprites.fly(Sprites.DROP, Sprites.STREAK, at + way * float(data["yaricap"]) + Vector3(0, 0.25, 0), way.rotated(Vector3.UP, 2.4) * 3.4 + Vector3(0, 1.0, 0), 0.5, 0.16, 0.12, WATER, 0.6))
+			s.sprites.fly(Sprites.SWIRL, Sprites.FLAT, at + Vector3(0, 0.15, 0), Vector3.ZERO, time, 0.8, float(data["yaricap"]) * 2.0, Color(WATER, 0.7), 0.5, 0.0, 0.0, 5.0)
+		"pres": # Kafa kalkar, mühürden mürekkep damlar.
+			for n in 4:
+				s.later(time * n / 5.0, func() -> void:
+					s.sprites.fly(Sprites.DROP, Sprites.STREAK, at + Vector3(randf_range(-0.4, 0.4), 1.7, randf_range(-0.4, 0.4)), Vector3(0, -0.5, 0), 0.5, 0.13, 0.13, INK, 0.1, 9.0))
 		"sarkit":
 			for n in 5: # Raftan kırağı dökülür.
 				s.later(time * n / 6.0, func() -> void:
@@ -54,6 +69,23 @@ static func fired(w: Node3D, _id: String, at: Vector3, data: Dictionary) -> void
 			s.sprites.burst(Sprites.LEAF, Sprites.TUMBLE, at + Vector3(0, 0.5, 0), 4, 2.4, 1.6, 0.2, Color.WHITE, 0.0, 3.0)
 			s.gust(at, 2.4, 0.7)
 			s.shaken.emit(0.16)
+		"burgac":
+			s.gust(at, wide * 2.2, 1.1)
+			for n in 8:
+				var way := Vector3.RIGHT.rotated(Vector3.UP, TAU * n / 8.0)
+				s.sprites.fly(Sprites.TONGUE + n % 2, Sprites.FACE, at + way * wide * 0.4 + Vector3(0, 0.4, 0), way.rotated(Vector3.UP, 0.9) * wide * 1.7 + Vector3(0, 2.0, 0), 0.55, 1.0, 1.6, Color(WATER, 0.7), 0.35, 5.0, 1.4)
+			s.sprites.burst(Sprites.DROP, Sprites.STREAK, at + Vector3(0, 0.8, 0), 10, 5.0, 0.8, 0.14, WATER, 0.6, 9.0)
+			s.sprites.fly(Sprites.PUFFRING, Sprites.FLAT, at + Vector3(0, 0.15, 0), Vector3.ZERO, 0.5, 0.8, wide * 2.3, WATER, 0.5)
+			s.sprites.mark(Sprites.RIPPLE, at, wide * 1.7, 10.0, Color(0.08, 0.26, 0.28, 0.8), randf() * TAU)
+			s.shaken.emit(0.18)
+			if ruin_of(w):
+				ruin_of(w).breakables.strike(at, wide * 0.8, 18.0, Vector3.INF, true)
+		"pres": # Yere basılan mühür: iade.
+			s.sprites.burst(Sprites.CHIP, Sprites.TUMBLE, at + Vector3(0, 0.2, 0), 7, 3.6, 0.8, 0.16)
+			s.sprites.burst(Sprites.LETTER, Sprites.TUMBLE, at + Vector3(0, 0.3, 0), 3, 3.0, 1.8, 0.3, Color(0.86, 0.82, 0.7), 0.05, 3.0, Vector3.ZERO, 1.4)
+			s.puff(at, 5, 1.0, 0.4)
+			s.sprites.mark(Sprites.SIGIL, at, 1.5, 40.0, Color(INK, 0.85), randf() * TAU)
+			s.shaken.emit(0.24)
 		"sarkit":
 			s.sprites.burst(Sprites.CHIP, Sprites.TUMBLE, at + Vector3(0, 0.3, 0), 12, 5.0, 1.1, 0.24, ICE, 0.35)
 			s.sprites.fly(Sprites.PUFFRING, Sprites.FLAT, at + Vector3(0, 0.14, 0), Vector3.ZERO, 0.45, 0.8, wide * 2.6, ICE, 0.7)

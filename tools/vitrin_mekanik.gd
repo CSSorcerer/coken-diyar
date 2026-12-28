@@ -1,10 +1,11 @@
 extends RefCounted
 ## Bölge mekaniği ve 2.-3. perde tuzaklarının sahneleri (vitrin.gd): `mekanik:<ad>`; harita o mekaniğe göre geçici değiştirilir, 30. karede olay başlar.
-## Adlar: spor | sporates | sapka | ucus | mantar | buz | catlak | ray | karanlik | ruzgar | balon | ayaz | puf | kok | sarkit | vagon | merdiven
+## Adlar: spor | sporates | sapka | ucus | mantar | buz | catlak | ray | karanlik | ruzgar | balon | ayaz | puf | kok | sarkit | vagon | merdiven | dalga | perde | perdebuz | burgac | pres
 
 const NEED := {"spor": "spor_bulutu", "sporates": "spor_bulutu", "sapka": "ziplatan_sapka", "ucus": "ziplatan_sapka", "mantar": "parlak_mantar", "buz": "kaygan_buz", "catlak": "buz_cokmesi",
-	"ray": "ray", "vagon": "ray", "karanlik": "karanlik", "ruzgar": "ruzgar", "balon": "durgun_balon", "ayaz": "soguk"}
-const TRAP := {"puf": "TRP_010", "kok": "TRP_011", "sarkit": "TRP_012", "vagon": "TRP_013"}
+	"ray": "ray", "vagon": "ray", "karanlik": "karanlik", "ruzgar": "ruzgar", "balon": "durgun_balon", "ayaz": "soguk",
+	"dalga": "asili_dalga", "perde": "su_perdesi", "perdebuz": "su_perdesi"}
+const TRAP := {"puf": "TRP_010", "kok": "TRP_011", "sarkit": "TRP_012", "vagon": "TRP_013", "burgac": "TRP_014", "pres": "TRP_015"}
 
 static var spot := Vector3.INF
 
@@ -48,7 +49,11 @@ static func start(main: Node, what: String) -> void:
 					at = one["sus"]["at"]
 		"merdiven":
 			at = main.exit_at
-	if what in ["puf", "kok", "sarkit"]:
+		"dalga":
+			at = land.by["asili_dalga"].sites[1]["at"]
+		"perde", "perdebuz":
+			at = land.by["su_perdesi"].sites[0]["at"]
+	if what in ["puf", "kok", "sarkit", "burgac", "pres"]:
 		at = main.traps.list[mini(1, main.traps.list.size() - 1)]["node"].position
 	spot = at
 	main.town._place(main.room.nearest_safe(at + Vector3(0.0, 0, 2.7 if what in ["merdiven", "sarkit"] else 2.2)))
@@ -101,6 +106,12 @@ static func step(main: Node, what: String, n: int) -> void:
 				hero.position = spot + Vector3(0, 0, 0.6)
 			if n == 34:
 				hero.position = spot + Vector3(-0.4, 0, 3.0)
+		"perde", "perdebuz":
+			if n % 12 == 0 and n > 30 and n < 140: # Kahramanın ışığı perdeye saplanır.
+				hero.facing = Vector2(0, -1)
+				main.arsenal_view.arsenal.shots.append({"pos": hero.position + Vector3(sin(n) * 0.9, 0.9, -0.4), "vel": Vector3(0, 0, -11), "damage": 5.0, "sira": n, "delme": 0, "left": 1.0, "etki": {}})
+			if n == 90 and what == "perdebuz":
+				land.chill(spot, 1.6)
 		"vagon":
 			if n == 30:
 				main.traps.list[0]["time"] = 5.7

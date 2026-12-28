@@ -1,0 +1,28 @@
+{
+ "id": "TRP_014",
+ "ad": "Dönen Dalga",
+ "model": "MDL_090",
+ "parca": [
+  "birikinti",
+  "asili_su"
+ ],
+ "davranis": "dongu",
+ "aralik": 6.0,
+ "uyari": 1.1,
+ "aktif": 0.8,
+ "hasar": 14,
+ "yaricap": 2.0,
+ "savurma": 6,
+ "yuz": true,
+ "gorunus": "burgac",
+ "ses": {
+  "uyari": "burgac_kalkar",
+  "an": "burgac_vurur"
+ },
+ "oynama": {
+  "tur": "don",
+  "y": 0.7,
+  "boy": 1.0
+ },
+ "not": "Parça MDL_093 gelene dek ödünç: [dalga_dip, dalga] olacak."
+}

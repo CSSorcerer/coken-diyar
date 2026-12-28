@@ -9,7 +9,8 @@ const PLENTY := ["mantar", "agac", "moloz", "kristal", "sarkit", "egrelti", "kut
 ## Sade takımı olan bölgede (tools/blender/sade.py), düşük kalitede göz yumulan sapma (m): içe aktarıcının sade ağlarından hatası bunu aşmayan en yalını çizilir. Yazmayan parça tam çizilir.
 ## 1280 genişlikte oyun kamerasından yan yana bakılarak seçildi.
 const SLACK := {"mumlar": 0.2, "fener": 0.26, "sutun": 0.3, "kutuk": 0.2, "vagon": 0.12, "ray": 0.21, "lahit": 0.18, "kemer": 0.3, "kok": 0.3,
-	"mantar": 0.3, "agac": 0.3, "moloz": 0.24, "kristal": 0.3, "sarkit": 0.17, "mezar": 0.3, "kemikler": 0.17, "iri": 0.17, "catlak": 0.17, "toz": 0.17, "isik": 0.2, "buz": 0.3, "parmaklik": 0.17}
+	"mantar": 0.3, "agac": 0.3, "moloz": 0.24, "kristal": 0.3, "sarkit": 0.17, "mezar": 0.3, "kemikler": 0.17, "iri": 0.17, "catlak": 0.17, "toz": 0.17, "isik": 0.2, "buz": 0.3, "parmaklik": 0.17,
+	"dalga": 0.2, "ev": 0.12, "asili": 0.1, "midye": 0.2, "cekmece": 0.12, "mektup": 0.15, "gemi": 0.15, "heykel": 0.12, "kayik": 0.12, "zincir": 0.15, "merdiven": 0.15, "pazar": 0.12, "posta": 0.12}
 const STEP := 1.2 ## Kamera bu kadar kayınca (m) yeniden doldurulur.
 const REACH := 3.4 ## Hücrenin görünme payı: karo köşesi, süsün boyu ve kamera kayması.
 const FLAT := 2.7 ## Yere yatan parçanın (karo, ot) payı: köşesi ve kamera kayması; boyu yoktur.

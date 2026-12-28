@@ -213,10 +213,20 @@ func _someone_on(at: Vector3) -> bool:
 
 func _strike(at: Vector3, data: Dictionary) -> void:
 	if _reached(player.position, at, data):
+		var fresh: bool = _can_hurt() and player.health.invulnerable <= 0.0
 		hurt_hero(data)
+		if fresh and data.has("savurma"):
+			player.push = _out(player.position, at) * float(data["savurma"])
 	for i in range(swarm.count() - 1, -1, -1):
 		if swarm.awake[i] and swarm.falling[i] <= 0.0 and _reached(swarm.pos[i], at, data):
+			if data.has("savurma") and swarm.boss_index() != i and not room.is_blocked(swarm.pos[i] + _out(swarm.pos[i], at)):
+				swarm.pos[i] += _out(swarm.pos[i], at)
 			hurt_monster(i, data)
+
+## Merkezden dışarı.
+func _out(pos: Vector3, at: Vector3) -> Vector3:
+	var way := Vector3(pos.x - at.x, 0, pos.z - at.z)
+	return way.normalized() if way.length() > 0.1 else Vector3.BACK
 
 func hurt_hero(data: Dictionary) -> void:
 	if not _can_hurt() or player.health.invulnerable > 0.0:

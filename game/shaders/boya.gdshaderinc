@@ -4,6 +4,9 @@ uniform sampler2D kabartma : hint_normal, filter_linear_mipmap;
 uniform float kenar = 0.12;
 uniform float parlak = 1.35;
 uniform float nur = 0.0; // Kendi ışığı olan boya (Mantar Ormanı): doygun mavi ve kehribar yerler ışır; ayrı çizim istemez.
+#ifdef PENCERE
+uniform float su_isik = 0.0; // Batık Şehir: yukarı bakan yüzlerde gezinen su ışığı.
+#endif
 global uniform vec4 bolge_kenar : source_color; // Bölgenin kenar ışığı ve derinlik rengi (data/gorunum.json).
 global uniform vec4 bolge_derin : source_color;
 #ifdef PENCERE
@@ -93,6 +96,19 @@ void fragment() {
 #endif
 		EMISSION += base * nur * sonme * (cold * beat + warm * (0.94 + 0.06 * sin(TIME * 7.0 + world_at.x * 3.0))) * (1.0 - 0.7 * down);
 	}
+#ifdef PENCERE
+	if (su_isik > 0.0) {
+		vec2 s = world_at * 0.7;
+		vec2 q = s;
+		for (int k = 0; k < 3; k++) {
+			float t = TIME * 0.35 + float(k) * 2.1;
+			q = s + vec2(cos(t - q.x) + sin(t + q.y), sin(t - q.y) + cos(t + q.x));
+		}
+		float ag = min(abs(sin(q.x * 1.1 + 0.4)), abs(sin(q.y * 1.1))); // İki eğrinin buluşan ağı
+		ag = 0.75 * smoothstep(0.30, 0.0, ag) * smoothstep(0.2, 0.9, 0.5 + 0.5 * sin(world_at.x * 0.31 + sin(world_at.y * 0.23 + TIME * 0.13) * 2.0)) + 0.16 * smoothstep(0.8, 0.0, ag);
+		EMISSION += (base * 0.9 + 0.02) * vec3(0.22, 1.0, 0.92) * ag * su_isik * clamp(world_n.y, 0.0, 1.0) * (1.0 - down);
+	}
+#endif
 	EMISSION += COLOR.rgb / top * event * (0.25 + fres) + vec3(0.9) * step(0.95, event);
 	EMISSION += vec3(1.0, 0.36, 0.06) * heat * (gap * 2.4 + 0.10);
 #ifdef POZLU

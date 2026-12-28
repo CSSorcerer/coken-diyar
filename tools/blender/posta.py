@@ -136,7 +136,7 @@ def yay(t, tur, son=4.0): return math.sin(math.tau * t * tur) * math.exp(-t * so
 
 class Beden:
     """Bir canavarın parçaları. koy(nesne, kemik) boyalı gövdeye, isi(nesne, kemik) parlayan yüzeye ekler."""
-    def __init__(self, mid, bones): self.mid, self.arm, self.o, self.g, self.clips = mid, rig(bones), [], [], []; self.arm.name = "iskelet"
+    def __init__(self, mid, bones): self.mid, self.arm, self.o, self.g, self.clips = mid, rig(bones), [], [], []; self.arm.name = "iskelet"; self.eklem = dict(iskelet._heads)
     def koy(self, o, how, ring=0): self.o.append(bind(o, how, ring)); return o
     def isi(self, o, how): self.g.append(bind(o, how)); return o
     def klip(self, name, sec, f): self.clips.append((name, sec, f))
@@ -147,5 +147,6 @@ def pisir(atlas, bodies, size=1024, budget=1600):
     """Bedenler tek atlası paylaşır: iki canavar, bir indirme."""
     bake([b.body for b in bodies], atlas, size // 2 if FAST else size, 6 if FAST else 14)
     for b in bodies:
+        iskelet._heads.clear(); iskelet._heads.update(b.eklem) # Uzuv çözücü kendi iskeletinin eklemlerini okusun
         for n, sec, f in b.clips: clip(b.arm, n, sec, f)
         export_rig(b.arm, join([b.body] + b.g, "canavar") if b.g else b.body, f"assets/models/{b.mid}.glb", budget)

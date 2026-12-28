@@ -140,3 +140,18 @@ def curuf(name, dark="060508", mid="1c1a22", light_="5a5a6c", olcek=5.0, kalin=.
     q = d.n("ShaderNodeVectorMath", "ADD", i0=w, i1=d.n("ShaderNodeVectorMath", "SCALE", i0=d.n("ShaderNodeTexNoise", i0=w, i2=4.0).outputs[1], i3=.16).outputs[0]).outputs[0]; e = d.vor(q, olcek, True).outputs[0]; z = d.sep(geo.outputs["Position"])[2]
     gen = d.M("ADD", kalin * .45, d.M("MULTIPLY", d.S(z, .55, .02), kalin)); yer = d.S(d.M("ADD", d.noi(w, 2.2, 3.0), d.M("MULTIPLY", d.S(z, .7, .0), .30)), .46, .60); a = d.M("MULTIPLY", d.S(d.M("DIVIDE", e, gen), 1.0, .35), yer); oz = d.M("MULTIPLY", d.S(d.M("DIVIDE", e, gen), .45, .05), yer)
     c = d.X(a, c, linear("c8480c")); return d.bitir(d.X(oz, c, linear("ffc452")), d.M("SUBTRACT", h, d.M("MULTIPLY", a, 1.2)))
+
+def dunyada(p, zincir, kemik, Mw):
+    """Kemiği üst kemiklerinden kurtarır: Mw onun dünyadaki dönüşümüdür (bırakılan kılıç, düşen kasket)."""
+    h = iskelet._heads[kemik]; M = Matrix.Translation(-h) @ dunya(p, zincir).inverted() @ Mw @ Matrix.Translation(h); loc, rot, sc = M.decompose(); e = rot.to_euler('XYZ'); p[kemik + ".p"] = tuple(loc); p[kemik] = (e.x, e.y, e.z); p[kemik + ".s"] = tuple(sc); return p
+
+def acik(prof, mat, ic, n=9, sx=1.0, y=0.0):
+    """Ağzı açık, içi karanlık kumaş boru (boş yaka, boş yen): prof [(r, z)] alttan üste; üst ağız açık."""
+    out = []
+    for pr, m, cap in ((prof, mat, 0), ([prof[-1], (prof[-1][0] * .82, prof[-1][1] - .01), (prof[-1][0] * .7, prof[-1][1] - .10)], ic, 1)):
+        bm = bmesh.new(); S = [[bm.verts.new((math.cos(a) * r * sx, y + math.sin(a) * r, z)) for a in [math.tau * (k + .5) / n for k in range(n)]] for r, z in pr]
+        for q, w in zip(S, S[1:]):
+            for k in range(n): bm.faces.new((q[k], q[(k + 1) % n], w[(k + 1) % n], w[k]))
+        if cap: bm.faces.new(S[-1])
+        bm.normal_update(); out.append(kabuk(bm, m, 50))
+    return out

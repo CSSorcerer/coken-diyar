@@ -2,10 +2,17 @@ extends RefCounted
 ## Şampiyon ve benzersizlerin özellikleri (GDD 03). Sayılar `denge.json: ozellik`.
 ## hizli, zirhli, atesli, cagiran, isinlanan, aura, vampir, tas, bolunen.
 
+const Late := preload("res://game/scripts/enemies/late_traits.gd")
+const Difficulty := preload("res://game/scripts/core/difficulty.gd")
 const Brain := preload("res://game/scripts/enemies/brain.gd")
 const ALL := ["hizli", "zirhli", "atesli", "cagiran", "isinlanan", "aura", "vampir", "tas", "bolunen"]
 const LESSER := ["hizli", "zirhli", "atesli", "aura", "vampir", "bolunen"] ## Şampiyon bunlardan birini alır.
-const CLASH := {"zirhli": "tas", "tas": "zirhli", "hizli": "isinlanan", "isinlanan": "hizli"} ## Birlikte olmaz.
+const LATE := ["buzlu", "zehirli", "yansitan", "kalkanli", "golgeli", "zamansiz", "ikiz"] ## Zorlukla gelenler (late_traits.gd, GDD 19).
+const PLAIN := ["hizli", "zirhli", "atesli", "vampir", "buzlu", "zehirli", "zamansiz"] ## Cehennem'de sıradan canavarın alabildikleri.
+## Birlikte olmaz: haksız ölüm olmasın. Ayna + ateş (mermisini kesen de yanar), ikiz + ışınlanan (iki yandan arkaya geçer),
+## taahhüt + taş ve zırh + taş (vurulmaz olur), ayna + ikiz (iki ayna hiç boşluk bırakmaz), buz + ışınlanan (yavaşlatıp arkaya geçer).
+const CLASH := {"zirhli": ["tas"], "tas": ["zirhli", "kalkanli"], "kalkanli": ["tas"], "hizli": ["isinlanan"], "isinlanan": ["hizli", "ikiz", "buzlu"],
+	"yansitan": ["atesli", "ikiz"], "atesli": ["yansitan"], "ikiz": ["isinlanan", "yansitan"], "buzlu": ["isinlanan"]}
 
 static var _rules := {}
 
@@ -16,16 +23,17 @@ static func rules() -> Dictionary:
 
 static func pick(s: RefCounted, id: String, rank: int) -> Array:
 	var out: Array = []
-	if rank == 0 or s.defs[id].has("evre_esikleri"):
+	if (rank == 0 and (Difficulty.value("siradan_ozel") <= 0.0 or s.defs[id].has("ganimetsiz") or s.rng.randf() >= Difficulty.value("siradan_ozel"))) or s.defs[id].has("evre_esikleri"):
 		return out
-	var pool: Array = (ALL if rank == 2 else LESSER).duplicate()
+	var pool: Array = PLAIN.duplicate() if rank == 0 else (ALL if rank == 2 else LESSER) + LATE.filter(Difficulty.allows)
 	for ban: String in s.defs[id].get("yasak_ozellik", []):
 		pool.erase(ban)
-	for n in 2 if rank == 2 else 1:
+	for n in rank + int(Difficulty.value("ek_nitelik")) if rank > 0 else 1:
 		var gift: String = pool[s.rng.randi_range(0, pool.size() - 1)]
 		out.append(gift)
 		pool.erase(gift)
-		pool.erase(CLASH.get(gift, ""))
+		for ban: String in CLASH.get(gift, []):
+			pool.erase(ban)
 	return out
 
 ## Türün kendi adları varsa onlardan biri.
@@ -48,11 +56,16 @@ static func full_name(s: RefCounted, i: int) -> String:
 	var plain: String = TranslationServer.translate(s.kind[i] + "_NAME")
 	if s.mind[i].has("efendi"):
 		return String(TranslationServer.translate("UI_THRALL")) % [s.mind[i]["efendi"], plain]
-	if s.champion[i] == 1 and not s.traits[i].is_empty():
-		return "%s %s" % [TranslationServer.translate("UI_TRAIT_" + String(s.traits[i][0]).to_upper()), plain]
+	if not s.traits[i].is_empty():
+		return "%s · %s" % [plain, gifts(s, i)] if s.traits[i].size() > 1 else "%s %s" % [gifts(s, i), plain]
 	return plain
 
+## Özelliklerin adları.
+static func gifts(s: RefCounted, i: int) -> String:
+	return ", ".join((s.traits[i] as Array).map(func(gift: String) -> String: return TranslationServer.translate("UI_TRAIT_" + gift.to_upper())))
+
 static func act(s: RefCounted, i: int, delta: float, hero: Vector3) -> void:
+	Late.act(s, i, delta)
 	var m: Dictionary = s.mind[i]
 	for gift: String in s.traits[i]:
 		match gift:
@@ -111,7 +124,7 @@ static func _blink(s: RefCounted, i: int, delta: float, hero: Vector3) -> void:
 
 ## Ölürken: ateş saçar; bölünecekse mirasçıların bilgisini döndürür.
 static func dying(s: RefCounted, i: int, fell: bool) -> Dictionary:
-	if fell:
+	if Late.dying(s, i, fell) or fell:
 		return {}
 	s.Act2.dying(s, i)
 	if s.traits[i].has("atesli"):

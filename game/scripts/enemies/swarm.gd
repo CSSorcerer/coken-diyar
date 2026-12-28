@@ -14,6 +14,7 @@ const Packs := preload("res://game/scripts/enemies/packs.gd")
 const Harm := preload("res://game/scripts/enemies/harm.gd")
 const Mind := preload("res://game/scripts/enemies/mind.gd")
 const Traits := preload("res://game/scripts/enemies/traits.gd")
+const Late := preload("res://game/scripts/enemies/late_traits.gd")
 const Clouds := preload("res://game/scripts/enemies/clouds.gd")
 const Moves := preload("res://game/scripts/enemies/boss_moves.gd")
 const Act2 := preload("res://game/scripts/enemies/act2.gd")
@@ -116,7 +117,7 @@ func _think(i: int, delta: float, player_pos: Vector3) -> void:
 	elif fx[i].has("korku"):
 		walk(i, delta, pos[i] * 2.0 - player_pos, 1.1)
 	else:
-		if champion[i]:
+		if not traits[i].is_empty():
 			Traits.act(self, i, delta, player_pos)
 		Brain.act(self, i, delta, player_pos)
 
@@ -126,6 +127,7 @@ func tick(delta: float, player_pos: Vector3, _minutes: float) -> float:
 	Mind.survey(self, delta, player_pos)
 	tug = Vector3.ZERO
 	Moves.tick_signs(self, delta)
+	Late.tick(self, delta, player_pos)
 	var hit := 0.0
 	var i := count() - 1
 	while i >= 0:
@@ -216,11 +218,9 @@ func _remove(i: int, fell: bool) -> void:
 	var at := pos[i]
 	var data: Dictionary = defs[kind[i]].merged({"look": look[i], "etkiler": fx[i].keys(), "boy": mind[i].get("boy", 1.0)})
 	data["tecrube"] *= RANKS[champion[i]]["tecrube"] * power
-	if mind[i].has("kopya"):
+	if mind[i].has("kopya") or mind[i].has("gitti"):
 		data.merge({"ganimetsiz": true, "tecrube": 0.0}, true)
-	if champion[i]:
-		data["sampiyon"] = true
-		data["benzersiz"] = champion[i] == 2
+	if champion[i]: data.merge({"sampiyon": true, "benzersiz": champion[i] == 2}, true)
 	Moves.forget(self, i)
 	var heirs := Traits.dying(self, i, fell)
 	var last := count() - 1

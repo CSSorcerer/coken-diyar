@@ -94,6 +94,8 @@ static func _bolt(w: RefCounted, e: Dictionary, delta: float) -> bool:
 			continue
 		if (e["vurulan"] as Array).any(func(m: Dictionary) -> bool: return is_same(m, swarm.mind[i])):
 			continue
+		if swarm.Late.returns(swarm, i, e["vel"]):
+			return false
 		if w.book.skills[e["id"]].has("patla_yaricap"): # Değdiği yerde patlar (kinds.gd).
 			e["patla"] = true
 			return false

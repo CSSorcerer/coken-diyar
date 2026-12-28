@@ -13,7 +13,7 @@ static func resist(s: RefCounted, i: int, type: String) -> float:
 	var out := float((s.defs[s.kind[i]].get("direnc", {}) as Dictionary).get(type, 0.0))
 	if type != "fiziksel" and out >= 0.0: # Zorluk: zaaf zaaf olarak kalır (GDD 19).
 		out += Difficulty.value("canavar_direnc")
-	if s.champion[i] and s.traits[i].has("tas"):
+	if s.traits[i].has("tas"):
 		out += 0.6 if type == "fiziksel" else 0.25
 	if type == "ates" and s.traits[i].has("atesli"): # Kendi ateşinden az yanar.
 		out = maxf(out, MOST)
@@ -23,6 +23,7 @@ static func resist(s: RefCounted, i: int, type: String) -> float:
 static func dealt(s: RefCounted, i: int, amount: float, type: String) -> float:
 	if s.traits[i].has("zirhli"):
 		amount *= 0.6
+	amount *= s.Late.guard(s, i)
 	if type == "isik" and s.defs[s.kind[i]].has("isiga_bakar"):
 		s.Act3.dazzle(s, i, s.defs[s.kind[i]]["isiga_bakar"])
 	if s.Act3.exposed(s, i): # Yanan lambanın dibinde.
@@ -34,6 +35,7 @@ static func dealt(s: RefCounted, i: int, amount: float, type: String) -> float:
 static func afflict(s: RefCounted, i: int, kind: String, power: float, time: float) -> bool:
 	if s.mind[i].has("heykel") or (s.mind[i].has("sicrar") and kind in Status.HOLDS): # Heykel zaten buz; havadaki asılı kalmaz.
 		return false
+	time = s.Late.hold(s, i, kind, time)
 	var guard := float((s.defs[s.kind[i]].get("etki_direnc", {}) as Dictionary).get(kind, 0.0))
 	if s.champion[i] == 2 and kind in ["sersem", "korku", "donma"]:
 		guard = maxf(guard, 0.5) # Benzersiz sürüklenmez.
@@ -71,7 +73,7 @@ static func touch(s: RefCounted, i: int, best: float) -> float:
 	if s.mind[i].has("gizli") or s.mind[i].has("heykel") or Status.stopped(s.fx[i]):
 		return best
 	s.mind[i]["degdi"] = true
-	return heavier(s, best, s.damage_of(i), s.defs[s.kind[i]].get("vurus", {}), s.mind[i])
+	return heavier(s, best, s.damage_of(i), s.Late.bite(s, i, s.defs[s.kind[i]].get("vurus", {})), s.mind[i])
 
 ## Darbe kahramana işler: hasar türüyle, etki torbasına, vampir geri beslenir.
 static func strike_hero(player: Node3D, s: RefCounted, amount: float, invuln: float) -> void:

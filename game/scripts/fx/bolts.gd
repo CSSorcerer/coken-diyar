@@ -108,6 +108,8 @@ func _eye_fire() -> void:
 		if not swarm.shots.any(func(x: Dictionary) -> bool: return is_same(x, old)):
 			_eye_out(old)
 	for shot: Dictionary in swarm.shots:
+		if shot.get("cizim", "") != "": # Mektup, sayfa, kelime: enemies/act2_view.gd çizer.
+			continue
 		if not shot.has("iz"):
 			shot["iz"] = shot["pos"]
 			shot["tohum"] = s.rng.randf() * TAU
@@ -131,6 +133,10 @@ func _eye_out(shot: Dictionary) -> void:
 	var out: Sprites = s.sprites
 	var at: Vector3 = shot["pos"]
 	if not s.seen(at):
+		return
+	if shot.get("cizim", "") != "":
+		out.burst(Sprites.LETTER, Sprites.TUMBLE, at, 1, 1.8, 2.0, 0.2, Color.WHITE, 0.0, 4.0, shot["dir"], 1.4)
+		out.burst(Sprites.SPARK, Sprites.FACE, at, 3, 2.0, 0.5, 0.22, Color(DANGER, 1.0), 1.0, 3.0)
 		return
 	out.fly(Sprites.FLASH, Sprites.FACE, at, Vector3.ZERO, 0.16, 0.6, 1.3, Color(DANGER, 0.9), 1.0)
 	out.burst(Sprites.TONGUE, Sprites.FACE, at, 3, 1.4, 0.5, 0.4, Color(EYE, 0.8), 1.0, -1.0, shot["dir"])

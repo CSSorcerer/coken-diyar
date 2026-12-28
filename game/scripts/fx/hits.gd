@@ -2,6 +2,7 @@ extends RefCounted
 ## Vuruş (GDD 15): gövde darbe yönüne savrulur, kısa donar, türüne göre parça kopar, ışık yarada kalır. Hasar ve hız değişmez.
 
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
+const Act2 := preload("res://game/scripts/fx/deaths_act2.gd")
 
 var s: Node3D
 var swarm: RefCounted
@@ -41,7 +42,7 @@ func struck(at: Vector3, amount: float) -> void:
 		way = Vector3.RIGHT.rotated(Vector3.UP, s.rng.randf() * TAU)
 	var share := clampf(amount / full_hp(i), 0.05, 1.0)
 	var body := body_of(swarm.kind[i])
-	var weight: float = {"kabuk": 1.0, "kefen": 1.25, "plaka": 0.5, "mezar": 0.12, "toprak": 0.8, "yas": 0.7, "kagit": 1.6}[body]
+	var weight: float = {"kabuk": 1.0, "kefen": 1.25, "plaka": 0.5, "mezar": 0.12, "toprak": 0.8, "yas": 0.7, "kagit": 1.6}.get(body, Act2.BODIES.get(body, [1.0])[0])
 	d["itme"] = way * float(s.cfg["vurus"]["savrulma"]) * weight * (0.6 + 0.4 * share)
 	d["dur"] = s.cfg["vurus"]["donma_sn"]
 	d["yara"] = clampf(1.0 - swarm.hp[i] / full_hp(i), 0.15, 1.0)
@@ -52,7 +53,7 @@ func struck(at: Vector3, amount: float) -> void:
 	_fresh += 1
 	if _fresh > 5 or not s.seen(at):
 		return
-	var tall: float = {"kabuk": 0.55, "kefen": 0.95, "plaka": 0.8, "mezar": 1.7, "toprak": 0.9, "yas": 1.3, "kagit": 1.1}[body]
+	var tall: float = {"kabuk": 0.55, "kefen": 0.95, "plaka": 0.8, "mezar": 1.7, "toprak": 0.9, "yas": 1.3, "kagit": 1.1}.get(body, Act2.BODIES.get(body, [0.0, 0.8])[1])
 	impact(body, at - way * 0.35 + Vector3(0, tall, 0), way, share)
 	s.say("vurus_" + body)
 
@@ -91,6 +92,8 @@ func impact(body: String, at: Vector3, way: Vector3, share := 0.4) -> void:
 		"kagit": # Güveler: kanat tozu ve kemirilmiş kâğıt kırpıntısı.
 			out.burst(Sprites.LETTER, Sprites.TUMBLE, at, 2, 2.4, 2.0, 0.14, Color(1.0, 0.94, 0.8), 0.0, 3.0, way, 1.6)
 			out.burst(Sprites.PETAL, Sprites.TUMBLE, at, 3, 2.0, 1.6, 0.12, Color(0.72, 0.62, 0.5), 0.0, 2.0, way, 1.6)
+		_:
+			Act2.impact(s, body, at, way, share)
 
 ## Boş giden ya da taşa çarpan ışık: düşer, yuvarlanır, söner.
 func fizzle(at: Vector3, way: Vector3) -> void:

@@ -126,14 +126,16 @@
    "evre": 2,
    "tur": "fener_sonsun",
    "adet": 4,
-   "yerine": "parlak_mantar"
+   "yerine": "parlak_mantar",
+   "yer_m": 9.5
   },
   {
    "evre": 3,
    "tur": "kenar_cok",
    "halka": 2,
    "birakir": "ziplatan_sapka",
-   "adet": 4
+   "adet": 4,
+   "yer_m": 6.0
   }
  ],
  "arkadan": 1.5,

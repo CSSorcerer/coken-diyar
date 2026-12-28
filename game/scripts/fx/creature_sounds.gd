@@ -44,6 +44,11 @@ func struck(at: Vector3, _amount: float) -> void:
 			return
 	audio.event("canavar_vurulur", at)
 
+## Boss'un kendi olayı (vellum_darbe); boss yoksa Bekçi'ninki.
+func boss(what: String) -> String:
+	var i: int = swarm.boss_index()
+	return of(swarm.kind[i] if i >= 0 else "BOS_001", what)
+
 ## Şampiyon ve benzersiz daha iri: sesi kalın.
 func _size(i: int) -> float:
 	return [1.0, 0.86, 0.78][swarm.champion[i]] if not swarm.defs[swarm.kind[i]].has("evre_esikleri") else 1.0
@@ -97,21 +102,23 @@ func _watch(i: int, d: Dictionary, step: float) -> void:
 	var data: Dictionary = swarm.defs[kind]
 	if data.has("hucum_hizi") and swarm.phase[i] != d["ses_evre"]:
 		if swarm.phase[i] > 0:
-			audio.event("toslayan_hazirlanir" if swarm.phase[i] == 1 else "toslayan_hucum", at, 0.0, _size(i))
+			if not data.has("sekme"): # Kütüğün kendi sesi `did`ten gelir.
+				audio.event("toslayan_hazirlanir" if swarm.phase[i] == 1 else "toslayan_hucum", at, 0.0, _size(i))
 	d["ses_evre"] = swarm.phase[i]
 	if d["clip"] != d["ses_klip"]:
 		d["ses_klip"] = d["clip"]
 		if d["clip"] == "attack" and not data.has("menzil"):
 			audio.event(of(kind, "saldirir"), at, 0.0, _size(i))
 		elif d["clip"] == "cast" and data.has("evre_esikleri"):
-			audio.event("bekci_cagirir", at)
+			audio.event(of(kind, "cagirir"), at)
 
 ## Gözcü mermileri: çıkışı ve bittiği yer.
 func _fly() -> void:
 	_round += 1
 	for shot: Dictionary in swarm.shots:
 		if not shot.has("ses"):
-			audio.event("gozcu_atar", shot["pos"])
+			if shot.get("cizim", "") in ["", "ses"]: # Sayfa ve zarfın sesi hamlesiyle gelir.
+				audio.event("gozcu_atar", shot["pos"])
 			_shots.append(shot)
 		shot["ses"] = _round
 	for n in range(_shots.size() - 1, -1, -1):

@@ -33,10 +33,10 @@ void fragment() {
 		light = ton * dark;
 	} else if (d.x > 6.5) { // Çağrı: ses halkaları içe akar, kenarı turuncu.
 		float rim = smoothstep(0.03, 0.0, abs(r - 0.97));
-		float kol = smoothstep(0.62, 0.95, sin(atan(p.y, p.x) * 9.0 + r * 9.0 + n * 3.0) * 0.5 + 0.5);
+		float kol = smoothstep(0.86, 0.99, sin(atan(p.y, p.x) * 22.0 + r * 5.0 + n * 2.0) * 0.5 + 0.5);
 		float dalga = smoothstep(0.35, 0.0, abs(fract(r * 5.0 + TIME * 1.3) - 0.5)) * smoothstep(1.0, 0.7, r);
 		dark = step(r, 1.0) * (0.12 + 0.2 * r * r) + rim * 0.5;
-		light = TEHLIKE * step(r, 1.0) * (rim * 1.1 * blink + kol * dalga * 0.75 * (0.35 + 0.65 * r)) + vec3(1.0, 0.45, 0.12) * dalga * 0.05;
+		light = TEHLIKE * step(r, 1.0) * (rim * 1.1 * blink + kol * dalga * 1.2 * (0.35 + 0.65 * r)) + vec3(1.0, 0.45, 0.12) * dalga * 0.05;
 	} else if (d.x > 5.5) { // Satır: kelime yol boyunca alt alta yazılır; sayfa gibi okunur.
 		float yol = 1.0 - UV.y;
 		float yazildi = smoothstep(yol, yol + 0.08, t * 1.7);

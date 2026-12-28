@@ -3021,5 +3021,53 @@
  "MDL_117": {
   "ad": "Buzdolabı eşyaları ve kahraman mermileri",
   "status": "planned"
+ },
+ "SFX_136": {
+  "ad": "mantar puf: spor çıkar",
+  "status": "active"
+ },
+ "SFX_137": {
+  "ad": "küçük mantar: ince, meraklı ses",
+  "status": "active"
+ },
+ "SFX_138": {
+  "ad": "yutulan çanın son, gerçek sesi",
+  "status": "active"
+ },
+ "SFX_139": {
+  "ad": "kök yerden fışkırır",
+  "status": "active"
+ },
+ "SFX_140": {
+  "ad": "yitik güvercin: boğuk kur",
+  "status": "active"
+ },
+ "SFX_141": {
+  "ad": "kütük yuvarlanır: tahta ve çember",
+  "status": "active"
+ },
+ "SFX_142": {
+  "ad": "Ödünç Ses çağırır: tanıdık, ama ağzı yok",
+  "status": "active"
+ },
+ "SFX_143": {
+  "ad": "spor bulutu patlar",
+  "status": "active"
+ },
+ "SFX_144": {
+  "ad": "Parşömen Ana okur: binlerce sayfanın sesi",
+  "status": "active"
+ },
+ "SFX_145": {
+  "ad": "sayfalar savrulur",
+  "status": "active"
+ },
+ "SFX_146": {
+  "ad": "bütün sayfalar aynı anda yere iner",
+  "status": "active"
+ },
+ "SFX_147": {
+  "ad": "Parşömen Ana inler: evre değişir",
+  "status": "active"
  }
 }

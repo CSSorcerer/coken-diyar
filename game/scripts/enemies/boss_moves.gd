@@ -189,4 +189,9 @@ static func _turn(s: RefCounted, i: int, stage: int, data: Dictionary) -> void:
 		s.did.emit("boss_sozu", s.pos[i], {"id": s.kind[i], "evre": n})
 		for change: Dictionary in data.get("arena", []):
 			if int(change["evre"]) == n:
-				s.did.emit("arena", s.pos[i], change.merged({"id": s.kind[i]}))
+				var spots: Array[Vector3] = [] # Yeni biten mantarların yeri; bölge mekaniği buraya kurar.
+				for k in int(change.get("adet", 0)):
+					var at := Vector3.RIGHT.rotated(Vector3.UP, TAU * (k + 0.5) / float(change["adet"])) * float(change["yer_m"])
+					if s.ground.is_walkable(at):
+						spots.append(at)
+				s.did.emit("arena", s.pos[i], change.merged({"id": s.kind[i], "yerler": spots}))

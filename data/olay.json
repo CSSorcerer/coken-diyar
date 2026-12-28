@@ -10,7 +10,7 @@
   "iz_omru": 7.0,
   "canavar_uzaklik": 11.0
  },
- "beden": {"ENM_001": "kabuk", "ENM_002": "kefen", "ENM_003": "plaka", "ENM_004": "toprak", "ENM_005": "yas", "ENM_006": "kagit", "BOS_001": "mezar"},
+ "beden": {"ENM_001": "kabuk", "ENM_002": "kefen", "ENM_003": "plaka", "ENM_004": "toprak", "ENM_005": "yas", "ENM_006": "kagit", "BOS_001": "mezar", "ENM_010": "mantar", "ENM_011": "can", "ENM_012": "kok", "ENM_013": "tuy", "ENM_014": "kutuk", "ENM_015": "pelerin", "ENM_016": "mantar", "BOS_002": "kitap"},
  "mermi": {"ITM_014": "posta", "ITM_015": "toprak"},
  "olu_kalma_sn": 9.0,
  "vurus": {"donma_sn": 0.05, "savrulma": 0.42, "yara_soguma_sn": 2.6},

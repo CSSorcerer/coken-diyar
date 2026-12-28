@@ -6,7 +6,7 @@ const Drover := preload("res://game/scripts/enemies/act2_log.gd")
 const Far := preload("res://game/scripts/enemies/act2_far.gd")
 const KNOWN := {"pusu": true, "destek": true, "dalgic": true, "nisan": true, "hucum": true}
 enum { UST, DAL, ALT, CIK } ## Kökayak.
-const TIP := 0.26 ## Kökayak pusuda: yalnız levhasının ucu görünen an (burst klibi, sn).
+const TIP := 0.36 ## Kökayak pusuda: yalnız kök uçları görünen an; yerdeki kök yıldızı süsüne benzer (burst klibi, sn).
 
 static func act(s: RefCounted, i: int, delta: float, hero: Vector3, data: Dictionary) -> void:
 	match data["davranis"]:
@@ -26,7 +26,7 @@ static func act(s: RefCounted, i: int, delta: float, hero: Vector3, data: Dictio
 
 # --- Pusu: uyuyan ne kılıkta durur ---
 
-## Bölgeye konurken ve yerine dönünce: Şapkacık yere oturup mantar, Kökayak gömülüp yol levhası olur; Ödünç Ses sırtını döner.
+## Bölgeye konurken ve yerine dönünce: Şapkacık yere oturup mantar, Kökayak gömülür, yalnız kök uçları görünür; Ödünç Ses sırtını döner.
 static func settle(s: RefCounted, i: int) -> void:
 	var m: Dictionary = s.mind[i]
 	match s.defs[s.kind[i]].get("davranis", ""):
@@ -76,7 +76,8 @@ static func _capling(s: RefCounted, i: int, delta: float, hero: Vector3, data: D
 			m.erase("gizli")
 			m.erase("kalk")
 			s.Moves.play(m, "rise", 0.8)
-			s.Mind.omen(s, "firla", s.pos[i], float(data["pusu"]["yaricap"]), float(data["pusu"]["hazirlik"]), s.damage_of(i) * float(data["pusu"]["hasar"]))
+			if s.pos[i].distance_to(hero) < 2.8:
+				s.Mind.omen(s, "firla", s.pos[i], float(data["pusu"]["yaricap"]), float(data["pusu"]["hazirlik"]), s.damage_of(i) * float(data["pusu"]["hasar"]))
 			s.did.emit("kalk", s.pos[i], {"id": s.kind[i]})
 		return
 	if s.Moves.playing(m, delta):

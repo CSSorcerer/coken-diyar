@@ -12,7 +12,9 @@ static func advance(d: Dictionary, s: RefCounted, i: int, delta: float, player_p
 	var at: Vector3 = s.pos[i]
 	var to := player_pos - at
 	if not d.has("clip"):
-		d.merge({"clip": "idle", "t": randf() * 1.5, "from": 0.0, "mix": 1.0, "at": at, "speed": 0.0, "face": atan2(to.x, to.z), "timer": s.timer[i]})
+		d.merge({"clip": "idle", "t": randf() * 1.5, "from": 0.0, "mix": 1.0, "at": at, "speed": 0.0, "face": atan2(to.x, to.z) + (PI if s.mind[i].has("arkadan") else 0.0), "timer": s.timer[i]})
+		if s.mind[i].has("klip"): # Kılıkta doğan, yerine oturmuş başlar.
+			d.merge({"clip": s.mind[i]["klip"], "t": 9.0}, true)
 	if d.get("dur", 0.0) > 0.0: # Vuruş donması: yalnız duruş bekler, oyun akar.
 		d["dur"] -= delta
 		d["at"] = at

@@ -7,6 +7,7 @@ const MAP := {
 	"bosa": "isik_tasa", ## Boşa giden ışık taşa çarpar.
 	"kabuk_catlar": "yonga", "plaka_duser": "cakil", "goz_soner": "alev_soner",
 	"kanat": "karga",
+	"can_son_ses": "can_son_ses", "kutuk_yarilir": "kutuk_yarilir", "sayfalar_birakilir": "sayfalar_birakilir", "sayfalar_iner": "sayfalar_iner", "kitap_kapandi": "kitap_kapandi",
 }
 
 ## Sesi başka dosyanın çaldığı olaylar; yeni bir istek ya buraya ya MAP'e yazılır (test bakar).

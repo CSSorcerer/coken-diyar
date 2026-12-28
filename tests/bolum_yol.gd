@@ -25,7 +25,7 @@ func test_perde_yolu() -> void:
 			continue
 		var at: String = plan["ilk"]
 		var walked: Array = []
-		while db.get_data(at).has("cikis") and walked.size() < 9: # Çıkışlar arenaya kadar kopmadan gider.
+		while db.has_id(at) and db.get_data(at).has("cikis") and walked.size() < 9: # Çıkışlar arenaya kadar kopmadan gider.
 			walked.append(at)
 			t.check(Acts.of_map(db, at) == n, at + " başka perdede")
 			at = db.get_data(at)["cikis"]

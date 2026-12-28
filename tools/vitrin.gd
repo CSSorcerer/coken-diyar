@@ -1,5 +1,5 @@
 extends SceneTree
-## Modellerin oyun içi resmini çeker: `tools/vitrin.sh <harita> <sahne> <resim> [kareler]`. Harita `kasaba` olabilir. Sahne: sira | dovus | olum | boss | kurye:<klip>:<0-1> | gez:<x>:<z> (oyun kamerası; `gez:yol:0.5` giriş-çıkış yolunun ortası, `gez:parca:kamp` o süsün önü) | ganimet | tuzak:<TRP kimliği> | yikim:<sutun|melek|agac|tavan|fener|tuzak|karo|boss|boss3> (vitrin_yikim.gd) | olay:<ad> (vitrin_olay.gd) | perde2:<sahne> (vitrin_perde2.gd) | mekanik:<ad> (vitrin_mekanik.gd) | gorev:<QST kimliği>[:bul] | canavar:<MDL+MDL>:<klip>:<0-1> (vitrin_canavar.gd). Birden çok kare virgülle: resim_1.png ...
+## Modellerin oyun içi resmini çeker: `tools/vitrin.sh <harita> <sahne> <resim> [kareler]`. Harita `kasaba` olabilir. Sahne: sira | dovus | olum | boss | kurye:<klip>:<0-1> | gez:<x>:<z> (oyun kamerası; `gez:yol:0.5` giriş-çıkış yolunun ortası, `gez:parca:kamp` o süsün önü) | ganimet | tuzak:<TRP kimliği> | yikim:<sutun|melek|agac|tavan|fener|tuzak|karo|boss|boss3> (vitrin_yikim.gd) | olay:<ad> (vitrin_olay.gd) | perde2:<sahne> (vitrin_perde2.gd) | perde4:<sahne> (vitrin_canavar4.gd) | mekanik:<ad> (vitrin_mekanik.gd) | gorev:<QST kimliği>[:bul] | canavar:<MDL+MDL>:<klip>:<0-1> (vitrin_canavar.gd). Birden çok kare virgülle: resim_1.png ...
 
 const LINE := {"ENM_001": Vector3(-2.6, 0, 0.6), "ENM_002": Vector3(1.9, 0, -1.7), "ENM_003": Vector3(3.0, 0, 0.9)}
 
@@ -8,6 +8,7 @@ const Events := preload("res://tools/vitrin_olay.gd")
 const Land := preload("res://tools/vitrin_mekanik.gd")
 const Act2 := preload("res://tools/vitrin_perde2.gd")
 const Act3 := preload("res://tools/vitrin_perde3.gd")
+const Act4 := preload("res://tools/vitrin_canavar4.gd")
 const Beasts := preload("res://tools/vitrin_canavar.gd")
 
 var main: Node
@@ -93,6 +94,8 @@ func _process(_delta: float) -> bool:
 			Act2.start(main, args[1].trim_prefix("perde2:"))
 		if args[1].begins_with("perde3:"):
 			Act3.start(main, args[1].trim_prefix("perde3:"))
+		if args[1].begins_with("perde4:"):
+			Act4.start(main, args[1].trim_prefix("perde4:"))
 		if args[1].begins_with("canavar:"):
 			Beasts.show(main, args[1])
 		if args[1] == "ganimet":
@@ -127,6 +130,9 @@ func _process(_delta: float) -> bool:
 	if args[1].begins_with("perde3:"):
 		Act3.step(main, args[1].trim_prefix("perde3:"), n)
 		Act3.look(main, args[1].trim_prefix("perde3:"))
+	if args[1].begins_with("perde4:"):
+		Act4.step(main, args[1].trim_prefix("perde4:"), n)
+		Act3.look(main, "")
 	if args[1] == "olum" and n == 30:
 		swarm.damage_area(hero.position, 30.0, 99999.0)
 	if args[1] == "sira":

@@ -17,7 +17,7 @@ func tick(stage: Node3D) -> void:
 	swarm = s.main.swarm_view.swarm
 	if swarm.packs.has(-7):
 		for k: Dictionary in swarm.packs[-7]["koz"]:
-			if s.seen(k["pos"], 15.0):
+			if s.seen(k["pos"], 12.0):
 				_ember(k)
 	for shot: Dictionary in swarm.shots:
 		if shot.get("cizim", "") in ["damgali", "kul_mektup"]:
@@ -38,9 +38,11 @@ func _ember(k: Dictionary) -> void:
 	var wide: float = float(k["yari"]) * 2.0
 	var beat := 0.85 + 0.15 * sin(out.clock * 5.0 + float(k["tohum"]) * 9.0)
 	var turn: float = float(k["tohum"]) * TAU
-	out.now(Sprites.MIST, Sprites.FLAT, k["pos"] + Vector3(0, 0.10, 0), wide * 1.1, 0.0, Color(0.04, 0.02, 0.02, 0.8 * minf(life * 3.0, 1.0)), 0.0, turn)
-	out.now(Sprites.CRACK, Sprites.FLAT, k["pos"] + Vector3(0, 0.115, 0), wide * 0.95, 0.0, Color(EMBER, sqrt(life) * beat), 1.0, turn)
-	out.now(Sprites.GLOW, Sprites.FLAT, k["pos"] + Vector3(0, 0.12, 0), wide * 1.25, 0.0, Color(EMBER, 0.55 * life * beat), 1.0)
+	out.now(Sprites.MIST, Sprites.FLAT, k["pos"] + Vector3(0, 0.10, 0), wide * 1.35, 0.0, Color(0.02, 0.01, 0.012, 1.3 * minf(life * 3.0, 1.0)), 0.0, turn)
+	out.now(Sprites.RING, Sprites.FLAT, k["pos"] + Vector3(0, 0.115, 0), wide * 1.05, 0.0, Color(DANGER, 1.2 * sqrt(life) * beat), 1.0, turn)
+	out.now(Sprites.GLOW, Sprites.FLAT, k["pos"] + Vector3(0, 0.12, 0), wide * 1.1, 0.0, Color(1.0, 0.55, 0.16, 1.1 * life * beat), 1.0)
+	var flick: float = out.clock * 9.0 + turn
+	out.now(Sprites.TONGUE + int(flick) % 2, Sprites.FACE, k["pos"] + Vector3(0.2 * sin(turn), 0.2 + 0.12 * life, 0.2 * cos(turn)), wide * (0.25 + 0.3 * life) * (0.9 + 0.1 * sin(flick)), 0.0, Color(EMBER, 1.1 * minf(life * 2.0, 1.0)), 1.0)
 	if s.rng.randf() < 0.05 * life:
 		out.fly(Sprites.TONGUE, Sprites.FACE, k["pos"] + Vector3(s.rng.randf_range(-0.3, 0.3), 0.2, s.rng.randf_range(-0.3, 0.3)), Vector3(0, 0.7, 0), 0.5, 0.35, 0.1, Color(EMBER, 0.9), 1.0)
 
@@ -64,12 +66,13 @@ func _lure(i: int) -> void:
 	var at: Vector3 = swarm.pos[i]
 	var beat := 0.92 + 0.08 * sin(out.clock * 6.0 + at.x)
 	out.now(Sprites.GLOW, Sprites.FLAT, at + Vector3(0, 0.12, 0), 5.0, 0.0, Color(LAMP, 0.34 * beat), 1.0)
-	out.now(Sprites.GLOW, Sprites.FACE, at + Vector3(-0.06, 2.1, 0.1), 1.5, 0.0, Color(LAMP, 0.55 * beat), 1.0)
+	var face := float(swarm.look[i].get("face", 0.0)) # Oltası öne eğiktir.
+	out.now(Sprites.GLOW, Sprites.FACE, at + Vector3(sin(face) * 0.42, 1.5, cos(face) * 0.42), 1.3, 0.0, Color(LAMP, 0.55 * beat), 1.0)
 	out.now(Sprites.MIST, Sprites.FLAT, at + Vector3(0, 0.1, 0), 1.7, 0.0, Color(0.03, 0.12, 0.13, 0.6), 0.1, at.z)
 	if swarm.mind[i].has("sahte"): # Yem: gerçek altının parıltısı, ama titremez.
 		var gold: Vector3 = swarm.mind[i]["sahte"]
 		for n in 3:
-			out.now(Sprites.COIN, Sprites.FLAT, gold + Vector3((n - 1) * 0.16, 0.14 + n * 0.01, 0.1 * (n % 2)), 0.24, 0.0, GOLD, 0.4, n * 1.3)
+			out.now(Sprites.COIN, Sprites.FLAT, gold + Vector3((n - 1) * 0.16, 0.14 + n * 0.01, 0.1 * (n % 2)), 0.32, 0.0, GOLD, 0.4, n * 1.3)
 		out.now(Sprites.GLOW, Sprites.FLAT, gold + Vector3(0, 0.12, 0), 1.2, 0.0, Color(GOLD, 0.5), 1.0)
 		out.now(Sprites.FLASH, Sprites.FACE, gold + Vector3(0.1, 0.25, 0), 0.4 + 0.25 * maxf(sin(out.clock * 2.2 + at.x), 0.0), 0.0, Color(1.0, 0.95, 0.75, 0.9), 1.0)
 

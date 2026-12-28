@@ -74,6 +74,7 @@ func tick(delta: float) -> void:
 	deeds.tick(delta)
 	vellum.tick(delta)
 	deeds3.tick(delta)
+	deeds4.tick(delta)
 	foreman.tick(delta)
 	for n in range(_cooling.size() - 1, -1, -1):
 		var c := _cooling[n]

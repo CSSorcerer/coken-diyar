@@ -140,7 +140,7 @@ static func _appear(s: RefCounted, i: int, hero: Vector3, lunge: Dictionary) -> 
 	var back: Vector3 = s.Moves.flat_way(s.pos[i], hero).rotated(Vector3.UP, s.rng.randf_range(-1.2, 1.2))
 	for turn: float in [0.0, 0.8, -0.8, 1.6, -1.6, 2.4, -2.4, PI]:
 		var spot: Vector3 = hero + back.rotated(Vector3.UP, turn) * float(lunge["yer_m"])
-		if s.ground.is_walkable(spot) and not s.ground.is_blocked(spot):
+		if s.ground.is_walkable(spot) and not s.ground.is_blocked(spot) and s.Brain.sees(s, spot, hero) and (s.solids == null or s.solids.hit(spot, 0.25).is_empty()):
 			s.did.emit("belirir", spot, {"id": s.kind[i], "eski": s.pos[i]})
 			s.pos[i] = Vector3(spot.x, 0, spot.z)
 			break

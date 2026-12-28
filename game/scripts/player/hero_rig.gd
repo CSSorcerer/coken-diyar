@@ -167,4 +167,5 @@ func _idle(delta: float, resting: bool) -> void:
 		if before < row[1] and _still >= row[1] and anim.has_animation(row[0]):
 			var kept := _still
 			_once(row[0])
+			Audio.event("eselenir" if row[0] == "scratch" else "pelerin")
 			_still = kept

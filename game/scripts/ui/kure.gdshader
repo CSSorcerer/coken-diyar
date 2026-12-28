@@ -1,6 +1,10 @@
 shader_type canvas_item;
 // Can ve mana küresi: tek çizimde iki küre. Köşe rengi: r doluluk, g tür (0 can, 1 mana), b çalkantı, a çatlak.
 // TEXTURE: R akan leke, G cam çatlağı, B kabarcık lekesi (tools/arayuz/atlas.py: glass).
+// Sağ kürenin üç tonu sınıfın kaynağına göredir (CHR `kaynak.renk`); verilmezse mananın mavisi.
+uniform vec3 kaynak_derin = vec3(0.01, 0.03, 0.16);
+uniform vec3 kaynak_govde = vec3(0.05, 0.15, 0.50);
+uniform vec3 kaynak_sicak = vec3(0.36, 0.68, 1.0);
 varying vec4 orb;
 
 void vertex() {
@@ -24,9 +28,9 @@ void fragment() {
 	vec2 q = p * (0.42 + 0.16 * r);
 	float flow = texture(TEXTURE, q + vec2(t * 0.021, -t * 0.045)).r;
 	float swirl = texture(TEXTURE, q * 1.7 + vec2(flow * 0.35 - t * 0.03, t * 0.03)).r;
-	vec3 deep = mix(vec3(0.13, 0.005, 0.02), vec3(0.01, 0.03, 0.16), orb.g);
-	vec3 body = mix(vec3(0.50, 0.03, 0.045), vec3(0.05, 0.15, 0.50), orb.g);
-	vec3 hot = mix(vec3(0.98, 0.34, 0.16), vec3(0.36, 0.68, 1.0), orb.g);
+	vec3 deep = mix(vec3(0.13, 0.005, 0.02), kaynak_derin, orb.g);
+	vec3 body = mix(vec3(0.50, 0.03, 0.045), kaynak_govde, orb.g);
+	vec3 hot = mix(vec3(0.98, 0.34, 0.16), kaynak_sicak, orb.g);
 	float heat = smoothstep(0.30, 0.78, flow * 0.55 + swirl * 0.55);
 	vec3 liquid = mix(deep, body, 0.12 + 0.80 * z * (0.30 + 0.85 * heat));
 	liquid += hot * pow(max(heat, 0.0), 4.0) * 0.38 * z;

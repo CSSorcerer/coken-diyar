@@ -26,6 +26,7 @@ var player: Node3D ## Işınlanma ve atılma için; testte boş olabilir.
 var engine := Engine_.new()
 var auras := {} ## Öğrenilmiş haleler: SKL kimliği -> sıradaki vuruşa kalan süre.
 var aim := Vector3.INF ## Farenin gösterdiği yer.
+var casting := "" ## Son kullanılan yetenek (ses ve görüntü adını buradan alır).
 var _trail_left := 0.0
 var _trail_hit := 0.0
 var _listening := false
@@ -136,6 +137,7 @@ func use(slot: int, from: Vector3, facing: Vector3) -> bool:
 	if not vitals.spend(mana_of(id)):
 		return false
 	cooldowns[id] = wait_of(id)
+	casting = id
 	match s["davranis"]:
 		"patlama":
 			engine.strike(id, from, reach(id), damage_of(id))

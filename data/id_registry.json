@@ -2382,6 +2382,66 @@
   "ad": "karga: leşin yerini bilir",
   "status": "active"
  },
+ "SFX_156": {
+  "ad": "Tavuk gıdaklar (atış, hazırlık)",
+  "status": "active"
+ },
+ "SFX_157": {
+  "ad": "Ötüş: güneşi çağırır",
+  "status": "active"
+ },
+ "SFX_158": {
+  "ad": "civciv",
+  "status": "active"
+ },
+ "SFX_159": {
+  "ad": "yumurta çatlar, civciv çıkar",
+  "status": "active"
+ },
+ "SFX_160": {
+  "ad": "yumurta patlar",
+  "status": "active"
+ },
+ "SFX_161": {
+  "ad": "kanat çırpar",
+  "status": "active"
+ },
+ "SFX_162": {
+  "ad": "şafak halkası: ışık kabarır",
+  "status": "active"
+ },
+ "SFX_163": {
+  "ad": "küçük güneş doğar",
+  "status": "active"
+ },
+ "SFX_164": {
+  "ad": "Old Redcomb iner ve öter",
+  "status": "active"
+ },
+ "SFX_165": {
+  "ad": "gaga vurur",
+  "status": "active"
+ },
+ "SFX_166": {
+  "ad": "telekler savrulur",
+  "status": "active"
+ },
+ "SFX_167": {
+  "ad": "Tavuk yaralanır",
+  "status": "active"
+ },
+ "SFX_168": {
+  "ad": "Tavuk'un son sözü",
+  "status": "active"
+ },
+ "SFX_169": {
+  "ad": "büyük göç geçer",
+  "status": "active"
+ },
+ "SFX_170": {
+  "ad": "toprağı eşeler, sonra utanır",
+  "status": "active"
+ },
  "SKL_001": {
   "ad": "Koli Fırlat",
   "status": "active"

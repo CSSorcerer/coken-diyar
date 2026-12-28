@@ -90,6 +90,8 @@ func _mate(e: Dictionary, delta: float) -> void:
 		h.fx.now(Fx.GLOW, h.fx.facing(at + Vector3(0, 1.9 + e["yuk"], 0), 2.6 + 0.2 * sin(_time * 5.0)), h.DAWN, 0.35)
 		if randf() < delta * 5.0:
 			h.out().fly(Sprites.SPARK, Sprites.FACE, at + Vector3(randf_range(-0.5, 0.5), randf_range(0.8, 2.2), randf_range(-0.5, 0.5)), Vector3(0, 0.9, 0), 1.0, 0.2, 0.05, Color(h.GOLD, 1.0), 1.0, -0.2, 0.4, 3.0)
+	elif randf() < delta * (0.22 if clip == "idle" else 0.4): # Civciv kendi kendine söylenir.
+		h.main.get_node("/root/Audio").event("civciv_bosta", at)
 	if float(e["perde"]) > 0.0:
 		h.fx.now(Fx.GLOW, h.fx.facing(at + Vector3(0, 0.25 if chick else 1.4, 0), 0.9 if chick else 3.0), h.DOWNY, 0.3, 0.8)
 

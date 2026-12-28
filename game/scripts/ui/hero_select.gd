@@ -69,7 +69,8 @@ func _build() -> void:
 		var b := _button("", Rect2(32, 98 + n * high, 388, high - 3.0), _show_hero.bind(int(hero["no"])), "Satir")
 		b.disabled = not _making and int(hero["no"]) == _shown
 		Kit.layer(b, func(ci: Control) -> void:
-			Kit.draw_fit(ci, "karakter", Rect2(14, 8, 50, high - 20))
+			var face := Kit.figure("portre", hero["sinif"])
+			Kit.draw_fit(ci, face if face != "portre" else "karakter", Rect2(14, 8, 50, high - 20))
 			Kit.write(ci, Vector2(76, high * 0.5 - 3), hero["ad"], 290, 22, Kit.INK, HORIZONTAL_ALIGNMENT_LEFT, true, false)
 			Kit.write(ci, Vector2(76, high * 0.5 + 18), "%s · %s %d" % [tr(String(hero["sinif"]) + "_NAME"), tr("UI_LEVEL"), int(hero.get("seviye", 1))], 290, 17, DIM, HORIZONTAL_ALIGNMENT_LEFT, false, false))
 	if heroes.size() < Roster.LIMIT:
@@ -155,7 +156,9 @@ func _build_maker() -> void:
 				Kit.write(ci, Vector2(456 + n * 154, 368 + k * 19), words[k], 148, 17, tint, HORIZONTAL_ALIGNMENT_CENTER, false, false))
 	for n in CLASSES.size():
 		_button("", Rect2(456 + n * 154, 164, 148, 250), _choose.bind(CLASSES[n]), "Duz").disabled = not is_ready(CLASSES[n])
-	_label(tr(_class + "_ROLE"), Vector2(464, 432), 20, Kit.INK, "Murekkep", 750.0)
+	_label(tr(_class + "_ROLE"), Vector2(464, 428), 20, Kit.INK, "Murekkep", 750.0)
+	if tr(_class + "_INTRO") != _class + "_INTRO": # Neden yola çıktığı (GDD 18).
+		_label(tr(_class + "_INTRO"), Vector2(464, 454), 17, DIM, "Murekkep", 760.0).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_label(tr("UI_NAME"), Vector2(464, 502), 24)
 	var edit := LineEdit.new()
 	edit.text = _name
@@ -189,7 +192,11 @@ func _create() -> void:
 func _portrait(ci: Control, id: String, box: Rect2, known: bool) -> void:
 	Kit.draw(ci, "beyaz", box, Color(0.13, 0.10, 0.16, 0.95))
 	if known:
-		Kit.draw_fit(ci, "portre", box.grow(-4))
+		var own := Kit.figure("portre", id)
+		var from := Kit.slice(own).size
+		var inner := box.grow(-4)
+		from *= minf(inner.size.x / from.x, inner.size.y / from.y)
+		ci.draw_texture_rect_region(Kit.sheet(own), Rect2(inner.position + (inner.size - from) * 0.5, from), Kit.slice(own))
 	else:
 		Kit.draw_fit(ci, "yer_bilinmez", box.grow(-34), Color(0.5, 0.46, 0.56, 0.5))
 	Kit.nine(ci, "nad_benzersiz" if known and id == _class else "nad_siradan", box.grow(7))

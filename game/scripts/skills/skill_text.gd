@@ -48,6 +48,9 @@ static func lines(book: RefCounted, id: String, rank: int) -> PackedStringArray:
 			continue
 		if row[0] in SCALED:
 			value = book.stats.value("alan", value)
+		if row[0] == "mana" and book.hero.base.get("kaynak", {}).has("ad"): # Kaynağın adı sınıfa göre: Warmth, Cold...
+			out.append("%s: %s" % [_t(book.hero.base["kaynak"]["ad"]), _shape(value, row[2])])
+			continue
 		var name_: String = {"cagir": "KUS", "yoldas": "YANDAS"}.get(s["davranis"], row[1]) if row[0] == "adet" else row[1]
 		out.append("%s: %s" % [_t("UI_SK_" + name_), _shape(value, row[2])])
 	if s.has("statlar"):

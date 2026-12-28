@@ -17,6 +17,9 @@ static var _slices := {}
 static var _margins := {}
 static var _framed := {} ## Çerçeve dokusunda olanlar.
 static var _textures := {}
+static var _own := {} ## Yalnız bir sınıfın atlasında olan parça -> sınıf (assets/arayuz/kahraman_<sınıf>.webp).
+static var _sheets := {}
+static var hero := "CHR_001" ## Sahnedeki kahraman: "portre" ve "yuruyen_n" onunkidir (hud.gd yazar).
 
 static func _load() -> void:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/arayuz.json"))
@@ -26,6 +29,25 @@ static func _load() -> void:
 	_margins = data["pay"]
 	for name: String in data["cerceve"]:
 		_framed[name] = true
+	for id: String in data.get("kahraman", {}):
+		for name: String in data["kahraman"][id]:
+			var r: Array = data["kahraman"][id][name]
+			_slices[name] = Rect2(r[0], r[1], r[2], r[3])
+			_own[name] = id
+
+## Parçanın dokusu; sınıf atlası ilk istenince yüklenir.
+static func sheet(name: String) -> Texture2D:
+	if _own.has(name):
+		var id: String = _own[name]
+		if not _sheets.has(id):
+			_sheets[id] = load("res://assets/arayuz/kahraman_%s.webp" % id)
+		return _sheets[id]
+	return FRAMES if _framed.has(name) else ATLAS
+
+## Kahramanın kendi resmi: `who` verilmezse sahnedekinin. Resmi olmayan sınıfta Kurye'ninki.
+static func figure(name: String, who := "") -> String:
+	var own := "portre_" + (who if who != "" else hero) if name == "portre" else name.replace("yuruyen_", "yuruyen_%s_" % (who if who != "" else hero))
+	return own if has(own) else name
 
 static func has(name: String) -> bool:
 	if _slices.is_empty():
@@ -38,7 +60,7 @@ static func slice(name: String) -> Rect2:
 static func tex(name: String) -> AtlasTexture:
 	if not _textures.has(name):
 		var t := AtlasTexture.new()
-		t.atlas = FRAMES if _framed.has(name) else ATLAS
+		t.atlas = sheet(name)
 		t.region = slice(name)
 		_textures[name] = t
 	return _textures[name]
@@ -57,8 +79,10 @@ static func font(title := false) -> Font:
 
 # ---------- Çizim (aynı türdekileri art arda çağır: hepsi tek çizim olur)
 static func draw(ci: CanvasItem, name: String, rect: Rect2, tint := Color.WHITE) -> void:
+	if hero != "CHR_001" and (name == "portre" or name.begins_with("yuruyen_")):
+		name = figure(name)
 	var from := slice(name)
-	ci.draw_texture_rect_region(FRAMES if _framed.has(name) else ATLAS, rect, from, tint)
+	ci.draw_texture_rect_region(sheet(name), rect, from, tint)
 
 ## Oranını bozmadan kutuya ortalar.
 static func draw_fit(ci: CanvasItem, name: String, box: Rect2, tint := Color.WHITE) -> void:
@@ -75,8 +99,8 @@ static func draw_turned(ci: CanvasItem, name: String, center: Vector2, size: Vec
 static func nine(ci: CanvasItem, name: String, rect: Rect2, tint := Color.WHITE) -> void:
 	var from := slice(name)
 	var m: Array = _margins.get(name, [0, 0, 0, 0])
-	var sheet := FRAMES if _framed.has(name) else ATLAS
-	RenderingServer.canvas_item_add_nine_patch(ci.get_canvas_item(), rect, from, sheet.get_rid(), Vector2(m[0], m[1]), Vector2(m[2], m[3]),
+	var from_sheet := sheet(name)
+	RenderingServer.canvas_item_add_nine_patch(ci.get_canvas_item(), rect, from, from_sheet.get_rid(), Vector2(m[0], m[1]), Vector2(m[2], m[3]),
 		RenderingServer.NINE_PATCH_TILE_FIT, RenderingServer.NINE_PATCH_TILE_FIT, true, tint)
 
 static func write(ci: CanvasItem, at: Vector2, text: String, width: float, px: int, tint := CREAM, align := HORIZONTAL_ALIGNMENT_CENTER, title := false, shadow := true) -> void:

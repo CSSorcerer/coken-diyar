@@ -3,6 +3,7 @@ extends Control
 ## Çizim sırası az çağrı içindir: çerçeve -> parça -> küre -> tutucu -> yazı.
 
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
+const Save := preload("res://game/scripts/core/save.gd")
 const HudBelt := preload("res://game/scripts/ui/hud_belt.gd")
 const ORB_SHADER := preload("res://game/scripts/ui/kure.gdshader")
 const GLASS := preload("res://assets/arayuz/cam.webp")
@@ -15,6 +16,7 @@ var swarm: RefCounted
 var hero: RefCounted
 var main: Node ## Çıkış oku ve kuşak için.
 var _belt := HudBelt.new()
+var _res := {} ## Sınıfın kaynağı: ad ve renk (CHR `kaynak`).
 var _orbs := Control.new()
 var _front := Control.new()
 var _slosh := [0.0, 0.0]
@@ -25,8 +27,14 @@ var _boss_shown := 1.0
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	Kit.hero = Save.active_class()
+	_res = Db.get_data(Kit.hero).get("kaynak", {})
 	var glass := ShaderMaterial.new()
 	glass.shader = ORB_SHADER
+	var tones: Array = _res.get("renk", [])
+	for k in tones.size():
+		var c := Color(tones[k] as String)
+		glass.set_shader_parameter(["kaynak_derin", "kaynak_govde", "kaynak_sicak"][k], Vector3(c.r, c.g, c.b))
 	_orbs.material = glass
 	_orbs.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	for c: Control in [_belt, _orbs, _front]:
@@ -85,6 +93,8 @@ func _draw_front() -> void:
 	var h: RefCounted = player.health
 	for k in 2:
 		Kit.write(_front, _center(k * 2 - 1) + Vector2(-60, 8), str(ceili(h.hp) if k == 0 else floori(h.mana)), 120, 20, Color(1, 0.95, 0.88, 0.92))
+	if _res.has("renk"): # Mana değilse adı da yazar.
+		Kit.write(_front, _center(1) + Vector2(-60, 26), tr(_res["ad"]), 120, 14, Color(Color(_res["renk"][2] as String), 0.95))
 	_belt.write_on(_front)
 	if boss >= 0:
 		Kit.write(_front, bar.position + Vector2(0, 62), swarm.title[boss] if swarm.title[boss] != "" else tr(swarm.kind[boss] + "_NAME"), bar.size.x, 26, Kit.GOLD, HORIZONTAL_ALIGNMENT_CENTER, true)

@@ -1,0 +1,27 @@
+{
+ "id": "ITM_176",
+ "ad": "Kule Ağırlığı",
+ "yuva": "silah",
+ "sinif": "CHR_005",
+ "silah": "WPN_017",
+ "kalite": "ustun",
+ "seviye": 17,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 11
+ },
+ "boyut": [
+  1,
+  3
+ ],
+ "yuva_sayisi": 3,
+ "simge": {
+  "tur": "pendulum",
+  "renk": "6a7488",
+  "malzeme": "brass,ash"
+ },
+ "ozellik": {
+  "cagri_hasar": 0.1
+ },
+ "gerekli_seviye": 13
+}

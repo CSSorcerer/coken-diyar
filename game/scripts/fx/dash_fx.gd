@@ -23,7 +23,7 @@ func start() -> void:
 	if rig.body_word("hayal") != "":
 		_tone = Color(rig.body_word("hayal"))
 		_feathers = rig.body_word("iz") == "pence"
-		_frost = not _feathers
+		_frost = not _feathers and rig.body_word("atilma") != "blink" # Saatçi soğuk değildir, yalnız geç kalır.
 	var bank := PoseBank.of(rig.model_id)
 	_clips = bank["clips"]
 	var mesh := (bank["lean"] as Mesh).duplicate() as ArrayMesh

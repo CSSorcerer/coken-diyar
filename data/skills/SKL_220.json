@@ -1,0 +1,26 @@
+{
+ "id": "SKL_220",
+ "ad": "Tik",
+ "sinif": "CHR_005",
+ "agac": "saniye",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "mermi",
+ "mana": 8,
+ "bekleme": 0.9,
+ "hasar": 15,
+ "hasar_seviye": 6,
+ "menzil": 8,
+ "adet": 1,
+ "geri_doner": true,
+ "gerekli_seviye": 1,
+ "satir": 0,
+ "sutun": 0,
+ "hasar_turu": "fiziksel",
+ "hiz": 16,
+ "delme": 9,
+ "klip": "throw",
+ "sinerji": {
+  "SKL_244": 0.05
+ }
+}

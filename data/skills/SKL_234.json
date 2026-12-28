@@ -1,0 +1,37 @@
+{
+ "id": "SKL_234",
+ "ad": "Teneke Serçe",
+ "sinif": "CHR_005",
+ "agac": "zemberek",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "yoldas",
+ "mana": 20,
+ "bekleme": 10,
+ "hasar": 12,
+ "hasar_seviye": 4,
+ "birim": "serce",
+ "adet": 2,
+ "can": 36,
+ "can_seviye": 12,
+ "sure": 0,
+ "etki": {
+  "isaret": {
+   "guc": 0.1,
+   "sure": 3
+  }
+ },
+ "gerekli_seviye": 12,
+ "on_kosul": "SKL_230",
+ "satir": 2,
+ "sutun": 1,
+ "hasar_turu": "fiziksel",
+ "klip": "cast",
+ "hiz": 8.0,
+ "ara": 0.95,
+ "menzil": 8.5,
+ "dogus_sn": 6.0,
+ "sinerji": {
+  "SKL_230": 0.05
+ }
+}

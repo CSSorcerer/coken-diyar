@@ -1,0 +1,18 @@
+{
+ "id": "SKL_240",
+ "ad": "Yankı",
+ "sinif": "CHR_005",
+ "agac": "keske",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "guclen",
+ "mana": 14,
+ "bekleme": 14,
+ "sure": 7,
+ "yanki": 0.35,
+ "yanki_seviye": 0.03,
+ "gerekli_seviye": 1,
+ "satir": 0,
+ "sutun": 0,
+ "klip": "cast"
+}

@@ -28,6 +28,7 @@ static func step(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> b
 		if not e.has("iz"):
 			w.book.acted.emit("alan_basla", e["pos"], {"id": e["id"], "yari": w.book.reach(e["id"])})
 			w.book.landed.emit(e["pos"], w.book.reach(e["id"]), "koli")
+	w.Kinds.Clock.field(w, e, delta) # mermi_yavas.
 	if w.Kinds.Nine.field(w, e, delta): # tek, gom, engel, giremez.
 		return true
 	e["sonraki"] -= delta

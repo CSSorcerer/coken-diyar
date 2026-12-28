@@ -48,7 +48,7 @@ func _ready() -> void:
 	for bone: String in _body.get("alev", []):
 		_flames.append(_bones.find_bone(bone))
 	for id: String in _body.get("silah_basi", {}):
-		_heads[id] = _bones.find_bone(_body["silah_basi"][id])
+		_heads[id] = ([_body["silah_basi"][id]] if _body["silah_basi"][id] is String else _body["silah_basi"][id]).map(_bones.find_bone) # Çift silah: iki kemik.
 	if not _flames.is_empty() or not _heads.is_empty():
 		anim.mixer_applied.connect(_dress)
 	_dash = _body.get("atilma", "glide")
@@ -80,7 +80,8 @@ func _dress() -> void:
 	for bone in _flames:
 		_bones.set_bone_pose_scale(bone, Vector3(lerpf(0.7, 1.0, _warm) + flare * 0.25, tall, lerpf(0.7, 1.0, _warm) + flare * 0.25))
 	for id: String in _heads:
-		_bones.set_bone_pose_scale(_heads[id], Vector3.ONE * (1.0 if id == _weapon else 0.001))
+		for bone: int in _heads[id]:
+			_bones.set_bone_pose_scale(bone, Vector3.ONE * (1.0 if id == _weapon else 0.001))
 
 ## `govde` içindeki tek sözcüklük huy ("" yoksa).
 func body_word(key: String) -> String:

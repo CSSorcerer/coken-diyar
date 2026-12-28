@@ -1,0 +1,35 @@
+{
+ "id": "SKL_237",
+ "ad": "Büyük Maşa",
+ "sinif": "CHR_005",
+ "agac": "zemberek",
+ "en_cok": 5,
+ "tur": "aktif",
+ "davranis": "cark",
+ "mana": 48,
+ "bekleme": 60,
+ "hasar": 90,
+ "hasar_seviye": 28,
+ "yaricap": 5,
+ "etki": {
+  "kanama": {
+   "guc": 18.0,
+   "sure": 2,
+   "guc_seviye": 5.6,
+   "hasarla": true
+  }
+ },
+ "gerekli_seviye": 24,
+ "on_kosul": "SKL_236",
+ "satir": 4,
+ "sutun": 0,
+ "hasar_turu": "fiziksel",
+ "ara": 0.9,
+ "sure": 12,
+ "kurma": 0,
+ "klip": "wind",
+ "menzil": 6,
+ "sinerji": {
+  "SKL_230": 0.05
+ }
+}

@@ -281,7 +281,7 @@
  },
  "CHR_005": {
   "ad": "Saatçi",
-  "status": "planned"
+  "status": "active"
  },
  "ENM_001": {
   "ad": "Tümsek",
@@ -2464,11 +2464,11 @@
  },
  "WPN_016": {
   "ad": "Akrep ve Yelkovan",
-  "status": "planned"
+  "status": "active"
  },
  "WPN_017": {
   "ad": "Sarkaç Asa",
-  "status": "planned"
+  "status": "active"
  },
  "WPN_018": {
   "ad": "Damga Çekici",
@@ -2764,99 +2764,99 @@
  },
  "SKL_220": {
   "ad": "Tik",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_221": {
   "ad": "Yavaş Dakika",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_222": {
   "ad": "Sakin El",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_223": {
   "ad": "Kronometre",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_224": {
   "ad": "Atla",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_225": {
   "ad": "Fazladan Saniye",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_226": {
   "ad": "Ödünç Zaman",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_227": {
   "ad": "Duran Saat",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_230": {
   "ad": "Kurma Oyuncak",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_231": {
   "ad": "Yaylı Kapan",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_232": {
   "ad": "Yağlı Dişliler",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_233": {
   "ad": "Dişli Saçması",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_234": {
   "ad": "Teneke Serçe",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_235": {
   "ad": "Yedek Parça",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_236": {
   "ad": "Ana Zemberek",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_237": {
   "ad": "Büyük Maşa",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_240": {
   "ad": "Yankı",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_241": {
   "ad": "Geri Al",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_242": {
   "ad": "Eski Mektuplar",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_243": {
   "ad": "Bir Daha Düşün",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_244": {
   "ad": "Ya Öyle Olsaydı",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_245": {
   "ad": "Sonradan Akıl",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_246": {
   "ad": "Çınlama",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_247": {
   "ad": "Bir Dakika Önce",
-  "status": "planned"
+  "status": "active"
  },
  "MDL_072": {
   "ad": "Orman tuzakları ve geçişleri",
@@ -3004,7 +3004,7 @@
  },
  "MDL_113": {
   "ad": "Boyanmış Saatçi",
-  "status": "planned"
+  "status": "active"
  },
  "MDL_114": {
   "ad": "Çağrılar: civciv ve kızıl horoz",
@@ -3015,8 +3015,8 @@
   "status": "active"
  },
  "MDL_116": {
-  "ad": "Kurulanlar: kule, serçe, çark",
-  "status": "planned"
+  "ad": "Saatçi'nin kurdukları",
+  "status": "active"
  },
  "MDL_117": {
   "ad": "Şövalye'nin kileri: yetenek eşyaları",
@@ -3516,6 +3516,94 @@
  },
  "SFX_210": {
   "ad": "buhar püskürür: vana atar, ızgara titrer",
+  "status": "active"
+ },
+ "ITM_171": {
+  "ad": "Çırak İbreleri",
+  "status": "active"
+ },
+ "ITM_172": {
+  "ad": "Duvar Saati Sarkacı",
+  "status": "active"
+ },
+ "ITM_173": {
+  "ad": "Yağlı İbreler",
+  "status": "active"
+ },
+ "ITM_174": {
+  "ad": "Metronom Asa",
+  "status": "active"
+ },
+ "ITM_175": {
+  "ad": "Tavlanmış Mavi",
+  "status": "active"
+ },
+ "ITM_176": {
+  "ad": "Kule Ağırlığı",
+  "status": "active"
+ },
+ "ITM_177": {
+  "ad": "Çeyrek Kala",
+  "status": "active"
+ },
+ "ITM_178": {
+  "ad": "Bölünmeyen Dakika",
+  "status": "active"
+ },
+ "ITM_179": {
+  "ad": "Halim'e, Teşekkürle",
+  "status": "active"
+ },
+ "ITM_180": {
+  "ad": "On İkiyi Vuran",
+  "status": "active"
+ },
+ "SFX_257": {
+  "ad": "saatin tıkı: kuru, yakın, iki sesli",
+  "status": "active"
+ },
+ "SFX_258": {
+  "ad": "ibre fırlar: ince çelik vızıltısı",
+  "status": "active"
+ },
+ "SFX_259": {
+  "ad": "ibre ele döner, kabzaya oturur",
+  "status": "active"
+ },
+ "SFX_260": {
+  "ad": "zemberek kurulur: cırcır ve gerilen yay",
+  "status": "active"
+ },
+ "SFX_261": {
+  "ad": "yay boşalır: uzun, çınlayan bir kırbaç",
+  "status": "active"
+ },
+ "SFX_262": {
+  "ad": "zaman durur: çan içe çekilir, ses sağırlaşır",
+  "status": "active"
+ },
+ "SFX_263": {
+  "ad": "zaman geri sarar: ters tıklar, ters nefes",
+  "status": "active"
+ },
+ "SFX_264": {
+  "ad": "dişli çarpar ve seker",
+  "status": "active"
+ },
+ "SFX_265": {
+  "ad": "büyük maşa: tok bir TAK, ardında dev çarkın kayışı",
+  "status": "active"
+ },
+ "SFX_266": {
+  "ad": "teneke serçe: iki cik, bir gıcırtı",
+  "status": "active"
+ },
+ "SFX_267": {
+  "ad": "Saatçi yaralanır: dişlerinin arasından kısa bir nefes",
+  "status": "active"
+ },
+ "SFX_268": {
+  "ad": "tek temiz nota: masa çanı",
   "status": "active"
  }
 }

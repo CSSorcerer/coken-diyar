@@ -1,0 +1,31 @@
+{
+ "id": "SKL_227",
+ "ad": "Duran Saat",
+ "sinif": "CHR_005",
+ "agac": "saniye",
+ "en_cok": 5,
+ "tur": "aktif",
+ "davranis": "nova",
+ "mana": 48,
+ "bekleme": 55,
+ "hasar": 60,
+ "hasar_seviye": 20,
+ "yaricap": 9,
+ "etki": {
+  "sersem": {
+   "guc": 1.0,
+   "sure": 2.5
+  }
+ },
+ "yaricap_seviye": 0.4,
+ "mermi_dondur": true,
+ "gerekli_seviye": 24,
+ "on_kosul": "SKL_226",
+ "satir": 4,
+ "sutun": 0,
+ "hasar_turu": "fiziksel",
+ "klip": "cast",
+ "sinerji": {
+  "SKL_223": 0.05
+ }
+}

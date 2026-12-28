@@ -9,7 +9,8 @@ const ROWS := [["mana", "MANA", ""], ["bekleme", "BEKLEME", "sn"], ["sure", "SUR
 	["en_cok_kurulu", "KURULU", "tam"], ["hizlanma", "HIZLANMA", "%"], ["sifa", "SIFA", "%"], ["odeme", "ODEME", "tam"],
 	["can", "CAN", "tam"], ["dogus_sn", "DOGUS", "sn"], ["patla_yaricap", "PATLA", "m"], ["kalkan_oran", "PERDE", "%"], ["iyilestir", "SIFA", "%"], ["kor", "KOR", "%"], ["pay", "PAY", "%"],
 	["azalt", "AZALT", "%"], ["seker", "SEKER", "tam"], ["donmusa_carpan", "KIRIK", "%"], ["biriktir", "BIRIKTIR", "tam"], ["iyilestir_sn", "SIFA_SN", "%"],
-	["mana_sn", "MANA_SN", ""], ["menzil_ates", "MENZIL_ATES", "m"], ["gom", "GOM", "%"], ["engel", "ENGEL", "sn"], ["dirilt", "DIRILT", "%"]]
+	["mana_sn", "MANA_SN", ""], ["menzil_ates", "MENZIL_ATES", "m"], ["gom", "GOM", "%"], ["engel", "ENGEL", "sn"], ["dirilt", "DIRILT", "%"],
+	["mermi_yavas", "MERMI_YAVAS", "%"], ["yanki", "YANKI", "%"], ["tekrar", "TEKRAR", "%"], ["geri_sar", "GERI_SAR", "sn"], ["can_geri", "CAN_GERI", "%"], ["kur_sn", "KUR_SN", "sn"]]
 const SCALED := ["yaricap", "patla_yaricap"] ## Eşyadaki "alan" artışından etkilenenler.
 
 static func _t(key: String) -> String:
@@ -59,9 +60,11 @@ static func lines(book: RefCounted, id: String, rank: int) -> PackedStringArray:
 		if not stat.ends_with("_seviye") and not stat.ends_with("_tavan"):
 			var more := _shape(Engine_.num(s["statlar"], stat, rank), "%")
 			out.append("%s: %s" % [_t("UI_SK_ATIS"), more] if stat == "bekleme" else "%s: +%s" % [_t("UI_STAT_" + stat.to_upper()), more])
-	for word: String in ["catlat", "giremez"]:
+	for word: String in ["catlat", "giremez", "geri_doner", "mermi_dondur", "bekleme_sifirla", "bosluga_iter"]:
 		if s.has(word):
 			out.append(_t("UI_SK_" + word.to_upper()))
+	if s.get("bitince") is Dictionary:
+		out.append("%s: %s (%s)" % [_t("UI_SK_BEDEL"), _shape(s["bitince"]["guc"], "%"), _shape(s["bitince"]["sure"], "sn")])
 	if s.has("olunce"):
 		out.append("%s: %s" % [_t("UI_SK_OLUNCE_CAN"), _shape(s["olunce"]["iyilestir"], "%")])
 		out.append("%s: %d" % [_t("UI_SK_OLUNCE_TOPRAK"), int(s["olunce"]["toprak"])])

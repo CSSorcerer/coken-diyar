@@ -11,6 +11,7 @@ static func tick(w: RefCounted, delta: float, hero: Vector3) -> void:
 			w.live.remove_at(k) # Yeni parçalar hep sona eklenir: sıra kaymaz.
 			close(w, e, "bit" if e["left"] <= 0.0 else "")
 	_aura(w, delta, hero)
+	w.Kinds.Clock.pulse(w, delta, hero)
 
 ## false dönerse parça biter.
 static func _step(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> bool:

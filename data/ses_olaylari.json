@@ -9482,6 +9482,840 @@
    "en_cok": 1,
    "bekleme": 2,
    "onem": 0
+  },
+  "SKL_220_salinir": {
+   "ses": [
+    "SFX_258"
+   ],
+   "perde": 0.05,
+   "en_cok": 2,
+   "bekleme": 0.1,
+   "onem": 6,
+   "kapsar": [
+    "SFX_003",
+    "SFX_005"
+   ]
+  },
+  "SKL_221_salinir": {
+   "ses": [
+    "SFX_268"
+   ],
+   "perde": 0.05,
+   "en_cok": 2,
+   "bekleme": 0.1,
+   "onem": 6,
+   "kapsar": [
+    "SFX_003",
+    "SFX_005"
+   ],
+   "ton": 0.55,
+   "katman": [
+    [
+     "saatci_tik",
+     0,
+     0
+    ]
+   ]
+  },
+  "SKL_223_salinir": {
+   "ses": [
+    "SFX_262"
+   ],
+   "perde": 0.05,
+   "en_cok": 2,
+   "bekleme": 0.1,
+   "onem": 6,
+   "kapsar": [
+    "SFX_003",
+    "SFX_005"
+   ],
+   "ton": 1.35,
+   "db": -2,
+   "katman": [
+    [
+     "saatci_tik",
+     0,
+     4
+    ]
+   ]
+  },
+  "SKL_224_salinir": {
+   "ses": [
+    "SFX_263"
+   ],
+   "perde": 0.05,
+   "en_cok": 2,
+   "bekleme": 0.1,
+   "onem": 6,
+   "kapsar": [
+    "SFX_003",
+    "SFX_005"
+   ],
+   "ton": 1.6,
+   "db": -4,
+   "katman": [
+    [
+     "saatci_tik",
+     0.05,
+     3
+    ]
+   ]
+  },
+  "SKL_226_salinir": {
+   "ses": [
+    "SFX_260"
+   ],
+   "perde": 0.05,
+   "en_cok": 2,
+   "bekleme": 0.1,
+   "onem": 6,
+   "kapsar": [
+    "SFX_003",
+    "SFX_005"
+   ],
+   "ton": 1.4,
+   "katman": [
+    [
+     "saatci_tik",
+     0,
+     3
+    ],
+    [
+     "saatci_tik",
+     0.12,
+     3
+    ],
+    [
+     "saatci_tik",
+     0.2,
+     3
+    ]
+   ]
+  },
+  "SKL_227_salinir": {
+   "ses": [
+    "SFX_262"
+   ],
+   "perde": 0.05,
+   "en_cok": 2,
+   "bekleme": 0.1,
+   "onem": 9,
+   "kapsar": [
+    "SFX_003",
+    "SFX_005"
+   ],
+   "ton": 0.8,
+   "db": 4,
+   "yanki": true,
+   "kis": [
+    -10,
+    2.5
+   ],
+   "katman": [
+    [
+     "saatci_tik",
+     0,
+     8
+    ]
+   ]
+  },
+  "SKL_230_salinir": {
+   "ses": [
+    "SFX_260"
+   ],
+   "perde": 0.05,
+   "en_cok": 2,
+   "bekleme": 0.1,
+   "onem": 6,
+   "kapsar": [
+    "SFX_003",
+    "SFX_005"
+   ],
+   "katman": [
+    [
+     "saatci_disli",
+     0.18,
+     -4
+    ]
+   ]
+  },
+  "SKL_231_salinir": {
+   "ses": [
+    "SFX_260"
+   ],
+   "perde": 0.05,
+   "en_cok": 2,
+   "bekleme": 0.1,
+   "onem": 6,
+   "kapsar": [
+    "SFX_003",
+    "SFX_005"
+   ],
+   "ton": 0.85
+  },
+  "SKL_233_salinir": {
+   "ses": [
+    "SFX_258"
+   ],
+   "perde": 0.05,
+   "en_cok": 2,
+   "bekleme": 0.1,
+   "onem": 6,
+   "kapsar": [
+    "SFX_003",
+    "SFX_005"
+   ],
+   "ton": 0.85,
+   "katman": [
+    [
+     "saatci_disli",
+     0.02,
+     -4
+    ]
+   ]
+  },
+  "SKL_234_salinir": {
+   "ses": [
+    "SFX_266"
+   ],
+   "perde": 0.05,
+   "en_cok": 2,
+   "bekleme": 0.1,
+   "onem": 6,
+   "kapsar": [
+    "SFX_003",
+    "SFX_005"
+   ]
+  },
+  "SKL_236_salinir": {
+   "ses": [
+    "SFX_260"
+   ],
+   "perde": 0.05,
+   "en_cok": 2,
+   "bekleme": 0.1,
+   "onem": 6,
+   "kapsar": [
+    "SFX_003",
+    "SFX_005"
+   ],
+   "ton": 0.9,
+   "db": 2
+  },
+  "SKL_237_salinir": {
+   "ses": [
+    "SFX_265"
+   ],
+   "perde": 0.08,
+   "en_cok": 2,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 7
+  },
+  "SKL_240_salinir": {
+   "ses": [
+    "SFX_268"
+   ],
+   "perde": 0.05,
+   "en_cok": 2,
+   "bekleme": 0.1,
+   "onem": 6,
+   "kapsar": [
+    "SFX_003",
+    "SFX_005"
+   ],
+   "ton": 0.8,
+   "katman": [
+    [
+     "saatci_tik",
+     0.38,
+     0
+    ]
+   ]
+  },
+  "SKL_241_salinir": {
+   "ses": [
+    "SFX_263"
+   ],
+   "perde": 0.05,
+   "en_cok": 2,
+   "bekleme": 0.1,
+   "onem": 8,
+   "kapsar": [
+    "SFX_003",
+    "SFX_005"
+   ],
+   "db": 2
+  },
+  "SKL_243_salinir": {
+   "ses": [
+    "SFX_268"
+   ],
+   "perde": 0.05,
+   "en_cok": 2,
+   "bekleme": 0.1,
+   "onem": 6,
+   "kapsar": [
+    "SFX_003",
+    "SFX_005"
+   ],
+   "ton": 0.67,
+   "db": -2,
+   "katman": [
+    [
+     "saatci_tik",
+     0.1,
+     1
+    ]
+   ]
+  },
+  "SKL_244_salinir": {
+   "ses": [
+    "SFX_258"
+   ],
+   "perde": 0.05,
+   "en_cok": 2,
+   "bekleme": 0.1,
+   "onem": 6,
+   "kapsar": [
+    "SFX_003",
+    "SFX_005"
+   ],
+   "ton": 1.12,
+   "katman": [
+    [
+     "saatci_firlar",
+     0.06,
+     -3
+    ],
+    [
+     "saatci_firlar",
+     0.12,
+     -6
+    ]
+   ]
+  },
+  "SKL_246_salinir": {
+   "ses": [
+    "SFX_268"
+   ],
+   "perde": 0.05,
+   "en_cok": 2,
+   "bekleme": 0.1,
+   "onem": 6,
+   "kapsar": [
+    "SFX_003",
+    "SFX_005"
+   ],
+   "db": 2
+  },
+  "SKL_247_salinir": {
+   "ses": [
+    "SFX_263"
+   ],
+   "perde": 0.05,
+   "en_cok": 2,
+   "bekleme": 0.1,
+   "onem": 9,
+   "kapsar": [
+    "SFX_003",
+    "SFX_005"
+   ],
+   "ton": 0.75,
+   "db": 4,
+   "yanki": true,
+   "kis": [
+    -8,
+    2.5
+   ],
+   "katman": [
+    [
+     "saatci_can",
+     0.45,
+     3
+    ]
+   ]
+  },
+  "saatci_tik": {
+   "ses": [
+    "SFX_257"
+   ],
+   "perde": 0.08,
+   "en_cok": 3,
+   "bekleme": 0.04,
+   "uzaklik": 20,
+   "onem": 4
+  },
+  "saatci_firlar": {
+   "ses": [
+    "SFX_258"
+   ],
+   "perde": 0.08,
+   "en_cok": 3,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 4
+  },
+  "saatci_disli": {
+   "ses": [
+    "SFX_264"
+   ],
+   "perde": 0.08,
+   "en_cok": 2,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 4
+  },
+  "saatci_kurar": {
+   "ses": [
+    "SFX_260"
+   ],
+   "perde": 0.08,
+   "en_cok": 2,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 4
+  },
+  "saatci_can": {
+   "ses": [
+    "SFX_268"
+   ],
+   "perde": 0.08,
+   "en_cok": 2,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 6
+  },
+  "SKL_220_carpma": {
+   "ses": [
+    "SFX_264"
+   ],
+   "perde": 0.08,
+   "en_cok": 2,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 4,
+   "ton": 1.35,
+   "db": -6
+  },
+  "SKL_220_doner": {
+   "ses": [
+    "SFX_257"
+   ],
+   "perde": 0.08,
+   "en_cok": 2,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 4,
+   "ton": 1.2,
+   "db": -3
+  },
+  "SKL_220_yakalar": {
+   "ses": [
+    "SFX_259"
+   ],
+   "perde": 0.08,
+   "en_cok": 2,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 4
+  },
+  "SKL_221_alan_basla": {
+   "ses": [
+    "SFX_262"
+   ],
+   "perde": 0.08,
+   "en_cok": 2,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 4,
+   "ton": 1.1,
+   "db": -6
+  },
+  "SKL_221_alan_vur": {
+   "ses": [
+    "SFX_257"
+   ],
+   "perde": 0.08,
+   "en_cok": 1,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 1,
+   "ton": 0.6,
+   "db": -5
+  },
+  "SKL_224_isinlan": {
+   "ses": [
+    "SFX_257"
+   ],
+   "perde": 0.08,
+   "en_cok": 2,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 4,
+   "ton": 0.8
+  },
+  "SKL_226_oder": {
+   "ses": [
+    "SFX_263"
+   ],
+   "perde": 0.08,
+   "en_cok": 2,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 4,
+   "ton": 0.7,
+   "db": -3
+  },
+  "SKL_227_duser": {
+   "ses": [
+    "SFX_264"
+   ],
+   "perde": 0.08,
+   "en_cok": 3,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 4,
+   "ton": 0.8,
+   "db": -6
+  },
+  "SKL_230_taret": {
+   "ses": [
+    "SFX_264"
+   ],
+   "perde": 0.08,
+   "en_cok": 2,
+   "bekleme": 0.12,
+   "uzaklik": 20,
+   "onem": 2,
+   "ton": 1.5,
+   "db": -6
+  },
+  "SKL_230_carpma": {
+   "ses": [
+    "SFX_264"
+   ],
+   "perde": 0.08,
+   "en_cok": 2,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 1,
+   "db": -9,
+   "ton": 1.25
+  },
+  "SKL_230_son": {
+   "ses": [
+    "SFX_260"
+   ],
+   "perde": 0.08,
+   "en_cok": 2,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 4,
+   "ton": 0.6,
+   "db": -5
+  },
+  "SKL_231_kapan": {
+   "ses": [
+    "SFX_261"
+   ],
+   "perde": 0.08,
+   "en_cok": 2,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 4,
+   "ton": 1.25,
+   "db": -1
+  },
+  "SKL_233_carpma": {
+   "ses": [
+    "SFX_264"
+   ],
+   "perde": 0.08,
+   "en_cok": 2,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 4,
+   "db": -6
+  },
+  "SKL_233_doner": {
+   "ses": [
+    "SFX_257"
+   ],
+   "perde": 0.08,
+   "en_cok": 1,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 4,
+   "db": -4
+  },
+  "SKL_233_yakalar": {
+   "ses": [
+    "SFX_259"
+   ],
+   "perde": 0.08,
+   "en_cok": 2,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 4,
+   "db": -3
+  },
+  "SKL_234_dogar": {
+   "ses": [
+    "SFX_266"
+   ],
+   "perde": 0.08,
+   "en_cok": 2,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 4,
+   "ton": 1
+  },
+  "SKL_234_gagalar": {
+   "ses": [
+    "SFX_266"
+   ],
+   "perde": 0.08,
+   "en_cok": 2,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 1,
+   "ton": 1.3,
+   "db": -8
+  },
+  "SKL_234_yandas_olur": {
+   "ses": [
+    "SFX_266"
+   ],
+   "perde": 0.08,
+   "en_cok": 1,
+   "bekleme": 0.3,
+   "uzaklik": 20,
+   "onem": 4,
+   "ton": 0.7,
+   "db": -3
+  },
+  "SKL_236_kurar": {
+   "ses": [
+    "SFX_257"
+   ],
+   "perde": 0.08,
+   "en_cok": 3,
+   "bekleme": 0.05,
+   "uzaklik": 20,
+   "onem": 5,
+   "ton": 1.15
+  },
+  "SKL_236_bosalir": {
+   "ses": [
+    "SFX_261"
+   ],
+   "perde": 0.08,
+   "en_cok": 2,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 8,
+   "db": 2,
+   "yanki": true
+  },
+  "SKL_237_son": {
+   "ses": [
+    "SFX_260"
+   ],
+   "perde": 0.08,
+   "en_cok": 2,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 4,
+   "ton": 0.5,
+   "db": -2
+  },
+  "SKL_240_yanki": {
+   "ses": [
+    "SFX_257"
+   ],
+   "perde": 0.08,
+   "en_cok": 2,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 2,
+   "ton": 0.7,
+   "db": -4
+  },
+  "SKL_241_geri": {
+   "ses": [
+    "SFX_262"
+   ],
+   "perde": 0.08,
+   "en_cok": 2,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 4,
+   "ton": 1.6,
+   "db": -3
+  },
+  "SKL_243_yeniden": {
+   "ses": [
+    "SFX_268"
+   ],
+   "perde": 0.08,
+   "en_cok": 2,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 4,
+   "ton": 1.5,
+   "db": 1
+  },
+  "SKL_244_carpma": {
+   "ses": [
+    "SFX_264"
+   ],
+   "perde": 0.08,
+   "en_cok": 2,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 4,
+   "ton": 1.45,
+   "db": -7
+  },
+  "saatci_savurur": {
+   "ses": [
+    "SFX_258"
+   ],
+   "perde": 0.08,
+   "en_cok": 2,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 2,
+   "ton": 0.8,
+   "db": -6,
+   "kapsar": [
+    "SFX_003",
+    "SFX_005"
+   ]
+  },
+  "saatci_keser": {
+   "ses": [
+    "SFX_264"
+   ],
+   "perde": 0.08,
+   "en_cok": 2,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 4,
+   "ton": 1.2,
+   "db": -5
+  },
+  "saatci_sarkac": {
+   "ses": [
+    "SFX_259"
+   ],
+   "perde": 0.08,
+   "en_cok": 2,
+   "bekleme": 0.07,
+   "uzaklik": 20,
+   "onem": 2,
+   "db": -4
+  },
+  "saatci_atilma": {
+   "ses": [
+    "SFX_263"
+   ],
+   "ton": 1.9,
+   "db": -5,
+   "perde": 0.05,
+   "en_cok": 1,
+   "bekleme": 0.1,
+   "onem": 3,
+   "kapsar": [
+    "SFX_003"
+   ],
+   "katman": [
+    [
+     "saatci_tik",
+     0,
+     2
+    ]
+   ]
+  },
+  "saatci_yaralanir": {
+   "ses": [
+    "SFX_267"
+   ],
+   "perde": 0.05,
+   "en_cok": 2,
+   "bekleme": 0.2,
+   "onem": 5,
+   "kapsar": [
+    "SFX_002"
+   ],
+   "kis": [
+    -4,
+    0.4
+   ]
+  },
+  "saatci_olum": {
+   "ses": [
+    "SFX_267"
+   ],
+   "ton": 0.72,
+   "perde": 0,
+   "en_cok": 1,
+   "bekleme": 1,
+   "onem": 9,
+   "kapsar": [
+    "SFX_002"
+   ],
+   "kis": [
+    -14,
+    3
+   ],
+   "katman": [
+    [
+     "saatci_tik",
+     0.5,
+     4
+    ],
+    [
+     "saatci_can",
+     1.4,
+     -2
+    ]
+   ]
+  },
+  "saatci_pelerin": {
+   "ses": [
+    "SFX_257"
+   ],
+   "db": -4,
+   "perde": 0,
+   "en_cok": 1,
+   "bekleme": 1,
+   "onem": 1
+  },
+  "saatci_patlama_carpar": {
+   "ses": [
+    "SFX_265"
+   ],
+   "db": -9,
+   "ton": 1.2,
+   "perde": 0.06,
+   "en_cok": 1,
+   "bekleme": 0.12,
+   "uzaklik": 20,
+   "onem": 3
+  },
+  "saatci_koli_carpar": {
+   "ses": [
+    "SFX_264"
+   ],
+   "db": -7,
+   "ton": 0.8,
+   "perde": 0.07,
+   "en_cok": 1,
+   "bekleme": 0.12,
+   "uzaklik": 20,
+   "onem": 3
   }
  }
 }

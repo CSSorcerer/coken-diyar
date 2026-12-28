@@ -35,6 +35,7 @@
  "cokme_aralik": 11,
  "cokme_gorunum": "buz",
  "guc": 3.5,
+ "dayanim": 4.2,
  "cikis": "MAP_017",
  "obek": {
   "sayi": 26,
@@ -70,15 +71,5 @@
   16,
   17
  ],
- "yedek": {
-  "dusmanlar": [
-   "ENM_001",
-   "ENM_002",
-   "ENM_004",
-   "ENM_005",
-   "ENM_006"
-  ]
- },
- "dayanim": 4.3,
  "esya_seviyesi": 22
 }

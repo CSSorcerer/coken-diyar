@@ -1252,3 +1252,22 @@ NPC_008_BOS_003,"Ustabaşı iyi adamdı. Emri o vermedi, o da almıştı. İkimi
 NPC_011_BOS_003,Düdüğü duydum! Sonra bir sürü ayak sesi yukarı çıktı. Hiçbiri acele etmiyordu.,I heard the whistle! Then lots of footsteps going up. None of them were hurrying.
 NPC_002_BOS_003,Bu sabah yirmi üç kişi geçti kapımdan. Saydım. Ayak izi bırakmadılar.,Twenty-three people went past my door this morning. I counted. They didn't leave a print.
 SIGN_06_FELL,SON KAZASIZ GÜN: 0. (Tebeşir daha kurumamış.),DAYS SINCE LAST ACCIDENT: 0. (The chalk is still fresh.)
+ENM_020_NAME,Vardiyacı,Shiftman
+ENM_021_NAME,Fener Yutan,Lamp Eater
+ENM_022_NAME,Kanarya,Canary
+ENM_023_NAME,Başıboş Vagon,Runaway Tub
+ENM_024_NAME,Ocak Atı,Pit Pony
+ENM_025_NAME,Sarkıt,Hanging Sister
+ENM_026_NAME,Yarım Vardiyacı,Half-Shift
+BOS_003_NAME,Aşağıdaki Ustabaşı,The Foreman Below
+BOS_003_SAY_1,Kart bas. Vardiya başladı.,Clock in. Shift's begun.
+BOS_003_SAY_2,Lambaları kısın. Yağ pahalı.,Turn the lamps down. Oil costs money.
+BOS_003_SAY_3,Kimse çıkmaz. Düdük çalmadı.,No one goes up. There's been no whistle.
+BOS_003_DIE,...Paydos.,...That's the whistle.
+ENM_020_TITLE_1,Öbür Osman,The Other Osman
+ENM_024_TITLE_1,Kırağı Baba,Old Hoarfrost
+ENM_023_TITLE_1,Fazla Mesai,Overtime
+ENM_022_TITLE_1,Kör Kanarya,The Blind Canary
+ENM_025_TITLE_1,Yedinci Damar,Seventh Seam
+ENM_020_TITLE_2,Paydossuz,No-Whistle
+ENM_021_TITLE_1,Fitil Sonu,Wick's End

@@ -4,13 +4,6 @@ BOS_001_SAY_2,Yarım bırakmam. Hiç bırakmadım.,I don't leave work half done.
 BOS_001_SAY_3,Herkese yer var. Herkese... yer var.,There's room for everyone. There's room... for everyone.
 BOS_001_DIE,Benimkini... biraz geniş kazdım.,I dug mine... a little wide.
 BOS_001_CHR_004,Geç kaldın hanım. Çay soğudu.,"You're late, my dear. The tea's gone cold."
-ENM_020_NAME,Vardiyacı,Shiftman
-ENM_021_NAME,Fener Yutan,Lamp Eater
-ENM_022_NAME,Kanarya,Canary
-ENM_023_NAME,Başıboş Vagon,Runaway Tub
-ENM_024_NAME,Ocak Atı,Pit Pony
-ENM_025_NAME,Sarkıt,Hanging Sister
-ENM_026_NAME,Yarım Vardiyacı,Half-Shift
 ENM_030_NAME,Boğulmuş Memur,Drowned Clerk
 ENM_031_NAME,Sahte Fener,False Lantern
 ENM_032_NAME,Midyeli Hamal,Barnacle Porter
@@ -19,7 +12,6 @@ ENM_034_NAME,Cüruf,Slag
 ENM_035_NAME,Tıkırdak,Ticker
 ENM_036_NAME,Saniye Kolu,Second Hand
 ENM_037_NAME,İmzasız,The Unsigned
-BOS_003_NAME,Aşağıdaki Ustabaşı,The Foreman Below
 BOS_004_NAME,Son Posta Müdürü,The Last Postmaster
 TRP_014_NAME,Dönen Dalga,The Returning Tide
 TRP_015_NAME,İade Presi,Return Press
@@ -260,22 +252,12 @@ QST_024_TALK,"Yukarıda bir adam var. Koli onun. Kavga eder, sen yine de ver.",T
 QST_024_BACK,Denize bir damla düştü. Bir damla. Saydım.,A drop fell from the sea. One drop. I counted.
 QST_026_TALK,Dairede yerine ulaşmamış bir gönderi tespit edilmiştir. Hepsi öyledir. Birinden başlayınız.,"The Office has identified one undelivered item. In fact, all of them. Kindly begin with one."
 QST_026_BACK,"Teslim edildi. Makbuzunuz. Bir sonraki, mümkünse, biraz daha derindedir.","Delivered. Your receipt. The next one is, if convenient, slightly further down."
-BOS_003_SAY_1,Kart bas. Vardiya başladı.,Clock in. Shift's begun.
-BOS_003_SAY_2,Lambaları kısın. Yağ pahalı.,Turn the lamps down. Oil costs money.
-BOS_003_SAY_3,Kimse çıkmaz. Düdük çalmadı.,No one goes up. There's been no whistle.
-BOS_003_DIE,...Paydos.,...That's the whistle.
 BOS_004_SAY_1,Mesai bitti. Daha doğrusu bitmeyecek. Yarın gelin.,"We are closed. Or rather, we will never close. Come back tomorrow."
 BOS_004_SAY_2,O kolinin ağırlığını biliyorum. Bir çocuk kadar. Taşıma onu buraya.,I know what that parcel weighs. About as much as a child. Do not bring it up here.
 BOS_004_SAY_3,Bir dakika. Yalnız bir dakika istedim.,One minute. All I asked for was one minute.
 BOS_004_SAY_4,"Haber gelmezse, olmamıştır.","If the news never comes, it never happened."
 BOS_004_DIE,Kapıyı... çalabilirdin.,You could have... knocked.
 BOS_004_CHR_005,Usta. Bana durdurmayı öğrettin. Başlatmayı neden öğretmedin?,Master. You taught me how to stop it. Why did you never teach me how to start?
-ENM_020_TITLE_1,Öbür Osman,The Other Osman
-ENM_024_TITLE_1,Kırağı Baba,Old Hoarfrost
-ENM_023_TITLE_1,Fazla Mesai,Overtime
-ENM_022_TITLE_1,Kör Kanarya,The Blind Canary
-ENM_025_TITLE_1,Yedinci Damar,Seventh Seam
-ENM_020_TITLE_2,Paydossuz,No-Whistle
 ENM_030_TITLE_1,Alıcı Balık,Addressee: Fish
 ENM_031_TITLE_1,Tuzlu Rıza,Brine Riza
 ENM_032_TITLE_1,Kısmet'in Kaptanı,Captain of the Fortune
@@ -288,7 +270,6 @@ ENM_036_TITLE_2,Sabırlı,The Patient One
 ENM_036_TITLE_3,Numara Bir,Now Serving One
 ENM_035_TITLE_2,Teyzenin Saati,Auntie's Clock
 UI_UNIQUE_SOCK,Son Çorap,The Last Sock
-ENM_021_TITLE_1,Fitil Sonu,Wick's End
 UI_RES_COLD,Soğuk,Cold
 UI_RES_BREATH,Nefes,Breath
 UI_RES_MINUTES,Dakika,Minutes

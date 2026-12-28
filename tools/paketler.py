@@ -19,7 +19,7 @@ K = pathlib.Path(__file__).resolve().parent.parent
 LISTE = K / "data/paketler.json"
 PERDELER = (2, 3, 4)
 # Yalnız ileri perdenin mekaniği ve canavarı çalan sesler (data/ses_olaylari.json olayla bağlar, haritadan ulaşılmaz).
-SES_PERDE = {n: 2 for n in (*range(121, 127), *range(136, 148))} | {n: 3 for n in range(127, 136)}
+SES_PERDE = {n: 2 for n in (*range(121, 127), *range(136, 148))} | {n: 3 for n in (*range(127, 136), *range(171, 183))}
 KIMLIK = re.compile(r"(?:CHR|ENM|BOS|WPN|SKL|ITM|AFX|TRP|MDL|SFX|MUS|NPC|QST|SET)_\d{3}")
 
 

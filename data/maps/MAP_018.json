@@ -28,6 +28,7 @@
  "cokme_aralik": 0,
  "cokme_gorunum": "buz",
  "guc": 3.8,
+ "dayanim": 4.6,
  "baslangic": [
   0,
   11
@@ -44,12 +45,5 @@
   19,
   19
  ],
- "yedek": {
-  "dusmanlar": [
-   "ENM_001"
-  ],
-  "boss": "BOS_001"
- },
- "dayanim": 5.6,
  "esya_seviyesi": 26
 }

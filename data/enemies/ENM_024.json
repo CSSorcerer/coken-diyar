@@ -1,7 +1,7 @@
 {
  "id": "ENM_024",
  "ad": "Ocak Atı",
- "can": 51,
+ "can": 46,
  "hiz": 3.0,
  "hasar": 20,
  "tecrube": 3,
@@ -9,13 +9,18 @@
  "davranis": "sicra",
  "sicra": {
   "menzil": 6.5,
+  "en_az": 2.0,
   "uyari": 0.7,
+  "ucus": 0.4,
   "yaricap": 1.4,
-  "bekleme": 2.6
+  "bekleme": 2.6,
+  "tepe": 1.6
  },
  "buz_izi": {
   "sure": 3.0,
-  "genislik": 0.8
+  "genislik": 0.8,
+  "ara": 0.5,
+  "inis": 1.3
  },
  "yaricap": 0.55,
  "direnc": {
@@ -26,5 +31,15 @@
   "parca": 4,
   "iz": "nal_izi"
  },
- "adlar": 1
+ "adlar": 1,
+ "akil": "at",
+ "isiga_bakar": [
+  0.9,
+  5.0
+ ],
+ "obek_boyut": [
+  2,
+  3
+ ],
+ "yavru": "ENM_026"
 }

@@ -11,7 +11,10 @@
   "sans": 0.6,
   "bekle": 3.5,
   "can": 0.4,
-  "kir_yaricap": 1.0
+  "kir_yaricap": 1.0,
+  "heykel_can": 0.02,
+  "benzersiz_kez": 2,
+  "erime_sn": 1.0
  },
  "direnc": {
   "buz": 0.75,
@@ -23,5 +26,10 @@
   "iz": "kiragi"
  },
  "taktik": "kusat",
- "adlar": 2
+ "adlar": 2,
+ "akil": "vardiya",
+ "yavru": "ENM_026",
+ "yasak_ozellik": [
+  "isinlanan"
+ ]
 }

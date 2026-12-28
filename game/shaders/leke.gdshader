@@ -1,6 +1,6 @@
 shader_type spatial;
 render_mode unshaded, blend_premul_alpha, depth_draw_never, shadows_disabled, fog_disabled;
-// Yerdeki lekeler tek çizimde: 0 düşen parçanın gölgesi, 1 yanık, 2 toz halkası, 3 devrilme şeridi, 4 boss küreğinin ineceği yer, 5 hücum yolu, 6 okunan satır (beyaz: tehlikeli kelime, renkli: geçilecek boşluk), 7 çağrı: içe çeken halka.
+// Yerdeki lekeler tek çizimde: 0 düşen parçanın gölgesi, 1 yanık, 2 toz halkası, 3 devrilme şeridi, 4 boss küreğinin ineceği yer, 5 hücum yolu, 6 okunan satır (beyaz: tehlikeli kelime, renkli: geçilecek boşluk), 7 çağrı: içe çeken halka, 8 koni: soğuk nefes (kırmızı kanal: açı / 360).
 // INSTANCE_CUSTOM: tür, ilerleme (0-1), tohum, güç.
 uniform sampler2D gurultu : repeat_enable, filter_linear_mipmap;
 varying flat vec4 d;
@@ -31,6 +31,15 @@ void fragment() {
 		float edge = sqrt(t) * 0.86;
 		dark = smoothstep(0.26, 0.0, abs(r - edge)) * (1.0 - t) * (0.6 + n);
 		light = ton * dark;
+	} else if (d.x > 7.5) { // Koni: kırağı iğneleri dipten uca yürür; kenarı turuncu.
+		float yari = ton.r * 3.14159;
+		float aci = abs(atan(p.x, -p.y));
+		float ic = step(aci, yari) * step(r, 0.98);
+		float kiyi = ic * max(smoothstep(0.07, 0.0, (yari - aci) * r), smoothstep(0.05, 0.0, 0.98 - r));
+		float igne = smoothstep(0.55, 0.95, abs(sin(atan(p.x, -p.y) * 34.0 + n * 7.0)) + n * 0.5) * smoothstep(t * 1.1, t * 1.1 - 0.4, r);
+		float dolu = smoothstep(t + 0.04, t - 0.3, r + n * 0.2);
+		dark = ic * (0.3 + 0.3 * dolu) + kiyi * 0.4;
+		light = TEHLIKE * blink * (kiyi * 1.2 + ic * (igne * 0.85 + dolu * 0.28 + 0.06)) + vec3(0.2, 0.55, 0.8) * ic * igne * 0.35;
 	} else if (d.x > 6.5) { // Çağrı: ses halkaları içe akar, kenarı turuncu.
 		float rim = smoothstep(0.03, 0.0, abs(r - 0.97));
 		float kol = smoothstep(0.86, 0.99, sin(atan(p.y, p.x) * 22.0 + r * 5.0 + n * 2.0) * 0.5 + 0.5);

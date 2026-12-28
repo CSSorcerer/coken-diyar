@@ -249,7 +249,7 @@
  },
  "BOS_003": {
   "ad": "Aşağıdaki Ustabaşı",
-  "status": "planned"
+  "status": "active"
  },
  "BOS_004": {
   "ad": "Son Posta Müdürü",
@@ -2200,31 +2200,31 @@
  },
  "ENM_020": {
   "ad": "Vardiyacı",
-  "status": "planned"
+  "status": "active"
  },
  "ENM_021": {
   "ad": "Fener Yutan",
-  "status": "planned"
+  "status": "active"
  },
  "ENM_022": {
   "ad": "Kanarya",
-  "status": "planned"
+  "status": "active"
  },
  "ENM_023": {
   "ad": "Başıboş Vagon",
-  "status": "planned"
+  "status": "active"
  },
  "ENM_024": {
   "ad": "Ocak Atı",
-  "status": "planned"
+  "status": "active"
  },
  "ENM_025": {
   "ad": "Sarkıt",
-  "status": "planned"
+  "status": "active"
  },
  "ENM_026": {
   "ad": "Yarım Vardiyacı",
-  "status": "planned"
+  "status": "active"
  },
  "ENM_030": {
   "ad": "Boğulmuş Memur",
@@ -3228,6 +3228,54 @@
  },
  "SFX_170": {
   "ad": "toprağı eşeler, sonra utanır",
+  "status": "active"
+ },
+ "SFX_171": {
+  "ad": "vardiyacı buz tutar: ses de donar",
+  "status": "active"
+ },
+ "SFX_172": {
+  "ad": "buz kırılır, içinden adam çıkar",
+  "status": "active"
+ },
+ "SFX_173": {
+  "ad": "vardiyacı: öksürür, kendi kendine sayar",
+  "status": "active"
+ },
+ "SFX_174": {
+  "ad": "fener yutulur: yağ boğazdan iner, alev tıslar",
+  "status": "active"
+ },
+ "SFX_175": {
+  "ad": "Kanarya öter: hep aynı yerde kesilen şarkı",
+  "status": "active"
+ },
+ "SFX_176": {
+  "ad": "kafes sarsılır: tel, kapı, tüy",
+  "status": "active"
+ },
+ "SFX_177": {
+  "ad": "Ocak Atı: soluk verir, kısık kişner",
+  "status": "active"
+ },
+ "SFX_178": {
+  "ad": "Sarkıt dua eder: camın kenarında dönen parmak",
+  "status": "active"
+ },
+ "SFX_179": {
+  "ad": "Ustabaşı: asansör kafesinden gelen buyruk",
+  "status": "active"
+ },
+ "SFX_180": {
+  "ad": "balyoz buza iner",
+  "status": "active"
+ },
+ "SFX_181": {
+  "ad": "göl kırılır: buz bir uçtan öbürüne yarılır",
+  "status": "active"
+ },
+ "SFX_182": {
+  "ad": "paydos düdüğü: yukarıdan, yıllar sonra",
   "status": "active"
  }
 }

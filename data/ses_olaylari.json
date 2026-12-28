@@ -127,6 +127,70 @@
     5,
     9
    ]
+  },
+  "ENM_020": {
+   "ad": "vardiya",
+   "adim": 0.8,
+   "bosta": [
+    6,
+    14
+   ]
+  },
+  "ENM_021": {
+   "ad": "yutan",
+   "adim": 0.7,
+   "bosta": [
+    6,
+    13
+   ]
+  },
+  "ENM_022": {
+   "ad": "kanarya",
+   "adim": 0.9,
+   "bosta": [
+    5,
+    11
+   ]
+  },
+  "ENM_023": {
+   "ad": "tub",
+   "adim": 1.0,
+   "bosta": [
+    6,
+    14
+   ]
+  },
+  "ENM_024": {
+   "ad": "ocakat",
+   "adim": 0.75,
+   "bosta": [
+    5,
+    12
+   ]
+  },
+  "ENM_025": {
+   "ad": "rahibe",
+   "adim": 9.0,
+   "bosta": [
+    5,
+    11
+   ]
+  },
+  "ENM_026": {
+   "ad": "yarim",
+   "adim": 0.9,
+   "bosta": [
+    7,
+    15
+   ]
+  },
+  "BOS_003": {
+   "ad": "usta",
+   "adim": 1.3,
+   "bosta": [
+    5,
+    9
+   ]
   }
  },
  "kusanma": {
@@ -6081,6 +6145,1355 @@
    "en_cok": 2,
    "bekleme": 0.12,
    "onem": 4
+  },
+  "vardiya_vurulur": {
+   "ses": [
+    "SFX_027"
+   ],
+   "ton": 1.2,
+   "perde": 0.09,
+   "en_cok": 4,
+   "bekleme": 0.035,
+   "uzaklik": 18,
+   "onem": 3,
+   "kapsar": [
+    "SFX_001"
+   ]
+  },
+  "vardiya_bosta": {
+   "ses": [
+    "SFX_173"
+   ],
+   "ton": 1,
+   "db": -3,
+   "perde": 0.1,
+   "en_cok": 2,
+   "bekleme": 0.9,
+   "uzaklik": 13,
+   "onem": 0
+  },
+  "vardiya_uyanir": {
+   "ses": [
+    "SFX_173"
+   ],
+   "ton": 1.15,
+   "db": 2,
+   "perde": 0.09,
+   "en_cok": 2,
+   "bekleme": 0.35,
+   "uzaklik": 18,
+   "onem": 3
+  },
+  "vardiya_saldirir": {
+   "ses": [
+    "SFX_059"
+   ],
+   "ton": 1.6,
+   "db": -6,
+   "perde": 0.09,
+   "en_cok": 2,
+   "bekleme": 0.3,
+   "uzaklik": 15,
+   "onem": 2
+  },
+  "vardiya_acir": {
+   "ses": [
+    "SFX_173"
+   ],
+   "ton": 1.3,
+   "perde": 0.1,
+   "en_cok": 2,
+   "bekleme": 0.22,
+   "uzaklik": 15,
+   "onem": 2
+  },
+  "vardiya_olur": {
+   "ses": [
+    "SFX_172"
+   ],
+   "ton": 1,
+   "perde": 0.09,
+   "en_cok": 4,
+   "bekleme": 0.15,
+   "uzaklik": 18,
+   "onem": 4,
+   "kapsar": [
+    "SFX_010"
+   ]
+  },
+  "vardiya_adim": {
+   "ses": [
+    "SFX_016"
+   ],
+   "ton": 1.15,
+   "db": -3,
+   "perde": 0.1,
+   "en_cok": 2,
+   "bekleme": 0.09,
+   "uzaklik": 9,
+   "onem": 0
+  },
+  "yarim_vurulur": {
+   "ses": [
+    "SFX_027"
+   ],
+   "ton": 1.5,
+   "perde": 0.09,
+   "en_cok": 4,
+   "bekleme": 0.035,
+   "uzaklik": 18,
+   "onem": 3,
+   "kapsar": [
+    "SFX_001"
+   ]
+  },
+  "yarim_bosta": {
+   "ses": [
+    "SFX_173"
+   ],
+   "ton": 1.25,
+   "db": -6,
+   "perde": 0.1,
+   "en_cok": 2,
+   "bekleme": 0.9,
+   "uzaklik": 13,
+   "onem": 0
+  },
+  "yarim_uyanir": {
+   "ses": [
+    "SFX_173"
+   ],
+   "ton": 1.4,
+   "perde": 0.09,
+   "en_cok": 2,
+   "bekleme": 0.35,
+   "uzaklik": 18,
+   "onem": 3
+  },
+  "yarim_saldirir": {
+   "ses": [
+    "SFX_173"
+   ],
+   "ton": 1.5,
+   "db": -2,
+   "perde": 0.09,
+   "en_cok": 2,
+   "bekleme": 0.3,
+   "uzaklik": 15,
+   "onem": 2
+  },
+  "yarim_acir": {
+   "ses": [
+    "SFX_173"
+   ],
+   "ton": 1.6,
+   "perde": 0.1,
+   "en_cok": 2,
+   "bekleme": 0.22,
+   "uzaklik": 15,
+   "onem": 2
+  },
+  "yarim_olur": {
+   "ses": [
+    "SFX_172"
+   ],
+   "ton": 1.4,
+   "db": -3,
+   "perde": 0.09,
+   "en_cok": 4,
+   "bekleme": 0.15,
+   "uzaklik": 18,
+   "onem": 4,
+   "kapsar": [
+    "SFX_010"
+   ]
+  },
+  "yarim_adim": {
+   "ses": [
+    "SFX_129"
+   ],
+   "ton": 1.3,
+   "db": -6,
+   "perde": 0.1,
+   "en_cok": 2,
+   "bekleme": 0.09,
+   "uzaklik": 9,
+   "onem": 0
+  },
+  "yutan_vurulur": {
+   "ses": [
+    "SFX_025"
+   ],
+   "ton": 0.9,
+   "perde": 0.09,
+   "en_cok": 4,
+   "bekleme": 0.035,
+   "uzaklik": 18,
+   "onem": 3,
+   "kapsar": [
+    "SFX_001"
+   ]
+  },
+  "yutan_bosta": {
+   "ses": [
+    "SFX_174"
+   ],
+   "ton": 0.8,
+   "db": -8,
+   "perde": 0.1,
+   "en_cok": 2,
+   "bekleme": 0.9,
+   "uzaklik": 13,
+   "onem": 0
+  },
+  "yutan_uyanir": {
+   "ses": [
+    "SFX_174"
+   ],
+   "ton": 1.3,
+   "perde": 0.09,
+   "en_cok": 2,
+   "bekleme": 0.35,
+   "uzaklik": 18,
+   "onem": 3
+  },
+  "yutan_saldirir": {
+   "ses": [
+    "SFX_174"
+   ],
+   "ton": 1.7,
+   "db": -3,
+   "perde": 0.09,
+   "en_cok": 2,
+   "bekleme": 0.3,
+   "uzaklik": 15,
+   "onem": 2
+  },
+  "yutan_acir": {
+   "ses": [
+    "SFX_174"
+   ],
+   "ton": 1.5,
+   "db": -2,
+   "perde": 0.1,
+   "en_cok": 2,
+   "bekleme": 0.22,
+   "uzaklik": 15,
+   "onem": 2
+  },
+  "yutan_olur": {
+   "ses": [
+    "SFX_074"
+   ],
+   "ton": 0.8,
+   "db": 2,
+   "perde": 0.09,
+   "en_cok": 4,
+   "bekleme": 0.15,
+   "uzaklik": 18,
+   "onem": 4,
+   "kapsar": [
+    "SFX_010"
+   ]
+  },
+  "yutan_adim": {
+   "ses": [
+    "SFX_034"
+   ],
+   "ton": 1.4,
+   "db": -3,
+   "perde": 0.1,
+   "en_cok": 2,
+   "bekleme": 0.09,
+   "uzaklik": 9,
+   "onem": 0
+  },
+  "kanarya_vurulur": {
+   "ses": [
+    "SFX_176"
+   ],
+   "ton": 1.1,
+   "perde": 0.09,
+   "en_cok": 4,
+   "bekleme": 0.035,
+   "uzaklik": 18,
+   "onem": 3,
+   "kapsar": [
+    "SFX_001"
+   ]
+  },
+  "kanarya_bosta": {
+   "ses": [
+    "SFX_176"
+   ],
+   "ton": 0.8,
+   "db": -7,
+   "perde": 0.1,
+   "en_cok": 2,
+   "bekleme": 0.9,
+   "uzaklik": 13,
+   "onem": 0
+  },
+  "kanarya_uyanir": {
+   "ses": [
+    "SFX_175"
+   ],
+   "ton": 1.35,
+   "db": -4,
+   "perde": 0.09,
+   "en_cok": 2,
+   "bekleme": 0.35,
+   "uzaklik": 18,
+   "onem": 3
+  },
+  "kanarya_saldirir": {
+   "ses": [
+    "SFX_176"
+   ],
+   "ton": 1.3,
+   "perde": 0.09,
+   "en_cok": 2,
+   "bekleme": 0.3,
+   "uzaklik": 15,
+   "onem": 2
+  },
+  "kanarya_acir": {
+   "ses": [
+    "SFX_176"
+   ],
+   "ton": 1.4,
+   "perde": 0.1,
+   "en_cok": 2,
+   "bekleme": 0.22,
+   "uzaklik": 15,
+   "onem": 2
+  },
+  "kanarya_olur": {
+   "ses": [
+    "SFX_176"
+   ],
+   "ton": 0.65,
+   "db": 3,
+   "perde": 0.09,
+   "en_cok": 4,
+   "bekleme": 0.15,
+   "uzaklik": 18,
+   "onem": 4,
+   "kapsar": [
+    "SFX_010"
+   ]
+  },
+  "kanarya_adim": {
+   "ses": [
+    "SFX_020"
+   ],
+   "ton": 1.4,
+   "db": -4,
+   "perde": 0.1,
+   "en_cok": 2,
+   "bekleme": 0.09,
+   "uzaklik": 9,
+   "onem": 0
+  },
+  "tub_vurulur": {
+   "ses": [
+    "SFX_028"
+   ],
+   "ton": 0.8,
+   "perde": 0.09,
+   "en_cok": 4,
+   "bekleme": 0.035,
+   "uzaklik": 18,
+   "onem": 3,
+   "kapsar": [
+    "SFX_001"
+   ]
+  },
+  "tub_bosta": {
+   "ses": [
+    "SFX_131"
+   ],
+   "ton": 0.7,
+   "db": -8,
+   "perde": 0.1,
+   "en_cok": 2,
+   "bekleme": 0.9,
+   "uzaklik": 13,
+   "onem": 0
+  },
+  "tub_uyanir": {
+   "ses": [
+    "SFX_131"
+   ],
+   "ton": 1.2,
+   "db": -3,
+   "perde": 0.09,
+   "en_cok": 2,
+   "bekleme": 0.35,
+   "uzaklik": 18,
+   "onem": 3
+  },
+  "tub_saldirir": {
+   "ses": [
+    "SFX_046"
+   ],
+   "ton": 1.3,
+   "db": -5,
+   "perde": 0.09,
+   "en_cok": 2,
+   "bekleme": 0.3,
+   "uzaklik": 15,
+   "onem": 2
+  },
+  "tub_acir": {
+   "ses": [
+    "SFX_046"
+   ],
+   "ton": 1.5,
+   "db": -6,
+   "perde": 0.1,
+   "en_cok": 2,
+   "bekleme": 0.22,
+   "uzaklik": 15,
+   "onem": 2
+  },
+  "tub_olur": {
+   "ses": [
+    "SFX_046"
+   ],
+   "ton": 0.7,
+   "db": 1,
+   "perde": 0.09,
+   "en_cok": 4,
+   "bekleme": 0.15,
+   "uzaklik": 18,
+   "onem": 4,
+   "kapsar": [
+    "SFX_010"
+   ]
+  },
+  "tub_adim": {
+   "ses": [
+    "SFX_131"
+   ],
+   "ton": 1.5,
+   "db": -9,
+   "perde": 0.1,
+   "en_cok": 2,
+   "bekleme": 0.09,
+   "uzaklik": 9,
+   "onem": 0
+  },
+  "ocakat_vurulur": {
+   "ses": [
+    "SFX_025"
+   ],
+   "ton": 1.05,
+   "perde": 0.09,
+   "en_cok": 4,
+   "bekleme": 0.035,
+   "uzaklik": 18,
+   "onem": 3,
+   "kapsar": [
+    "SFX_001"
+   ]
+  },
+  "ocakat_bosta": {
+   "ses": [
+    "SFX_177"
+   ],
+   "ton": 0.85,
+   "db": -7,
+   "perde": 0.1,
+   "en_cok": 2,
+   "bekleme": 0.9,
+   "uzaklik": 13,
+   "onem": 0
+  },
+  "ocakat_uyanir": {
+   "ses": [
+    "SFX_177"
+   ],
+   "ton": 1.1,
+   "perde": 0.09,
+   "en_cok": 2,
+   "bekleme": 0.35,
+   "uzaklik": 18,
+   "onem": 3
+  },
+  "ocakat_saldirir": {
+   "ses": [
+    "SFX_177"
+   ],
+   "ton": 1.3,
+   "perde": 0.09,
+   "en_cok": 2,
+   "bekleme": 0.3,
+   "uzaklik": 15,
+   "onem": 2
+  },
+  "ocakat_acir": {
+   "ses": [
+    "SFX_177"
+   ],
+   "ton": 1.45,
+   "perde": 0.1,
+   "en_cok": 2,
+   "bekleme": 0.22,
+   "uzaklik": 15,
+   "onem": 2
+  },
+  "ocakat_olur": {
+   "ses": [
+    "SFX_177"
+   ],
+   "ton": 0.6,
+   "db": 1,
+   "perde": 0.09,
+   "en_cok": 4,
+   "bekleme": 0.15,
+   "uzaklik": 18,
+   "onem": 4,
+   "kapsar": [
+    "SFX_010"
+   ]
+  },
+  "ocakat_adim": {
+   "ses": [
+    "SFX_016"
+   ],
+   "ton": 0.9,
+   "db": -2,
+   "perde": 0.1,
+   "en_cok": 2,
+   "bekleme": 0.09,
+   "uzaklik": 9,
+   "onem": 0
+  },
+  "rahibe_vurulur": {
+   "ses": [
+    "SFX_127"
+   ],
+   "ton": 1.5,
+   "db": -1,
+   "perde": 0.09,
+   "en_cok": 4,
+   "bekleme": 0.035,
+   "uzaklik": 18,
+   "onem": 3,
+   "kapsar": [
+    "SFX_001"
+   ]
+  },
+  "rahibe_bosta": {
+   "ses": [
+    "SFX_178"
+   ],
+   "ton": 1,
+   "db": -4,
+   "perde": 0.1,
+   "en_cok": 2,
+   "bekleme": 0.9,
+   "uzaklik": 13,
+   "onem": 0
+  },
+  "rahibe_uyanir": {
+   "ses": [
+    "SFX_178"
+   ],
+   "ton": 1.3,
+   "perde": 0.09,
+   "en_cok": 2,
+   "bekleme": 0.35,
+   "uzaklik": 18,
+   "onem": 3
+  },
+  "rahibe_saldirir": {
+   "ses": [
+    "SFX_178"
+   ],
+   "ton": 1.6,
+   "perde": 0.09,
+   "en_cok": 2,
+   "bekleme": 0.3,
+   "uzaklik": 15,
+   "onem": 2
+  },
+  "rahibe_acir": {
+   "ses": [
+    "SFX_127"
+   ],
+   "ton": 1.2,
+   "perde": 0.1,
+   "en_cok": 2,
+   "bekleme": 0.22,
+   "uzaklik": 15,
+   "onem": 2
+  },
+  "rahibe_olur": {
+   "ses": [
+    "SFX_172"
+   ],
+   "ton": 0.7,
+   "db": 2,
+   "perde": 0.09,
+   "en_cok": 4,
+   "bekleme": 0.15,
+   "uzaklik": 18,
+   "onem": 4,
+   "kapsar": [
+    "SFX_010"
+   ]
+  },
+  "usta_vurulur": {
+   "ses": [
+    "SFX_028"
+   ],
+   "ton": 0.75,
+   "db": 1,
+   "perde": 0.09,
+   "en_cok": 4,
+   "bekleme": 0.035,
+   "uzaklik": 18,
+   "onem": 3,
+   "kapsar": [
+    "SFX_001"
+   ]
+  },
+  "usta_bosta": {
+   "ses": [
+    "SFX_179"
+   ],
+   "ton": 0.85,
+   "db": -7,
+   "perde": 0.1,
+   "en_cok": 2,
+   "bekleme": 0.9,
+   "uzaklik": 13,
+   "onem": 0
+  },
+  "usta_uyanir": {
+   "ses": [
+    "SFX_179"
+   ],
+   "ton": 1,
+   "db": 3,
+   "perde": 0.09,
+   "en_cok": 2,
+   "bekleme": 0.35,
+   "uzaklik": 18,
+   "onem": 3
+  },
+  "usta_acir": {
+   "ses": [
+    "SFX_179"
+   ],
+   "ton": 1.3,
+   "db": -3,
+   "perde": 0.1,
+   "en_cok": 2,
+   "bekleme": 0.22,
+   "uzaklik": 15,
+   "onem": 2
+  },
+  "usta_olur": {
+   "ses": [
+    "SFX_179"
+   ],
+   "ton": 0.7,
+   "db": 2,
+   "perde": 0.09,
+   "en_cok": 4,
+   "bekleme": 0.15,
+   "uzaklik": 18,
+   "onem": 4,
+   "kapsar": [
+    "SFX_010"
+   ]
+  },
+  "usta_adim": {
+   "ses": [
+    "SFX_049"
+   ],
+   "ton": 0.65,
+   "db": 3,
+   "perde": 0.1,
+   "en_cok": 2,
+   "bekleme": 0.09,
+   "uzaklik": 9,
+   "onem": 0
+  },
+  "vardiya_don": {
+   "ses": [
+    "SFX_171"
+   ],
+   "ton": 1,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 20,
+   "onem": 5
+  },
+  "vardiya_erir": {
+   "ses": [
+    "SFX_127"
+   ],
+   "ton": 1.3,
+   "db": -2,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 20,
+   "onem": 5
+  },
+  "vardiya_yeniden_kalk": {
+   "ses": [
+    "SFX_172"
+   ],
+   "ton": 1.15,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 20,
+   "onem": 5,
+   "katman": [
+    [
+     "vardiya_uyanir",
+     0.15,
+     0
+    ]
+   ]
+  },
+  "vardiya_heykel_kirilir": {
+   "ses": [
+    "SFX_172"
+   ],
+   "ton": 0.9,
+   "db": 2,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 20,
+   "onem": 5
+  },
+  "yarim_kalk": {
+   "ses": [
+    "SFX_172"
+   ],
+   "ton": 1.5,
+   "db": -4,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 20,
+   "onem": 5
+  },
+  "yutan_kalk": {
+   "ses": [
+    "SFX_174"
+   ],
+   "ton": 1.25,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 20,
+   "onem": 5
+  },
+  "yutan_yudum": {
+   "ses": [
+    "SFX_174"
+   ],
+   "ton": 1,
+   "db": 2,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 20,
+   "onem": 6
+  },
+  "yutan_fener_yut": {
+   "ses": [
+    "SFX_069"
+   ],
+   "ton": 0.8,
+   "db": 3,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 20,
+   "onem": 6
+  },
+  "yutan_sustu": {
+   "ses": [
+    "SFX_174"
+   ],
+   "ton": 1.8,
+   "db": 1,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 20,
+   "onem": 5
+  },
+  "yutan_kapar": {
+   "ses": [
+    "SFX_025"
+   ],
+   "ton": 0.8,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 20,
+   "onem": 5
+  },
+  "kanarya_hamle_cagir_uyandir": {
+   "ses": [
+    "SFX_175"
+   ],
+   "ton": 1,
+   "db": 3,
+   "perde": 0.06,
+   "en_cok": 1,
+   "bekleme": 0.15,
+   "uzaklik": 26,
+   "onem": 8
+  },
+  "kanarya_uyandir": {
+   "ses": [
+    "SFX_175"
+   ],
+   "ton": 1.5,
+   "db": 2,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 26,
+   "onem": 7
+  },
+  "kanarya_sustu": {
+   "ses": [
+    "SFX_176"
+   ],
+   "ton": 0.9,
+   "db": 3,
+   "perde": 0.06,
+   "en_cok": 1,
+   "bekleme": 0.15,
+   "uzaklik": 20,
+   "onem": 5
+  },
+  "kanarya_hamle_koni": {
+   "ses": [
+    "SFX_116"
+   ],
+   "ton": 1.5,
+   "db": -3,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 20,
+   "onem": 5
+  },
+  "kanarya_koni_carpar": {
+   "ses": [
+    "SFX_132"
+   ],
+   "ton": 1.7,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 20,
+   "onem": 5
+  },
+  "tub_hazirlan": {
+   "ses": [
+    "SFX_130"
+   ],
+   "ton": 1.4,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 20,
+   "onem": 6
+  },
+  "tub_hucum": {
+   "ses": [
+    "SFX_131"
+   ],
+   "ton": 1,
+   "db": 2,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 24,
+   "onem": 6
+  },
+  "tub_carp": {
+   "ses": [
+    "SFX_046"
+   ],
+   "ton": 0.75,
+   "db": 1,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 22,
+   "onem": 6
+  },
+  "ocakat_sicra": {
+   "ses": [
+    "SFX_177"
+   ],
+   "ton": 1.2,
+   "db": 1,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 20,
+   "onem": 6
+  },
+  "ocakat_cifte": {
+   "ses": [
+    "SFX_128"
+   ],
+   "ton": 1.15,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 20,
+   "onem": 6
+  },
+  "ocakat_hayran": {
+   "ses": [
+    "SFX_177"
+   ],
+   "ton": 0.8,
+   "db": -2,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 20,
+   "onem": 5
+  },
+  "rahibe_tavan_catlar": {
+   "ses": [
+    "SFX_127"
+   ],
+   "ton": 0.9,
+   "db": 1,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 20,
+   "onem": 6
+  },
+  "rahibe_sarkit_iner": {
+   "ses": [
+    "SFX_128"
+   ],
+   "ton": 0.85,
+   "db": 2,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 20,
+   "onem": 7
+  },
+  "rahibe_nisan_alir": {
+   "ses": [
+    "SFX_178"
+   ],
+   "ton": 1.7,
+   "db": 1,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 20,
+   "onem": 5
+  },
+  "rahibe_buz_atar": {
+   "ses": [
+    "SFX_127"
+   ],
+   "ton": 1.8,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 20,
+   "onem": 5
+  },
+  "usta_hamle_alan": {
+   "ses": [
+    "SFX_179"
+   ],
+   "ton": 1.1,
+   "perde": 0.06,
+   "en_cok": 1,
+   "bekleme": 0.4,
+   "uzaklik": 32,
+   "onem": 8
+  },
+  "usta_hamle_koni": {
+   "ses": [
+    "SFX_116"
+   ],
+   "ton": 0.8,
+   "db": 3,
+   "perde": 0.06,
+   "en_cok": 1,
+   "bekleme": 0.4,
+   "uzaklik": 32,
+   "onem": 8
+  },
+  "usta_nefes_carpar": {
+   "ses": [
+    "SFX_132"
+   ],
+   "ton": 1.25,
+   "db": 3,
+   "perde": 0.06,
+   "en_cok": 1,
+   "bekleme": 0.4,
+   "uzaklik": 32,
+   "onem": 8
+  },
+  "usta_hamle_vagon": {
+   "ses": [
+    "SFX_179"
+   ],
+   "ton": 0.9,
+   "perde": 0.06,
+   "en_cok": 1,
+   "bekleme": 0.4,
+   "uzaklik": 32,
+   "onem": 8
+  },
+  "usta_hamle_cagir": {
+   "ses": [
+    "SFX_179"
+   ],
+   "ton": 0.8,
+   "db": 1,
+   "perde": 0.06,
+   "en_cok": 1,
+   "bekleme": 0.4,
+   "uzaklik": 32,
+   "onem": 8
+  },
+  "usta_hamle_sarkit_yagmuru": {
+   "ses": [
+    "SFX_127"
+   ],
+   "ton": 0.6,
+   "db": 4,
+   "perde": 0.06,
+   "en_cok": 1,
+   "bekleme": 0.4,
+   "uzaklik": 32,
+   "onem": 8
+  },
+  "usta_hamle_hamle": {
+   "ses": [
+    "SFX_180"
+   ],
+   "ton": 1.4,
+   "db": -5,
+   "perde": 0.06,
+   "en_cok": 1,
+   "bekleme": 0.4,
+   "uzaklik": 32,
+   "onem": 8,
+   "katman": [
+    [
+     "usta_adim",
+     0.27,
+     4
+    ],
+    [
+     "usta_adim",
+     0.54,
+     5
+    ]
+   ]
+  },
+  "usta_balyoz": {
+   "ses": [
+    "SFX_180"
+   ],
+   "ton": 1,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.12,
+   "uzaklik": 32,
+   "onem": 8,
+   "kapsar": [
+    "SFX_005"
+   ],
+   "yanki": true,
+   "kis": [
+    -5,
+    0.6
+   ]
+  },
+  "usta_darbe": {
+   "ses": [
+    "SFX_180"
+   ],
+   "ton": 0.8,
+   "db": -8,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 32,
+   "onem": 3
+  },
+  "usta_sarkit_duser": {
+   "ses": [
+    "SFX_128"
+   ],
+   "ton": 1.2,
+   "perde": 0.06,
+   "en_cok": 3,
+   "bekleme": 0.08,
+   "uzaklik": 26,
+   "onem": 6
+  },
+  "usta_omuz": {
+   "ses": [
+    "SFX_131"
+   ],
+   "ton": 0.6,
+   "db": 3,
+   "perde": 0.06,
+   "en_cok": 1,
+   "bekleme": 0.4,
+   "uzaklik": 32,
+   "onem": 8
+  },
+  "usta_sersemledi": {
+   "ses": [
+    "SFX_046"
+   ],
+   "ton": 0.6,
+   "db": 3,
+   "perde": 0.06,
+   "en_cok": 1,
+   "bekleme": 0.4,
+   "uzaklik": 32,
+   "onem": 8,
+   "katman": [
+    [
+     "kafes_cinlar",
+     0.2,
+     0
+    ]
+   ]
+  },
+  "canavar_omuz_vurur": {
+   "ses": [
+    "SFX_046"
+   ],
+   "ton": 0.9,
+   "db": 2,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 20,
+   "onem": 7
+  },
+  "usta_ray_titrer": {
+   "ses": [
+    "SFX_130"
+   ],
+   "ton": 1,
+   "db": 2,
+   "perde": 0.06,
+   "en_cok": 1,
+   "bekleme": 0.15,
+   "uzaklik": 40,
+   "onem": 7
+  },
+  "usta_vagon_cikar": {
+   "ses": [
+    "SFX_131"
+   ],
+   "ton": 0.7,
+   "db": 4,
+   "perde": 0.06,
+   "en_cok": 3,
+   "bekleme": 0.15,
+   "uzaklik": 40,
+   "onem": 6
+  },
+  "usta_vagon_carpar": {
+   "ses": [
+    "SFX_046"
+   ],
+   "ton": 0.85,
+   "db": 1,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 20,
+   "onem": 6
+  },
+  "canavar_vagon_carpar": {
+   "ses": [
+    "SFX_046"
+   ],
+   "ton": 0.85,
+   "db": 2,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 20,
+   "onem": 7
+  },
+  "usta_vagon_durur": {
+   "ses": [
+    "SFX_046"
+   ],
+   "ton": 0.65,
+   "db": -2,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 30,
+   "onem": 4
+  },
+  "usta_evre": {
+   "ses": [
+    "SFX_179"
+   ],
+   "ton": 0.75,
+   "db": 4,
+   "perde": 0,
+   "en_cok": 1,
+   "bekleme": 1,
+   "uzaklik": 20,
+   "onem": 10,
+   "kapsar": [
+    "SFX_004"
+   ],
+   "kis": [
+    -14,
+    2.6
+   ]
+  },
+  "usta_arena": {
+   "ses": [
+    "SFX_181"
+   ],
+   "ton": 1,
+   "db": 2,
+   "perde": 0,
+   "en_cok": 1,
+   "bekleme": 1,
+   "uzaklik": 40,
+   "onem": 9
+  },
+  "kafes_cinlar": {
+   "ses": [
+    "SFX_176"
+   ],
+   "ton": 0.55,
+   "db": 2,
+   "perde": 0.06,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "uzaklik": 32,
+   "onem": 5
+  },
+  "paydos_dudugu": {
+   "ses": [
+    "SFX_182"
+   ],
+   "ton": 1,
+   "db": 3,
+   "perde": 0,
+   "en_cok": 1,
+   "bekleme": 1,
+   "onem": 10,
+   "kis": [
+    -18,
+    4.0
+   ]
+  },
+  "balyoz_birakilir": {
+   "ses": [
+    "SFX_180"
+   ],
+   "ton": 0.7,
+   "perde": 0,
+   "en_cok": 1,
+   "bekleme": 1,
+   "onem": 10
+  },
+  "lamba_kisilir": {
+   "ses": [
+    "SFX_076"
+   ],
+   "ton": 0.7,
+   "db": 1,
+   "perde": 0,
+   "en_cok": 1,
+   "bekleme": 1,
+   "onem": 10
+  },
+  "vardiya_cikar": {
+   "ses": [
+    "SFX_173"
+   ],
+   "ton": 0.75,
+   "db": 2,
+   "perde": 0,
+   "en_cok": 1,
+   "bekleme": 1,
+   "onem": 10
+  },
+  "plaka_isim": {
+   "ses": [
+    "SFX_089"
+   ],
+   "ton": 1.2,
+   "db": -4,
+   "perde": 0,
+   "en_cok": 2,
+   "bekleme": 0.2,
+   "onem": 2
+  },
+  "sarki_biter": {
+   "ses": [
+    "SFX_133"
+   ],
+   "ton": 0.8,
+   "db": -2,
+   "perde": 0,
+   "en_cok": 1,
+   "bekleme": 1,
+   "onem": 5
+  },
+  "tekerlek_doner": {
+   "ses": [
+    "SFX_176"
+   ],
+   "ton": 1.8,
+   "db": -8,
+   "perde": 0,
+   "en_cok": 1,
+   "bekleme": 0.05,
+   "onem": 1
+  },
+  "buz_boydan": {
+   "ses": [
+    "SFX_128"
+   ],
+   "ton": 0.65,
+   "db": 1,
+   "perde": 0,
+   "en_cok": 1,
+   "bekleme": 1,
+   "onem": 6
   }
  }
 }

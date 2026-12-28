@@ -1,7 +1,7 @@
 {
  "id": "BOS_003",
  "ad": "Aşağıdaki Ustabaşı",
- "can": 3000,
+ "can": 2350,
  "hiz": 1.8,
  "hasar": 28,
  "evre_esikleri": [
@@ -36,7 +36,7 @@
    "klip": "slam",
    "yaricap": 2.3,
    "adet": 1,
-   "catlat": true
+   "olay": "balyoz"
   },
   {
    "tur": "koni",
@@ -47,11 +47,16 @@
    "klip": "breath",
    "aci": 60,
    "menzil": 6.0,
-   "etki": {
-    "donma": [
-     1.0,
-     1.0
-    ]
+   "olay": "nefes_carpar",
+   "kaygan": 4.0,
+   "vurus": {
+    "tur": "buz",
+    "etki": {
+     "donma": [
+      1.0,
+      1.0
+     ]
+    }
    }
   },
   {
@@ -62,7 +67,13 @@
    "hasar": 1.1,
    "klip": "whistle",
    "adet": 1,
-   "serit": 2.0
+   "serit": 2.0,
+   "model": "MDL_082",
+   "parca": "vagon",
+   "hiz": 12.0,
+   "ara_sn": 0.55,
+   "boss_can": 0.04,
+   "savurma": 7.0
   },
   {
    "tur": "cagir",
@@ -82,7 +93,18 @@
    "hasar": 0.8,
    "klip": "slam",
    "yaricap": 1.3,
-   "adet": 6
+   "adet": 6,
+   "kaygan": 3.0,
+   "ara_sn": 0.12,
+   "vurus": {
+    "tur": "buz",
+    "etki": {
+     "yavas": [
+      0.35,
+      1.5
+     ]
+    }
+   }
   },
   {
    "tur": "vagon",
@@ -92,7 +114,13 @@
    "hasar": 1.1,
    "klip": "whistle",
    "adet": 3,
-   "serit": 2.0
+   "serit": 2.0,
+   "model": "MDL_082",
+   "parca": "vagon",
+   "hiz": 12.0,
+   "ara_sn": 0.55,
+   "boss_can": 0.04,
+   "savurma": 7.0
   },
   {
    "tur": "hamle",
@@ -103,14 +131,17 @@
    "klip": "charge",
    "mesafe": 9.0,
    "hiz": 13,
-   "duvarda_sersem": 2.5
+   "duvarda_sersem": 2.5,
+   "serit": 2.6,
+   "savurma": 8.0
   }
  ],
  "arena": [
   {
    "evre": 2,
    "tur": "karanlik",
-   "kalan_fener": 3
+   "kalan_fener": 3,
+   "yakma_sn": 1.0
   },
   {
    "evre": 3,
@@ -119,5 +150,14 @@
    "yuzer": true,
    "halka": 2
   }
- ]
+ ],
+ "isik_zaaf": [
+  4.0,
+  1.2
+ ],
+ "gecis_sn": 2.2,
+ "uyanma_m": 14,
+ "etki_direnc": {
+  "donma": 1.0
+ }
 }

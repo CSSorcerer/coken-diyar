@@ -18,4 +18,4 @@ static func plan() -> Dictionary:
 ## Yalnız ileri perdelerin kullandığı model mi? Öyleyse açılışta yüklenmez, bölgesinden çıkınca bellekten düşer.
 static func is_late(model: String) -> bool:
 	plan()
-	return _late.has(model)
+	return _late.has(model) or not ResourceLoader.exists("res://assets/models/%s.glb" % model) # Modeli henüz yapılmamış canavar da açılışta istenmez.

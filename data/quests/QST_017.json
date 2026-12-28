@@ -8,5 +8,8 @@
  "odul": {
   "altin": 950,
   "esya": "nadir"
+ },
+ "yedek": {
+  "hedef": "ENM_005"
  }
 }

@@ -43,5 +43,13 @@
  "hedef_seviye": [
   19,
   19
- ]
+ ],
+ "yedek": {
+  "dusmanlar": [
+   "ENM_001"
+  ],
+  "boss": "BOS_001"
+ },
+ "dayanim": 5.6,
+ "esya_seviyesi": 26
 }

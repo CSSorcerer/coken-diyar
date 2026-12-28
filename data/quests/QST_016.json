@@ -12,5 +12,16 @@
  "harita": "MAP_003",
  "sonuc": {
   "tuzak_kapat": "TRP_013"
+ },
+ "nesne": {
+  "yer": "ray",
+  "parca": [
+   "MDL_082",
+   "makas"
+  ],
+  "olcek": 1.0,
+  "renk": "ff9a48",
+  "kalir": true,
+  "cevrilir": true
  }
 }

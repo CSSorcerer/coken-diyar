@@ -8,7 +8,7 @@ ids,bas=a[:n],[i+"_" for i in a[:n]]+a[n+1:]
 if not a:sys.exit(__doc__)
 yol=K/"data/id_registry.json";reg=json.loads(yol.read_text(encoding="utf-8"))
 for i in ids:
-    f=next(T.glob(f"*/{i}.json"),None)
+    f=next((q for q in T.glob(f"*/{i}.json") if q.parent.name!="konaklar"),None)
     if f is None:sys.exit(f"{i}: taslakta yok")
     if i.startswith("MDL") and not (K/json.loads(f.read_text(encoding="utf-8"))["dosya"]).exists():print(f"uyarı: {i} modelinin GLB dosyası henüz yok")
     h=K/"data"/f.parent.name/f.name;h.parent.mkdir(exist_ok=True);f.rename(h);reg[i]["status"]="active"

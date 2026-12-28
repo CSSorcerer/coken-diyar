@@ -877,7 +877,7 @@
  },
  "MAP_003": {
   "ad": "Buz Madeni",
-  "status": "planned"
+  "status": "active"
  },
  "MAP_004": {
   "ad": "Batık Şehir",
@@ -2308,7 +2308,7 @@
  },
  "MAP_015": {
   "ad": "Kuyubaşı Konağı",
-  "status": "planned"
+  "status": "active"
  },
  "MAP_016": {
   "ad": "Ayaz Yolu",
@@ -2316,11 +2316,11 @@
  },
  "MAP_017": {
   "ad": "Durgun Damar",
-  "status": "planned"
+  "status": "active"
  },
  "MAP_018": {
   "ad": "Lamba Gölü",
-  "status": "planned"
+  "status": "active"
  },
  "MAP_019": {
   "ad": "Gelgit Konağı",
@@ -2360,23 +2360,23 @@
  },
  "QST_015": {
   "ad": "Yirmi Üç Lamba",
-  "status": "planned"
+  "status": "active"
  },
  "QST_016": {
   "ad": "Makas",
-  "status": "planned"
+  "status": "active"
  },
  "QST_017": {
   "ad": "Şarkıyı Bitir",
-  "status": "planned"
+  "status": "active"
  },
  "QST_018": {
   "ad": "Gececilere Çorba",
-  "status": "planned"
+  "status": "active"
  },
  "QST_019": {
   "ad": "Aşağıdaki Ustabaşı",
-  "status": "planned"
+  "status": "active"
  },
  "QST_020": {
   "ad": "Gelgitin Sakladığı",
@@ -2416,11 +2416,11 @@
  },
  "NPC_007": {
   "ad": "Lambacı Zehra",
-  "status": "planned"
+  "status": "active"
  },
  "NPC_008": {
   "ad": "Dokuzparmak Cemal",
-  "status": "planned"
+  "status": "active"
  },
  "NPC_009": {
   "ad": "Kayıkçı Nazlı",

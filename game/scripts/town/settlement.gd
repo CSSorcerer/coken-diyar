@@ -16,6 +16,7 @@ var floor_room := TileRoom.new()
 var people: Array[Dictionary] = [] ## {"veri", "konum", "etiket", "dugum"}
 var waypoint_at := Vector3(0, 0, 6)
 var gate_at := Vector3.INF ## Konaktan bölgeye çıkılan yer; köyde yok.
+var hearth := Vector3.INF ## Konağın ocağı: çorba tası burada dolar; yoksa INF.
 var signs: Array[Dictionary] = [] ## {"anahtar", "yer"}: yaklaşınca okunan tabela.
 var chest_open := Callable()
 var _loose: Array[Node] = [] ## Yer değişince sökülenler.
@@ -52,6 +53,7 @@ func build(id: String, field: Dictionary) -> void:
 	var stone: Array = plan.get("gecit", [0, 6])
 	waypoint_at = Vector3(stone[0], 0, stone[1])
 	_place(Props.waypoint(waypoint_at))
+	hearth = Vector3(plan["ocak"][0], 0, plan["ocak"][1]) if plan.has("ocak") else Vector3.INF
 	gate_at = Vector3.INF
 	if plan.has("kapi"):
 		gate_at = Vector3(plan["kapi"][0], 0, plan["kapi"][1])

@@ -3,12 +3,12 @@ extends RefCounted
 ## `tur`: oldur | topla (yerden alınır) | etkiles (yanında durup kullanılır) | tasi (`sure` içinde götürülür) | bitir (bölge temizlenir).
 ## `tur` yazmayan eski görev: hedef "bul" ise topla, değilse oldur.
 
-signal spoiled(id: String) ## Taşınan şey zamanında varmadı; görev yeniden alınabilir.
+signal spoiled(id: String) ## Taşınan şey zamanında varmadı ya da döküldü. `yeniden` yazan görev düşmez: kabı boşalır, ocaktan dolar (soup.gd).
 
 var defs := {} ## QST kimliği -> veri.
 var place := "" ## Kahramanın bulunduğu bölge; `bolge` yazan görevler yalnız orada sayar.
 var beaten: Array = [] ## Yenilmiş bosslar (journey.bosses): boss görevi sonradan alınırsa hazır başlar.
-var state := {} ## QST kimliği -> {"durum": String, "sayi": int, "yer": [bölge], "kalan": sn}
+var state := {} ## QST kimliği -> {"durum": String, "sayi": int, "yer": [bölge], "kalan": sn, "bos": kap boşaldı}
 
 func status(id: String) -> String:
 	return state.get(id, {}).get("durum", "yok")
@@ -32,9 +32,18 @@ func restore(saved: Dictionary) -> void:
 	for id: String in saved:
 		if defs.has(id):
 			state[id] = {"durum": saved[id]["durum"], "sayi": int(saved[id]["sayi"])}
-			for extra: String in ["yer", "kalan"]:
+			for extra: String in ["yer", "kalan", "bos"]:
 				if saved[id].has(extra):
 					state[id][extra] = saved[id][extra]
+
+## Hedef canavarın verisi henüz yoksa görevin `yedek` alanı üstüne yazılır; veri gelince kendiliğinden düşer (acts.gd: living gibi).
+static func ready(all: Dictionary, has: Callable) -> Dictionary:
+	var out := {}
+	for id: String in all:
+		var def: Dictionary = all[id]
+		var goal: String = def.get("dusurur", def["hedef"])
+		out[id] = def.merged(def["yedek"], true) if def.has("yedek") and not has.call(goal) else def
+	return out
 
 ## Kişinin teslim edilecek, yoksa alınacak görevi; yoksa "".
 func offer_of(npc: String) -> String:
@@ -108,6 +117,8 @@ func _found(id: String, how: String) -> void:
 ## Taşınan şey yerine vardı: `who` kişi ya da bölge kimliği.
 func on_reach(who: String) -> void:
 	for id: String in _active("tasi"):
+		if defs[id].has("nesne"): # Kişiye değil, sahadaki nesneye götürülür (on_found).
+			continue
 		if defs[id]["hedef"] == who or receiver(id) == who:
 			_count(id)
 
@@ -117,19 +128,39 @@ func on_clear(map: String) -> void:
 		if maps_of(id).has(map):
 			_count(id)
 
-## Taşıma süresi işler; dolunca görev baştan alınır.
-func tick(delta: float) -> void:
+## Taşıma süresi işler. Bölgesi yazılı taşıma yalnız orada soğur; `away`: kahraman güvenli yerde.
+func tick(delta: float, away := false) -> void:
 	for id: String in _active("tasi"):
+		if state[id].has("bos") or (defs[id].has("harita") and (away or defs[id]["harita"] != place)):
+			continue
 		state[id]["kalan"] = float(state[id]["kalan"]) - delta
 		if state[id]["kalan"] <= 0.0:
-			state.erase(id)
-			spoiled.emit(id)
+			spill(id)
+
+## Süre doldu ya da döküldü.
+func spill(id: String) -> void:
+	if defs[id].has("yeniden"):
+		state[id].merge({"bos": true, "kalan": float(defs[id]["sure"])}, true)
+	else:
+		state.erase(id)
+	spoiled.emit(id)
+
+func refill(id: String) -> void:
+	state[id].erase("bos")
+	state[id]["kalan"] = float(defs[id]["sure"])
+
+## Elinde dolu kapla yürünen görev; yoksa "".
+func carried() -> String:
+	for id: String in _active("tasi"):
+		if defs[id].has("yeniden") and not state[id].has("bos"):
+			return id
+	return ""
 
 ## Bu bölgede aranacaklar: görev -> kalan sayı.
 func wanted(map: String) -> Dictionary:
 	var out := {}
-	for id: String in _active("topla") + _active("etkiles"):
-		if not maps_of(id).has(map):
+	for id: String in _active("topla") + _active("etkiles") + _active("tasi"):
+		if not maps_of(id).has(map) or not defs[id].has("nesne") or state[id].has("bos"):
 			continue
 		if defs[id].has("haritalar"): # Her bölgede bir tane.
 			if not (state[id].get("yer", []) as Array).has(map):

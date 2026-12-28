@@ -8,15 +8,17 @@ const LettersScreen := preload("res://game/scripts/ui/letters_screen.gd")
 const SayLines := preload("res://game/scripts/town/say_lines.gd")
 const Speech := preload("res://game/scripts/town/speech.gd")
 const Save := preload("res://game/scripts/core/save.gd")
+const Soup := preload("res://game/scripts/quests/soup.gd")
 const HUSH := 3.0 ## Boss öldükten sonraki sessizlik (sn).
 const CHAT_EVERY := 14.0 ## Aynı kişi bu süre geçmeden kendiliğinden yeniden konuşmaz.
-const OLD_BOSS := {"QST_004": "BOS_001", "QST_014": "BOS_002"} ## Bosslar kayda girmeden önceki kayıtlar görevden anlaşılır.
+const OLD_BOSS := {"QST_004": "BOS_001", "QST_014": "BOS_002", "QST_019": "BOS_003"} ## Bosslar kayda girmeden önceki kayıtlar görevden anlaşılır.
 
 var main: Node3D
 var lines := SayLines.new()
 var speech := Speech.new()
 var act_screen := ActScreen.new()
 var letters := LettersScreen.new()
+var soup := Soup.new()
 var _cues: Array = [] ## Sıradaki perde ekranları: [bekleme sn, anahtar].
 var _open_at := -1.0 ## İleri yolun açılmasına kalan süre; < 0: beklenmiyor.
 var _spoke := {} ## Kişi -> son konuştuğu an.
@@ -24,6 +26,7 @@ var _by := "" ## Şu an yanında durulan kişi.
 var _sign := ""
 var _clock := 0.0
 var _post := {}
+var _missed := {} ## Görev -> üst üste boş çıkan düşme denemesi.
 
 func setup(main_node: Node3D) -> void:
 	main = main_node
@@ -35,6 +38,8 @@ func setup(main_node: Node3D) -> void:
 	ui.add_child(act_screen)
 	letters.main = main
 	ui.add_child(letters)
+	add_child(soup)
+	soup.setup(main)
 	_post = Db.read_json("res://data/mektuplar.json")
 	var journey: RefCounted = main.hero.journey
 	for quest: String in OLD_BOSS:
@@ -51,7 +56,7 @@ func _dodge() -> void:
 
 func _setup_quests() -> void:
 	var quests: RefCounted = main.quests
-	quests.defs = Db.all("QST_")
+	quests.defs = quests.ready(Db.all("QST_"), Db.has_id)
 	quests.beaten = main.hero.journey.bosses
 	quests.restore(Save.read().get("kahraman", {}).get("gorevler", {}))
 	main.swarm_view.swarm.removed.connect(func(_at: Vector3, data: Dictionary, _dropped: bool) -> void:
@@ -64,10 +69,22 @@ func _cue(wait: float, key: String) -> void:
 
 func _fell(at: Vector3, data: Dictionary, _dropped: bool) -> void:
 	_check_clear.call_deferred()
+	_leave_part(at, data["id"])
 	if data.has("evre_esikleri"):
 		_boss_fell()
 	elif randf() < float(_post["sampiyon_sans" if data.get("sampiyon", false) else "sans"]):
 		_leave_letter(at)
+
+## Görevin aradığı parça bazen kesilenin yanında kalır; her boş dönüşte olasılık artar, kimse sonsuza dek beklemez.
+func _leave_part(at: Vector3, beast: String) -> void:
+	for id: String in main.quests.state:
+		var def: Dictionary = main.quests.defs[id]
+		if main.quests.status(id) != "aktif" or def.get("dusurur", "") != beast:
+			continue
+		var luck := float(def["dusme_sans"]) + float(def.get("dusme_artis", 0.0)) * int(_missed.get(id, 0))
+		_missed[id] = int(_missed.get(id, 0)) + 1
+		if randf() < luck and main.get_node("Emanetler").drop_part(id, main.room.nearest_safe(at)):
+			_missed[id] = 0
 
 func _check_clear() -> void:
 	if main.swarm_view.swarm.count() == 0:
@@ -147,7 +164,7 @@ func _process(delta: float) -> void:
 	if main == null:
 		return
 	_clock += delta
-	main.quests.tick(delta)
+	main.quests.tick(delta, main.town.inside)
 	if _open_at >= 0.0 and not main.town.inside:
 		_open_at -= delta
 		if _open_at < 0.0 and way_on() != "":
@@ -176,6 +193,8 @@ func _listen() -> void:
 	for board: Dictionary in main.town.settlement.signs:
 		if board["yer"].distance_to(main.player.position) < 2.4:
 			read = board["anahtar"]
+			if main.town.fallen != "" and SayLines.exists(read + "_FELL"): # Düşen dönünce tahta silinir (GDD 16, satır 23).
+				read += "_FELL"
 	if read != _sign:
 		_sign = read
 		if read != "":

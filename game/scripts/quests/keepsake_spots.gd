@@ -11,7 +11,7 @@ var _road: Array[Vector3] = [] ## Giriş-çıkış yolu.
 var _road_of := -1
 
 ## `mezar`: ayakta duran bir mezar taşının önü. `issiz`: girişten uzak, yoldan sapa bir yer. `yol`: giriş-çıkış yolunun kenarı,
-## `total` nesne eşit aralıkla. `merkez`: bölgenin ortasına en yakın, sırtını duvara verebilen karo.
+## `total` nesne eşit aralıkla. `ray`: ray hatlarının makas başları. `merkez`: bölgenin ortasına en yakın, sırtını duvara verebilen karo.
 func find(kind: String, nth := 0, total := 1) -> Vector3:
 	var room: Node3D = main.room
 	var rng := RandomNumberGenerator.new()
@@ -20,6 +20,9 @@ func find(kind: String, nth := 0, total := 1) -> Vector3:
 	match kind:
 		"yol":
 			return _by_road((nth + 0.5) / total)
+		"ray":
+			var switches := rails()
+			return switches[nth]["node"].position if nth < switches.size() else _by_road((nth + 0.5) / total)
 		"merkez":
 			return _middle()
 	if kind == "mezar" and room.painted:
@@ -33,6 +36,16 @@ func find(kind: String, nth := 0, total := 1) -> Vector3:
 				pool.append(room.tile_center(i))
 	pool = pool.filter(func(at: Vector3) -> bool: return _allowed(at))
 	return pool[rng.randi_range(0, pool.size() - 1)] if not pool.is_empty() else Vector3.INF
+
+## Bölgenin makaslı ray hatları (map/traps_rail.gd), hep aynı sırayla.
+func rails() -> Array:
+	return main.traps.list.filter(func(trap: Dictionary) -> bool: return trap.has("hat"))
+
+func rail_trap(at: Vector3) -> Dictionary:
+	for trap: Dictionary in rails():
+		if trap["node"].position.distance_to(at) < 0.5:
+			return trap
+	return {}
 
 func _allowed(at: Vector3) -> bool:
 	var room: Node3D = main.room
@@ -102,3 +115,32 @@ func _middle() -> Vector3:
 			score = cost
 			best = at
 	return best
+
+## Biten görev o bölgenin tuzağını susturur (QST_016); yarım kalanın çevrilmiş makasları da çevrili durur.
+func settle() -> void:
+	for id: String in main.quests.state:
+		var trap: String = main.quests.defs[id].get("sonuc", {}).get("tuzak_kapat", "")
+		if trap == "" or not main.quests.maps_of(id).has(main.map_id):
+			continue
+		if main.quests.status(id) in ["hazir", "bitti"]:
+			main.traps.close(trap)
+		else:
+			for rail: Dictionary in rails().slice(0, main.quests.progress(id)):
+				main.traps.close(trap, rail["tile"])
+
+## Işığa toplanmış olanlar: nesne kalkınca çevreden doğrulurlar, hepsi uyanıktır.
+func wake_guards(guards: Dictionary, at: Vector3) -> void:
+	var total := 0
+	for enemy: String in guards:
+		total += int(guards[enemy])
+	var n := 0
+	for enemy: String in guards:
+		for k in int(guards[enemy]):
+			var spot := at + Vector3(4.5, 0, 0).rotated(Vector3.UP, TAU * n / total)
+			n += 1
+			if not main.room.is_walkable(spot) or main.room.is_blocked(spot):
+				spot = main.room.nearest_safe(spot)
+			main.swarm_view.swarm.spawn(enemy, spot, 0.0, -1, 1 if n == 1 else 0)
+	if total > 0:
+		main.camera.shake(0.3)
+		Audio.play("SFX_011", 1.3)

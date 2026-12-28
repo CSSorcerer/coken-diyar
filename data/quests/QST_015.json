@@ -10,5 +10,17 @@
   "nitelik_puani": 5
  },
  "dusurur": "ENM_020",
- "dusme_sans": 0.35
+ "dusme_sans": 0.35,
+ "yedek": {
+  "dusurur": "ENM_004"
+ },
+ "nesne": {
+  "parca": [
+   "MDL_104",
+   "plaka"
+  ],
+  "olcek": 1.0,
+  "renk": "9fd8ff"
+ },
+ "dusme_artis": 0.12
 }

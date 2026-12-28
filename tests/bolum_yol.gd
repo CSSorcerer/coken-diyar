@@ -17,8 +17,8 @@ func _quests(db: Node) -> RefCounted:
 
 func test_perde_yolu() -> void:
 	var db: Node = t._db()
-	t.check(Acts.is_open(db, 1) and Acts.is_open(db, 2) and not Acts.is_open(db, 3), "2. perde açık, 3. kapalı olmalı")
-	t.check(Acts.stops(db, 1) == ["", "MAP_009", "MAP_001", "MAP_007"] and Acts.stops(db, 2) == ["MAP_011", "MAP_002", "MAP_013"], "duraklar")
+	t.check(Acts.is_open(db, 1) and Acts.is_open(db, 2) and Acts.is_open(db, 3) and not Acts.is_open(db, 4), "ilk üç perde açık, 4. kapalı olmalı")
+	t.check(Acts.stops(db, 1) == ["", "MAP_009", "MAP_001", "MAP_007"] and Acts.stops(db, 2) == ["MAP_011", "MAP_002", "MAP_013"] and Acts.stops(db, 3) == ["MAP_015", "MAP_003", "MAP_017"], "duraklar")
 	for plan: Dictionary in Acts.all():
 		var n := int(plan["perde"])
 		if not Acts.is_open(db, n):
@@ -150,8 +150,8 @@ func test_gorev_turleri() -> void:
 			continue
 		var def: Dictionary = q.defs[id]
 		if q.kind(id) in ["topla", "etkiles"]:
-			t.check(def.has("nesne") and not q.maps_of(id).is_empty(), id + " nesnesiz")
-		if q.kind(id) == "etkiles":
+			t.check(def.has("nesne") and (def.has("dusurur") or not q.maps_of(id).is_empty()), id + " nesnesiz")
+		if q.kind(id) == "etkiles" or (q.kind(id) == "tasi" and def.has("nesne")):
 			t.check(SayLines.exists(id + "_DO"), id + " düğme yazısı")
 		t.check(SayLines.exists(id + "_TALK") or SayLines.exists(id + "_TOLD"), id + " veriş sözü")
 	db.free()

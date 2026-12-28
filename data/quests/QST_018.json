@@ -1,0 +1,40 @@
+{
+ "id": "QST_018",
+ "ad": "Gececilere Çorba",
+ "veren": "NPC_008",
+ "tur": "tasi",
+ "hedef": "vardiya_masasi",
+ "sayi": 1,
+ "odul": {
+  "altin": 1000,
+  "yetenek_puani": 1
+ },
+ "harita": "MAP_017",
+ "sure": 150,
+ "yeniden": true,
+ "dokulur": 0.18,
+ "nesne": {
+  "yer": "merkez",
+  "parca": [
+   "MDL_104",
+   "vardiya_masasi"
+  ],
+  "olcek": 1.0,
+  "renk": "ffb060",
+  "kalir": true,
+  "sonra": [
+   "MDL_104",
+   "corba_tasi"
+  ],
+  "sonra_yer": [
+   0.2,
+   0.88,
+   0.05
+  ],
+  "isik": [
+   0.2,
+   0.9,
+   0.4
+  ]
+ }
+}

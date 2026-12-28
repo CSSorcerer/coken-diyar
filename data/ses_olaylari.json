@@ -687,6 +687,69 @@
     ]
    ]
   },
+  "konak_maden": {
+   "yatak": "MUS_012",
+   "yatak_db": 0,
+   "zemin": "tas",
+   "oda": 0.35,
+   "sonum": 0.85,
+   "islak": 0.06,
+   "yankilar": [
+    [
+     0.11,
+     -19
+    ]
+   ],
+   "muzik": {
+    "sakin": [
+     "MUS_004"
+    ]
+   },
+   "tekil": [
+    [
+     "ocak",
+     3,
+     8,
+     "fener"
+    ],
+    [
+     "ruzgar",
+     8,
+     20,
+     "uzak"
+    ],
+    [
+     "uzak_kazma",
+     30,
+     80,
+     "uzak"
+    ],
+    [
+     "zincir",
+     35,
+     90,
+     "uzak"
+    ],
+    [
+     "uzak_buz",
+     40,
+     100,
+     "uzak"
+    ],
+    [
+     "bos_kafes",
+     70,
+     160,
+     "uzak"
+    ],
+    [
+     "fener_diregi",
+     10,
+     26,
+     "fener"
+    ]
+   ]
+  },
   "ayaz_yolu": {
    "yatak": "MUS_010",
    "oda": 0.4,

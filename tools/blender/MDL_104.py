@@ -110,6 +110,55 @@ o += [put(solid((.36, .2, .28), DERI, .01, .03), (.5, .06, .16), (.1, 0, -.3)), 
 F = V(.9, -.75, 0); o = [put(lathe([(.13, 0), (.14, .04), (.1, .07)], DEMIR, 8, 0), F), put(lathe([(.14, 0), (.08, .1), (.02, .15)], DEMIR, 8, 0), F + V(0, 0, .36)), boru([(F + V(-.09, 0, .4), .012), (F + V(0, 0, .62), .012), (F + V(.09, 0, .4), .012)], DEMIR, 4)] + [boru([(F + V(math.cos(a) * .11, math.sin(a) * .11, .05), .012), (F + V(math.cos(a) * .11, math.sin(a) * .11, .38), .012)], DEMIR, 4) for a in (.4, 1.6, 2.9, 4.2, 5.4)]
 ekle("yol_isigi", o, [alev(F + V(0, 0, .19), .075)])
 
+# ================= 3. perde: Kuyubaşı Konağı ve Durgun Damar'ın sofrası. Yasası: yirmi üç kişi hâlâ aşağıda.
+BUZ = paint("buz", "123a64", "4a9ccc", "d8f6ff", scale=1.4, edge=1.0, bump=.35); KAR = paint("kar", "8aa8c8", "d4e4f4", "ffffff", scale=2, edge=.4, bump=.3); PIRINC = paint("pirinc", "4a2c0c", "b07c2c", "ffe08a", scale=3, edge=1.0, stain="3c5a48"); KOZ = light("koz", "ff7a24"); SICAK = light("sicak", "ffb84a")
+def kar(x, y, z, r, e=1.3, d=.35): return put(orb(r, KAR, 1, .02, scale=(e, 1, d)), (x, y, z))
+# Lamba rafı: 23 madenci lambası (8 + 8 + 7), her birinin altında adı. Yirmi dördüncü çivi boştur; alttaki defter kimin indiğini yazar.
+o, L = [], []; r_ = random.Random(23)
+for x in (-1.72, 1.72): o += [B((.18, .2, 2.75), KIRIS, (x, 0, 1.38), (0, R(-.02, .02), 0), .02), B((.16, .8, .14), KIRIS, (x, .1, .07), rough=.02), boru([(V(x, .45, .1), .06), (V(x, .08, 1.5), .05)], KIRIS, 5)]
+o += [B((3.9, .3, .2), KIRIS, (0, 0, 2.78), (0, .012, 0), .03), B((3.4, .05, 2.0), PADAVRA, (0, .1, 1.72), rough=.01), kar(-.8, 0, 2.9, .5, 2.2, .22), kar(1.0, .02, 2.9, .4, 1.9, .2)]
+for n in range(23):
+    sat, sut = divmod(n, 8); x = -1.4 + sut * .4; z = 2.18 - sat * .6; q = r_.uniform(-.09, .09)
+    if n % 8 == 0: o.append(B((3.4, .24, .05), TAHTA, (0, -.06, z - .06), (0, r_.uniform(-.006, .006), 0), .006))
+    o += turn([put(lathe([(.085, 0), (.095, .06), (.06, .075)], PIRINC, 7, 0), (0, 0, 0)), put(lathe([(.075, 0), (.085, .03), (.03, .1)], PIRINC, 7, 0), (0, 0, .22)), boru([(V(-.05, 0, .31), .008), (V(0, 0, .4), .008), (V(.05, 0, .31), .008)], DEMIR, 3)] + [boru([(V(s * .065, -.02, .06), .007), (V(s * .065, -.02, .23), .007)], DEMIR, 3) for s in (-1, 1)], (x, -.09, z), (0, q, 0))
+    L.append(put(orb(.05, SICAK, 1, 0, scale=(.85, .85, 1.5)), (x + q * .15, -.09, z + .15))); o.append(put(solid((.21, .012, .075), KAGIT, 0), (x, -.185, z - .1), (0, r_.uniform(-.12, .12), 0)))
+    o.append(put(solid((.13, .006, .014), MUREKKEP, 0), (x, -.194, z - .1)))
+o += [put(solid((.03, .1, .03), DEMIR, 0), (1.4, -.05, 1.35)), B((.62, .42, .06), TAHTA, (0, -.38, .82), (.5, 0, 0)), B((.1, .1, .8), KIRIS, (0, -.25, .4)), put(solid((.46, .32, .03), KAGIT, .004), (0, -.41, .87), (.5, 0, 0)), put(solid((.012, .3, .012), MUHUR, 0), (0, -.42, .89), (.5, 0, 0))]
+o += [put(solid((.15 - k % 2 * .04, .01, .006), MUREKKEP, 0), (-.12 + (k // 5) * .23, -.52 + (k % 5) * .05, .815 + (k % 5) * .027), (.5, 0, 0)) for k in range(10)]
+ekle("lamba_rafi", o, L)
+# Ocak: devrilmiş kazandan sobası; ağzı açık, korları görünür. Üstünde vardiyanın çorbası, borusunda erimiş karın izi, dibinde kuruyan eldivenler (birinin parmağı boş).
+o, L = [], []
+o += [put(lathe([(1.15, 0), (1.2, .14), (1.0, .2)], TAS, 11, .05), (0, 0, 0)), put(lathe([(.72, 0), (.8, .25), (.82, .8), (.74, 1.05), (.5, 1.16), (.01, 1.17)], DEMIR, 14, .012), (0, .05, .16)), put(ring(.8, .035, DEMIR, 14, 4), (0, .05, .5)), put(ring(.8, .035, DEMIR, 14, 4), (0, .05, 1.0))]
+o += [boru([(V(.36, .4, 1.2), .15), (V(.38, .42, 2.3), .14), (V(.7, .5, 2.75), .14), (V(.72, .5, 3.3), .15)], DEMIR, 8), put(lathe([(.26, 0), (.2, .1), (.03, .22)], DEMIR, 8, .01), (.72, .5, 3.38)), put(ring(.16, .03, PIRINC, 9, 4), (.37, .41, 1.7))]
+o += [B((.86, .12, .6), OYUK, (0, -.72, .72), rough=0, bevel=0)] + [boru([(V(math.cos(a) * .46, -.8, .7 + math.sin(a) * .34), .05), (V(math.cos(b) * .46, -.8, .7 + math.sin(b) * .34), .05)], DEMIR, 4) for a, b in zip([math.pi * k / 5 for k in range(10)], [math.pi * (k + 1) / 5 for k in range(10)])]
+for k in range(9): L.append(put(orb(r_.uniform(.07, .12), KOZ if k % 3 else SICAK, 1, .01, scale=(1.2, .8, .7)), (-.3 + (k % 5) * .15, -.8 - .03 * (k % 2), .5 + (k // 5) * .09)))
+L += [put(orb(s, SICAK, 1, 0, scale=(.6, .5, 1.9)), (x, -.79, .68)) for x, s in ((-.2, .1), (.02, .14), (.22, .09))]
+o += [B((.5, .34, .06), DEMIR, (-.62, -.98, .62), (0, 0, .9), .004, .01), put(lathe([(.3, 0), (.42, .12), (.42, .4), (.36, .42), (.35, .34)], DEMIR, 12, .008), (-.16, 0, 1.34)), put(lathe([(.35, 0), (.18, .012)], CORBA, 12, 0), (-.16, 0, 1.68)), boru([(V(-.05, -.05, 1.68), .016), (V(.2, -.25, 2.15), .014)], TAHTA, 4)] + [put(orb(.045, KAGIT, 1, 0, scale=(1, 1, .4)), (x, y, 1.695)) for x, y in ((-.3, .06), (-.1, -.16), (-.2, .18))]
+o += [boru([(V(-1.25, .3, 0), .045), (V(-1.2, .3, 1.5), .04)], KIRIS, 5), boru([(V(1.3, .1, 0), .045), (V(1.25, .1, 1.5), .04)], KIRIS, 5), boru([(V(-1.2, .3, 1.45), .012), (V(0, .16, 1.32), .012), (V(1.25, .1, 1.45), .012)], DERI, 3)]
+for x, q in ((-.98, .1), (1.02, -.12)): o += turn([put(solid((.16, .05, .2), DERI, .006, .02), (0, 0, -.12))] + [boru([(V(-.06 + k * .04, 0, -.2), .022), (V(-.065 + k * .043, 0, (-.33 if not (x > 0 and k == 3) else -.24)), .02)], DERI, 4) for k in range(4)] + [boru([(V(.08, 0, -.12), .024), (V(.14, 0, -.2), .02)], DERI, 4)], (x, .18, 1.42), (0, q, 0))
+o += [boru([(V(1.05, -.6, .12), .11), (V(.35, -1.05, .14), .1)], KIRIS, 6, rough=.02), boru([(V(1.15, -.35, .1), .1), (V(.6, -1.1, .3), .09)], KIRIS, 6, rough=.02)]
+ekle("ocak", o, L)
+# Gece vardiyasının sofrası: yirmi üç kaşık, hepsi buz. Kaslar sıralarda bekler; oyuncunun getirdiği tas ortadaki temiz yere konur.
+o, L = [], []; Z = .84
+for k in range(3): o.append(B((3.5, .33, .08), TAHTA, (R(-.04, .04), -.34 + k * .34, Z - .03), (0, 0, R(-.006, .006)), .012))
+o += [B((.14, .9, .84), KIRIS, (x, 0, .4), rough=.02) for x in (-1.35, 1.35)] + [B((2.7, .1, .12), KIRIS, (0, 0, .3), rough=.02), B((3.55, 1.05, .035), BUZ, (0, 0, Z + .025), (0, 0, .006), .012, .01)]
+for k in range(23): x = -1.62 + (k // 2) * .295; s = -1 if k % 2 else 1; o += turn([put(solid((.02, .15, .014), BUZ, 0), (0, .02, 0)), put(orb(.034, BUZ, 1, 0, scale=(1, 1.4, .5)), (0, .11, .004))], (x, s * .36, Z + .055), (0, 0, r_.uniform(-.14, .14) + (math.pi if s < 0 else 0)))
+for k, x in enumerate((-1.3, -.72, .82, 1.36)): s = -1 if k % 2 else 1; o += [put(lathe([(.08, 0), (.15, .05), (.14, .065), (.06, .02)], KIL_, 9, 0), (x, s * .17, Z + .045)), put(orb(.12, BUZ, 1, .015, scale=(1, 1, .5)), (x, s * .17, Z + .09))]
+o += [boru([(V(x, s * .52, Z), .035), (V(x, s * .53, Z - h), .004)], BUZ, 4) for s in (-1, 1) for x, h in [(-1.6 + n * .4 + r_.uniform(-.1, .1), r_.uniform(.12, .42)) for n in range(9)]]
+for s in (-1, 1):
+    o += [B((3.2, .34, .08), TAHTA, (0, s * .98, .46), (0, 0, s * .012), .012)] + [B((.1, .28, .44), KIRIS, (x, s * .98, .22), rough=.01) for x in (-1.3, 1.3)] + [kar(r_.uniform(-1.2, 1.2), s * .98, .5, .22, 1.8, .2)]
+    for x in ((-.95, .2, 1.1) if s < 0 else (-.4, .75)): o += [put(lathe([(.17, 0), (.16, .08), (.1, .15), (.01, .17)], DEMIR if x > 0 else PIRINC, 9, .004), (x, s * .98, .5)), put(lathe([(.21, 0), (.17, .02)], DEMIR, 9, 0), (x, s * .96, .5)), put(solid((.07, .05, .07), PIRINC, 0), (x, s * .98 - .15, .58))] # kasklar
+o += [put(lathe([(.2, 0), (.19, .012)], DERI, 10, 0), (.2, 0.05, Z + .045)), put(lathe([(.06, 0), (.05, .2)], MUM, 7, .004), (-.25, -.02, Z + .05)), boru([(V(-.25, -.02, Z + .24), .02), (V(-.25, -.02, Z + .36), .004)], BUZ, 4), kar(1.9, .5, .02, .4, 1.4, .3), kar(-1.85, -.6, .02, .45, 1.2, .3)]
+ekle("vardiya_masasi", o)
+# İsim plakası: delikli pirinç, üstünde numara çizikleri; kopuk zinciri karda
+o = [plate([(math.cos(a) * .34, math.sin(a) * .44) for a in [k * math.pi / 7 for k in range(14)]], .06, PIRINC, .004, .012), put(ring(.36, .025, DEMIR, 14, 4, (.9, 1.18, 1)), (0, 0, .04)), put(ring(.06, .02, DEMIR, 8, 4), (0, .33, .05))] + [put(solid((l, .035, .02), MUREKKEP, 0), (0, y, .062)) for l, y in ((.36, .1), (.28, .0), (.18, -.2))]
+o += [put(ring(.05, .014, DEMIR, 7, 3, (1, 1.5, 1)), (.03 * k * (k % 2), .42 + k * .1, .05 + .015 * k), (0, (k % 2) * 1.3, .3 * k)) for k in range(5)]
+for q in o: put(q, (0, 0, .42), (.95, .1, .12))
+o += [kar(0, .15, .05, .34, 1.5, .4), kar(.4, -.02, .02, .2, 1.2, .4)]; ekle("plaka", o); kucult("plaka", .82)
+# Çorba tası: bakır tas, yarı örtülü kapak, içinde sıcak ışık; sapına bağlı kırmızı bez
+o = [put(lathe([(.2, 0), (.34, .1), (.4, .28), (.37, .3), (.33, .24)], PIRINC, 13, .004), (0, 0, 0)), put(lathe([(.34, 0), (.15, .02), (.01, .03)], CORBA, 13, 0), (0, 0, .24)), put(lathe([(.38, 0), (.3, .06), (.06, .1), (.05, .16), (.01, .18)], TAHTA, 11, .006), (.16, .14, .3), (-.25, .3, 0)), boru([(V(-.3, -.1, .3), .018), (V(-.52, -.24, .46), .016)], TAHTA, 4)] + [put(ring(.09, .02, DEMIR, 8, 4), (s * .43, 0, .22), (math.pi / 2, 0, 0)) for s in (-1, 1)] + [put(plate([(-.05, 0), (.05, 0), (.08, -.24), (0, -.2), (-.07, -.26)], .012, ORTU, under=True), (.44, -.02, .2), (math.pi / 2, 0, .3))]
+ekle("corba_tasi", o, [put(orb(.05, SICAK, 1, 0, scale=(1, 1, .3)), (-.1, -.12, .265)), put(orb(.035, SICAK, 1, 0, scale=(1, 1, .3)), (.06, -.2, .262))])
+
 for ad, x in parca.items(): x.name = x.data.name = ad
 FAST = "--hizli" in sys.argv; print("üçgen:", {a: sum(len(p.vertices) - 2 for p in x.data.polygons) for a, x in parca.items()}); bake(list(parca.values()), "konak", 512 if FAST else 1024, 6 if FAST else 24)
 for ad in list(parca):

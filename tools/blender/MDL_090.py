@@ -80,7 +80,7 @@ def floor_tile(n, vx, vz):
     if kind == "kum": # Kum yığını: taşı yer yer örter; üstünde kabuklar
         objs += [dune(c.x - .15 + a * .3, c.y + .1, .88, .7, .075, R(0, 3), -.012), dune(c.x + .4 - a * .5, c.y - .5, .46, .34, .05, R(0, 3), -.008)] + [barn((c.x + R(-.5, .5), c.y + R(-.4, .4), .04), .06, (R(-1, 1), R(-1, 1), .4)) for _ in range(3)]
         if a: objs.append(starfish((c.x + .3, c.y - .25, .065), .13, .4))
-    if n in (0, 6, 12): p = at(R(.2, .8), R(.2, .8)); objs.append(dune(p.x, p.y, .4, .26, .032, R(0, 3), -.012))
+    if n in (0, 12): p = at(R(.2, .8), R(.2, .8)); objs.append(dune(p.x, p.y, .4, .26, .032, R(0, 3), -.012))
     if n in (3, 11): p = at(.5, 1 / 3); objs += [mussel((p.x + R(-.1, .1), p.y + R(-.06, .06), -.03), .05) for _ in range(4)] # Derzde midye
     if n == 9: objs.append(carve(put(block((.34, .26, .02), BRASS, .002, 0, .004), (c.x + .1, c.y - .1, .006), (.02, .02, .3)), SEAL, (c.x + .1, c.y - .1, .01), (.26, .08, 0), (-.08, .26, 0), (0, 0, 1))) # Caddedeki ulak plakası
     add(f"zemin_{n}", *objs)

@@ -93,7 +93,7 @@ ROOF = sehir(crypt("kiremit", "162c40", "2f5670", "76a4b0", edge=.6, bump=.7, va
 COPPER = sehir(crypt("bakir", "17423e", "3f8a7c", "a4d8c0", scale=1.6, stain="5a3820", stroke=_z, edge=.95, bump=.3, engrave=True), tuz=.3)
 BRONZE = sehir(crypt("tunc", "0e2a2c", "2c5c58", "84b8a4", scale=1.8, stain="8a5a28", edge=1.0, bump=.35, engrave=True), gel=.6, tuz=.4)
 DIP = crypt("dip", "0a181c", "20383a", "486866", scale=1.4, bump=.7, edge=.35)
-SAND = sehir(crypt("kum", "3a3428", "7c6c4a", "bca878", scale=.9, stroke=(.5, 2.4, 1), edge=.25, bump=.5), tuz=.2)
+SAND = sehir(crypt("kum", "302c24", "66593f", "a5946c", scale=.9, stroke=(.5, 2.4, 1), edge=.25, bump=.5), tuz=.2)
 WATER = sehir(crypt("su", "0a5464", "1ba0a4", "6fe4d8", scale=.7, edge=.7, bump=.25), su=1.0, resim=True)
 POOL = sehir(crypt("ayna", "06303c", "0e5a66", "3aa8ac", scale=.6, edge=.2, bump=.1), su=.7) # Yerde kalan su: ayna gibi
 _wood = dict(scale=1.6, bump=.7, edge=.65)

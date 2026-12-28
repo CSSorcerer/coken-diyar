@@ -3,6 +3,7 @@ extends "res://game/scripts/map/mechanics/kind.gd"
 ## Hazırlık: gölge koyulaşır, damla sıklaşır. An: iner. Çevre: fener söner, balık sıçrar. İz: yerde ayna. Ses: inleyen su, gövde, köpük, çırpınan kuyruk.
 ## Dakika hep aynı dakikadır: su birkaç saniye sonra damla damla yerine döner. Yere inen ağır yetenek de dalgayı indirir.
 
+const Water := preload("res://game/scripts/map/mechanics/water.gd")
 const Status := preload("res://game/scripts/skills/status.gd")
 const HANG := 4.7
 const FOAM := Color(0.86, 1.0, 0.97)
@@ -13,45 +14,17 @@ const HEAVY := 0.7 ## Bundan dar darbe (mermi) dalgayı indirmez, yalnız uğuld
 var sites: Array[Dictionary] = [] ## {"at", "r", "hal": "" | "uyari" | "iner" | "yerde" | "toplanir", "t", "su", "golge", "titrer"}
 
 func place() -> void:
-	paint(land, "asili_su", 1.0)
-	paint(land, "birikinti", 2.0)
+	Water.paint(land, "asili_su", 1.0)
+	Water.paint(land, "birikinti", 2.0)
 	for tile in land.pick(rng, int(cfg["sayi"]), 6.0, func(t: int) -> bool: return land.room.grid.neighbors(t).filter(land.free_tile).size() >= 4):
 		var at: Vector3 = land.room.tile_center(tile)
 		land.keep(tile)
 		sites.append({"at": at, "r": float(cfg["yaricap"]), "hal": "", "t": 0.0, "titrer": 0.0, "tohum": rng.randf(), "yon": rng.randf() * TAU,
-			"su": put(land, "asili_su", at + Vector3(0, HANG, 0)), "golge": put(land, "birikinti", at + Vector3(0, 0.02, 0)), "balik": fish(land, at)})
+			"su": Water.put(land, "asili_su", at + Vector3(0, HANG, 0)), "golge": Water.put(land, "birikinti", at + Vector3(0, 0.02, 0)), "balik": Water.fish(land, at)})
 		_pose(sites[-1])
 
 func clear() -> void:
 	sites.clear()
-
-## Saydam suyun katmanı: ağ bölgenin takımındaki parçadır, boyası aynı atlas.
-static func paint(where: Node3D, part: String, kind: float) -> void:
-	if where.room.painted == null or where.room.painted.layers._sets.has(part):
-		return
-	var mat: ShaderMaterial = (load("res://game/scripts/map/air.gd") as GDScript).shader("su")
-	var models: GDScript = where.room.painted.layers.Models
-	mat.set_shader_parameter("renk", (models.paint("sehir") as ShaderMaterial).get_shader_parameter("renk"))
-	mat.set_shader_parameter("tur", kind)
-	mat.render_priority = -1 if kind > 1.5 else 1
-	where.room.painted.layers.define(part, models.mesh("MDL_090:" + part), mat)
-
-static func put(where: Node3D, part: String, at: Vector3, basis := Basis.IDENTITY) -> Dictionary:
-	if where.room.painted == null:
-		return {}
-	var layers: Node3D = where.room.painted.layers
-	return layers.add(part, at, basis, Color(0, 0, 0.01), layers.cell_of(at))
-
-## Takımın tek balığı; görünmezken ufacıktır.
-static func fish(where: Node3D, at: Vector3) -> Dictionary:
-	if where.room.painted == null:
-		return {}
-	return where.room.painted.layers.add("balik", at, Basis.from_scale(Vector3.ONE * 0.001), Color.WHITE, where.room.painted.layers.cell_of(at))
-
-static func show(where: Node3D, item: Dictionary, at: Vector3, basis: Basis, tone: Color) -> void:
-	if not item.is_empty():
-		item["renk"] = tone
-		where.room.painted.layers.move(item, Transform3D(basis, at))
 
 func tick(delta: float) -> void:
 	for c in sites:
@@ -122,9 +95,9 @@ func _pose(c: Dictionary) -> void:
 			tall = smoothstep(0.15, 1.0, k)
 			wide = tall
 	var turn := Basis(Vector3.UP, c["yon"])
-	show(land, c["su"], c["at"] + Vector3(0, high, 0), turn.scaled(Vector3(r * wide, r * tall, r * wide) if tall > 0.02 else Vector3.ONE * 0.001), Color(dark, minf(stir, 1.0), c["tohum"]))
+	Water.show(land, c["su"], c["at"] + Vector3(0, high, 0), turn.scaled(Vector3(r * wide, r * tall, r * wide) if tall > 0.02 else Vector3.ONE * 0.001), Color(dark, minf(stir, 1.0), c["tohum"]))
 	var spread: float = r * (0.95 if mirror < 0.5 else minf(1.0 + t * 0.1, 1.12))
-	show(land, c["golge"], c["at"] + Vector3(0, 0.05, 0), turn.scaled(Vector3(spread, 1.0, spread)), Color(dark, mirror, c["tohum"]))
+	Water.show(land, c["golge"], c["at"] + Vector3(0, 0.05, 0), turn.scaled(Vector3(spread, 1.0, spread)), Color(dark, mirror, c["tohum"]))
 
 	_flop(c)
 

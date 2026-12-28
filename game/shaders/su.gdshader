@@ -38,7 +38,7 @@ void fragment() {
 		if (tur < 0.5) {
 			float buz = c.r;
 			float cat = smoothstep(0.03, 0.0, abs(texture(gurultu, yer.xy * vec2(0.31, 0.27) + yer.zz * 0.3).r - 0.5));
-			su = mix(su, mix(vec3(0.42, 0.68, 0.80), vec3(0.93, 0.98, 1.0), clamp(cat + kopuk + pow(bakis, 2.0) * 0.5, 0.0, 1.0)), buz);
+			su = mix(su, mix(vec3(0.10, 0.27, 0.36) + vec3(0.20, 0.30, 0.32) * dot(boya, vec3(0.4)) + vec3(0.20, 0.14, 0.06) * fener, vec3(0.62, 0.82, 0.90), clamp(cat * 0.8 + kopuk * 0.9 + pow(bakis, 2.0) * 0.5, 0.0, 1.0)), buz);
 			a = mix(a, 0.93, buz);
 		} else {
 			su *= 1.0 - 0.45 * c.r; // Ağırlaşan su koyulaşır
@@ -46,6 +46,10 @@ void fragment() {
 		}
 		ALBEDO = su;
 		ALPHA = clamp(a, 0.0, 1.0);
+	}
+	if (tur < 1.5) { // Kahramanın önüne geçen su açılır: kahraman hep görünür.
+		vec3 hero = (VIEW_MATRIX * vec4(kahraman_yer + vec3(0.0, 0.9, 0.0), 1.0)).xyz;
+		if (VERTEX.z > hero.z + 0.4) ALPHA *= 0.22 + 0.78 * smoothstep(0.7, 2.2, length(VERTEX.xy * (hero.z / VERTEX.z) - hero.xy));
 	}
 	ALBEDO += vec3(1.0, 0.36, 0.06) * (1.0 - c.a) * 0.6;
 }

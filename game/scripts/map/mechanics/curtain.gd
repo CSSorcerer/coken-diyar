@@ -3,7 +3,7 @@ extends "res://game/scripts/map/mechanics/kind.gd"
 ## Hazırlık: perde titrer. An: mermi içine saplanıp asılı kalır. Çevre: balıklar yön değiştirir. İz: yerde ıslak hat. Ses: boğuk şlap, donan cam.
 ## Kahraman, canavar ve boss aynı kurala uyar. Perdeden geçenin ateşi söner.
 
-const Hanging := preload("res://game/scripts/map/mechanics/hanging.gd")
+const Water := preload("res://game/scripts/map/mechanics/water.gd")
 const Status := preload("res://game/scripts/skills/status.gd")
 const FOAM := Color(0.86, 1.0, 0.97)
 const PANEL := 2.0 ## Bir parçanın eni.
@@ -14,8 +14,8 @@ var sites: Array[Dictionary] = [] ## {"at", "ek": hat yönü, "dik": geçiş yö
 var _sides := {} ## Kahramanın hangi yanda olduğu.
 
 func place() -> void:
-	Hanging.paint(land, "su_perdesi", 0.0)
-	Hanging.paint(land, "birikinti", 2.0)
+	Water.paint(land, "su_perdesi", 0.0)
+	Water.paint(land, "birikinti", 2.0)
 	var wide: int = land.room.grid.width
 	var count := int(cfg["parca"])
 	for guard in 200:
@@ -48,10 +48,10 @@ func _hang(at: Vector3, along: Vector2i, tiles: Array) -> void:
 	for n in tiles.size():
 		land.keep(tiles[n])
 		var spot: Vector3 = land.room.tile_center(tiles[n])
-		c["parca"].append(Hanging.put(land, "su_perdesi", spot, turn))
-		c["balik"].append({"cizim": Hanging.fish(land, spot), "x": rng.randf_range(-0.6, 0.6), "y": rng.randf_range(0.7, 1.8), "boy": rng.randf_range(0.55, 0.9)})
-	c["iz"] = Hanging.put(land, "birikinti", at + Vector3(0, 0.05, 0), turn.scaled_local(Vector3(c["yari"] * 1.05, 1.0, 0.55)))
-	Hanging.show(land, c["iz"], at + Vector3(0, 0.05, 0), turn.scaled_local(Vector3(c["yari"] * 1.05, 1.0, 0.55)), Color(0, 1.0, 0.3))
+		c["parca"].append(Water.put(land, "su_perdesi", spot, turn))
+		c["balik"].append({"cizim": Water.fish(land, spot), "x": rng.randf_range(-0.6, 0.6), "y": rng.randf_range(0.7, 1.8), "boy": rng.randf_range(0.55, 0.9)})
+	c["iz"] = Water.put(land, "birikinti", at + Vector3(0, 0.05, 0), turn.scaled_local(Vector3(c["yari"] * 1.05, 1.0, 0.55)))
+	Water.show(land, c["iz"], at + Vector3(0, 0.05, 0), turn.scaled_local(Vector3(c["yari"] * 1.05, 1.0, 0.55)), Color(0, 1.0, 0.3))
 	sites.append(c)
 
 func clear() -> void:
@@ -199,7 +199,7 @@ func _pose(c: Dictionary) -> void:
 		if item.is_empty():
 			return
 		var spot: Vector3 = land.room.tile_center(c["karo"][n])
-		Hanging.show(land, item, spot, c["yon"], Color(c["buz"], c["titrer"], 0.2 * n))
+		Water.show(land, item, spot, c["yon"], Color(c["buz"], c["titrer"], 0.2 * n))
 		var f: Dictionary = c["balik"][n]
 		var swim: float = sin(c["t"] * 0.5 + n * 2.0) * 0.25
 		var at: Vector3 = spot + (c["ek"] as Vector3) * (f["x"] + swim) + Vector3(0, f["y"] + 0.05 * sin(c["t"] + n), 0) + (c["dik"] as Vector3) * 0.16

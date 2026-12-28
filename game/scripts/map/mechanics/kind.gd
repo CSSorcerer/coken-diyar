@@ -36,6 +36,10 @@ func affects(_at: Vector3) -> Dictionary:
 func heat(_at: Vector3, _radius: float) -> void:
 	pass
 
+## Soğuk değdi (yetenek).
+func chill(_at: Vector3, _radius: float) -> void:
+	pass
+
 ## Darbe geldi (kahramanın mermisi, yetenek).
 func blow(_at: Vector3, _radius: float) -> void:
 	pass

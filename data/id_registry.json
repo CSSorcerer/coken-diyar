@@ -2276,11 +2276,11 @@
  },
  "TRP_014": {
   "ad": "Dönen Dalga",
-  "status": "planned"
+  "status": "active"
  },
  "TRP_015": {
   "ad": "İade Presi",
-  "status": "planned"
+  "status": "active"
  },
  "TRP_016": {
   "ad": "Buhar Izgarası",
@@ -2932,7 +2932,7 @@
  },
  "MDL_090": {
   "ad": "Boyanmış batık şehir takımı",
-  "status": "planned"
+  "status": "active"
  },
  "MDL_091": {
   "ad": "Boyanmış pirinç ve kül takımı",
@@ -3452,6 +3452,38 @@
  },
  "SFX_222": {
   "ad": "tuz serpilir",
+  "status": "active"
+ },
+ "SFX_195": {
+  "ad": "asılı dalga gerilir: damlalar sıklaşır, su inler",
+  "status": "active"
+ },
+ "SFX_196": {
+  "ad": "dalga iner: gövde yere vurur, köpük yayılır",
+  "status": "active"
+ },
+ "SFX_197": {
+  "ad": "balık çırpınır: ıslak kuyruk taşta",
+  "status": "active"
+ },
+ "SFX_198": {
+  "ad": "mermi su perdesine saplanır: boğuk şlap",
+  "status": "active"
+ },
+ "SFX_199": {
+  "ad": "perde donar: su cama döner",
+  "status": "active"
+ },
+ "SFX_200": {
+  "ad": "dönen dalga yükselir: burgaç",
+  "status": "active"
+ },
+ "SFX_201": {
+  "ad": "iade presi iner: demir kafa, mühür mürekkebi",
+  "status": "active"
+ },
+ "SFX_202": {
+  "ad": "tepedeki deniz inler: batık çan ve uzak gövde",
   "status": "active"
  }
 }

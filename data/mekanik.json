@@ -10,5 +10,7 @@
  "karanlik": {"fener_oran": 0.6, "yakma_yaricap": 1.6, "yakma_sn": 0.8, "gorus": 5.0, "aydinlik": 6.5, "ortam_kat": 0.45},
  "ruzgar": {"aralik": [9, 14], "sure": 2.5, "guc": 2.2, "uyari": 1.4, "siper": 2.6, "mermi": 0.5, "sarkit_sans": 0.35},
  "durgun_balon": {"sayi": 9, "yaricap": 2.6, "yavas": 0.55, "mermi": 0.25},
+ "asili_dalga": {"sayi": 6, "yaricap": 3.0, "uyari": 1.2, "erken": 0.35, "kalir": 4.5, "toplanir": 3.0, "hasar": 18, "canavar": 34, "savurma": 7.0, "guc": 26},
+ "su_perdesi": {"sayi": 5, "parca": 3, "asili": 2.4, "don_sn": 4.0, "yol_agirlik": 30.0},
  "soguk": {"isinma_yaricap": 4.0, "dolum": 45.0, "isinma": 4.0, "yavas": 0.25}
 }

@@ -5,11 +5,12 @@ extends RefCounted
 const TALL := {"mezarlik": ["agac", "melek", "sutun", "sutun_kirik", "sutun_kirik"], "arena": ["melek", "melek", "sutun_kirik", "sutun", "agac"],
 	"zindan": ["sutun", "sutun_kirik", "sutun"], "kasaba": ["agac", "agac", "sutun"],
 	"orman": ["mantar_dev_0", "mantar_dev_1", "agac", "sutun", "sutun_kirik"], "maden": ["buz_sutun", "sutun", "kristal_1", "buz_sutun", "sutun_kirik"],
-	"okuma_halkasi": ["mantar_dev_0", "mantar_dev_1", "mantar_dev_0", "sutun", "sutun_kirik"], "lamba_golu": ["buz_sutun", "kristal_1", "sutun", "buz_sutun", "sutun_kirik"]}
+	"okuma_halkasi": ["mantar_dev_0", "mantar_dev_1", "mantar_dev_0", "sutun", "sutun_kirik"], "lamba_golu": ["buz_sutun", "kristal_1", "sutun", "buz_sutun", "sutun_kirik"],
+	"sehir": ["sutun", "sutun_kirik", "gemi_direk", "duvar_0", "duvar_2"]}
 const LOW := {"mezarlik": ["mezar_1", "mezar_2", "mezar_3", "mezar_4"], "arena": ["kemikler", "mezar_4", "sutun_kirik"], "zindan": ["lahit_kirik", "vazo_kirik", "moloz_2"],
 	"kasaba": ["cit", "moloz_1", "odun", "moloz_2"], "orman": ["mantar_0", "mantar_2", "egrelti", "kutuk", "moloz_2"], "maden": ["kristal_1", "sarkit", "moloz_1", "moloz_4"],
-	"okuma_halkasi": ["mantar_0", "mantar_2", "kutuk", "egrelti"], "lamba_golu": ["kristal_1", "sarkit", "vagon_devrik", "moloz_1"]}
-const GATE := {"orman": "kok_kemer", "okuma_halkasi": "kok_kemer", "kovuk": "kapi"} ## Bölgeye giren eski kapı; öbürlerinde `kemer`.
+	"okuma_halkasi": ["mantar_0", "mantar_2", "kutuk", "egrelti"], "lamba_golu": ["kristal_1", "sarkit", "vagon_devrik", "moloz_1"], "sehir": ["midye_kume", "moloz_2", "moloz_3", "zincir_capa", "moloz_0"]}
+const GATE := {"orman": "kok_kemer", "okuma_halkasi": "kok_kemer", "kovuk": "kapi", "sehir": "posta_sarayi_kapi"} ## Bölgeye giren eski kapı; öbürlerinde `kemer`.
 
 static func place(f: RefCounted) -> void:
 	var w: int = f.grid.width
@@ -52,12 +53,16 @@ static func _back_wall(f: RefCounted) -> void:
 ## Arka kenarda yıkık kemer: bölgeye giren eski kapı. Büyük olduğu için bir ya da iki tane.
 static func _gate(f: RefCounted) -> void:
 	var w: int = f.grid.width
+	var gates: Array = []
 	for n in (2 if w > 20 else 1):
 		var x: int = int(w * (n * 2 + 1) / (4.0 if w > 20 else 2.0)) + f.rng.randi_range(-1, 1)
 		var back := -3 if f.style == "zindan" or f.mood == "kovuk" else -2
 		for side in range(-1, 3):
 			f.put("zemin_%d" % f.rng.randi_range(0, 15), Vector2i(x + side - 1, back), 0, 0, 0.0, 1.0, -0.12)
 		f.put(GATE.get(f.mood, GATE.get(f.style, "kemer")), Vector2i(x, back), -1.0, 0, f.rng.randf_range(-5, 5), 1.0, -0.12)
+		gates.append(x)
+	if f.style == "sehir":
+		f.City.sea_wall(f, gates)
 
 ## Aşağıda ve uzakta kopuk adalar.
 static func _islands(f: RefCounted) -> void:

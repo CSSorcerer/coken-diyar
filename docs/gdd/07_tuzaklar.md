@@ -16,3 +16,5 @@ Uyarı `traps.stirred` ile duyurulur. Kutu ağzını en uzun açık yola çeviri
 | TRP_011 Kapan Kök | 0,5 sn, 1,6 sn tutar, atılma koparır. Ayağa değeni aradığı adres sanır; yanında son tuttuğu ulağın çizmesi durur |
 | TRP_012 Sarkıt Rafı | 0,9 sn titrer, iner, dondurur; kırığı 4 sn kaygan. Sökülen gök buzunun asıldığı sehpa |
 | TRP_013 Kaçak Vagon | 7 sn'de bir, 1,2 sn uyarı; hattın iki ucu arasında gidip gelir. Yükü, yukarı hiç çıkmamış mektuplardır. `traps.close(kimlik)` makası çevirir |
+| TRP_014 Dönen Dalga | 6 sn'de bir, 1,1 sn uyarı; yerdeki su döner, yükselir ve 2 m içindekini dışarı savurur (`savurma`, `oynama: don`) |
+| TRP_015 İade Presi | 3,5 sn'de bir, 0,8 sn uyarı; mühür iner, iade damgası (`isaret`) vurur (`oynama: vur`) |

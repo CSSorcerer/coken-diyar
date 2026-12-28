@@ -6,7 +6,8 @@ signal heard(what: String, at: Vector3) ## Ses olayı ve yeri (sound_events.gd k
 signal did(what: String, at: Vector3, data: Dictionary) ## Oyun olayı: görev ve canavar beyni dinleyebilir.
 
 const KINDS := {"spor_bulutu": "spores", "ziplatan_sapka": "caps", "parlak_mantar": "glowcaps", "kaygan_buz": "ice", "buz_cokmesi": "cracking", "ray": "rails",
-	"karanlik": "dark", "ruzgar": "wind", "durgun_balon": "still", "soguk": "chill", "buz_ada": "floes"}
+	"karanlik": "dark", "ruzgar": "wind", "durgun_balon": "still", "soguk": "chill", "buz_ada": "floes",
+	"asili_dalga": "hanging", "su_perdesi": "curtain"}
 const Floes := preload("res://game/scripts/map/mechanics/floes.gd")
 
 static var _rules := {}
@@ -88,7 +89,9 @@ func _hook() -> void:
 		book.burned.connect(func(at: Vector3) -> void: heat(at, 0.9))
 		book.acted.connect(func(_what: String, at: Vector3, data: Dictionary) -> void:
 			if book.skills.get(data.get("id", ""), {}).get("hasar_turu", "") == "ates":
-				heat(at, float(data.get("yari", 1.2))))).call_deferred()
+				heat(at, float(data.get("yari", 1.2)))
+			elif book.skills.get(data.get("id", ""), {}).get("hasar_turu", "") == "buz":
+				chill(at, float(data.get("yari", 1.6))))).call_deferred()
 	traps.fired.connect(func(at: Vector3, id: String, _tile: int) -> void:
 		if id == "TRP_002" or traps.defs[id].get("tur", "") == "ates":
 			heat(at, 1.0))
@@ -165,6 +168,11 @@ func affects(at: Vector3) -> Dictionary:
 func heat(at: Vector3, radius: float) -> void:
 	for kind: RefCounted in by.values():
 		kind.heat(at, radius)
+
+## Soğuk değdi (yetenek): asılı su donar.
+func chill(at: Vector3, radius: float) -> void:
+	for kind: RefCounted in by.values():
+		kind.chill(at, radius)
 
 func blow(at: Vector3, radius: float) -> void:
 	for kind: RefCounted in by.values():

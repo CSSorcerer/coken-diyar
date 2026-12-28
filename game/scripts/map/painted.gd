@@ -81,7 +81,7 @@ func _build_towers() -> void:
 ## Süsleri yerleştirir: [parça, x, z, dönüş (derece), ölçek?, y?, yatış?]. "isik" yalnız ışıktır (ocak, pencere).
 func furnish(list: Array) -> void:
 	for entry: Array in list:
-		var part: String = entry[0]
+		var part: String = theme.get("mekanik", {}).get(entry[0], entry[0]) # Bölgenin kendi parçası (kovuğun ağzı).
 		var size: float = entry[4] if entry.size() > 4 else 1.0
 		var at := Vector3(entry[1], entry[5] if entry.size() > 5 else 0.0, entry[2])
 		var basis := Basis(Vector3.UP, deg_to_rad(entry[3]))

@@ -8,6 +8,14 @@ const TRAP := {"puf": "TRP_010", "kok": "TRP_011", "sarkit": "TRP_012", "vagon":
 
 static var spot := Vector3.INF
 
+## Henüz taşınmamış harita (data_taslak): canavarı ve boss'u olmadan, yalnız görünüşü ve mekaniği için.
+static func draft(id: String, db: Node) -> void:
+	var map: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data_taslak/maps/%s.json" % id))
+	map["dusmanlar"] = ["ENM_001"]
+	map.erase("boss")
+	map.erase("obek")
+	db._items[id] = map
+
 static func prepare(id: String, what: String, db: Node) -> void:
 	var map: Dictionary = db.get_data(id)
 	map["mekanik"] = [{"tur": NEED[what]}] if NEED.has(what) and what != "catlak" else []
@@ -44,7 +52,7 @@ static func start(main: Node, what: String) -> void:
 		at = main.traps.list[mini(1, main.traps.list.size() - 1)]["node"].position
 	spot = at
 	main.town._place(main.room.nearest_safe(at + Vector3(0.0, 0, 2.7 if what in ["merdiven", "sarkit"] else 2.2)))
-	if what in ["spor", "sporates", "puf", "kok"]:
+	if what in ["spor", "sporates"]:
 		main.swarm_view.swarm.spawn("ENM_003", main.room.nearest_safe(at + Vector3(1.0, 0, -0.6)), 0.0)
 
 static func step(main: Node, what: String, n: int) -> void:

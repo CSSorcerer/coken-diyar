@@ -13,6 +13,7 @@ const FIRE := Vector3(0, 0.95, 0)
 
 ## Dolu karolara önceden yerleşenler: vardiya kulübesi, asansör, makara, devrik vagonlar.
 static func landmarks(f: RefCounted) -> void:
+	f.bridge("buz_koprusu", 1 + int(f.open_tiles.size() / 500.0)) # Altında yüzeye uzanmış bir el.
 	var spots: Array = f.wide_spots()
 	if not spots.is_empty():
 		var at: Vector2i = spots[0]
@@ -27,7 +28,8 @@ static func landmarks(f: RefCounted) -> void:
 		f.open_tiles.erase(right)
 	var seen := {}
 	for at: Vector2i in f.lone_spots():
-		var part: String = ["makara", "vagon_devrik", "asansor", "vagon_devrik"][mini(seen.size(), 3)]
+		# Gök buzunun söküldüğü blok yalnız durgun damardadır: ocağı donduran odur, hâlâ kızağında yukarı çeker.
+		var part: String = (["kutsal_buz", "makara", "vagon_devrik", "vagon_devrik"] if f.mood == "damar" else ["makara", "vagon_devrik", "asansor", "vagon_devrik"])[mini(seen.size(), 3)]
 		if seen.size() >= 4:
 			return
 		if seen.keys().any(func(other: Vector2i) -> bool: return Vector2(other - at).length() < 7.0):
@@ -76,6 +78,8 @@ static func _tracks(f: RefCounted, count: int) -> void:
 		if not cells.all(func(c: Vector2i) -> bool: return Groups.roomy(f, c)) or not Forest.by_road(f, at, 4):
 			continue
 		count -= 1
+		if along == Vector2i.RIGHT and _bend(f, cells):
+			continue
 		var turn := 0.0 if along == Vector2i.RIGHT else -90.0
 		var stop: int = f.rng.randi_range(1, length - 2)
 		for n in length:
@@ -87,6 +91,22 @@ static func _tracks(f: RefCounted, count: int) -> void:
 			f.put("moloz_1", beside, -0.45 * along.y, -0.45 * along.x)
 			f.put("kristal_2", beside, 0.35, 0.3, INF, 0.8)
 			f.open_tiles.erase(beside)
+
+## Dönemeç: hat eskiden yan galeriye sapardı; galeri çöktü, ray boşa çıkıyor. Yer yoksa false.
+static func _bend(f: RefCounted, cells: Array) -> bool:
+	var turn_at: Vector2i = cells[-1]
+	var leg: Array = [turn_at + Vector2i.DOWN, turn_at + Vector2i.DOWN * 2]
+	if not leg.all(func(c: Vector2i) -> bool: return Groups.roomy(f, c)):
+		return false
+	for n in cells.size() - 1:
+		f.put("ray_bitis" if n == 0 else "ray_duz", cells[n], 0, 0, 180.0, 1.0)
+	f.put("ray_viraj", turn_at, 0, 0, 0.0, 1.0)
+	f.put("ray_duz", leg[0], 0, 0, -90.0, 1.0)
+	f.put("moloz_1", leg[1], 0.1, -0.35)
+	f.put("moloz_4", leg[1], -0.35, 0.1)
+	for c: Vector2i in cells + leg:
+		f.open_tiles.erase(c)
+	return true
 
 ## Mektubunu okurken donan işçi; kurtulanlar önüne kask içinde mum bırakmış.
 static func _frozen(f: RefCounted, count: int) -> void:

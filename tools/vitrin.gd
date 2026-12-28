@@ -52,6 +52,8 @@ func _process(_delta: float) -> bool:
 	var swarm: RefCounted = main.swarm_view.swarm
 	var hero: Node3D = main.player
 	if n == 3:
+		if args[0] != "kasaba" and not root.get_node("Db").has_id(args[0]): # Taslaktaki harita: dışarıdan okunur.
+			Land.draft(args[0], root.get_node("Db"))
 		if args[1].begins_with("mekanik:"):
 			Land.prepare(args[0], args[1].get_slice(":", 1), root.get_node("Db"))
 		if args[0] != "kasaba":
@@ -95,7 +97,7 @@ func _process(_delta: float) -> bool:
 		Wreck.step(main, args[1].get_slice(":", 1), n)
 	if args[1].begins_with("mekanik:"):
 		Land.step(main, args[1].get_slice(":", 1), n)
-		Events.look(main, "")
+		Events.look(main, "", float(OS.get_environment("YAKIN")) if OS.has_environment("YAKIN") else Events.ZOOM)
 	if args[1].begins_with("olay:"):
 		Events.step(main, args[1].get_slice(":", 1), n)
 		Events.look(main, args[1].get_slice(":", 1))

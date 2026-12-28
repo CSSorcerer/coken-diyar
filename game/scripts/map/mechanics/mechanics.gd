@@ -39,6 +39,7 @@ func build(main_node: Node, map: Dictionary, rows: Array, seed_value: int) -> vo
 			if (rows[y] as String)[x] == "T":
 				_taken[y * (rows[y] as String).length() + x] = true
 	_hook()
+	_gate()
 	var list: Array = (map.get("mekanik", []) as Array).duplicate()
 	if map.get("cokme_gorunum", "") == "buz":
 		list.append({"tur": "buz_cokmesi"})
@@ -91,6 +92,21 @@ func _hook() -> void:
 	traps.fired.connect(func(at: Vector3, id: String, _tile: int) -> void:
 		if id == "TRP_002" or traps.defs[id].get("tur", "") == "ates":
 			heat(at, 1.0))
+
+## Sonraki bölgenin merdiveni bölgenin havasına uyar: kovuğun kök basamağı, madenin buz merdiveni (gorunum.json `mekanik.merdiven`).
+func _gate() -> void:
+	if main == null or room.painted == null:
+		return
+	var id: String = room.painted.theme.get("mekanik", {}).get("merdiven", "MDL_036:merdiven")
+	if main.exit_marker.get_meta("parca", "MDL_036:merdiven") == id:
+		return
+	for old in main.exit_marker.get_children():
+		if old is MeshInstance3D:
+			old.free()
+	var made: Node3D = room.painted.layers.Models.build(id.get_slice(":", 0), [id.get_slice(":", 1)])
+	made.get_child(0).reparent(main.exit_marker, false)
+	made.free()
+	main.exit_marker.set_meta("parca", id)
 
 func active() -> bool:
 	return main == null or not main.town.inside

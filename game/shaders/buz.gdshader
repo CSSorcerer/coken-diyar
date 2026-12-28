@@ -27,9 +27,9 @@ void fragment() {
 		float r = max(abs(p.x), abs(p.y));
 		float ac = smoothstep(c.g * 0.98, c.g * 0.98 - 0.22, r + n2 * 0.35) * step(0.02, c.g);
 		float dalga = texture(gurultu, yer * 0.22 + vec2(TIME * 0.02, -TIME * 0.015)).r;
-		vec3 kara = mix(vec3(0.004, 0.014, 0.03), bolge_derin.rgb * 0.45, smoothstep(0.45, 0.75, dalga));
+		vec3 kara = mix(vec3(0.003, 0.012, 0.028), vec3(0.01, 0.05, 0.10), smoothstep(0.45, 0.75, dalga));
 		float halka = smoothstep(0.08, 0.0, abs(length(p) - (1.0 - c.a) * 1.4)) * c.a;
-		float isik = smoothstep(0.60, 0.70, dalga) * (0.10 + 0.55 * fener) + halka * 0.6;
+		float isik = smoothstep(0.035, 0.0, abs(dalga - 0.55)) * (0.05 + 0.30 * fener) + halka * 0.6;
 		ALBEDO = (kara + vec3(0.75, 0.9, 1.0) * isik + vec3(0.8, 0.94, 1.0) * smoothstep(0.16, 0.0, abs(r + n2 * 0.35 - c.g * 0.86)) * 0.5) * ac;
 		ALPHA = 0.96 * ac;
 	} else {
@@ -53,12 +53,12 @@ void fragment() {
 		float yuzen = smoothstep(0.52, 0.80, texture(gurultu, alt * 0.13 + vec2(TIME * 0.012, TIME * 0.009)).r);
 		float ince = cizgi(yer * 0.19 + 0.4, 0.016) + 0.6 * cizgi(yer * 0.33 + 0.1, 0.012);
 		float derin = cizgi(alt * 0.12 + 0.7, 0.022) * 0.6;
-		vec3 buz = mix(vec3(0.02, 0.09, 0.17), vec3(0.09, 0.30, 0.46), smoothstep(0.3, 0.7, bulut));
+		vec3 buz = mix(vec3(0.16, 0.34, 0.45), vec3(0.42, 0.66, 0.78), smoothstep(0.3, 0.7, bulut));
 		buz += vec3(0.10, 0.42, 0.62) * yuzen * 0.55 + vec3(0.30, 0.55, 0.68) * derin;
 		buz = mix(buz, vec3(0.72, 0.88, 0.97), clamp(ince * 0.55 + kiyi * 0.7, 0.0, 0.9));
 		// Yüzey parıltısı: gökten ince bir yansıma, ulağın fenerinden sıcak bir leke.
 		float cila = smoothstep(0.50, 0.66, texture(gurultu, yer * vec2(0.05, 0.16) + bak * 0.12).r);
-		buz += vec3(0.32, 0.45, 0.55) * cila * 0.35;
+		buz += vec3(0.55, 0.62, 0.66) * cila * 0.7;
 		vec2 f = yer - kahraman_yer.xz - vec2(0.0, 0.9);
 		buz += vec3(1.0, 0.62, 0.28) * exp(-dot(f * vec2(1.5, 0.75), f * vec2(1.5, 0.75)) * 1.1) * (0.55 + 0.45 * n2);
 		buz += vec3(0.9, 0.97, 1.0) * step(0.985, texture(gurultu, yer * 1.7).r + 0.28 * fener) * fener * 0.6;
@@ -67,7 +67,7 @@ void fragment() {
 		vec3 islak = vec3(0.015, 0.03, 0.05) + vec3(0.5, 0.6, 0.65) * smoothstep(0.6, 0.72, dalga) * (0.12 + 0.5 * fener);
 		buz = mix(buz, islak, c.g);
 		buz += vec3(1.0, 0.36, 0.06) * (1.0 - c.a) * 0.8;
-		float a = var_ * mix(0.86, 0.42, c.g);
+		float a = var_ * mix(0.88, 0.42, c.g);
 		ALBEDO = buz * a;
 		ALPHA = a;
 	}

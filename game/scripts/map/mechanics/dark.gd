@@ -2,6 +2,7 @@ extends "res://game/scripts/map/mechanics/kind.gd"
 ## Karanlık (GDD 17): fenerlerin bir kısmı sönüktür. Ulak yanında bir an durunca fitili kendi feneriyle tutuşturur; vurulup sönen de yeniden yanar.
 ## Hazırlık: alev kısılır. An: söner. Çevre: görüş daralır, karanlıkta gözler açılır. İz: is lekesi. Ses: fitil cızırtısı.
 
+const Settings := preload("res://game/scripts/core/settings.gd")
 const BARE := "fener_sonuk"
 
 var lamps: Array[Dictionary] = [] ## {"sus", "yan": yakma ilerlemesi}
@@ -116,6 +117,8 @@ func _dim() -> void:
 	var theme: Dictionary = land.room.painted.theme
 	var env: Environment = (land.main.get_node("Ortam") as WorldEnvironment).environment
 	env.ambient_light_energy = float(theme["ortam"]["guc"]) * lerpf(1.0, float(cfg["ortam_kat"]), gloom)
+	var share: float = 0.75 if Settings.quality() < 1 else 0.24 # atmosphere.gd apply_quality ile aynı pay.
+	(land.main.get_node("Isik") as DirectionalLight3D).light_energy = share * float(theme["ay"]["guc"]) * lerpf(1.0, float(cfg["ortam_kat"]) * 0.6, gloom)
 	var s: Node3D = land.stage()
 	if s and s.lamp:
 		s.lamp.omni_range = lerpf(8.5, float(cfg["gorus"]) + 1.0, gloom)

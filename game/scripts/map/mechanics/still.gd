@@ -67,10 +67,10 @@ func draw(s: Node3D, _delta: float) -> void:
 		var at: Vector3 = b["at"]
 		var r: float = b["r"]
 		var strong := 1.0 if b["icinde"] else 0.65
-		s.sprites.now(Sprites.RING, Sprites.FLAT, at + Vector3(0, 0.12, 0), r * 2.05, 0.0, Color(PALE, 0.4 * strong), 0.8)
-		s.sprites.now(Sprites.GLOW, Sprites.FACE, at + Vector3(0, r * 0.5, 0), r * 2.3, 0.0, Color(0.5, 0.58, 0.95, 0.16 * strong), 1.0)
+		s.sprites.now(Sprites.RING, Sprites.FLAT, at + Vector3(0, 0.12, 0), r * 2.05, 0.0, Color(PALE, 0.85 * strong), 0.9)
+		s.sprites.now(Sprites.GLOW, Sprites.FACE, at + Vector3(0, r * 0.5, 0), r * 2.3, 0.0, Color(0.5, 0.58, 0.95, 0.34 * strong), 1.0)
 		for n in 9: # Asılı taneler: hiç kıpırdamaz, yalnız ışığı yakalayınca parlar.
 			var a: float = b["tohum"] + n * 2.4
 			var far: float = r * (0.25 + 0.08 * n)
 			var blink := 0.55 + 0.45 * sin(land.player.position.x * 1.3 + land.player.position.z + n * 1.7)
-			s.sprites.now(Sprites.SPARK, Sprites.FACE, at + Vector3(cos(a) * far, 0.5 + fposmod(n * 0.618, 1.0) * r * 0.85, sin(a) * far), 0.15, 0.0, Color(PALE, blink * strong), 0.9, a)
+			s.sprites.now(Sprites.SPARK, Sprites.FACE, at + Vector3(cos(a) * far, 0.5 + fposmod(n * 0.618, 1.0) * r * 0.85, sin(a) * far), 0.26, 0.0, Color(PALE, blink * strong), 1.0, a)

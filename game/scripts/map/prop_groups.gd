@@ -2,6 +2,8 @@ extends RefCounted
 ## Bölgenin küçük hikâyeleri: mezar yeri, yas köşesi, mezarcının yarım işi, talan edilmiş lahit, boşluk kenarı.
 ## Her öbek kendi karolarını kapatır; iki öbek üst üste binmez. Orman: forest_groups.gd, maden: mine_groups.gd.
 
+const Arena := preload("res://game/scripts/map/arena_groups.gd")
+
 static func place(f: RefCounted) -> void:
 	match f.style:
 		"orman":
@@ -24,6 +26,8 @@ static func place(f: RefCounted) -> void:
 			_fallen(f, 0.07)
 		"arena":
 			_ritual(f)
+		"okuma_halkasi", "lamba_golu":
+			Arena.place(f)
 
 ## Meleğin ve sağlam ağacın dibinde mum yakılmıştır; bazılarında dua edenin kemikleri durur.
 static func _mourning(f: RefCounted) -> void:

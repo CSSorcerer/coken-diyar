@@ -8,21 +8,25 @@ const Rim := preload("res://game/scripts/map/rim.gd")
 const Forest := preload("res://game/scripts/map/forest_groups.gd")
 const Mine := preload("res://game/scripts/map/mine_groups.gd")
 const SOLID := ["melek", "agac", "sutun", "sutun_kirik", "lahit", "lahit_kirik", "duvar_0", "duvar_1", "duvar_2", "duvar_3",
-	"kervan", "ev_yikik", "buz_sutun", "asansor", "makara", "kulube", "vagon_devrik"] ## Yol keser.
+	"kervan", "ev_yikik", "buz_sutun", "asansor", "makara", "kulube", "vagon_devrik", "kutsal_buz"] ## Yol keser.
 const WALLS := ["duvar_0", "duvar_1", "duvar_2", "duvar_3"]
 ## `#` karoda ne durur: "tek" yalnız, "bitisik" komşulu; "on" yüzü kameraya (+Z) dönük kalması gereken duvarlar.
 const STANDS := {
 	"mezarlik": {"tek": ["melek", "agac", "sutun", "sutun_kirik", "sutun_kirik"]},
 	"zindan": {"tek": ["sutun", "sutun", "sutun_kirik", "lahit", "lahit_kirik"], "bitisik": WALLS},
 	"orman": {"tek": ["sutun", "sutun", "agac", "sutun_kirik"], "bitisik": WALLS, "on": ["duvar_2", "duvar_3"]},
-	"maden": {"tek": ["sutun", "buz_sutun", "sutun_kirik", "buz_sutun"], "bitisik": WALLS, "on": ["duvar_1", "duvar_3"]}}
+	"maden": {"tek": ["sutun", "buz_sutun", "sutun_kirik", "buz_sutun"], "bitisik": WALLS, "on": ["duvar_1", "duvar_3"]},
+	"kovuk": {"tek": ["sutun", "sutun_kirik", "sutun"], "bitisik": ["duvar_0", "duvar_1", "duvar_0", "duvar_1", "duvar_3"], "on": ["duvar_1", "duvar_3"]}}
+## Aynı takımın başka havası: kovuk ormanın, damar madenin öbeklerini kullanır ama kendine göre seçer (`mood`). Arenalar arena_groups.gd'dedir.
+const BASE := {"kovuk": "orman", "damar": "maden"}
 const LAMP_EVERY := 5 ## Yol boyunca kaç karoda bir fener.
 const SIDES: Array[Vector2i] = [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.DOWN, Vector2i.UP]
 
 var rng := RandomNumberGenerator.new()
 var grid: RefCounted
 var size := 2.0
-var style := "" ## mezarlik | zindan | arena | orman | maden
+var style := "" ## mezarlik | zindan | arena | orman | maden | okuma_halkasi | lamba_golu
+var mood := "" ## Görünümün kendi adı: kovuk, damar; öbürlerinde `style` ile aynı.
 var open_tiles := {} ## Süs konabilecek karolar.
 var path := {} ## Giriş-çıkış yolu; büyük öbek konmaz.
 var walk: Array[Vector2i] = []
@@ -36,19 +40,21 @@ static func run(rows: Array, tiles: RefCounted, tile_size: float, look: String, 
 	me.rng.seed = seed_value
 	me.grid = tiles
 	me.size = tile_size
-	me.style = look
+	me.style = BASE.get(look, look)
+	me.mood = look
 	for i: int in tiles.state.size():
 		var cell := me.cell(i)
 		if tiles.state[i] == TileGrid.SAGLAM and i != start and i != exit and (rows[cell.y] as String)[cell.x] != "T" and not tiles.reserved.has(i):
 			me.open_tiles[cell] = true
 	me._find_path(start, exit)
-	match look:
+	match me.style:
 		"orman":
 			Forest.landmarks(me)
 		"maden":
 			Mine.landmarks(me)
 	me._stand_solids()
-	me._light_path()
+	if look != "kovuk": # Kovukta fener yanmaz: tek ışık mantarlardır.
+		me._light_path()
 	Groups.place(me)
 	Rim.place(me)
 	return me.out
@@ -60,6 +66,7 @@ static func surround(tiles: RefCounted, tile_size: float, look: String, seed_val
 	me.grid = tiles
 	me.size = tile_size
 	me.style = look
+	me.mood = look
 	Rim.place(me)
 	return me.out
 
@@ -119,7 +126,7 @@ func _find_path(start: int, exit: int) -> void:
 ## `#` karolar: bitişikse duvar (zindan, orman, maden), tekse sütun, lahit, heykel ya da ağaç. Komşular hep farklıdır.
 ## Önceden yer tutan büyük parça (`landmarks`) atlanır.
 func _stand_solids() -> void:
-	var plan: Dictionary = STANDS.get(style, STANDS["mezarlik"])
+	var plan: Dictionary = STANDS.get(mood, STANDS.get(style, STANDS["mezarlik"]))
 	for i: int in grid.state.size():
 		var at := cell(i)
 		if grid.state[i] != TileGrid.SUTUN or solid.has(at):
@@ -161,6 +168,30 @@ func lone_spots() -> Array:
 		if state_at(at) == TileGrid.SUTUN and not solid.has(at) and open_tiles.has(at + Vector2i.DOWN) and not SIDES.any(func(s: Vector2i) -> bool: return state_at(at + s) == TileGrid.SUTUN):
 			list.append(at)
 	return shuffled(list)
+
+## İki karoluk boşluğun üstüne gerçekten yürünen köprü: altındaki karolar yol sayılır ve hiç çökmez.
+func bridge(part: String, most: int) -> void:
+	for i: int in shuffled(range(grid.state.size())):
+		if most <= 0:
+			return
+		var at := cell(i)
+		for way: Vector2i in [Vector2i.RIGHT, Vector2i.DOWN]:
+			var side := Vector2i(way.y, way.x)
+			if not (open_tiles.has(at - way) and open_tiles.has(at + way * 2)) or state_at(at) != TileGrid.BOSLUK or state_at(at + way) != TileGrid.BOSLUK:
+				continue
+			if [at + side, at - side, at + way + side, at + way - side].any(func(c: Vector2i) -> bool: return state_at(c) == TileGrid.SUTUN) or not [at + side, at - side].any(is_void):
+				continue
+			for n in 2:
+				var tile: int = (at.y + way.y * n) * grid.width + at.x + way.x * n
+				grid.state[tile] = TileGrid.SAGLAM
+				grid.protected[tile] = true
+				grid.reserved[tile] = true
+				grid.floor_count += 1
+			put(part, at, way.x * size * 0.5, way.y * size * 0.5, (0.0 if way.x else 90.0) + rng.randf_range(-3, 3), 1.0)
+			open_tiles.erase(at - way)
+			open_tiles.erase(at + way * 2)
+			most -= 1
+			break
 
 ## İki karoluk yapıyı koyar; yüzü kameraya (+Z) dönüktür.
 func wide(part: String, at: Vector2i, back: float, swing: float, scale: float) -> void:

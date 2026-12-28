@@ -86,9 +86,9 @@ func draw(s: Node3D, delta: float) -> void:
 	_flake -= delta
 	var hero: Vector3 = land.player.position
 	while _flake <= 0.0: # Kar bandı: yere yakın uzun çizgiler ve arada iri taneler.
-		_flake += 0.028 / strength
+		_flake += 0.016 / strength
 		var from := hero - way * rng.randf_range(4.0, 12.0) + way.cross(Vector3.UP) * rng.randf_range(-7.0, 7.0) + Vector3(0, rng.randf_range(0.2, 2.6), 0)
 		if rng.randf() < 0.65:
-			s.sprites.fly(Sprites.SPARK, Sprites.STREAK, from, way * rng.randf_range(15.0, 21.0), 0.75, 0.16, 0.12, Color(0.92, 0.97, 1.0, 0.75), 0.6, 0.0, 0.1)
+			s.sprites.fly(Sprites.TRAIL, Sprites.STREAK, from, way * rng.randf_range(15.0, 21.0), 0.75, 2.0, 3.6, Color(0.9, 0.96, 1.0, 1.0), 0.9, 0.0, 0.1)
 		else:
-			s.sprites.fly(Sprites.MIST + rng.randi_range(0, 1), Sprites.FACE, from, way * rng.randf_range(9.0, 13.0), 0.9, 1.4, 2.6, Color(0.85, 0.93, 1.0, 0.22 * strength), 0.2, 0.0, 0.3)
+			s.sprites.fly(Sprites.MIST + rng.randi_range(0, 1), Sprites.FACE, from, way * rng.randf_range(9.0, 13.0), 0.9, 1.6, 3.0, Color(0.85, 0.93, 1.0, 0.5 * strength), 0.45, 0.0, 0.3)

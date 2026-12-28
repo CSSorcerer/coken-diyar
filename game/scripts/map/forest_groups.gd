@@ -10,6 +10,9 @@ const FACE := 25.0 ## Yüzü olan parça kameradan en çok bu kadar döner.
 
 ## Dolu karolara önceden yerleşenler: kervan ve çatısına kadar batmış ev. Son Posta bir kasabaydı.
 static func landmarks(f: RefCounted) -> void:
+	f.bridge("kopru", 1 + int(f.open_tiles.size() / 500.0)) # Geçenler korkuluğa dilek yerine zarf bağlamış.
+	if f.mood == "kovuk": # Dev gövdenin içi: kasabadan kimse buraya sığınmadı.
+		return
 	var spots: Array = f.wide_spots()
 	for n in mini(spots.size(), 4):
 		var at: Vector2i = spots[n]
@@ -34,13 +37,31 @@ static func landmarks(f: RefCounted) -> void:
 
 static func place(f: RefCounted) -> void:
 	var area: int = f.open_tiles.size()
+	if f.mood == "kovuk":
+		_hollow(f, area)
+		return
 	_camps(f, 1 + int(area / 450.0))
 	_circle(f)
 	_resting(f, 1 + int(area / 300.0))
 	_boxes(f)
 	_logs(f, int(area / 90.0))
 	_growth(f)
-	_graves(f, int(area / 72.0))
+	_graves(f, int(area / 82.0))
+	Groups.wreckage(f)
+	_verge(f)
+
+## Kovuk: ulaklar buraya okumaya inmiş, çıkmamış. Rafın önünde oturulan kütük, dibinde okunmuş mektuptan bitenler; kıyıda lif.
+static func _hollow(f: RefCounted, area: int) -> void:
+	for at: Vector2i in f.shuffled(f.solid.keys()):
+		var seat := at + Vector2i.DOWN
+		if f.solid[at] != "duvar_1" or not Groups.roomy(f, seat) or not f.chance(0.6):
+			continue
+		f.put("kutuk", seat, 0.0, 0.25, f.rng.randf_range(-12, 12), 0.8)
+		f.put("mantar_3", seat, f.pick([-0.75, 0.75]), -0.45, INF, f.rng.randf_range(0.8, 1.1))
+		f.open_tiles.erase(seat)
+	_resting(f, 2 + int(area / 220.0))
+	_growth(f)
+	_graves(f, int(area / 60.0))
 	Groups.wreckage(f)
 	_verge(f)
 
@@ -138,7 +159,8 @@ static func _growth(f: RefCounted) -> void:
 				continue
 			var near: Vector2 = Vector2(side) * -0.5 + Vector2(-side.y, side.x) * f.rng.randf_range(-0.5, 0.5)
 			f.put(f.pick(["mantar_0", "mantar_2", "mantar_0"]), at + side, near.x, near.y, INF, f.rng.randf_range(1.0, 1.7))
-			f.put(f.pick(["mantar_4", "mantar_3", "moloz_3", "mantar_4"]), at + side, -near.x + f.rng.randf_range(-0.2, 0.4), -near.y * 0.8, INF, f.rng.randf_range(0.65, 0.9))
+			if f.chance(0.7):
+				f.put(f.pick(["mantar_4", "mantar_3", "moloz_3", "moloz_3"]), at + side, -near.x + f.rng.randf_range(-0.2, 0.4), -near.y * 0.8, INF, f.rng.randf_range(0.65, 0.9))
 			f.open_tiles.erase(at + side)
 
 ## Gömülü posta torbası: ortada en büyük şapka, çevresinde ondan beslenen küçükler. Genç devler buradan çıkar.

@@ -9,8 +9,8 @@ void fragment() {
 	float n = texture(gurultu, q * 0.9).r;
 	float dal = 1.0 - abs(texture(gurultu, q * 2.3 + n * 0.3).r - 0.5) * 7.0;
 	float igne = 1.0 - abs(texture(gurultu, q * 5.1 - n * 0.4).r - 0.5) * 6.0;
-	float esik = mix(1.25, 0.66, miktar);
+	float esik = mix(1.15, 0.5, miktar);
 	float buz = smoothstep(esik, esik + 0.42, kenar + (n - 0.5) * 0.45);
-	float a = buz * (0.22 + 0.5 * clamp(dal, 0.0, 1.0) + 0.28 * clamp(igne, 0.0, 1.0)) * mix(0.55, 0.85, miktar);
+	float a = buz * (0.22 + 0.5 * clamp(dal, 0.0, 1.0) + 0.28 * clamp(igne, 0.0, 1.0)) * mix(0.6, 1.0, miktar);
 	COLOR = vec4(mix(vec3(0.62, 0.80, 0.94), vec3(0.95, 0.99, 1.0), clamp(dal, 0.0, 1.0)), a);
 }

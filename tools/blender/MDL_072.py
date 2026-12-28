@@ -12,7 +12,7 @@ FAST = "--hizli" in sys.argv
 reset(72)
 SOIL = paint("toprak", "07070c", "1e1a22", "4a3c3a", scale=2.2, bump=.9, edge=.45, stain="101c1c", moss=.35, moss_color="2c5a48")
 PIT = paint("cukur", "020204", "06070c", "10131c", edge=.03)
-ROOT_ = paint("kok", "120c12", "43303a", "9a7a68", scale=2.4, stroke=(4, 4, .5), bump=.9, edge=.8, moss=.25, moss_color="2f6a5c")
+ROOT_ = paint("kok", "1c1218", "64424a", "c89a80", scale=2.4, stroke=(4, 4, .5), bump=.9, edge=.8, moss=.25, moss_color="2f6a5c")
 TIP = paint("kok_ucu", "2a141c", "8a4a4c", "e8a890", scale=3, edge=.8)
 SKIN = paint("puf", "2c1424", "8a4a5c", "f0c8a8", scale=3.4, crack=.6, bump=.7, edge=.75, stain="5a2840")
 SWEL = paint("puf_acik", "5a2c14", "d08a34", "ffe08a", scale=2.4, bump=.5, edge=.7)

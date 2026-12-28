@@ -1114,7 +1114,8 @@
   "kararti": 0.95,
   "mekanik": {
    "mantar": "MDL_072:isik_mantar",
-   "merdiven": "MDL_072:kok_merdiven"
+   "merdiven": "MDL_072:kok_merdiven",
+   "kapi": "MDL_072:kovuk_agzi"
   }
  },
  "okuma_halkasi": {
@@ -1123,7 +1124,7 @@
    "takim": "MDL_071",
    "toz": "c0b090"
   },
-  "duzen": "arena",
+  "duzen": "okuma_halkasi",
   "gok": {
    "alt": "1c1420",
    "ust": "46324a",
@@ -1330,7 +1331,7 @@
    "takim": "MDL_081",
    "toz": "b0b8e0"
   },
-  "duzen": "maden",
+  "duzen": "damar",
   "gok": {
    "alt": "05060f",
    "ust": "141838",
@@ -1433,7 +1434,7 @@
    "takim": "MDL_081",
    "toz": "c0d8e8"
   },
-  "duzen": "arena",
+  "duzen": "lamba_golu",
   "gok": {
    "alt": "0a1220",
    "ust": "1c3850",

@@ -1,0 +1,25 @@
+{
+ "id": "SKL_153",
+ "ad": "Tangırtı",
+ "sinif": "CHR_003",
+ "agac": "kapak",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "nova",
+ "mana": 12,
+ "bekleme": 10,
+ "yaricap": 6,
+ "kiskirt": 0.8,
+ "gerekli_seviye": 6,
+ "satir": 1,
+ "sutun": 2,
+ "hasar": 0,
+ "klip": "guard",
+ "nara": true,
+ "azalt": 0.2,
+ "azalt_seviye": 0.015,
+ "azalt_tavan": 0.4,
+ "kendine": {
+  "sure": 6.0
+ }
+}

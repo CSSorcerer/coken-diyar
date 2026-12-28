@@ -14,7 +14,7 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 
 | | Kurye | Chicken Mage | Fridge Knight | Granny | Clockmaker |
 |---|---|---|---|---|---|
-| Can / kaynak | 100 / 50 | 82 / 80 | 150 / 60 | 125 / 50 | 88 / 65 |
+| Can / kaynak | 100 / 50 | 82 / 80 | 160 / 60 | 125 / 50 | 88 / 65 |
 | Hız | 6,0 | 5,9 | 5,2 | 5,5 | 6,1 |
 | Uzaklık | uzak | uzak | dibinde | dibinde, tuzakla orta | dibinde ya da kurulumla uzak |
 | Atılma | düz atılış, yanan iz | süzülme, boşluk aşar | omuz, vurur | yerin altından | anında atlar |
@@ -27,7 +27,11 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 - Yeni yetenek türü `skills/kinds/`: `alan` (yerde süren), `yoldas` (çağrı; en çok sayısı veride), `aura`. Görüntü: `view_cast.gd` `OWN` tablosuna sınıfın `view_*.gd` dosyası; ses `SKL_xxx_salinir`, `SKL_xxx_<olay>` (`data/ses_olaylari.json`).
 - Sınıf silahı ve eşyası: eşyada `sinif` ve `silah` (`items/class_gear.gd`); başka sınıfa düşmez.
 - Arayüz: `python3 tools/arayuz/atlas.py --kahraman CHR_xxx` sınıfın kendi atlasını yapar; ortak atlas değişmez.
-- Deneme: `KAHRAMAN=CHR_xxx bash tools/vitrin_yetenek.sh ...`; denge: `tools/denge_dovus.gd`da `BUILDS` ve `HEN` gibi bir liste.
+- Yakın dövüş silahı: `tur: "savurma"`, `aci` (derece), `menzil` (`weapons/swings.gd`). Omuz atılma: `atilma.tur: "omuz"` + `hasar, genislik, savur, sersem` (`player/shove.gd`). Taban zırh: `savunma`. `kaynak.ocak_yaninda` ateş yanında erime.
+- S8'de gelen türler ve alanlar: `nefes` (tutulan koni, `biriktir`/`birikince`), `kiskirt`, `bitince: "halka"`, `azalt`, `olmez`, `iyilestir` (`hemen`), `iyilestir_sn`, `yansit_mermi`, `seker`, `donmusa_carpan` (`skills/kinds/nefes, kiskirt, kiler`).
+- Portre ana pakettedir: `python3 tools/arayuz/atlas.py --portre` (bütün kahramanlar tek `kahraman_portre.webp`).
+- **Kahraman paketi:** Kurye dışındaki kahramanın modeli, dokusu, arayüz atlası ve sesleri `paket_1NN.pck` olur (NN = CHR numarası). `tools/paketler.py` listeyi yapar (sesler `SES_KAHRAMAN`), `core/packs.gd` seçilince ya da kayıttan açılınca indirir; inmeden oyun başlamaz, seçme ekranı paketsiz çalışır.
+- Deneme: `KAHRAMAN=CHR_xxx bash tools/vitrin_yetenek.sh ...`; denge: `tools/denge_dovus.gd`da `BUILDS` ve `HEN`/`KNIGHT` gibi bir liste.
 
 ## CHR_002 Chicken Mage (`MDL_110`, çağrılar `MDL_114`)
 **Görünüş:** 1,45 m dik duran, geniş gövdeli yaşlı tavuk; gri-altın tüy, uçları yıpranmış lacivert medrese cübbesi (içi yıldız haritası işlemeli, bazı yıldızlar sökülmüş), kırmızı atkı, boynunda söndürülmemiş küçük fener. İbiği düşük bir **alev gibi** yanar; kaynağı azalınca kısılır. Kanat uçları el gibi asa tutar. Gözlük yok, şapka yok: gülünç değil, *kıdemli*. Asa: ucunda sönük güneş taşı tutan kıvrık çoban değneği (WPN_010) ya da rüzgâr horozu (WPN_011).
@@ -80,19 +84,19 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 **Hareket:** ağır, dik; dönerken bütün gövde döner. Boşta uğuldar, uğultu kesilince 1 sn herkes sessizleşir. `guard` kapanır (kolları içeri), `breath` kapağı aralar, `shoulder`, `open` tam açılır (ışık patlar), `rest`: oturur, kapağını iki eliyle tutar. `die`: diz çöker ama kapak açılmaz.
 **Kaynak: Cold (Soğuk).** Neredeyse kendiliğinden dolmaz (0,6/sn); **vurunca +3, vurulunca +4**. Ateş yanında azalır. Savaşa girmek zorundadır.
 **Farkı:** ortada durur, dondurur, kırar. Kiler ağacı ekip değil *kendi* için pişirir; iksire en az muhtaç kahraman.
-**Silah:** WPN_012 Ice Tongs (hızlı, yavaşlatır), WPN_013 Larder Cleaver (ağır, kanatır). **Başlangıç eşyası:** WPN_012, Teslimat Kalkanı, 4 can iksiri.
+**Silah:** WPN_012 Ice Tongs (hızlı, yavaşlatır), WPN_013 Larder Cleaver (ağır, kanatır); ikisi de `tur: savurma` (önündeki yayı biçer). Taban zırhı `savunma: 10`. **Başlangıç eşyası:** WPN_012, Teslimat Kalkanı, 4 can iksiri.
 
 **Cold** (Soğuk, `soguk`)
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
 |---|---|---|---|---|---|
-| SKL_140 | Frost Swing | koni | 1 | Önündekileri biçer ve yavaşlatır. | 8 kaynak, 1.2 sn, 20+8, yavas 2 sn |
-| SKL_141 | Open a Crack | kanal | 6 | Tuttukça soğuk üfler; üçüncü nefeste dondurur. | 23 kaynak, 3 sn, 16+6, donma 0.8 sn |
+| SKL_140 | Frost Swing | koni | 1 | Önündekileri biçer ve yavaşlatır. | 8 kaynak, 1.2 sn, 20+6, yavas 2 sn |
+| SKL_141 | Open a Crack | kanal | 6 | Tuttukça soğuk üfler; üçüncü nefeste dondurur. | 23 kaynak, 3 sn, 13+5, donma 0.8 sn |
 | SKL_142 | Thicker Ice | pasif | 4 | Soğuk hasarı artar. | +0.08 buz_yuzde/puan |
 | SKL_143 | Ice Cubes | yelpaze | 6 | Seken buz küpleri savurur. | 12 kaynak, 3 sn, 12+5, yavas 1.5 sn |
 | SKL_144 | Cold Floor | yer alanı | 12 | Durduğun yeri buza keser. | 18 kaynak, 8 sn, 14+5, yavas 1 sn |
 | SKL_145 | Never Defrost | pasif | 8 | Donma ve yavaşlatma uzar. | +0.06 etki_sure/puan |
 | SKL_146 | Shatter | halka | 18 | Donmuş düşmanlar parçalanır. | 20 kaynak, 5 sn, 60+20 |
-| SKL_147 | Deep Winter | yer alanı | 24 | Çevrende kısa ve gerçek bir kış başlar. | 45 kaynak, 45 sn, 110+32, donma 1.2 sn |
+| SKL_147 | Deep Winter | yer alanı | 24 | Çevrende kısa ve gerçek bir kış başlar. | 45 kaynak, 45 sn, 65+17, donma 1.2 sn |
 
 **Door** (Kapak, `kapak`)
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
@@ -100,21 +104,21 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 | SKL_150 | Door Slam | atılma vuruşu | 1 | Atılır ve kapıyı çarparsın. | 10 kaynak, 4 sn, 22+8, sersem 0.8 sn |
 | SKL_151 | Shut Tight | güçlenme | 6 | Kapanırsın; açılınca soğuk patlar. | 14 kaynak, 12 sn |
 | SKL_152 | Enamel Plate | pasif | 4 | Savunman artar. | +2 savunma/puan |
-| SKL_153 | Rattle | nara | 6 | Düşmanları kendine çeker, savunman artar. | 12 kaynak, 10 sn |
+| SKL_153 | Rattle | nara | 6 | Düşmanları kendine çeker, gelen zarar azalır. | 12 kaynak, 10 sn |
 | SKL_154 | Swing Wide | halka | 12 | Kapıyı savurur, çevrendekileri iter. | 16 kaynak, 5 sn, 38+14 |
 | SKL_155 | Heavy Hinges | pasif | 8 | Darbeyi kesme şansı. | +0.03 blok/puan |
 | SKL_156 | Polished Front | güçlenme | 18 | Mermiler atana döner. | 20 kaynak, 14 sn |
-| SKL_157 | Standing Order | aura | 24 | Süre boyunca ölemezsin. | 45 kaynak, 60 sn |
+| SKL_157 | Standing Order | aura | 24 | Süre boyunca ölemezsin, gelen zarar %30 azalır. | 45 kaynak, 60 sn, 5+0.5 sn |
 
 **Larder** (Kiler, `kiler`)
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
 |---|---|---|---|---|---|
 | SKL_160 | Warm Plate | güçlenme | 1 | Canını zamanla doldurur. | 16 kaynak, 10 sn |
-| SKL_161 | Tinned Goods | mermi | 6 | Seken ağır bir konserve atar. | 9 kaynak, 1.5 sn, 28+11, sersem 0.3 sn |
+| SKL_161 | Tinned Goods | mermi | 6 | Seken ağır bir konserve atar. | 9 kaynak, 1.5 sn, 28+9, sersem 0.3 sn |
 | SKL_162 | Well Stocked | pasif | 4 | Azami canın artar. | +0.06 can/puan |
 | SKL_163 | Milk of Courage | güçlenme | 12 | Hız ve hasar verir. | 18 kaynak, 18 sn |
 | SKL_164 | The Jar at the Back | yer alanı | 12 | Zehirli bir kavanoz kırar. | 16 kaynak, 7 sn, 18+7, zehir 4 sn |
-| SKL_165 | Leftovers | pasif | 8 | Öldürdükçe canın dolar. | +0.004 oldurme_can/puan |
+| SKL_165 | Leftovers | pasif | 8 | Öldürdükçe canın dolar. | +2 oldurme_can/puan |
 | SKL_166 | Set the Table | yer alanı | 18 | İyileştiren bir sofra kurar. | 24 kaynak, 24 sn |
 | SKL_167 | The Kept Meal | güçlenme | 24 | Saklanan yemeği açarsın: tam can ve büyük güç. | 40 kaynak, 120 sn |
 

@@ -1,0 +1,26 @@
+{
+ "id": "ITM_159",
+ "ad": "Son Buz Kalıbı",
+ "yuva": "silah",
+ "sinif": "CHR_003",
+ "silah": "WPN_012",
+ "seviye": 8,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 8
+ },
+ "boyut": [
+  1,
+  3
+ ],
+ "simge": {
+  "tur": "tongs",
+  "renk": "b0f0ff",
+  "malzeme": "ancientice"
+ },
+ "sabit": {
+  "buz_yuzde": 0.2,
+  "etki_sure": 0.15,
+  "hasar": 0.1
+ }
+}

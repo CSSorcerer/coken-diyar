@@ -1,0 +1,27 @@
+{
+ "id": "ITM_156",
+ "ad": "Soğuk Dövme Satır",
+ "yuva": "silah",
+ "sinif": "CHR_003",
+ "silah": "WPN_013",
+ "kalite": "ustun",
+ "seviye": 18,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 13
+ },
+ "boyut": [
+  2,
+  3
+ ],
+ "yuva_sayisi": 3,
+ "simge": {
+  "tur": "cleaver",
+  "renk": "8a94b0",
+  "malzeme": "blacksteel,rivets"
+ },
+ "ozellik": {
+  "savunma": 6
+ },
+ "gerekli_seviye": 13
+}

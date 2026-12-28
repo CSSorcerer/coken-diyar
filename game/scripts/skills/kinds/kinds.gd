@@ -6,7 +6,10 @@ extends RefCounted
 const Field := preload("res://game/scripts/skills/kinds/alan.gd")
 const Mates := preload("res://game/scripts/skills/kinds/yoldas.gd")
 const Ring := preload("res://game/scripts/skills/kinds/aura.gd")
-const LIST := {"alan": Field, "yoldas": Mates, "aura": Ring}
+const Breath := preload("res://game/scripts/skills/kinds/nefes.gd")
+const Rattle := preload("res://game/scripts/skills/kinds/kiskirt.gd")
+const Larder := preload("res://game/scripts/skills/kinds/kiler.gd") ## Ek alanlar: azalt, olmez, bitince, seker, donmusa_carpan...
+const LIST := {"alan": Field, "yoldas": Mates, "aura": Ring, "nefes": Breath, "kiskirt": Rattle}
 const SUMMONS := ["yoldas", "cagir"] ## `cagri_hasar` bunları büyütür.
 const TRAPS := ["kapan", "mayin", "taret"] ## `tuzak_hasar` bunları büyütür.
 
@@ -60,6 +63,10 @@ static func after_nova(w: RefCounted, id: String, from: Vector3) -> void:
 			if e["tur"] == "yoldas":
 				Mates.mend(w, e)
 	hatch(w, id, from)
+	if s.has("donmusa_carpan"):
+		Larder.shatter(w, id)
+	if s.has("kiskirt"):
+		Rattle.begin(w, id, from)
 
 ## Süzülürken dökülen ağır tüyler: kısa ömürlü küçük alan.
 static func trail(w: RefCounted, id: String, at: Vector3) -> void:
@@ -72,20 +79,24 @@ static func trail(w: RefCounted, id: String, at: Vector3) -> void:
 
 ## Güçlenmeyle gelen perde: hasarı canın önünde karşılar.
 static func veil(w: RefCounted, id: String, entry: Dictionary) -> void:
+	Larder.arm(w, id, entry)
 	var share: float = w.n(id, "kalkan_oran")
 	if share <= 0.0:
 		return
 	entry["perde"] = w.book.vitals.max_hp * share
 	entry["perde_tam"] = entry["perde"]
-	w.book.vitals.ward = ward.bind(w)
+	guarded(w)
 	if w.book.skills[id].has("cagrilara"):
 		for e: Dictionary in w.live:
 			if e["tur"] == "yoldas":
 				e["perde"] = e["tam"] * share * 2.0
 
-## Darbenin karşılanan kısmı: önce perde, sonra kahramanın önüne geçen büyük yandaş.
+static func guarded(w: RefCounted) -> void:
+	w.book.vitals.ward = ward.bind(w)
+
+## Darbenin karşılanan kısmı: önce azaltan yetenekler, sonra perde, en son kahramanın önüne geçen büyük yandaş.
 static func ward(amount: float, w: RefCounted) -> float:
-	var left := amount
+	var left := Larder.lessen(w, amount)
 	for e: Dictionary in w.live:
 		if e["tur"] == "guclen" and float(e.get("perde", 0.0)) > 0.0:
 			var taken := minf(e["perde"], left)

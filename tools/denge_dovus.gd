@@ -2,7 +2,7 @@ extends SceneTree
 ## Gerçek sürü, silah darbesi (blows.gd) ve yetenek koduyla dövüş benzetimi (GDD 14):
 ## `godot --headless --script tools/denge_dovus.gd -- [ağaç] [tekrar]`. Her basamakta her ağaç birkaç öbekle ve arenada boss'la dövüşür:
 ## süre, kaybedilen can oranı, sıradan canavara gereken asa vuruşu. Eşya: ganimet_sim.py'nin bölge sonu ortalaması.
-## 2. perde: ilk değişken `perde2` olur (`-- perde2 [ağaç] [tekrar]`); açılmamış harita taslaktan okunur.
+## 2. ve 3. perde: ilk değişken `perde2` ya da `perde3` olur (`-- perde2 [ağaç] [tekrar]`); açılmamış harita taslaktan okunur.
 ## Oyuncu yerine kaba bir akıl oynar (vurur, dibine gelen olunca çekilir, boss gölgesinden kaçar); karşılaştırma içindir.
 
 const STEP := 1.0 / 30.0
@@ -10,6 +10,10 @@ const LATE := { ## 2. perde: eşya 13. seviye ortalamasından büyütülür.
 	10: ["MAP_012", 0.9], 12: ["MAP_002", 1.1], 14: ["MAP_013", 1.3], 15: ["MAP_014", 1.4],
 }
 const LATE_PACKS := {"Şapkacık": ["ENM_010", 6], "Çan": ["ENM_011", 1], "Kökayak": ["ENM_012", 2], "Güvercin": ["ENM_013", 4], "Kütük": ["ENM_014", 1], "Ödünç Ses": ["ENM_015", 2]}
+const LATE3 := { ## 3. perde: eşya aynı eğimle büyür.
+	16: ["MAP_016", 1.5], 17: ["MAP_003", 1.6], 18: ["MAP_017", 1.7], 19: ["MAP_018", 1.8],
+}
+const LATE_PACKS3 := {"Vardiyacı": ["ENM_020", 5], "Yutan": ["ENM_021", 3], "Kanarya": ["ENM_022", 2], "Vagon": ["ENM_023", 1], "At": ["ENM_024", 2], "Sarkıt": ["ENM_025", 2]}
 var STAGES := { ## Seviye -> bölge ve ortalama eşya.
 	2: ["MAP_009", {"savunma": 2.0, "silah_hasari": 1.0}],
 	4: ["MAP_009", {"savunma": 4.6, "silah_hasari": 2.5, "zehir_hasar": 1.6, "isik_hasar": 1.2, "hasar": 0.09, "can": 0.14}],
@@ -30,11 +34,17 @@ const BUILDS := {
 	"safak": ["SKL_100", "SKL_102", "SKL_101", "SKL_104", "SKL_105", "SKL_106", "SKL_107", "SKL_103"],
 	"kulucka": ["SKL_110", "SKL_112", "SKL_111", "SKL_115", "SKL_113", "SKL_116", "SKL_114", "SKL_117"],
 	"tuy": ["SKL_120", "SKL_121", "SKL_122", "SKL_125", "SKL_123", "SKL_124", "SKL_126", "SKL_127"],
+	"yalnız maşa": [],
+	"soguk": ["SKL_140", "SKL_142", "SKL_141", "SKL_143", "SKL_144", "SKL_145", "SKL_146", "SKL_147"],
+	"kapak": ["SKL_150", "SKL_152", "SKL_154", "SKL_151", "SKL_153", "SKL_155", "SKL_156", "SKL_157"],
+	"kiler": ["SKL_160", "SKL_161", "SKL_164", "SKL_162", "SKL_163", "SKL_165", "SKL_166", "SKL_167"],
 }
 const HEN := ["yalnız gaga asası", "safak", "kulucka", "tuy"] ## Tavuk Büyücü'nün ağaçları.
+const KNIGHT := ["yalnız maşa", "soguk", "kapak", "kiler"] ## Şövalye'nin: dibine girer, çekilmez, iyileşmesi kayıptan düşer.
 const SLOTS := { ## 20. seviyeden sonra dört yuvada duranlar (önce büyük olan denenir).
 	"fener": ["SKL_033", "SKL_032", "SKL_030", "SKL_019"], "teslimat": ["SKL_043", "SKL_041", "SKL_001", "SKL_042"], "yol": ["SKL_052", "SKL_051", "SKL_002", "SKL_053"],
 	"safak": ["SKL_107", "SKL_106", "SKL_104", "SKL_100"], "kulucka": ["SKL_116", "SKL_110", "SKL_113", "SKL_111"], "tuy": ["SKL_126", "SKL_123", "SKL_124", "SKL_120"],
+	"soguk": ["SKL_147", "SKL_146", "SKL_141", "SKL_140"], "kapak": ["SKL_151", "SKL_154", "SKL_150", "SKL_156"], "kiler": ["SKL_160", "SKL_166", "SKL_164", "SKL_161"],
 }
 
 var db: Node
@@ -45,9 +55,8 @@ func _init() -> void:
 	db.reload()
 	kit = load("res://tests/bolum_yetenek.gd")
 	var args := Array(OS.get_cmdline_user_args())
-	if args.size() > 0 and args[0] == "perde2":
-		args.pop_front()
-		_late()
+	if args.size() > 0 and args[0] in ["perde2", "perde3"]:
+		_late(args.pop_front() == "perde3")
 	var tries := int(args[1]) if args.size() > 1 else 3
 	print("%-17s %3s  %s" % ["ağaç", "sv", "  ".join((PACKS.keys() + ["Şampiyon", "Boss"]).map(func(k: String) -> String: return "%-12s" % k))])
 	for build: String in BUILDS:
@@ -58,7 +67,7 @@ func _init() -> void:
 			for pack: String in PACKS:
 				cells.append(_cell(build, level, PACKS[pack], tries, 0))
 			cells.append(_cell(build, level, [PACKS.values()[-1][0], 1], tries, 1))
-			if level >= 10 and (BOSS[0] == "BOS_001" or level == 15):
+			if level >= 10 and (BOSS[0] == "BOS_001" or level == BOSS[1]):
 				cells.append(_cell(build, BOSS[1], [BOSS[0], 1], 1 if BOSS[0] == "BOS_001" else tries, 0))
 			print("%-17s %3d  %s" % [build, level, "  ".join(cells)])
 	for level: int in STAGES:
@@ -80,19 +89,20 @@ func _init() -> void:
 		print("asa vuruşu, seviye %d (%s): %s" % [level, STAGES[level][0], ", ".join(rows)])
 	quit()
 
-func _late() -> void:
+func _late(third: bool) -> void:
 	var worn: Dictionary = STAGES[13][1]
 	STAGES = {}
-	for level: int in LATE:
-		var id: String = LATE[level][0]
+	var plan: Dictionary = LATE3 if third else LATE
+	for level: int in plan:
+		var id: String = plan[level][0]
 		if not db.has_id(id):
 			db._items[id] = JSON.parse_string(FileAccess.get_file_as_string("res://data_taslak/maps/%s.json" % id))
 		var gear := {}
 		for key: String in worn:
-			gear[key] = worn[key] * LATE[level][1]
+			gear[key] = worn[key] * plan[level][1]
 		STAGES[level] = [id, gear]
-	PACKS = LATE_PACKS
-	BOSS = ["BOS_002", 15, "MAP_014"]
+	PACKS = LATE_PACKS3 if third else LATE_PACKS
+	BOSS = ["BOS_003", 19, "MAP_018"] if third else ["BOS_002", 15, "MAP_014"]
 
 func _cell(build: String, level: int, pack: Array, tries: int, rank: int) -> String:
 	var time := 0.0
@@ -113,7 +123,7 @@ func _hero(level: int, build: String) -> Dictionary:
 	s.power = STAGES[level][2] if STAGES[level].size() > 2 else map["guc"]
 	s.damage_power = load("res://game/scripts/core/acts.gd").damage_power(map) if STAGES[level].size() < 3 else pow(s.power, 0.66)
 	s.tough = map["dayanim"]
-	var who := "CHR_002" if build in HEN else "CHR_001"
+	var who := "CHR_002" if build in HEN else ("CHR_003" if build in KNIGHT else "CHR_001")
 	var p: Node3D = load("res://game/scripts/player/player.gd").new()
 	p.setup(db.get_data(who), 400.0)
 	var h: RefCounted = load("res://game/scripts/core/hero.gd").new()
@@ -122,7 +132,7 @@ func _hero(level: int, build: String) -> Dictionary:
 	p.stats = arsenal.stats
 	arsenal.defs = db.all("WPN_")
 	arsenal.swarm = s
-	arsenal.give("WPN_010" if build in HEN else "WPN_001")
+	arsenal.give({"CHR_001": "WPN_001", "CHR_002": "WPN_010", "CHR_003": "WPN_012"}[who])
 	arsenal.stats.gear = STAGES[level][1]
 	var blows: RefCounted = load("res://game/scripts/combat/blows.gd").new()
 	blows.cfg = rules["savas"]
@@ -178,12 +188,21 @@ func _fight(build: String, level: int, pack: Array, seed_: int, rank: int) -> Ar
 		s.damage_power = (load("res://game/scripts/core/acts.gd") as GDScript).damage_power(db.get_data(BOSS[2]))
 	for k in int(pack[1]):
 		s.spawn(pack[0], Vector3(8, 0, 0) + Vector3(s.rng.randf_range(-1.5, 1.5), 0, s.rng.randf_range(-1.5, 1.5)), 0.0, 0, rank)
+		s.Act2.settle(s, s.count() - 1)
 		if pack[0] == "ENM_004":
 			load("res://game/scripts/enemies/act1.gd").bury(s, s.count() - 1)
 	if pack[0] == "ENM_005":
 		for k in 4:
 			s.spawn("ENM_001", Vector3(9, 0, k - 2.0), 0.0, 0)
 	s.wake(0)
+	var knight: bool = build in KNIGHT
+	var cold: RefCounted = null
+	if knight:
+		cold = load("res://game/scripts/player/resource.gd").new()
+		cold.setup(p, db.get_data("CHR_003"), s)
+	var full: float = p.health.max_hp * (0.7 if knight else 1.0) # Şövalye iyileşir: ölçülsün diye tam canla durmaz.
+	p.health.hp = full
+	p.health.block = minf(p.stats.total("blok"), 0.5) if knight else 0.0
 	var lost := 0.0
 	var time := 0.0
 	while time < (300.0 if boss else 60.0) and s.count() > 0:
@@ -192,7 +211,9 @@ func _fight(build: String, level: int, pack: Array, seed_: int, rank: int) -> Ar
 		var way := Vector2.ZERO
 		if not near.is_empty():
 			var out: Vector3 = p.position - near[0]
-			if out.length() < 2.0:
+			if knight:
+				way = -Vector2(out.x, out.z).normalized() if out.length() > 1.9 else Vector2.ZERO
+			elif out.length() < 2.0:
 				way = Vector2(out.x, out.z).normalized().rotated(0.6)
 			for o: Dictionary in s.omens:
 				var off: Vector3 = p.position - o["pos"]
@@ -204,6 +225,11 @@ func _fight(build: String, level: int, pack: Array, seed_: int, rank: int) -> Ar
 					var side := Vector3.RIGHT.rotated(Vector3.UP, sign["yon"])
 					way = Vector2(side.x, side.z) * signf(over.dot(side)) if absf(over.dot(side)) > 0.3 else Vector2.ZERO
 					break
+			for sign: Dictionary in s.signs: # Koniden ve vagon yolundan yana çıkar.
+				var off: Vector3 = p.position - sign["pos"]
+				var side := Vector3.RIGHT.rotated(Vector3.UP, sign["yon"])
+				if (sign["tur"] == 8.0 and off.length() < sign["alan"].x * 0.55) or (sign["tur"] == 5.0 and absf(off.dot(side)) < sign["alan"].x * 0.5 + 0.5 and absf(off.dot(side.cross(Vector3.UP))) < sign["alan"].y * 0.5):
+					way = Vector2(side.x, side.z) * (1.0 if off.dot(side) >= 0.0 else -1.0)
 			for slam: Dictionary in s.slams: # Gölgeden çıkar.
 				var gap: Vector3 = p.position - slam["pos"]
 				if gap.length() < float(slam["radius"]) + 0.4:
@@ -217,10 +243,13 @@ func _fight(build: String, level: int, pack: Array, seed_: int, rank: int) -> Ar
 		p.step(STEP, way, false)
 		w["arsenal"].tick(STEP, p.position, not near.is_empty() and way == Vector2.ZERO or fmod(time, 1.0) < 0.5)
 		b.tick(STEP, p.position)
+		if knight:
+			cold.tick(STEP)
+			lost = maxf(lost - (p.health.hp - full), 0.0) # Yetenekle gelen can.
 		var before: float = p.health.hp
 		s.Harm.strike_hero(p, s, s.tick(STEP, p.position, 0.0), 0.5)
 		lost += maxf(before - p.health.hp, 0.0)
-		p.health.hp = p.health.max_hp
+		p.health.hp = full
 	var ratio: float = lost / p.health.max_hp
 	b.clear()
 	p.free()

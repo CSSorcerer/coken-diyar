@@ -18,16 +18,17 @@
   42
  ],
  "dusmanlar": [
-  "ENM_001",
-  "ENM_002",
-  "ENM_003"
+  "ENM_020",
+  "ENM_022",
+  "ENM_024"
  ],
  "tuzaklar": [
-  "TRP_001"
+  "TRP_012"
  ],
  "coken": false,
  "cokme_aralik": 0,
  "guc": 3.0,
+ "dayanim": 4.1,
  "cikis": "MAP_003",
  "obek": {
   "sayi": 20,
@@ -64,15 +65,5 @@
   16
  ],
  "gecitsiz": true,
- "deneme": true,
- "asil": {
-  "dusmanlar": [
-   "ENM_020",
-   "ENM_022",
-   "ENM_024"
-  ],
-  "tuzaklar": [
-   "TRP_012"
-  ]
- }
+ "esya_seviyesi": 20
 }

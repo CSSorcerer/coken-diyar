@@ -196,5 +196,5 @@ func _open_heroes() -> void:
 	_heroes.on_close = open.bind(_title)
 	_heroes.on_lost = func() -> void:
 		skip = false
-		get_tree().reload_current_scene()
+		Packs.open_hero(Save.active_class(), get_tree().reload_current_scene, true)
 	_heroes.open()

@@ -1,0 +1,27 @@
+{
+ "id": "ITM_154",
+ "ad": "Kasap Yemini",
+ "yuva": "silah",
+ "sinif": "CHR_003",
+ "silah": "WPN_013",
+ "kalite": "ustun",
+ "seviye": 12,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 10
+ },
+ "boyut": [
+  2,
+  3
+ ],
+ "yuva_sayisi": 3,
+ "simge": {
+  "tur": "cleaver",
+  "renk": "d8a890",
+  "malzeme": "redsteel,oak"
+ },
+ "ozellik": {
+  "hasar": 0.06
+ },
+ "gerekli_seviye": 9
+}

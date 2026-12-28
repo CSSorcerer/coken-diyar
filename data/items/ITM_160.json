@@ -1,0 +1,26 @@
+{
+ "id": "ITM_160",
+ "ad": "Yemekten Önce",
+ "yuva": "silah",
+ "sinif": "CHR_003",
+ "silah": "WPN_013",
+ "seviye": 22,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 17
+ },
+ "boyut": [
+  2,
+  3
+ ],
+ "simge": {
+  "tur": "cleaver",
+  "renk": "ffc878",
+  "malzeme": "warmsteel,hearthstone"
+ },
+ "sabit": {
+  "can": 0.15,
+  "oldurme_can": 6,
+  "hasar": 0.12
+ }
+}

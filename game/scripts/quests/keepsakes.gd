@@ -66,6 +66,7 @@ func _process(delta: float) -> void:
 		_place = place
 		clear()
 		_relight()
+		spots.settle()
 	_sync()
 	_murmur(delta)
 	_time += delta
@@ -147,7 +148,19 @@ func _sync() -> void:
 
 func _place_thing(id: String, at: Vector3) -> void:
 	var data: Dictionary = main.quests.defs[id]["nesne"]
-	_put(id, data, at, main.quests.kind(id) == "etkiles")
+	var switch_ := spots.rail_trap(at) if data["yer"] == "ray" else {}
+	if not switch_.is_empty(): # Hattın kendi makası zaten orada: üstüne ikincisi konmaz.
+		data = data.duplicate()
+		data.erase("parca")
+	_put(id, data, at, main.quests.kind(id) in ["etkiles", "tasi"])
+
+## Kesilen canavardan düşen görev parçası (isim plakası). Yerdekiler ve bulunanlar görevin sayısını aşmaz.
+func drop_part(id: String, at: Vector3) -> bool:
+	var here := things.filter(func(t: Dictionary) -> bool: return t["id"] == id).size()
+	if here + main.quests.progress(id) >= int(main.quests.defs[id]["sayi"]):
+		return false
+	_put(id, main.quests.defs[id]["nesne"], at, false)
+	return true
 
 ## Kesilenin yanında kalan mektup. Aynı anda yerde tek mektup durur.
 func drop_letter(id: String, at: Vector3) -> void:
@@ -194,12 +207,21 @@ func _find(thing: Dictionary) -> void:
 			child.queue_free()
 	thing["node"].add_child(Glow.disc(Color(Color(data["renk"] as String), 0.4 if data.has("sonra") else 0.14), 2.0))
 	if data.has("sonra"):
-		thing["node"].add_child(Models.build(data["sonra"][0], [data["sonra"][1]]))
+		var left := Models.build(data["sonra"][0], [data["sonra"][1]])
+		var on: Array = data.get("sonra_yer", [0, 0, 0])
+		left.transform = Transform3D(Basis.from_scale(Vector3.ONE * float(on[3] if on.size() > 3 else 1.0)), Vector3(on[0], on[1], on[2]))
+		thing["node"].add_child(left)
 	if data.has("isik"):
 		var spot: Vector3 = thing["at"] + Vector3(data["isik"][0], 0, data["isik"][2])
 		main.room.painted.furnish([["isik", spot.x, spot.z, 0, 0.8, data["isik"][1]]])
 	if data.has("yanar"):
 		_burn(thing["at"], data["yanar"])
+	if data.has("cevrilir"): # Makas döner, o hattın vagonu bulunduğu uçta kalır; sonuncusu hepsini susturur.
+		var rail := spots.rail_trap(thing["at"])
+		if not rail.is_empty():
+			main.traps.close(rail["id"], rail["tile"])
+		spots.settle()
+		main.traps.land.say("ray_titrer", thing["at"])
 	Audio.play("SFX_007", 0.7)
 	main.camera.shake(0.05)
 	var props: Object = main.arsenal_view.arsenal.props
@@ -212,7 +234,7 @@ func _find(thing: Dictionary) -> void:
 		tell(tr(key) if tr(key) != key else tr(id + "_FOUND"))
 	else:
 		tell(tr(id + "_FIND"))
-	_wake_guards(data.get("bekci", {}), thing["at"])
+	spots.wake_guards(data.get("bekci", {}), thing["at"])
 	get_tree().call_group("kayit", "save_game")
 
 ## Ulaşan mektup: zarf açılır, yeşil ışığın son zerresi altına döner, sözü okunur ve günlüğe girer.
@@ -225,20 +247,3 @@ func _read(id: String, thing: Dictionary) -> void:
 	main.road.read_letter(id)
 	tell("%s: %s" % [tr("UI_LETTER_FOUND"), tr(id)])
 	get_tree().call_group("kayit", "save_game")
-
-## Işığa toplanmış olanlar: nesne kalkınca çevreden doğrulurlar, hepsi uyanıktır.
-func _wake_guards(guards: Dictionary, at: Vector3) -> void:
-	var total := 0
-	for enemy: String in guards:
-		total += int(guards[enemy])
-	var n := 0
-	for enemy: String in guards:
-		for k in int(guards[enemy]):
-			var spot := at + Vector3(4.5, 0, 0).rotated(Vector3.UP, TAU * n / total)
-			n += 1
-			if not main.room.is_walkable(spot) or main.room.is_blocked(spot):
-				spot = main.room.nearest_safe(spot)
-			main.swarm_view.swarm.spawn(enemy, spot, 0.0, -1, 1 if n == 1 else 0)
-	if total > 0:
-		main.camera.shake(0.3)
-		Audio.play("SFX_011", 1.3)

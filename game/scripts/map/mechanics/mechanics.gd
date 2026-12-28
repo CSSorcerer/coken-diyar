@@ -6,7 +6,8 @@ signal heard(what: String, at: Vector3) ## Ses olayı ve yeri (sound_events.gd k
 signal did(what: String, at: Vector3, data: Dictionary) ## Oyun olayı: görev ve canavar beyni dinleyebilir.
 
 const KINDS := {"spor_bulutu": "spores", "ziplatan_sapka": "caps", "parlak_mantar": "glowcaps", "kaygan_buz": "ice", "buz_cokmesi": "cracking", "ray": "rails",
-	"karanlik": "dark", "ruzgar": "wind", "durgun_balon": "still", "soguk": "chill"}
+	"karanlik": "dark", "ruzgar": "wind", "durgun_balon": "still", "soguk": "chill", "buz_ada": "floes"}
+const Floes := preload("res://game/scripts/map/mechanics/floes.gd")
 
 static var _rules := {}
 
@@ -72,9 +73,11 @@ func _hook() -> void:
 	if _hooked or main == null:
 		return
 	_hooked = true
-	swarm.did.connect(func(what: String, _at: Vector3, data: Dictionary) -> void:
+	swarm.did.connect(func(what: String, at: Vector3, data: Dictionary) -> void:
 		if what == "arena":
-			_sprout(data))
+			_sprout(data)
+		elif what == "balyoz":
+			Floes.smash(self, at))
 	main.town.entered.connect(func() -> void:
 		for kind: RefCounted in by.values():
 			if kind.has_method("left"):
@@ -107,6 +110,11 @@ func _gate() -> void:
 
 ## Boss evresinin bitirdikleri (boss_moves.gd): sönen fenerin yerine parlak mantar, çöken kenardan kaçış için zıplatan şapka.
 func _sprout(data: Dictionary) -> void:
+	match data["tur"]: # Ustabaşı: lambalar söner, göl beş adaya bölünür.
+		"karanlik":
+			Floes.darken(self, data)
+		"buz_kir":
+			Floes.shatter(self, data)
 	var kind: String = data.get("yerine", data.get("birakir", ""))
 	if not KINDS.has(kind):
 		return

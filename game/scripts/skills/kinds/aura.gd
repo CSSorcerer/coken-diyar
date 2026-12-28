@@ -10,6 +10,7 @@ static func cast(w: RefCounted, id: String, s: Dictionary, from: Vector3, _spot:
 	if s.has("statlar") or s.has("hizlanma"):
 		w._empower(id, s)
 	w.live.append({"tur": "aura", "id": id, "pos": from, "left": w.n(id, "sure"), "yas": 0.0, "sonraki": 0.2})
+	w.Kinds.Larder.arm(w, id, w.live[-1])
 
 static func step(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> bool:
 	e["yas"] += delta

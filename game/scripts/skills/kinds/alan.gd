@@ -15,9 +15,10 @@ static func cast(w: RefCounted, id: String, s: Dictionary, from: Vector3, spot: 
 			e["isik"] = {"yer": at + Vector3(0, 1.6, 0), "acik": true}
 			w.book.swarm.world.beacons.append(e["isik"])
 		w.live.append(e)
+		w.Kinds.Larder.arm(w, id, e)
 		w.book.acted.emit("alan_ac", e["pos"], {"id": id, "yari": radius, "sey": e, "uyari": wait})
 
-static func step(w: RefCounted, e: Dictionary, delta: float, _hero: Vector3) -> bool:
+static func step(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> bool:
 	e["yas"] += delta
 	if e["yas"] < e["uyari"]:
 		return true
@@ -35,6 +36,7 @@ static func step(w: RefCounted, e: Dictionary, delta: float, _hero: Vector3) -> 
 		return true
 	var beat: float = w.n(e["id"], "ara", 0.5)
 	e["sonraki"] = beat
+	w.Kinds.Larder.feast(w, e, hero, beat)
 	if w.strike(e["id"], e["pos"], w.book.reach(e["id"]), w.damage(e["id"]) * beat) > 0:
 		w.book.acted.emit("alan_vur", e["pos"], {"id": e["id"], "yari": w.book.reach(e["id"])})
 	return true

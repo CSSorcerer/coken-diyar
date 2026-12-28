@@ -213,7 +213,7 @@ if (PAKET && window.ReadableStream) {
  };
 }
 
-// --- Perde paketleri: oyuncu önceki perdedeyken arkada iner (game/scripts/core/packs.gd). Aynı depo, aynı özet, aynı kaldığı yerden sürme.
+// --- Perde ve kahraman paketleri (102, 103): oyuncu önceki perdedeyken ya da kahramanı seçince arkada iner (game/scripts/core/packs.gd). Aynı depo, aynı özet, aynı kaldığı yerden sürme.
 // Durum: 0-1 iniyor, 3-4 aynısı ama bağlantı kopuk, 2 oyunun dosya sisteminde, -1 olmadı (oyun yeniden ister), -2 yayın yenilendi.
 const perde = {};
 window.diyarPaket = (no) => {

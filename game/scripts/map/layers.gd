@@ -4,10 +4,15 @@ extends Node3D
 
 const Models := preload("res://game/scripts/map/models.gd")
 const Settings := preload("res://game/scripts/core/settings.gd")
-const FINE := [0.03, 0.2, 1.0] ## Kaliteye göre süs ağının inceliği: düşükte uzaktan seçilmeyen köşeler çizilmez.
+const FINE := [0.03, 0.2, 1.0] ## Kaliteye göre çok tekrar eden süsün ağ inceliği; sade takımı olan bölgede düşük kalite SLACK kullanır.
 const PLENTY := ["mantar", "agac", "moloz", "kristal", "sarkit", "egrelti", "kutuk", "mezar", "kemikler", "iri", "catlak", "toz"] ## Çok tekrar eden küçükler ve ağaç.
+## Sade takımı olan bölgede (tools/blender/sade.py), düşük kalitede göz yumulan sapma (m): içe aktarıcının sade ağlarından hatası bunu aşmayan en yalını çizilir. Yazmayan parça tam çizilir.
+## 1280 genişlikte oyun kamerasından yan yana bakılarak seçildi.
+const SLACK := {"mumlar": 0.2, "fener": 0.26, "sutun": 0.3, "kutuk": 0.2, "vagon": 0.12, "ray": 0.21, "lahit": 0.18, "kemer": 0.3, "kok": 0.3,
+	"mantar": 0.3, "agac": 0.3, "moloz": 0.24, "kristal": 0.3, "sarkit": 0.17, "mezar": 0.3, "kemikler": 0.17, "iri": 0.17, "catlak": 0.17, "toz": 0.17, "isik": 0.2, "buz": 0.3, "parmaklik": 0.17}
 const STEP := 1.2 ## Kamera bu kadar kayınca (m) yeniden doldurulur.
 const REACH := 3.4 ## Hücrenin görünme payı: karo köşesi, süsün boyu ve kamera kayması.
+const FLAT := 2.7 ## Yere yatan parçanın (karo, ot) payı: köşesi ve kamera kayması; boyu yoktur.
 const BULKY := 3.2 ## Bundan büyük parça tek tek sınanır.
 
 var kit := "" ## Öneksiz parça adının takımı.
@@ -42,11 +47,15 @@ func define(part: String, mesh: Mesh, mat: Material = null, shadow := false) -> 
 	if not shadow:
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)
-	_sets[part] = {"mm": mm, "dugum": node, "dolu": 0, "adet": 0, "var": 0, "ak": true, "boy": mesh.get_aabb().size.length() * 0.5}
+	node.set_meta("parca", part) # Ölçüm (tools/olcum.gd) adıyla yazsın.
+	_sets[part] = {"mm": mm, "dugum": node, "dolu": 0, "adet": 0, "var": 0, "ak": true, "yatik": part.begins_with("zemin") or part == "ot", "boy": mesh.get_aabb().size.length() * 0.5}
 
 func _known(part: String) -> Dictionary:
 	if not _sets.has(part):
-		define(part, Models.mesh(part if part.contains(":") else kit + ":" + part), null, true)
+		var id := part if part.contains(":") else kit + ":" + part
+		var thin := Settings.quality() == 0
+		define(part, Models.lean(id) if thin else Models.mesh(id), null, true)
+		_sets[part]["sade"] = thin and Models.lean(id) != Models.mesh(id)
 	return _sets[part]
 
 ## Sonradan eklenecekler için boş yer: ekleme anında takılma olmasın.
@@ -58,6 +67,8 @@ func add(part: String, at: Vector3, basis: Basis, color := Color.WHITE, cell := 
 	var entry := _known(part)
 	var place := cell if cell != Vector2i.MAX else cell_of(at)
 	var item := {"tur": entry, "durus": basis, "kayma": at - center(place), "yer": Transform3D(basis, at), "renk": color, "sira": -1, "hucre": place}
+	if entry["yatik"] and basis.get_scale().x < 1.05 and at.y > -0.5: # Kenarın büyütülmüş ve alçalmış karosu geniş payda kalır.
+		item["yatik"] = true
 	entry["var"] += 1
 	entry["adet"] = maxi(entry["adet"], entry["var"])
 	if color != Color.WHITE:
@@ -128,13 +139,31 @@ func refresh(camera: Camera3D) -> void:
 	if eye.origin.distance_to(_seen.origin) < STEP and eye.basis.is_equal_approx(_seen.basis):
 		return
 	_seen = eye
-	var fine: float = FINE[Settings.quality()]
 	# Kutu yalnız görünen yeri sarar: motor uzaklığı bilir ve gözün ayırmayacağı kadar yalın ağı (LOD) kendisi seçer.
+	var box := AABB(Vector3(eye.origin.x - 40.0, -26.0, eye.origin.z - 60.0), Vector3(80.0, 28.0, 58.6))
+	var level := Settings.quality()
+	var spare := level == 0 and Models.has_lean(kit)
+	var pixel := _pixel(camera, box)
 	for id: String in _sets:
 		var node: MultiMeshInstance3D = _sets[id]["dugum"]
-		node.custom_aabb = AABB(Vector3(eye.origin.x - 40.0, -26.0, eye.origin.z - 60.0), Vector3(80.0, 28.0, 58.6))
-		node.lod_bias = fine if id == "sutun_kirik" or id.contains("_kirik") or PLENTY.has(id.get_slice(":", id.get_slice_count(":") - 1).get_slice("_", 0)) else 1.0 # Hikâyesi olan süs ve karo hep tam çizilir.
+		node.custom_aabb = box
+		if spare:
+			node.lod_bias = pixel / _slack(id) if _slack(id) > 0.0 and not _sets[id].get("sade", false) else 1.0
+		else:
+			node.lod_bias = FINE[level] if id == "sutun_kirik" or id.contains("_kirik") or PLENTY.has(_kind(id)) else 1.0 # Hikâyesi olan süs ve karo hep tam çizilir.
 	fill(camera.get_frustum())
+
+## Kutunun kameraya en yakın yerinde bir noktanın boyu (m). Motor bütün kopyaların ağını o yere göre seçer; pencere büyüyünce de aynı sade ağ kalsın.
+static func _pixel(camera: Camera3D, box: AABB) -> float:
+	var front := -camera.global_basis.z
+	var near := maxf((box.get_support(-front) - camera.global_position).dot(front), 1.0)
+	return near * tan(deg_to_rad(camera.fov) * 0.5) * 2.0 / maxf(camera.get_window().size.y, 1.0)
+
+static func _kind(id: String) -> String:
+	return id.get_slice(":", id.get_slice_count(":") - 1).get_slice("_", 0)
+
+static func _slack(id: String) -> float:
+	return SLACK.get(_kind(id), 0.0)
 
 ## Düzlem sırası Camera3D.get_frustum() gibidir.
 func fill(planes: Array[Plane]) -> void:
@@ -150,11 +179,12 @@ func fill(planes: Array[Plane]) -> void:
 				(entry["mm"] as MultiMesh).set_instance_color(n, Color.WHITE)
 	planes.remove_at(1) # Uzak düzlem gerekmez.
 	for y in range(_low.y, _high.y + 1):
-		var span := _row_span(planes, origin.z + y * tile_size)
+		var span := _row_span(planes, origin.z + y * tile_size, REACH, 1.0)
+		var flat := _row_span(planes, origin.z + y * tile_size, FLAT, 0.0)
 		for x in range(span.x, span.y + 1):
-			var cell := Vector2i(x, y)
-			for item: Dictionary in _cells.get(cell, []):
-				if not item.has("iri"):
+			var edge := x < flat.x or x > flat.y
+			for item: Dictionary in _cells.get(Vector2i(x, y), []):
+				if not item.has("iri") and not (edge and item.has("yatik")):
 					_show(item)
 	for item in _bulky:
 		var at: Vector3 = center(item["hucre"]) + item["kayma"] + Vector3(0, item["iri"] * 0.7, 0)
@@ -165,11 +195,11 @@ func fill(planes: Array[Plane]) -> void:
 		_sets[id]["dugum"].visible = _sets[id]["dolu"] > 0
 
 ## Sıranın görünen ilk ve son hücresi. Düzlemler dışa bakar: a·x + b·y + c·z - d <= pay.
-func _row_span(planes: Array[Plane], z: float) -> Vector2i:
+func _row_span(planes: Array[Plane], z: float, reach: float, y: float) -> Vector2i:
 	var from := origin.x + _low.x * tile_size
 	var to := origin.x + _high.x * tile_size
 	for p in planes:
-		var room := p.d + REACH - p.normal.y - p.normal.z * z
+		var room := p.d + reach - p.normal.y * y - p.normal.z * z
 		if absf(p.normal.x) < 0.0001:
 			if room < 0.0:
 				return Vector2i(0, -1)

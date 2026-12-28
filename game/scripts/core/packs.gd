@@ -1,6 +1,8 @@
 extends Node
 ## Perde paketleri (GDD 11): web sürümünde 2, 3 ve 4. perdenin takımı, canavarı ve müziği ayrı iner (data/paketler.json,
 ## tools/paketler.py yazar). Oyuncu önceki perdedeyken arkada indirilir; yola yetişmezse geçişte bekleme ekranı çıkar.
+## Kurye'den başka kahramanın modeli, atlası ve sesi de böyledir (paket 102, 103): kahraman ekranında seçilince iner, kayıttaki
+## kahramanınki açılışta (boot.gd). Portreler ana pakettedir.
 ## Bilgisayar ve Android sürümünde her dosya içeridedir: `has_act` hep doğrudur.
 
 signal arrived(act: int)
@@ -79,6 +81,32 @@ func open_road(map: String, go: Callable) -> bool:
 		add_child(screen)
 		screen.setup(self, act, go)
 	return false
+
+## Kahramanın dosyaları elde mi?
+func has_hero(class_id: String) -> bool:
+	return List.pack_of(class_id) == 0 or has_act(List.pack_of(class_id))
+
+## Kahramanla sahne kurulmadan sorulur: hazırsa `go` hemen çağrılır, değilse zırhı gelince.
+## `must`: geri dönülecek kahraman yok (silindi), ekranda dönüş düğmesi olmaz.
+func open_hero(class_id: String, go: Callable, must := false) -> void:
+	if has_hero(class_id):
+		go.call()
+		return
+	var pack := List.pack_of(class_id)
+	_rest = 0.0
+	_tries = 0
+	if state != COMING: # Perde sırada beklesin, önce kahraman gelir.
+		_queue.erase(pack)
+		_queue.push_front(pack)
+	else:
+		fetch(pack)
+	if get_node_or_null("Yol") == null:
+		var screen := WaitScreen.new()
+		screen.name = "Yol"
+		screen.face = class_id
+		add_child(screen)
+		screen.setup(self, pack, go)
+		screen.set_back(not must)
 
 func _process(delta: float) -> void:
 	_look -= delta

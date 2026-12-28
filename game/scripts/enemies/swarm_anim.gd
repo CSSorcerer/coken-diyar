@@ -4,17 +4,19 @@ extends RefCounted
 const PoseBank := preload("res://game/scripts/enemies/pose_bank.gd")
 const BLEND := 0.12 ## Klipler arası geçiş (sn).
 const SHOT_LEAD := 0.5 ## Gözcü'nün patlatma anı, klibin başından (sn).
-const LOOPS := ["idle", "run", "ready", "charge", "yer", "pervane", "circle", "stunned"]
+const LOOPS := ["idle", "run", "ready", "charge", "yer", "pervane", "circle", "stunned", "crawl", "rush"]
+const HOLDS := ["hide", "freeze"] ## Karşılığı yoksa durulan klipler; ötekiler saldırıya döner.
 
 ## `d`: canavarın görünüm hafızası; ilk çağrıda dolar.
 static func advance(d: Dictionary, s: RefCounted, i: int, delta: float, player_pos: Vector3) -> void:
 	var clips: Dictionary = PoseBank.of(s.defs[s.kind[i]]["model"])["clips"]
 	var at: Vector3 = s.pos[i]
 	var to := player_pos - at
+	var data: Dictionary = s.defs[s.kind[i]]
 	if not d.has("clip"):
 		d.merge({"clip": "idle", "t": randf() * 1.5, "from": 0.0, "mix": 1.0, "at": at, "speed": 0.0, "face": atan2(to.x, to.z) + (PI if s.mind[i].has("arkadan") else 0.0), "timer": s.timer[i]})
 		if s.mind[i].has("klip"): # Kılıkta doğan, yerine oturmuş başlar.
-			d.merge({"clip": s.mind[i]["klip"], "t": 9.0}, true)
+			d.merge({"clip": fit(s.mind[i]["klip"], clips, data), "t": 9.0}, true)
 	if d.get("dur", 0.0) > 0.0: # Vuruş donması: yalnız duruş bekler, oyun akar.
 		d["dur"] -= delta
 		d["at"] = at
@@ -28,8 +30,8 @@ static func advance(d: Dictionary, s: RefCounted, i: int, delta: float, player_p
 	d["face"] = lerp_angle(d["face"], _facing(d, s, i, to, step), minf(delta * 10.0, 1.0))
 	if s.fx[i].has("donma"): # Donan, olduğu karede kalır.
 		return
-	d["t"] += delta * (_pace(d, s, i) if d["clip"] == "run" else 1.0)
-	var wanted := _wanted(d, s, i, to, clips)
+	d["t"] += delta * (_pace(d, s, i) if d["clip"] in ["run", "crawl"] else 1.0)
+	var wanted := fit(_wanted(d, s, i, to, clips), clips, data)
 	d["timer"] = s.timer[i]
 	var again: bool = s.mind[i].erase("klip_bas") and wanted == d["clip"] # Aynı klip baştan.
 	if wanted != d["clip"] or again:
@@ -40,6 +42,13 @@ static func advance(d: Dictionary, s: RefCounted, i: int, delta: float, player_p
 	if s.mind[i].has("klip_an"): # Pusuda tek karede durur.
 		d["t"] = s.mind[i]["klip_an"]
 	d["mix"] = minf(d["mix"] + delta / BLEND, 1.0)
+
+## Türün kendi klibi (`model_klip`: yarım vardiyacı sürünür); modelde yoksa en yakını: saldırı ya da duruş.
+static func fit(clip: String, clips: Dictionary, data: Dictionary) -> String:
+	clip = data.get("model_klip", {}).get(clip, clip)
+	if clips.has(clip):
+		return clip
+	return "attack" if clips.has("attack") and not clip in LOOPS and not clip in HOLDS else "idle"
 
 static func _facing(d: Dictionary, s: RefCounted, i: int, to: Vector3, step: Vector3) -> float:
 	if s.phase[i] > 0 and s.defs[s.kind[i]].has("hucum_hizi"):
@@ -66,7 +75,7 @@ static func _wanted(d: Dictionary, s: RefCounted, i: int, to: Vector3, clips: Di
 	if s.fx[i].has("sersem") or s.fx[i].has("donma"):
 		return "hit" if s.fx[i].has("donma") else ("stunned" if clips.has("stunned") else "idle")
 	if data.get("beyin", "") == "hamle":
-		if s.flash[i] > 0.0 and not busy and randf() < 0.08:
+		if s.flash[i] > 0.0 and not busy and clips.has("hurt") and randf() < 0.08:
 			return "hurt"
 		return d["clip"] if busy else _stride(d)
 	if data.has("evre_esikleri"):
@@ -93,7 +102,7 @@ static func _wanted(d: Dictionary, s: RefCounted, i: int, to: Vector3, clips: Di
 	return _stride(d)
 
 static func _stride(d: Dictionary) -> String:
-	return "run" if d["speed"] > (0.25 if d["clip"] == "run" else 0.5) else "idle"
+	return "run" if d["speed"] > (0.25 if d["clip"] in ["run", "crawl"] else 0.5) else "idle"
 
 ## Poz dokusundaki satır; kesirli kısım iki kare arasıdır.
 static func row(d: Dictionary, clips: Dictionary) -> float:

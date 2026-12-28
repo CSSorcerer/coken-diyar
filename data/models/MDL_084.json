@@ -1,0 +1,19 @@
+{
+ "id": "MDL_084",
+ "ad": "Boyanmış Fener Yutan",
+ "sahip": "ENM_021",
+ "betik": "tools/blender/MDL_084.py",
+ "dosya": "assets/models/MDL_084.glb",
+ "ucgen_butce": 1600,
+ "klipler": [
+  "idle",
+  "run",
+  "attack",
+  "hit",
+  "die",
+  "hide",
+  "rise",
+  "swallow"
+ ],
+ "kemik_en_cok": 32
+}

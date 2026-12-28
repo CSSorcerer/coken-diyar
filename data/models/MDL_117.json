@@ -1,0 +1,20 @@
+{
+ "id": "MDL_117",
+ "ad": "Şövalye'nin kileri: yetenek eşyaları",
+ "sahip": "CHR_003",
+ "betik": "tools/blender/MDL_117.py",
+ "dosya": "assets/models/MDL_117.glb",
+ "ucgen_butce": 3000,
+ "parcalar": [
+  "buz_kupu",
+  "kiymik",
+  "sarkit",
+  "konserve",
+  "kavanoz",
+  "tabak",
+  "kapak_t",
+  "kupa",
+  "sofra",
+  "kapi"
+ ]
+}

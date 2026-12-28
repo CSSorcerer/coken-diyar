@@ -1,6 +1,7 @@
 extends RefCounted
 ## Sınıfın kaynağı (GDD 18). Mana küresi herkeste aynı sayıdır (health.mana); burada yalnız o sınıfa özgü huy işler.
 ## Davranış CHR verisindeki `kaynak` alanlarından gelir: fener_yaninda (fener yakınında dolum katı), vurunca, hasar_alinca (düz kazanç),
+## ocak_yaninda (ateş yakınında ya da yanarken saniyede eriyen; ocak_taban oranının altına inmez),
 ## borc {en_cok, can_orani, odeme_sn} (eksiye düşer, candan öder), toprak {en_cok, yaricap, sinif_carpan} (yakında ölen her canavar bir yük).
 
 signal gained(amount: float) ## Vuruştan ya da yaradan gelen kaynak.
@@ -53,13 +54,16 @@ func tick(delta: float) -> void:
 	if cfg.is_empty() or vitals.hp <= 0.0:
 		return
 	_gap = maxf(_gap - delta, 0.0)
-	if cfg.has("fener_yaninda"):
+	if cfg.has("fener_yaninda") or cfg.has("ocak_yaninda"):
 		_look -= delta
 		if _look <= 0.0:
 			_look = LOOK
 			near_lamp = swarm.world != null and not swarm.world.light_near(player.position, NEAR).is_empty()
-		if near_lamp:
+		if near_lamp and cfg.has("fener_yaninda"):
 			vitals.mana = minf(vitals.mana + vitals.mana_regen * (float(cfg["fener_yaninda"]) - 1.0) * delta, vitals.max_mana)
+		if cfg.has("ocak_yaninda") and (near_lamp or player.fx.has("yanik")):
+			var least: float = minf(vitals.mana, vitals.max_mana * float(cfg.get("ocak_taban", 0.0)))
+			vitals.mana = maxf(vitals.mana + float(cfg["ocak_yaninda"]) * delta, least)
 	if vitals.debt > 0.0:
 		_repay(delta)
 

@@ -3,6 +3,8 @@ extends RefCounted
 ## Canavarın adımı da türünü anlatır: Toslayan yeri titretir, Gözcü değmeden soğuk bırakır, Tümsek tırnağıyla çizer.
 
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
+const Act2 := preload("res://game/scripts/fx/deaths_act2.gd")
+const Act3 := preload("res://game/scripts/fx/deaths_act3.gd")
 const CONTACTS := [0.3, 0.8] ## Koşu klibinde ayağın yere bastığı anlar (0-1).
 const BEATS := {"kabuk": 4, "plaka": 2, "kefen": 1, "mezar": 2, "toprak": 2, "yas": 1, "kagit": 1} ## Koşu klibinde kaç basış.
 
@@ -97,10 +99,10 @@ func _monsters() -> void:
 	var far: float = s.cfg["yurume"]["canavar_uzaklik"]
 	for i: int in swarm.count():
 		var d: Dictionary = swarm.look[i]
-		if not d.has("size") or swarm.falling[i] > 0.0 or not d["clip"] in ["run", "charge"] or not s.seen(swarm.pos[i], far):
+		if not d.has("size") or swarm.falling[i] > 0.0 or not d["clip"] in ["run", "charge", "crawl"] or not s.seen(swarm.pos[i], far):
 			continue
 		var body: String = s.cfg["beden"].get(swarm.kind[i], "kabuk")
-		var clip: float = {"kabuk": 0.5, "kefen": 1.0, "plaka": 0.4 if d["clip"] == "charge" else 0.8, "mezar": 1.2, "mantar": 0.5, "kutuk": 0.45 if d["clip"] == "charge" else 2.2, "tuy": 0.43}.get(body, 1.0)
+		var clip: float = {"kabuk": 0.5, "kefen": 1.0, "plaka": 0.4 if d["clip"] == "charge" else 0.8, "mezar": 1.2, "mantar": 0.5, "kutuk": 0.45 if d["clip"] == "charge" else 2.2, "tuy": 0.43, "komur_vagonu": 0.4 if d["clip"] == "charge" else 1.3, "madenci": 0.8, "yutan": 0.56, "kus_kafesi": 0.9, "ocak_ati": 0.6}.get(body, 1.0)
 		var beat := int(d["t"] / clip * BEATS.get(body, 2))
 		if beat == d.get("adim", -1):
 			continue
@@ -144,4 +146,4 @@ func _track(body: String, at: Vector3, way: Vector3, beat: int, rush: bool, size
 			s.shaken.emit(0.07)
 			s.say("adim_toslayan")
 		_:
-			load("res://game/scripts/fx/deaths_act2.gd").track(s, body, at, side, yaw, beat, rush, size)
+			(Act3 if Act3.BODIES.has(body) else Act2).track(s, body, at, side, yaw, beat, rush, size)

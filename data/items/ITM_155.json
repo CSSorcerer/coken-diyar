@@ -1,0 +1,27 @@
+{
+ "id": "ITM_155",
+ "ad": "Buzul Kancası",
+ "yuva": "silah",
+ "sinif": "CHR_003",
+ "silah": "WPN_012",
+ "kalite": "ustun",
+ "seviye": 14,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 9
+ },
+ "boyut": [
+  1,
+  3
+ ],
+ "yuva_sayisi": 3,
+ "simge": {
+  "tur": "tongs",
+  "renk": "8fc8d8",
+  "malzeme": "greeniron,ice"
+ },
+ "ozellik": {
+  "etki_sure": 0.1
+ },
+ "gerekli_seviye": 10
+}

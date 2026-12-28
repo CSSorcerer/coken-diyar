@@ -1,0 +1,17 @@
+{
+ "id": "WPN_013",
+ "ad": "Kiler Satırı",
+ "sinif": "CHR_003",
+ "hasar": 29,
+ "bekleme": 1.35,
+ "menzil": 2.0,
+ "tur": "savurma",
+ "aci": 80,
+ "adet": 1,
+ "etki": {
+  "kanama": [
+   0.15,
+   3.0
+  ]
+ }
+}

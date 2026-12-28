@@ -1,0 +1,22 @@
+{
+ "id": "MDL_089",
+ "ad": "Boyanmış Aşağıdaki Ustabaşı",
+ "sahip": "BOS_003",
+ "betik": "tools/blender/MDL_089.py",
+ "dosya": "assets/models/MDL_089.glb",
+ "ucgen_butce": 6000,
+ "klipler": [
+  "idle",
+  "run",
+  "slam",
+  "breath",
+  "whistle",
+  "charge",
+  "rush",
+  "stunned",
+  "hurt",
+  "stage",
+  "die"
+ ],
+ "kemik_en_cok": 32
+}

@@ -3,6 +3,7 @@ extends Control
 
 const Hero := preload("res://game/scripts/core/hero.gd")
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
+## Son değer sınıfın kendi kaynağıdır: Mana, Warmth, Cold... (CHR `kaynak.ad`).
 const VALUES := [["guc", "UI_DAMAGE"], ["yuva_yan_el", "UI_DEFENSE"], ["canlilik", "UI_HEALTH"], ["enerji", "UI_MANA"]]
 
 var hero: RefCounted
@@ -66,13 +67,16 @@ func _build() -> void:
 	for k in 4:
 		var at := Vector2(266 + (k % 2) * 160, 506 + (k / 2) * 76)
 		Kit.label(stage, str(values[k]), at, 24, "Murekkep")
-		Kit.label(stage, tr(VALUES[k][1]), at + Vector2(0, 28), 18, "Murekkep", Color(Kit.INK, 0.7))
+		Kit.label(stage, tr(VALUES[k][1] if k < 3 else hero.base.get("kaynak", {}).get("ad", VALUES[k][1])), at + Vector2(0, 28), 18, "Murekkep", Color(Kit.INK, 0.7))
 	Kit.label(stage, "%s: %d" % [tr("UI_POINTS"), hero.points], Vector2(580, 84), 30, "MurekkepBaslik", Kit.WAX if hero.points > 0 else Kit.INK)
 	for k in Hero.ATTRIBUTES.size():
 		var attribute: String = Hero.ATTRIBUTES[k]
 		var y := 158.0 + k * 118
 		Kit.label(stage, "%s  %d" % [tr("UI_ATTR_" + attribute.to_upper()), hero.spent[attribute]], Vector2(674, y + 6), 28, "MurekkepBaslik", Kit.INK)
-		Kit.label(stage, tr("UI_ATTR_%s_INFO" % attribute.to_upper()), Vector2(674, y + 46), 19, "Murekkep", Color(Kit.INK, 0.75))
+		var info := tr("UI_ATTR_%s_INFO" % attribute.to_upper())
+		if hero.base.get("kaynak", {}).has("ad"):
+			info = info.replacen("mana", tr(hero.base["kaynak"]["ad"]))
+		Kit.label(stage, info, Vector2(674, y + 46), 19, "Murekkep", Color(Kit.INK, 0.75))
 		var plus := Kit.button(stage, "+", Rect2(978, y, 88, 88), _spend.bind(attribute), "Muhur", 40)
 		plus.disabled = hero.points <= 0
 

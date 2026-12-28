@@ -10,6 +10,7 @@ var n := 0
 var total_ms := 0.0
 var ticks := 0
 var real := 0 ## Bilgi: sayaçta görünmeyen kopyalarla birlikte (bütçe sayaca göredir).
+var heavy := {} ## En ağır duraktaki dağılım: parça -> [üçgen, kopya, tam ağ]. `AYRINTI=1` ile yazılır.
 var stops: Array[Vector3] = []
 var worst := {"cizim": 0, "ucgen": 0, "doku_mb": 0.0, "yikim_ms": 0.0}
 
@@ -43,10 +44,12 @@ func _stand(at: Vector3, town: bool) -> void:
 		for k in 3:
 			swarm.Clouds.add(swarm, at + Vector3(k * 3 - 3, 0, -2), 2.6, 9.0)
 		return
-	var late: bool = int(map_of(main.map_id).get("perde", 1)) == 2
+	var kinds: Array = ["ENM_002", "ENM_003", "ENM_004", "ENM_005", "ENM_006", "ENM_001"] # 1. perdede hepsi; sonra bölgenin kendi canavarları.
+	if int(map_of(main.map_id).get("perde", 1)) > 1:
+		kinds = main.Acts.living(root.get_node("Db"), map_of(main.map_id), "dusmanlar")
 	for i in 50:
 		var spot: Vector3 = at + Vector3.RIGHT.rotated(Vector3.UP, i * 0.7) * (3.0 + i * 0.12)
-		main.swarm_view.swarm.spawn("ENM_01%d" % (i % 6) if late else "ENM_00%d" % (1 + i % 6), main.room.nearest_safe(spot), 0.0)
+		main.swarm_view.swarm.spawn(kinds[i % kinds.size()], main.room.nearest_safe(spot), 0.0)
 
 func map_of(id: String) -> Dictionary: return root.get_node("Db").get_data(id)
 
@@ -83,9 +86,10 @@ func _events(at: Vector3) -> void:
 
 ## Gerçek üçgen: motorun sayacı, sade hâli (LOD) olan çoklu ağı kaç kopya olursa olsun bir kez sayar. Burada görünen kopya x seçilen sade hâl toplanır.
 func _real() -> int:
+	var parts := {}
 	var camera := root.get_camera_3d()
 	var front := -camera.global_basis.z
-	var wide := tan(deg_to_rad(camera.fov) * 0.5) * 1280.0 / 720.0
+	var wide := camera.get_camera_projection().get_lod_multiplier() # Motorun kendi ölçüsü.
 	var total := 0
 	for node: Node in root.find_children("*", "GeometryInstance3D", true, false):
 		var many := node is MultiMeshInstance3D
@@ -106,6 +110,13 @@ func _real() -> int:
 				if near > 0.0 and float(lod["edge_length"]) * node.lod_bias / (near * wide) <= 1.0 / 1280.0:
 					count = lod["index_data"].size() / (4 if int(info["vertex_count"]) > 65536 else 2)
 			total += count / 3 * copies
+			var who := "%s/%s" % [node.get_parent().name if not many else mesh.resource_name, node.name] if not node.has_meta("parca") else String(node.get_meta("parca"))
+			var row: Array = parts.get_or_add(who, [0, 0, 0])
+			row[0] += count / 3 * copies
+			row[1] += copies
+			row[2] = int(info.get("index_count", info["vertex_count"])) / 3
+	if total > real:
+		heavy = parts
 	return total
 
 func _process(_delta: float) -> bool:
@@ -160,6 +171,11 @@ func _process(_delta: float) -> bool:
 	for key: String in BUDGET:
 		if worst[key] > BUDGET[key] and args[1] == "0":
 			over += " %s AŞTI" % key
+	if OS.has_environment("AYRINTI"):
+		var names := heavy.keys()
+		names.sort_custom(func(a: String, b: String) -> bool: return heavy[a][0] > heavy[b][0])
+		for k in mini(int(OS.get_environment("AYRINTI")), names.size()):
+			print("OLCUM  %6d · %4d kopya · tam %5d · %s" % [heavy[names[k]][0], heavy[names[k]][1], heavy[names[k]][2], names[k]])
 	print("OLCUM %s kalite %s: çizim %d · üçgen %d · gerçek %dk · doku %.0f MB · yıkım %.2f ms%s" % [args[0], args[1], worst["cizim"], worst["ucgen"], real / 1000, worst["doku_mb"], worst["yikim_ms"], over])
 	quit(1 if over != "" else 0)
 	return true

@@ -19,5 +19,7 @@ func _process(delta: float) -> void:
 	player.get_node("Model").arm(arsenal.levels.keys()[0])
 	var facing := Vector3(player.facing.x, 0, player.facing.y)
 	var aimed := arsenal.tick(delta, player.position, mouse_attack or Input.is_action_pressed("attack"), facing)
+	if arsenal.weapon(arsenal.levels.keys()[0]).get("tur", "") == "savurma":
+		player.get_node("Model").phase = arsenal.swings.phase
 	if aimed != Vector3.ZERO:
 		player.face(Vector2(aimed.x, aimed.z))

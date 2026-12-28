@@ -1,0 +1,75 @@
+{
+ "id": "MAP_003",
+ "ad": "Buz Madeni",
+ "perde": 3,
+ "gorunum": "buz_madeni",
+ "odalar": [
+  "ROM_034",
+  "ROM_035",
+  "ROM_036",
+  "ROM_037",
+  "ROM_038",
+  "ROM_039"
+ ],
+ "merkez_oda": "ROM_039",
+ "boyut": [
+  3,
+  3
+ ],
+ "baslangic": [
+  0,
+  30
+ ],
+ "dusmanlar": [
+  "ENM_020",
+  "ENM_021",
+  "ENM_022",
+  "ENM_023",
+  "ENM_025"
+ ],
+ "tuzaklar": [
+  "TRP_012",
+  "TRP_013"
+ ],
+ "coken": true,
+ "cokme_aralik": 11,
+ "cokme_gorunum": "buz",
+ "guc": 3.5,
+ "dayanim": 4.2,
+ "cikis": "MAP_017",
+ "obek": {
+  "sayi": 26,
+  "boyut": [
+   3,
+   7
+  ],
+  "sampiyon_sans": 0.32,
+  "benzersiz": 2,
+  "en_az_uzaklik": 11
+ },
+ "mekanik": [
+  {
+   "tur": "ray",
+   "dikey": 2,
+   "yatay": 1
+  },
+  {
+   "tur": "kaygan_buz",
+   "oran": 0.15,
+   "leke": [
+    4,
+    9
+   ],
+   "ivme": 0.35
+  },
+  {
+   "tur": "karanlik",
+   "fener_oran": 0.7
+  }
+ ],
+ "hedef_seviye": [
+  16,
+  17
+ ],
+ "esya_seviyesi": 22
+}

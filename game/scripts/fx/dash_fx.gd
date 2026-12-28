@@ -16,12 +16,14 @@ var _was := false
 var _node: MultiMeshInstance3D
 var _tone := CLOTH
 var _feathers := false ## Süzülen: arkasında ağır tüyler bırakır.
+var _frost := false ## Omuz atan: yerde kırağı ve buz tozu bırakır.
 
 func start() -> void:
 	var rig: Node3D = s.main.player.get_node("Model")
 	if rig.body_word("hayal") != "":
 		_tone = Color(rig.body_word("hayal"))
-		_feathers = true
+		_feathers = rig.body_word("iz") == "pence"
+		_frost = not _feathers
 	var bank := PoseBank.of(rig.model_id)
 	_clips = bank["clips"]
 	var mesh := (bank["lean"] as Mesh).duplicate() as ArrayMesh
@@ -61,6 +63,9 @@ func _begin() -> void:
 		out.fly(Sprites.TRAIL, Sprites.STREAK, at + Vector3(s.rng.randf_range(-0.3, 0.3), s.rng.randf_range(0.4, 1.4), s.rng.randf_range(-0.3, 0.3)), way * s.rng.randf_range(5.0, 9.0), 0.32, 1.3, 0.8, Color(_tone.lightened(0.15), 0.6), 1.0, 0.0, 3.0)
 	if _feathers:
 		out.burst(Sprites.FEATHER, Sprites.TUMBLE, at + Vector3(0, 0.9, 0), 6, 2.6, 5.0, 0.32, Color.WHITE, 0.0, 1.6, -way, 2.2)
+	elif _frost:
+		out.mark(Sprites.FROST, at + way * 1.4, 2.6, 5.0, Color(0.75, 0.9, 1.0, 0.8), s.rng.randf() * TAU)
+		out.burst(Sprites.SPARK, Sprites.STREAK, at + Vector3(0, 0.3, 0), 8, 4.0, 0.5, 0.26, Color(0.75, 0.92, 1.0, 1.0), 1.0, 6.0, -way)
 	_gap = 0.0
 	s.main.player.get_node("Model").swoosh()
 	s.say("atilma")

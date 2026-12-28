@@ -79,8 +79,11 @@ func test_orman_ve_maden_kirilir() -> void:
 func test_denenen_bolgeler_kapali() -> void:
 	var db: Node = t._db()
 	var acts: GDScript = load("res://game/scripts/core/acts.gd")
-	for id: String in ["MAP_016"]:
-		t.check(db.get_data(id).get("deneme", false) and not acts.stops(db, 3).has(id) and not acts.is_open(db, 3), id + " oyuncuya açık")
+	for id: String in db.registry:
+		if not id.begins_with("MAP_") or not db.has_id(id) or not db.get_data(id).has("deneme"):
+			continue
+		var act: int = acts.of_map(db, id)
+		t.check(not acts.stops(db, act).has(id) and not acts.is_open(db, act), id + " oyuncuya açık")
 		for other: String in db.registry:
 			if other.begins_with("MAP_") and db.registry[other]["status"] == "active" and not db.get_data(other).has("deneme"):
 				t.check(db.get_data(other).get("cikis", "") != id, "%s çıkışı %s bölgesine gidiyor" % [other, id])

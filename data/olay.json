@@ -44,13 +44,23 @@
   "ENM_014": "kutuk",
   "ENM_015": "pelerin",
   "ENM_016": "mantar",
-  "BOS_002": "kitap"
+  "BOS_002": "kitap",
+  "ENM_020": "madenci",
+  "ENM_021": "yutan",
+  "ENM_022": "kus_kafesi",
+  "ENM_023": "komur_vagonu",
+  "ENM_024": "ocak_ati",
+  "ENM_025": "buz_rahibe",
+  "ENM_026": "madenci",
+  "BOS_003": "asansor"
  },
  "mermi": {
   "ITM_014": "posta",
   "ITM_015": "toprak",
   "WPN_010": "safak",
-  "WPN_011": "telek"
+  "WPN_011": "telek",
+  "WPN_012": "buz",
+  "WPN_013": "buz"
  },
  "olu_kalma_sn": 9.0,
  "vurus": {

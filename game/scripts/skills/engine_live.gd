@@ -39,7 +39,7 @@ static func _step(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> 
 		"kapan":
 			e["yas"] += delta
 			e["sonraki"] -= delta
-			if e["yas"] > 0.4 and e["sonraki"] <= 0.0 and _foe_near(w, e["pos"], w.n(e["id"], "tetik_m", 1.3)):
+			if e["yas"] > 0.4 and e["sonraki"] <= 0.0 and w.book.swarm.first_within(e["pos"], w.n(e["id"], "tetik_m", 1.3)) >= 0:
 				e["hak"] -= 1
 				e["sonraki"] = 1.0
 				_blast(w, e, "kapan")
@@ -65,7 +65,7 @@ static func _step(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> 
 		"kanal":
 			_beam(w, e, delta, hero)
 		"guclen":
-			return not (e["kalkan"] == 0 and w.book.skills[e["id"]].has("kalkan"))
+			return w.Kinds.Larder.hold(w, e, delta)
 		_:
 			return w.Kinds.step(w, e, delta, hero)
 	return true
@@ -75,9 +75,6 @@ static func _blast(w: RefCounted, e: Dictionary, what: String) -> void:
 	w.strike(e["id"], e["pos"], radius, w.damage(e["id"]))
 	w.book.acted.emit(what, e["pos"], {"id": e["id"], "yari": radius})
 	w.book.landed.emit(e["pos"], radius, "koli")
-
-static func _foe_near(w: RefCounted, at: Vector3, reach: float) -> bool:
-	return w.book.swarm.first_within(at, reach) >= 0
 
 static func _bolt(w: RefCounted, e: Dictionary, delta: float) -> bool:
 	var turn: float = w.n(e["id"], "gudum")
@@ -105,7 +102,7 @@ static func _bolt(w: RefCounted, e: Dictionary, delta: float) -> bool:
 		w.book.acted.emit("carpma", e["pos"], {"id": e["id"]})
 		e["delme"] -= 1
 		if e["delme"] < 0:
-			return false
+			return w.Kinds.Larder.rebound(w, e)
 		break
 	return true
 
@@ -246,4 +243,5 @@ static func close(w: RefCounted, e: Dictionary, why: String) -> void:
 				w.book.swarm.world.beacons.erase(e["isik"])
 		_:
 			w.Kinds.close(w, e, why)
+	w.Kinds.Larder.after(w, e, why)
 	w.book.acted.emit("son", e["pos"], {"id": e["id"], "neden": why, "tur": e["tur"]})

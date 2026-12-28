@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode unshaded, blend_premul_alpha, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
 // Yetenek görüntüleri tek çizimde (skills/view_fx.gd). INSTANCE_CUSTOM: tür, yaş (0-1), tohum, saydamlık. COLOR: ton.
 // 0 halka · 1 ışın · 2 zincir · 3 sersem yıldızları · 4 ödeme damgası · 5 yumuşak ışık · 6 hale · 7 yanan mektup · 8 buz · 9 kesik · 10 yelpaze · 11 can halkası · 12 bağ
+// Buzdolabı Şövalyesi: 21 kapalı ocak arması · 22 soğuk nefes (x boyunca genişler) · 23 emaye siper · 24 kar
 // Tavuk Büyücüsü: 13 küçük güneş · 14 yanan sarı · 15 telek · 16 şafak (açılan gök) · 17 kanat · 18 göçen kuş (yaş = kanat çırpışı) · 19 pençe damgası · 20 gölge
 uniform sampler2D gurultu : repeat_enable, filter_linear_mipmap;
 varying flat vec4 d;
@@ -171,6 +172,45 @@ void fragment() {
 		light = ton * dark;
 	} else if (k == 20) {
 		dark = smoothstep(1.0, 0.15, r) * 0.5;
+	} else if (k == 21) { // Kapalı ocak: kemerli ağız, iki kanat kapı, ortada saklanan kor
+		vec2 q = p * vec2(1.35, 1.35) - vec2(0.0, 0.08);
+		float arch = band(length(vec2(q.x, min(q.y, 0.0))) - 0.55, 0.075) * step(q.y, 0.5);
+		float base = band(q.y - 0.5, 0.06) * step(abs(q.x), 0.75);
+		float leaf = band(q.x, 0.035) * step(-0.52, q.y) * step(q.y, 0.5);
+		float pane = max(band(abs(abs(q.x) - 0.27) - 0.14, 0.03) * step(abs(q.y - 0.12), 0.3), band(abs(q.y - 0.12) - 0.3, 0.03) * step(abs(abs(q.x) - 0.27), 0.15));
+		float rim = band(r - 0.93, 0.045) + band(r - 0.82, 0.02);
+		float ink = clamp(max(max(arch, base), max(leaf, pane)) + rim, 0.0, 1.0) * smoothstep(0.18, 0.42, m + 0.12);
+		float ember = smoothstep(0.16, 0.0, length(q - vec2(0.0, 0.08)));
+		light = (ton * ink + vec3(1.0, 0.5, 0.2) * ember) * (1.0 - t * t);
+		dark = ink * 0.5 * (1.0 - t * t);
+	} else if (k == 22) { // Kapaktan dökülen kış: köke yakın ışıklı, uca doğru açılıp dağılan sis ve kırağı
+		float open = mix(0.10, 0.96, pow(UV.x, 0.8));
+		float side = abs(p.y) / open;
+		float f1 = texture(gurultu, vec2(UV.x * 0.5 - t, p.y / open * 0.28 + d.z)).r;
+		float f2 = texture(gurultu, vec2(UV.x * 1.3 - t * 2.1, p.y / open * 0.7 + 0.4)).r;
+		float fog = smoothstep(1.0, 0.35, side) * smoothstep(1.0, 0.7, UV.x) * smoothstep(0.0, 0.07, UV.x) * smoothstep(0.25, 0.75, f1 * 0.7 + f2 * 0.5);
+		float hair = smoothstep(0.62, 0.8, f2) * smoothstep(1.0, 0.6, side);
+		light = ton * fog * (0.5 + 0.35 * (1.0 - UV.x)) + vec3(0.9, 0.97, 1.0) * hair * 0.5 * smoothstep(1.0, 0.8, UV.x) + vec3(1.0, 0.8, 0.45) * smoothstep(0.22, 0.0, length(vec2(UV.x, p.y * 0.35)));
+		dark = fog * 0.22;
+	} else if (k == 23) { // Emaye siper: yuvarlak köşeli kapı; yüzünden bir parlaklık geçer
+		vec2 q = abs(p) - vec2(0.62, 0.72) + 0.2;
+		float box = length(max(q, vec2(0.0))) + min(max(q.x, q.y), 0.0) - 0.2;
+		float edge = band(box, 0.05);
+		float inn = smoothstep(0.02, -0.05, box);
+		float shine = band(fract(p.x * 0.28 + p.y * 0.42 - t) - 0.5, 0.13);
+		float frost = smoothstep(-0.32, 0.0, box) * smoothstep(0.42, 0.66, m + 0.12);
+		light = ton * (edge * 0.9 + inn * 0.10) + vec3(1.0, 0.98, 0.92) * inn * shine * 0.55 + vec3(0.8, 0.94, 1.0) * inn * frost * 0.45;
+		dark = inn * 0.14 + edge * 0.3;
+	} else if (k == 24) { // Kar: üç derinlikte eğik yağan taneler
+		float snow = 0.0;
+		for (int s = 0; s < 3; s++) {
+			vec2 g = UV * (15.0 + 8.0 * float(s)) + vec2(d.z * 7.0 + t * (3.0 + 2.0 * float(s)), -t * (19.0 - 4.0 * float(s)));
+			vec2 c = floor(g);
+			float h = fract(sin(dot(c, vec2(12.99, 78.23))) * 43758.5);
+			vec2 o = vec2(0.3 + 0.4 * h, 0.3 + 0.4 * fract(h * 7.3));
+			snow += smoothstep(0.17, 0.03, length(fract(g) - o)) * step(0.45, h) * (1.0 - 0.22 * float(s));
+		}
+		light = mix(ton, vec3(1.0), 0.6) * snow * smoothstep(1.0, 0.55, r) * 0.85;
 	} else { // Sicim / pranga
 		float loop = band(r - 0.72 - 0.05 * sin(a * 9.0), 0.09);
 		dark = loop;

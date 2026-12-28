@@ -1,0 +1,24 @@
+{
+ "id": "SKL_146",
+ "ad": "Tuzla Buz",
+ "sinif": "CHR_003",
+ "agac": "soguk",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "nova",
+ "mana": 20,
+ "bekleme": 5,
+ "hasar": 60,
+ "hasar_seviye": 20,
+ "yaricap": 3.4,
+ "donmusa_carpan": 2.5,
+ "gerekli_seviye": 18,
+ "on_kosul": "SKL_141",
+ "satir": 3,
+ "sutun": 0,
+ "hasar_turu": "buz",
+ "klip": "open",
+ "sinerji": {
+  "SKL_141": 0.06
+ }
+}

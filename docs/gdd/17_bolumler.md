@@ -115,8 +115,8 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 | ENM_020 | Shiftman (Vardiyacı) | 21 | 2.5 | 12 | 1 | yakın, yeniden kalkar | kazmalı, kasklı, beli bükük | vardiyası bitmeyen madenci. %60 olasılıkla donup heykel olur, 3,5 sn sonra kalkar; heykele bir kez daha vur | buz heykel olup kırılır, plakası düşer |
 | ENM_021 | Lamp Eater (Fener Yutan) | 32 | 3.6 | 14 | 3 | pusu, karanlık | dört kollu, gözsüz, karnı içeriden parlar | sönen lambaların yağını içer; ışıkta küçülür | karnındaki ışık patlar, çevre 3 sn aydınlanır |
 | ENM_022 | Canary (Kanarya) | 26 | 2.0 | 13 | 3 | uyandıran, koni | insan boyu kuş kafesi, içinde tüylü boşluk | ötmeyi kimse bitirtmedi. Şarkısı 14 m'deki öbekleri uyandırır; 1,4 sn içinde vurulursa susar | kafes kapısı açılır, sessizlik |
-| ENM_023 | Runaway Tub (Başıboş Vagon) | 88 | 1.6 | 26 | 4 | ağır hücumcu | tekerlekli kömür vagonu, önünden iki donmuş el | durdurulamayan yük. Rayda 1,3 kat hızlı; kırığı mermi gibi saçılır | devrilir, tekerlek döner |
-| ENM_024 | Pit Pony (Ocak Atı) | 51 | 3.0 | 20 | 3 | sıçrayan, buz izi | kısa bacaklı, gözleri bağlı at | güneşi hiç görmedi; Tavuk Büyücüsü'nün ışığına bir an bakar | diz çöker, yavaşça yatar |
+| ENM_023 | Runaway Tub (Başıboş Vagon) | 68 | 1.6 | 26 | 4 | ağır hücumcu | tekerlekli kömür vagonu, önünden iki donmuş el | durdurulamayan yük. Rayda 1,3 kat hızlı; kırığı mermi gibi saçılır | devrilir, tekerlek döner |
+| ENM_024 | Pit Pony (Ocak Atı) | 46 | 3.0 | 20 | 3 | sıçrayan, buz izi | kısa bacaklı, gözleri bağlı at | güneşi hiç görmedi; Tavuk Büyücüsü'nün ışığına bir an bakar | diz çöker, yavaşça yatar |
 | ENM_025 | Hanging Sister (Sarkıt) | 42 | 0.0 | 17 | 3 | tavandan inen kule | baş aşağı rahibe gibi sarkıt, elleri kavuşuk | tavanda dua eden buz; gölgesi büyür, iner, orada kalıp üçlü atar | boyuna çatlar, düşer |
 | ENM_026 | Half-Shift (Yarım Vardiyacı) | 10 | 2.0 | 9 | 0.5 | çağrılan | belden yukarısı | asansörden yarısı çıkan | ufalanır |
 
@@ -130,6 +130,15 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 | 2 Lights Down | %70-40 | + 5 Yarım Vardiyacı, + sarkıt yağmuru (6 gölge) | lambayı avucuyla kapatır | lambalar söner, 3'ü kalır; yakmak için etkileş (1 sn): yanan lambanın 4 m'sinde boss 1,2 kat hasar alır |
 | 3 No Whistle | %40-0 | + üç vagon birden, + **omuz hücumu** 9 m: duvara ya da vagona çarparsa 2,5 sn sersemler | ayağını üç kez yere vurur | dış 2 halka kırılır, 5 ada kalır; adalar yavaşça sallanır, aralarında hep en az 2 karo geniş buz köprüsü |
 **Tatlar:** vagon boss'a da çarpar (azami canının %4'ü, vagon başına bir). Ateş yeteneği kırılan karoyu geç dondurur. **Ölüm:** yukarıdan düdük sesi (Zehra); balyozu bırakır, lambasını kendi söndürür, asansör kafesi boş kalır. **İz:** gölün altında ışıklar görünür, yukarı doğru gider.
+
+**Kurallar (koddaki hâli; sayılar veride):**
+- Vardiyacı buz tutarken yanıyorsa donamaz: ateş onu bir kerede öldürür. Heykel kırılınca 1 m yanındaki heykel de kırılır. Adlı olan iki kez kalkar.
+- **Işık zayıflatır** (`isik_zaaf`): yanan lambanın dibinde Fener Yutan ve Ustabaşı 1,2 kat hasar alır. Yutan içerken ağır darbe alırsa lamba yanık kalır; ne kadar yuttuysa ölümü o kadar aydınlıktır.
+- Kanarya yalnız 14 m içinde uyuyan öbek varsa öter; tek darbe susturur. Uyandırdıkları peşini bırakmaz.
+- Vagon raydaysa ve kahraman hatta yakınsa ray boyunca gider. Ocak Atı suya atlamaz; ışık türü darbe onu bir an durdurur (5 sn'de bir).
+- Sarkıt tavandayken vurulmaz; 4 m yaklaşanın önüne iner.
+- Ustabaşı: vagonlar hamleden bağımsız yürür (`act3_carts.gd`). Hücumu buzun kenarında, duvarda ya da vagonda biterse sersemler. Balyoz karoyu çatlatır; kırık suya değen ateş donmayı 5 sn geciktirir.
+- Denemek için: `bash tools/vitrin.sh MAP_018 perde3:usta:koni resim.png 50,72` (sahneler `tools/vitrin_perde3.gd` başında); dövüş `tests/boss3_oyun.gd`; denge `tools/denge_dovus.gd -- perde3`.
 
 **Tuzaklar:** Icicle Rack (TRP_012): basınca raf titrer, 0,9 sn sonra 1,5 m'ye sarkıtlar iner, dondurur; kırık buz 4 sn kaygan kalır. Runaway Cart (TRP_013): makas başlı ray hattı; 7 sn'de bir, 1,2 sn uğultu, hattaki herkesi savurur.
 
@@ -218,7 +227,7 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 Setler: Late Shift (3 parça, P3), Office Hours (4 parça, P4), Dawn College, Cold Hearth, Sexton's Sunday Best, Regulator's Apprentice (kahraman setleri, Kâbus'tan sonra).
 
 ## Görev türleri (yeni sözleşme)
-`tur`: `oldur` (bugünkü), `topla` (yerden ya da `dusurur` canavarından), `etkiles` (haritada `nesne`; `sayi` tane tohumla konur, çıkış yolundan en çok 8 karo uzak), `tasi` (`sure` içinde götür), `bitir` (haritayı bitir). Alan `tur` yoksa `oldur`. `sonuc` görev bitince bölge mekaniğini ya da tuzağı kapatır. Sözler `QST_nnn_TALK` (verirken), `_BACK` (teslimde), `_FIND/_DONE` (yerinde). Ek sözler: `_WAIT` (iş sürerken), `_DO` (kullanma düğmesi), `_FOUND_n` (n. nesnede), `_WHISPER_n` (taşınırken; veride `fisilti`: kaç tane). `nesne`: `yer` (yol, merkez, issiz, mezar), `parca`, `yanar` (kullanınca takımın yanan parçası olur, kalıcıdır), `kalir`, `sonra`, `isik`. `haritalar`: her bölgede bir tane. Boss'u önceden yenen kahraman boss görevini hazır alır. Boss, okunan mektup, duyulan söz kayıtta `yolculuk` alanındadır.
+`tur`: `oldur` (bugünkü), `topla` (yerden ya da `dusurur` canavarından), `etkiles` (haritada `nesne`; `sayi` tane tohumla konur, çıkış yolundan en çok 8 karo uzak), `tasi` (`sure` içinde götür), `bitir` (haritayı bitir). Alan `tur` yoksa `oldur`. `sonuc` görev bitince bölge mekaniğini ya da tuzağı kapatır. Sözler `QST_nnn_TALK` (verirken), `_BACK` (teslimde), `_FIND/_DONE` (yerinde). Ek sözler: `_WAIT` (iş sürerken), `_DO` (kullanma düğmesi), `_FOUND_n` (n. nesnede), `_WHISPER_n` (taşınırken; veride `fisilti`: kaç tane). `nesne`: `yer` (yol, merkez, issiz, mezar), `parca`, `yanar` (kullanınca takımın yanan parçası olur, kalıcıdır), `kalir`, `sonra`, `isik`. `haritalar`: her bölgede bir tane. `yer: ray` hattın kendi makasıdır (`cevrilir`: o hattın vagonu durur). `dusurur, dusme_sans, dusme_artis`: parça o canavardan düşer, her boş dönüşte olasılık artar. `yedek`: hedef canavarın verisi yokken geçerli alanlar. `yeniden, dokulur` (tasi): kap dökülür ya da soğursa görev düşmez, konağın `ocak`ında dolar; süre yalnız görevin bölgesinde işler (`quests/soup.gd`). Boss'u önceden yenen kahraman boss görevini hazır alır. Boss, okunan mektup, duyulan söz kayıtta `yolculuk` alanındadır.
 **Henüz verisi olmayan canavar:** haritadaki `yedek` listesi kullanılır (`core/acts.gd: living`); asıl kimliklerden biri bile gelince kendiliğinden düşer.
 
 ## Süs listesi (takım parçaları)

@@ -7,7 +7,8 @@ const Engine_ := preload("res://game/scripts/skills/engine.gd")
 const ROWS := [["mana", "MANA", ""], ["bekleme", "BEKLEME", "sn"], ["sure", "SURE", "sn"], ["yaricap", "YARICAP", "m"], ["mesafe", "MESAFE", "m"],
 	["menzil", "MENZIL", "m"], ["adet", "ADET", "tam"], ["ara", "ARA", "sn"], ["kalkan", "KALKAN", "tam"], ["geri", "GERI", "%"], ["hak", "HAK", "tam"],
 	["en_cok_kurulu", "KURULU", "tam"], ["hizlanma", "HIZLANMA", "%"], ["sifa", "SIFA", "%"], ["odeme", "ODEME", "tam"],
-	["can", "CAN", "tam"], ["dogus_sn", "DOGUS", "sn"], ["patla_yaricap", "PATLA", "m"], ["kalkan_oran", "PERDE", "%"], ["iyilestir", "SIFA", "%"], ["kor", "KOR", "%"], ["pay", "PAY", "%"]]
+	["can", "CAN", "tam"], ["dogus_sn", "DOGUS", "sn"], ["patla_yaricap", "PATLA", "m"], ["kalkan_oran", "PERDE", "%"], ["iyilestir", "SIFA", "%"], ["kor", "KOR", "%"], ["pay", "PAY", "%"],
+	["azalt", "AZALT", "%"], ["seker", "SEKER", "tam"], ["donmusa_carpan", "KIRIK", "%"], ["biriktir", "BIRIKTIR", "tam"], ["iyilestir_sn", "SIFA_SN", "%"]]
 const SCALED := ["yaricap", "patla_yaricap"] ## Eşyadaki "alan" artışından etkilenenler.
 
 static func _t(key: String) -> String:
@@ -34,11 +35,11 @@ static func lines(book: RefCounted, id: String, rank: int) -> PackedStringArray:
 	var out := PackedStringArray()
 	if s.has("stat"):
 		var per := float(s["artis"]) * rank
-		var plain: bool = s["stat"] in ["savunma", "koli_adet", "alindi", "cagri_adet"]
+		var plain: bool = s["stat"] in ["savunma", "koli_adet", "alindi", "cagri_adet", "oldurme_can"]
 		out.append("%s: +%s" % [_t("UI_STAT_" + String(s["stat"]).to_upper()), String.num(per, 1).trim_suffix(".0") if plain else _shape(per, "%")])
 		return out
 	if Engine_.num(s, "hasar", rank) > 0.0:
-		var steady: bool = s["davranis"] in ["kanal", "aura", "iz", "alan"]
+		var steady: bool = s["davranis"] in ["kanal", "aura", "iz", "alan", "nefes"]
 		out.append("%s: %d %s" % [_t("UI_SK_HASAR_SN" if steady else "UI_SK_HASAR"), roundi(Engine_.num(s, "hasar", rank) * book.vigor(id)), _t("UI_TYPE_" + String(s.get("hasar_turu", "fiziksel")).to_upper())])
 	for row: Array in ROWS:
 		if not s.has(row[0]):
@@ -53,8 +54,10 @@ static func lines(book: RefCounted, id: String, rank: int) -> PackedStringArray:
 			continue
 		var name_: String = {"cagir": "KUS", "yoldas": "YANDAS"}.get(s["davranis"], row[1]) if row[0] == "adet" else row[1]
 		out.append("%s: %s" % [_t("UI_SK_" + name_), _shape(value, row[2])])
-	if s.has("statlar"):
-		out.append("%s: %s" % [_t("UI_SK_ATIS"), _shape(Engine_.num(s["statlar"], "bekleme", rank), "%")])
+	for stat: String in s.get("statlar", {}):
+		if not stat.ends_with("_seviye") and not stat.ends_with("_tavan"):
+			var more := _shape(Engine_.num(s["statlar"], stat, rank), "%")
+			out.append("%s: %s" % [_t("UI_SK_ATIS"), more] if stat == "bekleme" else "%s: +%s" % [_t("UI_STAT_" + stat.to_upper()), more])
 	var gift: Dictionary = s.get("cikar", {})
 	if gift.has("adet"):
 		out.append("%s: %d" % [_t("UI_SK_CIKAN"), int(gift["adet"])])

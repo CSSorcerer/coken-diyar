@@ -8,9 +8,12 @@ const KINDS := {
 	"halka": preload("res://game/scripts/enemies/moves/halka.gd"), "kok_vur": preload("res://game/scripts/enemies/moves/kok_vur.gd"),
 	"spor_bulutu": preload("res://game/scripts/enemies/moves/spor_bulutu.gd"), "cagir": preload("res://game/scripts/enemies/moves/cagir.gd"),
 	"oku": preload("res://game/scripts/enemies/moves/oku.gd"), "cekme": preload("res://game/scripts/enemies/moves/cekme.gd"),
+	"koni": preload("res://game/scripts/enemies/moves/koni.gd"), "vagon": preload("res://game/scripts/enemies/moves/vagon.gd"),
+	"sarkit_yagmuru": preload("res://game/scripts/enemies/moves/sarkit_yagmuru.gd"), "hamle": preload("res://game/scripts/enemies/moves/hamle.gd"),
+	"cagir_uyandir": preload("res://game/scripts/enemies/moves/cagir_uyandir.gd"),
 }
 const IMPACT := 0.7 ## Klibin darbe anı; `klip_sn` yazılmamışsa boyu buradan çıkar.
-enum { AREA = 4, PATH = 5, WRITING = 6, PULL = 7 } ## leke.gdshader türleri.
+enum { WAVE = 2, AREA = 4, PATH = 5, WRITING = 6, PULL = 7, CONE = 8 } ## leke.gdshader türleri.
 
 # --- Klip ---
 
@@ -48,6 +51,7 @@ static func area(s: RefCounted, i: int, now: Dictionary, what: String, at: Vecto
 	s.omens.append({"ad": what, "pos": Vector3(at.x, 0, at.z), "yari": radius, "left": time, "hasar": s.damage_of(i) * share, "nasil": how, "id": s.kind[i], "sahip": now})
 
 static func tick_signs(s: RefCounted, delta: float) -> void:
+	s.Act3.Carts.tick(s, delta)
 	for n in range(s.signs.size() - 1, -1, -1):
 		s.signs[n]["left"] -= delta
 		if s.signs[n]["left"] <= 0.0:

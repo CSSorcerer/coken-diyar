@@ -109,6 +109,52 @@ def perde_2():
     for _ in range(46): x, y = r.uniform(20, 460), r.uniform(16, 172); k.ciz([(x, y), (x + .8, y + .6)], r.uniform(1, 2), .6)
     fener_ciz(k, 372, 188, 58, -1); return k.son()
 
+def sarkit(k, x, y, b, w=4, a=.95): k.bicim([(x - w, y), (x + w, y), (x + w * .35, y + b * .6), (x, y + b), (x - w * .4, y + b * .55)], 1.2, a, tara=dict(aci=1.5, ara=2.6, a=.45)); k.ciz([(x - w * .3, y + 2), (x - w * .1, y + b * .6)], .8, .7)
+def kristal(k, x, y, b, egik=0): k.bicim([(x - b * .16, y), (x - b * .2 + egik * .7, y - b * .7), (x + egik, y - b), (x + b * .2 + egik * .7, y - b * .66), (x + b * .16, y)], 1.4, tara=dict(aci=1.2, ara=3.2, a=.5, solma=lambda q, z: max(0, min(1, (q - x) / b * 3 + .4)))); k.ciz([(x + egik, y - b), (x + b * .02, y - b * .5), (x, y)], 1, .8)
+def kule_makara(k, x, y, b):
+    """Kuyu kulesi: iki eğik ayak, çapraz kirişler, tepede büyük makara; halat aşağı iner."""
+    for e in (-1, 1): k.ciz([(x + e * b * .3, y), (x + e * b * .08, y - b * .84)], 2.6, uc=False); k.ciz([(x + e * b * .25, y), (x + e * b * .045, y - b * .82)], 1.1, .8)
+    for n in range(4): t = n / 4; u = lambda v: b * (.3 - .22 * v); k.ciz([(x - u(t), y - b * .84 * t), (x + u(t + .25), y - b * .84 * (t + .25))], 1.2, .9); k.ciz([(x + u(t), y - b * .84 * t), (x - u(t + .25), y - b * .84 * (t + .25))], 1.2, .9); k.ciz([(x - u(t + .25), y - b * .84 * (t + .25)), (x + u(t + .25), y - b * .84 * (t + .25))], 1.6)
+    c, r = y - b * .92, b * .13; k.bicim(yay(x, c, r, r, 0, 6.283, 26), 2); k.ciz(yay(x, c, r * .78, r * .78, 0, 6.283, 22), 1, .8); [k.ciz([(x, c), (x + math.cos(t) * r, c + math.sin(t) * r)], 1.1) for t in np.linspace(.3, 5.6, 7)]; k.bicim(yay(x, c, 2.4, 2.4, 0, 6.283, 8), 1, 1)
+    k.ciz([(x + r, c), (x + r * .9, y)], 1, .9); k.ciz([(x - r * .7, c - r * .7), (x - b * .62, y - b * .2)], 1.1, .9)
+def ray(k, x0, y0, x1, y1, n=9, ac=5):
+    for e in (-1, 1): k.ciz([(x0, y0 + e * ac), (x1, y1 + e * ac * .55)], 1.7)
+    for t in np.linspace(.04, .96, n): x, y = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t; w = ac * (1.5 - .7 * t); k.ciz([(x - 1.5, y - w), (x + 1.5, y + w)], 1.8, .85, uc=False)
+def vagon_ciz(k, x, y, b, yuk="posta"):
+    if yuk == "posta":
+        for u, r in ((-.28, .2), (.02, .24), (.3, .19)): k.bicim(yay(x + u * b, y - b * .56, r * b, r * b * 1.15, 0, 6.283, 14), 1.2, tara=dict(aci=.6, ara=3, a=.5)); k.ciz([(x + u * b - 3, y - b * (.56 + r)), (x + u * b, y - b * (.66 + r)), (x + u * b + 3, y - b * (.56 + r))], 1.1)
+        zarf(k, x + b * .02, y - b * .82, b * .24, -.25)
+    k.bicim([(x - b * .5, y - b * .55), (x + b * .5, y - b * .55), (x + b * .38, y - b * .14), (x - b * .38, y - b * .14)], 1.8, tara=dict(aci=1.5, ara=3, a=.7)); k.ciz([(x - b * .47, y - b * .44), (x + b * .47, y - b * .44)], 1.1)
+    for e in (-.24, .24): k.bicim(yay(x + e * b, y - b * .06, b * .1, b * .1, 0, 6.283, 14), 1.5, tara=dict(aci=0, ara=2, a=.8)); k.bicim(yay(x + e * b, y - b * .06, 1.6, 1.6, 0, 6.283, 7), .8, 0)
+def lamba(k, x, y, b, yan=True):
+    k.ciz(yay(x, y - b, b * .22, b * .24, 3.3, 6.1, 8), 1); k.bicim([(x - b * .24, y - b * .85), (x + b * .24, y - b * .85), (x + b * .3, y), (x - b * .3, y)], 1.2)
+    if yan: k.sil([(x, y - b * .74), (x + b * .13, y - b * .3), (x, y - b * .14), (x - b * .13, y - b * .3)], 1)
+def perde_3():
+    """Kuyu: üstte sönmeyen kule ve kar, ortada donmuş ocak, dipte sökülen gök buzunun boş yeri. Yirmi üç lamba aşağı iner."""
+    k = Kalem(480, 240, 14); r = random.Random(9); ay(k, 402, 44, 24); bulut(k, 330, 60, 110); bulut(k, 30, 40, 100, .4)
+    # Yer üstü ve kesit
+    ust = [(6, 112), (60, 106), (118, 110), (196, 104), (206, 104)]; sag = [(262, 104), (330, 108), (396, 102), (474, 108)]
+    k.bicim([(6, 112), (60, 106), (118, 110), (204, 104), (208, 236), (22, 236)], 1.7, tara=dict(aci=1.2, ara=5, a=.6, solma=lambda x, y: max(.15, min(1, (y - 100) / 90)))); k.bicim([(260, 104), (330, 108), (396, 102), (474, 108), (456, 236), (258, 236)], 1.7, tara=dict(aci=1.9, ara=5, a=.6, solma=lambda x, y: max(.15, min(1, (y - 100) / 90))))
+    kule_makara(k, 232, 106, 98)
+    # Lamba odası: kulübe, penceresi yanık, çatısı karlı
+    k.bicim([(98, 109), (98, 82), (146, 82), (146, 107)], 1.7, tara=dict(aci=1.5, ara=4, a=.4)); k.bicim([(90, 84), (106, 64), (140, 64), (154, 84)], 1.9); k.ciz([(94, 80), (108, 62), (138, 62), (150, 79)], 2.4); [(k.bicim([(x, 88), (x + 10, 88), (x + 10, 99), (x, 99)], 1.1), k.sil([(x + 2, 90), (x + 8, 90), (x + 8, 97), (x + 2, 97)], .95)) for x in (106, 128)]; k.bicim([(130, 64), (130, 52), (138, 52), (138, 64)], 1.3); [k.ciz([(134, 50 - n * 6), (139 - n * 3, 46 - n * 6), (134 + n * 2, 41 - n * 6)], 1, .8) for n in range(3)]
+    fener_ciz(k, 62, 107, 50, 1); [k.ciz([(x, 111 - r.uniform(0, 3)), (x + r.uniform(8, 18), 110)], 1.2, .8) for x in range(12, 90, 13)]
+    # Kuyuda inen kafes
+    k.bicim([(219, 128), (249, 128), (249, 160), (219, 160)], 1.8, tara=dict(aci=0, ara=4, a=.25)); [k.ciz([(x, 128), (x, 160)], 1.1) for x in (226, 234, 242)]; k.ciz([(234, 104), (234, 128)], 1.3); lamba(k, 234, 154, 15)
+    for y in (118, 176, 200, 222): k.ciz([(208, y), (214, y + 1)], 2); k.ciz([(254, y), (260, y + 1)], 2)
+    # Galeriler: solda ray ve posta vagonu, sağda donmuş işçi ve kazması
+    sol = yay(112, 176, 92, 26, math.pi, 2 * math.pi, 22) + [(208, 200), (22, 200)]; k.bicim(sol, 1.7); [sarkit(k, x, y, b) for x, y, b in ((52, 160, 14), (78, 154, 20), (128, 151, 13), (160, 154, 18), (186, 162, 11))]; ray(k, 30, 197, 206, 197, 15, 3.4); vagon_ciz(k, 104, 195, 42)
+    s2 = yay(358, 158, 98, 24, math.pi, 2 * math.pi, 22) + [(456, 180), (260, 180)]; k.bicim(s2, 1.7); [sarkit(k, x, y, b) for x, y, b in ((292, 144, 15), (322, 138, 11), (398, 138, 17), (432, 146, 12))]
+    k.bicim([(352, 180), (354, 163), (349, 155), (356, 148), (366, 148), (371, 156), (367, 164), (370, 180)], 1.6, tara=dict(aci=1.4, ara=3, a=.6)); k.bicim(yay(361, 144, 6, 6, 0, 6.283, 12), 1.3); k.ciz([(353, 142), (361, 135), (369, 142)], 2); k.ciz([(367, 154), (380, 147), (386, 139)], 1.8); k.ciz([(376, 157), (394, 128)], 1.5); k.ciz([(383, 126), (394, 128), (402, 136)], 2.2) # kazma havada kalmış
+    kristal(k, 420, 180, 26, 3); kristal(k, 436, 180, 17, 4); kristal(k, 405, 180, 13, -2); k.ciz(yay(300, 158, 8, 10, 3.14, 6.28, 8), 1.3); [k.ciz([(292 + n * 4, 158), (292 + n * 4, 174)], 1) for n in range(5)]; k.ciz([(291, 174), (309, 174)], 1.5); k.ciz([(300, 148), (300, 137)], .9) # açık kanarya kafesi
+    # Dip: sökülen bloğun boş yeri; içinde yarın kalmış ışık
+    k.bicim([(300, 230), (296, 200), (326, 192), (366, 194), (384, 204), (380, 232)], 1.7, tara=dict(aci=.8, ara=2.4, a=.9)); k.ciz([(312, 224), (310, 206), (330, 200), (356, 201), (368, 208), (366, 226)], 1, .0); [k.ciz([(340 + math.cos(t) * 9, 216 + math.sin(t) * 7), (340 + math.cos(t) * r.uniform(14, 22), 216 + math.sin(t) * r.uniform(10, 14))], 1.3, .95) for t in np.linspace(0, 6.28, 13)[:-1]]; k.sil(yay(340, 216, 6, 5, 0, 6.3, 14), 1)
+    # Yirmi üç lamba: kuyudan galerilere dizi dizi
+    for n in range(12): lamba(k, 36 + n * 14.5, 215 + (n % 2) * 7, 9)
+    for n in range(11): lamba(k, 398 + (n % 4) * 15 + (n // 4) * 5, 200 + (n // 4) * 13, 9)
+    for _ in range(60): x, y = r.uniform(8, 472), r.uniform(8, 100); k.ciz([(x, y), (x - 1.4, y + 1)], r.uniform(1, 2), .7) # kar
+    return k.son()
+
 def yer(f, seed):
     def g(): k = Kalem(128, 128, seed); f(k); return k.son()
     return g
@@ -129,6 +175,22 @@ def y_halka(k):
     k.bicim(yay(64, 82, 50, 22, 0, 6.283, 40), 1.6); k.ciz(yay(64, 82, 40, 16, 0, 6.283, 40), 1, .6)
     for t in np.linspace(.3, 6.0, 13): x, y = 64 + math.cos(t) * 45, 82 + math.sin(t) * 19; sapka(k, x, y - 4, 4.6, 3.6, 4, 0, False, 1.1)
     k.bicim([(64, 74), (40, 66), (36, 38), (52, 36), (64, 44)], 1.7, tara=dict(aci=0, ara=4, a=.6)); k.bicim([(64, 74), (88, 66), (92, 38), (76, 36), (64, 44)], 1.7, tara=dict(aci=0, ara=4, a=.6)); k.ciz([(64, 44), (64, 76)], 2.2); k.ciz([(56, 28), (64, 18), (72, 28)], 1.4); [k.ciz([(64 + e * 14, 26), (64 + e * 20, 18)], 1.1, .8) for e in (-1, 1)]
+
+def y_kuyu(k):
+    kule_makara(k, 88, 96, 74); k.bicim([(22, 96), (22, 68), (62, 68), (62, 96)], 1.7, tara=dict(aci=1.5, ara=4.4, a=.4)); k.bicim([(15, 70), (28, 50), (58, 50), (69, 70)], 1.9, tara=dict(aci=.4, ara=4, a=.35)); k.ciz([(18, 66), (29, 48), (57, 48), (66, 66)], 2.2)
+    for n in range(8): lamba(k, 28 + (n % 4) * 9.5, 80 + (n // 4) * 12, 8)
+    zemin(k, 97)
+def y_ayaz(k):
+    k.ciz([(12, 112), (48, 96), (40, 80), (72, 66), (66, 52)], 1.8); k.ciz([(40, 116), (74, 98), (62, 82), (92, 68), (80, 54)], 1.8); kule_makara(k, 74, 48, 40); fener_ciz(k, 98, 106, 40, -1); kristal(k, 20, 88, 22, -3); kristal(k, 32, 86, 13, 3); [k.ciz([(x, y), (x + 14, y - 3), (x + 30, y)], 1, .8) for x, y in ((6, 30), (30, 20), (88, 24), (70, 78))]
+    for x, y in ((44, 106), (50, 92), (56, 78), (72, 62)): k.ciz([(x, y), (x + 8, y - 2)], 1.2, .8)
+def y_maden(k): k.bicim(yay(64, 66, 52, 44, math.pi, 2 * math.pi, 26) + [(116, 104), (12, 104)], 2, tara=dict(aci=.8, ara=4.4, a=.55, solma=lambda x, y: max(0, min(1, abs(x - 64) / 52)))); k.bicim(yay(64, 72, 36, 32, math.pi, 2 * math.pi, 22) + [(100, 104), (28, 104)], 1.8); [k.ciz([(x, 104), (x, 76)], 2.4, uc=False) for x in (33, 95)]; k.ciz([(28, 74), (100, 74)], 2.6, uc=False); [sarkit(k, x, 76, b, 3) for x, b in ((46, 12), (58, 8), (80, 14))]; vagon_ciz(k, 64, 102, 36); zemin(k, 105)
+def y_damar(k):
+    k.bicim([(34, 100), (28, 52), (50, 30), (84, 28), (102, 48), (96, 100)], 2, tara=dict(aci=1.2, ara=5, a=.4)); k.ciz([(50, 30), (56, 54), (52, 100)], 1.2, .8); k.ciz([(56, 54), (102, 48)], 1.2, .8); k.sil(yay(70, 74, 9, 9, 0, 6.3, 16), 1); [k.ciz([(70 + math.cos(t) * 13, 74 + math.sin(t) * 13), (70 + math.cos(t) * 20, 74 + math.sin(t) * 20)], 1.4) for t in np.linspace(0, 6.28, 13)[:-1]]
+    k.ciz([(20, 100), (108, 100)], 1.6); kristal(k, 18, 100, 20, -2); kristal(k, 110, 100, 16, 3); [k.ciz([(x, y), (x + 1.2, y + 1.2)], 2) for x, y in ((16, 40), (24, 22), (108, 24), (116, 60), (64, 14), (12, 66))]
+def y_gol(k):
+    k.bicim(yay(64, 80, 52, 24, 0, 6.283, 40), 1.8, tara=dict(aci=0, ara=5, a=.35)); [k.ciz([(64 + math.cos(t) * 8, 82 + math.sin(t) * 4), (64 + math.cos(t + .2) * 28, 82 + math.sin(t + .2) * 13), (64 + math.cos(t) * 46, 80 + math.sin(t) * 21)], 1.2, .9) for t in (.3, 1.5, 2.6, 3.9, 5.2)]
+    for t in np.linspace(.2, 5.7, 8): lamba(k, 64 + math.cos(t) * 50, 80 + math.sin(t) * 22, 13)
+    k.bicim([(50, 80), (50, 44), (56, 38), (72, 38), (78, 44), (78, 80)], 1.8, tara=dict(aci=1.5, ara=4, a=.4)); [k.ciz([(x, 42), (x, 80)], 1.2) for x in (57, 64, 71)]; lamba(k, 64, 70, 17); k.ciz([(64, 38), (64, 12)], 1.5); k.ciz([(78, 50), (92, 40), (96, 22)], 2.2); k.bicim([(88, 24), (104, 20), (106, 10), (90, 13)], 1.6, tara=dict(aci=0, ara=2.4, a=.8))
 
 def fener():
     k = Kalem(72, 108, 2); k.ciz(yay(36, 18, 10, 12, 3.3, 6.1), 2.4, uc=False); k.bicim([(18, 34), (36, 18), (54, 34)], 2, tara=dict(aci=.5, ara=3.4, a=.7)); k.bicim([(20, 34), (52, 34), (56, 88), (16, 88)], 2); k.bicim([(12, 88), (60, 88), (56, 98), (16, 98)], 2, tara=dict(aci=0, ara=3, a=.7)); k.ciz([(36, 34), (36, 48)], 1.2); k.ciz([(28, 35), (26, 87)], 1.3); k.ciz([(44, 35), (46, 87)], 1.3)
@@ -170,7 +232,7 @@ def zarf_bos():
 def muhur(): p = Image.new("RGBA", (80 * S, 80 * S)); mum(ImageDraw.Draw(p, "RGBA"), 40, 39, 30); return bitir(p, 80, 80)
 def isilti(): y, x = np.mgrid[0:64, 0:64]; r = np.hypot(x - 31.5, y - 31.5) / 32; return np.dstack([np.full((64, 64, 3), 255.), np.clip(1 - r, 0, 1) ** 1.4 * 255]).astype(np.uint8)
 
-RESIM = {"perde_1": perde_1, "perde_2": perde_2, "yer_konak": yer(y_konak, 1), "yer_patika": yer(y_patika, 2), "yer_orman": yer(y_orman, 3), "yer_kovuk": yer(y_kovuk, 4), "yer_halka": yer(y_halka, 5),
+RESIM = {"perde_1": perde_1, "perde_2": perde_2, "perde_3": perde_3, "yer_konak": yer(y_konak, 1), "yer_patika": yer(y_patika, 2), "yer_orman": yer(y_orman, 3), "yer_kovuk": yer(y_kovuk, 4), "yer_halka": yer(y_halka, 5), "yer_kuyu": yer(y_kuyu, 6), "yer_ayaz": yer(y_ayaz, 7), "yer_maden": yer(y_maden, 8), "yer_damar": yer(y_damar, 9), "yer_gol": yer(y_gol, 10),
     "fener": fener, "zarf_kapali": zarf_kapali, "zarf_acik": zarf_acik, "zarf_bos": zarf_bos, "muhur": muhur, "isilti": isilti}
 
 if __name__ == "__main__":

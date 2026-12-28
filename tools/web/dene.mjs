@@ -101,6 +101,16 @@ for (const no of PERDE) {
  const yokken = (await bekleDurum(s, no)).at(-1); dosya['/' + ad] = asil; s.window.diyarPaket(no);
  bak(`${ad} bulunamazsa -1, yeniden istenir`, yokken === -1 && (await bekleDurum(s, no)).at(-1) === 2);
 }
+// Kahraman paketleri (100 + sıra): ikisi de yayında, ana paketten ayrı, birlikte istenince karışmaz.
+const KAHRAMAN = PERDE.filter((n) => n > 100);
+bak('kahraman paketleri yayında (102, 103)', KAHRAMAN.includes(102) && KAHRAMAN.includes(103));
+{
+ kasa.clear(); const fs3 = {};
+ s = sayfa(); s.window.diyarYaz = (y, b) => { fs3[y] = Buffer.from(b); };
+ for (const no of KAHRAMAN) s.window.diyarPaket(no);
+ const son = []; for (const no of KAHRAMAN) son.push((await bekleDurum(s, no)).at(-1));
+ bak('iki kahraman birlikte istenince ikisi de birebir iner', son.every((d) => d === 2) && KAHRAMAN.every((no) => fs3[`/paket_${no}.pck`]?.equals(dosya[`/paket_${no}.pck`])));
+}
 bak('listede olmayan perde -1', (s.window.diyarPaket(9), s.window.diyarPaketDurum(9)) === -1);
 sunucu.close(); sunucu.closeAllConnections();
 process.exit(bozuk ? 1 : 0);

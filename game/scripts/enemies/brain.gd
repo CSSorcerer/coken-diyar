@@ -14,6 +14,8 @@ static func act(s: RefCounted, i: int, delta: float, player_pos: Vector3) -> voi
 	s.timer[i] = maxf(s.timer[i] - delta, 0.0)
 	if data.has("evre_esikleri"):
 		(s.Moves if data.get("beyin", "") == "hamle" else s.BossBrain).act(s, i, delta, player_pos, data)
+	elif data.has("akil"):
+		s.Act3.act(s, i, delta, player_pos, data)
 	elif Act1.KNOWN.has(data.get("davranis", "")):
 		Act1.act(s, i, delta, player_pos, data)
 	elif s.Act2.KNOWN.has(data.get("davranis", "")):

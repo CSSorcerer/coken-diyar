@@ -1,0 +1,53 @@
+{
+ "id": "ENM_025",
+ "ad": "Sarkıt",
+ "can": 42,
+ "hiz": 0.0,
+ "hasar": 17,
+ "tecrube": 3,
+ "model": "MDL_088",
+ "davranis": "dur",
+ "tavan": {
+  "uyan": 4.0,
+  "uyari": 1.0,
+  "yaricap": 1.3,
+  "kayma": 2.2
+ },
+ "menzil": 7.5,
+ "atis_bekleme": 2.2,
+ "mermi_hizi": 9,
+ "yelpaze": 3,
+ "direnc": {
+  "buz": 1.0,
+  "ates": -0.5
+ },
+ "olum": {
+  "tur": "yikil",
+  "parca": 9,
+  "iz": "buz_kirigi"
+ },
+ "adlar": 1,
+ "akil": "sarkit",
+ "nisan_sn": 0.5,
+ "yelpaze_aci": 34,
+ "mermi_cizim": "buz",
+ "mermi": {
+  "tur": "buz",
+  "etki": {
+   "yavas": [
+    0.25,
+    1.5
+   ]
+  }
+ },
+ "obek_boyut": [
+  2,
+  3
+ ],
+ "yavru": "ENM_026",
+ "yasak_ozellik": [
+  "isinlanan",
+  "hizli",
+  "cagiran"
+ ]
+}

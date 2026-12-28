@@ -82,6 +82,14 @@ func _break(tile: int) -> void:
 			if land.room.grid.state[side] == land.TileGrid.SAGLAM: # Komşuda ince çatlak kalır.
 				s.sprites.mark(Sprites.CRACK, (at + land.room.tile_center(side)) * 0.5 + (land.room.tile_center(side) - at) * 0.12, 1.1, 16.0, Color(0.85, 0.96, 1.0, 0.6), rng.randf() * TAU)
 
+## Ateş suyu açık tutar: kırılan karo geç donar.
+func heat(at: Vector3, radius: float) -> void:
+	for tile: int in land.tiles_within(at, radius, 1.0):
+		if _state.has(tile) and land.room.grid.state[tile] == land.TileGrid.YOK and not _state[tile].has("isindi"):
+			_state[tile]["isindi"] = true
+			land.room.grid.time_left[tile] += float(cfg["ates_gecikme"])
+			land.say("buz_erir", land.room.tile_center(tile))
+
 func _froze(tile: int) -> void:
 	var at: Vector3 = land.room.tile_center(tile)
 	land.say("buz_donar", at)

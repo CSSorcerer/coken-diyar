@@ -20,11 +20,17 @@ static func resist(s: RefCounted, i: int, type: String) -> float:
 static func dealt(s: RefCounted, i: int, amount: float, type: String) -> float:
 	if s.traits[i].has("zirhli"):
 		amount *= 0.6
+	if type == "isik" and s.defs[s.kind[i]].has("isiga_bakar"):
+		s.Act3.dazzle(s, i, s.defs[s.kind[i]]["isiga_bakar"])
+	if s.Act3.exposed(s, i): # Yanan lambanın dibinde.
+		amount *= float(s.defs[s.kind[i]]["isik_zaaf"][1])
 	if s.mind[i].has("okur") and s.packs.has(-9) and (s.mind[i]["yon"] as Vector3).dot(s.packs[-9]["yer"] - s.pos[i]) < 0.0: # Okuyan boss arkasını görmez.
 		amount *= float(s.defs[s.kind[i]].get("arkadan", 1.0))
 	return amount * (1.0 - resist(s, i, type)) * Status.weakness(s.fx[i])
 
 static func afflict(s: RefCounted, i: int, kind: String, power: float, time: float) -> bool:
+	if s.mind[i].has("heykel") or (s.mind[i].has("sicrar") and kind in Status.HOLDS): # Heykel zaten buz; havadaki asılı kalmaz.
+		return false
 	var guard := float((s.defs[s.kind[i]].get("etki_direnc", {}) as Dictionary).get(kind, 0.0))
 	if s.champion[i] == 2 and kind in ["sersem", "korku", "donma"]:
 		guard = maxf(guard, 0.5) # Benzersiz sürüklenmez.
@@ -59,7 +65,7 @@ static func heavier(s: RefCounted, best: float, amount: float, how: Dictionary, 
 
 ## Değme hasarı.
 static func touch(s: RefCounted, i: int, best: float) -> float:
-	if s.mind[i].has("gizli") or Status.stopped(s.fx[i]):
+	if s.mind[i].has("gizli") or s.mind[i].has("heykel") or Status.stopped(s.fx[i]):
 		return best
 	s.mind[i]["degdi"] = true
 	return heavier(s, best, s.damage_of(i), s.defs[s.kind[i]].get("vurus", {}), s.mind[i])

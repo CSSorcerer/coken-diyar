@@ -1,0 +1,79 @@
+{
+ "id": "MAP_002",
+ "ad": "Mantar Ormanı",
+ "perde": 2,
+ "gorunum": "mantar_ormani",
+ "odalar": [
+  "ROM_017",
+  "ROM_018",
+  "ROM_019",
+  "ROM_020",
+  "ROM_021",
+  "ROM_022",
+  "ROM_023",
+  "ROM_024"
+ ],
+ "merkez_oda": "ROM_024",
+ "boyut": [
+  4,
+  3
+ ],
+ "baslangic": [
+  -36,
+  30
+ ],
+ "dusmanlar": [
+  "ENM_010",
+  "ENM_011",
+  "ENM_012",
+  "ENM_013",
+  "ENM_014"
+ ],
+ "tuzaklar": [
+  "TRP_010",
+  "TRP_011"
+ ],
+ "coken": false,
+ "cokme_aralik": 0,
+ "guc": 2.2,
+ "cikis": "MAP_013",
+ "obek": {
+  "sayi": 30,
+  "boyut": [
+   3,
+   7
+  ],
+  "sampiyon_sans": 0.3,
+  "benzersiz": 2,
+  "en_az_uzaklik": 12
+ },
+ "mekanik": [
+  {
+   "tur": "ziplatan_sapka",
+   "sayi": 12,
+   "mesafe": 7.0,
+   "sure": 0.55
+  },
+  {
+   "tur": "spor_bulutu",
+   "sayi": 16,
+   "yaricap": 2.4,
+   "sure": 5.0,
+   "aralik": [
+    6,
+    11
+   ]
+  },
+  {
+   "tur": "parlak_mantar",
+   "sayi": 26,
+   "kisilma_yaricap": 3.0
+  }
+ ],
+ "hedef_seviye": [
+  10,
+  13
+ ],
+ "esya_seviyesi": 17,
+ "dayanim": 3.9
+}

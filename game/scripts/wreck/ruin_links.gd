@@ -113,7 +113,7 @@ func _stage(stage: int) -> void:
 			var pillar: Dictionary = pillars[n]
 			_later(0.3 + n * float(cfg["evre2_ara"]), _topple_far.bind(pillar, center))
 	else:
-		_raining = true
+		_raining = not w.swarm.defs[w.swarm.kind[w.swarm.boss_index()]].has("arena") # Arenası kendine özgü olan boss'a taş yağmaz.
 		_rain = cfg["evre3_yagmur_sn"]
 		_next_rain = 0.4
 		for pillar: Dictionary in _rim().slice(0, 3):
@@ -174,7 +174,7 @@ func _feet(delta: float) -> void:
 	if step.length() > delta * 2.0 and step.length() < 1.0:
 		w.debris.kick(w.player.position, 0.45, step / delta)
 	for i: int in w.swarm.count():
-		var boss: bool = w.swarm.kind[i] == "BOS_001"
+		var boss: bool = w.swarm.kind[i].begins_with("BOS_")
 		if not boss and (w.swarm.phase[i] != Brain.HUCUM or not w.swarm.defs[w.swarm.kind[i]].has("hucum_hizi")):
 			continue
 		var at: Vector3 = w.swarm.pos[i]

@@ -1,0 +1,25 @@
+{
+ "id": "MDL_103",
+ "ad": "Yol kişileri",
+ "sahip": "NPC_005",
+ "betik": "tools/blender/MDL_103.py",
+ "dosya": "assets/models/MDL_103.glb",
+ "ucgen_butce": 26000,
+ "parcalar": [
+  "idris",
+  "sabiha",
+  "zehra",
+  "cemal",
+  "nazli",
+  "yusuf",
+  "elif",
+  "memur"
+ ],
+ "klipler": [
+  "idle",
+  "talk",
+  "work"
+ ],
+ "kemik_en_cok": 24,
+ "not_": "Sekiz kişi tek GLB, ortak iskelet, tek atlas (yol_kisi, 1024). Klip adı <parça>_<klip>. Konak başına en çok 4 kişi çizilir."
+}

@@ -13,6 +13,13 @@ const CUTS := {
 
 static var _done := {}
 
+## İleri perdenin kesimi model verisindedir (`kesim`): burada yazılsaydı modeli ana pakete girerdi (tools/paketler.py).
+static func cuts(model: String) -> Dictionary:
+	if CUTS.has(model):
+		return CUTS[model]
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/models/%s.json" % model))
+	return data.get("kesim", {}) if data is Dictionary else {}
+
 ## Parça adı -> {"ag": Mesh, "orta": modeldeki yeri}.
 static func of(model: String) -> Dictionary:
 	if not _done.has(model):
@@ -27,8 +34,9 @@ static func _cut(model: String) -> Dictionary:
 	var scene := Models.instance(model)
 	var body := scene.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D
 	var bones := scene.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
-	for part: String in CUTS.get(model, {}):
-		var rule: Array = CUTS[model][part]
+	var list := cuts(model)
+	for part: String in list:
+		var rule: Array = list[part]
 		out[part] = _piece(body, bones, rule[0], rule[1])
 	scene.free()
 	return out

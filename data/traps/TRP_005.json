@@ -14,5 +14,14 @@
    3.0,
    3.0
   ]
+ },
+ "model": "MDL_063",
+ "parca": [
+  "kutu",
+  "kapak"
+ ],
+ "davranis": "dongu",
+ "oynama": {
+  "tur": "kapak"
  }
 }

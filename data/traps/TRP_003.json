@@ -3,5 +3,14 @@
  "ad": "Salınan Çan",
  "hasar": 20,
  "periyot": 3,
- "savurma": 6
+ "savurma": 6,
+ "model": "MDL_036",
+ "parca": [
+  "can_direk",
+  "can"
+ ],
+ "davranis": "salinim",
+ "oynama": {
+  "tur": "sallan"
+ }
 }

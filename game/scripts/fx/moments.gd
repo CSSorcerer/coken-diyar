@@ -89,7 +89,8 @@ func _hurt(amount: float) -> void:
 	var share := clampf(amount / s.main.player.health.max_hp, 0.05, 0.6)
 	out.fly(Sprites.FLASH, Sprites.FACE, _hero(1.0), Vector3.ZERO, 0.13, 0.6, 1.2 + share, Color(RED, 0.8), 1.0)
 	out.burst(Sprites.CLOTH, Sprites.TUMBLE, _hero(1.0), 2 + int(share * 6.0), 2.8, 3.0, 0.22, Color(3.4, 0.55, 0.4), 0.0, 5.0, Vector3.ZERO, 1.5)
-	out.burst(Sprites.STRAW, Sprites.TUMBLE, _hero(1.1), 2, 2.2, 3.0, 0.24, Color.WHITE, 0.0, 6.0) # Sırttaki kolinin samanı.
+	var loose: int = Sprites.FEATHER if s.main.player.get_node("Model").body_word("iz") == "pence" else Sprites.STRAW
+	out.burst(loose, Sprites.TUMBLE, _hero(1.1), 2, 2.2, 3.0, 0.24, Color.WHITE, 0.0, 6.0) # Sırttaki kolinin samanı ya da tüyü.
 	s.lamp_boost = -0.9 # Fener sarsılır, ışık kısılır.
 	s.say("yaralanma")
 
@@ -218,7 +219,7 @@ func _ways(delta: float) -> void:
 	if _draft > 0.0:
 		return
 	_draft = 0.16
-	var stone: Vector3 = town.TOWN_WAYPOINT if town.inside else s.main.start_at
+	var stone: Vector3 = town.waypoint_at if town.inside else s.main.start_at
 	if (town.inside or town._has_waypoint()) and s.hero().distance_to(stone) < 4.5:
 		var a: float = s.rng.randf() * TAU
 		out.fly(Sprites.RUNE + s.rng.randi_range(0, 1), Sprites.FACE, stone + Vector3(cos(a), 0.2, sin(a)) * 1.1, Vector3(-sin(a) * 0.3, 0.8, cos(a) * 0.3), 1.5, 0.26, 0.12, Color(BLUE, 0.85), 1.0, 0.0, 0.3, 0.0, 0.0)

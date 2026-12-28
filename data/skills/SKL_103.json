@@ -1,0 +1,26 @@
+{
+ "id": "SKL_103",
+ "ad": "Ötüş",
+ "sinif": "CHR_002",
+ "agac": "safak",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "nova",
+ "mana": 14,
+ "bekleme": 9,
+ "hasar": 14,
+ "hasar_seviye": 6,
+ "yaricap": 5.5,
+ "etki": {
+  "korku": {
+   "guc": 1.0,
+   "sure": 2
+  }
+ },
+ "gerekli_seviye": 6,
+ "satir": 1,
+ "sutun": 2,
+ "hasar_turu": "ates",
+ "nara": true,
+ "klip": "call"
+}

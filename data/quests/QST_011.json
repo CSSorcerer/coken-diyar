@@ -1,0 +1,12 @@
+{
+ "id": "QST_011",
+ "ad": "Okuduğuna Dikkat",
+ "veren": "NPC_006",
+ "tur": "topla",
+ "hedef": "konusan_mektup",
+ "sayi": 6,
+ "odul": {"altin": 550, "esya": "nadir"},
+ "harita": "MAP_002",
+ "nesne": {"yer": "issiz", "parca": ["MDL_104", "mektup"], "olcek": 1.0, "renk": "8ad8ff"},
+ "fisilti": 4
+}

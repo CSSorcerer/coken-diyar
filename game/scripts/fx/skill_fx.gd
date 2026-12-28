@@ -25,6 +25,8 @@ func _lantern() -> Vector3:
 	return s.main.player.get_node("Model").lantern_at()
 
 func _landed(at: Vector3, radius: float, behavior: String) -> void:
+	if s.main.class_id != "CHR_001": # Öteki sınıfların görüntüsü kendi dosyasında (skills/view_*.gd).
+		return
 	if behavior == "patlama":
 		_light_burst(at, radius)
 	else:

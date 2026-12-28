@@ -1,0 +1,16 @@
+{
+ "id": "MDL_082",
+ "ad": "Maden tuzakları ve geçişleri",
+ "sahip": "TRP_012",
+ "betik": "tools/blender/MDL_082.py",
+ "dosya": "assets/models/MDL_082.glb",
+ "ucgen_butce": 9500,
+ "parcalar": [
+  "sarkit_raf",
+  "sarkit",
+  "makas",
+  "vagon",
+  "asansor_kapi",
+  "merdiven_buz"
+ ]
+}

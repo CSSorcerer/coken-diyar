@@ -10,5 +10,9 @@ Veri: `data/traps/`. Tuzak oyuncuya da düşmana da zarar verir ve önceden bell
 Bölge verisindeki `tuzaklar` listesinden, odadaki her `T` için tohumla biri seçilir. Hasar bölge gücüyle çarpılır; atılırken tuzak vurmaz; uyuyan canavar etkilenmez.
 **Her tuzak çalışınca çevresi de parçalanır:** karolar çatlar, üstteki tavan, kemer ya da dallardan parça düşer; büyük parça gölgesiyle haber verir ve hasar verir (15).
 Her çalışmada: kum dökülür, yeni bir çatlak açılır (tuzak başına en çok 4), yakındaki fener sallanır, mum söner, sütun yıpranır; 0.4 olasılıkla büyük taş düşer (tuzak başına en çok 3: üstte dökülecek taş kalmaz). Alev çatlağı çevresini kalıcı olarak yakar. Sayılar `denge.json: yikim.tuzak`.
-Mezar ve kutu `map/traps_act1.gd` içindedir; uyarı `traps.stirred` ile duyurulur. Kutu ağzını en uzun açık yola çevirir.
-Tam sürüm: TRP_010..017 (17); `traps.gd` kimliğe değil `davranis` alanına bakar.
+Uyarı `traps.stirred` ile duyurulur. Kutu ağzını en uzun açık yola çevirir.
+**Yeni tuzak kod istemez:** `traps.gd` kimliğe değil veriye bakar. `davranis`: `basinca` (gecikme, dinlen), `dongu` (aralik, aktif, uyari; `mermi_hizi` varsa atar), `salinim` (periyot), `ray` (hatta kurulur). `model` + `parca` (ikincisi oynar), `oynama` hareketi (`traps_show.gd`), `gorunus` ve `ses` beş katmanı (`traps_fx.gd`), `yaricap` yoksa karoya vurur, `etki`, `kaygan: [yarıçap, sn]`, `vurunca` (kahraman vurursa boşa patlar).
+| TRP_010 Patlak Mantar | basınca 0,7 sn şişer, 2,2 m zehir; önce vurulursa boşa patlar. Yutup sindiremediği mektupları kusar |
+| TRP_011 Kapan Kök | 0,5 sn, 1,6 sn tutar, atılma koparır. Ayağa değeni aradığı adres sanır; yanında son tuttuğu ulağın çizmesi durur |
+| TRP_012 Sarkıt Rafı | 0,9 sn titrer, iner, dondurur; kırığı 4 sn kaygan. Sökülen gök buzunun asıldığı sehpa |
+| TRP_013 Kaçak Vagon | 7 sn'de bir, 1,2 sn uyarı; hattın iki ucu arasında gidip gelir. Yükü, yukarı hiç çıkmamış mektuplardır. `traps.close(kimlik)` makası çevirir |

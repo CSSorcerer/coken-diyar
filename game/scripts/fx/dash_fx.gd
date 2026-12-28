@@ -5,7 +5,7 @@ const Sprites := preload("res://game/scripts/fx/sprites.gd")
 const PoseBank := preload("res://game/scripts/enemies/pose_bank.gd")
 const GHOSTS := 5
 const LIFE := 0.34
-const CLOTH := Color(0.85, 0.2, 0.14)
+const CLOTH := Color(0.85, 0.2, 0.14) ## Hayalin rengi; CHR `govde.hayal` varsa o.
 
 var s: Node3D
 var _mm: MultiMesh ## Kahramanın kendi silüeti: poz dokusundan, tek çizim.
@@ -13,9 +13,16 @@ var _clips := {}
 var _list: Array[Dictionary] = []
 var _gap := 0.0
 var _was := false
+var _node: MultiMeshInstance3D
+var _tone := CLOTH
+var _feathers := false ## Süzülen: arkasında ağır tüyler bırakır.
 
 func start() -> void:
-	var bank := PoseBank.of("MDL_025")
+	var rig: Node3D = s.main.player.get_node("Model")
+	if rig.body_word("hayal") != "":
+		_tone = Color(rig.body_word("hayal"))
+		_feathers = true
+	var bank := PoseBank.of(rig.model_id)
 	_clips = bank["clips"]
 	var mesh := (bank["lean"] as Mesh).duplicate() as ArrayMesh
 	var mat := ShaderMaterial.new()
@@ -35,6 +42,8 @@ func start() -> void:
 	node.multimesh = _mm
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	node.custom_aabb = AABB(Vector3(-400, -60, -400), Vector3(800, 120, 800))
+	node.visible = false # Boşken sayaca da girmez.
+	_node = node
 	s.add_child(node)
 	s.main.player.dashed.connect(_begin)
 
@@ -49,7 +58,9 @@ func _begin() -> void:
 	s.puff(at, 5, 1.1, 0.45, Color.TRANSPARENT, -way * 1.2)
 	s.gust(at + way * 1.4, 3.4, 1.0, 0.6)
 	for n in 5: # Pelerinden kopan iplik ve hava çizgisi.
-		out.fly(Sprites.TRAIL, Sprites.STREAK, at + Vector3(s.rng.randf_range(-0.3, 0.3), s.rng.randf_range(0.4, 1.4), s.rng.randf_range(-0.3, 0.3)), way * s.rng.randf_range(5.0, 9.0), 0.32, 1.3, 0.8, Color(CLOTH.lightened(0.15), 0.6), 1.0, 0.0, 3.0)
+		out.fly(Sprites.TRAIL, Sprites.STREAK, at + Vector3(s.rng.randf_range(-0.3, 0.3), s.rng.randf_range(0.4, 1.4), s.rng.randf_range(-0.3, 0.3)), way * s.rng.randf_range(5.0, 9.0), 0.32, 1.3, 0.8, Color(_tone.lightened(0.15), 0.6), 1.0, 0.0, 3.0)
+	if _feathers:
+		out.burst(Sprites.FEATHER, Sprites.TUMBLE, at + Vector3(0, 0.9, 0), 6, 2.6, 5.0, 0.32, Color.WHITE, 0.0, 1.6, -way, 2.2)
 	_gap = 0.0
 	s.main.player.get_node("Model").swoosh()
 	s.say("atilma")
@@ -72,15 +83,16 @@ func tick(delta: float) -> void:
 		if _list[n]["t"] >= LIFE:
 			_list.remove_at(n)
 	_mm.visible_instance_count = _list.size()
+	_node.visible = not _list.is_empty()
 	for n in _list.size():
 		var g := _list[n]
 		var t: float = g["t"] / LIFE
 		_mm.set_instance_transform(n, g["yer"])
 		_mm.set_instance_custom_data(n, g["poz"])
-		_mm.set_instance_color(n, Color(CLOTH, (1.0 - t) * 0.8))
+		_mm.set_instance_color(n, Color(_tone, (1.0 - t) * 0.8))
 
 func _stamp() -> void:
-	if _list.size() >= GHOSTS:
+	if _list.size() >= (GHOSTS if s.Settings.quality() > 0 else 3): # Düşükte üç hayal yeter.
 		_list.pop_front()
 	var rig: Node3D = s.main.player.get_node("Model")
 	var clip: String = rig.anim.current_animation if _clips.has(rig.anim.current_animation) else "run"

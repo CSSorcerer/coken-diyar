@@ -3,5 +3,15 @@
  "ad": "Alev Çatlağı",
  "hasar": 12,
  "aralik": 4,
- "aktif": 1.5
+ "aktif": 1.5,
+ "model": "MDL_036",
+ "parca": [
+  "catlak",
+  "alev"
+ ],
+ "davranis": "dongu",
+ "tur": "ates",
+ "oynama": {
+  "tur": "alev"
+ }
 }

@@ -20,6 +20,8 @@ static func resist(s: RefCounted, i: int, type: String) -> float:
 static func dealt(s: RefCounted, i: int, amount: float, type: String) -> float:
 	if s.traits[i].has("zirhli"):
 		amount *= 0.6
+	if s.mind[i].has("okur") and s.packs.has(-9) and (s.mind[i]["yon"] as Vector3).dot(s.packs[-9]["yer"] - s.pos[i]) < 0.0: # Okuyan boss arkasını görmez.
+		amount *= float(s.defs[s.kind[i]].get("arkadan", 1.0))
 	return amount * (1.0 - resist(s, i, type)) * Status.weakness(s.fx[i])
 
 static func afflict(s: RefCounted, i: int, kind: String, power: float, time: float) -> bool:
@@ -29,6 +31,8 @@ static func afflict(s: RefCounted, i: int, kind: String, power: float, time: flo
 	var fresh: bool = not s.fx[i].has(kind)
 	if not Status.apply(s.fx[i], kind, power, time, boss(s, i), guard):
 		return false
+	if s.mind[i].has("hamle") and Status.stopped(s.fx[i]): # Sersemleyen hamlesini yarıda bırakır.
+		s.Moves.cancel(s, i)
 	if fresh:
 		s.did.emit("etki_" + kind, s.pos[i], {"id": s.kind[i]})
 	return true
@@ -63,6 +67,13 @@ static func touch(s: RefCounted, i: int, best: float) -> float:
 ## Darbe kahramana işler: hasar türüyle, etki torbasına, vampir geri beslenir.
 static func strike_hero(player: Node3D, s: RefCounted, amount: float, invuln: float) -> void:
 	var h: RefCounted = player.health
+	if not player.is_dashing(): # Bulut ve çağrı: darbe değildir, dokunulmazlık tutmaz; atılan kurtulur.
+		for how: Dictionary in s.breath:
+			for kind: String in how:
+				player.afflict(kind, float(how[kind][0]) * (s.damage_power if Status.rules()[kind].has("tur") else 1.0), float(how[kind][1]))
+		if s.tug != Vector3.ZERO:
+			player.push = s.tug
+	s.breath.clear()
 	if amount <= 0.0 or player.is_dashing() or h.invulnerable > 0.0:
 		return
 	if player.guard.is_valid() and player.guard.call(amount, s.blow):
@@ -71,7 +82,7 @@ static func strike_hero(player: Node3D, s: RefCounted, amount: float, invuln: fl
 	h.damage(amount, invuln, false, s.blow.get("tur", "fiziksel"))
 	for kind: String in s.blow.get("etki", {}):
 		var e: Array = s.blow["etki"][kind]
-		player.afflict(kind, float(e[0]) * (s.power if Status.rules()[kind].has("tur") else 1.0), float(e[1]))
+		player.afflict(kind, float(e[0]) * (s.damage_power if Status.rules()[kind].has("tur") else 1.0), float(e[1]))
 	var who: Dictionary = s.blow.get("kim", {})
 	if who.has("vampir"):
 		who["sifa"] = float(who.get("sifa", 0.0)) + amount * float(who["vampir"])

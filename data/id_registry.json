@@ -245,7 +245,7 @@
  },
  "BOS_002": {
   "ad": "Parşömen Ana",
-  "status": "planned"
+  "status": "active"
  },
  "BOS_003": {
   "ad": "Aşağıdaki Ustabaşı",
@@ -269,7 +269,7 @@
  },
  "CHR_002": {
   "ad": "Tavuk Büyücüsü",
-  "status": "planned"
+  "status": "active"
  },
  "CHR_003": {
   "ad": "Buzdolabı Şövalyesi",
@@ -873,7 +873,7 @@
  },
  "MAP_002": {
   "ad": "Mantar Ormanı",
-  "status": "planned"
+  "status": "active"
  },
  "MAP_003": {
   "ad": "Buz Madeni",
@@ -2172,31 +2172,31 @@
  },
  "ENM_010": {
   "ad": "Şapkacık",
-  "status": "planned"
+  "status": "active"
  },
  "ENM_011": {
   "ad": "Çan Mantarı",
-  "status": "planned"
+  "status": "active"
  },
  "ENM_012": {
   "ad": "Kökayak",
-  "status": "planned"
+  "status": "active"
  },
  "ENM_013": {
   "ad": "Yitik Güvercin",
-  "status": "planned"
+  "status": "active"
  },
  "ENM_014": {
   "ad": "Kütük Yuvarlayan",
-  "status": "planned"
+  "status": "active"
  },
  "ENM_015": {
   "ad": "Ödünç Ses",
-  "status": "planned"
+  "status": "active"
  },
  "ENM_016": {
   "ad": "Spor Yavrusu",
-  "status": "planned"
+  "status": "active"
  },
  "ENM_020": {
   "ad": "Vardiyacı",
@@ -2260,19 +2260,19 @@
  },
  "TRP_010": {
   "ad": "Patlak Mantar",
-  "status": "planned"
+  "status": "active"
  },
  "TRP_011": {
   "ad": "Kapan Kök",
-  "status": "planned"
+  "status": "active"
  },
  "TRP_012": {
   "ad": "Sarkıt Rafı",
-  "status": "planned"
+  "status": "active"
  },
  "TRP_013": {
   "ad": "Kaçak Vagon",
-  "status": "planned"
+  "status": "active"
  },
  "TRP_014": {
   "ad": "Dönen Dalga",
@@ -2292,7 +2292,7 @@
  },
  "MAP_011": {
   "ad": "Yosunkapı Konağı",
-  "status": "planned"
+  "status": "active"
  },
  "MAP_012": {
   "ad": "Spor Patikası",
@@ -2300,11 +2300,11 @@
  },
  "MAP_013": {
   "ad": "Kovuk",
-  "status": "planned"
+  "status": "active"
  },
  "MAP_014": {
   "ad": "Okuma Halkası",
-  "status": "planned"
+  "status": "active"
  },
  "MAP_015": {
   "ad": "Kuyubaşı Konağı",
@@ -2340,23 +2340,23 @@
  },
  "QST_010": {
   "ad": "Yol Hatırlar",
-  "status": "planned"
+  "status": "active"
  },
  "QST_011": {
   "ad": "Okuduğuna Dikkat",
-  "status": "planned"
+  "status": "active"
  },
  "QST_012": {
   "ad": "Yosun Altındaki Çanlar",
-  "status": "planned"
+  "status": "active"
  },
  "QST_013": {
   "ad": "On Üçüncü Tabak",
-  "status": "planned"
+  "status": "active"
  },
  "QST_014": {
   "ad": "Parşömen Ana",
-  "status": "planned"
+  "status": "active"
  },
  "QST_015": {
   "ad": "Yirmi Üç Lamba",
@@ -2400,7 +2400,7 @@
  },
  "QST_025": {
   "ad": "Damgalı Kız",
-  "status": "planned"
+  "status": "active"
  },
  "QST_026": {
   "ad": "Ölü Mektuplar",
@@ -2408,11 +2408,11 @@
  },
  "NPC_005": {
   "ad": "Konakçı İdris",
-  "status": "planned"
+  "status": "active"
  },
  "NPC_006": {
   "ad": "Otacı Sabiha",
-  "status": "planned"
+  "status": "active"
  },
  "NPC_007": {
   "ad": "Lambacı Zehra",
@@ -2432,7 +2432,7 @@
  },
  "NPC_011": {
   "ad": "Elif",
-  "status": "planned"
+  "status": "active"
  },
  "NPC_012": {
   "ad": "Gece Memuru",
@@ -2440,11 +2440,11 @@
  },
  "WPN_010": {
   "ad": "Şafak Asası",
-  "status": "planned"
+  "status": "active"
  },
  "WPN_011": {
   "ad": "Rüzgâr Horozu",
-  "status": "planned"
+  "status": "active"
  },
  "WPN_012": {
   "ad": "Buz Maşası",
@@ -2476,99 +2476,99 @@
  },
  "SKL_100": {
   "ad": "İlk Işık",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_101": {
   "ad": "Güneş Tohumu",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_102": {
   "ad": "Ilık Eller",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_103": {
   "ad": "Ötüş",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_104": {
   "ad": "Tan Halkası",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_105": {
   "ad": "Erkenci",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_106": {
   "ad": "Huzme",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_107": {
   "ad": "Kısa Bir Güneş",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_110": {
   "ad": "Civcivler",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_111": {
   "ad": "Bütün Yumurta",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_112": {
   "ad": "Kuluçka Sıcağı",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_113": {
   "ad": "Gömülü Yumurta",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_114": {
   "ad": "Ana Kanadı",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_115": {
   "ad": "Kalabalık Yuva",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_116": {
   "ad": "Kızıl İbik",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_117": {
   "ad": "Her Şey Çıkar",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_120": {
   "ad": "Tüy Yelpazesi",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_121": {
   "ad": "Pırpır",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_122": {
   "ad": "İçi Boş Kemik",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_123": {
   "ad": "Tüy Dökümü",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_124": {
   "ad": "Gagalama Sırası",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_125": {
   "ad": "Astar Kürk",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_126": {
   "ad": "Kabarma",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_127": {
   "ad": "Büyük Göç",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_140": {
   "ad": "Ayaz Savuruş",
@@ -2860,7 +2860,7 @@
  },
  "MDL_072": {
   "ad": "Orman tuzakları ve geçişleri",
-  "status": "planned"
+  "status": "active"
  },
  "MDL_073": {
   "ad": "Boyanmış Şapkacık",
@@ -2900,7 +2900,7 @@
  },
  "MDL_082": {
   "ad": "Maden tuzakları ve geçişleri",
-  "status": "planned"
+  "status": "active"
  },
  "MDL_083": {
   "ad": "Boyanmış Vardiyacı",
@@ -2984,15 +2984,15 @@
  },
  "MDL_103": {
   "ad": "Yol kişileri",
-  "status": "planned"
+  "status": "active"
  },
  "MDL_104": {
   "ad": "Boyanmış konak takımı",
-  "status": "planned"
+  "status": "active"
  },
  "MDL_110": {
   "ad": "Boyanmış Tavuk Büyücüsü",
-  "status": "planned"
+  "status": "active"
  },
  "MDL_111": {
   "ad": "Boyanmış Buzdolabı Şövalyesi",
@@ -3008,7 +3008,7 @@
  },
  "MDL_114": {
   "ad": "Çağrılar: civciv ve kızıl horoz",
-  "status": "planned"
+  "status": "active"
  },
  "MDL_115": {
   "ad": "Çağrılar: fenerci ruh ve eller",
@@ -3021,5 +3021,213 @@
  "MDL_117": {
   "ad": "Buzdolabı eşyaları ve kahraman mermileri",
   "status": "planned"
+ },
+ "SFX_121": {
+  "ad": "kese şişer: solungaç",
+  "status": "active"
+ },
+ "SFX_122": {
+  "ad": "puf: kese kusar",
+  "status": "active"
+ },
+ "SFX_123": {
+  "ad": "spor patlar: boğuk gümleme",
+  "status": "active"
+ },
+ "SFX_124": {
+  "ad": "şapka fırlatır: derin bom",
+  "status": "active"
+ },
+ "SFX_125": {
+  "ad": "mektup fısıldar",
+  "status": "active"
+ },
+ "SFX_126": {
+  "ad": "kök fırlar ve kapanır",
+  "status": "active"
+ },
+ "SFX_127": {
+  "ad": "buz çatlar",
+  "status": "active"
+ },
+ "SFX_128": {
+  "ad": "buz kırılır, su açılır",
+  "status": "active"
+ },
+ "SFX_129": {
+  "ad": "buzda kayma gıcırtısı",
+  "status": "active"
+ },
+ "SFX_130": {
+  "ad": "ray titrer: uzaktan gelen uğultu",
+  "status": "active"
+ },
+ "SFX_131": {
+  "ad": "vagon geçer",
+  "status": "active"
+ },
+ "SFX_132": {
+  "ad": "tipi: üç perde uğultu",
+  "status": "active"
+ },
+ "SFX_133": {
+  "ad": "durgun an: uzayan tek nota",
+  "status": "active"
+ },
+ "SFX_134": {
+  "ad": "diş takırdar",
+  "status": "active"
+ },
+ "SFX_135": {
+  "ad": "derin nefes: ısınır",
+  "status": "active"
+ },
+ "SFX_136": {
+  "ad": "mantar puf: spor çıkar",
+  "status": "active"
+ },
+ "SFX_137": {
+  "ad": "küçük mantar: ince, meraklı ses",
+  "status": "active"
+ },
+ "SFX_138": {
+  "ad": "yutulan çanın son, gerçek sesi",
+  "status": "active"
+ },
+ "SFX_139": {
+  "ad": "kök yerden fışkırır",
+  "status": "active"
+ },
+ "SFX_140": {
+  "ad": "yitik güvercin: boğuk kur",
+  "status": "active"
+ },
+ "SFX_141": {
+  "ad": "kütük yuvarlanır: tahta ve çember",
+  "status": "active"
+ },
+ "SFX_142": {
+  "ad": "Ödünç Ses çağırır: tanıdık, ama ağzı yok",
+  "status": "active"
+ },
+ "SFX_143": {
+  "ad": "spor bulutu patlar",
+  "status": "active"
+ },
+ "SFX_144": {
+  "ad": "Parşömen Ana okur: binlerce sayfanın sesi",
+  "status": "active"
+ },
+ "SFX_145": {
+  "ad": "sayfalar savrulur",
+  "status": "active"
+ },
+ "SFX_146": {
+  "ad": "bütün sayfalar aynı anda yere iner",
+  "status": "active"
+ },
+ "SFX_147": {
+  "ad": "Parşömen Ana inler: evre değişir",
+  "status": "active"
+ },
+ "ITM_141": {
+  "ad": "Şafak Değneği",
+  "status": "active"
+ },
+ "ITM_142": {
+  "ad": "Rüzgâr Horozu",
+  "status": "active"
+ },
+ "ITM_143": {
+  "ad": "Tünek Asası",
+  "status": "active"
+ },
+ "ITM_144": {
+  "ad": "Sabah Duası Değneği",
+  "status": "active"
+ },
+ "ITM_145": {
+  "ad": "Fırtına Yelkovanı",
+  "status": "active"
+ },
+ "ITM_146": {
+  "ad": "Kargalık Sırığı",
+  "status": "active"
+ },
+ "ITM_147": {
+  "ad": "Tepe Noktası",
+  "status": "active"
+ },
+ "ITM_148": {
+  "ad": "Dört Yel",
+  "status": "active"
+ },
+ "ITM_149": {
+  "ad": "Son Ders",
+  "status": "active"
+ },
+ "ITM_150": {
+  "ad": "İlk Yumurtanın Çivisi",
+  "status": "active"
+ },
+ "SFX_156": {
+  "ad": "Tavuk gıdaklar (atış, hazırlık)",
+  "status": "active"
+ },
+ "SFX_157": {
+  "ad": "Ötüş: güneşi çağırır",
+  "status": "active"
+ },
+ "SFX_158": {
+  "ad": "civciv",
+  "status": "active"
+ },
+ "SFX_159": {
+  "ad": "yumurta çatlar, civciv çıkar",
+  "status": "active"
+ },
+ "SFX_160": {
+  "ad": "yumurta patlar",
+  "status": "active"
+ },
+ "SFX_161": {
+  "ad": "kanat çırpar",
+  "status": "active"
+ },
+ "SFX_162": {
+  "ad": "şafak halkası: ışık kabarır",
+  "status": "active"
+ },
+ "SFX_163": {
+  "ad": "küçük güneş doğar",
+  "status": "active"
+ },
+ "SFX_164": {
+  "ad": "Old Redcomb iner ve öter",
+  "status": "active"
+ },
+ "SFX_165": {
+  "ad": "gaga vurur",
+  "status": "active"
+ },
+ "SFX_166": {
+  "ad": "telekler savrulur",
+  "status": "active"
+ },
+ "SFX_167": {
+  "ad": "Tavuk yaralanır",
+  "status": "active"
+ },
+ "SFX_168": {
+  "ad": "Tavuk'un son sözü",
+  "status": "active"
+ },
+ "SFX_169": {
+  "ad": "büyük göç geçer",
+  "status": "active"
+ },
+ "SFX_170": {
+  "ad": "toprağı eşeler, sonra utanır",
+  "status": "active"
  }
 }

@@ -1,0 +1,12 @@
+{
+ "id": "NPC_011",
+ "ad": "Elif",
+ "gorev": "gezgin",
+ "harita": "MAP_011",
+ "konum": [0, 4],
+ "renk": "f0d080",
+ "model": "MDL_103",
+ "parca": "elif",
+ "boy": 0.68,
+ "duraklar": {"MAP_011": [2, 6], "MAP_015": [-2, 6], "MAP_019": [0, 7]}
+}

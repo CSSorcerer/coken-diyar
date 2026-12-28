@@ -3,7 +3,7 @@ Kullanım: python3 tools/arayuz/simgeler.py [ad ...]  -> build/arayuz/<ad>.png (
 import hashlib, inspect, json, math, pathlib, random, sys
 import parca3b as p
 from parca3b import *
-import simge_ek
+import simge_ek, simge_tavuk
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "build/arayuz"
@@ -158,7 +158,7 @@ SKILLS = {
     "SKL_024": (YOL, lambda: one_boot("deri", "pirinc") + wing((-.3, -.32, .3), 1.35, "beyaz", -1) + streaks([((-1.3, .3, -.5), (-.5, .3, -.5)), ((-1.1, .3, -.2), (-.5, .3, -.2))], "a8e8f0")),
     "SKL_025": (YOL, lambda: [shape([(-.32, 1.1), (.05, 1.25), (.4, 1.05), (.45, .5), (.28, .05), (.32, -.6), (.2, -1.0), (-.1, -1.08), (-.34, -.85), (-.3, -.1), (-.45, .5)], M("deri"), .3, .1, rot=(0, .25, 0)), shape([(-.3, -.42), (-.31, -.8), (-.08, -1.0), (.18, -.92), (.28, -.6), (.26, -.38)], M("deri_koyu"), .2, .05, pos=(0, -.14, 0), rot=(0, .25, 0))] + [put(orb(.075, M("celik"), 2, 0), (x, -.19, z), scale=(1, .8, 1)) for x, z in [(math.cos(.25) * a + math.sin(.25) * b, -math.sin(.25) * a + math.cos(.25) * b) for a, b in ((-.25, .8), (.05, .95), (.25, .75), (-.28, .5), (.02, .6), (.28, .42), (-.12, .28), (.14, .2), (-.12, -.55), (.1, -.55), (0, -.8))]]),
 }
-SKILLS.update(simge_ek.skills(sys.modules[__name__]))
+SKILLS.update(simge_ek.skills(sys.modules[__name__])); SKILLS.update(simge_tavuk.skills(sys.modules[__name__])); ITEMS.update(simge_tavuk.items(sys.modules[__name__]))
 STAT_ART = {"hasar": lambda: [put(q, (0, 0, -.1), (0, .7, 0), .8) for q in blade()], "can": lambda: SIGNS["canlilik"][2](), "mana": lambda: SIGNS["enerji"][2](), "hiz": lambda: one_boot() + wing((-.3, -.32, .3), 1.2, "beyaz", -1), "savunma": lambda: shield("agac"), "sans": lambda: finger_ring("altin", lambda: eye()), "alan": lambda: lantern((0, 0, -.4), 1.4) + rays(10, .7, 1.4), "bekleme": lambda: pocket_watch((0, 0, 0), 2.6), "yansitma": lambda: shield("demir", "celik")}
 def auto_skill(data, seed):
     """Tarifi yazılmamış yetenek: ağacın arka ışığı + stat ya da davranışa göre nesne."""
@@ -186,7 +186,7 @@ def feather(): return [shape([(-.05, -.7), (-.34, -.2), (-.3, .4), (.1, 1.05), (
 def candle(): return [put(lathe([(.3, -.9), (.32, -.2), (.28, -.15), (.24, .2), (.18, .22), (.02, .16)], M("beyaz"), 16, .02)), put(lathe([(.6, -.98), (.62, -.86), (.36, -.84), (.02, -.84)], M("pirinc"), 20, 0)), put(ring(.16, .05, M("pirinc")), (.72, 0, -.8)), shape([(0, .6), (.17, .15), (.13, -.08), (0, -.16), (-.13, -.08), (-.15, .15)], glow("ffb03a", 2), .2, .09, pos=(0, 0, .42)), shape([(0, .3), (.08, .05), (0, -.1), (-.08, .05)], glow("ffffff", 3), .24, .04, pos=(0, 0, .38))]
 def heart(): return [shape([(0, -.85), (-.72, -.05), (-.78, .45), (-.42, .74), (0, .42), (.42, .74), (.78, .45), (.72, -.05)], M("kizil"), .7, .3, wrinkle=.02)] + [tube([(Vector((-.12, -.37, .3 - k * .22)), .028), (Vector((.12, -.37, .36 - k * .22)), .028)], M("ip"), 5) for k in range(4)] + [cord([(0, -.36, .45), (.03, -.37, 0), (0, -.34, -.5)], M("murekkep"), .02)]
 def anvil(): return [shape([(-1.0, .45), (-.45, .2), (-.3, -.1), (-.5, -.5), (.5, -.5), (.32, -.1), (.55, .15), (.75, .5), (.0, .56)], M("demir"), .5, .07, smooth=False), put(q := block((.62, .36, .36), M("celik"), .01, 1, .05), (.1, -.05, .95), (0, -.35, 0)), tube([(Vector((.15, -.05, .95)), .06), (Vector((.95, -.05, 1.25)), .06)], M("agac"), 8)]
-def swing(): return [put(q, (0, -.1, 0), (0, .75, 0), .62) for q in staff(hook_lantern())] + [put(ring(R, r, glow(c, 1.4), arc=.3, start=.35), (-.3, .25, -.3)) for R, r, c in ((1.5, .05, "ffd36b"), (1.7, .03, "ffb04a"), (1.32, .025, "fff0c0"))]
+def swing(head=None): return [put(q, (0, -.1, 0), (0, .75, 0), .62) for q in staff(head or hook_lantern())] + [put(ring(R, r, glow(c, 1.4), arc=.3, start=.35), (-.3, .25, -.3)) for R, r, c in ((1.5, .05, "ffd36b"), (1.7, .03, "ffb04a"), (1.32, .025, "fff0c0"))]
 def dash(): return [put(q, (.25, 0, 0), (0, .22, 0), .85) for q in one_boot()] + streaks([((-1.35, .2, .55), (-.2, .2, .45)), ((-1.45, .2, .1), (-.2, .2, .05)), ((-1.3, .2, -.35), (-.25, .2, -.35))], "b8d8ff")
 def nails(): return [tube([(Vector((s * .62, -.05 * s, .62)), .1), (Vector((-s * .55, -.05 * s, -.55)), .07), (Vector((-s * .72, -.05 * s, -.72)), .01)], M("demir"), 8) for s in (-1, 1)] + [put(orb(.17, M("celik"), 2, 0), (s * .66, -.05 * s, .66), (0, s * .78, 0), (1, 1, .5)) for s in (-1, 1)]
 def scale_(): return [tube([(Vector((0, 0, -.95)), .07), (Vector((0, 0, .85)), .06)], M("pirinc"), 8), put(lathe([(.45, -1.02), (.4, -.92), (.02, -.88)], M("pirinc"), 18, 0)), tube([(Vector((-.8, 0, .5)), .045), (Vector((0, 0, .72)), .06), (Vector((.8, 0, .62)), .045)], M("pirinc"), 8)] + [q for x, z in ((-.8, .5), (.8, .62)) for q in [put(lathe([(.02, -.12), (.3, -.02), (.36, .06), (.32, .06)], M("pirinc"), 18, 0), (x, 0, z - .85))] + [cord([(x, 0, z), (x + d, 0, z - .8)], M("ip"), .018) for d in (-.3, .3)]] + [put(q, (-.8, 0, .05), scale=.6) for q in coins(4, .2)]
@@ -200,6 +200,7 @@ SIGNS = {
 for slot, make_ in {"silah": lambda: staff(hook_lantern()), "yan_el": lambda: shield("agac"), "baslik": lambda: cap(), "zirh": lambda: coat(), "eldiven": lambda: gloves(), "kemer": lambda: belt(), "ayakkabi": lambda: boots(), "yuzuk": lambda: finger_ring("altin", lambda: [put(q, (0, -.05, .36), scale=.55) for q in gem()]), "muska": lambda: amulet([put(q, (0, 0, -.28), scale=.85) for q in gem()]), "tas": lambda: gem(), "run": lambda: rune()}.items():
     SIGNS["yuva_" + slot] = ({"silah": 40}.get(slot, 80), {"silah": 120, "zirh": 112, "kemer": 48}.get(slot, 80), make_)
 
+SIGNS["saldiri_CHR_002"] = (112, 112, lambda: swing(simge_tavuk.crook("ffb347", "pirinc"))) # Sınıfın kendi vuruş düğmesi (sınıf atlasına girer).
 # ---------- Küre tutucuları: çelik el canı, kökler manayı taşır. Küre yarıçapı 1, merkezi (0,0,0).
 def on_ball(phi, theta, R): return Vector((math.sin(theta) * math.sin(phi), -math.sin(theta) * math.cos(phi), math.cos(theta))) * R
 def iron_hand():
@@ -246,4 +247,7 @@ def main(names):
         reset(sum(map(ord, name))); shoot(make_(), OUT / (name + ".png"), w, h, hold=[orb(1.0, M("cam_k"), 5, 0)] if name.startswith("kure_") else (), **cam); marks[name] = mark
         book.write_text(json.dumps(marks)); print("SIMGE", name, "(kendiliğinden)" if auto else "", flush=True)
 
-if __name__ == "__main__": main(sys.argv[1:])
+if __name__ == "__main__":
+    if "--kahraman" in sys.argv: # Yalnız bir sınıfın simgeleri (atlas.py --kahraman).
+        who = sys.argv[sys.argv.index("--kahraman") + 1]; main([n for n, j in jobs().items() if (j[5] or {}).get("sinif") == who or n.endswith("_" + who)])
+    else: main(sys.argv[1:])

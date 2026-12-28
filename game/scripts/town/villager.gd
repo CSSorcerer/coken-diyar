@@ -15,6 +15,8 @@ var _anim: AnimationPlayer
 var _lid: Node3D
 var _rest := 0.0
 var _met := false
+var tall := 2.05 ## Boyu (m): sözü başının üstünde çıkar.
+var _clips := "" ## Ortak iskeletli kişilerde klip öneki: idris_idle.
 var _left := 0.0 ## Bu işin kalan süresi (sn).
 
 func setup(person: Dictionary) -> void:
@@ -30,16 +32,32 @@ func setup(person: Dictionary) -> void:
 	else:
 		model = Models.instance(data["model"])
 		_rest = atan2(-position.x, -position.z) * 0.6
+		if data.has("parca"):
+			_keep_only(model, data["parca"])
 	add_child(model)
 	rotation.y = _rest
 	var players := model.find_children("*", "AnimationPlayer", true, false)
 	if not players.is_empty():
 		_anim = players[0]
 		for clip: String in ["idle", "work"]:
-			if _anim.has_animation(clip):
-				_anim.get_animation(clip).loop_mode = Animation.LOOP_LINEAR
-	label = Props.name_label(tr(data["id"] + "_NAME"), 1.4 if chest else 2.5)
+			if _anim.has_animation(_clips + clip):
+				_anim.get_animation(_clips + clip).loop_mode = Animation.LOOP_LINEAR
+	label = Props.name_label(tr(data["id"] + "_NAME"), 1.4 if chest else tall + 0.45)
 	add_child(label)
+
+## Ortak modelde (MDL_103) herkes tek iskelettedir: yalnız bu kişinin gövdesi kalır.
+func _keep_only(model: Node3D, part: String) -> void:
+	for mesh: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		if mesh.name != part:
+			mesh.get_parent().remove_child(mesh)
+			mesh.queue_free()
+	_clips = part + "_"
+	model.scale = Vector3.ONE * float(data.get("boy", 1.0))
+	tall *= float(data.get("boy", 1.0))
+
+## Söz söylerken elini oynatır.
+func talk() -> void:
+	_play("talk" if _anim and _anim.has_animation(_clips + "talk") else "greet", 0.0)
 
 func _process(delta: float) -> void:
 	if _lid:
@@ -59,12 +77,13 @@ func watch(at: Vector3, delta: float) -> void:
 		_met = false
 	elif way.length() <= GREET and not _met:
 		_met = true
-		_play("greet", 0.0)
+		talk()
 	if _left <= 0.0:
-		_play("idle" if _met or (_anim and _anim.current_animation == "work") else "work", randf_range(5.0, 11.0))
+		_play("idle" if _met or (_anim and _anim.current_animation == _clips + "work") else "work", randf_range(5.0, 11.0))
 
 ## `time` sıfırsa klip bir kez oynar.
 func _play(clip: String, time: float) -> void:
+	clip = _clips + clip
 	if _anim == null or not _anim.has_animation(clip):
 		_left = 1.0
 		return

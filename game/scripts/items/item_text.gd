@@ -10,7 +10,7 @@ const BAD := Color(1.0, 0.42, 0.36)
 const GOOD_INK := Color("1c6130")
 const BAD_INK := Color("8e1f1c")
 const LORE := Color(0.72, 0.62, 0.46)
-const FLAT := ["savunma", "silah_hasari", "ates_hasar", "buz_hasar", "isik_hasar", "zehir_hasar", "oldurme_can", "can_dolum", "koli_adet", "mermi_adet", "delme", "alindi"] ## Yüzde değil, düz sayı.
+const FLAT := ["savunma", "silah_hasari", "ates_hasar", "buz_hasar", "isik_hasar", "zehir_hasar", "oldurme_can", "can_dolum", "koli_adet", "mermi_adet", "delme", "alindi", "cagri_adet"] ## Yüzde değil, düz sayı.
 const LOWER_IS_BETTER := ["bekleme", "yetenek_bekleme"]
 
 static func _t(key: String) -> String:
@@ -102,6 +102,9 @@ static func needs(item: Dictionary, inventory: RefCounted) -> Array[Dictionary]:
 		out.append({"yazi": "%s %d" % [_t("UI_NEEDS_LEVEL"), need["seviye"]], "tamam": hero == null or hero.level >= need["seviye"]})
 	if need["guc"] > 0:
 		out.append({"yazi": "%s %d" % [_t("UI_NEEDS_STRENGTH"), need["guc"]], "tamam": hero == null or int(hero.spent["guc"]) >= need["guc"]})
+	var owner: String = inventory.ClassGear.owner_of(inventory.items[item["item"]])
+	if owner != "" and inventory.class_id != "" and owner != inventory.class_id:
+		out.append({"yazi": "%s: %s" % [_t("UI_NEEDS_CLASS"), _t(owner + "_NAME")], "tamam": false})
 	return out
 
 static func gem_lines(data: Dictionary) -> PackedStringArray:

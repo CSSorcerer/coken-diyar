@@ -55,6 +55,8 @@ func strike(i: int, shot: Dictionary) -> void:
 		if through > strongest:
 			strongest = through
 			main_element = element
+	for kind: String in shot.get("etki", {}): # Sınıf silahının kendi etkisi: [darbenin payı / sn, süre].
+		Harm.afflict(swarm, i, kind, float(shot["damage"]) * float(shot["etki"][kind][0]), float(shot["etki"][kind][1]))
 	for element: String in found: # Etkiler bu darbeyi değil, sonrakileri güçlendirir.
 		brand(i, element, found[element])
 	_drink(minf(amount, maxf(swarm.hp[i], 0.0)))

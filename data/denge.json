@@ -21,6 +21,7 @@
  "seviye_carpan": 3,
  "dusman_can_dakika": 0.09,
  "dusman_hasar_dakika": 0.04,
+ "hasar_us": 0.66,
  "en_cok_dusman": 150,
  "dokunulmazlik_sn": 0.5,
  "olum_altin_kaybi": 0.2,
@@ -346,6 +347,14 @@
   "kayma_sn": 0.9,
   "siper_can": 0.4,
   "siper_sn": 3.0
+ },
+ "bulut": {
+  "en_cok": 14,
+  "fitil_sn": 0.35,
+  "patlama_kat": 1.3,
+  "can_oran": 0.35,
+  "boss_oran": 0.015,
+  "kahraman_hasar": 14
  },
  "ozellik": {
   "maiyet_can": 1.3,

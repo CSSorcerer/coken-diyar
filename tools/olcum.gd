@@ -5,9 +5,11 @@ const BUDGET := {"cizim": 150, "ucgen": 150000, "doku_mb": 256.0, "yikim_ms": 2.
 const Wreck := preload("res://tools/vitrin_yikim.gd")
 
 var main: Node
+var safe := true ## Köy ya da konak.
 var n := 0
 var total_ms := 0.0
 var ticks := 0
+var real := 0 ## Bilgi: sayaçta görünmeyen kopyalarla birlikte (bütçe sayaca göredir).
 var stops: Array[Vector3] = []
 var worst := {"cizim": 0, "ucgen": 0, "doku_mb": 0.0, "yikim_ms": 0.0}
 
@@ -31,9 +33,22 @@ func _stand(at: Vector3, town: bool) -> void:
 	if town:
 		return
 	main.swarm_view.clear()
+	var swarm: RefCounted = main.swarm_view.swarm
+	if main.map_id == "MAP_014": # Boss arenası: Ana okurken yavrular ve bulutlar.
+		swarm.spawn("BOS_002", main.room.nearest_safe(at + Vector3(0, 0, -5)), 0.0, 0)
+		swarm.wake(0)
+		swarm.Moves.begin(swarm, 0, swarm.defs["BOS_002"]["hamleler"].filter(func(m: Dictionary) -> bool: return m["tur"] == "oku")[0], at)
+		for k in 14:
+			swarm.spawn("ENM_016", main.room.nearest_safe(at + Vector3.RIGHT.rotated(Vector3.UP, k) * 3.0), 0.0)
+		for k in 3:
+			swarm.Clouds.add(swarm, at + Vector3(k * 3 - 3, 0, -2), 2.6, 9.0)
+		return
+	var late: bool = int(map_of(main.map_id).get("perde", 1)) == 2
 	for i in 50:
 		var spot: Vector3 = at + Vector3.RIGHT.rotated(Vector3.UP, i * 0.7) * (3.0 + i * 0.12)
-		main.swarm_view.swarm.spawn("ENM_00%d" % (1 + i % 6), main.room.nearest_safe(spot), 0.0)
+		main.swarm_view.swarm.spawn("ENM_01%d" % (i % 6) if late else "ENM_00%d" % (1 + i % 6), main.room.nearest_safe(spot), 0.0)
+
+func map_of(id: String) -> Dictionary: return root.get_node("Db").get_data(id)
 
 ## Yıkımın en kalabalık anı: parça sınırı dolu, üç taş inmiş, biri iniyor, sütun devriliyor.
 func _wreck(at: Vector3) -> void:
@@ -66,12 +81,40 @@ func _events(at: Vector3) -> void:
 	for k in 5: # Atılma hayali.
 		stage.parts["dash_fx"]._stamp()
 
+## Gerçek üçgen: motorun sayacı, sade hâli (LOD) olan çoklu ağı kaç kopya olursa olsun bir kez sayar. Burada görünen kopya x seçilen sade hâl toplanır.
+func _real() -> int:
+	var camera := root.get_camera_3d()
+	var front := -camera.global_basis.z
+	var wide := tan(deg_to_rad(camera.fov) * 0.5) * 1280.0 / 720.0
+	var total := 0
+	for node: Node in root.find_children("*", "GeometryInstance3D", true, false):
+		var many := node is MultiMeshInstance3D
+		if not (many or node is MeshInstance3D) or not node.is_visible_in_tree():
+			continue
+		var mesh: Mesh = (node.multimesh.mesh if node.multimesh else null) if many else node.mesh
+		if mesh == null:
+			continue
+		var copies: int = 1 if not many else (node.multimesh.visible_instance_count if node.multimesh.visible_instance_count >= 0 else node.multimesh.instance_count)
+		var box: AABB = node.global_transform * (node.custom_aabb if node.custom_aabb.has_volume() else node.get_aabb())
+		if not many and not camera.is_position_in_frustum(box.get_center()):
+			continue
+		var near := (box.get_support(-front) - camera.global_position).dot(front)
+		for s in mesh.get_surface_count():
+			var info := RenderingServer.mesh_get_surface(mesh.get_rid(), s)
+			var count: int = info["index_count"] if int(info.get("index_count", 0)) > 0 else info["vertex_count"]
+			for lod: Dictionary in info.get("lods", []):
+				if near > 0.0 and float(lod["edge_length"]) * node.lod_bias / (near * wide) <= 1.0 / 1280.0:
+					count = lod["index_data"].size() / (4 if int(info["vertex_count"]) > 65536 else 2)
+			total += count / 3 * copies
+	return total
+
 func _process(_delta: float) -> bool:
 	var args := OS.get_cmdline_user_args()
 	if main == null:
 		seed(5)
 		(load("res://game/scripts/core/settings.gd") as GDScript).values["kalite"] = float(args[1])
 		(load("res://game/scripts/ui/menu.gd") as GDScript).skip = true
+		(load("res://tools/kahraman.gd") as GDScript).pick()
 		main = (load("res://game/scenes/main.tscn") as PackedScene).instantiate()
 		root.add_child(main)
 		return false
@@ -80,14 +123,21 @@ func _process(_delta: float) -> bool:
 	RenderingServer.render_loop_enabled = n % 30 > 26
 	if n == 3:
 		main.player.health.setup(100000.0)
+		if args[0] != "kasaba" and not root.get_node("Db").has_id(args[0]): # Taslaktaki harita da ölçülür.
+			(load("res://tools/vitrin_mekanik.gd") as GDScript).draft(args[0], root.get_node("Db"))
 		if args[0] != "kasaba":
+			(load("res://tools/vitrin_perde2.gd") as GDScript).lend(args[0])
+		safe = args[0] == "kasaba" or root.get_node("Db").get_data(args[0]).has("guvenli")
+		if safe and args[0] != "kasaba": # Konak
+			main.town.enter(Vector3.INF, args[0])
+		elif not safe:
 			main.load_map(args[0])
 			main.town.return_at = Vector3.INF
 			main.town._set_zone(false)
-		stops = _stops(args[0] == "kasaba")
+		stops = _stops(safe)
 	if n > 2 and n % 30 == 3 and n / 30 < stops.size():
-		_stand(stops[n / 30], args[0] == "kasaba")
-	if args[0] != "kasaba" and n > 5:
+		_stand(stops[n / 30], safe)
+	if not safe and n > 5:
 		if n % 30 == 10:
 			_wreck(main.player.position)
 			_events(main.player.position)
@@ -98,6 +148,7 @@ func _process(_delta: float) -> bool:
 			ticks += 1
 			worst["yikim_ms"] = total_ms / ticks
 	if n % 30 == 29:
+		real = maxi(real, _real())
 		worst["cizim"] = maxi(worst["cizim"], RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME))
 		worst["ucgen"] = maxi(worst["ucgen"], RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
 		worst["doku_mb"] = maxf(worst["doku_mb"], RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TEXTURE_MEM_USED) / 1048576.0)
@@ -109,6 +160,6 @@ func _process(_delta: float) -> bool:
 	for key: String in BUDGET:
 		if worst[key] > BUDGET[key] and args[1] == "0":
 			over += " %s AŞTI" % key
-	print("OLCUM %s kalite %s: çizim %d · üçgen %d · doku %.0f MB · yıkım %.2f ms%s" % [args[0], args[1], worst["cizim"], worst["ucgen"], worst["doku_mb"], worst["yikim_ms"], over])
+	print("OLCUM %s kalite %s: çizim %d · üçgen %d · gerçek %dk · doku %.0f MB · yıkım %.2f ms%s" % [args[0], args[1], worst["cizim"], worst["ucgen"], real / 1000, worst["doku_mb"], worst["yikim_ms"], over])
 	quit(1 if over != "" else 0)
 	return true

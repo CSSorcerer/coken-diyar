@@ -66,6 +66,8 @@ static func _step(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> 
 			_beam(w, e, delta, hero)
 		"guclen":
 			return not (e["kalkan"] == 0 and w.book.skills[e["id"]].has("kalkan"))
+		_:
+			return w.Kinds.step(w, e, delta, hero)
 	return true
 
 static func _blast(w: RefCounted, e: Dictionary, what: String) -> void:
@@ -86,6 +88,7 @@ static func _bolt(w: RefCounted, e: Dictionary, delta: float) -> bool:
 			e["vel"] = (e["vel"] as Vector3).lerp(want, minf(turn * delta, 1.0))
 	e["pos"] += e["vel"] * delta
 	if w.book.room and w.book.room.is_blocked(e["pos"]):
+		e["patla"] = true
 		w.book.acted.emit("carpma", e["pos"], {"id": e["id"]})
 		return false
 	var swarm: RefCounted = w.book.swarm
@@ -94,6 +97,9 @@ static func _bolt(w: RefCounted, e: Dictionary, delta: float) -> bool:
 			continue
 		if (e["vurulan"] as Array).any(func(m: Dictionary) -> bool: return is_same(m, swarm.mind[i])):
 			continue
+		if w.book.skills[e["id"]].has("patla_yaricap"): # Değdiği yerde patlar (kinds.gd).
+			e["patla"] = true
+			return false
 		e["vurulan"].append(swarm.mind[i])
 		w.touch(e["id"], i, e["hasar"], e["pos"])
 		w.book.acted.emit("carpma", e["pos"], {"id": e["id"]})
@@ -148,6 +154,8 @@ static func _rush(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> 
 	if e["iz"] <= 0.0:
 		e["iz"] = 0.05
 		w.book.acted.emit("iz", next, {"id": e["id"], "yon": e["yon"]})
+		if w.book.skills[e["id"]].has("iz_etki"):
+			w.Kinds.trail(w, e["id"], next)
 	return true
 
 ## Kestirme: canavardan canavara anlık sıçrayış; sonunda güvenli karoda durur.
@@ -236,4 +244,6 @@ static func close(w: RefCounted, e: Dictionary, why: String) -> void:
 		"taret":
 			if w.book.swarm.world:
 				w.book.swarm.world.beacons.erase(e["isik"])
+		_:
+			w.Kinds.close(w, e, why)
 	w.book.acted.emit("son", e["pos"], {"id": e["id"], "neden": why, "tur": e["tur"]})

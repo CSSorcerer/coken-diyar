@@ -15,6 +15,7 @@ var stash: RefCounted
 var prices := {}
 var bench: Control ## Tezgâh ekranı (bench_screen.gd).
 var stock: Array[Dictionary] = []
+var keeper := "NPC_001" ## Tezgâhın başındaki satıcı.
 var mode := "" ## "satici" / "sandik"
 var _panel: Control
 var _tip := ItemTip.new()
@@ -69,7 +70,7 @@ func _paint_shop(ci: Control) -> void:
 	Kit.draw(ci, "damga", Rect2(1090, 548, 124, 124), Color(Kit.WAX, 0.45))
 
 func _build_shop(stage: Control) -> void:
-	Kit.label(stage, tr("NPC_001_NAME"), Vector2(112, 60), 34, "MurekkepBaslik")
+	Kit.label(stage, tr(keeper + "_NAME"), Vector2(112, 60), 34, "MurekkepBaslik")
 	# Satırlar sayfayı doldurur; sekiz satırda parmakla basılacak kadar yüksektir (72 px).
 	var y := 106.0
 	var pitch := minf((690.0 - y) / (GOODS.size() + stock.size()), 80.0)

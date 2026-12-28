@@ -1,6 +1,5 @@
 extends RefCounted
-## Öbeğin ortak aklı (GDD 03): sırayla saldırma, kuşatma, tek kalınca kaçıp haber verme, uyanma zinciri,
-## bilinen tuzaktan ve boşluktan sakınma. Sayılar `denge.json: akil`. `s`: sürü, `i`: sıra.
+## Öbeğin ortak aklı (GDD 03): sıra, kuşatma, tek kalınca haber verme, uyanma zinciri, tuzaktan sakınma. Sayılar `denge.json: akil`. `s`: sürü, `i`: sıra.
 
 const Harm := preload("res://game/scripts/enemies/harm.gd")
 const Status := preload("res://game/scripts/skills/status.gd")
@@ -170,7 +169,7 @@ static func sleep(s: RefCounted, i: int, delta: float, distance: float) -> void:
 	var data: Dictionary = s.defs[s.kind[i]]
 	if distance <= float(data.get("uyanma_m", s.WAKE)):
 		wake(s, s.pack[i])
-	elif data.get("davranis", "") != "gomulu":
+	elif data.get("davranis", "") != "gomulu" and not s.Act2.rests(s, i):
 		s.walk(i, delta, s.home[i], 0.6)
 
 ## Öbek uyanır. `loud`: sesi yakın öbekler de duyar; zincir bir halkadan öteye gitmez.
@@ -183,8 +182,7 @@ static func wake(s: RefCounted, id: int, loud := true) -> void:
 		if s.pack[i] == id and s.awake[i] == 0:
 			s.awake[i] = 1
 			first = i if first < 0 else first
-	if first < 0:
-		return
+	if first < 0: return
 	s.did.emit("uyan", s.pos[first], {"id": s.kind[first]})
 	_pick_lamp(s, id, first)
 	if not loud:
@@ -246,5 +244,7 @@ static func move_omens(s: RefCounted, delta: float, hero: Vector3, best: float) 
 			s.omens.remove_at(n)
 			if Vector2(o["pos"].x - hero.x, o["pos"].z - hero.z).length() <= o["yari"]:
 				best = Harm.heavier(s, best, o["hasar"], o["nasil"])
-			s.did.emit(o["ad"], o["pos"], {"yari": o["yari"]})
+			if o["ad"] == "kok_darbe": # Boss darbesi: yıkım ve sarsıntı da duyar.
+				s.slammed.emit(o["pos"], o["yari"])
+			s.did.emit(o["ad"], o["pos"], {"yari": o["yari"], "id": o.get("id", "")})
 	return best

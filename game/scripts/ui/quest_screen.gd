@@ -2,11 +2,13 @@ extends Control
 ## Görev günlüğü; kişinin yanında açılınca kabul / teslim düğmesi çıkar.
 
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
+const Letters := preload("res://game/scripts/ui/letters_screen.gd")
 const SLIP := Vector2(584, 186)
 const STATUS := {"yok": "UI_QUEST_NEW", "aktif": "UI_QUEST_ACTIVE", "hazir": "UI_QUEST_READY", "bitti": "UI_QUEST_DONE"}
 
 var main: Node
 var offered := ""
+var _thanks := "" ## Az önce teslim edilen görev.
 var _panel: Control
 
 func _ready() -> void:
@@ -32,15 +34,21 @@ func act() -> void:
 	var quests: RefCounted = main.quests
 	if quests.status(offered) == "yok":
 		quests.accept(offered)
-	elif not quests.turn_in(offered, main.hero, main.inventory, main.loot):
+	elif quests.turn_in(offered, main.hero, main.inventory, main.loot):
+		_thanks = offered
+	else:
 		Kit.label(Kit.stage(_panel), tr("UI_BAG_FULL"), Vector2(420, 654), 26, "Baslik")
 		return
 	get_node("/root/Audio").play("SFX_006", 0.9)
-	# Yan görevin kısa hikâyesi: alınca ve bitince birer söz.
-	var words := offered + ("_DONE" if quests.status(offered) == "bitti" else "_TOLD")
-	if tr(words) != words:
-		main.get_node("Emanetler").tell(tr(words))
+	var story := offered + ("_DONE" if _thanks != "" else "_TOLD")
+	var thanks := _thanks
+	_thanks = ""
 	close()
+	# Sonunda kişi kendi ağzından konuşur; yan görevin kısa hikâyesi ekranın altında okunur.
+	if thanks != "" and tr(thanks + "_BACK") != thanks + "_BACK":
+		main.road.say_as(quests.receiver(thanks), thanks + "_BACK")
+	elif tr(story) != story:
+		main.get_node("Emanetler").tell(tr(story))
 
 ## Teslim fişleri: iple tutturulmuş kâğıtlar; durum damgayla basılır, sayım çentikle tutulur.
 func _build() -> void:
@@ -51,6 +59,8 @@ func _build() -> void:
 		Kit.draw_fit(ci, "gorev", Rect2(34, 30, 64, 64)))
 	Kit.label(stage, tr("UI_QUESTS"), Vector2(108, 36), 40, "Baslik")
 	Kit.closer(stage, close)
+	if offered == "":
+		Kit.button(stage, "%s  %d / %d" % [tr("UI_LETTERS"), main.hero.journey.letters.size(), Letters.total()], Rect2(880, 30, 296, 68), _to_letters, "", 23, "tomar")
 	var quests: RefCounted = main.quests
 	var list: Array = quests.defs.keys().filter(func(id: String) -> bool: return id == offered or quests.status(id) != "yok")
 	# Sunulan önce, sonra süren işler, en sonda bitenler.
@@ -71,7 +81,16 @@ func _build() -> void:
 	if list.is_empty():
 		Kit.label(stage, tr("UI_NO_QUESTS"), Vector2(120, 330), 24)
 	if offered != "":
-		Kit.button(stage, tr("UI_ACCEPT" if quests.status(offered) == "yok" else "UI_TURN_IN"), Rect2(50, 622, 340, 80), act, "", 28)
+		Kit.button(stage, tr("UI_ACCEPT" if quests.status(offered) == "yok" else "UI_TURN_IN"), Rect2(50, 622, 300, 80), act, "", 28)
+		var said := offered + ("_TALK" if quests.status(offered) == "yok" else "_WAIT")
+		if tr(said) != said: # İşi verenin kendi sözü.
+			var words := Kit.label(stage, "“%s”" % tr(said) if not tr(said).begins_with("“") else tr(said), Vector2(376, 620), 20, "", Kit.CREAM, 850.0)
+			words.size.y = 84
+			words.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+
+func _to_letters() -> void:
+	close()
+	main.road.letters.open()
 
 func _slip(rows: Control, id: String) -> void:
 	var quests: RefCounted = main.quests

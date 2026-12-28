@@ -20,6 +20,7 @@ var tile_size := 2.0
 var interval := 8.0 ## Çökme aralığı; 0: çökmeyen bölge.
 var target: Node3D
 var elapsed := 0.0
+var costly := {} ## Karo -> ağırlık: yol bulma çevresinden dolaşır (spor bulutu, zıplatan şapka).
 var _next_collapse := 0.0
 var _drawn := {}
 var painted: Node3D ## Görünüm (painted.gd).

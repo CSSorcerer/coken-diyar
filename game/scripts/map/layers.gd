@@ -3,6 +3,9 @@ extends Node3D
 ## doldurulur, bu yüzden harita büyüyünce çizim çağrısı da üçgen de artmaz.
 
 const Models := preload("res://game/scripts/map/models.gd")
+const Settings := preload("res://game/scripts/core/settings.gd")
+const FINE := [0.03, 0.2, 1.0] ## Kaliteye göre süs ağının inceliği: düşükte uzaktan seçilmeyen köşeler çizilmez.
+const PLENTY := ["mantar", "agac", "moloz", "kristal", "sarkit", "egrelti", "kutuk", "mezar", "kemikler", "iri", "catlak", "toz"] ## Çok tekrar eden küçükler ve ağaç.
 const STEP := 1.2 ## Kamera bu kadar kayınca (m) yeniden doldurulur.
 const REACH := 3.4 ## Hücrenin görünme payı: karo köşesi, süsün boyu ve kamera kayması.
 const BULKY := 3.2 ## Bundan büyük parça tek tek sınanır.
@@ -39,7 +42,7 @@ func define(part: String, mesh: Mesh, mat: Material = null, shadow := false) -> 
 	if not shadow:
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)
-	_sets[part] = {"mm": mm, "dolu": 0, "adet": 0, "var": 0, "ak": true, "boy": mesh.get_aabb().size.length() * 0.5}
+	_sets[part] = {"mm": mm, "dugum": node, "dolu": 0, "adet": 0, "var": 0, "ak": true, "boy": mesh.get_aabb().size.length() * 0.5}
 
 func _known(part: String) -> Dictionary:
 	if not _sets.has(part):
@@ -71,6 +74,7 @@ func add(part: String, at: Vector3, basis: Basis, color := Color.WHITE, cell := 
 	if _seen.origin != Vector3.INF and entry["dolu"] < (entry["mm"] as MultiMesh).instance_count:
 		_show(item) # Boş yer var: bütün ekran yeniden doldurulmaz.
 		(entry["mm"] as MultiMesh).visible_instance_count = entry["dolu"]
+		entry["dugum"].visible = entry["dolu"] > 0
 	else:
 		_seen.origin = Vector3.INF
 	return item
@@ -124,6 +128,12 @@ func refresh(camera: Camera3D) -> void:
 	if eye.origin.distance_to(_seen.origin) < STEP and eye.basis.is_equal_approx(_seen.basis):
 		return
 	_seen = eye
+	var fine: float = FINE[Settings.quality()]
+	# Kutu yalnız görünen yeri sarar: motor uzaklığı bilir ve gözün ayırmayacağı kadar yalın ağı (LOD) kendisi seçer.
+	for id: String in _sets:
+		var node: MultiMeshInstance3D = _sets[id]["dugum"]
+		node.custom_aabb = AABB(Vector3(eye.origin.x - 40.0, -26.0, eye.origin.z - 60.0), Vector3(80.0, 28.0, 58.6))
+		node.lod_bias = fine if id == "sutun_kirik" or id.contains("_kirik") or PLENTY.has(id.get_slice(":", id.get_slice_count(":") - 1).get_slice("_", 0)) else 1.0 # Hikâyesi olan süs ve karo hep tam çizilir.
 	fill(camera.get_frustum())
 
 ## Düzlem sırası Camera3D.get_frustum() gibidir.
@@ -152,6 +162,7 @@ func fill(planes: Array[Plane]) -> void:
 			_show(item)
 	for id: String in _sets:
 		(_sets[id]["mm"] as MultiMesh).visible_instance_count = _sets[id]["dolu"]
+		_sets[id]["dugum"].visible = _sets[id]["dolu"] > 0
 
 ## Sıranın görünen ilk ve son hücresi. Düzlemler dışa bakar: a·x + b·y + c·z - d <= pay.
 func _row_span(planes: Array[Plane], z: float) -> Vector2i:

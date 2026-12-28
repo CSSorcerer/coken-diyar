@@ -29,6 +29,8 @@ static func populate(s: RefCounted, cfg: Dictionary, types: Array, player_pos: V
 				Traits.follow(s, i, lord)
 			if s.defs[who].get("davranis", "") == "gomulu":
 				Act1.bury(s, i)
+			else:
+				s.Act2.settle(s, i)
 
 ## Yalnız gezmeyen canavarın yanındakiler (Yasçı'nın cemaati).
 static func _mates(s: RefCounted, id: String) -> int:

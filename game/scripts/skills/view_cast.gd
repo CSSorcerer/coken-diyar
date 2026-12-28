@@ -10,6 +10,7 @@ const Surroundings := preload("res://game/scripts/enemies/surroundings.gd")
 const LIGHT := Color(1.0, 0.6, 0.2) ## Fener ağacı: sıcak ışık.
 const WAX := Color(0.86, 0.2, 0.13) ## Teslimat ağacı: mühür kırmızısı.
 const CHALK := Color(0.72, 0.86, 1.0) ## Yol ağacı: ay tozu, buz.
+const OWN := {"CHR_002": "res://game/scripts/skills/view_hen.gd"}
 const TREE := {"fener": LIGHT, "teslimat": WAX, "yol": CHALK}
 
 var main: Node
@@ -18,6 +19,7 @@ var ruin: Node3D
 var fx := Fx.new()
 var things := Things.new()
 var world := World.new()
+var own: RefCounted ## Kurye'den başka sınıfın kendi görüntüsü (view_<sınıf>.gd): olayı ve canlı parçayı o çizer.
 var _signs: Array[Dictionary] = [] ## Sapma levhaları.
 var _time := 0.0
 
@@ -40,7 +42,12 @@ func setup(main_node: Node) -> void:
 	around.ruin = ruin
 	main.swarm_view.swarm.world = around
 	world.setup(main, fx, ruin)
-	book.acted.connect(_acted)
+	if OWN.has(main.class_id):
+		own = load(OWN[main.class_id]).new()
+		own.setup(self)
+		book.acted.connect(own.acted)
+	else:
+		book.acted.connect(_acted)
 	main.room.rebuilt.connect(func(_seed: int) -> void: _signs.clear())
 
 func _color(id: String) -> Color:
@@ -221,8 +228,11 @@ func _process(delta: float) -> void:
 			main.skill_view.use(slot)
 	fx.begin(delta, main.camera)
 	things.begin()
-	for e: Dictionary in book.engine.live:
-		Alive.draw(self, e)
+	if own:
+		own.draw(delta)
+	else:
+		for e: Dictionary in book.engine.live:
+			Alive.draw(self, e)
 	for id: String in book.auras:
 		fx.now(Fx.HALO, fx.flat(main.player.position, book.reach(id) * 2.0), LIGHT, 0.0, 0.85)
 	for n in range(_signs.size() - 1, -1, -1):

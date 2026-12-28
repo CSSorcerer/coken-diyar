@@ -11,10 +11,13 @@ var _rig: Node3D
 var _phase := 0.0
 var _foot := 1.0
 var _still := 0.0
+var _print := Sprites.SOLE ## Tavuk Büyücüsü üç parmaklı iz bırakır.
 var _wet := 0.0 ## Islak basınca sonraki adımlar da ıslak iz bırakır.
 
 func start() -> void:
 	_rig = s.main.player.get_node("Model")
+	if _rig.body_word("iz") == "pence":
+		_print = Sprites.CLAW
 
 func enter() -> void:
 	_wet = 0.0
@@ -70,17 +73,17 @@ func _step() -> void:
 			s.say("adim_tas")
 			if _wet > 0.0:
 				_wet -= 1.0
-				out.mark(Sprites.SOLE, at, 0.5, life * 0.6, Color(0.01, 0.05, 0.06, 0.18 * _wet), yaw)
+				out.mark(_print, at, 0.5, life * 0.6, Color(0.01, 0.05, 0.06, 0.18 * _wet), yaw)
 				return
 			s.puff(at, 1, 0.3, 0.2)
 		"saman":
-			out.mark(Sprites.SOLE, at, 0.5, life, Color(0.1, 0.06, 0.03, 0.75), yaw)
+			out.mark(_print, at, 0.5, life, Color(0.1, 0.06, 0.03, 0.75), yaw)
 			s.puff(at, 2, 0.45, 0.38, Color.TRANSPARENT, -way * 0.4)
 			if out.rng.randf() < 0.4:
 				out.fly(Sprites.STRAW, Sprites.TUMBLE, at, -way * 0.8 + Vector3(out.rng.randf_range(-0.5, 0.5), 1.3, 0), 2.6, 0.2, 0.2, Color.WHITE, 0.0, 7.0, 1.0, 6.0)
 			s.say("adim_saman")
 		_:
-			out.mark(Sprites.SOLE, at, 0.5, life, Color(0.02, 0.025, 0.04, 0.8), yaw)
+			out.mark(_print, at, 0.5, life, Color(0.02, 0.025, 0.04, 0.8), yaw)
 			s.puff(at, 2, 0.45, 0.42, Color.TRANSPARENT, -way * 0.5)
 			var green: bool = float(s.ground().painted.theme["ot"]["oran"]) > 0.0
 			if green and out.rng.randf() < 0.18: # Basılan ot kopar.
@@ -97,8 +100,8 @@ func _monsters() -> void:
 		if not d.has("size") or swarm.falling[i] > 0.0 or not d["clip"] in ["run", "charge"] or not s.seen(swarm.pos[i], far):
 			continue
 		var body: String = s.cfg["beden"].get(swarm.kind[i], "kabuk")
-		var clip: float = {"kabuk": 0.5, "kefen": 1.0, "plaka": 0.4 if d["clip"] == "charge" else 0.8, "mezar": 1.2}.get(body, 1.0)
-		var beat := int(d["t"] / clip * BEATS[body])
+		var clip: float = {"kabuk": 0.5, "kefen": 1.0, "plaka": 0.4 if d["clip"] == "charge" else 0.8, "mezar": 1.2, "mantar": 0.5, "kutuk": 0.45 if d["clip"] == "charge" else 2.2, "tuy": 0.43}.get(body, 1.0)
+		var beat := int(d["t"] / clip * BEATS.get(body, 2))
 		if beat == d.get("adim", -1):
 			continue
 		d["adim"] = beat
@@ -140,3 +143,5 @@ func _track(body: String, at: Vector3, way: Vector3, beat: int, rush: bool, size
 			out.burst(Sprites.CLOD, Sprites.TUMBLE, at + side * 2.0, 2, 2.4, 1.8, 0.22, Color.WHITE, 0.0, 12.0)
 			s.shaken.emit(0.07)
 			s.say("adim_toslayan")
+		_:
+			load("res://game/scripts/fx/deaths_act2.gd").track(s, body, at, side, yaw, beat, rush, size)

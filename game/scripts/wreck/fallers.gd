@@ -72,7 +72,7 @@ func tick(delta: float) -> void:
 
 ## Atılan kahraman kurtulur; bölge gücü hasarı büyütür.
 func _strike(at: Vector3) -> void:
-	var amount: float = float(cfg["hasar"]) * swarm.power
+	var amount: float = float(cfg["hasar"]) * swarm.damage_power
 	var points: Array[Vector3] = [at]
 	hurt(points, float(cfg["yaricap"]), amount)
 

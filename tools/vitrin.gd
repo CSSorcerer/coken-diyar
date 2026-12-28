@@ -1,10 +1,12 @@
 extends SceneTree
-## Modellerin oyun içi resmini çeker: `tools/vitrin.sh <harita> <sahne> <resim> [kareler]`. Harita `kasaba` olabilir. Sahne: sira | dovus | olum | boss | kurye:<klip>:<0-1> | gez:<x>:<z> (oyun kamerası; `gez:yol:0.5` giriş-çıkış yolunun ortası, `gez:parca:kamp` o süsün önü) | ganimet | tuzak:<TRP kimliği> | yikim:<sutun|melek|agac|tavan|fener|tuzak|karo|boss|boss3> (vitrin_yikim.gd) | olay:<ad> (vitrin_olay.gd) | canavar:<MDL+MDL>:<klip>:<0-1> (vitrin_canavar.gd). Birden çok kare virgülle: resim_1.png ...
+## Modellerin oyun içi resmini çeker: `tools/vitrin.sh <harita> <sahne> <resim> [kareler]`. Harita `kasaba` olabilir. Sahne: sira | dovus | olum | boss | kurye:<klip>:<0-1> | gez:<x>:<z> (oyun kamerası; `gez:yol:0.5` giriş-çıkış yolunun ortası, `gez:parca:kamp` o süsün önü) | ganimet | tuzak:<TRP kimliği> | yikim:<sutun|melek|agac|tavan|fener|tuzak|karo|boss|boss3> (vitrin_yikim.gd) | olay:<ad> (vitrin_olay.gd) | perde2:<sahne> (vitrin_perde2.gd) | mekanik:<ad> (vitrin_mekanik.gd) | gorev:<QST kimliği>[:bul] | canavar:<MDL+MDL>:<klip>:<0-1> (vitrin_canavar.gd). Birden çok kare virgülle: resim_1.png ...
 
 const LINE := {"ENM_001": Vector3(-2.6, 0, 0.6), "ENM_002": Vector3(1.9, 0, -1.7), "ENM_003": Vector3(3.0, 0, 0.9)}
 
 const Wreck := preload("res://tools/vitrin_yikim.gd")
 const Events := preload("res://tools/vitrin_olay.gd")
+const Land := preload("res://tools/vitrin_mekanik.gd")
+const Act2 := preload("res://tools/vitrin_perde2.gd")
 const Beasts := preload("res://tools/vitrin_canavar.gd")
 
 var main: Node
@@ -39,8 +41,9 @@ func _process(_delta: float) -> bool:
 	var args := OS.get_cmdline_user_args()
 	if main == null:
 		seed(5)
-		(load("res://game/scripts/core/settings.gd") as GDScript).values["kalite"] = 2.0
+		(load("res://game/scripts/core/settings.gd") as GDScript).values["kalite"] = float(OS.get_environment("KALITE")) if OS.has_environment("KALITE") else 2.0
 		(load("res://game/scripts/ui/menu.gd") as GDScript).skip = true
+		(load("res://tools/kahraman.gd") as GDScript).pick()
 		main = (load("res://game/scenes/main.tscn") as PackedScene).instantiate()
 		root.add_child(main)
 		return false
@@ -51,21 +54,42 @@ func _process(_delta: float) -> bool:
 	var swarm: RefCounted = main.swarm_view.swarm
 	var hero: Node3D = main.player
 	if n == 3:
+		if args[0] != "kasaba" and not root.get_node("Db").has_id(args[0]): # Taslaktaki harita: dışarıdan okunur.
+			Land.draft(args[0], root.get_node("Db"))
+		if args[1].begins_with("mekanik:"):
+			Land.prepare(args[0], args[1].get_slice(":", 1), root.get_node("Db"))
 		if args[0] != "kasaba":
-			main.load_map(args[0])
-			main.town.return_at = Vector3.INF
-			main.town._set_zone(false)
-			main.town._place(main.start_at)
+			if root.get_node("Db").get_data(args[0]).has("guvenli"): # Konak
+				main.town.enter(Vector3.INF, args[0])
+			else:
+				if args[0] == "MAP_014":
+					Act2.lend(args[0])
+				main.load_map(args[0])
+				main.town.return_at = Vector3.INF
+				main.town._set_zone(false)
+				main.town._place(main.start_at)
 		hero.health.setup(100000.0)
 		swarm.clear()
 		for layer in main.find_children("*", "CanvasLayer", true, false):
 			(layer as CanvasLayer).visible = false
 		if args[1].begins_with("gez:"):
 			main.town._place(_spot(args[1]))
+		if args[1].begins_with("gorev:"): # Görev nesnesinin önü: gorev:QST_013 (sona :bul eklenirse bulunmuş hâli)
+			main.quests.accept(args[1].get_slice(":", 1))
+			main.get_node("Emanetler")._process(0.01)
+			var thing: Dictionary = main.get_node("Emanetler").things[0]
+			main.town._place(thing["at"] + Vector3(-1.7, 0, 1.2))
+			if args[1].ends_with(":bul"):
+				main.get_node("Emanetler").things.erase(thing)
+				main.get_node("Emanetler")._find(thing)
 		if args[1].begins_with("yikim:"):
 			Wreck.start(main, args[1].get_slice(":", 1))
 		if args[1].begins_with("olay:"):
 			Events.start(main, args[1].get_slice(":", 1))
+		if args[1].begins_with("mekanik:"):
+			Land.start(main, args[1].get_slice(":", 1))
+		if args[1].begins_with("perde2:"):
+			Act2.start(main, args[1].trim_prefix("perde2:"))
 		if args[1].begins_with("canavar:"):
 			Beasts.show(main, args[1])
 		if args[1] == "ganimet":
@@ -88,9 +112,15 @@ func _process(_delta: float) -> bool:
 	hero.visible = true
 	if args[1].begins_with("yikim:"):
 		Wreck.step(main, args[1].get_slice(":", 1), n)
+	if args[1].begins_with("mekanik:"):
+		Land.step(main, args[1].get_slice(":", 1), n)
+		Events.look(main, "", float(OS.get_environment("YAKIN")) if OS.has_environment("YAKIN") else Events.ZOOM)
 	if args[1].begins_with("olay:"):
 		Events.step(main, args[1].get_slice(":", 1), n)
 		Events.look(main, args[1].get_slice(":", 1))
+	if args[1].begins_with("perde2:"):
+		Act2.step(main, args[1].trim_prefix("perde2:"), n)
+		Act2.look(main, args[1].trim_prefix("perde2:"))
 	if args[1] == "olum" and n == 30:
 		swarm.damage_area(hero.position, 30.0, 99999.0)
 	if args[1] == "sira":
@@ -106,7 +136,7 @@ func _process(_delta: float) -> bool:
 		rig.anim.play(args[1].get_slice(":", 1), 0.0)
 		rig.anim.seek(rig.anim.current_animation_length * float(args[1].get_slice(":", 2)), true)
 	var cam: Camera3D = main.camera
-	if not args[1] in ["dovus", "olum"] and not args[1].begins_with("gez") and not args[1].begins_with("yikim") and not args[1].begins_with("olay"):
+	if not args[1] in ["dovus", "olum"] and not args[1].begins_with("gez") and not args[1].begins_with("yikim") and not args[1].begins_with("olay") and not args[1].begins_with("mekanik") and not args[1].begins_with("perde2"):
 		var back := 7.4 if args[1] == "boss" else (4.4 if args[1].begins_with("kurye") else 6.6)
 		cam.set_process(false)
 		cam.global_position = hero.position + Vector3(0, 0.62, 0.78).normalized() * back + Vector3(0, 0.7, -0.6)

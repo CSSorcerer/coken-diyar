@@ -1,16 +1,19 @@
-"""Oyundaki Kurye'nin kendi modelinden arayüz resimleri: tecrübe yolunda yürüyen küçük Kurye (8 kare) ve kimlik kartındaki portre.
-python3 tools/arayuz/figur.py -> build/arayuz/yuruyen.png, portre.png"""
-import math, pathlib, sys
+"""Oyundaki kahramanın kendi modelinden arayüz resimleri: tecrübe yolunda yürüyen küçük kahraman (8 kare) ve kimlik kartındaki portre.
+python3 tools/arayuz/figur.py [CHR_002] -> build/arayuz/yuruyen.png, portre.png (sınıf verilirse adın sonuna _CHR_002)"""
+import json, math, pathlib, re, sys
 import bpy
 from mathutils import Vector
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]; OUT = ROOT / "build/arayuz"; FRAMES = 8
+WHO = next((a for a in sys.argv[1:] if a.startswith("CHR_")), "CHR_001"); TAG = "" if WHO == "CHR_001" else "_" + WHO
+HERO = json.loads((ROOT / f"data/characters/{WHO}.json").read_text()); MODEL = HERO["model"]
+ATLAS = re.search(r'"%s": "(\w+)"' % MODEL, (ROOT / "game/scripts/map/models.gd").read_text()).group(1)
 
 def load():
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    bpy.ops.import_scene.gltf(filepath=str(ROOT / "assets/models/MDL_025.glb"))
-    img = bpy.data.images.load(str(ROOT / "assets/textures/kurye_renk.jpg"))
+    bpy.ops.import_scene.gltf(filepath=str(ROOT / f"assets/models/{MODEL}.glb"))
+    img = bpy.data.images.load(str(ROOT / f"assets/textures/{ATLAS}_renk.jpg"))
     for m in bpy.data.materials:
         if not m.name.startswith("boya"): continue
         nt = m.node_tree; nt.nodes.clear(); t = nt.nodes.new("ShaderNodeTexImage"); t.image = img; b = nt.nodes.new("ShaderNodeBsdfPrincipled"); o = nt.nodes.new("ShaderNodeOutputMaterial")
@@ -23,7 +26,15 @@ def pose(arm, clip, t):
     ad = arm.animation_data
     for track in list(ad.nla_tracks): track.mute = True
     act = next(x for x in bpy.data.actions if x.name.split("_isk")[0].split(".")[0] == clip)
-    ad.action = act; ad.action_slot = act.slots[0]; a, b = act.frame_range; bpy.context.scene.frame_set(round(a + (b - a) * t))
+    hide(arm); ad.action = act; ad.action_slot = act.slots[0]; a, b = act.frame_range; bpy.context.scene.frame_set(round(a + (b - a) * t))
+
+def hide(arm):
+    """Kuşanılmayan silah başları (CHR `govde.silah_basi`) resimde görünmez."""
+    heads = HERO.get("govde", {}).get("silah_basi", {})
+    for w, bone in heads.items():
+        if w != HERO["silah"] and bone in arm.pose.bones:
+            pb = arm.pose.bones[bone]
+            if not pb.constraints: c = pb.constraints.new("LIMIT_SCALE"); [setattr(c, k, v) for ax in "xyz" for k, v in ((f"use_max_{ax}", True), (f"max_{ax}", .001), (f"use_min_{ax}", False))]
 
 def scene():
     sc = bpy.context.scene; cam = bpy.data.cameras.new("k"); cam.type = "ORTHO"; eye = bpy.data.objects.new("k", cam); sc.collection.objects.link(eye); sc.camera = eye
@@ -43,6 +54,6 @@ if __name__ == "__main__":
     strip = Image.new("RGBA", (FRAMES * 96, 96))
     for k in range(FRAMES):
         pose(arm, "run", k / FRAMES); snap(sc, cam, eye, -68, .12, (0, 0, tall * .47), tall * 1.12, 96, 96, OUT / "_kare.png"); strip.paste(Image.open(OUT / "_kare.png"), (k * 96, 0))
-    strip.save(OUT / "yuruyen.png")
-    pose(arm, "idle", .2); snap(sc, cam, eye, -24, .1, (0, 0, tall * .62), tall * .95, 320, 384, OUT / "portre.png"); snap(sc, cam, eye, -18, .16, (0, 0, tall * .47), tall * 1.16, 384, 480, OUT / "boy.png")
+    strip.save(OUT / f"yuruyen{TAG}.png")
+    pose(arm, "idle", .2); snap(sc, cam, eye, -24, .1, (0, 0, tall * .62), tall * .95, 320, 384, OUT / f"portre{TAG}.png"); snap(sc, cam, eye, -18, .16, (0, 0, tall * .47), tall * 1.16, 384, 480, OUT / f"boy{TAG}.png")
     (OUT / "_kare.png").unlink(); print("FIGUR", round(tall, 2))

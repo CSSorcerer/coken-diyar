@@ -3,7 +3,7 @@ extends Node3D
 
 const Brain := preload("res://game/scripts/enemies/brain.gd")
 const Air := preload("res://game/scripts/map/air.gd")
-const MOST := 48
+const MOST := 96
 const SLAM := 4.0 ## leke.gdshader türleri
 const RUSH := 5.0
 
@@ -39,9 +39,9 @@ func setup(source: RefCounted) -> void:
 		add_child(label)
 		_names.append(label)
 
-func _sign(n: int, type: float, at: Vector3, area: Vector2, yaw: float, done: float, seed_value: float) -> void:
+func _sign(n: int, type: float, at: Vector3, area: Vector2, yaw: float, done: float, seed_value: float, tone := Color.WHITE) -> void:
 	_signs.set_instance_transform(n, Transform3D(Basis(Vector3.UP, yaw) * Basis.from_scale(Vector3(area.x, 1, area.y)), Vector3(at.x, 0.12, at.z)))
-	_signs.set_instance_color(n, Color.WHITE)
+	_signs.set_instance_color(n, tone)
 	_signs.set_instance_custom_data(n, Color(type, clampf(done, 0.0, 1.0), seed_value, 1.0))
 
 func _process(_delta: float) -> void:
@@ -55,10 +55,15 @@ func _process(_delta: float) -> void:
 			slam["tam"] = maxf(slam["left"], 0.05) # Dolma oranı için uyarının bütün süresi.
 		_sign(used, SLAM, slam["pos"], Vector2.ONE * float(slam["radius"]) * 2.0, 0.0, 1.0 - float(slam["left"]) / float(slam["tam"]), fmod(absf(slam["pos"].x + slam["pos"].z), 1.0))
 		used += 1
+	for sign: Dictionary in swarm.signs: # Hamle motorunun ve kütüğün uyarıları.
+		if used >= MOST:
+			break
+		_sign(used, sign["tur"], sign["pos"], sign["alan"], sign["yon"], 1.0 - float(sign["left"]) / float(sign["tam"]), sign["tohum"], sign["ton"])
+		used += 1
 	var named := 0
 	for i: int in swarm.count():
 		var data: Dictionary = swarm.defs[swarm.kind[i]]
-		if swarm.phase[i] == Brain.HAZIRLIK and data.has("hucum_hizi") and used < MOST:
+		if swarm.phase[i] == Brain.HAZIRLIK and data.has("hucum_hizi") and not data.has("sekme") and used < MOST:
 			var reach := float(data["hucum_hizi"]) * float(data["hucum_sure"])
 			var aim: Vector3 = swarm.aim[i]
 			_sign(used, RUSH, swarm.pos[i] + aim * reach * 0.5, Vector2(1.15, reach), atan2(-aim.x, -aim.z), 1.0 - swarm.timer[i] / float(data["hazirlik"]), float(i) * 0.37)

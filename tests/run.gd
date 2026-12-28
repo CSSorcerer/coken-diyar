@@ -420,12 +420,13 @@ func test_esya_gucu_degistirir() -> void:
 	h.refresh()
 	check(is_equal_approx(h.health.max_hp, 100.0) and h.health.armor == 0.0, "çıkarınca geri dönmeli")
 
-func _book() -> RefCounted:
+func _book(class_id := "CHR_001") -> RefCounted:
 	var db := _db()
 	var b: RefCounted = load("res://game/scripts/skills/skill_book.gd").new()
 	for id: String in db.registry:
 		if id.begins_with("SKL_") and db.has_id(id) and db.registry[id]["status"] == "active":
-			b.skills[id] = db.get_data(id)
+			if db.get_data(id).get("sinif", "CHR_001") == class_id:
+				b.skills[id] = db.get_data(id)
 	db.free()
 	b.hero = _hero()
 	b.vitals = b.hero.health

@@ -1,0 +1,26 @@
+{
+ "id": "ITM_150",
+ "ad": "İlk Yumurtanın Çivisi",
+ "yuva": "silah",
+ "sinif": "CHR_002",
+ "silah": "WPN_011",
+ "seviye": 22,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 15
+ },
+ "boyut": [
+  1,
+  3
+ ],
+ "simge": {
+  "tur": "vane",
+  "renk": "ffd58a",
+  "malzeme": "old gold"
+ },
+ "sabit": {
+  "cagri_adet": 1,
+  "cagri_hasar": 0.3,
+  "can": 0.1
+ }
+}

@@ -20,6 +20,8 @@ const GearLinks := preload("res://game/scripts/items/gear_links.gd")
 const SoundEvents := preload("res://game/scripts/fx/sound_events.gd")
 const Models := preload("res://game/scripts/map/models.gd")
 const Furnisher := preload("res://game/scripts/map/furnisher.gd")
+const Acts := preload("res://game/scripts/core/acts.gd")
+const Road := preload("res://game/scripts/core/road.gd")
 const MapBuilder := preload("res://game/scripts/map/map_builder.gd")
 
 @onready var room: Node3D = $Zemin
@@ -47,6 +49,7 @@ var inventory := Inventory.new()
 var stash := Inventory.new()
 var town := Town.new()
 var quests := Quests.new()
+var road := Road.new()
 @onready var skill_view: Node3D = $Yetenekler
 @onready var ground_loot: Node3D = $Ganimet
 
@@ -76,7 +79,8 @@ func _ready() -> void:
 	_setup_skills()
 	_setup_belt_and_save(denge)
 	add_child(town)
-	_setup_quests()
+	add_child(road)
+	road.setup(self) # Görevler, perde ekranları, sözler.
 	town.setup(self, denge)
 	var atmosphere := Atmosphere.new()
 	add_child(atmosphere)
@@ -129,19 +133,22 @@ func load_map(id: String) -> void:
 	if map.has("cikis"):
 		room.protect(exit_at)
 		exit_marker.position = exit_at
-	traps.build(rows, map.get("tuzaklar", []), map_seed + 3)
+	traps.build(rows, Acts.living(Db, map, "tuzaklar"), map_seed + 3)
+	traps.land.build(self, map, rows, map_seed + 4) # Bölge mekaniği (map/mechanics/).
 	var last: int = -1 if exit_at == Vector3.INF else room.tile_at(exit_at)
-	room.painted.furnish(Furnisher.run(rows, room.grid, room.tile_size, room.painted.theme["duzen"], map_seed + 2, room.tile_at(start_at), last))
+	room.painted.furnish(Furnisher.run(rows, room.grid, room.tile_size, Acts.style(room.painted.theme), map_seed + 2, room.tile_at(start_at), last))
 	var swarm: RefCounted = swarm_view.swarm
 	swarm_view.clear()
 	swarm.power = map["guc"]
+	swarm.damage_power = Acts.damage_power(map)
 	swarm.tough = map.get("dayanim", 1.0)
 	loot.level = Loot.level_of(map)
 	if map.has("obek"):
-		swarm.populate(map["obek"], map["dusmanlar"], start_at)
+		swarm.populate(map["obek"], Acts.living(Db, map, "dusmanlar"), start_at)
 	if map.has("boss") and map.has("izgara"): # Arena
-		swarm.spawn(map["boss"], Vector3(0, 0, -4), 0.0, 0)
-		swarm.title[0] = tr(String(map["boss"]) + "_NAME")
+		var boss := Acts.boss_of(Db, map)
+		swarm.spawn(boss, Vector3(0, 0, -4), 0.0, 0)
+		swarm.title[0] = tr(boss + "_NAME")
 	ground_loot.clear()
 	arsenal_view.arsenal.shots.clear()
 	skill_view.book.clear()
@@ -154,10 +161,11 @@ func _setup_hero(denge: Dictionary) -> void:
 		hero.gain(data["tecrube"]))
 	$Ui/Karakter.hero = hero
 	$Ui/Karakter.weapon_damage = func() -> float:
-		return arsenal.damage(arsenal.weapon(Db.get_data(class_id)["silah"]))
+		return arsenal.damage(arsenal.weapon(arsenal.levels.keys()[0]))
 
 func _setup_loot(denge: Dictionary) -> void:
 	loot.items = Db.all("ITM_")
+	loot.class_id = class_id
 	loot.affixes = Db.all("AFX_")
 	inventory.sets = Db.all("SET_")
 	loot.rules = denge["ganimet"]
@@ -175,8 +183,10 @@ func _setup_loot(denge: Dictionary) -> void:
 	ground_loot.camera = camera
 	ground_loot.inventory = inventory
 	ground_loot.radius = Db.get_data(class_id)["toplama_yaricap"]
-	# Kuşanılan değişince güç yeniden hesaplanır.
+	# Kuşanılan değişince güç yeniden hesaplanır; sınıf silahı saldırı türünü de değiştirir.
+	inventory.class_id = class_id
 	inventory.changed.connect(func() -> void:
+		arsenal_view.arsenal.wield(Inventory.ClassGear.weapon_id(inventory, Db.get_data(class_id)["silah"]))
 		player.stats.gear = inventory.totals()
 		ground_loot.radius = player.stats.value("toplama", Db.get_data(class_id)["toplama_yaricap"])
 		hero.refresh())
@@ -194,7 +204,7 @@ func _setup_loot(denge: Dictionary) -> void:
 func _setup_skills() -> void:
 	var book: RefCounted = skill_view.book
 	for id: String in Db.registry:
-		if id.begins_with("SKL_") and Db.has_id(id) and Db.registry[id]["status"] == "active":
+		if id.begins_with("SKL_") and Db.has_id(id) and Db.registry[id]["status"] == "active" and Db.get_data(id).get("sinif", "CHR_001") == class_id:
 			book.skills[id] = Db.get_data(id)
 	book.hero = hero
 	book.vitals = player.health
@@ -214,8 +224,7 @@ func _setup_belt_and_save(denge: Dictionary) -> void:
 	touch.inventory = inventory
 	var data := Save.read()
 	if data.is_empty():
-		for n in int(potion["baslangic"]):
-			inventory.add_potion("can")
+		Inventory.ClassGear.start(inventory, Db.get_data(class_id).get("baslangic", {"iksir": {"can": potion["baslangic"]}}))
 	else:
 		Save.apply(data, hero, inventory, skill_view.book, stash)
 	hero.leveled.connect(save_game)
@@ -239,9 +248,3 @@ func _process(_delta: float) -> void:
 		inventory.drink("can", player.health, potion_rules["can"])
 	if Input.is_action_just_pressed("potion_mp"):
 		inventory.drink("mana", player.health, potion_rules["mana"])
-
-func _setup_quests() -> void:
-	quests.defs = Db.all("QST_")
-	quests.restore(Save.read().get("kahraman", {}).get("gorevler", {}))
-	swarm_view.swarm.removed.connect(func(_at: Vector3, data: Dictionary, _fell: bool) -> void:
-		quests.on_kill(data["id"], data.get("sampiyon", false)))

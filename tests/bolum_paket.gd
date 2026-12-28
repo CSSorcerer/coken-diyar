@@ -34,7 +34,8 @@ func test_paket_listesi_tam() -> void:
 		used[act][looks[map["gorunum"]]["takim"]] = true
 		used[act][looks[map["gorunum"]].get("yikim", {}).get("takim", "")] = true
 		for beast: String in map.get("dusmanlar", []) + ([map["boss"]] if map.has("boss") else []):
-			used[act][db.get_data(beast)["model"]] = true
+			if db.has_id(beast): # Verisi henüz gelmeyen canavar: core/acts.gd living.
+				used[act][db.get_data(beast)["model"]] = true
 	for act in [2, 3, 4]:
 		for model: String in used[act]:
 			if model != "" and not used[1].has(model):

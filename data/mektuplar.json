@@ -1,0 +1,11 @@
+{
+ "not": "Ulaşmamış mektuplar (GDD 16, satır 46): kesilen canavarın yanında bazen kalır. Yalnız o perdenin okunmamışı düşer; hepsi okununca düşmez.",
+ "sans": 0.02,
+ "sampiyon_sans": 0.22,
+ "perde": {
+  "1": ["LETTER_01", "LETTER_02", "LETTER_03", "LETTER_04", "LETTER_05", "LETTER_06"],
+  "2": ["LETTER_07", "LETTER_08", "LETTER_09", "LETTER_10", "LETTER_11"],
+  "3": ["LETTER_12", "LETTER_13", "LETTER_14", "LETTER_15", "LETTER_16"],
+  "4": ["LETTER_17", "LETTER_18", "LETTER_19", "LETTER_20", "LETTER_21", "LETTER_22", "LETTER_23", "LETTER_24"]
+ }
+}

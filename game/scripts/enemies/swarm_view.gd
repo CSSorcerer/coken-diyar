@@ -102,7 +102,7 @@ func _fall_down(at: Vector3, data: Dictionary, fell: bool) -> void:
 	_corpses.append(d)
 	if _corpses.size() > corpse_cap:
 		for old in _corpses: # En eskisi yerine batar, birden silinmez.
-			if not old.has("batsin"):
+			if not old.has("batsin") and not old.has("kalsin"):
 				old["batsin"] = old["t"]
 				break
 	if _corpses.size() >= CORPSES:
@@ -191,7 +191,9 @@ func _draw_corpses(delta: float, used: Dictionary) -> void:
 		d["t"] += delta * d.get("yavas", 1.0)
 		d["mix"] = minf(d["mix"] + delta / Anim.BLEND, 1.0)
 		var sink := clampf((d["yas"] - length - lie) / SINK, 0.0, 1.0)
-		if d.has("batsin"):
+		if d.has("kalsin"): # Boss'tan kalan: kapalı kitap.
+			sink = 0.0
+		elif d.has("batsin"):
 			sink = clampf((d["t"] - d["batsin"]) / SINK, sink, 1.0)
 		if not room.is_walkable(d["at"]): # Karosu düştü: ölü de devrilerek iner.
 			d["dusus"] = d.get("dusus", 0.0) + delta

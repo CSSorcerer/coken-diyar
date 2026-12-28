@@ -1,0 +1,75 @@
+{
+ "id": "ENM_011",
+ "ad": "Çan Mantarı",
+ "can": 40,
+ "hiz": 1.5,
+ "hasar": 12,
+ "tecrube": 3,
+ "model": "MDL_074",
+ "davranis": "destek",
+ "destek": {
+  "tur": "iyilestir",
+  "yaricap": 5.0,
+  "oran": 0.12,
+  "bekleme": 4.0,
+  "uyari": 0.8,
+  "susma_can": 0.15
+ },
+ "hamleler": [
+  {
+   "tur": "halka",
+   "yaricap": 2.6,
+   "uyari": 0.9,
+   "bekleme": 5.0,
+   "hasar": 0.6,
+   "etki": {
+    "zehir": [
+     3.0,
+     3.0
+    ]
+   },
+   "klip": "cast",
+   "klip_sn": 1.25,
+   "susma_can": 0.3
+  }
+ ],
+ "yaricap": 0.55,
+ "direnc": {
+  "zehir": 1.0,
+  "ates": -0.25
+ },
+ "olum": {
+  "tur": "devril",
+  "parca": 5,
+  "iz": "spor_leke",
+  "bulut": {
+   "yaricap": 2.0,
+   "sure": 4.0,
+   "etki": {
+    "zehir": [
+     3.0,
+     2.0
+    ]
+   }
+  }
+ },
+ "adlar": 1,
+ "obek_boyut": [
+  1,
+  1
+ ],
+ "yoldas": "ENM_010",
+ "yoldas_adet": [
+  4,
+  6
+ ],
+ "yavru": "ENM_016",
+ "benzersiz_sifa": 0.06,
+ "etki_direnc": {
+  "zehir": 1.0,
+  "korku": 0.5
+ },
+ "yasak_ozellik": [
+  "isinlanan"
+ ]
+}

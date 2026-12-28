@@ -21,3 +21,14 @@ static func name_label(text: String, height: float) -> Label3D:
 	label.pixel_size = 0.007
 	label.position.y = height
 	return label
+
+## Sönük fener: aynı parça, camı kararmış, boyası ışımaz.
+static func unlit(lamp: MeshInstance3D, part: String) -> void:
+	lamp.mesh = Models.mesh(part)
+	for s in lamp.mesh.get_surface_count():
+		var mat: Material = lamp.mesh.surface_get_material(s).duplicate()
+		if mat is ShaderMaterial:
+			mat.set_shader_parameter("nur", 0.0)
+		else:
+			mat.albedo_color = Color(0.05, 0.05, 0.08)
+		lamp.set_surface_override_material(s, mat)

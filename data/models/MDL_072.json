@@ -1,0 +1,17 @@
+{
+ "id": "MDL_072",
+ "ad": "Orman tuzakları ve geçişleri",
+ "sahip": "TRP_010",
+ "betik": "tools/blender/MDL_072.py",
+ "dosya": "assets/models/MDL_072.glb",
+ "ucgen_butce": 9000,
+ "parcalar": [
+  "puf_dip",
+  "puf",
+  "kok_dip",
+  "kok",
+  "isik_mantar",
+  "kok_merdiven",
+  "kovuk_agzi"
+ ]
+}

@@ -104,7 +104,7 @@ func _poison() -> void:
 	var power: float = float(cfg["zehir"][0]) * land.swarm.power
 	for c in list:
 		if land.flat(land.player.position, c["at"]) < c["r"] and not land.player.is_dashing():
-			land.player.afflict("zehir", power, cfg["zehir"][1])
+			land.player.afflict("zehir", float(cfg["zehir"][0]) * land.swarm.damage_power, cfg["zehir"][1])
 			break
 	for i: int in land.swarm.count():
 		if land.swarm.awake[i] and land.swarm.falling[i] <= 0.0 and not _immune(land.swarm, i) and _at(land.swarm.pos[i], list):
@@ -158,7 +158,7 @@ func _burst(c: Dictionary) -> void:
 	var power: float = land.swarm.power
 	land.swarm.damage_area(at, wide, float(cfg["patlama_canavar"]) * power, "ates")
 	if land.flat(land.player.position, at) < wide and not land.player.is_dashing():
-		land.player.health.damage(float(cfg["patlama_hasar"]) * power, 0.6, false, "ates")
+		land.player.health.damage(float(cfg["patlama_hasar"]) * land.swarm.damage_power, 0.6, false, "ates")
 	land.say("spor_patlar", at)
 	land.did.emit("spor_patlar", at, {"yari": wide})
 	heat(at, wide - 0.3)

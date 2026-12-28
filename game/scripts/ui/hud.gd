@@ -41,7 +41,7 @@ func _radius() -> float:
 	return 52.0 if main and main.touch.visible else 60.0
 
 func _center(side: int) -> Vector2:
-	var away := 130.0 if main and main.touch.visible else 368.0
+	var away := 130.0 if main and main.touch.visible else 392.0
 	return Vector2(size.x * 0.5 + away * side, size.y - _radius() - 22.0)
 
 func _process(delta: float) -> void:

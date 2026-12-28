@@ -86,8 +86,8 @@ func _slip(rows: Control, id: String) -> void:
 	Kit.layer(slip, func(ci: Control) -> void:
 		Kit.nine(ci, "kagit", Rect2(Vector2.ZERO, SLIP), Color.WHITE if id == offered or status != "bitti" else Color(0.72, 0.72, 0.74))
 		Kit.draw(ci, "fiyonk", Rect2(500, -4, 60, 40))
-		# Çentikler: her beşincisi çapraz.
-		for k in mini(goal, 20):
+		# Çentikler: her beşincisi çapraz. Sayım dolunca yerini teslim edilecek kişinin adı alır.
+		for k in 0 if status == "hazir" else mini(goal, 20):
 			var at := Vector2(44 + k * 13 + (k / 5) * 8, 150)
 			Kit.draw_turned(ci, "murekkep_%d" % (k % 4), at if k % 5 < 4 else at - Vector2(34, 0), Vector2(26 if k % 5 < 4 else 58, 8), PI * 0.5 if k % 5 < 4 else -0.35, Color(Kit.INK if k < done else Color(Kit.INK, 0.22), 0.9 if k < done else 0.22))
 		Kit.draw_turned(ci, "damga_kare", Vector2(484, 136), Vector2(172, 54), -0.13, Color(tint, 0.85)))
@@ -97,7 +97,7 @@ func _slip(rows: Control, id: String) -> void:
 	if status == "aktif":
 		Kit.label(slip, "%d / %d" % [done, goal], Vector2(330, 138), 20, "Murekkep")
 	elif status == "hazir": # Kime götürülecek?
-		Kit.label(slip, tr(quests.receiver(id) + "_NAME"), Vector2(32, 126), 18, "Murekkep", Kit.WAX, 370.0)
+		Kit.label(slip, "→ " + tr(quests.receiver(id) + "_NAME"), Vector2(32, 134), 21, "Murekkep", Kit.WAX, 370.0)
 	var mark := Kit.label(slip, tr(STATUS[status]), Vector2(405, 130), 20, "MurekkepBaslik", tint)
 	mark.size = Vector2(160, 26)
 	mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

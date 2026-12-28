@@ -2,7 +2,7 @@ extends SceneTree
 ## Arayüz ekranlarının oyun içi resimleri: `bash tools/vitrin_arayuz.sh <ekran,ekran|hepsi> <klasör> [dokun] [tr] [MAP_xxx]`.
 ## Ekranlar: baslik ayar hud canta canta2 karakter yetenek yetenek2 gorev gorev2 satici sandik gecit tus ipucu kol yok (arayüzsüz: çizim farkı için) harita harita2 olum seviye bolge boss. Her resimde o andaki çizim çağrısını da yazar.
 
-const ALL := ["hud", "bolge", "seviye", "canta", "canta2", "karakter", "yetenek", "yetenek2", "gorev", "gorev2", "satici", "sandik", "gecit", "tus", "ayar", "harita", "harita2", "tezgah", "kumar", "kahraman", "yeni", "yetenek3", "boss", "ipucu", "kol", "olum"]
+const ALL := ["hud", "bolge", "seviye", "canta", "canta2", "karakter", "yetenek", "yetenek2", "gorev", "gorev2", "satici", "sandik", "gecit", "dustu", "tus", "ayar", "harita", "harita2", "tezgah", "kumar", "kahraman", "yeni", "yetenek3", "boss", "ipucu", "kol", "olum"]
 
 var main: Node
 var n := 0
@@ -29,8 +29,8 @@ func _fill() -> void:
 	main.hero.points = 3
 	main.hero.skill_points = 2
 	var book: RefCounted = main.skill_view.book
-	book.ranks = {"SKL_001": 3, "SKL_022": 1, "SKL_019": 2, "SKL_020": 1}
-	book.slots.assign(["SKL_001", "SKL_019", "", ""])
+	book.ranks = {"SKL_001": 3, "SKL_022": 1, "SKL_019": 2, "SKL_020": 1, "SKL_031": 1, "SKL_050": 1}
+	book.slots.assign(["SKL_001", "SKL_019", "SKL_031", "SKL_050"])
 	main.quests.state = {"QST_001": {"durum": "aktif", "sayi": 9}, "QST_002": {"durum": "bitti", "sayi": 3}, "QST_003": {"durum": "hazir", "sayi": 10}}
 	main.hero.waypoints = ["MAP_009", "MAP_001"]
 
@@ -51,7 +51,9 @@ func _open(what: String) -> void:
 		"gorev": main.town.journal.open("")
 		"gorev2": main.town.journal.open("QST_004")
 		"satici", "sandik": main.town.screen.open(what)
-		"gecit": main.town.travel_screen.open()
+		"gecit", "dustu":
+			main.town.fallen = "MAP_008" if what == "dustu" else ""
+			main.town.travel_screen.open()
 		"tezgah", "kumar":
 			for row: Array in [["TAS", "tas"], ["RUN", "run"]]:
 				var found := 0

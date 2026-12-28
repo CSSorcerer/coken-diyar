@@ -97,5 +97,5 @@ static func wound(d: Dictionary) -> float:
 	var deep: float = d.get("yara", 0.0)
 	if deep <= 0.0:
 		return 0.0
-	var side := int(fposmod(d["yara_yon"], TAU) / TAU * 16.0) % 16
+	var side := int(fposmod(d.get("yara_yon", 0.0), TAU) / TAU * 16.0) % 16
 	return ceilf(deep * 7.0) * 256.0 + side * 16.0 + roundf(clampf(d.get("sicak", 0.0), 0.0, 1.0) * 15.0)

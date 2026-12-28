@@ -33,7 +33,7 @@ func open() -> void:
 		var text := tr("UI_TOWN") if map == "" else (tr(map + "_NAME") if stop["acik"] else tr("UI_UNKNOWN_PLACE"))
 		var b := Kit.button(stage, text, Rect2(stop["yer"] + Vector2(-124, 34), Vector2(248, 74)), go.bind(map), "Satir", 21)
 		if map == lost and lost != "":
-			b.text = "%s: %s" % [tr("UI_WHERE_FELL"), text]
+			b.text = "%s\n%s" % [tr("UI_WHERE_FELL"), text]
 			b.add_theme_font_size_override("font_size", 18)
 		b.disabled = not stop["acik"] or stop["burada"]
 	Kit.enter(_panel)
@@ -63,7 +63,8 @@ func _paint(ci: Control) -> void:
 		for k in range(2, count - 1):
 			var t := float(k) / count
 			var at := a.lerp(b, t) + Vector2(0, -24 + sin(t * TAU) * 22.0)
-			if absf(at.x - a.x) > 60 and absf(at.x - b.x) > 60:
+			var clear := _stops.all(func(stop: Dictionary) -> bool: return not Rect2(stop["yer"] + Vector2(-136, 24), Vector2(272, 94)).has_point(at)) # Ayak izi yazının altından geçmez.
+			if clear and absf(at.x - a.x) > 48 and absf(at.x - b.x) > 48:
 				Kit.draw_turned(ci, "adim", at, Vector2(26, 26), (b - a).angle() + cos(t * TAU) * 0.4, Color(Kit.WAX, 0.9) if known else Color(Kit.INK, 0.25))
 	for stop in _stops:
 		var mark: String = Kit.MARKS.get(stop["harita"], "yer_mezar") if stop["acik"] else "yer_bilinmez"

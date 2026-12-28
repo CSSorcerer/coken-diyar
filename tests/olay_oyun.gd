@@ -56,18 +56,19 @@ func _script() -> void:
 			hero.health.setup(1e6)
 			swarm.clear()
 		20: # Vuruş: can tam hasar kadar düşer, yeri değişmez.
-			for k in 3:
+			for k in 6:
 				swarm.spawn("ENM_00%d" % (k + 1), main.room.nearest_safe(hero.position + Vector3(k * 2.0 - 2.0, 0, -4)), 0.0)
 		24:
-			for i in 3:
+			for i in 6:
 				before[i] = [swarm.hp[i], swarm.pos[i], swarm.timer[i], swarm.phase[i]]
+				var due: float = swarm.Harm.dealt(swarm, i, 3.0, "fiziksel") # Direnç kuraldır; görüntü ona dokunmaz.
 				swarm.hit(i, 3.0)
-				check(is_equal_approx(before[i][0] - swarm.hp[i], 3.0), "hasar değişti")
+				check(is_equal_approx(before[i][0] - swarm.hp[i], due), "hasar değişti")
 				check(swarm.pos[i] == before[i][1] and swarm.timer[i] == before[i][2] and swarm.phase[i] == before[i][3], "vuruş kuralı bozdu")
 				check(swarm.look[i].has("itme") and swarm.look[i]["yara"] > 0.0, "vuruş izi yok")
 		30, 60, 90:
 			for k in 14:
-				swarm.spawn("ENM_00%d" % (1 + k % 3), main.room.nearest_safe(hero.position + Vector3(cos(k), 0, sin(k)) * 4.0), 0.0)
+				swarm.spawn("ENM_00%d" % (1 + k % 6), main.room.nearest_safe(hero.position + Vector3(cos(k), 0, sin(k)) * 4.0), 0.0)
 		50, 80, 110:
 			swarm.damage_area(hero.position, 30.0, 99999.0)
 			check(swarm.count() == 0, "canavar kaldı")
@@ -81,6 +82,7 @@ func _script() -> void:
 					book.ranks[id] = 1
 					book.slots[0] = id
 					book.cooldowns.clear()
+					hero.carried = false # Koşu kahramanı taşırken başka yetenek kullanılmaz; burada hepsi aynı karede denenir.
 					hero.health.mana = hero.health.max_mana
 					check(book.use(0, hero.position, Vector3(0, 0, -1)), id + " kullanılamadı")
 		300:
@@ -90,6 +92,7 @@ func _script() -> void:
 		360:
 			check(main.ground_loot.drops.all(func(d: Dictionary) -> bool: return d["yas"] > 0.9 and (not d.has("etiket") or d["etiket"].visible)), "düşen ganimetin adı görünmeli")
 			var count: int = main.ground_loot.drops.size()
+			main.inventory.bag.clear() # Önceki denemenin kaydından dolu gelebilir.
 			main.ground_loot.pick_nearest(3.0)
 			check(main.ground_loot.drops.size() == count - 1, "eşya alınmalı")
 		380:

@@ -4,7 +4,7 @@
  "sahip": "ENM_032",
  "betik": "tools/blender/MDL_096.py",
  "dosya": "assets/models/MDL_096.glb",
- "ucgen_butce": 3000,
+ "ucgen_butce": 1600,
  "klipler": [
   "idle",
   "run",

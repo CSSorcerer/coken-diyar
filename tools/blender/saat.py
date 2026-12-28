@@ -3,6 +3,7 @@ Dakikanın yasası: burada hiçbir şey bitmedi. Dalga inerken durdu (su bedende
 saniye vururken durdu. Her kadran on ikiye bir kalayı gösterir ve hiçbirinin vurduğu görülmez.
 Deniz yeşili = asılı dalga, kehribar = yanmayan yazının koru, yeşil = canavarın gözü (yolda kalmışın mührü), altın göz = varan (yalnız Müdür'ün son kliplerinde)."""
 from ocak import *
+from orman import yer_ver
 import posta
 
 KADRAN, SICIL, IADE_, BALIK, ILAN, SANDIK, YUZ, EMIR, KOR_YAZI, RESIM, BEKCI, SANIYE, SOZLESME, FENER_ARMA, KARA_ZARF, YARIN = range(16)
@@ -48,7 +49,7 @@ def resimler():
         orta(d, 14, "My dearest", 86, INK, 2); yazi(d, (40, 210, 344, 372), 4, INK, 9)
     def emir(d): d.rectangle([0, 0, 384, 384], fill=KAGIT); orta(d, 6, "ORDER", 110, INK, 4); orta(d, 64, "13", 180, IS, 6); yazi(d, (40, 304, 344, 378), 2, INK, 9)
     def kor_yazi(d): # Yanmayan mürekkep: kor hâlinde el yazısı; kenarı koyu, içi parlak
-        st = rnd.getstate(); yazi(d, (4, 10, 380, 374), 4, (190, 62, 14, 255), 30, .8); rnd.setstate(st); yazi(d, (4, 10, 380, 374), 4, (255, 186, 74, 255), 14, .8)
+        st = rnd.getstate(); yazi(d, (4, 10, 380, 374), 4, (150, 44, 12, 255), 24, .8); rnd.setstate(st); yazi(d, (4, 10, 380, 374), 4, (255, 170, 58, 255), 13, .8)
     def resim(d): # Elif'in çizdiği: geceye karşı bir fener, masada çalışan babası, kapıda bekleyen kendisi
         d.rectangle([2, 2, 382, 382], fill=(232, 220, 186, 255), outline=(150, 130, 96, 255), width=8); L, G = (74, 66, 130, 255), (232, 150, 40, 255)
         d.line([(36, 214), (196, 214)], fill=L, width=13); d.line([(56, 214), (56, 286)], fill=L, width=11); d.line([(176, 214), (176, 286)], fill=L, width=11); d.ellipse([86, 100, 140, 154], outline=L, width=11); d.line([(113, 154), (113, 212)], fill=L, width=12); d.line([(113, 170), (164, 206)], fill=L, width=10); d.line([(84, 96), (142, 96)], fill=L, width=12)
@@ -73,11 +74,11 @@ def resimler():
     p = pathlib.Path(tempfile.mkdtemp()) / "saat.png"; sheet.save(p); return str(p)
 posta._sheet[0] = resimler()
 
-def dalga(name, dark="03191f", mid="0f5c66", light_="7fe0d2", kopuk_=.75, **kw):
+def dalga(name, dark="03191f", mid="0f5c66", light_="7fd2e4", kopuk_=.75, **kw):
     """Asılı deniz: dipte kara yeşil, sırtında ışık ağı, üst kenarında köpük. Işık ağı doygundur; oyunda ağır ağır parlar (`nur`)."""
     m = paint(name, dark, mid, light_, **{**dict(scale=1.8, stroke=(1.2, 1.2, 2.4), edge=1.0, bump=.5), **kw}); d = Dugum(m); c, h = d.boya(); geo = d.nt.nodes.new("ShaderNodeNewGeometry"); w = d.n("ShaderNodeVectorMath", "ADD", i0=geo.outputs["Position"], i1=d.at("kayma")).outputs[0]
     q = d.n("ShaderNodeVectorMath", "ADD", i0=w, i1=d.n("ShaderNodeVectorMath", "SCALE", i0=d.n("ShaderNodeTexNoise", i0=w, i2=4.0).outputs[1], i3=.22).outputs[0]).outputs[0]
-    e = d.vor(d.n("ShaderNodeMapping", i0=q, i3=V((1, 1, .55))).outputs[0], 6.5, True).outputs[0]; a = d.S(e, .085, .012); c = d.X(d.M("MULTIPLY", a, .8), c, linear("4fd6c4")); up = d.sep(geo.outputs["Normal"])[2]
+    e = d.vor(d.n("ShaderNodeMapping", i0=q, i3=V((1, 1, .55))).outputs[0], 6.5, True).outputs[0]; a = d.S(e, .085, .012); c = d.X(d.M("MULTIPLY", a, .8), c, linear("52c4e0")); up = d.sep(geo.outputs["Normal"])[2]
     kopuk = d.M("MULTIPLY", d.S(d.M("ADD", up, d.M("MULTIPLY", d.M("SUBTRACT", d.noi(w, 9.0, 4.0, .7), .5), 1.6)), .62, .86), kopuk_); return d.bitir(d.X(kopuk, c, linear("e4fbf2")), d.M("ADD", h, d.M("MULTIPLY", a, .5)))
 
 def midyeli(m, guc=.6, renk="c9c4b0"):
@@ -89,11 +90,11 @@ def midyeli(m, guc=.6, renk="c9c4b0"):
 def islak(m, z0, z1, renk="0a2a30", guc=.75):
     """z1'den z0'a inildikçe ıslanan, tuz çizgisi tutmuş kumaş."""
     d = Dugum(m); c, h = d.boya(); geo = d.nt.nodes.new("ShaderNodeNewGeometry"); z = d.M("ADD", d.sep(geo.outputs["Position"])[2], d.M("MULTIPLY", d.M("SUBTRACT", d.noi(geo.outputs["Position"], 5.0, 4.0), .5), .30)); a = d.S(z, z1, z0)
-    tuz = d.M("MULTIPLY", d.S(z, z1 - .02, z1 + .01), d.S(z, z1 + .06, z1 + .025)); c = d.X(d.M("MULTIPLY", a, guc), c, linear(renk)); return d.bitir(d.X(d.M("MULTIPLY", tuz, .7), c, linear("cfe0d4")), h)
+    tuz = d.M("MULTIPLY", d.S(z, z1 - .02, z1 + .01), d.S(z, z1 + .035, z1 + .015)); c = d.X(d.M("MULTIPLY", a, guc), c, linear(renk)); return d.bitir(d.X(d.M("MULTIPLY", tuz, .7), c, linear("cfe0d4")), h)
 
 def yanik(m, guc=.5, kor=True, olcek=1.0):
-    """Yanık kâğıt: leke leke kömür, sınırında hâlâ sönmemiş ince kor çizgisi."""
-    d = Dugum(m); c, h = d.boya(); geo = d.nt.nodes.new("ShaderNodeNewGeometry"); w = d.n("ShaderNodeVectorMath", "ADD", i0=geo.outputs["Position"], i1=d.at("kayma")).outputs[0]; n = d.noi(w, 3.4 * olcek, 6.0, .72); e = .66 - guc * .32
+    """Yanık kâğıt: leke leke kömür, sınırında hâlâ sönmemiş ince kor çizgisi. Köşenin `yer` z'si (0-1) yanmaya yakınlığıdır (etek ucu)."""
+    d = Dugum(m); c, h = d.boya(); geo = d.nt.nodes.new("ShaderNodeNewGeometry"); w = d.n("ShaderNodeVectorMath", "ADD", i0=geo.outputs["Position"], i1=d.at("kayma")).outputs[0]; n = d.M("ADD", d.noi(w, 3.4 * olcek, 6.0, .72), d.M("MULTIPLY", d.M("POWER", d.sep(d.at("yer"))[2], 3.0), .30)); e = .66 - guc * .32
     c = d.X(d.S(n, e - .09, e), c, linear("5a2e16")); c = d.X(d.S(n, e - .02, e + .012), c, linear("0b0809"))
     if kor: b = d.M("MULTIPLY", d.S(n, e - .018, e - .004), d.S(n, e + .022, e + .006)); c = d.X(b, c, linear("ffae3c"))
     return d.bitir(c, d.M("SUBTRACT", h, d.M("MULTIPLY", d.S(n, e - .02, e + .02), .5)))
@@ -112,3 +113,23 @@ def etek(prof, a0, a1, n, mat, kalin=.008, dis=None):
     return yaprak(rows, mat, kalin)
 
 def goz_kirp(t, a): return key(t, (a - .025, 1), (a, .1), (a + .025, 1))
+
+def cizgili(m, renk, adim=.075, eksen=2, oran=.5, guc=.85):
+    """Enine çizgili kumaş (tayfa fanilası) ya da yiv."""
+    d = Dugum(m); c, h = d.boya(); geo = d.nt.nodes.new("ShaderNodeNewGeometry"); z = d.M("ADD", d.sep(geo.outputs["Position"])[eksen], d.M("MULTIPLY", d.noi(geo.outputs["Position"], 4.0), .02)); f = d.M("FRACT", d.M("DIVIDE", z, adim))
+    return d.bitir(d.X(d.M("MULTIPLY", d.S(d.M("ABSOLUTE", d.M("SUBTRACT", f, .5)), oran * .5 + .04, oran * .5 - .04), guc), c, linear(renk)), h)
+
+def midye(p, n, r, h, mat, ic, k=6):
+    """Ağzı açık tek midye: konik kabuk, koyu ağız (4k + k-2 üçgen)."""
+    out = []; m = yonel(p, n); o = R(0, 6)
+    for prof, mt, cap in (([(1, 0), (.62, 1), (.46, .98)], mat, 0), ([(.46, .98), (.36, .5)], ic, 1)):
+        bm = bmesh.new(); S = [[bm.verts.new(m @ V((math.cos(o + math.tau * j / k) * r * q, math.sin(o + math.tau * j / k) * r * q, h * z))) for j in range(k)] for q, z in prof]
+        for a, b in zip(S, S[1:]):
+            for j in range(k): bm.faces.new((a[j], a[(j + 1) % k], b[(j + 1) % k], b[j]))
+        if cap: bm.faces.new(S[-1])
+        bm.normal_update(); out.append(kabuk(bm, mt, 38))
+    return out
+
+def yigin(mat, r=.42, h=.10, n=9):
+    """Kül ya da cüruf öbeği; ölünce büyür."""
+    return tube([(V((0, 0, .003)), r), (V((.02, 0, h * .45)), r * .62), (V((.0, .01, h)), r * .12)], mat, n, .02)

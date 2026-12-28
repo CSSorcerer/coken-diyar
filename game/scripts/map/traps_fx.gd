@@ -4,6 +4,7 @@ extends RefCounted
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
 const SPORE := Color(0.72, 0.8, 0.28)
 const ICE := Color(0.72, 0.92, 1.0)
+const STEAM := Color(0.86, 0.83, 0.84)
 
 static func _say(w: Node3D, data: Dictionary, key: String, at: Vector3) -> void:
 	var name_: String = (data.get("ses", {}) as Dictionary).get(key, "")
@@ -33,6 +34,24 @@ static func stirred(w: Node3D, id: String, at: Vector3, time: float, data: Dicti
 				s.later(time * n / 6.0, func() -> void:
 					s.sprites.fly(Sprites.SPARK, Sprites.FACE, at + Vector3(randf_range(-0.6, 0.6), 2.4, randf_range(-0.6, 0.6)), Vector3(0, -0.5, 0), 1.0, 0.13, 0.08, ICE, 0.7, 5.0))
 
+		"buhar": # Vana titrer: ızgaradan önce sızıntı, sonra uğultu gelir; üstündeki küller havalanır.
+			for n in 5:
+				s.later(time * n / 5.0, func() -> void:
+					s.puff(at + Vector3(randf_range(-0.6, 0.6), 0.15, randf_range(-0.6, 0.6)), 1, 0.25 + 0.1 * n, 0.4, STEAM, Vector3(0, 1.2 + n * 0.3, 0))
+					s.sprites.fly(Sprites.SPARK, Sprites.FACE, at + Vector3(randf_range(-0.7, 0.7), 0.1, randf_range(-0.7, 0.7)), Vector3(0, 1.8, 0), 0.6, 0.09, 0.03, Color(1.0, 0.5, 0.15), 1.0))
+
+## Sarkaç dipten geçti: yerdeki kül iki yana açılır.
+static func passed(w: Node3D, trap: Dictionary, data: Dictionary) -> void:
+	var at: Vector3 = trap["node"].position
+	_say(w, data, "gecer", at)
+	var s: Node3D = w.land.stage()
+	if s == null or not s.seen(at, 14.0):
+		return
+	var way: Vector3 = trap["node"].basis.x * signf(cos(TAU * trap["time"] / float(data["periyot"])))
+	s.gust(at, 2.4, 0.7, 0.4)
+	for side: float in [-0.3, 0.3]:
+		s.sprites.fly(Sprites.MIST, Sprites.FACE, at + way.cross(Vector3.UP) * side + Vector3(0, 0.15, 0), way * 2.4 + way.cross(Vector3.UP) * side * 3.0, 0.7, 0.3, 0.9, Color(0.6, 0.55, 0.5, 0.35), 0.1, 0.0, 2.0)
+
 static func fired(w: Node3D, _id: String, at: Vector3, data: Dictionary) -> void:
 	if not data.has("gorunus") or data["davranis"] == "ray":
 		return
@@ -40,8 +59,22 @@ static func fired(w: Node3D, _id: String, at: Vector3, data: Dictionary) -> void
 	var s: Node3D = w.land.stage()
 	if s == null:
 		return
-	var wide: float = data["yaricap"]
+	var wide: float = data.get("yaricap", 0.85)
 	match data["gorunus"]:
+		"buhar":
+			for n in int(float(data["aktif"]) / 0.12):
+				s.later(n * 0.12, func() -> void:
+					var from := at + Vector3(randf_range(-0.55, 0.55), 0.3, randf_range(-0.55, 0.55))
+					s.sprites.fly(Sprites.MIST + randi() % 2, Sprites.FACE, from, Vector3(randf_range(-0.4, 0.4), randf_range(3.0, 4.4), randf_range(-0.4, 0.4)), 0.9, 0.5, 1.7, Color(STEAM, 0.42), 0.35, 0.0, 1.6))
+			s.sprites.burst(Sprites.LETTER, Sprites.TUMBLE, at + Vector3(0, 0.4, 0), 2, 1.6, 2.2, 0.26, Color(0.9, 0.7, 0.45), 0.3, 1.5, Vector3(0, 3.2, 0), 1.2) # Basınç bir iki mektubu geri verir.
+			s.sprites.mark(Sprites.RIPPLE, at, wide * 2.2, 12.0, Color(0.05, 0.04, 0.05, 0.6), randf() * TAU) # Islak halka kurur.
+			s.gust(at, 3.0, 0.9)
+			s.flash(at + Vector3(0, 0.4, 0), Color(1.0, 0.55, 0.2), 1.6, 0.6, 3.5)
+			s.shaken.emit(0.08)
+		"sarkac":
+			s.sprites.burst(Sprites.SPARK, Sprites.STREAK, at + Vector3(0, 0.9, 0), 8, 5.0, 0.5, 0.13, Color(1.0, 0.8, 0.4), 1.0, 9.0)
+			s.puff(at, 3, 0.8)
+			s.shaken.emit(0.22)
 		"puf":
 			s.puff(at + Vector3(0, 0.3, 0), 10, wide * 0.75, 0.6, SPORE)
 			s.sprites.fly(Sprites.PUFFRING, Sprites.FLAT, at + Vector3(0, 0.15, 0), Vector3.ZERO, 0.55, 0.8, wide * 2.2, SPORE, 0.7)

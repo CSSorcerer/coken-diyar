@@ -6,7 +6,9 @@ signal heard(what: String, at: Vector3) ## Ses olayı ve yeri (sound_events.gd k
 signal did(what: String, at: Vector3, data: Dictionary) ## Oyun olayı: görev ve canavar beyni dinleyebilir.
 
 const KINDS := {"spor_bulutu": "spores", "ziplatan_sapka": "caps", "parlak_mantar": "glowcaps", "kaygan_buz": "ice", "buz_cokmesi": "cracking", "ray": "rails",
-	"karanlik": "dark", "ruzgar": "wind", "durgun_balon": "still", "soguk": "chill", "buz_ada": "floes"}
+	"karanlik": "dark", "ruzgar": "wind", "durgun_balon": "still", "soguk": "chill", "buz_ada": "floes",
+	"bant": "belt", "kul_yagmuru": "ash", "durus": "halt", "cark": "cogs"}
+const FIRST := ["ray", "bant", "cark"]
 const Floes := preload("res://game/scripts/map/mechanics/floes.gd")
 
 static var _rules := {}
@@ -38,7 +40,7 @@ func build(main_node: Node, map: Dictionary, rows: Array, seed_value: int) -> vo
 	var list: Array = (map.get("mekanik", []) as Array).duplicate()
 	if map.get("cokme_gorunum", "") == "buz":
 		list.append({"tur": "buz_cokmesi"})
-	list.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["tur"] == "ray" and b["tur"] != "ray") # Ray düz hat ister, önce o seçer.
+	list.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["tur"] in FIRST and not b["tur"] in FIRST) # Düz hat ve geniş yer isteyen önce seçer.
 	for row: Dictionary in list:
 		open(row["tur"], row, dice)
 

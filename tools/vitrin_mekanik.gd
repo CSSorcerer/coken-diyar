@@ -2,6 +2,7 @@ extends RefCounted
 ## Bölge mekaniği ve 2.-3. perde tuzaklarının sahneleri (vitrin.gd): `mekanik:<ad>`; harita o mekaniğe göre geçici değiştirilir, 30. karede olay başlar.
 ## Adlar: spor | sporates | sapka | ucus | mantar | buz | catlak | ray | karanlik | ruzgar | balon | ayaz | puf | kok | sarkit | vagon | merdiven
 
+const Act4 := preload("res://tools/vitrin_perde4.gd") ## bant | kul | durus | cark | buhar | sarkac
 const NEED := {"spor": "spor_bulutu", "sporates": "spor_bulutu", "sapka": "ziplatan_sapka", "ucus": "ziplatan_sapka", "mantar": "parlak_mantar", "buz": "kaygan_buz", "catlak": "buz_cokmesi",
 	"ray": "ray", "vagon": "ray", "karanlik": "karanlik", "ruzgar": "ruzgar", "balon": "durgun_balon", "ayaz": "soguk"}
 const TRAP := {"puf": "TRP_010", "kok": "TRP_011", "sarkit": "TRP_012", "vagon": "TRP_013"}
@@ -18,6 +19,10 @@ static func draft(id: String, db: Node) -> void:
 
 static func prepare(id: String, what: String, db: Node) -> void:
 	var map: Dictionary = db.get_data(id)
+	if Act4.NEED.has(what) or Act4.TRAP.has(what):
+		map["mekanik"] = [{"tur": Act4.NEED[what]}] if Act4.NEED.has(what) else []
+		map["tuzaklar"] = [Act4.TRAP[what]] if Act4.TRAP.has(what) else []
+		return
 	map["mekanik"] = [{"tur": NEED[what]}] if NEED.has(what) and what != "catlak" else []
 	if what == "catlak":
 		map["cokme_gorunum"] = "buz"
@@ -48,7 +53,8 @@ static func start(main: Node, what: String) -> void:
 					at = one["sus"]["at"]
 		"merdiven":
 			at = main.exit_at
-	if what in ["puf", "kok", "sarkit"]:
+	at = Act4.start(land, what) if Act4.start(land, what) != Vector3.INF else at
+	if what in ["puf", "kok", "sarkit", "buhar", "sarkac"]:
 		at = main.traps.list[mini(1, main.traps.list.size() - 1)]["node"].position
 	spot = at
 	main.town._place(main.room.nearest_safe(at + Vector3(0.0, 0, 2.7 if what in ["merdiven", "sarkit"] else 2.2)))
@@ -62,6 +68,7 @@ static func step(main: Node, what: String, n: int) -> void:
 		main.get_node("Olaylar").sprites.clear() # Geliş ışığı resme karışmasın.
 	for i: int in main.swarm_view.swarm.count():
 		main.swarm_view.swarm.hp[i] = 500.0
+	Act4.step(main, what, n, spot)
 	match what:
 		"spor", "sporates":
 			if n == 30:

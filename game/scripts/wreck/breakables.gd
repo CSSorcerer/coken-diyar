@@ -4,7 +4,7 @@ extends RefCounted
 
 const Collapse := preload("res://game/scripts/wreck/collapse.gd")
 const Painted := preload("res://game/scripts/map/painted.gd")
-const BIG := ["sutun", "sutun_kirik", "melek", "agac", "lahit", "duvar", "buz_sutun"] ## Yalnız ağır darbe yıkar.
+const BIG := ["sutun", "sutun_kirik", "melek", "agac", "lahit", "duvar", "buz_sutun", "kadran", "disli"] ## Yalnız ağır darbe yıkar.
 const NEARBY := 1.9 ## Darbe yarıçapının bu katına kadar fener sallanır, mum titrer.
 const HEAVY := 40.0 ## Bundan güçlü darbe büyük yapının dibini çatlatır.
 
@@ -22,6 +22,8 @@ static func kind_of(prop: Dictionary) -> String:
 	if part == "sarkit":
 		return "kristal"
 	var head := part.get_slice("_", 0)
+	if part in ["boru_dikey", "numara_makinesi", "kadran_cam", "disli_orta"] or part.begins_with("mektup_yigini"): # Ocak ve kule (collapse_brass.gd).
+		return head
 	return head if head in ["duvar", "mezar", "vazo", "mantar", "kristal"] and not part.ends_with("kirik") and not part.begins_with("mantar_dev") else ""
 
 ## Bölgenin içinde, ayakta duran karodaki süsler.

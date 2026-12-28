@@ -145,9 +145,35 @@
  },
  "4": {
   "gerek": [
-   2
+   2,
+   4
   ],
-  "dosya": []
+  "dosya": [
+   "assets/models/MDL_091.glb",
+   "assets/models/MDL_091_sade.glb",
+   "assets/textures/pirinc_renk.jpg",
+   "assets/textures/pirinc_kabartma.png",
+   "assets/models/MDL_092.glb",
+   "assets/textures/kirik_saat_renk.jpg",
+   "assets/textures/kirik_saat_kabartma.png",
+   "assets/models/MDL_093.glb",
+   "assets/textures/tuzak_saat_renk.jpg",
+   "assets/textures/tuzak_saat_kabartma.png",
+   "assets/audio/SFX_203.ogg",
+   "assets/audio/SFX_203_2.ogg",
+   "assets/audio/SFX_204.ogg",
+   "assets/audio/SFX_204_2.ogg",
+   "assets/audio/SFX_204_3.ogg",
+   "assets/audio/SFX_205.ogg",
+   "assets/audio/SFX_206.ogg",
+   "assets/audio/SFX_207.ogg",
+   "assets/audio/SFX_208.ogg",
+   "assets/audio/SFX_209.ogg",
+   "assets/audio/SFX_209_2.ogg",
+   "assets/audio/SFX_209_3.ogg",
+   "assets/audio/SFX_210.ogg",
+   "assets/audio/SFX_210_2.ogg"
+  ]
  },
  "102": {
   "gerek": [

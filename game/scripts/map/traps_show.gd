@@ -61,7 +61,10 @@ static func pose(w: Node3D, trap: Dictionary, data: Dictionary, delta: float) ->
 			part.visible = high > 0.0
 			part.scale = Vector3(1.0, maxf(high, 0.01), 1.0)
 		"sallan":
+			var before := part.rotation.z
 			part.rotation.z = w._angle(trap)
+			if signf(before) != signf(part.rotation.z) and delta > 0.0 and data.has("gorunus"):
+				w.Fx.passed(w, trap, data)
 		"kapak":
 			var open := 0.0
 			if trap["mektup"] > 0:

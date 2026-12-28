@@ -29,6 +29,7 @@ var player: Node3D
 var swarm: RefCounted
 var list: Array[Dictionary] = []
 var letters: Array[Dictionary] = [] ## Uçan yanan mektuplar (TRP_005).
+var haste := 1.0 ## Üç regülatör durunca tuzaklar yarı hızlanır (mechanics/halt.gd).
 var types: Array = [] ## Bölgenin tuzak türleri.
 var land := Mechanics.new() ## Bölge mekaniği: tuzakla birlikte durur ve gizlenir.
 
@@ -41,6 +42,7 @@ func build(rows: Array, kinds: Array, seed_value: int) -> void:
 		trap["node"].free()
 	list.clear()
 	letters.clear()
+	haste = 1.0
 	types = kinds
 	land.room = room
 	land.player = player
@@ -91,7 +93,7 @@ func _process(delta: float) -> void:
 		# Karosu düşen tuzak da gider.
 		node.visible = room.is_walkable(node.position)
 		if node.visible and node.position.distance_to(player.position) <= ACTIVE_RANGE:
-			_tick(trap, delta)
+			_tick(trap, delta * haste)
 
 func _tick(trap: Dictionary, delta: float) -> void:
 	var data: Dictionary = defs[trap["id"]]

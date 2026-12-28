@@ -44,6 +44,7 @@ func setup(main_node: Node3D, ruin: Node3D) -> void:
 	for part: String in PARTS:
 		parts[part].start()
 	add_to_group("goruntu")
+	add_to_group("olay_sahnesi") # Yıkım buradan mektup savurur (wreck/collapse_brass.gd).
 
 func apply_quality() -> void:
 	sprites.setup(cfg["sinir"], Settings.quality(), int(wreck.cfg["sinir"]["ucan"][Settings.quality()]))

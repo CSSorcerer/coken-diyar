@@ -3365,5 +3365,37 @@
  "SFX_194": {
   "ad": "zırh yara alır: göçen emaye, titreyen kapak",
   "status": "active"
+ },
+ "SFX_203": {
+  "ad": "bant yürür: makara gıcırdar, zincir baklaları geçer",
+  "status": "active"
+ },
+ "SFX_204": {
+  "ad": "mektup ocağa düşer: kâğıt kıvrılır, parlar, biter",
+  "status": "active"
+ },
+ "SFX_205": {
+  "ad": "baca öksürür: tıkanan hava, dökülen is",
+  "status": "active"
+ },
+ "SFX_206": {
+  "ad": "kül iner: boğuk hışırtı, bütün sesleri örter",
+  "status": "active"
+ },
+ "SFX_207": {
+  "ad": "kule ağırlaşır: çarklar birer birer yavaşlar",
+  "status": "active"
+ },
+ "SFX_208": {
+  "ad": "zaman durur: tek tik, sonra sağırlık",
+  "status": "active"
+ },
+ "SFX_209": {
+  "ad": "çark takırdar: diş dişe geçer",
+  "status": "active"
+ },
+ "SFX_210": {
+  "ad": "buhar püskürür: vana atar, ızgara titrer",
+  "status": "active"
  }
 }

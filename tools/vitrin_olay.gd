@@ -1,10 +1,10 @@
 extends RefCounted
 ## Olay sahneleri (vitrin.gd, T-F06): `olay:<ad>`; 30. karede olay başlar, oyun kamerasının yakınından çekilir.
-## Adlar: yuru | mermi | vurus | tumsek | gozcu | toslayan | bekci | ates | uyari | patlama | koli | iz | atilma | dusus | topla | benzersiz | seviye | iksir | dusukcan | oldu | uyanis | kapi | gecit | merdiven | karga | bosta
+## Adlar: yuru | mermi | vurus | tumsek | gozcu | toslayan | bekci | donen | yasci | guve | ates | uyari | patlama | koli | iz | atilma | dusus | topla | benzersiz | seviye | iksir | dusukcan | oldu | uyanis | kapi | gecit | merdiven | karga | bosta
 
 const START := 30
 const ZOOM := 0.62 ## Oyun kamerasının bu kadarı uzaklıkta: ayrıntı resimde seçilsin.
-const KINDS := {"tumsek": "ENM_001", "gozcu": "ENM_002", "toslayan": "ENM_003", "bekci": "BOS_001", "vurus": "ENM_001", "ates": "ENM_002", "uyari": "ENM_003"}
+const KINDS := {"tumsek": "ENM_001", "gozcu": "ENM_002", "toslayan": "ENM_003", "bekci": "BOS_001", "donen": "ENM_004", "yasci": "ENM_005", "guve": "ENM_006", "vurus": "ENM_001", "ates": "ENM_002", "uyari": "ENM_003"}
 
 static var walk := Vector2.ZERO
 
@@ -39,7 +39,7 @@ static func step(main: Node, scene: String, n: int) -> void:
 	if n == 12 and scene != "bosta":
 		main.get_node("Olaylar").sprites.clear() # Geliş ışığı resme karışmasın.
 	hero.steer = walk if n > 10 else Vector2.ZERO
-	if scene in ["vurus", "tumsek", "gozcu", "toslayan", "bekci"]:
+	if scene in ["vurus", "tumsek", "gozcu", "toslayan", "bekci", "donen", "yasci", "guve"]:
 		for i in swarm.count(): # Dursunlar: olay görünsün.
 			swarm.pos[i] = swarm.home[i]
 			swarm.timer[i] = 5.0
@@ -71,7 +71,7 @@ static func step(main: Node, scene: String, n: int) -> void:
 				hero.health.mana = 100.0
 				main.skill_view.use(0)
 	match scene:
-		"tumsek", "gozcu", "toslayan", "bekci":
+		"tumsek", "gozcu", "toslayan", "bekci", "donen", "yasci", "guve":
 			swarm.hit(0, 99999.0)
 		"patlama", "koli", "iz":
 			for k in 4:

@@ -116,7 +116,13 @@ func _draw() -> void:
 			notes.append([b.position + Vector2(-20, b.size.y + 17), _label(tab), b.size.x + 40, 18, Kit.CREAM])
 	if not target.is_empty():
 		Kit.draw(self, "cubuk_dolgu", Rect2(bar.position + Vector2(11, 8), Vector2((bar.size.x - 22) * target["oran"], 18)))
-		notes.append([bar.position + Vector2(0, 23), target["ad"], bar.size.x, 18, target["renk"]])
+		if target["kapali"]: # Karartılmış: adı ve canı siyah şerit altında.
+			for k in 3:
+				Kit.draw(self, "beyaz", Rect2(bar.position + Vector2(16 + k * 92, 9 + (k % 2) * 2), Vector2(84, 14)), Color(0.02, 0.02, 0.03))
+		else:
+			notes.append([bar.position + Vector2(0, 23), target["ad"], bar.size.x, 18, target["renk"]])
+		if target["ozellik"] != "":
+			notes.append([bar.position + Vector2(-60, 50), target["ozellik"], bar.size.x + 120, 15, Color(0.86, 0.78, 0.62)])
 	for row: Array in [[main.town.talk_button, "interact"], [main.town.quest_button, "quest"]]:
 		var b: Button = row[0]
 		if _desktop and b.visible and main.town.near != "" and (Pad.active or row[1] != "quest"):
@@ -138,5 +144,6 @@ func _target() -> Dictionary:
 	if not _desktop or main.town.inside or not main.mouse.active or i < 0 or i >= swarm.count() or swarm.boss_index() >= 0:
 		return {}
 	var full: float = swarm.mind[i]["tam"]
-	return {"oran": clampf(swarm.hp[i] / full, 0.0, 1.0), "ad": swarm.Traits.full_name(swarm, i),
+	return {"oran": 1.0 if swarm.Late.hidden(swarm, i) else clampf(swarm.hp[i] / full, 0.0, 1.0), "kapali": swarm.Late.hidden(swarm, i),
+		"ozellik": swarm.Traits.gifts(swarm, i) if swarm.title[i] != "" else "", "ad": swarm.Traits.full_name(swarm, i),
 		"renk": [Kit.CREAM, Color(0.62, 0.76, 1.0), Color(1.0, 0.85, 0.4)][swarm.champion[i]]}

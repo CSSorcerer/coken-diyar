@@ -9482,6 +9482,92 @@
    "en_cok": 1,
    "bekleme": 2,
    "onem": 0
+  },
+  "buz_kurulur": {
+   "ses": [
+    "SFX_269"
+   ],
+   "uzaklik": 16,
+   "en_cok": 2,
+   "bekleme": 0.2,
+   "onem": 2
+  },
+  "buz_patlar": {
+   "ses": [
+    "SFX_270"
+   ],
+   "uzaklik": 18,
+   "en_cok": 2,
+   "bekleme": 0.15,
+   "onem": 2
+  },
+  "kuf": {
+   "ses": [
+    "SFX_271"
+   ],
+   "ton": 0.8,
+   "db": -11,
+   "uzaklik": 9,
+   "perde": 0.14,
+   "en_cok": 2,
+   "bekleme": 0.5,
+   "onem": 0
+  },
+  "kuf_basildi": {
+   "ses": [
+    "SFX_271"
+   ],
+   "db": 2,
+   "uzaklik": 10,
+   "bekleme": 0.4,
+   "onem": 1
+  },
+  "ayna_hazir": {
+   "ses": [
+    "SFX_272"
+   ],
+   "uzaklik": 15,
+   "en_cok": 2,
+   "bekleme": 0.4,
+   "onem": 2,
+   "perde": 0.02
+  },
+  "ayna_dondurur": {
+   "ses": [
+    "SFX_273"
+   ],
+   "uzaklik": 16,
+   "en_cok": 3,
+   "bekleme": 0.06,
+   "onem": 2
+  },
+  "silkinir": {
+   "ses": [
+    "SFX_274"
+   ],
+   "uzaklik": 13,
+   "en_cok": 2,
+   "bekleme": 0.6,
+   "onem": 1
+  },
+  "ikiz": {
+   "ses": [
+    "SFX_275"
+   ],
+   "uzaklik": 16,
+   "en_cok": 2,
+   "bekleme": 0.3,
+   "onem": 2
+  },
+  "damga_iner": {
+   "ses": [
+    "SFX_276"
+   ],
+   "arayuz": true,
+   "en_cok": 1,
+   "bekleme": 0.5,
+   "onem": 3,
+   "perde": 0
   }
  }
 }

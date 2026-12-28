@@ -7,7 +7,7 @@ signal shaken(strength: float)
 
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
 const Settings := preload("res://game/scripts/core/settings.gd")
-const PARTS := ["steps", "hits", "bolts", "deaths", "skill_fx", "dash_fx", "loot_fx", "moments", "wildlife", "land_fx"]
+const PARTS := ["steps", "hits", "bolts", "deaths", "skill_fx", "dash_fx", "loot_fx", "moments", "wildlife", "land_fx", "trait_fx"]
 const LIGHTS := 2 ## Olay ışığı; fenerlerle birlikte 6'yı geçmez (GDD 08).
 
 var main: Node3D

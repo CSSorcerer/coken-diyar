@@ -3517,5 +3517,37 @@
  "SFX_210": {
   "ad": "buhar püskürür: vana atar, ızgara titrer",
   "status": "active"
+ },
+ "SFX_269": {
+  "ad": "kırağı halkası kapanır: buz gerilir, incelir",
+  "status": "active"
+ },
+ "SFX_270": {
+  "ad": "kırağı halkası patlar: cam gibi dağılan buz",
+  "status": "active"
+ },
+ "SFX_271": {
+  "ad": "küfe basılır: ıslak, sönük, kabarcıklı",
+  "status": "active"
+ },
+ "SFX_272": {
+  "ad": "ayna dolar: camın kenarında gezen parmak",
+  "status": "active"
+ },
+ "SFX_273": {
+  "ad": "mermi göndericisine döner: çın ve vınlama",
+  "status": "active"
+ },
+ "SFX_274": {
+  "ad": "ibre silkinir: iki ters tik",
+  "status": "active"
+ },
+ "SFX_275": {
+  "ad": "iki nüsha ayrılır: karbon kâğıdı kopar, ses ikiye bölünür",
+  "status": "active"
+ },
+ "SFX_276": {
+  "ad": "yeni deneme damgası: tok basış, ip gerilir, zil uzakta",
+  "status": "active"
  }
 }

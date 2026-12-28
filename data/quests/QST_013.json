@@ -1,0 +1,11 @@
+{
+ "id": "QST_013",
+ "ad": "On Üçüncü Tabak",
+ "veren": "NPC_005",
+ "tur": "etkiles",
+ "hedef": "kayip_ulak",
+ "sayi": 1,
+ "odul": {"altin": 600, "yetenek_puani": 1},
+ "harita": "MAP_013",
+ "nesne": {"yer": "merkez", "parca": ["MDL_104", "on_ikinci"], "olcek": 1.0, "renk": "ffd9a0", "kalir": true, "sonra": ["MDL_104", "yol_isigi"], "isik": [0.9, 0.55, 0.75]}
+}

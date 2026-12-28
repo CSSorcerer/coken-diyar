@@ -25,7 +25,7 @@ func _process(delta: float) -> void:
 	visible = not get_tree().paused
 	if main == null or not visible:
 		return
-	var place: String = "UI_TOWN" if main.town.inside else main.map_id + "_NAME"
+	var place: String = main.town.place_name()
 	if place != _place:
 		_place = place
 		_place_left = PLACE_TIME
@@ -49,7 +49,7 @@ func _draw() -> void:
 		Kit.draw(self, "ip", Rect2(size.x * 0.5 - 90, y + 20, 60, 14), Color(1, 1, 1, a))
 		Kit.draw(self, "ip", Rect2(size.x * 0.5 + 30, y + 20, 60, 14), Color(1, 1, 1, a))
 		Kit.draw(self, "fiyonk", Rect2(size.x * 0.5 - 33, y + 10, 66, 44), Color(1, 1, 1, a))
-		Kit.write(self, Vector2(0, y + 8), tr(_place), size.x, 48, Color(Kit.GOLD, a), HORIZONTAL_ALIGNMENT_CENTER, true)
+		Kit.write(self, Vector2(0, y + 8), _place, size.x, 48, Color(Kit.GOLD, a), HORIZONTAL_ALIGNMENT_CENTER, true)
 
 ## Mühür yukarıdan basılır: önce büyük ve soluk, sonra yerine oturur.
 func _draw_level() -> void:

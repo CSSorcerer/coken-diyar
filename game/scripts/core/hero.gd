@@ -16,6 +16,7 @@ var skill_points := 0 ## Yetenek ağacı için (T-R08).
 var spent := {"guc": 0, "ceviklik": 0, "canlilik": 0, "enerji": 0}
 
 var waypoints: Array = ["MAP_009"] ## Bulunan geçit taşları.
+var journey := preload("res://game/scripts/core/journey.gd").new() ## Boss, mektup, söz, son konak.
 var reset_used := false ## Puanlar bir kez sıfırlanabilir.
 
 var rules := {} ## denge.json.

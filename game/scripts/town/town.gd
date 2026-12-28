@@ -1,34 +1,39 @@
 extends Node3D
-## Fenerli Köy ve bölge geçişi. Kasabadayken saha durdurulup gizlenir;
-## dönünce canavarlar ve ganimet bıraktığın gibidir.
+## Güvenli yerler (Fenerli Köy ve perde konakları) ve bölge geçişi. İçerideyken saha durdurulup gizlenir;
+## dönünce canavarlar ve ganimet bıraktığın gibidir. Yerin kendisi: settlement.gd.
 
 signal entered
 
-const TileRoom := preload("res://game/scripts/map/tile_room.gd")
 const Trade := preload("res://game/scripts/items/trade.gd")
 const QuestScreen := preload("res://game/scripts/ui/quest_screen.gd")
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const TownScreen := preload("res://game/scripts/ui/town_screen.gd")
 const TravelScreen := preload("res://game/scripts/ui/travel_screen.gd")
 const Props := preload("res://game/scripts/town/town_props.gd")
-const Villager := preload("res://game/scripts/town/villager.gd")
-const Furnisher := preload("res://game/scripts/map/furnisher.gd")
-const NEAR := 2.6
+const Settlement := preload("res://game/scripts/town/settlement.gd")
+const Reach := preload("res://game/scripts/town/reach.gd")
+const Acts := preload("res://game/scripts/core/acts.gd")
+const Theme_ := preload("res://game/scripts/map/theme.gd")
 const FIRST_MAP := "MAP_009"
-const TOWN_WAYPOINT := Vector3(0, 0, 6)
+const HOME := "?" ## Sahadaki bölgenin perdesine ait güvenli yer.
 
 var main: Node3D
 var inside := false
 var fallen := "" ## Kahramanın düştüğü bölge: geçidi olmasa da oraya dönülebilir.
 var return_at := Vector3.INF ## Kapıyla gelindiyse dönülecek yer.
-var people: Array[Dictionary] = []
+var settlement := Settlement.new()
+var people: Array[Dictionary]:
+	get: return settlement.people
+var waypoint_at: Vector3: ## İçerideki geçit taşı.
+	get: return settlement.waypoint_at
+var reach := Reach.new()
 var screen := TownScreen.new()
 var journal := QuestScreen.new()
 var travel_screen := TravelScreen.new()
 var log_button: Button
 var quest_button: Button
-var near := "" ## Yakındaki: NPC kimliği ya da "gecit".
-var _floor := TileRoom.new()
+var near := "" ## Yakındaki: NPC kimliği, "gecit", "cikis" ya da "nesne" (görev nesnesi).
+var _by_gate := false ## Konağın kapısından yürüyerek çıkıldı.
 var _field_marker: Node3D
 var talk_button: Button
 var portal_button: Button
@@ -37,15 +42,12 @@ var _message_left := 0.0
 
 func setup(main_node: Node3D, denge: Dictionary) -> void:
 	main = main_node
-	var plan: Dictionary = Db.read_json("res://data/kasaba.json")
-	add_child(_floor)
-	_floor.target = main.player
-	_floor.build(plan["izgara"], denge["karo"], 0.0, 1, plan["gorunum"])
-	_floor.painted.furnish(Furnisher.surround(_floor.grid, _floor.tile_size, plan["gorunum"], 7) + plan["sus"])
-	for id: String in Db.registry:
-		if id.begins_with("NPC_") and Db.has_id(id):
-			_add_person(Db.get_data(id))
-	add_child(Props.waypoint(TOWN_WAYPOINT))
+	reach.town = self
+	reach.main = main
+	add_child(settlement)
+	settlement.chest_open = func() -> bool: return screen._panel != null and screen.mode == "sandik"
+	settlement.setup(main.player, denge["karo"])
+	settlement.build("", _field_look())
 	_field_marker = Props.waypoint(Vector3.ZERO)
 	main.add_child(_field_marker)
 	screen.inventory = main.inventory
@@ -63,13 +65,19 @@ func setup(main_node: Node3D, denge: Dictionary) -> void:
 	travel_screen.main = main
 	ui.add_child(travel_screen)
 
-func _add_person(data: Dictionary) -> void:
-	var node := Villager.new()
-	node.setup(data)
-	node.is_open = func() -> bool: return screen._panel != null and screen.mode == "sandik"
-	add_child(node)
-	_floor.solids.add(node.position, 0.42)
-	people.append({"veri": data, "konum": node.position, "etiket": node.label, "dugum": node})
+func _field_look() -> Dictionary:
+	return Theme_.of(Db.get_data(main.map_id)["gorunum"])
+
+## Sahadaki bölgenin güvenli yeri: perdenin konağı; oraya varılmadıysa köy.
+func home() -> String:
+	var hub: String = Acts.act(Acts.of_map(Db, main.map_id))["konak"]
+	return hub if main.hero.waypoints.has(hub) else ""
+
+## Bulunulan yerin adı.
+func place_name() -> String:
+	if not inside:
+		return tr(main.map_id + "_NAME")
+	return tr("UI_TOWN") if settlement.place == "" else tr(settlement.place + "_NAME")
 
 func _field_nodes() -> Array:
 	return [main.room, main.swarm_view, main.arsenal_view, main.ground_loot, main.skill_view, main.numbers, _field_marker, main.exit_marker, main.traps]
@@ -77,15 +85,18 @@ func _field_nodes() -> Array:
 func _set_zone(town: bool) -> void:
 	inside = town
 	visible = town
-	_floor.process_mode = Node.PROCESS_MODE_INHERIT if town else Node.PROCESS_MODE_DISABLED
+	settlement.floor_room.process_mode = Node.PROCESS_MODE_INHERIT if town else Node.PROCESS_MODE_DISABLED
 	for node: Node in _field_nodes():
 		node.process_mode = Node.PROCESS_MODE_DISABLED if town else Node.PROCESS_MODE_INHERIT
 		node.visible = not town
 	_field_marker.visible = not town and _has_waypoint()
 	_field_marker.position = main.start_at
 	main.exit_marker.visible = not town and main.exit_at != Vector3.INF
-	if not town and _has_waypoint() and not main.hero.waypoints.has(main.map_id):
-		main.hero.waypoints.append(main.map_id)
+	var stone: String = settlement.place if town else main.map_id
+	if stone != "" and (town or _has_waypoint()) and not main.hero.waypoints.has(stone):
+		main.hero.waypoints.append(stone)
+	if town:
+		main.hero.journey.hub = settlement.place
 	var ground: Node = current_floor()
 	var player: Node3D = main.player
 	player.ground = ground
@@ -96,19 +107,22 @@ func _set_zone(town: bool) -> void:
 	player.push = Vector3.ZERO
 	main.skill_view.book.clear()
 	var v := FileAccess.get_file_as_string("res://version.txt").strip_edges()
-	main.get_node("Ui/Label").text = "%s\nv%s · #%06d" % [tr("UI_TOWN" if town else main.map_id + "_NAME"), v, main.map_seed]
+	main.get_node("Ui/Label").text = "%s\nv%s · #%06d" % [place_name(), v, main.map_seed]
 
-## Kasabaya gir. `back`: sahaya dönünce çıkılacak yer.
-func enter(back := Vector3.INF) -> void:
+## Güvenli yere gir. `back`: sahaya dönünce çıkılacak yer. `where`: "" köy, MAP_011 konak.
+func enter(back := Vector3.INF, where := HOME) -> void:
 	return_at = back
+	settlement.build(home() if where == HOME else where, _field_look())
 	_set_zone(true)
 	_place(Vector3.ZERO)
 	entered.emit()
 
 func leave() -> void:
 	# Geçidi olmayan bölgeye (arena) yalnız kapıyla dönülür.
-	if return_at == Vector3.INF and not _has_waypoint() and fallen != main.map_id:
+	if return_at == Vector3.INF and not _has_waypoint() and fallen != main.map_id and not _by_gate:
 		main.load_map(FIRST_MAP)
+	_by_gate = false
+	settlement.build(home(), _field_look()) # Kapı açılınca hazır olsun; uzak konağın takımı bellekte kalmasın.
 	_set_zone(false)
 	_place(main.start_at if return_at == Vector3.INF else return_at)
 	fallen = ""
@@ -116,11 +130,14 @@ func leave() -> void:
 	main.player.health.invulnerable = 1.5
 
 func current_floor() -> Node3D:
-	return _floor if inside else main.room
+	return settlement.floor_room if inside else main.room
 
 ## Geçitle bir bölgeye gider. Son bölge bırakıldığı gibidir; başkası yeniden kurulur.
 func travel(map: String) -> void:
-	if not Packs.open_road(map, travel.bind(map)):
+	if map != "" and not Packs.open_road(map, travel.bind(map)):
+		return
+	if Acts.is_hub(map):
+		enter(Vector3.INF, map)
 		return
 	return_at = Vector3.INF
 	if map != main.map_id:
@@ -130,8 +147,20 @@ func travel(map: String) -> void:
 func _has_waypoint() -> bool:
 	return not Db.get_data(main.map_id).has("gecitsiz")
 
+## Merdivenin ya da kapının götürdüğü yer; yoksa "".
+func next_place() -> String:
+	if inside:
+		return Db.get_data(settlement.place).get("cikis", "")
+	var map: Dictionary = Db.get_data(main.map_id)
+	return map.get("cikis", main.road.way_on())
+
 func descend() -> void:
-	var next: String = Db.get_data(main.map_id)["cikis"]
+	var next := next_place()
+	if inside or Acts.is_hub(next):
+		_by_gate = inside
+		travel(next)
+		main.save_game()
+		return
 	if not Packs.open_road(next, descend):
 		return
 	main.load_map(next)
@@ -164,6 +193,9 @@ func interact() -> void:
 	if near == "gecit":
 		travel_screen.open()
 		return
+	if near == "nesne":
+		main.get_node("Emanetler").use()
+		return
 	for person in people:
 		if person["veri"]["id"] != near:
 			continue
@@ -174,37 +206,20 @@ func interact() -> void:
 				say(tr("UI_HEALED"))
 			"bilge":
 				say(tr("UI_IDENTIFIED") if Trade.identify_all(main.inventory) > 0 else tr("UI_NOTHING"))
+			"gezgin":
+				main.road.speak(person)
 			var job:
+				screen.keeper = near
 				screen.open(job)
 
 func say(text: String, time := 2.0) -> void:
 	_message = text
 	_message_left = time
 
-func _find_near() -> String:
-	var at: Vector3 = main.player.position
-	if not inside and at.distance_to(main.exit_at) <= 2.0:
-		return "cikis"
-	if at.distance_to(TOWN_WAYPOINT if inside else main.start_at) <= 1.6 and (inside or _has_waypoint()):
-		return "gecit"
-	if inside:
-		var best := NEAR
-		var found := ""
-		for person in people:
-			if at.distance_to(person["konum"]) <= best:
-				best = at.distance_to(person["konum"])
-				found = person["veri"]["id"]
-		return found
-	return ""
-
-func _waypoint_text() -> String:
-	var known: Array = main.hero.waypoints
-	return "%s: %s" % [tr("UI_WAYPOINT"), tr(String(known[0]) + "_NAME")] if known.size() == 1 else tr("UI_WAYPOINT")
-
 func _process(delta: float) -> void:
 	if main == null:
 		return
-	near = _find_near()
+	near = reach.find()
 	quest_button.visible = inside and main.quests.offer_of(near) != ""
 	quest_button.text = tr("UI_QUEST")
 	for person in people:
@@ -215,14 +230,7 @@ func _process(delta: float) -> void:
 		person["etiket"].text = (mark + " " if mark != "" else "") + tr(id + "_NAME")
 	_message_left -= delta
 	talk_button.visible = near != "" or _message_left > 0.0
-	if _message_left > 0.0:
-		talk_button.text = _message
-	elif near == "gecit":
-		talk_button.text = _waypoint_text() if inside else tr("UI_WAYPOINT")
-	elif near == "cikis":
-		talk_button.text = "%s: %s" % [tr("UI_DESCEND"), tr(String(Db.get_data(main.map_id)["cikis"]) + "_NAME")]
-	elif near != "":
-		talk_button.text = tr(near + "_NAME")
+	talk_button.text = _message if _message_left > 0.0 else reach.text()
 	portal_button.disabled = not inside and main.inventory.portals <= 0
 	if Input.is_action_just_pressed("portal"):
 		use_portal()

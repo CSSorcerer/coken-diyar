@@ -20,7 +20,7 @@ func start(root: Node) -> void:
 	_main = ui.get_parent()
 	if get_parent().get("_panel") == null or _main.get("town") == null or root == null:
 		return
-	var list: Array = [_main.player.get_node("Model"), _main.town._floor]
+	var list: Array = [_main.player.get_node("Model"), _main.town.settlement.floor_room]
 	for person: Dictionary in _main.town.people:
 		list.append(person["dugum"])
 		person["etiket"].visible = false

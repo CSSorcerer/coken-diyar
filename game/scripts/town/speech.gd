@@ -1,0 +1,61 @@
+extends Control
+## Konuşan kişinin sözü: başının üstünde tek kâğıt parçası. Kâğıt, kuyruk ve ad tek katmanda çizilir; yazı harf harf belirir.
+## Aynı anda tek söz vardır: yenisi eskisinin yerine geçer.
+
+const Kit := preload("res://game/scripts/ui/ui_kit.gd")
+const WIDE := 430.0
+const PER_LETTER := 0.021
+const PAD := Vector2(26, 18)
+
+var speaker := "" ## Konuşan kişinin kimliği.
+var _at := Vector3.ZERO ## Başının üstü.
+var _text := ""
+var _name := ""
+var _tall := 0.0
+var _t := 0.0
+var _life := 0.0
+var _camera: Camera3D
+
+func setup(camera: Camera3D) -> void:
+	_camera = camera
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	visible = false
+
+func say(id: String, title: String, text: String, head: Vector3) -> void:
+	speaker = id
+	_name = title
+	_text = text
+	_at = head
+	_t = 0.0
+	_life = 2.6 + text.length() * 0.06
+	_tall = Kit.font().get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, WIDE - PAD.x * 2.0, 20).y
+	visible = true
+
+func hush() -> void:
+	_life = minf(_life, _t + 0.25)
+
+func quiet() -> bool:
+	return not visible
+
+func _process(delta: float) -> void:
+	if not visible:
+		return
+	_t += delta
+	if _t >= _life:
+		visible = false
+		speaker = ""
+	queue_redraw()
+
+func _draw() -> void:
+	var a := clampf(minf(_t / 0.16, (_life - _t) / 0.25), 0.0, 1.0)
+	var box := Vector2(WIDE, _tall + 62.0)
+	var tip := _camera.unproject_position(_at)
+	var from := Vector2(clampf(tip.x - WIDE * 0.5, 110.0, size.x - WIDE - 110.0), clampf(tip.y - box.y - 16.0, 14.0, size.y - box.y - 210.0))
+	from.y += (1.0 - a) * 8.0
+	Kit.draw_turned(self, "beyaz", Vector2(clampf(tip.x, from.x + 40, from.x + WIDE - 40), from.y + box.y - 8.0), Vector2(22, 22), PI * 0.25, Color(0.72, 0.6, 0.42, a))
+	Kit.nine(self, "kagit", Rect2(from, box), Color(1, 1, 1, a))
+	Kit.draw(self, "ip", Rect2(from + Vector2(PAD.x, 42), Vector2(120, 8)), Color(1, 1, 1, a * 0.8))
+	Kit.write(self, from + Vector2(PAD.x, 34), _name, WIDE - PAD.x * 2.0, 23, Color(Kit.WAX, a), HORIZONTAL_ALIGNMENT_LEFT, true, false)
+	var shown := int(_t / PER_LETTER)
+	draw_multiline_string(Kit.font(), from + Vector2(PAD.x, 68), _text.left(shown), HORIZONTAL_ALIGNMENT_LEFT, WIDE - PAD.x * 2.0, 20, -1, Color(Kit.INK, a))

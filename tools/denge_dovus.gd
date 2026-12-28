@@ -77,6 +77,7 @@ func _hero(level: int, build: String) -> Dictionary:
 	var rules: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/denge.json"))
 	var map: Dictionary = db.get_data(STAGES[level][0])
 	s.power = map["guc"]
+	s.damage_power = load("res://game/scripts/core/acts.gd").damage_power(map)
 	s.tough = map["dayanim"]
 	var p: Node3D = load("res://game/scripts/player/player.gd").new()
 	p.setup(db.get_data("CHR_001"), 400.0)
@@ -134,6 +135,7 @@ func _fight(build: String, level: int, pack: Array, seed_: int, rank: int) -> Ar
 	var boss: bool = pack[0] == "BOS_001"
 	if boss:
 		s.power = db.get_data("MAP_008")["guc"]
+		s.damage_power = s.power
 		s.tough = db.get_data("MAP_008")["dayanim"]
 	for k in int(pack[1]):
 		s.spawn(pack[0], Vector3(8, 0, 0) + Vector3(s.rng.randf_range(-1.5, 1.5), 0, s.rng.randf_range(-1.5, 1.5)), 0.0, 0, rank)

@@ -1,4 +1,14 @@
 keys,tr,en
+BOS_002_NAME,Parşömen Ana,Mother Vellum
+BOS_001_SAY_1,Yer hazır. Yat.,Your place is ready. Lie down.
+BOS_001_SAY_2,Yarım bırakmam. Hiç bırakmadım.,I don't leave work half done. Never have.
+BOS_001_SAY_3,Herkese yer var. Herkese... yer var.,There's room for everyone. There's room... for everyone.
+BOS_001_DIE,Benimkini... biraz geniş kazdım.,I dug mine... a little wide.
+BOS_001_CHR_004,Geç kaldın hanım. Çay soğudu.,"You're late, my dear. The tea's gone cold."
+BOS_002_SAY_1,Sevgili yolcu. Umarım bu satırlar seni iyi bulur.,Dear traveller. I hope these lines find you well.
+BOS_002_SAY_2,Gel. Yaklaş. Sesimi tanıdın.,Come. Closer. You know my voice.
+BOS_002_SAY_3,Hepsini okudum. Hiçbiri bana değildi.,I have read them all. Not one of them was for me.
+BOS_002_DIE,Cevabını... bekliyorum.,I await... your reply.
 ENM_010_NAME,Şapkacık,Capling
 ENM_011_NAME,Çan Mantarı,Bellcap
 ENM_012_NAME,Kökayak,Rootwalker
@@ -21,7 +31,6 @@ ENM_034_NAME,Cüruf,Slag
 ENM_035_NAME,Tıkırdak,Ticker
 ENM_036_NAME,Saniye Kolu,Second Hand
 ENM_037_NAME,İmzasız,The Unsigned
-BOS_002_NAME,Parşömen Ana,Mother Vellum
 BOS_003_NAME,Aşağıdaki Ustabaşı,The Foreman Below
 BOS_004_NAME,Son Posta Müdürü,The Last Postmaster
 TRP_010_NAME,Patlak Mantar,Puffball
@@ -32,10 +41,6 @@ TRP_014_NAME,Dönen Dalga,The Returning Tide
 TRP_015_NAME,İade Presi,Return Press
 TRP_016_NAME,Buhar Izgarası,Steam Grate
 TRP_017_NAME,Sarkaç,Pendulum
-MAP_011_NAME,Yosunkapı Konağı,Mossgate Relay
-MAP_002_NAME,Mantar Ormanı,Mushroom Forest
-MAP_013_NAME,Kovuk,The Hollow
-MAP_014_NAME,Okuma Halkası,The Reading Ring
 MAP_015_NAME,Kuyubaşı Konağı,Pithead Relay
 MAP_003_NAME,Buz Madeni,Ice Mine
 MAP_017_NAME,Durgun Damar,The Still Vein
@@ -47,16 +52,6 @@ MAP_005_NAME,Saat Kulesi,Clock Tower
 MAP_021_NAME,Bir Dakika Kala,The Minute Before
 MAP_020_NAME,Ölü Mektuplar Dairesi,Dead Letter Office
 MAP_022_NAME,Kayıp Eşya,Lost Property
-QST_010_NAME,Yol Hatırlar,The Road Remembers
-QST_010_DESC,Spor Patikası'nda sönmüş 5 yol fenerini yeniden yak.,Relight the five dead road lanterns along the Sporewood Path.
-QST_011_NAME,Okuduğuna Dikkat,Careful What You Read
-QST_011_DESC,Mantar Ormanı'nda konuşan 6 mektubu topla. Dinleme.,Gather six talking letters in the Mushroom Forest. Do not listen.
-QST_012_NAME,Yosun Altındaki Çanlar,Bells Under Moss
-QST_012_DESC,8 Çan Mantarı öldür; çanları yeniden sussun.,Slay eight Bellcaps and let their bells be silent again.
-QST_013_NAME,On Üçüncü Tabak,The Thirteenth Plate
-QST_013_DESC,Kovuk'ta kaybolan ulağı bul.,Find the missing runner inside the Hollow.
-QST_014_NAME,Parşömen Ana,Mother Vellum
-QST_014_DESC,Okuma Halkası'na gir ve Parşömen Ana'yı sustur.,Enter the Reading Ring and close Mother Vellum's book.
 QST_015_NAME,Yirmi Üç Lamba,Twenty-Three Lamps
 QST_015_DESC,Vardiyacılardan 7 isim plakası getir.,Bring back seven name tags from the Shiftmen.
 QST_016_NAME,Makas,The Switch
@@ -77,17 +72,12 @@ QST_023_NAME,Hiçbir Şeyi Kurma,Wind Nothing
 QST_023_DESC,Saat Kulesi'ndeki 3 regülatörü durdur.,Jam the three governors inside the Clock Tower.
 QST_024_NAME,Son Teslimat,The Last Delivery
 QST_024_DESC,Koliyi sahibine ver.,Deliver the parcel.
-QST_025_NAME,Damgalı Kız,The Girl with the Stamp
-QST_025_DESC,Elif'in dört pulunu bul; her perdede bir tane.,"Find Elif's four stamps, one along each stretch of the road."
 QST_026_NAME,Ölü Mektuplar,Dead Letters
 QST_026_DESC,Ölü Mektuplar Dairesi'nde bir katı temizle.,Clear one floor of the Dead Letter Office.
-NPC_005_NAME,Konakçı İdris,Idris the Relay Keeper
-NPC_006_NAME,Otacı Sabiha,Sabiha the Forager
 NPC_007_NAME,Lambacı Zehra,Zehra the Lamp Nurse
 NPC_008_NAME,Dokuzparmak Cemal,Cemal Nine-Fingers
 NPC_009_NAME,Kayıkçı Nazlı,Nazli the Ferrywoman
 NPC_010_NAME,Ateşçi Yusuf,Yusuf the Stoker
-NPC_011_NAME,Elif,Elif
 NPC_012_NAME,Gece Memuru,The Night Clerk
 WPN_010_NAME,Şafak Asası,Dawn Crook
 WPN_011_NAME,Rüzgâr Horozu,Weathercock Rod
@@ -302,10 +292,6 @@ UI_TREE_ESKI,Eski Usul,Old Ways
 UI_TREE_SANIYE,Saniye,Seconds
 UI_TREE_ZEMBEREK,Zemberek,Springs
 UI_TREE_KESKE,Keşke,Regret
-ACT_1_OPEN,"Lonca dağılalı çok oldu. Yine de sabah kapının önünde bir koli vardı. Üstünde bir isim, altında ıslak ip. Koli sıcaktı.","The guild has been gone a long time. Even so, there was a parcel on the step this morning. A name on top, wet string beneath. It was warm."
-ACT_1_CLOSE,Bekçi küreğini bıraktı. Kazdığı son çukur kendi boyundaydı. Yolun ilk taşı yerine oturdu.,"The Warden put down his shovel. The last hole he had dug was his own size. Somewhere, the first stone of the road settled back into place."
-ACT_2_OPEN,"Mektuplar ormanda yağmur yedi. Kelimeler çürüdü, üstlerinde mantarlar bitti. Orman artık okuma biliyor.","The letters lay in the rain until the words went soft, and things grew on them. The forest has learned to read."
-ACT_2_CLOSE,"Kitap kapandı. Orman ilk kez sustu, ve sessizlik kimsenin sesini taklit etmiyordu.","The book closed. For the first time the forest was quiet, and the quiet was not pretending to be anyone."
 ACT_3_OPEN,Diyarı gökte tutan buz buradan çıkardı. En büyük parçayı söktükleri gün vardiya bitmedi. Hâlâ bitmedi.,"The ice that holds the realm up was cut here. On the day they took the greatest block, the shift did not end. It still has not."
 ACT_3_CLOSE,"Düdük çaldı. Yirmi üç lamba birer birer söndü, sırayla, eve giden adamların yavaşlığıyla.","The whistle blew. Twenty-three lamps went out one by one, unhurried, the way men walk home."
 ACT_4_OPEN,Dalga şehrin üstünde duruyor. İneceği anda durdurdular. Balıklar bekliyor. Kulenin tepesinde biri de bekliyor.,"The wave stands over the city. They stopped it on the moment it would fall. The fish are waiting. At the top of the tower, so is someone else."
@@ -325,30 +311,6 @@ END_DELIVER_3,"Düşen yerler geri gelmedi. Ama bir daha hiçbir yer düşmedi. 
 END_RETURN_1,"Koliyi açmadın. Basamakta bekleyen kıza götürdün. Aldı, güldü, ve feneri tanıdı.","You did not open it. You took it back down the stairs, to the girl who had been waiting on every step. She took it, and laughed, because she knew the lantern."
 END_RETURN_2,Yolu artık görüyordu. Eve gitti.,She could see the way now. She went home.
 END_RETURN_3,Yukarıda bir sandalye boş kaldı. Birinin diyarın mektuplarını taşıması gerekir. Kapıya senin adını yazdılar.,Upstairs there was an empty chair. Someone has to carry the realm's letters. They have painted your name on the door.
-NPC_001_IDLE_1,Bunu sana indirimli veririm. Sahibi artık sormaz.,I can let that go cheap. The owner won't be asking.
-NPC_001_IDLE_2,Ağır şey alma. Zemin duyuyor.,Don't buy anything heavy. The ground listens.
-NPC_001_IDLE_3,Terliği herkes hor görür. Bir gece terliksiz kal da gör.,Everyone laughs at the slippers. Spend one night without them.
-NPC_001_ACT_2,"Mantar mı getirdin? Koy oraya. Hayır, bana bakmayan tarafını.","Brought mushrooms, did you? Put them there. No, facing the other way."
-NPC_001_ACT_3,"Buz satmam. Bir kere sattım, ev yükseldi.","I don't sell ice. Sold some once, and the house went up."
-NPC_001_ACT_4,Kuleden dönen olursa fatura isterim. Dönen olmadı ki.,"If anyone comes back from the tower, I'll want a receipt. Nobody has, mind."
-NPC_002_IDLE_1,Otur. Kanamıyorsan da otur.,"Sit. Even if you're not bleeding, sit."
-NPC_002_IDLE_2,Yarayı dikerim. Geç kalmayı dikemem.,I can stitch a wound. I can't stitch being late.
-NPC_002_IDLE_3,Köyün bir ucu bu hafta iki parmak indi. Fenerleri o yüzden saydırıyorum.,The far end of the village dropped two fingers this week. That's why I have them count the lanterns.
-NPC_002_ACT_2,"Ormanda biri sana adınla seslenirse, ben değilimdir.","If something in the forest calls you by name, it isn't me."
-NPC_002_ACT_3,Donanı ateşe tutma. Önce adını sor. Isınması oradan başlar.,Never put a frozen man by the fire. Ask his name first. That's where the thaw begins.
-NPC_002_ACT_4,Sana iki şişe fazla koydum. Biri dönüş için.,I've packed two extra bottles. One of them is for the way back.
-NPC_003_IDLE_1,Buz diyarı havada tutar. Adresler yerinde tutar. İkisini de kaybediyoruz.,Ice holds the realm up. Addresses hold it still. We are losing both.
-NPC_003_IDLE_2,"Bir köye kimse mektup yazmazsa, köy nerede olduğunu unutur.","When no one writes to a village, the village forgets where it is."
-NPC_003_IDLE_3,"Yeşil göz, yolda kalmış olandır. Öfke değil o. Bekleyiş.",A green eye means it was on its way when everything stopped. That isn't anger. It's waiting.
-NPC_003_ACT_2,Orman okuduklarını tekrar eder. Anlamaz. İnsanlardan pek farkı yok.,The forest repeats what it reads. It doesn't understand a word. Much like people.
-NPC_003_ACT_3,En büyük buzu Saat için kestiler. Zamanı dondurmak için. Oldu da.,"They cut the greatest ice for the Clock. To freeze time. It worked, that's the trouble."
-NPC_003_ACT_4,"Koliyi açma. İçinde ne olduğunu bilirsen, taşıyamazsın.","Don't open the parcel. If you knew what was in it, you couldn't carry it."
-NPC_005_IDLE_1,On üç kişilik kurarım sofrayı. Alışkanlık.,I lay the table for thirteen. Habit.
-NPC_005_IDLE_2,Çizmeni çıkar. Yol dışarıda kalsın.,Boots off. Leave the road outside.
-NPC_005_IDLE_3,"Çorba dün de buradaydı, yarın da burada. Sen değil. Ye.",The soup was here yesterday and it'll be here tomorrow. You won't. Eat.
-NPC_006_IDLE_1,Bunu yeme. Bunu da yeme. Bunu yersen bana anlat.,"Don't eat that one. Nor that one. If you eat that one, tell me about it."
-NPC_006_IDLE_2,"Mantarlar yalan söylemez. Yalan mektupları tekrar ederler, o başka.",Mushrooms don't lie. They repeat letters that did. Different thing.
-NPC_006_IDLE_3,Kulağına pamuk koy. Sevdiğin birinin sesini duyarsan iki tane koy.,"Put wool in your ears. If you hear someone you love, put in more."
 NPC_007_IDLE_1,Yirmi üç lamba yaktım. Yirmi üçü de yanıyor. Demek ki hâlâ aşağıdalar.,I lit twenty-three lamps. All twenty-three still burn. So they're still down there.
 NPC_007_IDLE_2,"Elini göster. Parmak say. Güzel, hepsi senin.",Show me your hands. Count. Good. All yours.
 NPC_007_IDLE_3,Soğuk acıtmaz. Isınmak acıtır.,The cold doesn't hurt. Warming up does.
@@ -361,37 +323,9 @@ NPC_009_IDLE_3,O balığı doğduğumdan beri tanırım. Aynı balık. Aynı yer
 NPC_010_IDLE_1,Emir şuydu: okunmayanı yak. Okumadım. Yaktım. En kötüsü de bu.,The order was: burn what can't be delivered. I didn't read them. I burned them. That's the worst of it.
 NPC_010_IDLE_2,"Yanığa kül iyi gelmez. Bana söylediler, dinlemedim.",Ash is no good on a burn. They told me. I didn't listen.
 NPC_010_IDLE_3,"Ocağa bir kere daha uğrarsan, kapağı kapat. Çocuklar için.","If you pass the furnace again, shut the door. For the children's letters."
-NPC_011_IDLE_1,Bu pulu yalamak lazım. Tadı kış gibi.,You have to lick this one. It tastes like winter.
-NPC_011_IDLE_2,Ben önden gidiyorum. Sen yavaşsın ama iyisin.,"I'll go on ahead. You're slow, but you're good at it."
-NPC_011_IDLE_3,Babam geç çalışır. O yüzden ışık lazım.,My father works late. That's why he needs a light.
 NPC_012_IDLE_1,Lütfen sıra numaranızı alınız. Bugün 1 numarayı kabul ediyoruz. Uzun süredir.,Kindly take a number. We are now serving number one. We have been for some time.
 NPC_012_IDLE_2,Şikâyetler üst kattadır. Üst kat düşmüştür.,Complaints are handled on the upper floor. The upper floor has fallen.
 NPC_012_IDLE_3,Ben bir palto askısı değilim efendim. Askı benim makamımdır.,I am not a coat stand. The stand is my office.
-NPC_001_HI_CHR_001,Yine sen. Ayakkabın benden eski.,You again. Those boots are older than my shop.
-NPC_001_HI_CHR_002,Hoş geldin Hocam. Yumurtaları sergiden... pardon. Bakmamış olayım.,"Welcome, Magister. I'll just move the eggs off the counter... Forgive me. You saw nothing."
-NPC_001_HI_CHR_003,"Sen bana borçlu değilsin, ben sana borçluyum. O kış ekmeğimizi sen sakladın.","You owe me nothing. I owe you. You kept our bread, that winter."
-NPC_001_HI_CHR_004,"Nine, kürekten para almam. Sıram gelince iyi bir yer ver yeter.","Granny, your money's no good here. Just find me a dry spot when it's my turn."
-NPC_001_HI_CHR_005,"Saatim durdu usta. Herkesin durdu, biliyorum. Yine de bir baksan.","My watch stopped, master. I know, everyone's did. Have a look anyway?"
-NPC_002_HI_CHR_001,"Koliyi yere koy, önce sen. Koli bekler.",Put the parcel down. You first. It can wait.
-NPC_002_HI_CHR_002,"Kanadını aç. Sen her sabah çağırdın, biz uyuduk. Hakkını helal et.",Open the wing. You called every morning and we slept through it. Forgive us that.
-NPC_002_HI_CHR_003,"Kapağın gıcırdıyor. Yağlayayım. Hayır, içine bakmam.","Your hinge is complaining. I'll oil it. No, I won't look inside."
-NPC_002_HI_CHR_004,Anamı sen gömdün. Çayı koydum bile.,You buried my mother. The kettle's already on.
-NPC_002_HI_CHR_005,Ellerin titriyor. Gözlerin değil. Demek ki uykusuzluk değil bu.,Your hands shake and your eyes don't. So it isn't lack of sleep.
-NPC_003_HI_CHR_001,On üçüncüsün. Uğursuz derler. Bence yalnızca sıradaki.,You're the thirteenth. They call that unlucky. I call it next.
-NPC_003_HI_CHR_002,Şafak Medresesi'nden bir hoca... Kitaplarımda yalnız horozlar yazıyordu. Kitaplarım yanılmış.,A Magister of the Dawn College. My books only mention the cocks. My books were wrong.
-NPC_003_HI_CHR_003,Soğuk Ocak Tarikatı. Söz veren son zırh. İçindeki hâlâ sıcak mı? Sormadım sayın.,"The Order of the Cold Hearth. The last armour that keeps its word. Is it still warm in there? No, I didn't ask."
-NPC_003_HI_CHR_004,"Aşağıda seni bekleyen var. Biliyorsun. Bana bakma, ben yalnız okudum.",You know who's waiting down there. Don't look at me. I only read about it.
-NPC_003_HI_CHR_005,Saati kimin durdurduğunu hep biliyordum. Kimin öğrettiğini şimdi öğrendim.,I always knew who stopped the Clock. Now I know who taught him how.
-NPC_005_HI_CHR_001,"Tabağın sıcak. On üçüncü tabak. Kaç yıldır sıcak tutuyorum, bir bilsen.",Your plate's hot. The thirteenth plate. You wouldn't believe how long I've kept it so.
-NPC_005_HI_CHR_002,"Tünek hazır Hocam. Yatak da var, ayıp olmasın.","There's a perch made up, Magister. There's also a bed. I didn't want to presume."
-NPC_005_HI_CHR_003,Ocağın yanına oturma istersen. Öbür köşe serin. Orası senin.,You may not want the hearth. The far corner's cool. It's yours.
-NPC_005_HI_CHR_004,"Nine, sofradakiler sağ. Küreği kapıya bırak.","Everyone at the table is alive, Granny. Leave the spade by the door."
-NPC_005_HI_CHR_005,Duvardaki saate dokunma. Yanlış ama bizim yanlışımız.,"Don't touch the clock on the wall. It's wrong, but it's our kind of wrong."
-NPC_006_HI_CHR_001,Çok mektup taşımışsın. Orman seni okumak ister. İzin verme.,You've carried a lot of letters. The forest will want to read you. Don't let it.
-NPC_006_HI_CHR_002,"Sen solucanları yeme, onlar okuryazar.","Don't eat the worms here, dear. They can read."
-NPC_006_HI_CHR_003,İçinde bir şey hâlâ taze. Buradaki hiçbir şey için bunu diyemem.,Something in you is still fresh. I can't say that of anything else around here.
-NPC_006_HI_CHR_004,Toprağa iyi davranmışsın. Bana senden bahsetti.,You've been good to the soil. It's told me about you.
-NPC_006_HI_CHR_005,"Mantarın saati yağmurdur. Seninkinden iyi çalışır, alınma.","A mushroom tells time by rain. Keeps better time than yours, no offence."
 NPC_007_HI_CHR_001,Adın? Dönüş saatin? İkisini de yazarım. Kural bu.,Name? Hour you'll be back? I write both down. That's the rule.
 NPC_007_HI_CHR_002,"Kuş kafese girmez burada. Artık girmez. Kapı açık, bak.","Birds don't go in cages here. Not any more. See, the door's off."
 NPC_007_HI_CHR_003,Kimi saklıyorsan iyi sakla. Ben yirmi üç kişiyi saklayamadım.,"Whoever you're keeping, keep them well. I lost hold of twenty-three."
@@ -412,35 +346,11 @@ NPC_010_HI_CHR_002,Ateş senden utanıyor Hocam. Seninki bir şeyi başlatıyor.
 NPC_010_HI_CHR_003,Kapağın kapalı kalsın. Burada her şey yanar.,Keep that door shut. Everything burns in here.
 NPC_010_HI_CHR_004,"Külü gömer misin? Hangisi kimindi, bilmiyorum.",Would you bury ash? I couldn't tell you whose it was.
 NPC_010_HI_CHR_005,Ocak kuleyi döndürsün diye kuruldu. Yani ikimiz aynı makineyiz.,The furnace was built to turn your tower. So you and I are one machine.
-NPC_011_HI_CHR_001,Kepin yamuk. Benimki de öyleydi.,Your cap's crooked. Mine was too.
-NPC_011_HI_CHR_002,"Sen güneşi çağıran kuşsun! Bir kere daha çağır, dinliyorum.",You're the bird who calls the sun! Do it again. I'm listening.
-NPC_011_HI_CHR_003,"İçinde ışık var, değil mi? Kapıyı kapatınca da yanıyor mu?","There's a light in there, isn't there? Does it stay on when the door's shut?"
-NPC_011_HI_CHR_004,"Benim için bir çukur kazma, olur mu Nine? Daha işim var.","Don't dig one for me yet, Granny, all right? I've still got a delivery."
-NPC_011_HI_CHR_005,Sen babamın arkadaşısın. Ona saat yapıyordun.,You're my father's friend. You were making him a clock.
 NPC_012_HI_CHR_001,"Personel girişi arkadadır. Arka, düşmüştür.",Staff entrance is at the rear. The rear has fallen.
 NPC_012_HI_CHR_002,Kümes hayvanları yönetmeliği... burada. Siz muafsınız Hocam.,"Regulations concerning poultry... here. You are exempt, Magister."
 NPC_012_HI_CHR_003,"Bozulabilir gönderi. Dik tutunuz. Anladım efendim, tutuyoruz.",Perishable. Keep upright. Understood. We shall.
 NPC_012_HI_CHR_004,Alıcısı vefat etmiş gönderiler sizin masanıza hanımefendi.,"Items for the deceased go to your desk, madam."
 NPC_012_HI_CHR_005,Mesai saatinin bitmesini siz mi önlediniz efendim? Bir dilekçem var.,"Was it you, sir or madam, who prevented the end of office hours? I have a letter."
-QST_001_TALK,"Mezarlık yürümeye başladı. Toprak yarım kalan işi sevmez. On beşini yatır, köy bir gece uyusun.",The graveyard has begun to walk. Soil dislikes unfinished work. Lay fifteen of them down and let the village sleep one night.
-QST_001_BACK,"Bu gece çan çalmadı. Al, hak ettin.",The bell didn't ring tonight. Here. You've earned it.
-QST_002_TALK,Bazıları daha parlak yanıyor. Üstlerinde pahalı pul var. Ekspres gidiyorlarmış.,"Some of them burn brighter. Expensive stamps. They were going express, poor things."
-QST_002_BACK,Pulları kazıdım. Geri kalanı senin.,I've peeled the stamps. The rest is yours.
-QST_003_TALK,"Gözcüler loncanın lambalarıydı. Ulakları gözlerlerdi. Hâlâ gözlüyorlar, ama artık kime baktıklarını bilmiyorlar.","The Watchers were the guild's own lamps. They looked out for couriers. They still look, but they've forgotten for whom."
-QST_003_BACK,On göz kapandı. Dinlensinler.,Ten eyes closed. Let them rest.
-QST_004_TALK,Bekçi herkese bir mezar kazıyor. Köydeki herkese. Boyumuzu bile sormuş.,The Warden is digging one for everybody. Everybody in the village. He'd even asked our heights.
-QST_004_BACK,Demek bitti. Üstünü örttün mü? İyi. İyi.,So it's done. Did you cover him over? Good. Good.
-QST_010_TALK,"Yol, yürüyeni fenerinden tanır. Beşi söndü. Yakarsan yol nereye gittiğini hatırlar.","A road knows you by its lanterns. Five are out. Light them, and it'll remember where it goes."
-QST_010_BACK,Pencereden gördüm. Beşi de. Yıllardır ilk kez on üçüncü tabağı boşuna ısıtmadım.,I saw them from the window. All five. First time in years I haven't warmed that plate for nothing.
-QST_011_TALK,"Altı mektup hâlâ yüksek sesle okunuyor. Getir bana. Dinlersen kaybolursun, dinlemezsen yalnız üzülürsün.","Six letters are still reading themselves aloud. Bring them. Listen and you'll be lost. Don't, and you'll only be sad."
-QST_011_BACK,"Hepsi aynı cümleyle bitiyor. ""Cevabını bekliyorum."" Şşt. Tamam. Aldık.","They all end the same way. ""I await your reply."" Hush. There now. We have it."
-QST_012_TALK,"Yosun şapelin çanlarını yuttu. Şimdi yürüyorlar ve sessizce çalıyorlar. Kulağın duymaz, dişin duyar.",The moss swallowed the chapel bells. Now they walk about ringing without a sound. Your ears won't notice. Your teeth will.
-QST_012_BACK,Dişlerim sustu. Al.,My teeth have gone quiet. Take this.
-QST_013_TALK,"On ikinci ulak Kovuk'a girdi, çıkmadı. Tabağı şu. Çizmesi yan yatmasın diye kapıda duruyor.",The twelfth runner went into the Hollow and didn't come out. That's their plate. Their spare boots are still by the door.
-QST_013_FIND,"Oturmuş, sırtı duvarda. Dizinde bir liste: on iki isim, on birinin üstü çizili. En altta kurşun kalemle: ""Sıradaki, özür dilerim.""","Seated, back to the wall. A list on one knee: twelve names, eleven crossed out. At the bottom, in pencil: ""Whoever is next, I'm sorry."""
-QST_013_BACK,Çizmeleri kaldıracağım. Tabağı kaldırmam. Tabak kalır.,I'll put the boots away. Not the plate. The plate stays.
-QST_014_TALK,Ormanın ortasında bir kitap büyüdü. Her yolcuya sevdiğinin sesiyle okuyor. Kapat onu.,A book has grown in the middle of the forest. It reads to every traveller in the voice of someone they miss. Close it.
-QST_014_BACK,Kocamın sesini dün gece duymadım. Teşekkür ederim. Teşekkür... ederim.,I didn't hear my husband last night. Thank you. I think... thank you.
 QST_015_TALK,Hepsinin göğsünde bir plaka var. Yedi tane getir. Yazarsam kaybolmazlar.,"Each of them wears a tag. Bring me seven. If I write them down, they aren't lost."
 QST_015_BACK,"Halil. Bekir. İki Osman. Yazdım. Bak, lambaları daha düz yanıyor.","Halil. Bekir. Two called Osman. Written. Look, their lamps burn straighter."
 QST_016_TALK,"Üç makas var. Çevirirsen vagonlar durur. Ben çeviremem, son çevirdiğimde parmağımı ve arkadaşımı bıraktım.","Three switches. Throw them and the carts stop. I can't. Last time I left a finger there, and a friend."
@@ -462,19 +372,8 @@ QST_023_TALK,"Üç regülatör kuleyi durduruyor. Durdurmayı durdur. Kulağa sa
 QST_023_BACK,Kule nefes aldı. Duydun mu? Tik. Tak yok daha.,The tower took a breath. Hear it? Tick. No tock yet.
 QST_024_TALK,"Yukarıda bir adam var. Koli onun. Kavga eder, sen yine de ver.",There's a man at the top. It's his parcel. He'll fight you. Give it to him anyway.
 QST_024_BACK,Denize bir damla düştü. Bir damla. Saydım.,A drop fell from the sea. One drop. I counted.
-QST_025_TALK,"Dört pul yapıştırdım yola, kaybolmayayım diye. Şimdi bulamıyorum. Sen büyüksün, gözün yüksekte.",I stuck four stamps along the road so I wouldn't get lost. Now I can't find them. You're tall. You'll see them.
-QST_025_BACK,Dördü de! Şimdi yetiyor. Bir kişilik yol parası.,All four! That's enough now. Fare for one.
 QST_026_TALK,Dairede yerine ulaşmamış bir gönderi tespit edilmiştir. Hepsi öyledir. Birinden başlayınız.,"The Office has identified one undelivered item. In fact, all of them. Kindly begin with one."
 QST_026_BACK,"Teslim edildi. Makbuzunuz. Bir sonraki, mümkünse, biraz daha derindedir.","Delivered. Your receipt. The next one is, if convenient, slightly further down."
-BOS_001_SAY_1,Yer hazır. Yat.,Your place is ready. Lie down.
-BOS_001_SAY_2,Yarım bırakmam. Hiç bırakmadım.,I don't leave work half done. Never have.
-BOS_001_SAY_3,Herkese yer var. Herkese... yer var.,There's room for everyone. There's room... for everyone.
-BOS_001_DIE,Benimkini... biraz geniş kazdım.,I dug mine... a little wide.
-BOS_001_CHR_004,Geç kaldın hanım. Çay soğudu.,"You're late, my dear. The tea's gone cold."
-BOS_002_SAY_1,Sevgili yolcu. Umarım bu satırlar seni iyi bulur.,Dear traveller. I hope these lines find you well.
-BOS_002_SAY_2,Gel. Yaklaş. Sesimi tanıdın.,Come. Closer. You know my voice.
-BOS_002_SAY_3,Hepsini okudum. Hiçbiri bana değildi.,I have read them all. Not one of them was for me.
-BOS_002_DIE,Cevabını... bekliyorum.,I await... your reply.
 BOS_003_SAY_1,Kart bas. Vardiya başladı.,Clock in. Shift's begun.
 BOS_003_SAY_2,Lambaları kısın. Yağ pahalı.,Turn the lamps down. Oil costs money.
 BOS_003_SAY_3,Kimse çıkmaz. Düdük çalmadı.,No one goes up. There's been no whistle.
@@ -485,48 +384,6 @@ BOS_004_SAY_3,Bir dakika. Yalnız bir dakika istedim.,One minute. All I asked fo
 BOS_004_SAY_4,"Haber gelmezse, olmamıştır.","If the news never comes, it never happened."
 BOS_004_DIE,Kapıyı... çalabilirdin.,You could have... knocked.
 BOS_004_CHR_005,Usta. Bana durdurmayı öğrettin. Başlatmayı neden öğretmedin?,Master. You taught me how to stop it. Why did you never teach me how to start?
-LETTER_01,"Anne, atkı geldi. Boyu uzun. İki kişi sarınıyoruz.","Mother, the scarf came. It's very long. Two of us wear it at once."
-LETTER_02,Lütfen artık yazma. (Arkası:) Lütfen yaz.,Please stop writing to me. (On the back:) Please don't.
-LETTER_03,Kedinin adı hâlâ Mustafa. İtiraz etmiyor.,The cat is still called Mustafa. He has raised no objection.
-LETTER_04,"Mezarı geniş kazın, köpeği de sığsın.","Dig it wide, please. The dog will want to come."
-LETTER_05,"Sayın Lonca, köyümüz geçen salı buradaydı.","Dear Guild, our village was here last Tuesday."
-LETTER_06,Kapıyı kilitlemedim. Hiç kilitlemedim. Bil istedim.,I haven't locked the door. I never have. I wanted you to know.
-LETTER_07,"Mantarlar güzel. Sana benzeyen bir tane buldum, yemedim.",The mushrooms are lovely. I found one that looks like you. I didn't eat it.
-LETTER_08,Hepinize selam. Beni sorana iyi dersiniz.,"Greetings to all. If anyone asks after me, say well."
-LETTER_09,Üçüncü mektubum. İlk ikisini okumadıysan bunu da okuma.,"This is my third letter. If you haven't read the first two, don't read this one."
-LETTER_10,"Ağaç yine senin boyunda. Ben kesmedim, o durdu.",The tree is still your height. I didn't cut it. It simply stopped.
-LETTER_11,Ormanda sesini duydum. Sen değildin. Yine de biraz konuştuk.,I heard you in the forest. It wasn't you. We talked for a while anyway.
-LETTER_12,"Vardiya listesi: Halil, Bekir, Osman, öbür Osman...","Shift list: Halil, Bekir, Osman, the other Osman..."
-LETTER_13,"Kuş bugün ötmedi. Usta ""iyi işaret"" dedi. Kuş ölmüştü.",The bird didn't sing today. Foreman said that's a good sign. The bird was dead.
-LETTER_14,"Çayı bıraktım, geliyorum.",Left my tea. Back in a moment.
-LETTER_15,"Bugün bir buz çıkardık, içinde yarın vardı. Yukarı yolladık.",We cut a piece today with tomorrow in it. Sent it up.
-LETTER_16,Parmağımı bulan olursa postayla göndersin. Cemal.,"If anyone finds my finger, kindly send it by post. Cemal."
-LETTER_17,Deniz bugün çok yakın. Çocuklar seviniyor.,The sea is very close today. The children are delighted.
-LETTER_18,İADE. Sebep: Sokak yok.,RETURNED. Reason: no such street.
-LETTER_19,İADE. Sebep: Alıcı balık.,RETURNED. Reason: addressee is a fish.
-LETTER_20,Emir 12: Okunamayan yakılır. Emir 13: Okunan da.,"Order 12: what cannot be read is to be burned. Order 13: what can be, also."
-LETTER_21,"Sayın Müdür, saatin tıkırtısı komşuları rahatsız ediyor.","Dear Postmaster, the ticking is disturbing the neighbours."
-LETTER_22,"Baba, bu gece göl yolundan geleceğim, daha kısa. Sürprizim var.","Papa, I'm coming by the lake road tonight, it's shorter. I have a surprise."
-LETTER_23,Göl kenarında bir koli bulundu. Alıcı: Posta Müdürü. İçi sıcak. Kim götürür?,Found at the edge of the lake: one parcel. For the Postmaster. Warm inside. Who will take it?
-LETTER_24,Ben götürürüm. — 1. ulak. (Altında on bir imza daha.),I will. — Courier No. 1. (Eleven more signatures below.)
-SIGN_01,FENERLİ KÖY. Nüfus: tebeşirle yazılıp silinmiş.,"LANTERN VILLAGE. Population: written in chalk, wiped, written again."
-SIGN_02,BURADAN ÖTESİ YAZIŞMAZ.,NO CORRESPONDENCE BEYOND THIS POINT.
-SIGN_03,Burada yatmıyor. Yolda.,Does not lie here. Still on the way.
-SIGN_04,ÇEŞMEDEN İÇMEYİN. ÇEŞME DİNLİYOR.,DO NOT DRINK FROM THE FOUNTAIN. IT IS LISTENING.
-SIGN_05,Mantar toplayan mektup da toplar.,Pick a mushroom and you pick a letter.
-SIGN_06,SON KAZASIZ GÜN: 1,DAYS SINCE LAST ACCIDENT: 1
-SIGN_07,GİREN: 23. ÇIKAN:,WENT DOWN: 23. CAME UP:
-SIGN_08,Kanaryayı beslemeyin. Kanarya da sizi beslemiyor.,Do not feed the canary. It has never fed you.
-SIGN_09,SU SEVİYESİ (ok yukarıyı gösterir),HIGH WATER (the arrow points straight up)
-SIGN_10,YALNIZ İADELER,RETURNS ONLY
-SIGN_11,Bu ağza yalnız okunmamış olanı atın.,This mouth is for unread items only.
-SIGN_12,Saat bozuk değildir. Siz erken geldiniz.,The clock is not broken. You are early.
-SIGN_13,Lütfen bekleyiniz.,Please wait.
-SIGN_14,Zili çalınız. (Zil sökülmüş; yeri parmaktan parlamış.),Ring for attention. (The bell is gone. The wall is worn bright where it was.)
-SIGN_15,LÜTFEN KAPIYI ÇALINIZ.,PLEASE KNOCK.
-SIGN_16,BOZULABİLİR. DİK TUTUNUZ.,PERISHABLE. KEEP UPRIGHT.
-SIGN_17,SOFRA ON ÜÇ KİŞİLİKTİR.,THE TABLE SEATS THIRTEEN.
-SIGN_18,"YÜZENLER SOLDAN, YÜRÜYENLER SAĞDAN.",SWIMMERS KEEP LEFT. WALKERS KEEP RIGHT.
 ENM_013_TITLE_1,Okunaksız,Illegible
 ENM_011_TITLE_1,Küf Hanım,Lady Mildew
 ENM_010_TITLE_1,Üçüncü Mektup,The Third Letter
@@ -577,15 +434,7 @@ UI_DIFF_HELL,Cehennem,Hell
 UI_DIFF_HELL_SUB,Son bildirim,Final notice
 UI_DIFF_LOCKED,Önce koliyi teslim etmeyi dene.,Attempt the delivery first.
 UI_DIFF_RESIST,Dirençlerin düştü,Your resistances are lowered
-UI_ACT,Perde,Act
-UI_ACT_1,Çöken Mezarlık,The Crumbling Graveyard
-UI_ACT_2,Mantar Ormanı,The Mushroom Forest
-UI_ACT_3,Buz Madeni,The Ice Mine
-UI_ACT_4,Bir Dakika Kala,The Minute Before
-UI_TRAVEL_ACT,Yola çık,Take the road
 UI_FLOOR,Kat,Floor
-UI_LETTERS,Mektuplar,Letters
-UI_LETTER_FOUND,Mektup bulundu,Letter found
 UI_ST_WARM_SELF,Isın,Warm yourself
 UI_COLD_GAUGE,Ayaz,Chill
 UI_SOUP,Çorba soğuyor,The soup is cooling

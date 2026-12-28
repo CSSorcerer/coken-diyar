@@ -118,7 +118,7 @@ static func _along(at: Vector3, way: Vector3, from: float, to: float) -> Array[V
 ## Yere vuran gövde: hasar, sarsıntı, toz, yonga; başka süslere de çarpar.
 static func _slam(w: Node3D, at: Vector3, way: Vector3, from: float, to: float) -> void:
 	var line := _along(at, way, from, to)
-	w.fallers.hurt(line, float(w.cfg["sutun"]["genislik"]), float(w.cfg["sutun"]["hasar"]) * w.swarm.power)
+	w.fallers.hurt(line, float(w.cfg["sutun"]["genislik"]), float(w.cfg["sutun"]["hasar"]) * w.swarm.damage_power)
 	for p in line:
 		if w.standing(p):
 			w.puffs.dust(p + Vector3(0, 0.3, 0), 3, 1.5, Vector3.ZERO, 0.75)

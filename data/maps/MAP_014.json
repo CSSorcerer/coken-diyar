@@ -20,19 +20,14 @@
   "____......____"
  ],
  "boss": "BOS_002",
- "dusmanlar": [
-  "ENM_016"
- ],
+ "dusmanlar": ["ENM_016"],
  "coken": true,
  "cokme_aralik": 0,
  "guc": 2.4,
- "baslangic": [
-  0,
-  10
- ],
+ "baslangic": [0, 10],
  "gecitsiz": true,
- "hedef_seviye": [
-  14,
-  15
- ]
+ "hedef_seviye": [14, 15],
+ "esya_seviyesi": 21,
+ "dayanim": 6.0,
+ "yedek": {"dusmanlar": ["ENM_001", "ENM_002", "ENM_003"], "tuzaklar": ["TRP_001"], "boss": "BOS_001"}
 }

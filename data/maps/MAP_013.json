@@ -1,0 +1,24 @@
+{
+ "id": "MAP_013",
+ "ad": "Kovuk",
+ "perde": 2,
+ "gorunum": "kovuk",
+ "odalar": ["ROM_025", "ROM_026", "ROM_027", "ROM_028", "ROM_029"],
+ "merkez_oda": "ROM_029",
+ "boyut": [3, 3],
+ "baslangic": [0, 30],
+ "dusmanlar": ["ENM_011", "ENM_012", "ENM_013", "ENM_015"],
+ "tuzaklar": ["TRP_010", "TRP_011"],
+ "coken": false,
+ "cokme_aralik": 0,
+ "guc": 2.6,
+ "cikis": "MAP_014",
+ "obek": {"sayi": 24, "boyut": [3, 7], "sampiyon_sans": 0.35, "benzersiz": 2, "en_az_uzaklik": 11},
+ "mekanik": [
+  {"tur": "parlak_mantar", "sayi": 30, "kisilma_yaricap": 3.5, "tek_isik": true}
+ ],
+ "hedef_seviye": [13, 14],
+ "esya_seviyesi": 20,
+ "dayanim": 5.6,
+ "yedek": {"dusmanlar": ["ENM_001", "ENM_002", "ENM_003"], "tuzaklar": ["TRP_001"], "boss": "BOS_001"}
+}

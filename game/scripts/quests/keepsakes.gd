@@ -1,22 +1,32 @@
 extends Node3D
-## Görevlerin sahada aranan nesneleri (GDD 06): sahipsiz mektup, mezarcının lambası, adı silinmiş mezarlar.
-## Yaklaşınca ışığı kabarır, dokununca parlar, hikâyesini söyler; izi bölgede kalır. Kimi nesnenin başında bekleyen vardır.
+## Görevlerin sahadaki nesneleri (GDD 06, 17) ve ulaşmamış mektuplar. Yaklaşınca ışığı kabarır; `topla` dokununca alınır,
+## `etkiles` yanında durup düğmeyle kullanılır. Hikâyesini söyler, izi bölgede kalır; kimi nesnenin başında bekleyen vardır.
+## Nesnenin yeri: keepsake_spots.gd.
 
 const Models := preload("res://game/scripts/map/models.gd")
+const Spots := preload("res://game/scripts/quests/keepsake_spots.gd")
 const Glow := preload("res://game/scripts/fx/glow.gd")
 const REACH := 1.35
 const NOTICE := 6.0 ## Bu kadar yakında ışığı kabarmaya başlar.
-const APART := 9.0
+const USE := 1.9 ## Kullanılan nesneye bu kadar yaklaşılır.
+const WHISPER := [9.0, 17.0] ## Taşınan mektuplar bu aralıkla fısıldar (sn).
 
 var main: Node3D
 var things: Array[Dictionary] = [] ## {"id", "at", "node", "glow"}
+var close := {} ## Yanında durulan kullanılacak nesne; yoksa {}.
+var lit: Array[Vector3] = [] ## Oyuncunun yaktığı fenerler: çevresinde spor bulutu oluşmaz (map/mechanics).
+var spots := Spots.new()
 var caption := Label.new()
 var _told := 0.0
 var _time := 0.0
 var _place := ""
+var _whisper := 6.0
+var _whispered := 0
 
 func setup(main_node: Node3D) -> void:
 	main = main_node
+	spots.main = main
+	spots.host = self
 	process_mode = Node.PROCESS_MODE_ALWAYS # Duraklayınca söz ekranların üstünde kalmasın.
 	caption.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	caption.grow_horizontal = Control.GROW_DIRECTION_BOTH
@@ -46,6 +56,7 @@ func _process(delta: float) -> void:
 	if main == null:
 		return
 	visible = not main.town.inside
+	close = {}
 	if not visible:
 		return
 	var place := "%s%d" % [main.map_id, main.map_seed]
@@ -53,22 +64,72 @@ func _process(delta: float) -> void:
 	if place != _place:
 		_place = place
 		clear()
+		_relight()
 	_sync()
+	_murmur(delta)
 	_time += delta
 	for n in range(things.size() - 1, -1, -1):
 		var thing := things[n]
 		var gap: float = thing["at"].distance_to(main.player.position)
 		var near := 1.0 - clampf((gap - REACH) / NOTICE, 0.0, 1.0)
 		thing["glow"].scale = Vector3.ONE * (0.75 + 0.5 * near + 0.08 * sin(_time * (3.0 + 5.0 * near)))
-		thing["label"].position.y = 1.7 + 0.1 * sin(_time * 2.2)
-		if gap <= REACH:
+		thing["label"].position.y = float(thing["boy"]) + 0.1 * sin(_time * 2.2)
+		if thing["kullan"]:
+			if gap <= USE:
+				close = thing
+		elif gap <= REACH:
 			things.remove_at(n)
 			_find(thing)
+
+## Yanındaki nesnenin düğme yazısı.
+func offer() -> String:
+	return tr(String(close["id"]) + "_DO") if not close.is_empty() else ""
+
+func use() -> void:
+	if close.is_empty():
+		return
+	var thing := close
+	close = {}
+	things.erase(thing)
+	_find(thing)
+
+## Konuşan mektuplar çantadayken fısıldar; ne kadar çoksa o kadar sık.
+func _murmur(delta: float) -> void:
+	if _told > 0.0:
+		return
+	_whisper -= delta
+	if _whisper > 0.0:
+		return
+	_whisper = randf_range(WHISPER[0], WHISPER[1])
+	for id: String in main.quests.state:
+		var count: int = main.quests.progress(id)
+		if main.quests.defs[id].has("fisilti") and count > 0 and main.quests.status(id) in ["aktif", "hazir"]:
+			_whisper *= 1.4 - count * 0.13
+			_whispered += 1
+			tell(tr("%s_WHISPER_%d" % [id, _whispered % int(main.quests.defs[id]["fisilti"]) + 1]))
+			return
 
 func clear() -> void:
 	for child in get_children():
 		child.queue_free()
 	things.clear()
+	lit.clear()
+
+## Önceden yakılan fenerler bölge yeniden kurulunca da yanar.
+func _relight() -> void:
+	for id: String in main.quests.state:
+		var data: Dictionary = main.quests.defs[id].get("nesne", {})
+		if data.has("yanar") and main.quests.maps_of(id).has(main.map_id):
+			for n: int in main.quests.progress(id):
+				var at := spots.find(data["yer"], n, int(main.quests.defs[id]["sayi"]))
+				if at != Vector3.INF:
+					_burn(at, data["yanar"])
+
+## Sönük nesne takımın yanan parçasıyla değişir: ışığı bölgenin fenerleri gibi kalıcıdır.
+func _burn(at: Vector3, part: String) -> void:
+	main.room.painted.furnish([[part, at.x, at.z, spots.turn_at(at), 1.05]])
+	main.room.protect(at)
+	lit.append(at)
 
 ## Aktif görevlerin eksik nesnelerini yerleştirir; biten görevinkini kaldırır.
 func _sync() -> void:
@@ -76,22 +137,35 @@ func _sync() -> void:
 	for id: String in wanted:
 		var here := things.filter(func(t: Dictionary) -> bool: return t["id"] == id).size()
 		for n in int(wanted[id]) - here:
-			var at := _spot(main.quests.defs[id]["nesne"]["yer"])
+			var def: Dictionary = main.quests.defs[id]
+			var at := spots.find(def["nesne"]["yer"], int(def["sayi"]) - int(wanted[id]) + here + n, int(def["sayi"]))
 			if at == Vector3.INF:
 				return
 			_place_thing(id, at)
 
 func _place_thing(id: String, at: Vector3) -> void:
 	var data: Dictionary = main.quests.defs[id]["nesne"]
+	_put(id, data, at, main.quests.kind(id) == "etkiles")
+
+## Kesilenin yanında kalan mektup. Aynı anda yerde tek mektup durur.
+func drop_letter(id: String, at: Vector3) -> void:
+	if not things.any(func(t: Dictionary) -> bool: return String(t["id"]).begins_with("LETTER")):
+		_put(id, {"renk": "ffe2a8", "parca": ["MDL_035", "tomar"], "olcek": 1.15}, at, false)
+
+func _put(id: String, data: Dictionary, at: Vector3, by_hand: bool) -> void:
 	var node := Node3D.new()
 	node.position = at
 	add_child(node)
 	var glow := Glow.disc(Color(Color(data["renk"] as String), 0.6), 2.4)
 	node.add_child(glow)
+	var tall := 1.7
 	if data.has("parca"):
 		var piece := Models.build(data["parca"][0], [data["parca"][1]])
+		piece.name = "Parca"
 		piece.scale = Vector3.ONE * float(data["olcek"])
+		piece.rotation.y = deg_to_rad(spots.turn_at(at)) if data.has("yanar") else 0.0
 		node.add_child(piece)
+		tall = maxf(1.5, (piece.get_child(0) as MeshInstance3D).mesh.get_aabb().size.y + 0.5)
 	var label := Label3D.new()
 	label.text = "!"
 	label.modulate = Color("ffd36b")
@@ -102,44 +176,26 @@ func _place_thing(id: String, at: Vector3) -> void:
 	label.pixel_size = 0.008
 	node.add_child(label)
 	main.room.protect(at)
-	things.append({"id": id, "at": at, "node": node, "glow": glow, "label": label})
-
-## `mezar`: ayakta duran bir mezar taşının önü. `issiz`: girişten uzak, yoldan sapa bir yer.
-func _spot(kind: String) -> Vector3:
-	var room: Node3D = main.room
-	var rng := RandomNumberGenerator.new()
-	rng.seed = main.map_seed + things.size() * 31 + 7
-	var pool: Array[Vector3] = []
-	if kind == "mezar" and room.painted:
-		for cell: Vector2i in room.painted.props:
-			for prop: Dictionary in room.painted.props[cell]:
-				if String(prop["tur"]).begins_with("mezar"):
-					pool.append(prop["at"] + (prop["durus"] as Basis).z.normalized() * 0.95)
-	else:
-		for i: int in room.grid.state.size():
-			if room.tile_center(i).distance_to(main.start_at) > 22.0:
-				pool.append(room.tile_center(i))
-	pool = pool.filter(func(at: Vector3) -> bool: return _allowed(at))
-	return pool[rng.randi_range(0, pool.size() - 1)] if not pool.is_empty() else Vector3.INF
-
-func _allowed(at: Vector3) -> bool:
-	var room: Node3D = main.room
-	if absf(at.x) >= room.grid.width * room.tile_size * 0.5 or absf(at.z) >= room.grid.height * room.tile_size * 0.5:
-		return false
-	if not room.is_solid(at) or not room.solids.hit(at, 0.05).is_empty() or at.distance_to(main.start_at) < APART or at.distance_to(main.exit_at) < 4.0:
-		return false
-	# Bulunanların izi de yer tutar: aynı mezara iki kez gidilmez.
-	return get_children().all(func(n: Node3D) -> bool: return n.position.distance_to(at) > APART or n.is_queued_for_deletion())
+	things.append({"id": id, "at": at, "node": node, "glow": glow, "label": label, "boy": tall, "kullan": by_hand})
 
 func _find(thing: Dictionary) -> void:
 	var id: String = thing["id"]
+	if id.begins_with("LETTER"):
+		_read(id, thing)
+		return
 	var data: Dictionary = main.quests.defs[id]["nesne"]
 	main.quests.on_found(id)
 	for child: Node in thing["node"].get_children():
-		child.queue_free()
+		if not (data.has("kalir") and child.name == "Parca"):
+			child.queue_free()
 	thing["node"].add_child(Glow.disc(Color(Color(data["renk"] as String), 0.4 if data.has("sonra") else 0.14), 2.0))
 	if data.has("sonra"):
 		thing["node"].add_child(Models.build(data["sonra"][0], [data["sonra"][1]]))
+	if data.has("isik"):
+		var spot: Vector3 = thing["at"] + Vector3(data["isik"][0], 0, data["isik"][2])
+		main.room.painted.furnish([["isik", spot.x, spot.z, 0, 0.8, data["isik"][1]]])
+	if data.has("yanar"):
+		_burn(thing["at"], data["yanar"])
 	Audio.play("SFX_007", 0.7)
 	main.camera.shake(0.05)
 	var props: Object = main.arsenal_view.arsenal.props
@@ -148,8 +204,22 @@ func _find(thing: Dictionary) -> void:
 		props.w.puffs.dust(thing["at"], 3, 0.8, Vector3.ZERO, 0.35)
 	var step: int = main.quests.progress(id)
 	var key := "%s_FOUND_%d" % [id, step]
-	tell(tr(key) if tr(key) != key else tr(id + "_FOUND"))
+	if data.has("yanar") or tr(key) != key or tr(id + "_FIND") == id + "_FIND":
+		tell(tr(key) if tr(key) != key else tr(id + "_FOUND"))
+	else:
+		tell(tr(id + "_FIND"))
 	_wake_guards(data.get("bekci", {}), thing["at"])
+	get_tree().call_group("kayit", "save_game")
+
+## Ulaşan mektup: zarf açılır, yeşil ışığın son zerresi altına döner, sözü okunur ve günlüğe girer.
+func _read(id: String, thing: Dictionary) -> void:
+	thing["node"].queue_free()
+	Audio.play("SFX_007", 0.85)
+	var props: Object = main.arsenal_view.arsenal.props
+	if props and props.w.alive:
+		props.w.puffs.embers(thing["at"] + Vector3(0, 0.5, 0), 6, 1.2)
+	main.road.read_letter(id)
+	tell("%s: %s" % [tr("UI_LETTER_FOUND"), tr(id)])
 	get_tree().call_group("kayit", "save_game")
 
 ## Işığa toplanmış olanlar: nesne kalkınca çevreden doğrulurlar, hepsi uyanıktır.

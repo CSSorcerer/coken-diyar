@@ -20,6 +20,8 @@ const GearLinks := preload("res://game/scripts/items/gear_links.gd")
 const SoundEvents := preload("res://game/scripts/fx/sound_events.gd")
 const Models := preload("res://game/scripts/map/models.gd")
 const Furnisher := preload("res://game/scripts/map/furnisher.gd")
+const Acts := preload("res://game/scripts/core/acts.gd")
+const Road := preload("res://game/scripts/core/road.gd")
 const MapBuilder := preload("res://game/scripts/map/map_builder.gd")
 
 @onready var room: Node3D = $Zemin
@@ -47,6 +49,7 @@ var inventory := Inventory.new()
 var stash := Inventory.new()
 var town := Town.new()
 var quests := Quests.new()
+var road := Road.new()
 @onready var skill_view: Node3D = $Yetenekler
 @onready var ground_loot: Node3D = $Ganimet
 
@@ -76,7 +79,8 @@ func _ready() -> void:
 	_setup_skills()
 	_setup_belt_and_save(denge)
 	add_child(town)
-	_setup_quests()
+	add_child(road)
+	road.setup(self) # Görevler, perde ekranları, sözler.
 	town.setup(self, denge)
 	var atmosphere := Atmosphere.new()
 	add_child(atmosphere)
@@ -129,19 +133,21 @@ func load_map(id: String) -> void:
 	if map.has("cikis"):
 		room.protect(exit_at)
 		exit_marker.position = exit_at
-	traps.build(rows, map.get("tuzaklar", []), map_seed + 3)
+	traps.build(rows, Acts.living(Db, map, "tuzaklar"), map_seed + 3)
 	var last: int = -1 if exit_at == Vector3.INF else room.tile_at(exit_at)
-	room.painted.furnish(Furnisher.run(rows, room.grid, room.tile_size, room.painted.theme["duzen"], map_seed + 2, room.tile_at(start_at), last))
+	room.painted.furnish(Furnisher.run(rows, room.grid, room.tile_size, Acts.style(room.painted.theme), map_seed + 2, room.tile_at(start_at), last))
 	var swarm: RefCounted = swarm_view.swarm
 	swarm_view.clear()
 	swarm.power = map["guc"]
+	swarm.damage_power = Acts.damage_power(map)
 	swarm.tough = map.get("dayanim", 1.0)
 	loot.level = Loot.level_of(map)
 	if map.has("obek"):
-		swarm.populate(map["obek"], map["dusmanlar"], start_at)
+		swarm.populate(map["obek"], Acts.living(Db, map, "dusmanlar"), start_at)
 	if map.has("boss") and map.has("izgara"): # Arena
-		swarm.spawn(map["boss"], Vector3(0, 0, -4), 0.0, 0)
-		swarm.title[0] = tr(String(map["boss"]) + "_NAME")
+		var boss := Acts.boss_of(Db, map)
+		swarm.spawn(boss, Vector3(0, 0, -4), 0.0, 0)
+		swarm.title[0] = tr(boss + "_NAME")
 	ground_loot.clear()
 	arsenal_view.arsenal.shots.clear()
 	skill_view.book.clear()
@@ -239,9 +245,3 @@ func _process(_delta: float) -> void:
 		inventory.drink("can", player.health, potion_rules["can"])
 	if Input.is_action_just_pressed("potion_mp"):
 		inventory.drink("mana", player.health, potion_rules["mana"])
-
-func _setup_quests() -> void:
-	quests.defs = Db.all("QST_")
-	quests.restore(Save.read().get("kahraman", {}).get("gorevler", {}))
-	swarm_view.swarm.removed.connect(func(_at: Vector3, data: Dictionary, _fell: bool) -> void:
-		quests.on_kill(data["id"], data.get("sampiyon", false)))

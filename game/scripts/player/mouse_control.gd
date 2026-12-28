@@ -122,17 +122,7 @@ func _loot_at(at: Vector2) -> Node3D:
 
 ## İmlecin altındaki kişi, geçit ya da merdiven; yoksa INF.
 func _spot_at(at: Vector3) -> Vector3:
-	var town: Node3D = main.town
-	var spots: Array[Vector3] = []
-	if town.inside:
-		spots.append(town.TOWN_WAYPOINT)
-		for person: Dictionary in town.people:
-			spots.append(person["konum"])
-	else:
-		spots.append(main.exit_at)
-		if town._has_waypoint():
-			spots.append(main.start_at)
-	for spot in spots:
+	for spot: Vector3 in main.town.reach.spots():
 		# Kamera eğik: gövdeye tıklayınca imleç arkaya düşer.
 		if spot != Vector3.INF and (at.distance_to(spot) <= 1.1 or at.distance_to(spot + Vector3(0, 0, -1.2)) <= 1.0):
 			return spot
@@ -207,7 +197,7 @@ func _pick() -> void:
 
 func _talk() -> void:
 	var town: Node3D = main.town
-	town.near = town._find_near()
+	town.near = town.reach.find()
 	if town.near == "":
 		return
 	var quest: String = main.quests.offer_of(town.near)

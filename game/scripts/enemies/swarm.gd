@@ -56,6 +56,7 @@ var shots: Array[Dictionary] = [] ## Canavar mermileri.
 var slams: Array[Dictionary] = [] ## Boss darbeleri: uyarı süresi dolunca iner.
 var boss_moves := 0
 var power := 1.0 ## Bölge gücü: can, hasar, tecrübe çarpanı.
+var damage_power := 1.0 ## Bölge hasar gücü: 2. perdeden sonra güç^0,66 (GDD 19).
 var tough := 1.0 ## Bölgenin ek can çarpanı (`dayanim`): eşya güçlendikçe vuruş sayısı aynı kalsın.
 
 var _cells := {} ## Uzaysal ızgara (steps.gd).
@@ -133,7 +134,7 @@ func tick(delta: float, player_pos: Vector3, _minutes: float) -> float:
 	hit = Harm.heavier(self, hit, BossBrain.move_slams(self, delta, player_pos), {})
 	return Mind.move_omens(self, delta, player_pos, hit)
 
-func damage_of(i: int) -> float: return float(defs[kind[i]]["hasar"]) * float(RANKS[champion[i]]["hasar"]) * power * (1.25 if mind[i].has("cosku") else 1.0)
+func damage_of(i: int) -> float: return float(defs[kind[i]]["hasar"]) * float(RANKS[champion[i]]["hasar"]) * damage_power * (1.25 if mind[i].has("cosku") else 1.0)
 
 ## Gövdenin sıradan canavardan fazlası (boss).
 func girth(i: int) -> float: return maxf(float(defs[kind[i]].get("yaricap", RADIUS)) - RADIUS, 0.0)

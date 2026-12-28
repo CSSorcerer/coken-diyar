@@ -71,7 +71,7 @@ static func strike_hero(player: Node3D, s: RefCounted, amount: float, invuln: fl
 	h.damage(amount, invuln, false, s.blow.get("tur", "fiziksel"))
 	for kind: String in s.blow.get("etki", {}):
 		var e: Array = s.blow["etki"][kind]
-		player.afflict(kind, float(e[0]) * (s.power if Status.rules()[kind].has("tur") else 1.0), float(e[1]))
+		player.afflict(kind, float(e[0]) * (s.damage_power if Status.rules()[kind].has("tur") else 1.0), float(e[1]))
 	var who: Dictionary = s.blow.get("kim", {})
 	if who.has("vampir"):
 		who["sifa"] = float(who.get("sifa", 0.0)) + amount * float(who["vampir"])

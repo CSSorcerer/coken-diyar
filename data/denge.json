@@ -21,6 +21,7 @@
  "seviye_carpan": 3,
  "dusman_can_dakika": 0.09,
  "dusman_hasar_dakika": 0.04,
+ "hasar_us": 0.66,
  "en_cok_dusman": 150,
  "dokunulmazlik_sn": 0.5,
  "olum_altin_kaybi": 0.2,

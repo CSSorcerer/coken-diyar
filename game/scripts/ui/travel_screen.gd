@@ -1,11 +1,17 @@
 extends Control
-## Geçit ekranı: Kurye'nin rota haritası. Bulunan geçit taşları arasında yolculuk. Açıkken oyun durur.
+## Geçit ekranı: Kurye'nin rota haritası. Her perde ayrı bir kâğıttır, üstteki sekmelerle çevrilir; sekmeler ve duraklar
+## data/perdeler.json'dan gelir. Bulunan taşlar arasında yolculuk yapılır. Açıkken oyun durur.
 
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
-const MAPS := ["MAP_009", "MAP_001", "MAP_007"] ## Geçit taşı olan bölgeler, sırayla.
-const SHEET := Rect2(120, 70, 1040, 610)
+const Ink := preload("res://game/scripts/ui/road_ink.gd")
+const Acts := preload("res://game/scripts/core/acts.gd")
+const SHEET := Rect2(120, 96, 1040, 590)
+const PLACES := {"MAP_011": "yer_konak", "MAP_012": "yer_patika", "MAP_002": "yer_orman", "MAP_013": "yer_kovuk", "MAP_014": "yer_halka",
+	"MAP_015": "yer_konak", "MAP_019": "yer_konak"} ## road_ink.gd'deki resmi; öbürleri ui_kit.gd: MARKS.
 
 var main: Node
+var db: Node ## Boşsa oyunun Db'si (sınamada elle verilir).
+var act := 1 ## Açık kâğıt.
 var _panel: Control
 var _stops: Array[Dictionary] = [] ## {harita, yer, acik, burada}
 
@@ -13,21 +19,62 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if db == null:
+		db = get_node("/root/Db")
+
+## Kahramanın bulunduğu yer: "" köy, konak ya da bölge.
+func _here() -> String:
+	return main.town.settlement.place if main.town.inside else main.map_id
+
+func known(map: String) -> bool:
+	return map == "" or main.hero.waypoints.has(map) or map == _lost() or map == _new_hub()
+
+## Yeni açılan perdenin konağı: boss yenildiyse taşına dokunmadan da gidilir.
+func _new_hub() -> String:
+	var n: int = main.hero.journey.reach(Acts.all())
+	return Acts.act(n)["konak"] if n > 1 and Acts.is_open(db, n) else ""
+
+## Sekmesi görünen perdeler: açık olanlar.
+func pages() -> Array:
+	return range(1, Acts.all().size() + 1).filter(func(n: int) -> bool: return Acts.is_open(db, n))
+
+func reached(n: int) -> bool:
+	return Acts.stops(db, n).any(known)
 
 ## Gidilecek tek yer varsa sormadan gider.
 func open() -> void:
-	var lost := _lost()
-	if main.town.inside and main.hero.waypoints.size() <= 1 and lost == "":
-		go(main.hero.waypoints[0])
+	var here: Array = main.hero.waypoints
+	if main.town.inside and main.town.settlement.place == "" and here.size() <= 1 and _lost() == "" and _new_hub() == "":
+		go(here[0])
 		return
+	var lost := _lost()
+	act = Acts.of_map(db, lost if lost != "" else (_new_hub() if _new_hub() != "" and not here.has(_new_hub()) else _here()))
 	get_tree().paused = true
+	_build()
+	Kit.enter(_panel)
+
+func turn_to(n: int) -> void:
+	act = n
+	_panel.queue_free()
+	_build()
+	get_node("/root/Audio").play("SFX_007", 1.1)
+
+func _build() -> void:
 	_panel = Kit.screen(self)
 	var stage := Kit.stage(_panel)
 	_plan()
+	var tabs := pages()
+	for k in tabs.size() if tabs.size() > 1 else 0:
+		var n: int = tabs[k]
+		var tab := Kit.button(stage, tr("UI_ACT") + " " + ["I", "II", "III", "IV"][n - 1], Rect2(150 + k * 176, 22 if n == act else 30, 168, 78), turn_to.bind(n), "", 26)
+		tab.disabled = n == act or not reached(n)
+		if n == act:
+			tab.add_theme_color_override("font_disabled_color", Kit.GOLD)
 	Kit.layer(stage, _paint)
-	var title := Kit.label(stage, tr("UI_WAYPOINT"), Vector2(SHEET.position.x, 92), 40, "MurekkepBaslik", Color.TRANSPARENT, SHEET.size.x)
+	var title := Kit.label(stage, tr("UI_ACT_%d" % act) if tabs.size() > 1 else tr("UI_WAYPOINT"), Vector2(SHEET.position.x, 114), 40, "MurekkepBaslik", Color.TRANSPARENT, SHEET.size.x)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	Kit.closer(stage, close, Vector2(1110, 50))
+	Kit.closer(stage, close, Vector2(1110, 70))
+	var lost := _lost()
 	for stop in _stops:
 		var map: String = stop["harita"]
 		var text := tr("UI_TOWN") if map == "" else (tr(map + "_NAME") if stop["acik"] else tr("UI_UNKNOWN_PLACE"))
@@ -36,21 +83,25 @@ func open() -> void:
 			b.text = "%s\n%s" % [tr("UI_WHERE_FELL"), text]
 			b.add_theme_font_size_override("font_size", 18)
 		b.disabled = not stop["acik"] or stop["burada"]
-	Kit.enter(_panel)
 
 ## Duraklar kâğıdın üstünde kıvrılan yola eşit aralıkla dizilir.
 func _plan() -> void:
 	_stops.clear()
 	var lost := _lost()
-	var all := [""] + MAPS + ([lost] if lost != "" else [])
+	var all: Array = Acts.stops(db, act)
+	if lost != "" and Acts.of_map(db, lost) == act:
+		all.insert(1 if Acts.act(act)["ilk"] == lost else all.size(), lost)
 	for n in all.size():
 		var t := float(n) / maxf(all.size() - 1, 1.0)
-		var at := Vector2(lerpf(260, 1020, t), 336.0 + (112.0 if n % 2 == 0 else -86.0))
-		_stops.append({"harita": all[n], "yer": at, "acik": all[n] == "" or main.hero.waypoints.has(all[n]) or all[n] == lost, "burada": main.town.inside if all[n] == "" else (not main.town.inside and main.map_id == all[n])})
+		var at := Vector2(lerpf(260, 1020, t), 354.0 + (112.0 if n % 2 == 0 else -86.0))
+		_stops.append({"harita": all[n], "yer": at, "acik": known(all[n]), "burada": all[n] == _here() and (main.town.inside or not Acts.is_hub(all[n]))})
 
-## Geçidi olmayan yerde (arena) düştüyse oraya dönüş yolu; yoksa "".
+## Geçidi olmayan yerde (arena, konağın yanı) düştüyse oraya dönüş yolu; yoksa "".
 func _lost() -> String:
-	return main.town.fallen if main.town.inside and not MAPS.has(main.town.fallen) else ""
+	var fallen: String = main.town.fallen
+	if not main.town.inside or fallen == "" or Acts.stops(db, Acts.of_map(db, fallen)).has(fallen):
+		return ""
+	return fallen
 
 func _paint(ci: Control) -> void:
 	Kit.nine(ci, "panel", SHEET.grow(16))
@@ -58,22 +109,28 @@ func _paint(ci: Control) -> void:
 	for n in _stops.size() - 1:
 		var a: Vector2 = _stops[n]["yer"]
 		var b: Vector2 = _stops[n + 1]["yer"]
-		var known: bool = _stops[n + 1]["acik"]
+		var walked: bool = _stops[n + 1]["acik"]
 		var count := int(a.distance_to(b) / 24.0)
 		for k in range(2, count - 1):
 			var t := float(k) / count
 			var at := a.lerp(b, t) + Vector2(0, -24 + sin(t * TAU) * 22.0)
 			var clear := _stops.all(func(stop: Dictionary) -> bool: return not Rect2(stop["yer"] + Vector2(-136, 24), Vector2(272, 94)).has_point(at)) # Ayak izi yazının altından geçmez.
 			if clear and absf(at.x - a.x) > 48 and absf(at.x - b.x) > 48:
-				Kit.draw_turned(ci, "adim", at, Vector2(26, 26), (b - a).angle() + cos(t * TAU) * 0.4, Color(Kit.WAX, 0.9) if known else Color(Kit.INK, 0.25))
+				Kit.draw_turned(ci, "adim", at, Vector2(26, 26), (b - a).angle() + cos(t * TAU) * 0.4, Color(Kit.WAX, 0.9) if walked else Color(Kit.INK, 0.25))
 	for stop in _stops:
-		var mark: String = Kit.MARKS.get(stop["harita"], "yer_mezar") if stop["acik"] else "yer_bilinmez"
-		Kit.draw(ci, mark, Rect2(stop["yer"] - Vector2(70, 100), Vector2(140, 140)), Color(Kit.INK, 0.92 if stop["acik"] else 0.4))
+		if not PLACES.has(stop["harita"]) or not stop["acik"]:
+			var mark: String = Kit.MARKS.get(stop["harita"], "yer_mezar") if stop["acik"] else "yer_bilinmez"
+			Kit.draw(ci, mark, Rect2(stop["yer"] - Vector2(70, 100), Vector2(140, 140)), Color(Kit.INK, 0.92 if stop["acik"] else 0.4))
 	for stop in _stops:
 		if stop["burada"]:
 			Kit.draw(ci, "yuruyen_0", Rect2(stop["yer"] + Vector2(34, -66), Vector2(84, 84)))
 	Kit.draw_turned(ci, "damga", SHEET.end - Vector2(98, 92), Vector2(130, 130), 0.3, Color(Kit.WAX, 0.4))
 	Kit.draw(ci, "fiyonk", Rect2(SHEET.position + Vector2(24, -20), Vector2(96, 64)))
+	for stop in _stops: # Son: ayrı dokudan, tek çizimde.
+		if PLACES.has(stop["harita"]) and stop["acik"]:
+			Ink.draw(ci, PLACES[stop["harita"]], Rect2(stop["yer"] - Vector2(76, 106), Vector2(152, 152)), Color(Kit.INK, 0.95))
+	if pages().size() > 1: # Kâğıdın altına perdenin gravürü soluk basılıdır.
+		Ink.draw(ci, "perde_%d" % act, Rect2(SHEET.position + Vector2(300, 390), Vector2(400, 200)), Color(Kit.INK, 0.17))
 
 func close() -> void:
 	if _panel:
@@ -83,8 +140,5 @@ func close() -> void:
 
 func go(map: String) -> void:
 	close()
-	if map == "":
-		main.town.enter()
-	else:
-		main.town.travel(map)
+	main.town.travel(map)
 	main.save_game()

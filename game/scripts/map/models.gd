@@ -16,6 +16,7 @@ const SETS := {"MDL_024": "mezarlik", "MDL_025": "kurye", "MDL_026": "tumsek", "
 const PackList := preload("res://game/scripts/core/pack_list.gd")
 const TOWN_KIT := "MDL_031" ## Kasaba hep kuruludur.
 
+static var kept: Array = [] ## Sahnedeki konağın takımları: bölge değişince de bellekte kalır (town/settlement.gd).
 static var _kits := {} ## Takım -> {parça: ağ}.
 static var _spots := {} ## `takım:parça` -> takımdaki duruşu.
 static var _paints := {}
@@ -143,7 +144,7 @@ static func at_start(look: Dictionary) -> Array:
 ## Bir daha gerekirse kendiliğinden yeniden yüklenir.
 static func hold(kits: Array) -> void:
 	for id: String in SETS:
-		if id != TOWN_KIT and not kits.has(id) and (SETS[id] in KITS or PackList.is_late(id)):
+		if id != TOWN_KIT and not kits.has(id) and not kept.has(id) and (SETS[id] in KITS or PackList.is_late(id)):
 			drop(id)
 
 static func drop(id: String) -> void:

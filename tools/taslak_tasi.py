@@ -12,6 +12,10 @@ for i in ids:
     if f is None:sys.exit(f"{i}: taslakta yok")
     if i.startswith("MDL") and not (K/json.loads(f.read_text(encoding="utf-8"))["dosya"]).exists():print(f"uyarı: {i} modelinin GLB dosyası henüz yok")
     h=K/"data"/f.parent.name/f.name;h.parent.mkdir(exist_ok=True);f.rename(h);reg[i]["status"]="active"
+    p=T/"konaklar"/f"{i}.json" # Konağın planı haritanın kendi dosyasına girer.
+    if p.exists():
+        d,k=(json.loads(q.read_text(encoding="utf-8")) for q in (h,p));d.pop("plan",None);c=k.pop("cikis");k.pop("gorunum")
+        h.write_text(json.dumps({**d,"cikis":c["harita"],"kapi":c["konum"],"kenar":"orman",**k},ensure_ascii=False,indent=1),encoding="utf-8");p.unlink()
 yol.write_text(json.dumps(reg,ensure_ascii=False,indent=1),encoding="utf-8")
 c=T/"metin_ek.csv";r=list(csv.reader(c.open(encoding="utf-8")))
 al=[x for x in r[1:] if any(x[0].startswith(b) for b in bas)];kal=[x for x in r if x not in al]

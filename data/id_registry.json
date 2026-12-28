@@ -873,7 +873,7 @@
  },
  "MAP_002": {
   "ad": "Mantar Ormanı",
-  "status": "planned"
+  "status": "active"
  },
  "MAP_003": {
   "ad": "Buz Madeni",
@@ -2292,7 +2292,7 @@
  },
  "MAP_011": {
   "ad": "Yosunkapı Konağı",
-  "status": "planned"
+  "status": "active"
  },
  "MAP_012": {
   "ad": "Spor Patikası",
@@ -2300,11 +2300,11 @@
  },
  "MAP_013": {
   "ad": "Kovuk",
-  "status": "planned"
+  "status": "active"
  },
  "MAP_014": {
   "ad": "Okuma Halkası",
-  "status": "planned"
+  "status": "active"
  },
  "MAP_015": {
   "ad": "Kuyubaşı Konağı",
@@ -2340,23 +2340,23 @@
  },
  "QST_010": {
   "ad": "Yol Hatırlar",
-  "status": "planned"
+  "status": "active"
  },
  "QST_011": {
   "ad": "Okuduğuna Dikkat",
-  "status": "planned"
+  "status": "active"
  },
  "QST_012": {
   "ad": "Yosun Altındaki Çanlar",
-  "status": "planned"
+  "status": "active"
  },
  "QST_013": {
   "ad": "On Üçüncü Tabak",
-  "status": "planned"
+  "status": "active"
  },
  "QST_014": {
   "ad": "Parşömen Ana",
-  "status": "planned"
+  "status": "active"
  },
  "QST_015": {
   "ad": "Yirmi Üç Lamba",
@@ -2400,7 +2400,7 @@
  },
  "QST_025": {
   "ad": "Damgalı Kız",
-  "status": "planned"
+  "status": "active"
  },
  "QST_026": {
   "ad": "Ölü Mektuplar",
@@ -2408,11 +2408,11 @@
  },
  "NPC_005": {
   "ad": "Konakçı İdris",
-  "status": "planned"
+  "status": "active"
  },
  "NPC_006": {
   "ad": "Otacı Sabiha",
-  "status": "planned"
+  "status": "active"
  },
  "NPC_007": {
   "ad": "Lambacı Zehra",
@@ -2432,7 +2432,7 @@
  },
  "NPC_011": {
   "ad": "Elif",
-  "status": "planned"
+  "status": "active"
  },
  "NPC_012": {
   "ad": "Gece Memuru",

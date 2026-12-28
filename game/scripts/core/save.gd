@@ -17,6 +17,7 @@ static func snapshot(hero: RefCounted, inventory: RefCounted, book: RefCounted, 
 		"altin": inventory.gold, "tomar": inventory.scrolls, "kemer": inventory.belt,
 		"donus": inventory.portals, "sandik": stash.bag if stash else [], "gorevler": quests,
 		"gecitler": hero.waypoints, "sifirlandi": hero.reset_used,
+		"yolculuk": hero.journey.pack(),
 	}}
 
 ## Kaydı yeni kurulmuş nesnelere uygular. Bilinmeyen kimlik atlanır.
@@ -29,6 +30,7 @@ static func apply(data: Dictionary, hero: RefCounted, inventory: RefCounted, boo
 	# Geçitlerden önceki kayıtlar mezarlıkta başlıyordu.
 	hero.waypoints = k.get("gecitler", ["MAP_009", "MAP_001"])
 	hero.reset_used = bool(k.get("sifirlandi", false))
+	hero.journey.unpack(k.get("yolculuk", {}))
 	# Nitelikler yeniden harcanarak uygulanır.
 	var total := 0
 	for attribute: String in k["nitelik"]:

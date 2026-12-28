@@ -218,7 +218,7 @@ func _ways(delta: float) -> void:
 	if _draft > 0.0:
 		return
 	_draft = 0.16
-	var stone: Vector3 = town.TOWN_WAYPOINT if town.inside else s.main.start_at
+	var stone: Vector3 = town.waypoint_at if town.inside else s.main.start_at
 	if (town.inside or town._has_waypoint()) and s.hero().distance_to(stone) < 4.5:
 		var a: float = s.rng.randf() * TAU
 		out.fly(Sprites.RUNE + s.rng.randi_range(0, 1), Sprites.FACE, stone + Vector3(cos(a), 0.2, sin(a)) * 1.1, Vector3(-sin(a) * 0.3, 0.8, cos(a) * 0.3), 1.5, 0.26, 0.12, Color(BLUE, 0.85), 1.0, 0.0, 0.3, 0.0, 0.0)

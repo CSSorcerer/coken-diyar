@@ -115,7 +115,9 @@ func _draw() -> void:
 func _draw_marks(ground: Node3D, to_map: Callable, area: Rect2) -> void:
 	var names := []
 	if main.town.inside:
-		_mark("gecit", to_map.call(main.town.TOWN_WAYPOINT), 26, area)
+		_mark("gecit", to_map.call(main.town.waypoint_at), 26, area)
+		if main.town.settlement.gate_at != Vector3.INF:
+			_mark("yer_yol", to_map.call(main.town.settlement.gate_at), 40, area, Kit.WAX)
 		for person: Dictionary in main.town.people:
 			var at: Vector2 = to_map.call(person["konum"])
 			_mark("terazi" if person["veri"]["gorev"] == "satici" else {"sandik": "sandik", "sifaci": "iksir_can", "bilge": "tomar"}.get(person["veri"]["gorev"], "karakter"), at, 26, area)

@@ -1,0 +1,177 @@
+extends Node
+## Yolculuğun akışı: boss ölünce perde kapanır ve ileri yol açılır, konağa ilk girişte yeni perde açılır,
+## kesilen canavarın yanında bazen ulaşmamış bir mektup kalır, kişiler yanlarından geçince söz söyler.
+
+const Acts := preload("res://game/scripts/core/acts.gd")
+const ActScreen := preload("res://game/scripts/ui/act_screen.gd")
+const LettersScreen := preload("res://game/scripts/ui/letters_screen.gd")
+const SayLines := preload("res://game/scripts/town/say_lines.gd")
+const Speech := preload("res://game/scripts/town/speech.gd")
+const Save := preload("res://game/scripts/core/save.gd")
+const HUSH := 3.0 ## Boss öldükten sonraki sessizlik (sn).
+const CHAT_EVERY := 14.0 ## Aynı kişi bu süre geçmeden kendiliğinden yeniden konuşmaz.
+const OLD_BOSS := {"QST_004": "BOS_001", "QST_014": "BOS_002"} ## Bosslar kayda girmeden önceki kayıtlar görevden anlaşılır.
+
+var main: Node3D
+var lines := SayLines.new()
+var speech := Speech.new()
+var act_screen := ActScreen.new()
+var letters := LettersScreen.new()
+var _cues: Array = [] ## Sıradaki perde ekranları: [bekleme sn, anahtar].
+var _open_at := -1.0 ## İleri yolun açılmasına kalan süre; < 0: beklenmiyor.
+var _spoke := {} ## Kişi -> son konuştuğu an.
+var _by := "" ## Şu an yanında durulan kişi.
+var _sign := ""
+var _clock := 0.0
+var _post := {}
+
+func setup(main_node: Node3D) -> void:
+	main = main_node
+	_setup_quests()
+	var ui: Node = main.get_node("Ui")
+	speech.setup(main.camera)
+	ui.add_child(speech)
+	ui.move_child(speech, 0) # Düğmeler sözün altında kalmasın.
+	ui.add_child(act_screen)
+	letters.main = main
+	ui.add_child(letters)
+	_post = Db.read_json("res://data/mektuplar.json")
+	var journey: RefCounted = main.hero.journey
+	for quest: String in OLD_BOSS:
+		if main.quests.status(quest) in ["hazir", "bitti"]:
+			journey.mark(journey.bosses, OLD_BOSS[quest])
+	if Save.Roster.current(Save.Roster.open(Save.PATH)).has("yeni"): # Yeni açılan kahraman: koli kapıda.
+		_cue(0.4, "ACT_1_OPEN")
+	main.swarm_view.swarm.removed.connect(_fell)
+	main.town.entered.connect(_arrived)
+
+func _setup_quests() -> void:
+	var quests: RefCounted = main.quests
+	quests.defs = Db.all("QST_")
+	quests.beaten = main.hero.journey.bosses
+	quests.restore(Save.read().get("kahraman", {}).get("gorevler", {}))
+	main.swarm_view.swarm.removed.connect(func(_at: Vector3, data: Dictionary, _dropped: bool) -> void:
+		quests.on_kill(data["id"], data.get("sampiyon", false)))
+
+func _cue(wait: float, key: String) -> void:
+	var journey: RefCounted = main.hero.journey
+	if journey.mark(journey.seen, key):
+		_cues.append([wait, key])
+
+func _fell(at: Vector3, data: Dictionary, _dropped: bool) -> void:
+	_check_clear.call_deferred()
+	if data.has("evre_esikleri"):
+		_boss_fell()
+	elif randf() < float(_post["sampiyon_sans" if data.get("sampiyon", false) else "sans"]):
+		_leave_letter(at)
+
+func _check_clear() -> void:
+	if main.swarm_view.swarm.count() == 0:
+		main.quests.on_clear(main.map_id)
+
+## Arenadaki boss öldü: önce sessizlik, sonra perde sözü, sonra ileri yol.
+func _boss_fell() -> void:
+	var act := Acts.arena_of(main.map_id)
+	if act == 0:
+		return
+	var journey: RefCounted = main.hero.journey
+	var boss: String = Acts.act(act)["boss"]
+	journey.mark(journey.bosses, boss)
+	main.quests.on_boss(boss)
+	_cue(HUSH, "ACT_%d_CLOSE" % act)
+	if way_on() != "":
+		_open_at = HUSH
+
+## Arenadan ileriye giden yol; sıradaki perde açık değilse "".
+func way_on() -> String:
+	var act := Acts.arena_of(main.map_id)
+	if act == 0 or not Acts.is_open(Db, act + 1) or not main.hero.journey.bosses.has(Acts.act(act)["boss"]):
+		return ""
+	return Acts.act(act + 1)["konak"]
+
+func _open_way() -> void:
+	main.exit_at = main.room.farthest(main.start_at)
+	main.room.protect(main.exit_at)
+	main.exit_marker.position = main.exit_at
+	main.exit_marker.visible = not main.town.inside
+	main.camera.shake(0.35)
+	Audio.play("SFX_011", 0.7)
+
+func _arrived() -> void:
+	var here: String = main.town.settlement.place
+	_by = ""
+	_sign = ""
+	if here != "":
+		_cue(0.7, "ACT_%d_OPEN" % Acts.of_map(Db, here))
+
+# --- Mektup ---
+
+func next_letter() -> String:
+	var pool: Array = _post["perde"].get(str(Acts.of_map(Db, main.map_id)), [])
+	for id: String in pool:
+		if not main.hero.journey.letters.has(id):
+			return id
+	return ""
+
+func _leave_letter(at: Vector3) -> void:
+	var id := next_letter()
+	if id != "":
+		main.get_node("Emanetler").drop_letter(id, main.room.nearest_safe(at))
+
+func read_letter(id: String) -> void:
+	var journey: RefCounted = main.hero.journey
+	journey.mark(journey.letters, id)
+
+# --- Söz ---
+
+func speak(person: Dictionary) -> void:
+	var id: String = person["veri"]["id"]
+	var key: String = lines.next(id, main.class_id, main.hero.journey, main.quests)
+	if key != "":
+		say_as(id, key)
+
+## Kişinin ağzından belli bir söz (görev teslimi).
+func say_as(id: String, key: String) -> void:
+	for person: Dictionary in main.town.people:
+		if person["veri"]["id"] == id:
+			_spoke[id] = _clock
+			person["dugum"].talk()
+			speech.say(id, tr(id + "_NAME"), tr(key), person["konum"] + Vector3(0, person["dugum"].tall + 0.35, 0))
+
+func _process(delta: float) -> void:
+	if main == null:
+		return
+	_clock += delta
+	main.quests.tick(delta)
+	if _open_at >= 0.0 and not main.town.inside:
+		_open_at -= delta
+		if _open_at < 0.0 and way_on() != "":
+			_open_way()
+	if not _cues.is_empty():
+		_cues[0][0] -= delta
+		if _cues[0][0] <= 0.0 and not get_tree().paused:
+			act_screen.open(_cues.pop_front()[1])
+	if not main.town.inside:
+		speech.hush()
+		return
+	_listen()
+
+## Yanına varılan kişi konuşur; uzaklaşınca susar. Tabela da böyle okunur.
+func _listen() -> void:
+	var near: String = main.town.near
+	if near != _by:
+		_by = near
+		main.quests.on_reach(near)
+		if speech.speaker != "" and speech.speaker != near:
+			speech.hush()
+		for person: Dictionary in main.town.people:
+			if person["veri"]["id"] == near and person["veri"]["gorev"] != "sandik" and _clock - float(_spoke.get(near, -100.0)) > CHAT_EVERY:
+				speak(person)
+	var read := ""
+	for board: Dictionary in main.town.settlement.signs:
+		if board["yer"].distance_to(main.player.position) < 2.4:
+			read = board["anahtar"]
+	if read != _sign:
+		_sign = read
+		if read != "":
+			main.get_node("Emanetler").tell(tr(read))

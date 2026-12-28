@@ -86,6 +86,6 @@ func refresh() -> void:
 	health.hp = clampf(health.hp + hp_gain, minf(health.hp, 1.0), health.max_hp)
 	health.mana = clampf(health.mana + mana_gain, 0.0, health.max_mana)
 	health.mana_regen = stats.value("mana_dolum", base["mana_dolum"])
-	health.armor = stats.total("savunma")
+	health.armor = stats.total("savunma") + float(base.get("savunma", 0.0)) # Şövalye zırhıyla doğar.
 	for kind: String in ["fiziksel", "isik", "ates", "buz", "zehir"]:
 		health.resist[kind] = clampf(stats.total("direnc_" + kind) + (stats.total("direnc_hepsi") if kind != "fiziksel" else 0.0), -1.0, float(rules["savas"]["direnc_en_cok"]))

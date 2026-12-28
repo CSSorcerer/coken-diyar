@@ -273,7 +273,7 @@
  },
  "CHR_003": {
   "ad": "Buzdolabı Şövalyesi",
-  "status": "planned"
+  "status": "active"
  },
  "CHR_004": {
   "ad": "Mezarcı Nine",
@@ -2448,11 +2448,11 @@
  },
  "WPN_012": {
   "ad": "Buz Maşası",
-  "status": "planned"
+  "status": "active"
  },
  "WPN_013": {
   "ad": "Kiler Satırı",
-  "status": "planned"
+  "status": "active"
  },
  "WPN_014": {
   "ad": "Mezarcı Küreği",
@@ -2572,99 +2572,99 @@
  },
  "SKL_140": {
   "ad": "Ayaz Savuruş",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_141": {
   "ad": "Kapıyı Arala",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_142": {
   "ad": "Kalın Buz",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_143": {
   "ad": "Buz Küpleri",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_144": {
   "ad": "Buz Zemin",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_145": {
   "ad": "Çözülmez",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_146": {
   "ad": "Tuzla Buz",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_147": {
   "ad": "Derin Kış",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_150": {
   "ad": "Kapı Çarpması",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_151": {
   "ad": "Sıkı Kapalı",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_152": {
   "ad": "Emaye",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_153": {
   "ad": "Tangırtı",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_154": {
   "ad": "Ardına Kadar",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_155": {
   "ad": "Ağır Menteşe",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_156": {
   "ad": "Parlak Yüzey",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_157": {
   "ad": "Nöbet",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_160": {
   "ad": "Sıcak Tabak",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_161": {
   "ad": "Konserve",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_162": {
   "ad": "Dolu Raflar",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_163": {
   "ad": "Cesaret Sütü",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_164": {
   "ad": "Arkadaki Kavanoz",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_165": {
   "ad": "Kalanlar",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_166": {
   "ad": "Sofra Kur",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_167": {
   "ad": "Saklanan Yemek",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_180": {
   "ad": "Küreğin Düzü",
@@ -2996,7 +2996,7 @@
  },
  "MDL_111": {
   "ad": "Boyanmış Buzdolabı Şövalyesi",
-  "status": "planned"
+  "status": "active"
  },
  "MDL_112": {
   "ad": "Boyanmış Mezarcı Nine",
@@ -3019,8 +3019,8 @@
   "status": "planned"
  },
  "MDL_117": {
-  "ad": "Buzdolabı eşyaları ve kahraman mermileri",
-  "status": "planned"
+  "ad": "Şövalye'nin kileri: yetenek eşyaları",
+  "status": "active"
  },
  "SFX_121": {
   "ad": "kese şişer: solungaç",
@@ -3276,6 +3276,94 @@
  },
  "SFX_182": {
   "ad": "paydos düdüğü: yukarıdan, yıllar sonra",
+  "status": "active"
+ },
+ "ITM_151": {
+  "ad": "Buzcu Maşası",
+  "status": "active"
+ },
+ "ITM_152": {
+  "ad": "Kiler Satırı",
+  "status": "active"
+ },
+ "ITM_153": {
+  "ad": "Kırağılı Kıskaç",
+  "status": "active"
+ },
+ "ITM_154": {
+  "ad": "Kasap Yemini",
+  "status": "active"
+ },
+ "ITM_155": {
+  "ad": "Buzul Kancası",
+  "status": "active"
+ },
+ "ITM_156": {
+  "ad": "Soğuk Dövme Satır",
+  "status": "active"
+ },
+ "ITM_157": {
+  "ad": "Kışın Avucu",
+  "status": "active"
+ },
+ "ITM_158": {
+  "ad": "Şölen Bölen",
+  "status": "active"
+ },
+ "ITM_159": {
+  "ad": "Son Buz Kalıbı",
+  "status": "active"
+ },
+ "ITM_160": {
+  "ad": "Yemekten Önce",
+  "status": "active"
+ },
+ "SFX_183": {
+  "ad": "kapak çarpar: emaye, demir, içerideki raflar",
+  "status": "active"
+ },
+ "SFX_184": {
+  "ad": "sürgü açılır, içeriden soğuk iner",
+  "status": "active"
+ },
+ "SFX_185": {
+  "ad": "uğultu: çalışır, titrer, kesilir; bir an sessizlik",
+  "status": "active"
+ },
+ "SFX_186": {
+  "ad": "buz tutar: çıtırdayarak yayılır",
+  "status": "active"
+ },
+ "SFX_187": {
+  "ad": "buz kırılır: tok çatlak, dökülen kıymık",
+  "status": "active"
+ },
+ "SFX_188": {
+  "ad": "maşa ya da satır savrulur",
+  "status": "active"
+ },
+ "SFX_189": {
+  "ad": "demir ete iner",
+  "status": "active"
+ },
+ "SFX_190": {
+  "ad": "tangırtı: bütün raflar sallanır",
+  "status": "active"
+ },
+ "SFX_191": {
+  "ad": "konserve çarpar ve seker",
+  "status": "active"
+ },
+ "SFX_192": {
+  "ad": "kavanoz kırılır, içindeki fokurdar",
+  "status": "active"
+ },
+ "SFX_193": {
+  "ad": "kapak kalkar, tabak buğulanır: eve gelinmiş",
+  "status": "active"
+ },
+ "SFX_194": {
+  "ad": "zırh yara alır: göçen emaye, titreyen kapak",
   "status": "active"
  }
 }

@@ -1,0 +1,27 @@
+{
+ "id": "ITM_158",
+ "ad": "Şölen Bölen",
+ "yuva": "silah",
+ "sinif": "CHR_003",
+ "silah": "WPN_013",
+ "kalite": "seckin",
+ "seviye": 26,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 22
+ },
+ "boyut": [
+  2,
+  3
+ ],
+ "yuva_sayisi": 3,
+ "simge": {
+  "tur": "cleaver",
+  "renk": "f0d890",
+  "malzeme": "gildedsteel,horn"
+ },
+ "ozellik": {
+  "can": 0.08
+ },
+ "gerekli_seviye": 19
+}

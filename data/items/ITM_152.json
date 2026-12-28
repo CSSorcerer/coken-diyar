@@ -1,0 +1,24 @@
+{
+ "id": "ITM_152",
+ "ad": "Kiler Satırı",
+ "yuva": "silah",
+ "sinif": "CHR_003",
+ "silah": "WPN_013",
+ "kalite": "normal",
+ "seviye": 3,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 3
+ },
+ "boyut": [
+  2,
+  3
+ ],
+ "yuva_sayisi": 2,
+ "simge": {
+  "tur": "cleaver",
+  "renk": "b8c0cc",
+  "malzeme": "steel,rustedcollar"
+ },
+ "gerekli_seviye": 2
+}

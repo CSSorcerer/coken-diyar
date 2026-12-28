@@ -1,0 +1,17 @@
+{
+ "id": "WPN_012",
+ "ad": "Buz Maşası",
+ "sinif": "CHR_003",
+ "hasar": 21,
+ "bekleme": 0.95,
+ "menzil": 1.9,
+ "tur": "savurma",
+ "aci": 110,
+ "adet": 1,
+ "etki": {
+  "yavas": [
+   0.2,
+   1.0
+  ]
+ }
+}

@@ -100,7 +100,7 @@ func step(delta: float, input: Vector2, dash: bool) -> void:
 		_dash_left -= t
 		walk_time = delta - t
 	var current_speed: float = stats.value("hiz", speed) if stats else speed
-	current_speed *= (1.0 + haste) * Status.pace(fx) * (0.0 if carried else 1.0)
+	current_speed *= maxf(1.0 + haste, 0.0) * Status.pace(fx) * (0.0 if carried else 1.0)
 	move += input.limit_length(1.0) * current_speed * walk_time
 	if terrain and not carried:
 		move = terrain.stride(move, delta, _dash_left > 0.0)

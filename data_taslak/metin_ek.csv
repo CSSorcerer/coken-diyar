@@ -39,61 +39,11 @@ QST_026_DESC,Ölü Mektuplar Dairesi'nde bir katı temizle.,Clear one floor of t
 NPC_009_NAME,Kayıkçı Nazlı,Nazli the Ferrywoman
 NPC_010_NAME,Ateşçi Yusuf,Yusuf the Stoker
 NPC_012_NAME,Gece Memuru,The Night Clerk
-WPN_012_NAME,Buz Maşası,Ice Tongs
-WPN_013_NAME,Kiler Satırı,Larder Cleaver
 WPN_014_NAME,Mezarcı Küreği,Gravedigger's Spade
 WPN_015_NAME,Kapı Demiri,Cemetery Pike
 WPN_016_NAME,Akrep ve Yelkovan,Hour and Minute
 WPN_017_NAME,Sarkaç Asa,Pendulum Staff
 WPN_018_NAME,Damga Çekici,Postmaster's Stamp
-SKL_140_NAME,Ayaz Savuruş,Frost Swing
-SKL_140_DESC,Önündekileri biçer ve yavaşlatır.,"A wide, cold arc. What it touches slows."
-SKL_141_NAME,Kapıyı Arala,Open a Crack
-SKL_141_DESC,Tuttukça soğuk üfler; üçüncü nefeste dondurur.,Hold the door ajar. The third breath freezes.
-SKL_142_NAME,Kalın Buz,Thicker Ice
-SKL_142_DESC,Soğuk hasarı artar.,Your cold bites deeper.
-SKL_143_NAME,Buz Küpleri,Ice Cubes
-SKL_143_DESC,Seken buz küpleri savurur.,"A tray of ice, emptied with intent. It bounces."
-SKL_144_NAME,Buz Zemin,Cold Floor
-SKL_144_DESC,Durduğun yeri buza keser.,The ground around you remembers winter.
-SKL_145_NAME,Çözülmez,Never Defrost
-SKL_145_DESC,Donma ve yavaşlatma uzar.,Your chills last longer. You have never been good at letting go.
-SKL_146_NAME,Tuzla Buz,Shatter
-SKL_146_DESC,Donmuş düşmanlar parçalanır.,One hard knock. Frozen foes come apart and cut their friends.
-SKL_147_NAME,Derin Kış,Deep Winter
-SKL_147_DESC,Çevrende kısa ve gerçek bir kış başlar.,You open the door all the way. Winter was in there the whole time.
-SKL_150_NAME,Kapı Çarpması,Door Slam
-SKL_150_DESC,Atılır ve kapıyı çarparsın.,Step in and slam the door on them.
-SKL_151_NAME,Sıkı Kapalı,Shut Tight
-SKL_151_DESC,Kapanırsın; açılınca soğuk patlar.,"Close everything. When you open again, the cold comes out first."
-SKL_152_NAME,Emaye,Enamel Plate
-SKL_152_DESC,Savunman artar.,"Chipped, never cracked."
-SKL_153_NAME,Tangırtı,Rattle
-SKL_153_DESC,"Düşmanları kendine çeker, savunman artar.","Shake every shelf. They come to you, and you are ready."
-SKL_154_NAME,Ardına Kadar,Swing Wide
-SKL_154_DESC,"Kapıyı savurur, çevrendekileri iter.",The door swings a full circle. Nobody stays close.
-SKL_155_NAME,Ağır Menteşe,Heavy Hinges
-SKL_155_DESC,Darbeyi kesme şansı.,A growing chance to stop a blow outright.
-SKL_156_NAME,Parlak Yüzey,Polished Front
-SKL_156_DESC,Mermiler atana döner.,You are polished to a mirror. Shots go home.
-SKL_157_NAME,Nöbet,Standing Order
-SKL_157_DESC,Süre boyunca ölemezsin.,"You were told to keep the door. For a while, nothing can make you leave it."
-SKL_160_NAME,Sıcak Tabak,Warm Plate
-SKL_160_DESC,Canını zamanla doldurur.,"A covered plate, still warm. Restores health over a few breaths."
-SKL_161_NAME,Konserve,Tinned Goods
-SKL_161_DESC,Seken ağır bir konserve atar.,Best before: never. Bounces between foes.
-SKL_162_NAME,Dolu Raflar,Well Stocked
-SKL_162_DESC,Azami canın artar.,There is always a little more in the back.
-SKL_163_NAME,Cesaret Sütü,Milk of Courage
-SKL_163_DESC,Hız ve hasar verir.,"Speed and strength, in a chipped blue mug."
-SKL_164_NAME,Arkadaki Kavanoz,The Jar at the Back
-SKL_164_DESC,Zehirli bir kavanoz kırar.,Nobody remembers what it was. It remembers them.
-SKL_165_NAME,Kalanlar,Leftovers
-SKL_165_DESC,Öldürdükçe canın dolar.,Every kill restores a little health. Nothing is wasted.
-SKL_166_NAME,Sofra Kur,Set the Table
-SKL_166_DESC,İyileştiren bir sofra kurar.,"Lay the cloth. While you stand at the table, you mend and hold."
-SKL_167_NAME,Saklanan Yemek,The Kept Meal
-SKL_167_DESC,Saklanan yemeği açarsın: tam can ve büyük güç.,The meal you promised to keep. They would want you to eat.
 SKL_180_NAME,Küreğin Düzü,Flat of the Spade
 SKL_180_DESC,"Küreğin düzüyle vurur, sersemletir.",The polite side of the spade. Stuns.
 SKL_181_NAME,Toprağı Yar,Break Ground
@@ -190,9 +140,6 @@ SKL_246_NAME,Çınlama,Chime
 SKL_246_DESC,Ses düşmandan düşmana sıçrar.,"One clear note, passed from foe to foe."
 SKL_247_NAME,Bir Dakika Önce,One Minute Earlier
 SKL_247_DESC,"Can dolar, bekleyen yetenekler hazırlanır.",The minute you would give anything to have back. Here it is.
-UI_TREE_SOGUK,Soğuk,Cold
-UI_TREE_KAPAK,Kapak,Door
-UI_TREE_KILER,Kiler,Larder
 UI_TREE_KUREK,Kürek,Spade
 UI_TREE_GOMU,Gömü,Burial
 UI_TREE_ESKI,Eski Usul,Old Ways
@@ -270,7 +217,6 @@ ENM_036_TITLE_2,Sabırlı,The Patient One
 ENM_036_TITLE_3,Numara Bir,Now Serving One
 ENM_035_TITLE_2,Teyzenin Saati,Auntie's Clock
 UI_UNIQUE_SOCK,Son Çorap,The Last Sock
-UI_RES_COLD,Soğuk,Cold
 UI_RES_BREATH,Nefes,Breath
 UI_RES_MINUTES,Dakika,Minutes
 UI_RES_DEBT,Borç,Owed
@@ -303,18 +249,14 @@ UI_TRAIT_GOLGELI,Karartılmış,Redacted
 UI_TRAIT_ZAMANSIZ,Tarihsiz,Undated
 UI_TRAIT_IKIZ,İki nüsha,In duplicate
 CHR_001_INTRO,"On üçüncü ulak. Koliyi kapıda buldu ve kimin olduğunu sormadı, yalnız nerede olduğunu.","The thirteenth courier. Found the parcel on the step, and did not ask whose it was, only where."
-CHR_003_INTRO,"Soğuk Ocak Tarikatı'ndan bir zırh. ""Akşama dönerim"" diyen biri için bir tabak yemek saklıyor. Kapısı hiç açılmadı.","An armour of the Order of the Cold Hearth, keeping one plate of supper for someone who said they would be back by evening. The door has stayed shut."
 CHR_004_INTRO,"Köyde herkesi o gömdü. Kocası artık durmadan kazıyor. Küreğini aldı, onu eve götürecek.",She has buried everyone in the village. Now her husband will not stop digging. She has taken her spade and gone to bring him home.
 CHR_005_INTRO,Büyük Saat'i yaptı ve bir dosta onu nasıl durduracağını öğretti. Diyara bir dakika borçlu.,"Built the Great Clock, and once showed a friend how to stop it. Owes the realm one minute."
 CHR_001_HURT,Koli sağlam.,The parcel's fine.
-CHR_003_HURT,...,...
 CHR_004_HURT,Daha değil.,Not yet.
 CHR_005_HURT,Bunu bir daha yaşamayacağım.,I shan't be doing that again.
 CHR_001_LOW,Bir kapı daha. Bir kapı daha.,One more door. One more door.
-CHR_003_LOW,(Kapağın içinden zayıf bir ışık.),"(A thin light, from behind the door.)"
 CHR_004_LOW,Kendi yerimi seçtim ben. Burası değil.,I've picked my plot. This isn't it.
 CHR_005_LOW,"Bir dakika. Rica ederim, bir dakika.",One minute. Please. One minute.
 CHR_001_CHIME,Mektup sesi.,That's the sound of post.
-CHR_003_CHIME,(Uğultusu kesilir. Dinler.),(The hum stops. It listens.)
 CHR_004_CHIME,Duydum. Sağır değilim.,"I heard. I'm old, not deaf."
 CHR_005_CHIME,O sesi ben yapmıştım.,I made that sound.

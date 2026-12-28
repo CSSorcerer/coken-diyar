@@ -58,7 +58,9 @@
   "ITM_014": "posta",
   "ITM_015": "toprak",
   "WPN_010": "safak",
-  "WPN_011": "telek"
+  "WPN_011": "telek",
+  "WPN_012": "buz",
+  "WPN_013": "buz"
  },
  "olu_kalma_sn": 9.0,
  "vurus": {

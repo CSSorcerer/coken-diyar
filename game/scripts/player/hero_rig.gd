@@ -1,6 +1,7 @@
 extends Node3D
 ## Kahramanın modeli ve iskelet animasyonları: idle, run, attack, run_attack, cast, hit, die (klipler Blender'dan gelir).
 ## Modelinde varsa: glide (süzülen atılma), call ve channel (yetenek), scratch (durunca) ve rest (20 sn boşta).
+## `govde.atilma` atılırken, `govde.dongu` dönen yetenek klipleridir (Şövalye: shoulder, guard, breath). Yakın dövüşte vuruş klibi `phase`e uyar.
 ## CHR verisindeki `govde` ışığın ve merminin doğduğu yeri, kaynağa göre kısılan alevi, silahın görünen başını söyler (fx/, atmosphere.gd).
 
 const Models := preload("res://game/scripts/map/models.gd")
@@ -23,6 +24,8 @@ var next_clip := "" ## Sıradaki yeteneğin klibi (skills/view_*.gd); boşsa "ca
 var held_clip := "" ## Sürdükçe oynayan yetenek klibi; her kare yeniden istenir.
 var flare := 0.0 ## Alevin parlaması; söner.
 var _body := {} ## CHR `govde`.
+var phase := -1.0 ## Savurmanın neresinde (weapons/swings.gd); eksiyse klip kendi hızında döner.
+var _dash := "glide"
 var _flames: Array[int] = []
 var _heads := {} ## WPN kimliği -> silah başının kemiği.
 var _weapon := ""
@@ -46,9 +49,10 @@ func _ready() -> void:
 		_flames.append(_bones.find_bone(bone))
 	for id: String in _body.get("silah_basi", {}):
 		_heads[id] = _bones.find_bone(_body["silah_basi"][id])
-	if not _flames.is_empty():
+	if not _flames.is_empty() or not _heads.is_empty():
 		anim.mixer_applied.connect(_dress)
-	for id: String in LOOPS.filter(anim.has_animation):
+	_dash = _body.get("atilma", "glide")
+	for id: String in (LOOPS + _body.get("dongu", [])).filter(anim.has_animation):
 		anim.get_animation(id).loop_mode = Animation.LOOP_LINEAR
 	anim.play("idle")
 
@@ -106,7 +110,7 @@ func hit(_amount := 0.0) -> void:
 		_once("hit")
 
 func swoosh() -> void:
-	_swoosh = 1.0 if not anim.has_animation("glide") else 0.0
+	_swoosh = 1.0 if not anim.has_animation(_dash) else 0.0
 
 func drop_parcel(time: float) -> void:
 	_empty = time
@@ -139,8 +143,8 @@ func _process(delta: float) -> void:
 	_last = global_position
 	var forced := held_clip
 	held_clip = ""
-	if forced == "" and anim.has_animation("glide") and "health" in hero and hero.is_dashing() and hero.health.hp > 0.0:
-		forced = "glide"
+	if forced == "" and anim.has_animation(_dash) and "health" in hero and hero.is_dashing() and hero.health.hp > 0.0:
+		forced = _dash
 	if forced != "" and anim.has_animation(forced):
 		_hold = 0.0
 		_still = 0.0
@@ -156,8 +160,11 @@ func _process(delta: float) -> void:
 	_idle(delta, wanted == "idle")
 	if _hold > 0.0:
 		return
+	var swinging := phase >= 0.0 and wanted.ends_with("attack")
 	if anim.current_animation != wanted:
-		anim.play(wanted, BLEND)
+		anim.play(wanted, BLEND, 0.0 if swinging else 1.0)
+	if swinging:
+		anim.seek(phase * anim.current_animation_length)
 
 ## Boşta bekleyen kahramanın küçük hâlleri: önce toprağı eşeler, uzun beklerse dinlenir.
 func _idle(delta: float, resting: bool) -> void:

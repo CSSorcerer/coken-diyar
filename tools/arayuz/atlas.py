@@ -1,6 +1,7 @@
 """Arayüz atlası ve teması: cerceve.py + simgeler.py + figur.py çıktılarını tek 2048 atlasa toplar.
 python3 tools/arayuz/atlas.py  -> assets/arayuz/atlas.webp, data/arayuz.json (ad -> yer), assets/arayuz/tema.tres
-python3 tools/arayuz/atlas.py --kahraman CHR_002 -> assets/arayuz/kahraman_CHR_002.webp: o sınıfın yetenek ve silah simgeleri, portresi, yürüyen resmi (yalnız gerekince yüklenir).
+python3 tools/arayuz/atlas.py --kahraman CHR_002 -> assets/arayuz/kahraman_CHR_002.webp: o sınıfın yetenek ve silah simgeleri, yürüyen resmi (yalnız gerekince yüklenir, web'de ayrı iner).
+python3 tools/arayuz/atlas.py --portre -> kahraman_portre.webp: bütün sınıfların portresi (ana pakette kalır: kahraman ekranı paketsiz de çalışır).
 Eksik simge varsa önce simgeler.py çalıştırılır. Tek atlas = az çizim çağrısı (GDD 11)."""
 import json, pathlib, subprocess, sys
 import numpy as np
@@ -123,14 +124,25 @@ def hero_sheet(who):
     """Sınıfın kendi küçük atlası: ortak atlas dolmaz, başka sınıf oynanırken belleğe girmez."""
     subprocess.run([sys.executable, str(HERE / "simgeler.py"), "--kahraman", who], check=True, stdout=subprocess.DEVNULL)
     if not (ART / f"portre_{who}.png").exists(): subprocess.run([sys.executable, str(HERE / "figur.py"), who], check=True, stdout=subprocess.DEVNULL)
-    parts, _ = pieces(who); sheet, spots, used = pack(parts, 1024)
+    parts, _ = pieces(who); parts = {n: a for n, a in parts.items() if not n.startswith(("portre_", "boy_"))}; sheet, spots, used = pack(parts, 1024)
     to_image(sheet).save(OUT / f"kahraman_{who}.webp", lossless=True, method=4)
     path = ROOT / "data/arayuz.json"; data = json.loads(path.read_text()); data.setdefault("kahraman", {})[who] = dict(sorted(spots.items())); write(data); print("ATLAS %s: %d parça, %d px" % (who, len(spots), used))
+
+def portraits():
+    """Kahraman seçme ekranındaki portreler tek küçük atlasta."""
+    parts = {}
+    for f in sorted(ART.glob("portre_CHR_*.png")): a = from_image(Image.open(f)); parts[f.stem] = outline(fit(a, a.shape[1] * 11 // 20, a.shape[0] * 11 // 20), 1.6)
+    path = ROOT / "data/arayuz.json"; data = json.loads(path.read_text()); old = data["kahraman"].get("portre", {})
+    missing = set(old) - set(parts)
+    if missing: sys.exit("Portre resmi yok, önce figur.py: %s" % sorted(missing))
+    sheet, spots, used = pack(parts, 512); to_image(sheet).save(OUT / "kahraman_portre.webp", lossless=True, method=4)
+    data["kahraman"]["portre"] = dict(sorted(spots.items())); write(data); print("PORTRE: %d, %d px" % (len(spots), used))
 
 def write(data):
     (ROOT / "data/arayuz.json").write_text(json.dumps(data, separators=(",", ":")).replace('"pay"', '\n"pay"').replace('"kahraman"', '\n"kahraman"').replace('],"', '],\n"') + "\n")
 
 if __name__ == "__main__":
+    if "--portre" in sys.argv: portraits(); sys.exit()
     if "--kahraman" in sys.argv: hero_sheet(sys.argv[sys.argv.index("--kahraman") + 1]); sys.exit()
     if "--simgesiz" not in sys.argv:
         for script in ("simgeler.py", "figur.py"):

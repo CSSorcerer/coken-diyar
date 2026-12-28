@@ -30,6 +30,7 @@ Kod: `skills/engine.gd` (kullanım), `engine_live.gd` (yaşayan parçalar), `sta
 | guclen, aura | kendini güçlendirir / öğrenilince hep açık hale | `statlar hizlanma kalkan geri` / `yaricap` |
 | atil, isinlan, sicra | taşır | `mesafe hiz genislik` / `menzil` / `adet menzil ara` |
 | kanal | sürekli ışın | `sure menzil genislik agir` |
+| nefes | tutulan soğuk koni; birikince ikinci etki | `ara sure menzil koni agir biriktir birikince` |
 | isaret | alana damga | `yaricap menzil` |
 
 - Her sayı seviyeyle büyür: `x`, `x_seviye`, `x_tavan`. **Sinerji:** `"sinerji": {"SKL_019": 0.05}` o yeteneğin her puanı için hasarı %5 artırır.

@@ -2,6 +2,7 @@ extends RefCounted
 ## Saldırı düğmesi basılıyken silah vurur. Davranış silah verisindeki `tur` ile seçilir.
 
 const Stats := preload("res://game/scripts/player/stats.gd")
+const Swings := preload("res://game/scripts/weapons/swings.gd")
 const HIT_RADIUS := 0.65
 const HEIGHT := 0.8
 
@@ -14,6 +15,7 @@ var aim := Vector3.INF ## Farenin gösterdiği yer; INF ise en yakına.
 var fired := 0
 var props: Object ## Kırılabilir süsler (wreck/breakables.gd); mermi onları kırıp geçer.
 var strike := Callable() ## (sıra, mermi): darbeyi kurallarıyla vurur (combat/blows.gd); yoksa düz hasar.
+var swings := Swings.new() ## Yakın dövüş (`savurma`).
 var _cooldowns := {}
 
 func give(id: String) -> void:
@@ -40,6 +42,11 @@ func tick(delta: float, from: Vector3, attacking := true, facing := Vector3.ZERO
 	for id: String in levels:
 		var w := weapon(id)
 		_cooldowns[id] = maxf(float(_cooldowns.get(id, 0.0)) - delta, 0.0)
+		if attacking and _cooldowns[id] <= 0.0 and w.get("tur", "") == "savurma":
+			_cooldowns[id] = stats.value("bekleme", w["bekleme"])
+			aimed = swings.begin(w, self, from, facing, _cooldowns[id])
+			fired += 1
+			continue
 		if not attacking or _cooldowns[id] > 0.0 or not w.get("tur", "") in ["mermi", "yelpaze"]:
 			continue
 		var direction := _shoot(w, from, facing)
@@ -47,6 +54,7 @@ func tick(delta: float, from: Vector3, attacking := true, facing := Vector3.ZERO
 			aimed = direction
 			fired += 1
 			_cooldowns[id] = stats.value("bekleme", w["bekleme"])
+	swings.tick(delta, self, from)
 	_move_shots(delta)
 	return aimed
 

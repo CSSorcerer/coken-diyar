@@ -17,6 +17,7 @@
  "kaynak": {
   "tur": "mana",
   "ad": "UI_RES_WARMTH",
+  "huy": "UI_RES_NEAR_LAMP",
   "fener_yaninda": 2.0,
   "renk": [
    "3a0e04",

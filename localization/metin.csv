@@ -1271,3 +1271,89 @@ ENM_022_TITLE_1,Kör Kanarya,The Blind Canary
 ENM_025_TITLE_1,Yedinci Damar,Seventh Seam
 ENM_020_TITLE_2,Paydossuz,No-Whistle
 ENM_021_TITLE_1,Fitil Sonu,Wick's End
+WPN_012_NAME,Buz Maşası,Ice Tongs
+WPN_013_NAME,Kiler Satırı,Larder Cleaver
+SKL_140_NAME,Ayaz Savuruş,Frost Swing
+SKL_140_DESC,Önündekileri biçer ve yavaşlatır.,"A wide, cold arc. What it touches slows."
+SKL_141_NAME,Kapıyı Arala,Open a Crack
+SKL_141_DESC,Tuttukça soğuk üfler; üçüncü nefeste dondurur.,Hold the door ajar. The third breath freezes.
+SKL_142_NAME,Kalın Buz,Thicker Ice
+SKL_142_DESC,Soğuk hasarı artar.,Your cold bites deeper.
+SKL_143_NAME,Buz Küpleri,Ice Cubes
+SKL_143_DESC,Seken buz küpleri savurur.,"A tray of ice, emptied with intent. It bounces."
+SKL_144_NAME,Buz Zemin,Cold Floor
+SKL_144_DESC,Durduğun yeri buza keser.,The ground around you remembers winter.
+SKL_145_NAME,Çözülmez,Never Defrost
+SKL_145_DESC,Donma ve yavaşlatma uzar.,Your chills last longer. You have never been good at letting go.
+SKL_146_NAME,Tuzla Buz,Shatter
+SKL_146_DESC,Donmuş düşmanlar parçalanır.,One hard knock. Frozen foes come apart and cut their friends.
+SKL_147_NAME,Derin Kış,Deep Winter
+SKL_147_DESC,Çevrende kısa ve gerçek bir kış başlar.,You open the door all the way. Winter was in there the whole time.
+SKL_150_NAME,Kapı Çarpması,Door Slam
+SKL_150_DESC,Atılır ve kapıyı çarparsın.,Step in and slam the door on them.
+SKL_151_NAME,Sıkı Kapalı,Shut Tight
+SKL_151_DESC,Kapanırsın; açılınca soğuk patlar.,"Close everything. When you open again, the cold comes out first."
+SKL_152_NAME,Emaye,Enamel Plate
+SKL_152_DESC,Savunman artar.,"Chipped, never cracked."
+SKL_153_NAME,Tangırtı,Rattle
+SKL_153_DESC,"Düşmanları kendine çeker, savunman artar.","Shake every shelf. They come to you, and you are ready."
+SKL_154_NAME,Ardına Kadar,Swing Wide
+SKL_154_DESC,"Kapıyı savurur, çevrendekileri iter.",The door swings a full circle. Nobody stays close.
+SKL_155_NAME,Ağır Menteşe,Heavy Hinges
+SKL_155_DESC,Darbeyi kesme şansı.,A growing chance to stop a blow outright.
+SKL_156_NAME,Parlak Yüzey,Polished Front
+SKL_156_DESC,Mermiler atana döner.,You are polished to a mirror. Shots go home.
+SKL_157_NAME,Nöbet,Standing Order
+SKL_157_DESC,"Kapıda kalman söylendi. Nöbet sürdükçe düşemezsin.","You were told to keep the door. Until the watch ends, you cannot fall."
+SKL_160_NAME,Sıcak Tabak,Warm Plate
+SKL_160_DESC,Canını zamanla doldurur.,"A covered plate, still warm. Restores health over a few breaths."
+SKL_161_NAME,Konserve,Tinned Goods
+SKL_161_DESC,Seken ağır bir konserve atar.,Best before: never. Bounces between foes.
+SKL_162_NAME,Dolu Raflar,Well Stocked
+SKL_162_DESC,Azami canın artar.,There is always a little more in the back.
+SKL_163_NAME,Cesaret Sütü,Milk of Courage
+SKL_163_DESC,Hız ve hasar verir.,"Speed and strength, in a chipped blue mug."
+SKL_164_NAME,Arkadaki Kavanoz,The Jar at the Back
+SKL_164_DESC,Zehirli bir kavanoz kırar.,Nobody remembers what it was. It remembers them.
+SKL_165_NAME,Kalanlar,Leftovers
+SKL_165_DESC,Öldürdükçe canın dolar.,Every kill restores a little health. Nothing is wasted.
+SKL_166_NAME,Sofra Kur,Set the Table
+SKL_166_DESC,İyileştiren bir sofra kurar.,"Lay the cloth. While you stand at the table, you mend and hold."
+SKL_167_NAME,Saklanan Yemek,The Kept Meal
+SKL_167_DESC,Saklanan yemeği açarsın: tam can ve büyük güç.,The meal you promised to keep. They would want you to eat.
+UI_RES_COLD,Soğuk,Cold
+CHR_003_INTRO,"Soğuk Ocak Tarikatı'ndan bir zırh. ""Akşama dönerim"" diyen biri için bir tabak yemek saklıyor. Kapısı hiç açılmadı.","An armour of the Order of the Cold Hearth, keeping one plate of supper for someone who said they would be back by evening. The door has stayed shut."
+CHR_003_HURT,...,...
+CHR_003_LOW,(Kapağın içinden zayıf bir ışık.),"(A thin light, from behind the door.)"
+CHR_003_CHIME,(Uğultusu kesilir. Dinler.),(The hum stops. It listens.)
+ITM_151_NAME,Buzcu Maşası,Iceman's Tongs
+ITM_151_LORE,Sıcak yazlarda kapı kapı buz taşımış. Sapındaki aşınma tek bir elin.,It carried ice from door to door through hot summers. The wear on the grip fits one hand.
+ITM_152_NAME,Kiler Satırı,Larder Cleaver
+ITM_152_LORE,Her dilimi eşit keser. Tarikatın ilk kuralı buydu.,It cuts every slice the same. That was the Order's first rule.
+ITM_153_NAME,Kırağılı Kıskaç,Hoarfrost Tongs
+ITM_153_LORE,Bir gece kapının önünde unutulmuş. Kırağısı o geceden kalma.,Left on a doorstep for one night. The frost on it is still that night's.
+ITM_154_NAME,Kasap Yemini,Butcher's Oath
+ITM_154_LORE,"Ağzına kazınmış: bugünün payı bugüne, yarının payı kilere.","Cut into the blade: today's share for today, tomorrow's share for the larder."
+ITM_155_NAME,Buzul Kancası,Glacier Hook
+ITM_155_LORE,"Göl buzunu kıyıya bununla çektiler. Göl hâlâ yerinde, kıyı değil.",They dragged lake ice ashore with this. The lake is still there. The shore isn't.
+ITM_156_NAME,Soğuk Dövme Satır,Cold-Forged Cleaver
+ITM_156_LORE,"Ateş görmeden dövülmüş. Üç kış sürmüş, demirci şikâyet etmemiş.","Hammered without fire. It took three winters, and the smith never complained."
+ITM_157_NAME,Kışın Avucu,Winter's Grip
+ITM_157_LORE,Tuttuğunu bırakmaz. Bırakması istendiğinde de.,"What it holds, it keeps. Even when asked to let go."
+ITM_158_NAME,Şölen Bölen,Feast Divider
+ITM_158_LORE,Son şölende kırk iki kişiye bölmüş. Ekmek bir taneymiş.,At the last feast it divided for forty-two. There was one loaf.
+ITM_159_NAME,Son Buz Kalıbı,The Last Block
+ITM_159_LORE,Kıskacın arasındaki kalıp erimiyor. İçinde bir yaz çiçeği var.,The block between the jaws won't melt. There is a summer flower inside.
+ITM_160_NAME,Yemekten Önce,Before Supper
+ITM_160_LORE,Kimse oturmadan önce söylenen söz sapına yazılı: herkes geldi mi?,The words said before anyone sits are written on the handle: is everyone here?
+UI_RES_COLD_HUY,Vurdukça ve vuruldukça dolar; ateşin yanında erir.,"Builds with every blow given or taken, and melts beside a flame."
+UI_SK_SEKER,Sekme,Bounces
+UI_SK_AZALT,Azalan darbe,Harm turned aside
+UI_SK_SIFA_SN,Saniyede iyileşme,Healing per second
+UI_SK_KIRIK,Donmuşa vuruş gücü,Damage to frozen foes
+UI_SK_BIRIKTIR,Donduran nefes,Freezes on breath
+UI_HERO_WAIT,Zırhı getiriliyor… %%%d,Fetching their armour… %d%%
+UI_HERO_LOST,"Bağlantı koptu, yolda bekliyor… %%%d","Connection lost, waiting on the road… %d%%"
+UI_TREE_SOGUK,Soğuk,Cold
+UI_TREE_KAPAK,Kapak,Door
+UI_TREE_KILER,Kiler,Larder

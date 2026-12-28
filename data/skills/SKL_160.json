@@ -1,0 +1,18 @@
+{
+ "id": "SKL_160",
+ "ad": "Sıcak Tabak",
+ "sinif": "CHR_003",
+ "agac": "kiler",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "guclen",
+ "mana": 16,
+ "bekleme": 10,
+ "sure": 4,
+ "iyilestir": 0.18,
+ "iyilestir_seviye": 0.015,
+ "gerekli_seviye": 1,
+ "satir": 0,
+ "sutun": 0,
+ "klip": "cast"
+}

@@ -56,8 +56,8 @@ def resimler():
 resimler()
 
 E = dict(scale=1.3, stroke=(1.3, 1.3, 1.3), crack=.5, bump=.25, edge=.8, stain="8a4a24", moss=.28, moss_color="cfe4f4")
-ENAMEL = paint("emaye", "75644c", "c6b48c", "f2e6c6", **E)
-DOOR = paint("kapak", "85735a", "d0bf96", "f8eed0", **{**E, "crack": .3, "moss": .1})
+ENAMEL = paint("emaye", "666460", "b2b0a4", "e8e8de", **E)
+DOOR = paint("kapak", "72706a", "bebcb0", "f2f2ea", **{**E, "crack": .3, "moss": .1})
 RUST = paint("pas", "2c1410", "70381e", "b8713a", scale=3, edge=.7, bump=.6)
 IRON = paint("demir", "0c0e18", "2c3142", "76809a", scale=2.4, stroke=(1, 1, 2), stain="4a2a1c", edge=.95, bump=.5)
 CHROME = paint("krom", "2e3648", "8c98ac", "f2f6ff", scale=3, stroke=(1, 1, 2.5), edge=1.0, bump=.2)

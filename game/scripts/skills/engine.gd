@@ -115,7 +115,7 @@ func touch(id: String, i: int, amount: float, from: Vector3) -> void:
 		var out := Vector3(swarm.pos[i].x - from.x, 0, swarm.pos[i].z - from.z).normalized() * float(s["savur"])
 		if swarm.boss_index() != i and not swarm.ground.is_blocked(swarm.pos[i] + out) and (s.has("bosluga_iter") or swarm.ground.is_walkable(swarm.pos[i] + out)):
 			swarm.pos[i] += out
-	swarm.hit(i, amount, type)
+	swarm.hit(i, amount * Kinds.Larder.against(self, id, i), type)
 
 func shoot(id: String, from: Vector3, way: Vector3, count: int, amount := -1.0) -> void:
 	var fan := n(id, "yay", 0.18)

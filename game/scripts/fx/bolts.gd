@@ -2,7 +2,7 @@ extends RefCounted
 ## Kahramanın ışık mermisi ve canavarın göz ateşi: çizim, iz, namlu burgusu, sönüş. Hareketleri arsenal.gd ve brain.gd'dedir.
 
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
-const TONES := {"fener": Color(1.0, 0.74, 0.36), "posta": Color(1.0, 0.72, 0.5), "toprak": Color(0.92, 0.86, 0.5), "safak": Color(1.0, 0.56, 0.2), "telek": Color(0.82, 0.86, 1.0)}
+const TONES := {"fener": Color(1.0, 0.74, 0.36), "posta": Color(1.0, 0.72, 0.5), "toprak": Color(0.92, 0.86, 0.5), "safak": Color(1.0, 0.56, 0.2), "telek": Color(0.82, 0.86, 1.0), "buz": Color(0.66, 0.86, 1.0)}
 const EYE := Color(0.24, 1.0, 0.6) ## Canavar gözü (GDD 08).
 const DANGER := Color(1.0, 0.42, 0.12)
 
@@ -43,7 +43,8 @@ func tick(_delta: float) -> void:
 	kind = s.cfg["mermi"].get(gear.get("item", ""), s.cfg["mermi"].get(arsenal.levels.keys()[0], "fener"))
 	if arsenal.fired != _fired:
 		_fired = arsenal.fired
-		_muzzle()
+		if arsenal.swings.pending.is_empty(): # Savuranın namlusu yok (skills/view_frost.gd).
+			_muzzle()
 	var shots: Array[Dictionary] = arsenal.shots
 	for old in _last:
 		if old["left"] <= 0.0:

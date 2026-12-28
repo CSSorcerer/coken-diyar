@@ -1,0 +1,42 @@
+{
+ "id": "SKL_141",
+ "ad": "Kapıyı Arala",
+ "sinif": "CHR_003",
+ "agac": "soguk",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "nefes",
+ "mana": 23,
+ "bekleme": 3,
+ "hasar": 16,
+ "hasar_seviye": 6,
+ "menzil": 5.0,
+ "etki": {
+  "yavas": {
+   "guc": 0.3,
+   "sure": 1.0
+  }
+ },
+ "biriktir": 3,
+ "gerekli_seviye": 6,
+ "on_kosul": "SKL_140",
+ "satir": 1,
+ "sutun": 0,
+ "hasar_turu": "buz",
+ "ara": 0.25,
+ "sure": 1.8,
+ "genislik": 0.8,
+ "agir": 0.5,
+ "koni": 0.44,
+ "klip": "breath",
+ "birikince": {
+  "donma": {
+   "guc": 1.0,
+   "sure": 0.8,
+   "sure_seviye": 0.06
+  }
+ },
+ "sinerji": {
+  "SKL_140": 0.05
+ }
+}

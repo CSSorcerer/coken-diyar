@@ -1,0 +1,33 @@
+{
+ "id": "SKL_151",
+ "ad": "Sıkı Kapalı",
+ "sinif": "CHR_003",
+ "agac": "kapak",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "guclen",
+ "mana": 14,
+ "bekleme": 12,
+ "sure": 2.5,
+ "azalt": 0.75,
+ "gerekli_seviye": 6,
+ "on_kosul": "SKL_150",
+ "satir": 1,
+ "sutun": 0,
+ "klip": "guard",
+ "hasar": 40,
+ "hasar_seviye": 14,
+ "hasar_turu": "buz",
+ "yaricap": 3.0,
+ "hizlanma": -0.8,
+ "bitince": "halka",
+ "etki": {
+  "donma": {
+   "guc": 1.0,
+   "sure": 1.0
+  }
+ },
+ "sinerji": {
+  "SKL_150": 0.05
+ }
+}

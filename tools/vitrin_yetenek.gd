@@ -1,6 +1,6 @@
 extends SceneTree
 ## Yetenek, yeni canavar ve tuzak resimleri: `tools/vitrin_yetenek.sh <harita> <sahne> <resim> <kareler>`.
-## Sahne: yetenek:<SKL kimliği>[:seviye] | canavar:<ENM kimliği>[:rütbe] | sira | tuzak:<TRP kimliği> | ekran:<SKL kimliği> | yakin (öne `yakin+` eklenir).
+## Sahne: yetenek:<SKL kimliği>[:seviye] | canavar:<ENM kimliği>[:rütbe] | sira | tuzak:<TRP kimliği> | ekran:<SKL kimliği> | yakin (öne `yakin+` eklenir; ONDEN=1 ile kahramanın yüzünden).
 
 var main: Node
 var n := 0
@@ -68,6 +68,10 @@ func _process(_delta: float) -> bool:
 		return false
 	hero.health.invulnerable = 0.0
 	hero.visible = true
+	if what != "ekran": # Perde açılış yazısı oyunu durdurmasın.
+		main.road._cues.clear()
+		main.road.act_screen.visible = false
+		paused = false
 	if what == "yetenek":
 		for i in swarm.count():
 			swarm.timer[i] = 5.0
@@ -92,8 +96,9 @@ func _process(_delta: float) -> bool:
 	if near:
 		var cam: Camera3D = main.camera
 		cam.set_process(false)
-		cam.global_position = hero.position + Vector3(0, 5.2, 4.6)
-		cam.look_at(hero.position + Vector3(0, 0.6, -1.8))
+		var front := OS.get_environment("ONDEN") != "" # Kahramanın yüzünden bakar.
+		cam.global_position = hero.position + (Vector3(3.6, 4.2, -5.4) if front else Vector3(0, 5.2, 4.6))
+		cam.look_at(hero.position + (Vector3(0, 0.8, -0.8) if front else Vector3(0, 0.6, -1.8)))
 	if n < next:
 		return false
 	done += 1

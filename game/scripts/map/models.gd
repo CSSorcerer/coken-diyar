@@ -12,10 +12,11 @@ const SETS := {"MDL_024": "mezarlik", "MDL_025": "kurye", "MDL_026": "tumsek", "
 	"MDL_070": "orman", "MDL_071": "kirik_orman", "MDL_072": "tuzak_orman", "MDL_082": "tuzak_maden",
 	"MDL_073": "sapkali", "MDL_074": "sapkali", "MDL_075": "koklu", "MDL_077": "koklu", "MDL_076": "mektuplu", "MDL_078": "mektuplu", "MDL_079": "parsomen",
 	"MDL_080": "maden", "MDL_081": "kirik_maden", "MDL_103": "yol_kisi", "MDL_104": "konak",
-	"MDL_110": "tavuk", "MDL_114": "kulucka"} ## Boyanmış modellerin atlası.
+	"MDL_110": "tavuk", "MDL_114": "kulucka",
+	"MDL_111": "sovalye", "MDL_117": "kiler"} ## Boyanmış modellerin atlası.
 
 const PackList := preload("res://game/scripts/core/pack_list.gd")
-const HEROES := {"kurye": 0.62, "tavuk": 1.05} ## Kendi fenerinin altında duranların boya parlaklığı: patlamasın, kararmasın.
+const HEROES := {"kurye": 0.62, "tavuk": 1.05, "sovalye": 0.62} ## Kendi fenerinin altında duranların boya parlaklığı: patlamasın, kararmasın.
 const TOWN_KIT := "MDL_031" ## Kasaba hep kuruludur.
 
 static var kept: Array = [] ## Sahnedeki konağın takımları: bölge değişince de bellekte kalır (town/settlement.gd).

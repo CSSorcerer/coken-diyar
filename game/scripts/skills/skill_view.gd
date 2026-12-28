@@ -4,11 +4,13 @@ extends Node3D
 const SkillBook := preload("res://game/scripts/skills/skill_book.gd")
 
 const Resource_ := preload("res://game/scripts/player/resource.gd")
+const Shove := preload("res://game/scripts/player/shove.gd")
 const Save := preload("res://game/scripts/core/save.gd")
 
 var book := SkillBook.new()
 var resource: RefCounted ## Sınıfın kaynak huyu (player/resource.gd).
 var player: Node3D
+var shove := Shove.new() ## Omuz atılışı (player/shove.gd); verisinde yoksa susar.
 
 func use(slot: int) -> void:
 	book.use(slot, player.position, Vector3(player.facing.x, 0, player.facing.y))
@@ -22,6 +24,9 @@ func _process(delta: float) -> void:
 	if resource == null and book.swarm:
 		resource = Resource_.new()
 		resource.setup(player, Db.get_data(Save.active_class()), book.swarm)
+		var arsenal: RefCounted = $"../Silahlar".arsenal
+		shove.setup(player, Db.get_data(Save.active_class()), book.swarm, func() -> float: return arsenal.damage(arsenal.weapon(arsenal.levels.keys()[0])))
 	if resource:
 		resource.tick(delta)
+		shove.tick()
 	book.tick(delta, player.position)

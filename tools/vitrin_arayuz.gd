@@ -120,6 +120,7 @@ func _process(_delta: float) -> bool:
 		TranslationServer.set_locale(settings.values["language"])
 		list = ALL if args[0] == "hepsi" else Array(args[0].split(","))
 		(load("res://game/scripts/ui/menu.gd") as GDScript).skip = args[0] != "baslik"
+		(load("res://tools/kahraman.gd") as GDScript).pick()
 		main = (load("res://game/scenes/main.tscn") as PackedScene).instantiate()
 		root.add_child(main)
 		return false

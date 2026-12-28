@@ -1,10 +1,13 @@
 extends Node3D
-## Kurye modeli ve iskelet animasyonları: idle, run, attack, run_attack, cast, hit, die (klipler Blender'dan gelir).
-## Fener ve asa kemiklerinin yeri olaylara verilir: ışık ve mermi oradan doğar (fx/).
+## Kahramanın modeli ve iskelet animasyonları: idle, run, attack, run_attack, cast, hit, die (klipler Blender'dan gelir).
+## Modelinde varsa: glide (süzülen atılma), call ve channel (yetenek), scratch (durunca) ve rest (20 sn boşta).
+## CHR verisindeki `govde` ışığın ve merminin doğduğu yeri, kaynağa göre kısılan alevi, silahın görünen başını söyler (fx/, atmosphere.gd).
 
 const Models := preload("res://game/scripts/map/models.gd")
 const Save := preload("res://game/scripts/core/save.gd")
-const LOOPS := ["idle", "run", "attack", "run_attack"]
+const LOOPS := ["idle", "run", "attack", "run_attack", "glide", "channel"]
+const SCRATCH_AT := 2.5 ## Durduktan sonra (sn).
+const REST_AT := 20.0
 const BLEND := 0.12
 
 @export var model_id := "" ## Boşsa seçili kahramanın modeli.
@@ -16,34 +19,82 @@ var _parcel := -1
 var _last := Vector3.ZERO
 var _hold := 0.0 ## Tek seferlik animasyon sürerken başkasına geçilmez.
 var _swoosh := 0.0 ## Atılmada gövde öne yatar.
+var next_clip := "" ## Sıradaki yeteneğin klibi (skills/view_*.gd); boşsa "cast".
+var held_clip := "" ## Sürdükçe oynayan yetenek klibi; her kare yeniden istenir.
+var flare := 0.0 ## Alevin parlaması; söner.
+var _body := {} ## CHR `govde`.
+var _flames: Array[int] = []
+var _heads := {} ## WPN kimliği -> silah başının kemiği.
+var _weapon := ""
+var _warm := 1.0
+var _still := 0.0 ## Ne kadardır boşta.
 var _empty := 0.0 ## Koli fırlatıldı: sırtına yenisi binene kadar yok.
 
 func _ready() -> void:
+	var data: Dictionary = Db.get_data(Save.active_class())
 	if model_id == "":
-		model_id = Db.get_data(Save.active_class())["model"]
+		model_id = data["model"]
+	if model_id == data["model"]:
+		_body = data.get("govde", {})
 	var model := Models.instance(model_id)
 	add_child(model)
 	anim = model.find_children("*", "AnimationPlayer", true, false)[0]
 	_bones = model.find_children("*", "Skeleton3D", true, false)[0]
-	_lantern = _bones.find_bone("fener")
+	_lantern = _bones.find_bone(_body.get("isik_kemik", "fener"))
 	_parcel = _bones.find_bone("koli")
-	for id: String in LOOPS:
+	for bone: String in _body.get("alev", []):
+		_flames.append(_bones.find_bone(bone))
+	for id: String in _body.get("silah_basi", {}):
+		_heads[id] = _bones.find_bone(_body["silah_basi"][id])
+	if not _flames.is_empty():
+		anim.mixer_applied.connect(_dress)
+	for id: String in LOOPS.filter(anim.has_animation):
 		anim.get_animation(id).loop_mode = Animation.LOOP_LINEAR
 	anim.play("idle")
 
-## Fenerin camı, dünyada.
+## Kahramanın ışığı, dünyada: Kurye'de fenerin camı, Tavuk'ta ibiğin alevi.
 func lantern_at() -> Vector3:
-	if _lantern < 0 or not is_inside_tree():
+	return _point(_lantern, _spot("isik_yer", Vector3(-0.5, 1.485, 0.3)))
+
+## Silah mermisinin doğduğu yer.
+func muzzle_at() -> Vector3:
+	return _point(_bones.find_bone(_body["namlu_kemik"]), _spot("namlu_yer", Vector3.ZERO)) if _body.has("namlu_kemik") else lantern_at()
+
+func _spot(key: String, otherwise: Vector3) -> Vector3:
+	return Vector3(_body[key][0], _body[key][1], _body[key][2]) if _body.has(key) else otherwise
+
+## Duruş hâlindeki `at` noktası, kemiğin şimdiki pozunda.
+func _point(bone: int, at: Vector3) -> Vector3:
+	if bone < 0 or not is_inside_tree():
 		return position + Vector3(0, 1.4, 0)
-	return _bones.global_transform * (_bones.get_bone_global_pose(_lantern) * (_bones.get_bone_global_rest(_lantern).affine_inverse() * Vector3(-0.5, 1.485, 0.3)))
+	return _bones.global_transform * (_bones.get_bone_global_pose(bone) * (_bones.get_bone_global_rest(bone).affine_inverse() * at))
+
+## Klibin üstüne: alev kaynağa göre kısılır, kuşanılmayan silah başı gizlenir.
+func _dress() -> void:
+	var beat := sin(Time.get_ticks_msec() * 0.021) * 0.05 + sin(Time.get_ticks_msec() * 0.0087) * 0.06
+	var tall := lerpf(0.42, 1.0, _warm) * (1.0 + flare) + beat
+	for bone in _flames:
+		_bones.set_bone_pose_scale(bone, Vector3(lerpf(0.7, 1.0, _warm) + flare * 0.25, tall, lerpf(0.7, 1.0, _warm) + flare * 0.25))
+	for id: String in _heads:
+		_bones.set_bone_pose_scale(_heads[id], Vector3.ONE * (1.0 if id == _weapon else 0.001))
+
+## `govde` içindeki tek sözcüklük huy ("" yoksa).
+func body_word(key: String) -> String:
+	return _body.get(key, "")
+
+func arm(weapon: String) -> void:
+	_weapon = weapon
 
 func _once(id: String, speed := 1.0) -> void:
+	_still = 0.0
 	_hold = anim.get_animation(id).length / speed
 	anim.stop(true)
 	anim.play(id, 0.06, speed)
 
 func cast(_behavior := "") -> void:
-	_once("cast")
+	_once(next_clip if anim.has_animation(next_clip) else "cast")
+	flare = 0.6 if next_clip == "" else 1.1
+	next_clip = ""
 
 ## Değerli bir şey bulundu: feneri kaldırıp başını eğer. Vuruşu ya da yeteneği bölmez.
 func salute() -> void:
@@ -55,7 +106,7 @@ func hit(_amount := 0.0) -> void:
 		_once("hit")
 
 func swoosh() -> void:
-	_swoosh = 1.0
+	_swoosh = 1.0 if not anim.has_animation("glide") else 0.0
 
 func drop_parcel(time: float) -> void:
 	_empty = time
@@ -76,17 +127,44 @@ func rise() -> void:
 func _process(delta: float) -> void:
 	_swoosh = move_toward(_swoosh, 0.0, delta * 4.5)
 	rotation.x = 0.38 * _swoosh
+	flare = move_toward(flare, 0.0, delta * 1.6)
+	var hero := get_parent()
+	if "health" in hero and hero.health.max_mana > 0.0:
+		_warm = lerpf(_warm, clampf(hero.health.mana / hero.health.max_mana, 0.0, 1.0), minf(delta * 4.0, 1.0))
 	if _empty > 0.0:
 		_empty -= delta
 		_bones.set_bone_pose_scale(_parcel, Vector3.ONE * clampf(1.0 - _empty * 4.0, 0.01, 1.0))
 	_hold -= delta
 	var moved := Vector2(global_position.x - _last.x, global_position.z - _last.z).length()
 	_last = global_position
+	var forced := held_clip
+	held_clip = ""
+	if forced == "" and anim.has_animation("glide") and "health" in hero and hero.is_dashing() and hero.health.hp > 0.0:
+		forced = "glide"
+	if forced != "" and anim.has_animation(forced):
+		_hold = 0.0
+		_still = 0.0
+		if anim.current_animation != forced:
+			anim.play(forced, BLEND)
+		return
 	if _hold > 0.0:
 		return
 	var running := moved > 0.5 * delta
 	var wanted := "run" if running else "idle"
 	if Input.is_action_pressed("attack"):
 		wanted = "run_attack" if running else "attack"
+	_idle(delta, wanted == "idle")
+	if _hold > 0.0:
+		return
 	if anim.current_animation != wanted:
 		anim.play(wanted, BLEND)
+
+## Boşta bekleyen kahramanın küçük hâlleri: önce toprağı eşeler, uzun beklerse dinlenir.
+func _idle(delta: float, resting: bool) -> void:
+	var before := _still
+	_still = _still + delta if resting else 0.0
+	for row: Array in [["scratch", SCRATCH_AT], ["rest", REST_AT]]:
+		if before < row[1] and _still >= row[1] and anim.has_animation(row[0]):
+			var kept := _still
+			_once(row[0])
+			_still = kept

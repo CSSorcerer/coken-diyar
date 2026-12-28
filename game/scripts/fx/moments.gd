@@ -89,7 +89,8 @@ func _hurt(amount: float) -> void:
 	var share := clampf(amount / s.main.player.health.max_hp, 0.05, 0.6)
 	out.fly(Sprites.FLASH, Sprites.FACE, _hero(1.0), Vector3.ZERO, 0.13, 0.6, 1.2 + share, Color(RED, 0.8), 1.0)
 	out.burst(Sprites.CLOTH, Sprites.TUMBLE, _hero(1.0), 2 + int(share * 6.0), 2.8, 3.0, 0.22, Color(3.4, 0.55, 0.4), 0.0, 5.0, Vector3.ZERO, 1.5)
-	out.burst(Sprites.STRAW, Sprites.TUMBLE, _hero(1.1), 2, 2.2, 3.0, 0.24, Color.WHITE, 0.0, 6.0) # Sırttaki kolinin samanı.
+	var loose: int = Sprites.FEATHER if s.main.player.get_node("Model").body_word("iz") == "pence" else Sprites.STRAW
+	out.burst(loose, Sprites.TUMBLE, _hero(1.1), 2, 2.2, 3.0, 0.24, Color.WHITE, 0.0, 6.0) # Sırttaki kolinin samanı ya da tüyü.
 	s.lamp_boost = -0.9 # Fener sarsılır, ışık kısılır.
 	s.say("yaralanma")
 

@@ -16,6 +16,7 @@ func setup(defs: Dictionary, swarm: RefCounted, target: Node3D, first: String) -
 func _process(delta: float) -> void:
 	if player == null:
 		return
+	player.get_node("Model").arm(arsenal.levels.keys()[0])
 	var facing := Vector3(player.facing.x, 0, player.facing.y)
 	var aimed := arsenal.tick(delta, player.position, mouse_attack or Input.is_action_pressed("attack"), facing)
 	if aimed != Vector3.ZERO:

@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode unshaded, blend_premul_alpha, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
 // Yetenek görüntüleri tek çizimde (skills/view_fx.gd). INSTANCE_CUSTOM: tür, yaş (0-1), tohum, saydamlık. COLOR: ton.
 // 0 halka · 1 ışın · 2 zincir · 3 sersem yıldızları · 4 ödeme damgası · 5 yumuşak ışık · 6 hale · 7 yanan mektup · 8 buz · 9 kesik · 10 yelpaze · 11 can halkası · 12 bağ
+// Tavuk Büyücüsü: 13 küçük güneş · 14 yanan sarı · 15 telek · 16 şafak (açılan gök) · 17 kanat · 18 göçen kuş (yaş = kanat çırpışı) · 19 pençe damgası · 20 gölge
 uniform sampler2D gurultu : repeat_enable, filter_linear_mipmap;
 varying flat vec4 d;
 varying flat vec3 ton;
@@ -96,6 +97,79 @@ void fragment() {
 		for (int s = 0; s < 3; s++) wave += band(r - (t * 1.25 - float(s) * 0.16), 0.06) * step(0.0, t * 1.25 - float(s) * 0.16);
 		light = ton * wave * smoothstep(1.0, 0.7, r) * (1.0 - t) * (0.6 + n);
 		dark = wave * 0.25 * (1.0 - t);
+	} else if (k == 13) { // Küçük güneş: fokurdayan yüz, dönen taç
+		float boil = texture(gurultu, p * 0.45 + vec2(TIME * 0.05, d.z - TIME * 0.08)).r;
+		float disc = smoothstep(0.5, 0.46, r + (boil - 0.5) * 0.05);
+		float rays = pow(texture(gurultu, vec2(a * 0.95 + TIME * 0.05, d.z)).r, 2.0) * 2.0;
+		float limb = smoothstep(0.15, 0.5, r);
+		vec3 skin = mix(vec3(1.0, 0.93, 0.66), ton, clamp(limb * 0.8 + (boil - 0.45) * 1.1, 0.0, 1.0));
+		light = skin * disc * 1.15 + ton * (smoothstep(1.0, 0.45, r) * (0.16 + rays * 0.45) * (1.0 - disc)) + ton * pow(max(1.0 - r, 0.0), 2.0) * 0.4;
+		light *= 1.0 - t * t;
+		dark = disc * 0.9 * (1.0 - t);
+	} else if (k == 14) { // Yerde yanan yumurta sarısı: parlak göbek, kabuk bağlayan kenar, gezen kabarcık
+		float rim = 0.74 + (texture(gurultu, vec2(a * 0.32 + d.z, d.z * 2.0)).r - 0.5) * 0.55;
+		float body = smoothstep(rim, rim - 0.08, r);
+		float flow = texture(gurultu, UV * 0.8 + vec2(d.z, TIME * 0.05)).r;
+		float yolk = smoothstep(0.42, 0.30, length(p - vec2(0.08, -0.05)) + (flow - 0.5) * 0.12);
+		float crust = smoothstep(rim - 0.22, rim - 0.04, r) * body;
+		vec3 white = mix(vec3(0.75, 0.24, 0.05), vec3(1.0, 0.52, 0.12), flow);
+		light = (mix(white * 0.75, vec3(1.0, 0.80, 0.30) * 1.1, yolk) * (1.0 - crust * 0.75)) * body + ton * smoothstep(1.0, rim, r) * (1.0 - body) * 0.35;
+		light *= 1.0 - t * t;
+		dark = body * 0.85 * (1.0 - t);
+	} else if (k == 15) { // Telek: sapı açık, dalları eğik, ucu koyu, bir iki yarığı var
+		float x = UV.x * 2.0 - 1.0;
+		float wide = 0.62 * sqrt(max(1.0 - x * x, 0.0)) * smoothstep(-1.0, -0.45, x) * (p.y > 0.0 ? 1.0 : 0.7);
+		float vane = step(abs(p.y), wide) * step(-0.72, x);
+		float barb = sin((x * 1.6 - abs(p.y) * 1.3) * 34.0 + d.z * 9.0);
+		float slit = step(0.93, sin((x - abs(p.y) * 0.8) * 9.0 + d.z * 40.0)) * step(0.25, abs(p.y) / max(wide, 0.01));
+		float shaft = band(p.y, 0.05) * step(-0.98, x) * step(x, 0.9);
+		vec3 tone = ton * (0.62 + 0.22 * barb + 0.25 * m) * mix(1.0, 0.45, smoothstep(0.35, 0.95, x));
+		float on = max(vane * (1.0 - slit), shaft);
+		light = (mix(tone, vec3(0.96, 0.92, 0.80), shaft * 0.8) + ton * band(abs(p.y) - wide, 0.08) * vane * 0.5) * on * (1.0 - t * t);
+		dark = on * (1.0 - t * t);
+	} else if (k == 16) { // Gök bir an açılır: ufuktan yükselen şafak demetleri
+		vec2 q = vec2(p.x, 1.0 - UV.y * 1.0);
+		float far = length(vec2(q.x, q.y * 1.15));
+		float b = atan(q.y, q.x);
+		float beam = pow(texture(gurultu, vec2(b * 0.75 + d.z, 0.4)).r, 2.0) * 2.4;
+		float open = smoothstep(0.0, 0.25, t) * (1.0 - smoothstep(0.45, 1.0, t));
+		light = (ton * beam * smoothstep(1.0, 0.1, far) * 0.8 + mix(ton, vec3(1.0, 0.92, 0.7), 0.6) * smoothstep(0.45, 0.0, far) * 0.8) * open * smoothstep(0.0, 0.08, q.y) * smoothstep(1.0, 0.75, abs(p.x));
+	} else if (k == 17) { // Ana kanadı: omuzdan yelpazelenen iki sıra tüy
+		vec2 q = vec2(UV.x, 1.0 - UV.y);
+		float far = length(q);
+		float b = atan(q.y, q.x) / 1.5708;
+		float feather = abs(fract(b * 7.0) - 0.5) * 2.0;
+		float end = 0.96 - 0.10 * feather * feather;
+		float row = step(far, 0.55 - 0.05 * feather);
+		float vane = smoothstep(end, end - 0.03, far) * smoothstep(0.08, 0.2, far);
+		float barb = 0.75 + 0.25 * sin(far * 60.0 + feather * 9.0);
+		float line = smoothstep(0.75, 1.0, feather) + band(far - (0.55 - 0.05 * feather), 0.03) + band(far - end, 0.035);
+		light = ton * vane * (0.16 + 0.18 * barb * (1.0 - row * 0.4) + 0.55 * line) * (1.0 - t);
+		dark = vane * 0.30 * (1.0 - t);
+	} else if (k == 18) { // Göçen kuşun hayali: kanat açısı yaşla döner
+		float lift = sin(t * 6.2832) * 0.55;
+		float x = abs(p.x);
+		float curve = -lift * x * (1.6 - x) + 0.05;
+		float wing = smoothstep(0.24 * (1.0 - x * 0.85), 0.04 * (1.0 - x), abs(p.y - curve)) * step(x, 0.97);
+		float body = smoothstep(1.0, 0.75, length(vec2(p.x / 0.11, (p.y + 0.02) / 0.34)));
+		float neck = smoothstep(0.075, 0.03, length(vec2(p.x, max(abs(p.y + 0.42) - 0.16, 0.0))));
+		float on = max(max(wing * (0.75 + 0.25 * sin(x * 40.0)), body), neck);
+		light = mix(ton, vec3(1.0), 0.25 * body) * on * 0.85 + ton * pow(max(1.0 - r, 0.0), 2.0) * 0.25;
+		dark = on * 0.25;
+	} else if (k == 19) { // Pençe damgası: üç ön parmak, bir arka tırnak
+		float toe = band(p.x, 0.10) * step(-0.85, p.y) * step(p.y, 0.25);
+		for (int s = -1; s <= 1; s += 2) {
+			vec2 q = p - vec2(0.0, 0.2);
+			float along = dot(q, normalize(vec2(float(s) * 0.75, -0.8)));
+			float side = abs(dot(q, normalize(vec2(0.8, float(s) * 0.75))));
+			toe = max(toe, smoothstep(0.11, 0.02, side) * step(0.0, along) * step(along, 0.95));
+		}
+		toe = max(toe, band(p.x, 0.08) * step(0.2, p.y) * step(p.y, 0.62));
+		float rim = band(r - 0.93, 0.05) * smoothstep(0.35, 0.55, n);
+		dark = clamp(toe * smoothstep(0.25, 0.5, m + 0.2) + rim, 0.0, 1.0) * (1.0 - t * t);
+		light = ton * dark;
+	} else if (k == 20) {
+		dark = smoothstep(1.0, 0.15, r) * 0.5;
 	} else { // Sicim / pranga
 		float loop = band(r - 0.72 - 0.05 * sin(a * 9.0), 0.09);
 		dark = loop;

@@ -28,7 +28,7 @@ arm_ = rig({n: (up, tuple(lift(at)) if n in HEAD else at) for n, (up, at) in BON
 PLUME = paint("tuy", "3f3a3a", "8f8574", "dccca4", scale=2.4, stroke=(3, 3, .8), bump=.5, edge=.75, stain="6a4a2a")
 HACKLE = paint("yele", "4a3218", "b08a48", "f4d894", scale=2.6, stroke=(3.2, 3.2, .7), bump=.5, edge=.85, stain="8a5a20")
 QUILL = paint("telek", "1c1e2a", "555464", "a7a08c", scale=2.6, stroke=(3, 3, .6), bump=.5, edge=.8, stain="35304a")
-ROBE = paint("cubbe", "070816", "171d3c", "3c4a78", scale=1.7, stroke=(2.2, 2.2, .4), bump=.35, edge=.75, stain="3a1f45")
+ROBE = paint("cubbe", "0a0c20", "212a56", "5464a0", scale=1.7, stroke=(2.2, 2.2, .4), bump=.35, edge=.75, stain="3a1f45")
 LINING = paint("astar", "0a0a24", "20245c", "5058a8", scale=2.6, stroke=(1.5, 1.5, 1.5), edge=.3, stain="5a2a70")
 WORN = paint("yipranmis", "2a2c3a", "6a6c80", "b4b0a8", scale=4, stroke=(3, 3, .5), edge=.6) # Ağarmış etek ucu.
 GILT = paint("sirma", "4a3110", "b08430", "ffdf88", scale=4, edge=1.0, bump=.4)
@@ -142,11 +142,11 @@ comb = put(tube([(V(0, -.16, 1.25), .02), (V(0, -.09, 1.285), .03), (V(0, .0, 1.
 P["bas"] = join([neck] + hackle + [bind(o, "kafa") for o in face + brow + [upper, comb]] + [bind(o, "cene") for o in beard + [tube([(V(0, -.16, 1.135), .03), (V(0, -.215, 1.125), .02), (V(0, -.25, 1.115), .004)], BEAK, 5)]], "bas")
 L["goz"] = bind(join([put(orb(.025, EYE, 2, 0, scale=(.6, 1, 1)), (s * .113, -.15, 1.177)) for s in (-1, 1)], "goz_i"), "kafa")
 P["bebek"] = bind(join([put(orb(.0135, DARK, 1, 0, scale=(.7, 1, 1)), (s * .1225, -.163, 1.175)) for s in (-1, 1)], "bebek"), "kafa")
-def tongue(y, h, r, back, mat, z=1.265): return tube([(V(0, y, z), r * .7), (V(0, y + back * .3, z + h * .3), r), (V(0, y + back * .75, z + h * .68), r * .55), (V(0, y + back, z + h), .003)], mat, 5)
+def tongue(y, h, r, back, mat, z=1.265, x=0.0): return tube([(V(x * .5, y, z), r * .7), (V(x, y + back * .3, z + h * .3), r), (V(x * 1.25, y + back * .75, z + h * .68), r * .55), (V(x * 1.1, y + back, z + h), .003)], mat, 5)
 flames = [(-.15, .1, .03, .05), (-.1, .16, .036, .09), (-.045, .2, .038, .13), (.01, .15, .032, .15), (.05, .1, .024, .14)]
-L["alev"] = join([bind(tongue(y, h * .55, r * 1.12, b * .55, EMBER, 1.262), chain(["ibik", "ibik2"], .06)) for y, h, r, b in flames[:4]] + [bind(tongue(y, h, r, b, FLAME), chain(["ibik", "ibik2"], .06)) for y, h, r, b in flames] + [bind(tongue(y - .012, h * .62, r * .62, b * .6, CORE, 1.27), chain(["ibik", "ibik2"], .06)) for y, h, r, b in flames[1:4]], "alev_i")
+L["alev"] = join([bind(tongue(y, h * .55, r * 1.12, b * .55, EMBER, 1.262), chain(["ibik", "ibik2"], .06)) for y, h, r, b in flames[:4]] + [bind(tongue(y, h, r, b, FLAME), chain(["ibik", "ibik2"], .06)) for y, h, r, b in flames] + [bind(tongue(y, h, r, .09, FLAME, 1.255, x), chain(["ibik", "ibik2"], .06)) for x, y, h, r in ((-.035, -.07, .13, .03), (.037, -.035, .14, .03))] + [bind(tongue(y - .012, h * .62, r * .62, b * .6, CORE, 1.27), chain(["ibik", "ibik2"], .06)) for y, h, r, b in flames[1:4]], "alev_i")
 for o in [L["alev"]]:
-    for v in o.data.vertices: v.co.x *= 1.15
+    for v in o.data.vertices: v.co.x *= 1.3
 for o in (P["bas"], L["goz"], P["bebek"], L["alev"]):
     for v in o.data.vertices: v.co = lift(v.co)
 # Atkı, boyundaki fener.

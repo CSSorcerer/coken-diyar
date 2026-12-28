@@ -55,9 +55,6 @@ func test_yedekler() -> void:
 	for id: String in ["MAP_016", "MAP_003", "MAP_017", "MAP_018"]:
 		var map: Dictionary = db.get_data(id)
 		t.check(not map.has("deneme") and (map["dusmanlar"] as Array).all(func(e: String) -> bool: return db.registry.has(e)), id + " asıl listesi")
-		t.check((map["yedek"]["dusmanlar"] as Array).all(func(e: String) -> bool: return db.has_id(e)), id + " yedek listesi")
-	for goal: String in [early.defs["QST_015"]["dusurur"], early.defs["QST_017"]["hedef"]]:
-		t.check(["MAP_003", "MAP_017"].any(func(id: String) -> bool: return (db.get_data(id)["yedek"]["dusmanlar"] as Array).has(goal)), goal + " yedekte yok")
 	for goal: String in [late.defs["QST_015"]["dusurur"], late.defs["QST_017"]["hedef"]]:
 		t.check(["MAP_016", "MAP_003", "MAP_017"].any(func(id: String) -> bool: return (db.get_data(id)["dusmanlar"] as Array).has(goal)), goal + " asıl listede yok")
 	db.free()

@@ -7,6 +7,7 @@ static func begin(s: RefCounted, i: int, now: Dictionary, _hero: Vector3) -> voi
 
 static func strike(s: RefCounted, i: int, now: Dictionary, _hero: Vector3) -> void:
 	now["kalan"] = float(now["veri"]["mesafe"])
+	s.Moves.play(s.mind[i], "rush", float(now["veri"]["mesafe"]) / float(now["veri"]["hiz"]))
 	s.did.emit("omuz", s.pos[i], {"id": s.kind[i], "yon": now["yon"]})
 
 static func run(s: RefCounted, i: int, now: Dictionary, delta: float, hero: Vector3) -> bool:

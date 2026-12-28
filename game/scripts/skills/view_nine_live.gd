@@ -188,7 +188,7 @@ func _moths(e: Dictionary, delta: float) -> void:
 		var far := wide * (0.32 + 0.6 * fmod(k * 0.618, 1.0)) * (0.3 + 0.7 * on)
 		var spot := hero + Vector3(cos(a) * far, 0.75 + 0.7 * fmod(k * 0.37, 1.0) + 0.2 * sin(_time * 3.1 + k), sin(a) * far)
 		var way := Vector3(-sin(a), 0.15 * cos(_time * 3.1 + k), cos(a)) * (1.0 if k % 3 else -1.0)
-		var turn := Basis.looking_at(way.normalized(), Vector3.UP).scaled(Vector3.ONE * 1.3 * on)
+		var turn := Basis.looking_at(way.normalized(), Vector3.UP).scaled(Vector3.ONE * 1.12 * on)
 		var flap := 0.25 + 0.75 * sin(_time * 24.0 + k * 2.1)
 		h.folk.put("kanat", Transform3D(turn * Basis(Vector3.BACK, flap), spot))
 		h.folk.put("kanat", Transform3D(turn * Basis.from_scale(Vector3(-1, 1, 1)) * Basis(Vector3.BACK, flap), spot))

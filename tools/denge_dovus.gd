@@ -39,7 +39,7 @@ const BUILDS := {
 	"kapak": ["SKL_150", "SKL_152", "SKL_154", "SKL_151", "SKL_153", "SKL_155", "SKL_156", "SKL_157"],
 	"kiler": ["SKL_160", "SKL_161", "SKL_164", "SKL_162", "SKL_163", "SKL_165", "SKL_166", "SKL_167"],
 	"yalnız kürek": [],
-	"kurek": ["SKL_180", "SKL_182", "SKL_181", "SKL_185", "SKL_183", "SKL_184", "SKL_186", "SKL_187"],
+	"kurek": ["SKL_180", "SKL_182", "SKL_181", "SKL_185", "SKL_183", "SKL_186", "SKL_184", "SKL_187"],
 	"gomu": ["SKL_190", "SKL_192", "SKL_191", "SKL_193", "SKL_194", "SKL_195", "SKL_196", "SKL_197"],
 	"eski": ["SKL_200", "SKL_201", "SKL_202", "SKL_204", "SKL_203", "SKL_205", "SKL_206", "SKL_207"],
 }

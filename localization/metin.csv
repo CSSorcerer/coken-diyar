@@ -1417,7 +1417,7 @@ CHR_004_INTRO,"Köyde herkesi o gömdü. Kocası artık durmadan kazıyor. Küre
 CHR_004_HURT,Daha değil.,Not yet.
 CHR_004_LOW,Kendi yerimi seçtim ben. Burası değil.,I've picked my plot. This isn't it.
 CHR_004_CHIME,Duydum. Sağır değilim.,"I heard. I'm old, not deaf."
-UI_RES_BREATH_HUY,"Yakınında ölen her canavar sepetine bir avuç toprak bırakır. Sıradaki Gömü yeteneği hepsini harcar, avuç başına %12 güçlenir.",Every foe that falls near her leaves a handful of soil in the basket. The next Burial skill spends it all and grows 12% stronger for each.
+UI_RES_BREATH_HUY,"Yakınında ölenler sepetine toprak bırakır; sıradaki Gömü yeteneği onu harcar, güçlenir.",Foes that fall near her leave soil in her basket; her next Burial skill spends it to hit harder.
 UI_SK_TOPRAK,Harcanan her toprak,Each soil spent
 UI_SK_OLUNCE_CAN,Ölünce verdiği can,Healing when it dies
 UI_SK_OLUNCE_TOPRAK,Ölünce verdiği toprak,Soil when it dies

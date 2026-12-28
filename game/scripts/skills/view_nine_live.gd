@@ -12,6 +12,7 @@ func draw(delta: float) -> void:
 	_time += delta
 	h.hits.draw(delta)
 	_marks()
+	_soil()
 	for e: Dictionary in h.book.engine.live:
 		match e["tur"]:
 			"mermi":
@@ -28,6 +29,17 @@ func draw(delta: float) -> void:
 				_moths(e, delta)
 			"guclen":
 				_boost(e, delta)
+
+## Biriken toprak: her avuç eteğinin çevresinde filizli bir kesek olarak döner; beşi de dolunca hafifçe ışırlar.
+func _soil() -> void:
+	var hero: Vector3 = h.main.player.position
+	var have: int = h.soil()
+	for k in have:
+		var a := _time * 0.9 + TAU * k / 5.0
+		var at := hero + Vector3(cos(a) * 0.95, 0.22 + 0.05 * sin(_time * 2.3 + k * 1.3), sin(a) * 0.95)
+		h.folk.put("kesek", Transform3D(Basis(Vector3.UP, a * 1.7).scaled(Vector3.ONE * 1.15), at))
+		if have == 5:
+			h.fx.now(Fx.GLOW, h.fx.facing(at, 0.8), h.GHOST, 0.2, 0.8)
 
 ## Adı söylenen: ayağının altında yavaş dönen papatya halkası.
 func _marks() -> void:
@@ -176,7 +188,7 @@ func _moths(e: Dictionary, delta: float) -> void:
 		var far := wide * (0.32 + 0.6 * fmod(k * 0.618, 1.0)) * (0.3 + 0.7 * on)
 		var spot := hero + Vector3(cos(a) * far, 0.75 + 0.7 * fmod(k * 0.37, 1.0) + 0.2 * sin(_time * 3.1 + k), sin(a) * far)
 		var way := Vector3(-sin(a), 0.15 * cos(_time * 3.1 + k), cos(a)) * (1.0 if k % 3 else -1.0)
-		var turn := Basis.looking_at(way.normalized(), Vector3.UP).scaled(Vector3.ONE * 0.95 * on)
+		var turn := Basis.looking_at(way.normalized(), Vector3.UP).scaled(Vector3.ONE * 1.3 * on)
 		var flap := 0.25 + 0.75 * sin(_time * 24.0 + k * 2.1)
 		h.folk.put("kanat", Transform3D(turn * Basis(Vector3.BACK, flap), spot))
 		h.folk.put("kanat", Transform3D(turn * Basis.from_scale(Vector3(-1, 1, 1)) * Basis(Vector3.BACK, flap), spot))

@@ -2284,11 +2284,11 @@
  },
  "TRP_016": {
   "ad": "Buhar Izgarası",
-  "status": "planned"
+  "status": "active"
  },
  "TRP_017": {
   "ad": "Sarkaç",
-  "status": "planned"
+  "status": "active"
  },
  "MAP_011": {
   "ad": "Yosunkapı Konağı",
@@ -2936,15 +2936,15 @@
  },
  "MDL_091": {
   "ad": "Boyanmış pirinç ve kül takımı",
-  "status": "planned"
+  "status": "active"
  },
  "MDL_092": {
   "ad": "Kırık parçalar: şehir, ocak ve kule",
-  "status": "planned"
+  "status": "active"
  },
  "MDL_093": {
   "ad": "Dördüncü perde tuzakları",
-  "status": "planned"
+  "status": "active"
  },
  "MDL_094": {
   "ad": "Boyanmış Boğulmuş Memur",
@@ -3484,6 +3484,38 @@
  },
  "SFX_202": {
   "ad": "tepedeki deniz inler: batık çan ve uzak gövde",
+  "status": "active"
+ },
+ "SFX_203": {
+  "ad": "bant yürür: makara gıcırdar, zincir baklaları geçer",
+  "status": "active"
+ },
+ "SFX_204": {
+  "ad": "mektup ocağa düşer: kâğıt kıvrılır, parlar, biter",
+  "status": "active"
+ },
+ "SFX_205": {
+  "ad": "baca öksürür: tıkanan hava, dökülen is",
+  "status": "active"
+ },
+ "SFX_206": {
+  "ad": "kül iner: boğuk hışırtı, bütün sesleri örter",
+  "status": "active"
+ },
+ "SFX_207": {
+  "ad": "kule ağırlaşır: çarklar birer birer yavaşlar",
+  "status": "active"
+ },
+ "SFX_208": {
+  "ad": "zaman durur: tek tik, sonra sağırlık",
+  "status": "active"
+ },
+ "SFX_209": {
+  "ad": "çark takırdar: diş dişe geçer",
+  "status": "active"
+ },
+ "SFX_210": {
+  "ad": "buhar püskürür: vana atar, ızgara titrer",
   "status": "active"
  }
 }

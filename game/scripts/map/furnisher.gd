@@ -8,10 +8,12 @@ const Rim := preload("res://game/scripts/map/rim.gd")
 const Forest := preload("res://game/scripts/map/forest_groups.gd")
 const Mine := preload("res://game/scripts/map/mine_groups.gd")
 const City := preload("res://game/scripts/map/groups_city.gd")
-const LANDMARKS := {"orman": Forest, "maden": Mine, "sehir": City}
+const Brass := preload("res://game/scripts/map/groups_brass.gd")
+const LANDMARKS := {"orman": Forest, "maden": Mine, "sehir": City, "ocak": Brass, "kule": Brass}
 const SOLID := ["melek", "agac", "sutun", "sutun_kirik", "lahit", "lahit_kirik", "duvar_0", "duvar_1", "duvar_2", "duvar_3",
 	"kervan", "ev_yikik", "buz_sutun", "asansor", "makara", "kulube", "vagon_devrik", "kutsal_buz",
-	"ev_cephe_0", "ev_cephe_1", "dalga_duvari_0", "dalga_duvari_1", "pazar_tezgahi", "heykel_ulak", "gemi_direk", "kayik_asili", "merdiven_mermer", "zincir_capa"] ## Yol keser.
+	"ev_cephe_0", "ev_cephe_1", "dalga_duvari_0", "dalga_duvari_1", "pazar_tezgahi", "heykel_ulak", "gemi_direk", "kayik_asili", "merdiven_mermer", "zincir_capa",
+	"ocak_agzi", "zemberek_kutu", "can_buyuk", "kadran_cam", "merdiven_doner", "disli_orta", "ibre_buyuk"] ## Yol keser.
 const WALLS := ["duvar_0", "duvar_1", "duvar_2", "duvar_3"]
 ## `#` karoda ne durur: "tek" yalnız, "bitisik" komşulu; "on" yüzü kameraya (+Z) dönük kalması gereken duvarlar.
 const STANDS := {
@@ -20,6 +22,8 @@ const STANDS := {
 	"orman": {"tek": ["sutun", "sutun", "agac", "sutun_kirik"], "bitisik": WALLS, "on": ["duvar_2", "duvar_3"]},
 	"maden": {"tek": ["sutun", "buz_sutun", "sutun_kirik", "buz_sutun"], "bitisik": WALLS, "on": ["duvar_1", "duvar_3"]},
 	"sehir": {"tek": ["sutun", "sutun_kirik", "sutun"], "bitisik": WALLS, "on": ["duvar_1", "duvar_3"]},
+	"ocak": {"tek": ["sutun", "sutun", "sutun_kirik"], "bitisik": WALLS, "on": ["duvar_1", "duvar_2", "duvar_3"]},
+	"kule": {"tek": ["sutun", "disli_orta", "sutun", "sutun_kirik"], "bitisik": ["duvar_2", "duvar_0", "duvar_1", "duvar_2"], "on": ["duvar_1", "duvar_2"]},
 	"kovuk": {"tek": ["sutun", "sutun_kirik", "sutun"], "bitisik": ["duvar_0", "duvar_1", "duvar_0", "duvar_1", "duvar_3"], "on": ["duvar_1", "duvar_3"]}}
 ## Aynı takımın başka havası: kovuk ormanın, damar madenin öbeklerini kullanır ama kendine göre seçer (`mood`). Arenalar arena_groups.gd'dedir.
 const BASE := {"kovuk": "orman", "damar": "maden"}
@@ -220,6 +224,8 @@ func _stand(at: Vector2i, kind: String) -> void:
 		put(kind, at, 0, 0, rng.randf_range(-35, 35))
 	elif style in ["orman", "maden", "sehir"]:
 		put(kind, at, 0, 0, rng.randf_range(-40, 40) if kind != "sutun" else INF)
+	elif style in ["ocak", "kule"]: # Üstünde saat olan yüz kameraya bakar.
+		put(kind, at, 0, 0, rng.randf_range(-12, 12), 1.0)
 	elif kind.begins_with("lahit"):
 		put(kind, at, 0, 0, rng.randf_range(-14, 14), rng.randf_range(0.94, 1.04))
 	else:

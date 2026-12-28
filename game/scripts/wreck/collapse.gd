@@ -66,6 +66,8 @@ static func run(w: Node3D, prop: Dictionary, kind: String, way: Vector3) -> void
 			w.puffs.embers(prop["at"] + Vector3(0, 0.25, 0), 3, 1.4)
 		"fener":
 			_lantern(w, prop, way)
+		"boru", "numara", "kadran", "disli", "mektup":
+			(load("res://game/scripts/wreck/collapse_brass.gd") as GDScript).run(w, prop, kind, way)
 
 ## Süsün yerine kalıntısını koyar; "" ise aynı parça ezilir.
 static func _swap(w: Node3D, prop: Dictionary, part: String, squash: Basis) -> void:

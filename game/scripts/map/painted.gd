@@ -6,6 +6,7 @@ const Layers := preload("res://game/scripts/map/layers.gd")
 const Air := preload("res://game/scripts/map/air.gd")
 const Grass := preload("res://game/scripts/map/grass.gd")
 const TileGrid := preload("res://game/scripts/map/tile_grid.gd")
+const Dial := preload("res://game/scripts/map/dial.gd")
 const FLAME := Vector3(0.62, 2.14, 0) ## Fenerin alevi, direğe göre.
 const CANDLE := Vector3(0, 0.3, 0)
 
@@ -34,11 +35,18 @@ func setup(owner_room: Node3D, look_id: String) -> void:
 	halo.size = Vector2.ONE
 	layers.define("hale", halo, Air.shader("hale"))
 	var grid: RefCounted = room.grid
+	var ground: String = theme.get("zemin", "zemin") # `kadran`: camdan saat (son arena).
+	if ground == "kadran":
+		Dial.ready_floor(layers)
+	var twins: Dictionary = theme.get("zemin_es", {}) # Gösterişli karonun düz eşi ve payı: desen yinelenmesin.
 	for i: int in grid.state.size():
 		if grid.state[i] != TileGrid.BOSLUK:
 			var x: int = i % grid.width
 			var y: int = i / grid.width
-			layers.add("zemin_%d" % (posmod(y, 4) * 4 + posmod(x, 4)), room.tile_center(i), Basis.IDENTITY)
+			var part := "%s_%d" % [ground, posmod(y, 4) * 4 + posmod(x, 4)]
+			if twins.has(part) and rng.randf() < float(twins[part][1]):
+				part = twins[part][0]
+			layers.add(theme.get("mekanik", {}).get(part, part), room.tile_center(i), Basis.IDENTITY) # Kulenin karosunda kor yerine çark var.
 	_build_towers()
 	if theme["ot"]["oran"] > 0.0:
 		layers.define("ot", Grass.tuft(), Air.shader("ot"))
@@ -109,7 +117,9 @@ func _light(flame: Vector3, halo: float, place: Vector2i) -> Dictionary:
 	_lamp_at[place] = _lamp_at.get(place, []) + [lamp]
 	return {"hale": glow, "lamba": lamp}
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if theme.get("zemin", "") == "kadran":
+		Dial.tick(delta)
 	var camera := get_viewport().get_camera_3d()
 	if camera == null or room.target == null:
 		return

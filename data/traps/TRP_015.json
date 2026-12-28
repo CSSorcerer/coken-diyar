@@ -1,10 +1,10 @@
 {
  "id": "TRP_015",
  "ad": "İade Presi",
- "model": "MDL_082",
+ "model": "MDL_093",
  "parca": [
-  "sarkit_raf",
-  "sarkit"
+  "pres_dip",
+  "pres"
  ],
  "davranis": "dongu",
  "aralik": 3.5,
@@ -25,7 +25,6 @@
  },
  "oynama": {
   "tur": "vur",
-  "y": 1.35
- },
- "not": "Parça MDL_093 gelene dek ödünç: [pres_dip, pres] olacak."
+  "y": 1.5
+ }
 }

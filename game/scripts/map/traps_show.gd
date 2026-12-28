@@ -4,6 +4,8 @@ extends RefCounted
 ## sis: şişer, patlayınca buruşur, dinlenirken dolar. in: [asılı y] yukarıdan iner (sarkıt, pres). alev: boyu uzar. sallan: sarkaç. kapak: menteşe.
 ## don: [boy] kendi ekseninde döner, uyarıda yükselir (burgaç). vur: [asılı y] döngüde titrer, birden iner, ağır ağır kalkar (pres).
 
+const Air := preload("res://game/scripts/map/air.gd")
+
 static func pose(w: Node3D, trap: Dictionary, data: Dictionary, delta: float) -> void:
 	var part: Node3D = trap["part"]
 	var move: Dictionary = data["oynama"]
@@ -73,16 +75,21 @@ static func pose(w: Node3D, trap: Dictionary, data: Dictionary, delta: float) ->
 			else:
 				part.position = Vector3(0, high * minf(trap["time"] / 1.1, 1.0), 0)
 		"alev":
+			if delta == 0.0 and data.get("gorunus", "") == "buhar":
+				(part as MeshInstance3D).material_override = Air.shader("buhar")
 			var quiet: float = float(data["aralik"]) - float(data["aktif"])
 			var high := 0.0
 			if trap["time"] >= quiet:
 				high = 1.0 + 0.15 * sin(trap["time"] * 23.0)
-			elif trap["time"] >= quiet - w.WARN:
+			elif trap["time"] >= quiet - w.WARN and data.get("gorunus", "") != "buhar": # Buharın uyarısı sızıntı ve kıvılcımdır (traps_fx.gd).
 				high = 0.18 + 0.05 * sin(trap["time"] * 40.0)
 			part.visible = high > 0.0
 			part.scale = Vector3(1.0, maxf(high, 0.01), 1.0)
 		"sallan":
+			var before := part.rotation.z
 			part.rotation.z = w._angle(trap)
+			if signf(before) != signf(part.rotation.z) and delta > 0.0 and data.has("gorunus"):
+				w.Fx.passed(w, trap, data)
 		"kapak":
 			var open := 0.0
 			if trap["mektup"] > 0:

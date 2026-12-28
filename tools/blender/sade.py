@@ -3,8 +3,8 @@ Ekranı dolduran parçaların (karo, duvar, kule, küçük mantar) az üçgenli 
 taşı ve karı yutuyordu; burada her taş ayrı ayrı azaltılır, boyanın yeri (UV) korunur. Aynı atlası kullanır; oyun bunu yalnız düşük kalitede yükler (map/models.gd: lean)."""
 import bpy, bmesh, math, pathlib, sys
 K = pathlib.Path(__file__).resolve().parents[2]
-HEDEF = {"zemin": 105, "duvar": 260, "kule": 210, "mantar": 110, "fener": 380, "agac": 620} # parça başına üçgen (dev mantar dışında)
-AYRI = {"MDL_070": {"zemin": 116, "duvar": 325, "mantar": 120}} # Ormanın karosu dört beş ayrı taş ve kök taşır
+HEDEF = {"zemin": 105, "saat": 120, "duvar": 260, "kule": 210, "mantar": 110, "fener": 380, "agac": 620} # parça başına üçgen (dev mantar dışında)
+AYRI = {"MDL_070": {"zemin": 116, "duvar": 325, "mantar": 120}, "MDL_091": HEDEF | {"saat_10": 420, "zemin_2": 180, "zemin_13": 180, "zemin_8": 250, "zemin_5": 300, "saat_2": 190, "saat_13": 190}} # Ormanın karosu dört beş ayrı taş ve kök taşır
 
 def azalt(o, hedef):
     b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.remove_doubles(b, verts=b.verts, dist=1e-4)
@@ -59,7 +59,7 @@ for kimlik in sys.argv[1:]:
         o.data.calc_loop_triangles(); n = len(o.data.loop_triangles)
         if o.data.has_custom_normals:
             bpy.context.view_layer.objects.active = o; bpy.ops.mesh.customdata_custom_splitnormals_clear()
-        y = uygula(o, azalt(o, AYRI.get(kimlik, HEDEF).get(tur, HEDEF[tur]))); eski += n; yeni += y; print(f"{o.name}: {n} -> {y}")
+        y = uygula(o, azalt(o, AYRI.get(kimlik, HEDEF).get(o.name, AYRI.get(kimlik, HEDEF).get(tur, HEDEF[tur])))); eski += n; yeni += y; print(f"{o.name}: {n} -> {y}")
     for im in list(bpy.data.images): bpy.data.images.remove(im)
     yol = K / f"assets/models/{kimlik}_sade.glb"
     bpy.ops.export_scene.gltf(filepath=str(yol), export_format="GLB", export_animations=False, export_yup=True, export_apply=False)

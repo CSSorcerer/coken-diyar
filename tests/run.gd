@@ -1,17 +1,28 @@
 extends SceneTree
-## godot --headless --script tests/run.gd  — her test_ fonksiyonu çalışır.
+## godot --headless --script tests/run.gd  — her test_ fonksiyonu çalışır. Sonuna `-- 1/3` yazılırsa yalnız o pay koşar (tests/hizli.sh üçünü yan yana koşturur).
 
 var fails := 0
 
 func _init() -> void:
+	var share := Vector2i(1, 1)
+	for word in OS.get_cmdline_user_args():
+		if word.contains("/"):
+			share = Vector2i(int(word.get_slice("/", 0)), int(word.get_slice("/", 1)))
+	var turn := 0
 	for m in get_method_list():
 		if str(m.name).begins_with("test_"):
+			turn += 1
+			if turn % share.y != share.x - 1:
+				continue
 			var before := fails
 			call(m.name)
 			print(("OK   " if fails == before else "HATA ") + str(m.name))
 	# Bölüm sınamaları: tests/bolum_*.gd (`t`: bu betik). Topluca koşan (`run`) da, tek tek sayılan (`test_*`) da olur.
 	for file in DirAccess.get_files_at("res://tests"):
 		if file.begins_with("bolum_") and file.ends_with(".gd"):
+			turn += 1
+			if turn % share.y != share.x - 1:
+				continue
 			var part: Object = (load("res://tests/" + file) as GDScript).new()
 			if part.has_method("run"):
 				part.run(self)

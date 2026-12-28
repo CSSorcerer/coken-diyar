@@ -4,6 +4,7 @@ import json, sys, pathlib
 from concurrent.futures import ProcessPoolExecutor
 import sentez as s
 import sesler_dunya, sesler_varlik, sesler_esya, sesler_bolge, sesler_orman, sesler_tavuk, sesler_maden, sesler_sovalye, sesler_nine, sesler_sehir
+import sesler_ocak
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT, DATA = ROOT / "assets/audio", ROOT / "data/audio"

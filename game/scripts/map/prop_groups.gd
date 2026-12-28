@@ -4,6 +4,7 @@ extends RefCounted
 
 const Arena := preload("res://game/scripts/map/arena_groups.gd")
 
+## Süslerden önce dolu karolara yerleşen büyük parçalar.
 static func place(f: RefCounted) -> void:
 	match f.style:
 		"orman":
@@ -12,6 +13,8 @@ static func place(f: RefCounted) -> void:
 			f.Mine.place(f)
 		"sehir":
 			f.City.place(f)
+		"ocak", "kule", "kadran_ustu":
+			f.Brass.place(f)
 		"mezarlik":
 			_mourning(f)
 			_plots(f, int(f.open_tiles.size() / 38.0))

@@ -18,6 +18,6 @@ Her sınıf `data/characters/<kimlik>.json`. Sayılar orada.
 
 Ayrıca her seviyede 1 yetenek puanı. Seviye sınırı 36 (yetenek kapıları 30'a kadar uzanır; 1. bölüm 10-12'de biter).
 
-**Kahraman ekranı** (`ui/hero_select.gd`): en çok 8 kahraman, ortak sandık. Yeni kahramana ad ve sınıf seçilir. Sınıfın verisi yoksa kartı kapalı durur ("not yet"); `id_registry.json`da durumu `active` olunca kendiliğinden açılır. Portre: `assets/textures/portre_<CHR>.jpg` varsa çıkar.
+**Kahraman ekranı** (`ui/hero_select.gd`): en çok 8 kahraman, ortak sandık. Yeni kahramana ad ve sınıf seçilir. Sınıfın verisi yoksa kartı kapalı durur ("not yet"); `id_registry.json`da durumu `active` olunca kendiliğinden açılır. Portre arayüz atlasındaki `portre` parçasıdır; kapalı sınıf karanlıkta gölgedir.
 
 **Kurye görünüşü:** kırmızı pelerin, sırtında koli, elinde fener asası (docs/referans/konsept.jpg). Animasyonlar: idle, run, attack, cast, hit, die.

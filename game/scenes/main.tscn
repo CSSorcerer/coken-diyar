@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://game/scripts/core/main.gd" id="1"]
 [ext_resource type="Script" path="res://game/scripts/map/tile_room.gd" id="2"]
@@ -15,7 +15,6 @@
 
 [ext_resource type="Script" path="res://game/scripts/ui/character_screen.gd" id="11"]
 
-[ext_resource type="Script" path="res://game/scripts/fx/bursts.gd" id="12"]
 [ext_resource type="Script" path="res://game/scripts/ui/damage_numbers.gd" id="13"]
 
 [ext_resource type="Script" path="res://game/scripts/items/ground_loot.gd" id="14"]
@@ -57,9 +56,6 @@ script = ExtResource("8")
 [node name="Silahlar" type="Node3D" parent="."]
 script = ExtResource("9")
 
-[node name="Patlamalar" type="Node3D" parent="."]
-script = ExtResource("12")
-
 [node name="Ganimet" type="Node3D" parent="."]
 script = ExtResource("14")
 
@@ -77,10 +73,11 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 16.0
-offset_top = -56.0
-offset_bottom = -8.0
+offset_top = -44.0
+offset_bottom = -6.0
 grow_vertical = 0
-theme_override_font_sizes/font_size = 18
+theme_type_variation = &"Soluk"
+theme_override_font_sizes/font_size = 13
 
 [node name="Sayilar" type="Control" parent="Ui"]
 script = ExtResource("13")

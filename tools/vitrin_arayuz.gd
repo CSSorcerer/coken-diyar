@@ -1,0 +1,150 @@
+extends SceneTree
+## Arayüz ekranlarının oyun içi resimleri: `bash tools/vitrin_arayuz.sh <ekran,ekran|hepsi> <klasör> [dokun] [tr] [MAP_xxx]`.
+## Ekranlar: baslik ayar hud canta canta2 karakter yetenek yetenek2 gorev gorev2 satici sandik gecit tus ipucu kol yok (arayüzsüz: çizim farkı için) harita harita2 olum seviye bolge boss. Her resimde o andaki çizim çağrısını da yazar.
+
+const ALL := ["hud", "bolge", "seviye", "canta", "canta2", "karakter", "yetenek", "yetenek2", "gorev", "gorev2", "satici", "sandik", "gecit", "tus", "ayar", "harita", "harita2", "tezgah", "kumar", "kahraman", "yeni", "yetenek3", "boss", "ipucu", "kol", "olum"]
+
+var main: Node
+var n := 0
+var at := -1
+var list: Array = []
+var args: PackedStringArray
+var wait := 0
+
+func _fill() -> void:
+	var bag: RefCounted = main.inventory
+	bag.gold = 1240
+	bag.scrolls = 3
+	bag.belt.assign(["can", "can", "can", "mana"])
+	for row: Array in [["ITM_009", "nadir"], ["ITM_010", "siradan"], ["ITM_011", "siradan"], ["ITM_003", "buyulu"], ["ITM_021", "set"], ["ITM_005", "buyulu"], ["ITM_002", "siradan"], ["ITM_019", "benzersiz"]]:
+		var item := {"item": row[0], "nadirlik": row[1], "ekler": [["AFX_002", 0.05], ["AFX_001", 0.08]] if row[1] in ["buyulu", "nadir"] else [], "tanimli": true}
+		bag.equipped[bag.slot_for(item)] = item
+	for row: Array in [["ITM_014", "benzersiz"], ["ITM_016", "benzersiz"], ["ITM_004", "nadir"], ["ITM_012", "siradan"], ["ITM_013", "buyulu"], ["ITM_007", "buyulu"], ["ITM_001", "siradan"], ["ITM_020", "set"], ["ITM_008", "nadir"]]:
+		bag.add({"item": row[0], "nadirlik": row[1], "ekler": [["AFX_005", 0.1]], "tanimli": row[0] != "ITM_004"})
+	for id: String in ["ITM_015", "ITM_017", "ITM_018", "ITM_006", "ITM_022"]:
+		main.stash.add({"item": id, "nadirlik": "benzersiz" if id < "ITM_019" and id != "ITM_006" else "siradan", "ekler": [], "tanimli": true})
+	bag.changed.emit()
+	main.hero.level = 7
+	main.hero.xp = main.hero.required() * 0.62
+	main.hero.points = 3
+	main.hero.skill_points = 2
+	var book: RefCounted = main.skill_view.book
+	book.ranks = {"SKL_001": 3, "SKL_022": 1, "SKL_019": 2, "SKL_020": 1}
+	book.slots.assign(["SKL_001", "SKL_019", "", ""])
+	main.quests.state = {"QST_001": {"durum": "aktif", "sayi": 9}, "QST_002": {"durum": "bitti", "sayi": 3}, "QST_003": {"durum": "hazir", "sayi": 10}}
+	main.hero.waypoints = ["MAP_009", "MAP_001"]
+
+func _open(what: String) -> void:
+	var ui: Node = main.get_node("Ui")
+	match what:
+		"canta", "canta2":
+			ui.get_node("Envanter").toggle()
+			if what == "canta2":
+				ui.get_node("Envanter").select({"sira": 0})
+		"karakter": ui.get_node("Karakter").toggle()
+		"yetenek", "yetenek2", "yetenek3":
+			ui.get_node("Agac").toggle()
+			if what == "yetenek2":
+				ui.get_node("Agac").select("SKL_001")
+			elif what == "yetenek3":
+				ui.get_node("Agac").select("SKL_036")
+		"gorev": main.town.journal.open("")
+		"gorev2": main.town.journal.open("QST_004")
+		"satici", "sandik": main.town.screen.open(what)
+		"gecit": main.town.travel_screen.open()
+		"tezgah", "kumar":
+			for row: Array in [["TAS", "tas"], ["RUN", "run"]]:
+				var found := 0
+				for id: String in main.inventory.items:
+					if main.inventory.items[id]["yuva"] == row[1] and found < 3:
+						found += 1
+						for k in 3 if found == 1 else 1:
+							main.inventory.add({"item": id, "nadirlik": row[1], "ekler": [], "tanimli": true})
+			var bench: Node = main.town.screen.bench
+			bench._page = "yuva" if what == "tezgah" else "kumar"
+			bench.open()
+			if what == "tezgah" and not bench._workable().is_empty():
+				bench._pick(bench._workable()[0])
+				bench._open_socket()
+		"kahraman", "yeni":
+			main.menu._heroes.open()
+			if what == "yeni":
+				main.menu._heroes._start_making()
+		"tus": main.menu._keys.open()
+		"ayar":
+			main.menu.open(false)
+			main.menu._toggle_letter()
+		"baslik": pass
+		"yok": ui.visible = false
+		"ipucu":
+			ui.get_node("Envanter").toggle()
+			ui.get_node("Envanter")._tip.point = Vector2(560, 180)
+			ui.get_node("Envanter")._tip.open(main.inventory.bag[0]["esya"], main.inventory)
+		"kol":
+			main.town.screen.open("satici")
+			(load("res://game/scripts/ui/pad.gd") as GDScript).active = true
+		"harita", "harita2":
+			for map in ui.get_children():
+				if map.get("seen") != null:
+					map.visible = true
+					map.big = what == "harita2"
+		"olum": ui.get_node("Son").open()
+		"seviye": main.hero.leveled.emit()
+		"boss":
+			main.load_map("MAP_008")
+			main.town.return_at = Vector3.INF
+			main.town._set_zone(false)
+			main.town._place(Vector3(0, 0, 4))
+			main.swarm_view.swarm.awake[0] = 1
+			main.player.health.hp *= 0.2
+
+func _close(what: String) -> void:
+	main.get_node("Ui").visible = true
+	(load("res://game/scripts/ui/pad.gd") as GDScript).active = false
+	for map in main.get_node("Ui").get_children():
+		if map.get("seen") != null:
+			map.visible = false
+	if paused and what != "olum":
+		main.menu._letter = false
+		main.menu.back()
+
+func _process(_delta: float) -> bool:
+	if main == null:
+		args = OS.get_cmdline_user_args()
+		seed(5)
+		var settings: GDScript = load("res://game/scripts/core/settings.gd")
+		settings.values["kalite"] = 0.0
+		settings.values["language"] = "tr" if args.has("tr") else "en"
+		TranslationServer.set_locale(settings.values["language"])
+		list = ALL if args[0] == "hepsi" else Array(args[0].split(","))
+		(load("res://game/scripts/ui/menu.gd") as GDScript).skip = args[0] != "baslik"
+		main = (load("res://game/scenes/main.tscn") as PackedScene).instantiate()
+		root.add_child(main)
+		return false
+	n += 1
+	main.touch.visible = args.has("dokun")
+	(load("res://game/scripts/ui/item_tip.gd") as GDScript).enabled = not args.has("dokun")
+	if n == 3:
+		_fill()
+		for a in args:
+			if a.begins_with("MAP_"):
+				main.load_map(a)
+				main.town.return_at = Vector3.INF
+				main.town._set_zone(false)
+				main.town._place(main.start_at)
+	RenderingServer.render_loop_enabled = n - wait > 40
+	if n < 12:
+		return false
+	if at < 0 or n - wait >= 46:
+		if at >= 0:
+			var path := "%s/%s.png" % [args[1], list[at]]
+			root.get_texture().get_image().save_png(path)
+			print("VITRIN %s çizim %d" % [path, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)])
+			_close(list[at])
+		at += 1
+		wait = n
+		if at >= list.size():
+			quit()
+			return true
+		_open(list[at])
+	return false

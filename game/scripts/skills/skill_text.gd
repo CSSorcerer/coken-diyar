@@ -75,6 +75,20 @@ static func next_lines(book: RefCounted, id: String) -> PackedStringArray:
 			out.append(line)
 	return out
 
+## Şimdiki ve sonraki seviye tek listede: değişen satır "eski → yeni" olur.
+static func steps(book: RefCounted, id: String) -> PackedStringArray:
+	var rank: int = book.rank(id)
+	var now := lines(book, id, maxi(rank, 1))
+	var next := lines(book, id, rank + 1) if rank > 0 and rank < int(book.skills[id]["en_cok"]) else now
+	var out := PackedStringArray()
+	for n in next.size():
+		var cut := next[n].find(": ") + 2
+		if n < now.size() and now[n] != next[n] and now[n].left(cut) == next[n].left(cut):
+			out.append("%s → %s" % [now[n], next[n].substr(cut)])
+		else:
+			out.append(next[n])
+	return out
+
 static func synergies(book: RefCounted, id: String) -> PackedStringArray:
 	var out := PackedStringArray()
 	for other: String in book.skills[id].get("sinerji", {}):

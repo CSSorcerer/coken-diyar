@@ -1,6 +1,6 @@
 extends RefCounted
 ## Canavar davranışının, durum etkilerinin ve yeni tuzakların görüntüsü ve sesi. Kuralları swarm.did, traps.stirred ve
-## player.afflicted bildirir. Ses adları veridedir (`ses`): gerçek ses gelene kadar eldekiler perdesi değişik çalınır.
+## player.afflicted bildirir. Sesi creature_sounds.gd çalar.
 
 const Fx := preload("res://game/scripts/skills/view_fx.gd")
 const Status := preload("res://game/scripts/skills/status.gd")
@@ -29,16 +29,13 @@ func setup(main_node: Node, effects: Node3D, wreck: Node3D) -> void:
 	main.traps.fired.connect(func(at: Vector3, _id: String, tile: int) -> void: swarm.Mind.learn_trap(swarm, tile, at))
 	main.player.afflicted.connect(_caught)
 
-func say(id: String, pitch: float) -> void:
-	main.get_node("/root/Audio").play(id, pitch * randf_range(0.94, 1.06))
+func say(event: String, at := Vector3.INF) -> void:
+	main.get_node("/root/Audio").event(event, at)
 
 func _alive() -> bool:
 	return ruin != null and ruin.alive
 
 func _did(what: String, at: Vector3, data: Dictionary) -> void:
-	var sounds: Dictionary = swarm.defs.get(data.get("id", ""), {}).get("ses", {})
-	if sounds.has(what) and at.distance_to(main.player.position) < 18.0:
-		say(sounds[what][0], sounds[what][1])
 	match what:
 		"uyari":
 			if _alive():
@@ -87,7 +84,6 @@ func _did(what: String, at: Vector3, data: Dictionary) -> void:
 				scraps.append({"at": at, "vel": Vector3(randf_range(-1.5, 1.5), randf_range(0.5, 2.0), randf_range(-1.5, 1.5)), "left": 1.6, "seed": randf()})
 		"etki_donma":
 			fx.ground(Fx.ICE, at, 2.4, 1.8, COLD)
-			say("SFX_009", 1.7)
 		"etki_isaret":
 			fx.ground(Fx.STAMP, at, 1.5, 0.4, Color(0.86, 0.2, 0.13))
 
@@ -111,7 +107,7 @@ func _died(at: Vector3, data: Dictionary, fell: bool) -> void:
 	if "donma" in data.get("etkiler", []): # Donmuşken ölen buz gibi kırılır.
 		fx.ground(Fx.ICE, at, 3.0, 2.6, COLD)
 		fx.sprite(Fx.FLASH, at + Vector3(0, 0.7, 0), 2.2, 0.25, COLD)
-		say("SFX_009", 1.4)
+		say("donuk_kirilir", at)
 		if _alive():
 			ruin.debris.scatter(at + Vector3(0, 0.6, 0), 7, 4.4, Vector3.ZERO, 0.7)
 
@@ -119,9 +115,9 @@ func _stirred(at: Vector3, id: String, data: Dictionary) -> void:
 	match id:
 		"TRP_004":
 			_soil(at, 4, 1.6)
-			say("SFX_009", 0.45)
+			say("mezar_kapar", at)
 		"TRP_005":
-			say("SFX_009", 1.5)
+			say("mektup_tukurur", at)
 			if _alive():
 				var way: Vector3 = data["yon"]
 				ruin.marks.add(ruin.marks.STRIP, at + way * (float(data["uzun"]) * 0.5 + 0.6), Vector2(1.1, data["uzun"]), float(data["sure"]) + 0.6, atan2(way.x, way.z) + PI)
@@ -135,7 +131,7 @@ func _stirred(at: Vector3, id: String, data: Dictionary) -> void:
 
 ## Kahramana bir etki bulaşınca: ses, kısa işaret; tutulduysa ne yapacağı yazılır.
 func _caught(kind: String) -> void:
-	say("SFX_002", {"zehir": 1.5, "yanik": 1.3, "kanama": 0.9, "bagli": 0.6}.get(kind, 1.1))
+	say("bulasir_" + kind)
 	if kind == "bagli":
 		main.town.say(main.tr("UI_FX_BAGLI"), 1.6)
 

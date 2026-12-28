@@ -12,6 +12,12 @@ var _lit: Array = [] ## Işık verilen fenerler; yıkımda titrer, devrilir, sö
 var _wait := 0.0
 var _painted: Node3D ## Şu an görünen bölge.
 var _theme: Dictionary
+var _stage: Node3D ## Olaylar (stage.gd): fenerin parlaması ve kısılması.
+
+## Fener ışığı asadaki fenerin kemiğini izler.
+func follow_lantern(stage: Node3D) -> void:
+	_stage = stage
+	stage.lamp = _hero_lamp
 
 func setup(main_node: Node3D) -> void:
 	main = main_node
@@ -79,9 +85,7 @@ func apply_quality() -> void:
 func _process(delta: float) -> void:
 	if main == null:
 		return
-	_hero_lamp.position = main.player.position + Vector3(0, 2.6, 0.6)
-	# Alev titremesi.
-	_hero_lamp.light_energy = float(_theme["fener"]["elde"]) + sin(Time.get_ticks_msec() * 0.011) * 0.06
+	_light_hero()
 	if main.town.current_floor().painted != _painted:
 		_look(main.town.current_floor().painted)
 		_wait = 0.0
@@ -94,6 +98,18 @@ func _process(delta: float) -> void:
 	_wait = 0.25
 	_place_lamps()
 	Audio.music(_mood())
+
+## Işık fenerin camından gelir; biraz yukarıda durur ki kahramanın kendisi de aydınlansın. Salınınca gölge de salınır.
+func _light_hero() -> void:
+	var rig: Node3D = main.player.get_node("Model")
+	_hero_lamp.position = (main.player.position + Vector3(0, 2.7, 0.7)).lerp(rig.lantern_at() + Vector3(0, 0.8, 0.35), 0.6)
+	var clock := Time.get_ticks_msec() * 0.001
+	var flicker := sin(clock * 11.0) * 0.06 + sin(clock * 27.0 + sin(clock * 5.0)) * 0.035
+	var boost := 0.0
+	if _stage:
+		boost = _stage.lamp_boost
+		flicker -= _stage.parts["moments"].pulse * 0.55
+	_hero_lamp.light_energy = maxf(float(_theme["fener"]["elde"]) + flicker + boost, 0.35)
 
 ## Işık en yakın yanan fenerlere taşınır.
 func _place_lamps() -> void:

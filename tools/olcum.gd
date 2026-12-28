@@ -49,6 +49,23 @@ func _wreck(at: Vector3) -> void:
 	w.puffs.embers(at, 10, 3.0)
 	w.debris.scatter(at + Vector3(0, 1, 0), 150, 7.0)
 
+## Olayların en kalabalık anı (T-F06): her türden ölüm, üç yetenek, seviye, atılma ve yerde ganimet.
+func _events(at: Vector3) -> void:
+	var swarm: RefCounted = main.swarm_view.swarm
+	for k in 12:
+		swarm.hit(swarm.count() - 1, 1e9)
+	main.numbers.numbers.clear() # Hasar yazısı sayı başına iki çizimdir; arayüzün işi, burada sayılmaz.
+	var stage: Node3D = main.get_node("Olaylar")
+	stage.parts["skill_fx"]._landed(at, 4.0, "patlama")
+	stage.parts["skill_fx"]._landed(at + Vector3(2, 0, -2), 2.5, "koli")
+	main.hero.leveled.emit()
+	main.player.dashed.emit()
+	main.ground_loot.clear()
+	for entry: Dictionary in [{"tur": "altin", "miktar": 20}, {"tur": "iksir", "cins": "can"}, {"tur": "tomar"}, {"tur": "esya", "esya": main.loot.make_item("benzersiz")}]:
+		main.ground_loot.drop(entry, at + Vector3(3, 0, -3))
+	for k in 5: # Atılma hayali.
+		stage.parts["dash_fx"]._stamp()
+
 func _process(_delta: float) -> bool:
 	var args := OS.get_cmdline_user_args()
 	if main == null:
@@ -73,6 +90,7 @@ func _process(_delta: float) -> bool:
 	if args[0] != "kasaba" and n > 5:
 		if n % 30 == 10:
 			_wreck(main.player.position)
+			_events(main.player.position)
 		if n % 30 > 10:
 			var from := Time.get_ticks_usec()
 			Wreck.ruin(main).tick(1.0 / 60.0)

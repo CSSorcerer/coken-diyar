@@ -41,31 +41,5 @@
   "tur": "cok",
   "parca": 4,
   "iz": "kunye"
- },
- "ses": {
-  "uyan": [
-   "SFX_004",
-   0.6
-  ],
-  "can_basla": [
-   "SFX_008",
-   0.45
-  ],
-  "can": [
-   "SFX_008",
-   0.35
-  ],
-  "can_ses": [
-   "SFX_008",
-   0.7
-  ],
-  "sustu": [
-   "SFX_010",
-   1.3
-  ],
-  "adini_okudu": [
-   "SFX_004",
-   0.5
-  ]
  }
 }

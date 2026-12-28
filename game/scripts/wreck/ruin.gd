@@ -3,7 +3,8 @@ extends Node3D
 ## Tuzakların çocuğudur: kasabaya girilince onlarla birlikte durur ve gizlenir. Kasabada yıkım yoktur.
 
 signal shake(strength: float)
-signal sound(id: String, pitch: float)
+signal sound(id: String, pitch: float) ## Eski yol; yeni sesler `heard` ile gider.
+signal heard(what: String, at: Vector3) ## Ses olayı (data/ses_olaylari.json) ve yeri.
 
 const Kit := preload("res://game/scripts/wreck/wreck_kit.gd")
 const Debris := preload("res://game/scripts/wreck/debris.gd")
@@ -182,7 +183,7 @@ func _warn(piece: Dictionary) -> void:
 	leak(piece["at"] + Vector3(0, 8.0, 0), 0.75)
 	piece["tur"] = "iri_%d" % rng.randi_range(0, Kit.variety("iri") - 1)
 	piece["eksen"] = Vector3(rng.randf_range(-1, 1), 0.2, rng.randf_range(-1, 1)).normalized()
-	sound.emit("SFX_004", rng.randf_range(1.1, 1.4))
+	heard.emit("tas_gevser", piece["at"])
 
 func _release(piece: Dictionary) -> void:
 	piece["parca"] = room.painted.layers.add(kit.name_of(piece["tur"]), piece["at"] + Vector3(0, Fallers.HEIGHT, 0), Basis.IDENTITY)
@@ -198,4 +199,4 @@ func _land(piece: Dictionary) -> void:
 	breakables.strike(at, float(cfg["iri"]["yaricap"]), cfg["guc"]["iri"])
 	tile_crack(at)
 	shake.emit(0.34)
-	sound.emit("SFX_005", rng.randf_range(0.85, 1.15))
+	heard.emit("iri_tas", at)

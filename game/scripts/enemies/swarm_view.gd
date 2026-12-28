@@ -7,8 +7,7 @@ const PoseBank := preload("res://game/scripts/enemies/pose_bank.gd")
 const Anim := preload("res://game/scripts/enemies/swarm_anim.gd")
 const Harm := preload("res://game/scripts/enemies/harm.gd")
 const Settings := preload("res://game/scripts/core/settings.gd")
-const CORPSES := 24 ## Yerde en çok bu kadar ölü durur; en eskisi gider.
-const LIE := 1.6 ## Yıkıldıktan sonra yerde kalma (sn).
+const CORPSES := 40 ## Yerde en çok bu kadar ölü durur; en eskisi batar. Düşük kalitede azı (data/olay.json).
 const SINK := 0.8
 ## Köşe rengiyle çarpılır: 1'den büyük değer parlatır.
 const CHAMPION_TINT := Color(7.0, 4.5, 1.0)
@@ -20,6 +19,8 @@ const FLASH_TINT := Color(14.0, 14.0, 14.0)
 
 var swarm := Swarm.new()
 var room: Node
+var corpse_cap := 24
+var lie := 1.6 ## Yıkıldıktan sonra yerde kalma (sn).
 var player: Node3D
 var hurt_invuln := 0.0
 var _shade: MultiMesh ## Ayak altı koyuluğu.
@@ -47,6 +48,9 @@ func setup(defs: Dictionary, denge: Dictionary, tiles: Node, target: Node3D) -> 
 
 ## Düşük ve orta kalitede sade model; boss tek olduğu için hep tam.
 func apply_quality() -> void:
+	var rules: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/olay.json"))
+	corpse_cap = int(rules["sinir"]["olu"][Settings.quality()])
+	lie = rules["olu_kalma_sn"]
 	for id: String in _layers:
 		var full: bool = Settings.quality() >= 2 or swarm.defs[id].has("evre_esikleri")
 		(_layers[id] as MultiMesh).mesh = PoseBank.of(swarm.defs[id]["model"])["mesh" if full else "lean"]
@@ -63,12 +67,17 @@ func _seen(at: Vector3) -> bool:
 ## Ölen canavar yerinde yıkılır (boşluğa düşen hariç).
 func _fall_down(at: Vector3, data: Dictionary, fell: bool) -> void:
 	var d: Dictionary = data["look"]
-	if fell or d.is_empty():
+	if fell or not d.has("size"):
 		return
 	d["from"] = Anim.row(d, PoseBank.of(data["model"])["clips"])
 	d.merge({"id": data["id"], "at": at, "clip": "die", "t": 0.0, "mix": 0.0}, true)
 	_corpses.append(d)
-	if _corpses.size() > CORPSES:
+	if _corpses.size() > corpse_cap:
+		for old in _corpses: # En eskisi yerine batar, birden silinmez.
+			if not old.has("batsin"):
+				old["batsin"] = old["t"]
+				break
+	if _corpses.size() >= CORPSES:
 		_corpses.pop_front()
 
 ## Bölge değişince canlısı ölüsü gider.
@@ -122,7 +131,7 @@ func _draw_swarm(delta: float) -> void:
 		used[id] = n + 1
 		mm.set_instance_transform(n, _stand(d, p))
 		mm.set_instance_custom_data(n, Anim.custom(d, PoseBank.of(def["model"])["clips"]))
-		mm.set_instance_color(n, FLASH_TINT if swarm.flash[i] > 0.0 else d["tint"])
+		mm.set_instance_color(n, Color(FLASH_TINT if swarm.flash[i] > 0.06 else d["tint"], Anim.wound(d)))
 	_draw_corpses(delta, used)
 	for id: String in _layers:
 		(_layers[id] as MultiMesh).visible_instance_count = used[id]
@@ -136,25 +145,39 @@ func _tint(i: int) -> Color:
 	return CHAMPION_TINT if swarm.champion[i] == 1 else Color.WHITE
 
 func _stand(d: Dictionary, at: Vector3) -> Transform3D:
-	return Transform3D(Basis(Vector3.UP, d["face"]).scaled(Vector3.ONE * d["size"]), at)
+	var turn := Basis(Vector3.UP, d["face"]).scaled(Vector3(1, d.get("basik", 1.0), 1) * d["size"])
+	var push: Vector3 = d.get("itme", Vector3.ZERO) # Darbe: gövde savrulur ve geriye yatar; yeri değişmez (fx/hits.gd).
+	if push != Vector3.ZERO:
+		turn = Basis(Vector3(push.z, 0, -push.x).normalized(), minf(push.length() * 0.9, 0.5)) * turn
+	return Transform3D(turn, at + push)
 
+## Ölünün nasıl dağıldığını fx/deaths.gd yazar: "yavas" (klip hızı), "sakla" (gövde parçalanınca görünmez), "basik" (boşalan kefen), "kor" (gözün sönme süresi).
 func _draw_corpses(delta: float, used: Dictionary) -> void:
 	for n in range(_corpses.size() - 1, -1, -1):
 		var d := _corpses[n]
 		var clips: Dictionary = PoseBank.of(swarm.defs[d["id"]]["model"])["clips"]
-		var length: float = clips["die"]["length"]
-		d["t"] += delta
+		var length: float = clips["die"]["length"] / d.get("yavas", 1.0)
+		d["yas"] = d.get("yas", 0.0) + delta
+		d["t"] += delta * d.get("yavas", 1.0)
 		d["mix"] = minf(d["mix"] + delta / Anim.BLEND, 1.0)
-		var sink := clampf((d["t"] - length - LIE) / SINK, 0.0, 1.0)
-		if sink >= 1.0 or not room.is_walkable(d["at"]):
+		var sink := clampf((d["yas"] - length - lie) / SINK, 0.0, 1.0)
+		if d.has("batsin"):
+			sink = clampf((d["t"] - d["batsin"]) / SINK, sink, 1.0)
+		if not room.is_walkable(d["at"]): # Karosu düştü: ölü de devrilerek iner.
+			d["dusus"] = d.get("dusus", 0.0) + delta
+		var fall: float = d.get("dusus", 0.0)
+		if sink >= 1.0 or fall > 0.9 or d["yas"] >= d.get("sakla", INF):
 			_corpses.remove_at(n)
 			continue
 		var mm: MultiMesh = _layers[d["id"]]
 		var k: int = used[d["id"]]
 		used[d["id"]] = k + 1
-		mm.set_instance_transform(k, _stand(d, d["at"] - Vector3(0, sink * 0.9 * d["size"], 0)))
-		mm.set_instance_color(k, d["tint"])
-		mm.set_instance_custom_data(k, Anim.custom(d, clips, 1.0 - clampf(d["t"] / length, 0.0, 1.0)))
+		var pose := _stand(d, d["at"] - Vector3(0, sink * 0.9 * d["size"] + fall * fall * 11.0, 0))
+		if fall > 0.0:
+			pose.basis = Basis(Vector3(cos(d["face"]), 0, sin(d["face"])), fall * 1.6) * pose.basis
+		mm.set_instance_transform(k, pose)
+		mm.set_instance_color(k, Color(d["tint"], Anim.wound(d)))
+		mm.set_instance_custom_data(k, Anim.custom(d, clips, 1.0 - clampf(d["yas"] / d.get("kor", length), 0.0, 1.0)))
 
 func _layer(mesh: Mesh) -> MultiMesh:
 	var mm := MultiMesh.new()

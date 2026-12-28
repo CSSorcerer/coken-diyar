@@ -1,5 +1,7 @@
 {
  "id": "SFX_003",
  "ad": "atılma",
- "dosya": "assets/audio/SFX_003.ogg"
+ "dosya": "assets/audio/SFX_003.ogg",
+ "cesit": 3,
+ "db": -2.0
 }

@@ -1298,3 +1298,4 @@ func test_acilis_sahnesi() -> void:
 	var view: Node = load("res://game/scripts/enemies/swarm_view.gd").new()
 	check(view.has_method("warm_layers"), "sürü ısıtma katmanı vermiyor")
 	view.free()
+

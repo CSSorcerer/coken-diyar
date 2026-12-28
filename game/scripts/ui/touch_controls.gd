@@ -1,12 +1,13 @@
 extends Control
 ## Sol yarıda yüzen çubuk, sağ altta saldırı ve atılma düğmeleri. Yalnız dokunmatik ekranda görünür.
 
+const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const STICK_RADIUS := 110.0
 const BUTTON_RADIUS := 84.0
 const DASH_RADIUS := 56.0
 const DASH_OFFSET := Vector2(-190.0, 40.0)
 const SKILL_RADIUS := 52.0
-const SKILL_OFFSETS := [Vector2(-150.0, -96.0), Vector2(-4.0, -166.0), Vector2(-122.0, -222.0), Vector2(-268.0, -64.0)]
+const SKILL_OFFSETS := [Vector2(-150.0, -96.0), Vector2(-4.0, -166.0), Vector2(-122.0, -222.0), Vector2(-268.0, -64.0)] ## Dört yetenek, saldırının çevresinde yay çizer.
 const BUTTON_MARGIN := Vector2(150.0, 140.0)
 const MOVES := ["move_left", "move_right", "move_up", "move_down"]
 
@@ -121,40 +122,43 @@ func _process(_delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	if _stick_finger != -1:
-		draw_circle(_origin, STICK_RADIUS, Color(1, 1, 1, 0.12))
-		draw_circle(_knob, STICK_RADIUS * 0.4, Color(1, 1, 1, 0.45))
+	if modulate.a <= 0.0:
+		return
 	var a := button_center()
-	draw_circle(a, BUTTON_RADIUS, Color(1.0, 0.75, 0.4, 0.75 if _attack_finger != -1 else 0.45))
-	# Kılıç simgesi.
-	draw_line(a + Vector2(-30, 30), a + Vector2(32, -32), Color(1, 1, 1, 0.9), 10.0)
-	draw_line(a + Vector2(-30, 2), a + Vector2(-2, 30), Color(1, 1, 1, 0.9), 9.0)
 	var c := a + DASH_OFFSET
+	var arcs := []
+	if _stick_finger != -1:
+		_disc("halka", _origin, STICK_RADIUS, Color(1, 1, 1, 0.4))
+		_disc("kose_normal", _knob, STICK_RADIUS * 0.42, Color(1, 1, 1, 0.9))
+	_disc("halka_bas" if _attack_finger != -1 else "halka", a, BUTTON_RADIUS)
 	var ready: bool = player == null or player.cooldown_left <= 0.0
-	draw_circle(c, DASH_RADIUS, Color(0.6, 0.7, 1.0, 0.55 if ready else 0.2))
+	_disc("halka_bas" if _dash_finger != -1 else "halka", c, DASH_RADIUS)
+	for slot: int in SKILL_OFFSETS.size():
+		if book:
+			_disc("halka_bas" if _skill_fingers[slot] != -1 else "halka", a + SKILL_OFFSETS[slot], SKILL_RADIUS, Color.WHITE if book.slots[slot] != "" else Color(1, 1, 1, 0.45))
+	_disc("saldiri", a, BUTTON_RADIUS * 0.66)
+	_disc("atilma", c, DASH_RADIUS * 0.66, Color.WHITE if ready else Color(0.45, 0.45, 0.55))
 	if not ready:
-		var done: float = 1.0 - player.cooldown_left / player.dash_cooldown
-		draw_arc(c, DASH_RADIUS, -PI / 2, -PI / 2 + TAU * done, 48, Color(0.8, 0.85, 1, 0.9), 7.0)
-	for x: float in [-14.0, 10.0]:
-		var tip := c + Vector2(x + 14.0, 0)
-		draw_polyline([tip + Vector2(-17, -19), tip, tip + Vector2(-17, 19)], Color(1, 1, 1, 0.9), 7.0)
+		arcs.append([c, DASH_RADIUS, 1.0 - player.cooldown_left / player.dash_cooldown])
 	for slot: int in SKILL_OFFSETS.size():
 		if book == null or book.slots[slot] == "":
 			continue
 		var id: String = book.slots[slot]
-		var at: Vector2 = a + SKILL_OFFSETS[slot]
 		var left: float = book.cooldowns.get(id, 0.0)
 		var usable: bool = left <= 0.0 and book.vitals.mana >= book.mana_of(id)
-		draw_circle(at, SKILL_RADIUS, Color(0.95, 0.5, 0.25, 0.65 if usable else 0.2))
+		_disc(Kit.skill_icon(id), a + SKILL_OFFSETS[slot], SKILL_RADIUS * 0.76, Color.WHITE if usable else Color(0.4, 0.42, 0.6))
 		if left > 0.0:
-			draw_arc(at, SKILL_RADIUS, -PI / 2, -PI / 2 + TAU * (1.0 - left / book.wait_of(id)), 40, Color(1, 0.8, 0.5, 0.9), 6.0)
-		var label := tr(id + "_NAME").get_slice(" ", 0)
-		draw_string(ThemeDB.fallback_font, at + Vector2(-SKILL_RADIUS, 7), label, HORIZONTAL_ALIGNMENT_CENTER, SKILL_RADIUS * 2, 20)
-	for k in 2:
-		if inventory == null:
-			break
-		var kind := "can" if k == 0 else "mana"
-		var held: int = inventory.potions(kind)
-		var tint := Color(0.8, 0.2, 0.25) if k == 0 else Color(0.25, 0.4, 0.9)
-		draw_circle(potion_center(k), POTION_RADIUS, Color(tint, 0.75 if held > 0 else 0.2))
-		draw_string(ThemeDB.fallback_font, potion_center(k) + Vector2(-POTION_RADIUS, 9), "x%d" % held, HORIZONTAL_ALIGNMENT_CENTER, POTION_RADIUS * 2, 24)
+			arcs.append([a + SKILL_OFFSETS[slot], SKILL_RADIUS, 1.0 - left / book.wait_of(id)])
+	if inventory:
+		for k in 2:
+			var held: int = inventory.potions("can" if k == 0 else "mana")
+			_disc("halka_bas" if _potion_fingers[k] != -1 else "halka", potion_center(k), POTION_RADIUS)
+			Kit.draw_fit(self, ("iksir_can" if k == 0 else "iksir_mana") if held > 0 else "iksir_bos", Rect2(potion_center(k) - Vector2(24, 30), Vector2(48, 60)))
+		for k in 2:
+			Kit.write(self, potion_center(k) + Vector2(4, 32), str(inventory.potions("can" if k == 0 else "mana")), 40, 20)
+	# Dolan ışık halkası: bekleme bitince kapanır.
+	for row: Array in arcs:
+		draw_arc(row[0], row[1] * 0.92, -PI / 2, -PI / 2 + TAU * clampf(row[2], 0.0, 1.0), 40, Color(1, 0.78, 0.36, 0.95), 6.0)
+
+func _disc(name: String, at: Vector2, radius: float, tint := Color.WHITE) -> void:
+	Kit.draw(self, name, Rect2(at - Vector2(radius, radius), Vector2(radius, radius) * 2.0), tint)

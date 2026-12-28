@@ -1,5 +1,7 @@
 {
  "id": "SFX_001",
  "ad": "vuruş",
- "dosya": "assets/audio/SFX_001.ogg"
+ "dosya": "assets/audio/SFX_001.ogg",
+ "cesit": 4,
+ "db": -0.9
 }

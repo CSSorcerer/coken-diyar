@@ -4,10 +4,13 @@ extends RefCounted
 const Sockets := preload("res://game/scripts/items/sockets.gd")
 const COLORS := {"siradan": Color(0.92, 0.92, 0.92), "buyulu": Color(0.45, 0.62, 1.0), "nadir": Color(1.0, 0.88, 0.3), "set": Color(0.35, 0.9, 0.45), "benzersiz": Color(0.9, 0.62, 0.2),
 	"tas": Color(0.78, 0.55, 0.95), "run": Color(0.95, 0.72, 0.5)}
+const INKS := {"siradan": Color("3a2a1c"), "buyulu": Color("1f3f96"), "nadir": Color("7a5200"), "set": Color("1c6130"), "benzersiz": Color("8a3a08"), "tas": Color("5a2a86"), "run": Color("8a4a1c")} ## Kâğıt üstünde.
 const GOOD := Color(0.5, 0.95, 0.5)
 const BAD := Color(1.0, 0.42, 0.36)
+const GOOD_INK := Color("1c6130")
+const BAD_INK := Color("8e1f1c")
 const LORE := Color(0.72, 0.62, 0.46)
-const FLAT := ["savunma", "silah_hasari", "ates_hasar", "buz_hasar", "isik_hasar", "zehir_hasar", "oldurme_can", "can_dolum", "koli_adet", "mermi_adet", "delme"] ## Yüzde değil, düz sayı.
+const FLAT := ["savunma", "silah_hasari", "ates_hasar", "buz_hasar", "isik_hasar", "zehir_hasar", "oldurme_can", "can_dolum", "koli_adet", "mermi_adet", "delme", "alindi"] ## Yüzde değil, düz sayı.
 const LOWER_IS_BETTER := ["bekleme", "yetenek_bekleme"]
 
 static func _t(key: String) -> String:
@@ -57,6 +60,10 @@ static func kind_line(item: Dictionary, inventory: RefCounted) -> String:
 static func lore(item: Dictionary) -> String:
 	var key := String(item["item"]) + "_LORE"
 	return _t(key) if item["tanimli"] and _t(key) != key else ""
+
+## Kâğıt üstünde okunan koyu hâli.
+static func ink(item: Dictionary) -> Color:
+	return INKS["benzersiz" if item.get("soz", "") != "" else item["nadirlik"]]
 
 static func lines(item: Dictionary, inventory: RefCounted) -> String:
 	if not item["tanimli"]:

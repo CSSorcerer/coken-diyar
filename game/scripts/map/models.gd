@@ -11,6 +11,7 @@ const SETS := {"MDL_024": "mezarlik", "MDL_025": "kurye", "MDL_026": "tumsek", "
 static var _kits := {} ## Takım -> {parça: ağ}.
 static var _spots := {} ## `takım:parça` -> takımdaki duruşu.
 static var _paints := {}
+static var _lit := {}
 
 ## `MDL_024:kemer` takımın tek parçasıdır.
 static func mesh(id: String) -> Mesh:
@@ -40,10 +41,76 @@ static func build(id: String, parts: Array) -> Node3D:
 	for part: String in parts:
 		var piece := MeshInstance3D.new()
 		piece.name = part
-		piece.mesh = mesh("%s:%s" % [id, part])
+		piece.mesh = lit("%s:%s" % [id, part])
 		piece.transform = _spots.get("%s:%s" % [id, part], Transform3D.IDENTITY)
 		node.add_child(piece)
 	return node
+
+## Parlayan yüzeyi olan parçanın tek çizimlik hâli; ışıksız parça olduğu gibi döner.
+static func lit(id: String) -> Mesh:
+	if not _lit.has(id):
+		var source := mesh(id)
+		_lit[id] = source
+		if source.get_surface_count() > 1 and range(source.get_surface_count()).any(func(s: int) -> bool: return source.surface_get_material(s) is ShaderMaterial):
+			var whole := merged(source)
+			var mat := whole.surface_get_material(0).duplicate() as ShaderMaterial
+			mat.shader = load("res://game/shaders/boya_isik.gdshader")
+			whole.surface_set_material(0, mat)
+			_lit[id] = whole
+	return _lit[id]
+
+## Boyalı ve parlayan yüzeyleri tek yüzeye toplar: her model tek çizim çağrısı olur. Parlayan köşenin rengi CUSTOM0'dadır (boya_isik.gdshader, boya_poz.gdshader).
+## `lists`: yüzey başına dizi grupları (surface_get_arrays gibi; UV2 taşınır).
+static func merged(source: Mesh, lists: Array = []) -> ArrayMesh:
+	var out: Array = []
+	out.resize(Mesh.ARRAY_MAX)
+	var spots := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var tangents := PackedFloat32Array()
+	var uvs := PackedVector2Array()
+	var extra := PackedVector2Array()
+	var shine := PackedFloat32Array()
+	var index := PackedInt32Array()
+	var mat: Material
+	for s in source.get_surface_count():
+		var arrays: Array = source.surface_get_arrays(s) if lists.is_empty() else lists[s]
+		var count := (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+		var own := source.surface_get_material(s)
+		var color := Color(0, 0, 0, 0)
+		if own is ShaderMaterial:
+			mat = own
+		elif lists.is_empty():
+			color = Color((own as StandardMaterial3D).albedo_color / 1.6, 1.0)
+		else:
+			color = Color(own.resource_name.trim_prefix("isik_").left(6))
+		for i: int in arrays[Mesh.ARRAY_INDEX]:
+			index.append(i + spots.size())
+		spots.append_array(arrays[Mesh.ARRAY_VERTEX])
+		normals.append_array(arrays[Mesh.ARRAY_NORMAL])
+		var own_tangents := PackedFloat32Array() if arrays[Mesh.ARRAY_TANGENT] == null else arrays[Mesh.ARRAY_TANGENT] as PackedFloat32Array
+		var own_uvs := PackedVector2Array() if arrays[Mesh.ARRAY_TEX_UV] == null else arrays[Mesh.ARRAY_TEX_UV] as PackedVector2Array
+		if own_tangents.is_empty():
+			for n in count:
+				own_tangents.append_array([1.0, 0.0, 0.0, 1.0])
+		own_uvs.resize(count)
+		tangents.append_array(own_tangents)
+		uvs.append_array(own_uvs)
+		if arrays[Mesh.ARRAY_TEX_UV2] != null:
+			extra.append_array(arrays[Mesh.ARRAY_TEX_UV2])
+		for n in count:
+			shine.append_array([color.r, color.g, color.b, color.a])
+	out[Mesh.ARRAY_VERTEX] = spots
+	out[Mesh.ARRAY_NORMAL] = normals
+	out[Mesh.ARRAY_TANGENT] = tangents
+	out[Mesh.ARRAY_TEX_UV] = uvs
+	if extra.size() == spots.size():
+		out[Mesh.ARRAY_TEX_UV2] = extra
+	out[Mesh.ARRAY_CUSTOM0] = shine
+	out[Mesh.ARRAY_INDEX] = index
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, out, [], {}, Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
+	mesh.surface_set_material(0, mat)
+	return mesh
 
 ## İskeletli ya da parçalı modelin kopyası.
 static func instance(id: String) -> Node3D:

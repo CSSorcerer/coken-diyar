@@ -86,7 +86,7 @@ func _landed(at: Vector3, _amount: float, crit: bool, element: String) -> void:
 	if crit:
 		main.numbers.next = {"renk": CRIT, "boy": 34}
 		main.camera.shake(0.09)
-		Audio.play("SFX_001", randf_range(0.62, 0.72))
+		Audio.event("kritik", at)
 		if ruin.alive:
 			ruin.debris.scatter(at + Vector3(0, 0.6, 0), 3, 3.2, Vector3.ZERO, 0.6)
 	elif element != "":
@@ -104,7 +104,7 @@ func _died(at: Vector3, data: Dictionary, fell: bool) -> void:
 		ruin.puffs.smoke(at + Vector3(0, 0.4, 0), 0.5)
 	elif "yavas" in marks:
 		_sparks(at + Vector3(0, 0.5, 0), 12, 3.4, TINTS["buz"])
-		Audio.play("SFX_009", 1.7)
+		Audio.event("donuk_kirilir", at, -5.0)
 	elif "zehir" in marks:
 		ruin.puffs._add(at + Vector3(0, 0.3, 0), Vector3(0, 0.25, 0), 2.2, 0.5, 1.6, 0.4, Color(0.35, 0.5, 0.2))
 
@@ -115,7 +115,7 @@ func _armed(at: Vector3, time: float) -> void:
 
 func _wave(at: Vector3, radius: float, look: String) -> void:
 	main.camera.shake(0.16)
-	Audio.play("SFX_005", {"ates": 1.25, "tas": 1.6, "koli": 0.95}.get(look, 1.2) * randf_range(0.93, 1.07))
+	Audio.event("dalga_" + look if look in ["ates", "tas", "koli"] else "dalga", at)
 	if not ruin.alive:
 		return
 	ruin.marks.add(ruin.marks.RING, at, Vector2.ONE * radius * 2.6, 0.45, 0.0, TINTS[look])
@@ -130,7 +130,7 @@ func _wave(at: Vector3, radius: float, look: String) -> void:
 
 ## Şimşek: iki canavar arasında dizilen kısa kıvılcımlar.
 func _arc(from: Vector3, to: Vector3) -> void:
-	Audio.play("SFX_009", randf_range(1.8, 2.2))
+	Audio.event("simsek", to)
 	if not ruin.alive:
 		return
 	var steps := maxi(int(from.distance_to(to) / 0.35), 2)
@@ -139,7 +139,6 @@ func _arc(from: Vector3, to: Vector3) -> void:
 		ruin.puffs._add(spot, Vector3.ZERO, 0.22, 0.24, 0.1, 1.0, TINTS["isik"], 1.0, 0.0)
 
 func _frozen(at: Vector3) -> void:
-	Audio.play("SFX_009", 1.5)
 	if ruin.alive:
 		_sparks(at + Vector3(0, 0.6, 0), 8, 1.6, TINTS["buz"])
 
@@ -149,14 +148,14 @@ func _blocked(_amount: float) -> void:
 	main.numbers.add(main.player.position, 0.0)
 	main.numbers.numbers[-1]["text"] = tr("UI_BLOCKED")
 	main.camera.shake(0.08)
-	Audio.play("SFX_001", randf_range(0.42, 0.5))
+	Audio.event("kalkan_tutar")
 	if ruin.alive:
 		_sparks(main.player.position + Vector3(main.player.facing.x, 1.2, main.player.facing.y) * 0.8, 6, 2.6, TINTS["isik"])
 
 func _saved() -> void:
 	main.player.health.invulnerable = 2.0
 	main.camera.shake(0.5)
-	Audio.play("SFX_006", 0.6)
+	Audio.event("son_nefes")
 	main.town.say(tr("UI_LAST_BREATH"), 3.0)
 	if ruin.alive:
 		ruin.marks.add(ruin.marks.RING, main.player.position, Vector2.ONE * 7.0, 0.7, 0.0, TINTS["isik"])

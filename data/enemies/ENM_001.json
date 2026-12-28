@@ -15,19 +15,5 @@
   "tur": "devril",
   "parca": 5,
   "iz": "diken"
- },
- "ses": {
-  "uyan": [
-   "SFX_010",
-   0.6
-  ],
-  "kac": [
-   "SFX_010",
-   1.7
-  ],
-  "cagir": [
-   "SFX_004",
-   1.8
-  ]
  }
 }

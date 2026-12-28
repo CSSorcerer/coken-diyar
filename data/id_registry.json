@@ -1103,15 +1103,51 @@
   "status": "active"
  },
  "MUS_001": {
-  "ad": "sakin",
+  "ad": "sakin: mezarlık ağıdı",
   "status": "active"
  },
  "MUS_002": {
-  "ad": "savaş",
+  "ad": "savaş katmanı",
   "status": "active"
  },
  "MUS_003": {
-  "ad": "boss",
+  "ad": "boss: ezgi hızlı ve koroda",
+  "status": "active"
+ },
+ "MUS_004": {
+  "ad": "köy: aynı ezgi, ocak başında majöre döner",
+  "status": "active"
+ },
+ "MUS_005": {
+  "ad": "zindan: ezgi kemik ve camda, yarım hızda",
+  "status": "active"
+ },
+ "MUS_006": {
+  "ad": "zafer: ezgi majör biter",
+  "status": "active"
+ },
+ "MUS_007": {
+  "ad": "yenilgi: ezginin ilk cümlesi söner",
+  "status": "active"
+ },
+ "MUS_008": {
+  "ad": "boss 2. evre katmanı: çelik ve bakır",
+  "status": "active"
+ },
+ "MUS_009": {
+  "ad": "boss 3. evre katmanı: çanlar ve tiz koro",
+  "status": "active"
+ },
+ "MUS_010": {
+  "ad": "çevre: gece rüzgârı ve kuru ot",
+  "status": "active"
+ },
+ "MUS_011": {
+  "ad": "çevre: zindanın taş boşluğu",
+  "status": "active"
+ },
+ "MUS_012": {
+  "ad": "çevre: köy gecesi, ocak ve uzak mırıltı",
   "status": "active"
  },
  "NPC_001": {
@@ -1239,7 +1275,7 @@
   "status": "active"
  },
  "SFX_002": {
-  "ad": "hasar",
+  "ad": "kahraman yaralanır",
   "status": "active"
  },
  "SFX_003": {
@@ -1255,7 +1291,7 @@
   "status": "active"
  },
  "SFX_006": {
-  "ad": "seviye",
+  "ad": "seviye atlama",
   "status": "active"
  },
  "SFX_007": {
@@ -1271,15 +1307,447 @@
   "status": "active"
  },
  "SFX_010": {
-  "ad": "düşman ölüm",
+  "ad": "düşman ölümü",
   "status": "active"
  },
  "SFX_011": {
-  "ad": "boss kükreme",
+  "ad": "Bekçi kükrer",
   "status": "active"
  },
  "SFX_012": {
   "ad": "menü tık",
+  "status": "active"
+ },
+ "SFX_013": {
+  "ad": "adım: taş",
+  "status": "active"
+ },
+ "SFX_014": {
+  "ad": "adım: toprak",
+  "status": "active"
+ },
+ "SFX_015": {
+  "ad": "adım: ot ve yaprak",
+  "status": "active"
+ },
+ "SFX_016": {
+  "ad": "adım: tahta",
+  "status": "active"
+ },
+ "SFX_017": {
+  "ad": "adım: moloz",
+  "status": "active"
+ },
+ "SFX_018": {
+  "ad": "ayak sürtmesi: duruş ve dönüş",
+  "status": "active"
+ },
+ "SFX_019": {
+  "ad": "pelerin hışırtısı",
+  "status": "active"
+ },
+ "SFX_020": {
+  "ad": "fener gıcırtısı",
+  "status": "active"
+ },
+ "SFX_021": {
+  "ad": "atılma sonu yere basış",
+  "status": "active"
+ },
+ "SFX_022": {
+  "ad": "Fener Asası atışı",
+  "status": "active"
+ },
+ "SFX_023": {
+  "ad": "ışık taşa çarpar",
+  "status": "active"
+ },
+ "SFX_024": {
+  "ad": "ışık tahtaya çarpar",
+  "status": "active"
+ },
+ "SFX_025": {
+  "ad": "Tümsek'e vuruş: ıslak toprak",
+  "status": "active"
+ },
+ "SFX_026": {
+  "ad": "Gözcü'ye vuruş: gergin zar",
+  "status": "active"
+ },
+ "SFX_027": {
+  "ad": "Toslayan'a vuruş: boynuz ve kemik",
+  "status": "active"
+ },
+ "SFX_028": {
+  "ad": "Bekçi'ye vuruş: paslı demir ve taş",
+  "status": "active"
+ },
+ "SFX_029": {
+  "ad": "Tümsek boşta",
+  "status": "active"
+ },
+ "SFX_030": {
+  "ad": "Tümsek fark eder",
+  "status": "active"
+ },
+ "SFX_031": {
+  "ad": "Tümsek saldırır",
+  "status": "active"
+ },
+ "SFX_032": {
+  "ad": "Tümsek yaralanır",
+  "status": "active"
+ },
+ "SFX_033": {
+  "ad": "Tümsek dağılır",
+  "status": "active"
+ },
+ "SFX_034": {
+  "ad": "Tümsek adımı",
+  "status": "active"
+ },
+ "SFX_035": {
+  "ad": "Gözcü boşta",
+  "status": "active"
+ },
+ "SFX_036": {
+  "ad": "Gözcü fark eder",
+  "status": "active"
+ },
+ "SFX_037": {
+  "ad": "Gözcü atışı: göz şişer ve tükürür",
+  "status": "active"
+ },
+ "SFX_038": {
+  "ad": "Gözcü mermisi çarpar",
+  "status": "active"
+ },
+ "SFX_039": {
+  "ad": "Gözcü yaralanır",
+  "status": "active"
+ },
+ "SFX_040": {
+  "ad": "Gözcü ölür: göz söner",
+  "status": "active"
+ },
+ "SFX_041": {
+  "ad": "Gözcü adımı",
+  "status": "active"
+ },
+ "SFX_042": {
+  "ad": "Toslayan boşta",
+  "status": "active"
+ },
+ "SFX_043": {
+  "ad": "Toslayan fark eder",
+  "status": "active"
+ },
+ "SFX_044": {
+  "ad": "Toslayan hücuma hazırlanır: eşinir, solur",
+  "status": "active"
+ },
+ "SFX_045": {
+  "ad": "Toslayan hücum eder",
+  "status": "active"
+ },
+ "SFX_046": {
+  "ad": "Toslayan duvara tosladı",
+  "status": "active"
+ },
+ "SFX_047": {
+  "ad": "Toslayan yaralanır",
+  "status": "active"
+ },
+ "SFX_048": {
+  "ad": "Toslayan devrilir",
+  "status": "active"
+ },
+ "SFX_049": {
+  "ad": "Toslayan adımı",
+  "status": "active"
+ },
+ "SFX_050": {
+  "ad": "Bekçi adımı",
+  "status": "active"
+ },
+ "SFX_051": {
+  "ad": "Bekçi küreği kaldırır",
+  "status": "active"
+ },
+ "SFX_052": {
+  "ad": "Bekçi küreği iner",
+  "status": "active"
+ },
+ "SFX_053": {
+  "ad": "Bekçi öfkelenir: yeni evre",
+  "status": "active"
+ },
+ "SFX_054": {
+  "ad": "Bekçi yaralanır",
+  "status": "active"
+ },
+ "SFX_055": {
+  "ad": "Bekçi yıkılır",
+  "status": "active"
+ },
+ "SFX_056": {
+  "ad": "Bekçi ölüleri çağırır",
+  "status": "active"
+ },
+ "SFX_057": {
+  "ad": "Bekçi solur",
+  "status": "active"
+ },
+ "SFX_058": {
+  "ad": "canavar boşluğa düşer",
+  "status": "active"
+ },
+ "SFX_059": {
+  "ad": "sütun çatlar",
+  "status": "active"
+ },
+ "SFX_060": {
+  "ad": "sütun devrilir: inilti ve rüzgâr",
+  "status": "active"
+ },
+ "SFX_061": {
+  "ad": "taş düşüş ıslığı",
+  "status": "active"
+ },
+ "SFX_062": {
+  "ad": "karo yerine oturur",
+  "status": "active"
+ },
+ "SFX_063": {
+  "ad": "küçük taş çarpar",
+  "status": "active"
+ },
+ "SFX_064": {
+  "ad": "iri taş çarpar",
+  "status": "active"
+ },
+ "SFX_065": {
+  "ad": "döküntü: moloz akar",
+  "status": "active"
+ },
+ "SFX_066": {
+  "ad": "üstten kum ve toz sızar",
+  "status": "active"
+ },
+ "SFX_067": {
+  "ad": "fener kırılır: cam, demir, yağ",
+  "status": "active"
+ },
+ "SFX_068": {
+  "ad": "vazo kırılır",
+  "status": "active"
+ },
+ "SFX_069": {
+  "ad": "mum söner",
+  "status": "active"
+ },
+ "SFX_070": {
+  "ad": "mezar taşı kırılır",
+  "status": "active"
+ },
+ "SFX_071": {
+  "ad": "ağaç kökünden sökülür",
+  "status": "active"
+ },
+ "SFX_072": {
+  "ad": "plaka çöker",
+  "status": "active"
+ },
+ "SFX_073": {
+  "ad": "dikenler fırlar",
+  "status": "active"
+ },
+ "SFX_074": {
+  "ad": "alev tutuşur",
+  "status": "active"
+ },
+ "SFX_075": {
+  "ad": "alev yanar",
+  "status": "active"
+ },
+ "SFX_076": {
+  "ad": "alev söner",
+  "status": "active"
+ },
+ "SFX_077": {
+  "ad": "sarkaç çan sallanır",
+  "status": "active"
+ },
+ "SFX_078": {
+  "ad": "sarkaç çan vurur",
+  "status": "active"
+ },
+ "SFX_079": {
+  "ad": "yetenek yüklenir",
+  "status": "active"
+ },
+ "SFX_080": {
+  "ad": "Işık Patlaması salınır",
+  "status": "active"
+ },
+ "SFX_081": {
+  "ad": "koli fırlatılır",
+  "status": "active"
+ },
+ "SFX_082": {
+  "ad": "koli patlar: tahta, çivi, mektup",
+  "status": "active"
+ },
+ "SFX_083": {
+  "ad": "Fren İzi başlar: taban taşa sürter, kıvılcım",
+  "status": "active"
+ },
+ "SFX_084": {
+  "ad": "altın düşer",
+  "status": "active"
+ },
+ "SFX_085": {
+  "ad": "iksir düşer",
+  "status": "active"
+ },
+ "SFX_086": {
+  "ad": "tomar düşer",
+  "status": "active"
+ },
+ "SFX_087": {
+  "ad": "çıkın düşer: bez içinde eşya",
+  "status": "active"
+ },
+ "SFX_088": {
+  "ad": "büyülü eşya parıltısı",
+  "status": "active"
+ },
+ "SFX_089": {
+  "ad": "nadir eşya parıltısı",
+  "status": "active"
+ },
+ "SFX_090": {
+  "ad": "altın keseye girer; alışveriş",
+  "status": "active"
+ },
+ "SFX_091": {
+  "ad": "tomar alınır",
+  "status": "active"
+ },
+ "SFX_092": {
+  "ad": "maden kuşanılır",
+  "status": "active"
+ },
+ "SFX_093": {
+  "ad": "deri ve kumaş kuşanılır",
+  "status": "active"
+ },
+ "SFX_094": {
+  "ad": "takı takılır",
+  "status": "active"
+ },
+ "SFX_095": {
+  "ad": "sandık açılır",
+  "status": "active"
+ },
+ "SFX_096": {
+  "ad": "sandık kapanır",
+  "status": "active"
+ },
+ "SFX_097": {
+  "ad": "iksir içilir",
+  "status": "active"
+ },
+ "SFX_098": {
+  "ad": "geçit açılır",
+  "status": "active"
+ },
+ "SFX_099": {
+  "ad": "geçit taşı uyanır",
+  "status": "active"
+ },
+ "SFX_100": {
+  "ad": "merdivenden iniş",
+  "status": "active"
+ },
+ "SFX_101": {
+  "ad": "kalp atışı: can azaldı",
+  "status": "active"
+ },
+ "SFX_102": {
+  "ad": "kahraman ölür",
+  "status": "active"
+ },
+ "SFX_103": {
+  "ad": "kahraman uyanır",
+  "status": "active"
+ },
+ "SFX_104": {
+  "ad": "görev alınır: kalem ve mühür",
+  "status": "active"
+ },
+ "SFX_105": {
+  "ad": "görev biter: mühür kırılır, ezgi yükselir",
+  "status": "active"
+ },
+ "SFX_106": {
+  "ad": "ekran açılır: parşömen",
+  "status": "active"
+ },
+ "SFX_107": {
+  "ad": "ekran kapanır: parşömen katlanır",
+  "status": "active"
+ },
+ "SFX_108": {
+  "ad": "çanta açılır: toka ve deri",
+  "status": "active"
+ },
+ "SFX_109": {
+  "ad": "üstüne gelme",
+  "status": "active"
+ },
+ "SFX_110": {
+  "ad": "olmaz: tok tahta",
+  "status": "active"
+ },
+ "SFX_111": {
+  "ad": "uzak çan: kayıp köy",
+  "status": "active"
+ },
+ "SFX_112": {
+  "ad": "damla: derindeki su",
+  "status": "active"
+ },
+ "SFX_113": {
+  "ad": "baykuş",
+  "status": "active"
+ },
+ "SFX_114": {
+  "ad": "uzak ulak borusu",
+  "status": "active"
+ },
+ "SFX_115": {
+  "ad": "direkteki fener rüzgârda sallanır",
+  "status": "active"
+ },
+ "SFX_116": {
+  "ad": "rüzgâr yıkıntıda uğuldar",
+  "status": "active"
+ },
+ "SFX_117": {
+  "ad": "köy: uzak örs ve çekiç",
+  "status": "active"
+ },
+ "SFX_118": {
+  "ad": "köpek havlar: köy uyumadı",
+  "status": "active"
+ },
+ "SFX_119": {
+  "ad": "ocak çıtırdar",
+  "status": "active"
+ },
+ "SFX_120": {
+  "ad": "karga: leşin yerini bilir",
   "status": "active"
  },
  "SKL_001": {

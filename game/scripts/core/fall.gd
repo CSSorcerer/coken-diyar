@@ -32,5 +32,5 @@ func revive() -> void:
 	health.mana = health.max_mana
 	health.invulnerable = 1.0
 	health.changed.emit()
-	main.player.get_node("Model").revive()
+	main.get_node("Olaylar").parts["moments"].awake()
 	main.save_game()

@@ -1,8 +1,13 @@
 extends Control
-## Yetenek ağacı ekranı: 3 sütun. Açıkken oyun durur.
+## Yetenek ağacı: köyden çıkan üç yol (Fener, Teslimat, Yol). Öğrenilen durağa ayak izi kırmızı mürekkeple gider. Açıkken oyun durur.
 
+const Kit := preload("res://game/scripts/ui/ui_kit.gd")
+const Routes := preload("res://game/scripts/ui/skill_routes.gd")
 const SkillText := preload("res://game/scripts/skills/skill_text.gd")
+const HudBelt := preload("res://game/scripts/ui/hud_belt.gd")
 const TREES := ["fener", "teslimat", "yol"]
+const TREE_ICONS := {"fener": "menu", "teslimat": "koli", "yol": "atilma"}
+const CARD := Vector2(922, 0) ## Sağdaki bilgi kâğıdının sol kenarı.
 
 var book: RefCounted
 var open_button: Button
@@ -10,24 +15,14 @@ var _panel: Control
 var _selected := ""
 var in_town := func() -> bool: return true ## Sıfırlama yalnız kasabada.
 var _sure := false
+var _routes: Routes
+var _nodes := {} ## Kimlik -> düğme.
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	open_button = _button(self, "", Rect2(0, 0, 200, 72), toggle)
-	open_button.anchor_left = 1.0
-	open_button.anchor_right = 1.0
-	open_button.offset_left = -224.0
-	open_button.offset_right = -24.0
-	open_button.offset_top = 240.0
-	open_button.offset_bottom = 312.0
-	open_button.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-
-func _process(_delta: float) -> void:
-	if book:
-		var points: int = book.hero.skill_points
-		open_button.text = "%s (+%d)" % [tr("UI_SKILLS"), points] if points > 0 else tr("UI_SKILLS")
+	open_button = Kit.button(self, "", Rect2(0, 0, 72, 72), toggle, "Duz")
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("skills"):
@@ -35,7 +30,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func toggle() -> void:
 	if _panel:
-		_panel.queue_free()
+		Kit.leave(_panel)
 		_panel = null
 		get_tree().paused = false
 		get_tree().call_group("kayit", "save_game")
@@ -44,6 +39,7 @@ func toggle() -> void:
 		_selected = ""
 		_sure = false
 		_build()
+		Kit.enter(_panel)
 
 func select(id: String) -> void:
 	_selected = id
@@ -51,72 +47,138 @@ func select(id: String) -> void:
 	_build()
 
 func _build() -> void:
-	_panel = ColorRect.new()
-	_panel.color = Color(0.03, 0.03, 0.07, 0.95)
-	_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(_panel)
-	_label("%s: %d" % [tr("UI_SKILL_POINTS"), book.hero.skill_points], Vector2(40, 24), 26)
-	_button(_panel, tr("UI_CLOSE"), Rect2(1040, 12, 200, 60), toggle)
-	for column in TREES.size():
-		var x := 40.0 + column * 410.0
-		_label(tr("UI_TREE_" + TREES[column].to_upper()), Vector2(x, 78), 24)
-		for id: String in book.skills:
-			if book.skills[id]["agac"] != TREES[column]:
-				continue
-			# Yeri veridedir: satır seviye kapısı, sütun dal.
-			var s: Dictionary = book.skills[id]
-			var text := "%s  %d/%d" % [tr(id + "_NAME"), book.rank(id), int(s["en_cok"])]
-			var at: int = book.slots.find(id)
-			if at >= 0:
-				text += "  [%d]" % (at + 1)
-			var b := _button(_panel, text, Rect2(x + int(s["sutun"]) * 198, 114 + int(s["satir"]) * 58, 192, 52), select.bind(id))
-			b.add_theme_font_size_override("font_size", 15)
-			b.clip_text = true
-			if id == _selected:
-				b.add_theme_color_override("font_color", Color(1.0, 0.82, 0.4))
-			elif book.rank(id) == 0:
-				b.add_theme_color_override("font_color", Color(0.6, 0.6, 0.65) if book.blocked(id) in ["", "puan"] else Color(0.4, 0.4, 0.44))
+	_panel = Kit.screen(self)
+	var stage := Kit.stage(_panel)
+	_routes = Routes.new(book.skills, TREES)
+	_nodes = {}
+	Kit.layer(stage, _paint_ground)
+	var map := Kit.layer(stage, _paint_nodes)
+	for id: String in _routes.spots:
+		var edge := Vector2.ONE * maxf(_routes.node_size, 72.0)
+		var b := Kit.button(stage, "", Rect2(_routes.spots[id] - edge * 0.5, edge), select.bind(id), "Duz")
+		b.mouse_entered.connect(map.queue_redraw)
+		b.mouse_exited.connect(map.queue_redraw)
+		_nodes[id] = b
+	Kit.closer(stage, toggle)
+	for k in TREES.size():
+		var name_label := Kit.label(stage, tr("UI_TREE_" + String(TREES[k]).to_upper()), Vector2(Routes.LEFT + k * Routes.LANE - 90, 50), 30, "MurekkepBaslik", Color.TRANSPARENT, 180.0)
+		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var points: int = book.hero.skill_points
+	Kit.label(stage, "%s: %d" % [tr("UI_SKILL_POINTS"), points], CARD + Vector2(6, 32), 28, "Baslik", Kit.GOLD if points > 0 else Kit.FADED)
+	if _selected != "":
+		_build_detail(stage)
+	else:
+		Kit.label(stage, tr("UI_SKILL_HINT"), CARD + Vector2(26, 250), 20, "Murekkep", Color(Kit.INK, 0.85), 280.0)
 	if not book.hero.reset_used:
-		var reset := _button(_panel, tr("UI_RESET_SURE" if _sure else "UI_RESET"), Rect2(660, 12, 360, 60), _reset)
+		var reset := Kit.button(stage, tr("UI_RESET_SURE" if _sure else "UI_RESET"), Rect2(CARD.x - 8, 634, 340, 68), _reset, "", 19)
 		reset.disabled = not in_town.call()
 		if reset.disabled:
 			reset.text = tr("UI_RESET_TOWN")
 			reset.add_theme_font_size_override("font_size", 18)
-	if _selected != "":
-		_build_detail()
 
-func _build_detail() -> void:
+func _paint_ground(ci: Control) -> void:
+	Kit.nine(ci, "panel", Rect2(10, 16, 1262, 696))
+	Kit.nine(ci, "kagit", Rect2(26, 32, 856, 664))
+	Kit.nine(ci, "kagit", Rect2(CARD.x - 26, 80, 366, 550))
+	var faint := Color(Kit.INK, 0.16)
+	for k in 3:
+		Kit.draw_fit(ci, ["yer_zindan", "yer_arena", "yer_mezar"][k], Rect2(Routes.LEFT + k * Routes.LANE - 100, 100, 200, 180), faint)
+	for link in _routes.links:
+		var learned: bool = book.rank(link["kimlik"]) > 0
+		for step: Array in _routes.steps_of(link):
+			Kit.draw_turned(ci, "adim", step[0], Vector2(22, 22), step[1], Color(Kit.WAX, 0.95) if learned else Color(Kit.INK, 0.34))
+	for k in 3:
+		Kit.draw_fit(ci, "yer_koy", Rect2(Routes.LEFT + k * Routes.LANE - 34, Routes.START_Y - 26, 68, 62), Color(Kit.INK, 0.85))
+		if k < 2:
+			for n in 15:
+				Kit.draw_turned(ci, "murekkep_%d" % (n % 4), Vector2(Routes.LEFT + (k + 0.5) * Routes.LANE, 84 + n * 40), Vector2(40, 8), PI * 0.5, Color(Kit.INK, 0.22))
+
+func _paint_nodes(ci: Control) -> void:
+	var s: float = _routes.node_size
+	var tags := []
+	for id: String in _routes.spots:
+		var active: bool = book.skills[id]["tur"] == "aktif"
+		var at: Vector2 = _routes.spots[id]
+		var reason: String = book.blocked(id)
+		var b: Button = _nodes.get(id)
+		var lit: bool = b != null and b.is_hovered()
+		var tint := Color.WHITE if book.rank(id) > 0 else (Color(0.86, 0.82, 0.78) if reason in ["", "puan"] else Color(0.34, 0.33, 0.40))
+		if lit:
+			tint = Color(tint.r * 1.2, tint.g * 1.2, tint.b * 1.2)
+		if id == _selected or (reason == "" and book.rank(id) == 0):
+			Kit.draw(ci, "isik", Rect2(at - Vector2.ONE * s * 0.95, Vector2.ONE * s * 1.9), Color(1.0, 0.62, 0.18, 1.0) if id == _selected else Color(0.9, 0.35, 0.12, 0.75))
+		var inner := s * (0.80 if active else 0.76)
+		Kit.draw(ci, Kit.skill_icon(id), Rect2(at - Vector2.ONE * inner * 0.5, Vector2.ONE * inner), tint)
+		Kit.draw(ci, "durak_aktif" if active else "durak_pasif", Rect2(at - Vector2.ONE * s * 0.5, Vector2.ONE * s), tint)
+		tags.append([Rect2(at + Vector2(-27, s * 0.5 - 13), Vector2(54, 22)), "%d/%d" % [book.rank(id), int(book.skills[id]["en_cok"])], Kit.INK])
+		var slot: int = book.slots.find(id)
+		if slot >= 0:
+			tags.append([Rect2(at + Vector2(s * 0.5 - 22, -s * 0.5 - 6), Vector2(44, 24)), HudBelt.key_name("skill_%d" % (slot + 1)) if not _touch() else str(slot + 1), Kit.WAX])
+	for row: Array in tags:
+		Kit.draw(ci, "tus", row[0])
+	for row: Array in tags:
+		Kit.write(ci, row[0].position + Vector2(0, 17), row[1], row[0].size.x, 18 if row[2] == Kit.INK else 13, row[2], HORIZONTAL_ALIGNMENT_CENTER, false, false)
+
+## Sağdaki kâğıt: üstte pul ve ad, ortada kayan metin, altta öğren ve dört yuva.
+func _build_detail(stage: Control) -> void:
 	var s: Dictionary = book.skills[_selected]
-	_label("%s · %s" % [tr(_selected + "_NAME"), tr("UI_ACTIVE" if s["tur"] == "aktif" else "UI_PASSIVE")], Vector2(40, 412), 24)
-	_label(SkillText.summary(_selected), Vector2(40, 444), 17, 1200)
-	var x := 40.0
-	if book.rank(_selected) > 0:
-		_label("%s (%d)\n%s" % [tr("UI_SK_SIMDI"), book.rank(_selected), "\n".join(_pairs(SkillText.lines(book, _selected, book.rank(_selected))))], Vector2(x, 500), 14)
-		x += 420.0
-	var next := SkillText.next_lines(book, _selected)
-	if not next.is_empty():
-		_label("%s\n%s" % [tr("UI_SK_SONRA"), "\n".join(_pairs(next))], Vector2(x, 500), 14)
-		x += 420.0
-	var mates := SkillText.synergies(book, _selected)
-	if not mates.is_empty():
-		_label("%s\n%s" % [tr("UI_SK_SINERJI"), "\n".join(mates)], Vector2(x, 500), 14)
+	var x := CARD.x + 6.0
+	var active: bool = s["tur"] == "aktif"
+	var ready: bool = active and book.rank(_selected) > 0
+	Kit.layer(stage, func(ci: Control) -> void:
+		var box := Rect2(x - 4, 98, 88, 88)
+		Kit.draw(ci, Kit.skill_icon(_selected), box.grow(-8 if active else -10))
+		Kit.draw(ci, "durak_aktif" if active else "durak_pasif", box))
+	var head := _column(stage, Rect2(x + 92, 98, 212, 88), -2)
+	_row(head, tr(_selected + "_NAME"), 25, "MurekkepBaslik")
+	_row(head, tr("UI_ACTIVE" if active else "UI_PASSIVE"), 17, "Murekkep", Color(Kit.INK, 0.75))
+	var scroll := ScrollContainer.new()
+	scroll.position = Vector2(x, 192)
+	scroll.size = Vector2(306, (484 if ready else 538) - 192)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	stage.add_child(scroll)
+	var body := _column(scroll, Rect2(0, 0, 290, 0), 3)
 	var reason: String = book.blocked(_selected)
 	if reason == "seviye":
-		_label("%s: %d" % [tr("UI_REQUIRES_LEVEL"), int(s["gerekli_seviye"])], Vector2(260, 664), 18)
+		_row(body, "%s: %d" % [tr("UI_REQUIRES_LEVEL"), int(s["gerekli_seviye"])], 19, "Murekkep", Kit.WAX)
 	elif reason == "kosul":
-		_label("%s: %s" % [tr("UI_REQUIRES"), tr(book.missing(_selected) + "_NAME")], Vector2(260, 664), 18)
-	var learn := _button(_panel, tr("UI_LEARN"), Rect2(40, 650, 200, 58), _learn)
+		_row(body, "%s: %s" % [tr("UI_REQUIRES"), tr(book.missing(_selected) + "_NAME")], 19, "Murekkep", Kit.WAX)
+	_row(body, SkillText.summary(_selected), 18, "Murekkep")
+	_row(body, "\n".join(SkillText.steps(book, _selected)), 17, "Murekkep", Color("5a1410"))
+	var mates := SkillText.synergies(book, _selected)
+	if not mates.is_empty():
+		_row(body, tr("UI_SK_SINERJI"), 20, "MurekkepBaslik")
+		_row(body, "\n".join(mates), 16, "Murekkep", Color(Kit.INK, 0.85))
+	var learn := Kit.button(stage, tr("UI_LEARN"), Rect2(x, 488 if ready else 544, 306, 66), _learn, "", 24)
 	learn.disabled = reason != ""
-	if s["tur"] == "aktif" and book.rank(_selected) > 0:
-		for slot: int in book.slots.size():
-			_button(_panel, "%s %d" % [tr("UI_SLOT"), slot + 1], Rect2(560 + slot * 170, 650, 160, 58), _assign.bind(slot))
+	if not ready:
+		return
+	for slot: int in book.slots.size():
+		var held: String = book.slots[slot]
+		var b := Kit.button(stage, "", Rect2(x + slot * 77, 556, 75, 64), _assign.bind(slot), "Satir")
+		b.tooltip_text = "%s %d" % [tr("UI_SLOT"), slot + 1]
+		b.disabled = held == _selected
+		Kit.layer(b, func(ci: Control) -> void:
+			if held != "":
+				Kit.draw(ci, Kit.skill_icon(held), Rect2(9, 13, 36, 36))
+			Kit.write(ci, Vector2(42, 39), HudBelt.key_name("skill_%d" % (slot + 1)) if not _touch() else str(slot + 1), 30, 14 if slot == 0 and not _touch() else 18, Kit.WAX if held == _selected else Kit.INK, HORIZONTAL_ALIGNMENT_CENTER, false, false))
 
-## İki sütunluk satırlar: uzun liste ekrana sığsın.
-func _pairs(rows: PackedStringArray) -> PackedStringArray:
-	var out := PackedStringArray()
-	for n in range(0, rows.size(), 2):
-		out.append(rows[n] + ("   ·   " + rows[n + 1] if n + 1 < rows.size() else ""))
-	return out
+func _touch() -> bool:
+	return DisplayServer.is_touchscreen_available()
+
+func _column(parent: Control, rect: Rect2, gap: int) -> VBoxContainer:
+	var box := VBoxContainer.new()
+	box.position = rect.position
+	box.custom_minimum_size.x = rect.size.x
+	box.add_theme_constant_override("separation", gap)
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(box)
+	return box
+
+func _row(box: VBoxContainer, text: String, px: int, kind: String, tint := Color.TRANSPARENT) -> void:
+	var label := Kit.label(box, text, Vector2.ZERO, px, kind, tint)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 ## İki kez basınca sıfırlar.
 func _reset() -> void:
@@ -127,30 +189,9 @@ func _reset() -> void:
 
 func _learn() -> void:
 	book.learn(_selected)
+	get_node("/root/Audio").play("SFX_006", 1.2)
 	select(_selected)
 
 func _assign(slot: int) -> void:
 	book.assign(_selected, slot)
 	select(_selected)
-
-func _button(parent: Control, text: String, rect: Rect2, action: Callable) -> Button:
-	var b := Button.new()
-	b.text = text
-	b.position = rect.position
-	b.custom_minimum_size = rect.size
-	b.size = rect.size
-	b.focus_mode = Control.FOCUS_NONE
-	b.add_theme_font_size_override("font_size", 22)
-	b.pressed.connect(action)
-	parent.add_child(b)
-	return b
-
-func _label(text: String, at: Vector2, size_px: int, wide := 0) -> void:
-	var label := Label.new()
-	label.text = text
-	label.position = at
-	label.add_theme_font_size_override("font_size", size_px)
-	if wide > 0:
-		label.custom_minimum_size.x = wide
-		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_panel.add_child(label)

@@ -1,11 +1,13 @@
 extends PanelContainer
 ## Fareyle eşyanın üstüne gelince çıkan bilgi kutusu; kuşanılanla yan yana karşılaştırır. Dokunmatikte çıkmaz.
 
+const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const ItemText := preload("res://game/scripts/items/item_text.gd")
 
 static var enabled := false ## Fare ya da kol kullanılıyor mu?
 static var point := Vector2.ZERO ## Kutunun yanında duracağı yer.
 
+var _tint := Color.WHITE
 var _row := HBoxContainer.new()
 
 func _ready() -> void:
@@ -13,12 +15,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
 	z_index = 10
-	var box := StyleBoxFlat.new()
-	box.bg_color = Color(0.02, 0.02, 0.05, 0.97)
-	box.border_color = Color(0.55, 0.5, 0.42)
-	box.set_border_width_all(2)
-	box.set_content_margin_all(12)
-	add_theme_stylebox_override("panel", box)
+	theme_type_variation = "Ipucu"
 	_row.add_theme_constant_override("separation", 28)
 	_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_row)
@@ -39,6 +36,7 @@ func open(item: Dictionary, inventory: RefCounted, extra := "", compare := true)
 		return
 	for child in _row.get_children():
 		child.free()
+	_tint = ItemText.color(item)
 	_column(item, inventory, "", extra)
 	var worn: Dictionary = inventory.equipped.get(inventory.slot_for(item), {}) if compare else {}
 	if not worn.is_empty():
@@ -46,12 +44,18 @@ func open(item: Dictionary, inventory: RefCounted, extra := "", compare := true)
 		var change := ItemText.compare(item, worn, inventory)
 		if not change.is_empty():
 			var box := _row.get_child(0)
-			_text(box, tr("UI_IF_WORN"), 14, Color(1, 1, 1, 0.55))
+			_text(box, tr("UI_IF_WORN"), 15, Kit.FADED)
 			for row in change:
-				_text(box, row["yazi"], 14, row["renk"])
+				_text(box, row["yazi"], 16, row["renk"])
 	visible = true
 	reset_size()
+	queue_redraw()
 	_place()
+
+## Üst kenarda nadirlik renginde ip: göz önce onu görür.
+func _draw() -> void:
+	Kit.draw(self, "beyaz", Rect2(8, 5, size.x - 16, 3), Color(_tint, 0.95))
+	Kit.draw(self, "beyaz", Rect2(8, 8, size.x - 16, 16), Color(_tint, 0.10))
 
 func close() -> void:
 	visible = false
@@ -67,25 +71,21 @@ func _place() -> void:
 func _column(item: Dictionary, inventory: RefCounted, head: String, extra: String) -> void:
 	var box := VBoxContainer.new()
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_theme_constant_override("separation", 3)
 	box.custom_minimum_size.x = 300.0
 	_row.add_child(box)
 	if head != "":
-		_text(box, head, 14, Color(1, 1, 1, 0.55))
-	_text(box, ItemText.title(item), 21, ItemText.color(item))
-	_text(box, ItemText.kind_line(item, inventory), 14, Color(1, 1, 1, 0.55))
-	_text(box, ItemText.lines(item, inventory), 17, Color(0.75, 0.82, 1.0))
+		_text(box, head, 15, Kit.FADED)
+	_text(box, ItemText.title(item), 24, ItemText.color(item), "Baslik")
+	_text(box, ItemText.kind_line(item, inventory), 15, Kit.FADED)
+	_text(box, ItemText.lines(item, inventory), 18, Color(0.76, 0.83, 1.0))
 	for need: Dictionary in ItemText.needs(item, inventory):
 		if need["tamam"]: # Tutmayan şart satırların içinde yazar.
-			_text(box, need["yazi"], 14, Color(1, 1, 1, 0.55))
+			_text(box, need["yazi"], 15, Kit.FADED)
 	if ItemText.lore(item) != "":
-		_text(box, ItemText.lore(item), 14, ItemText.LORE).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_text(box, ItemText.lore(item), 15, ItemText.LORE).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if extra != "":
-		_text(box, extra, 15, Color(1.0, 0.85, 0.4))
+		_text(box, extra, 18, Kit.GOLD)
 
-func _text(box: Control, text: String, px: int, tint: Color) -> Label:
-	var label := Label.new()
-	label.text = text
-	label.add_theme_font_size_override("font_size", px)
-	label.add_theme_color_override("font_color", tint)
-	box.add_child(label)
-	return label
+func _text(box: Control, text: String, px: int, tint: Color, kind := "") -> Label:
+	return Kit.label(box, text, Vector2.ZERO, px, kind, tint)

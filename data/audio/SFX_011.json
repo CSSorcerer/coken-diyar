@@ -1,5 +1,7 @@
 {
  "id": "SFX_011",
- "ad": "boss kükreme",
- "dosya": "assets/audio/SFX_011.ogg"
+ "ad": "Bekçi kükrer",
+ "dosya": "assets/audio/SFX_011.ogg",
+ "cesit": 2,
+ "db": 3.0
 }

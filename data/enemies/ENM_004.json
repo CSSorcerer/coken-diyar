@@ -38,27 +38,5 @@
  },
  "yasak_ozellik": [
   "isinlanan"
- ],
- "ses": {
-  "uyan": [
-   "SFX_010",
-   0.5
-  ],
-  "cik": [
-   "SFX_005",
-   1.5
-  ],
-  "gomul": [
-   "SFX_009",
-   0.6
-  ],
-  "kabar": [
-   "SFX_001",
-   0.5
-  ],
-  "toprak": [
-   "SFX_005",
-   1.2
-  ]
- }
+ ]
 }

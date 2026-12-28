@@ -89,15 +89,12 @@ func _acted(what: String, at: Vector3, data: Dictionary) -> void:
 		"birak":
 			if ruin and ruin.alive: # İneceği yerde büyüyen gölge.
 				ruin.marks.add(ruin.marks.SHADOW, at, Vector2.ONE * 1.5, 0.55, randf() * TAU)
-		"dalis":
-			world.say("SFX_003", 1.7)
 		"gaga":
 			_paper(at, 1)
 			fx.sprite(Fx.GLOW, at, 0.9, 0.16, CHALK)
 		"iade":
 			fx.sprite(Fx.STAMP, at + Vector3(0, 1.0, 0), 1.5, 0.45, WAX)
 			fx.ground(Fx.RING, at, 2.6, 0.35, WAX)
-			world.say("SFX_012", 0.7)
 		"isinlan":
 			_detour(at, data)
 		"iz":
@@ -115,7 +112,6 @@ func _acted(what: String, at: Vector3, data: Dictionary) -> void:
 			fx.ground(Fx.RING, to, 2.6, 0.32, CHALK)
 			_dust(to, 2, 0.8)
 			main.camera.shake(0.14)
-			world.say("SFX_003", 1.35)
 		"isin":
 			if ruin and ruin.alive and randf() < 0.5:
 				ruin.puffs.embers(at + Vector3(0, 0.7, 0), 1, 1.8)
@@ -124,7 +120,6 @@ func _acted(what: String, at: Vector3, data: Dictionary) -> void:
 		"tahsil":
 			fx.ground(Fx.STAMP, at, 1.9, 0.8, WAX)
 			_paper(at + Vector3(0, 0.5, 0), 2)
-			world.say("SFX_007", 0.8)
 			if int(data["altin"]) > 0 and main.room.is_walkable(at):
 				main.ground_loot.drop({"tur": "altin", "miktar": int(data["altin"])}, at)
 		"son":
@@ -138,7 +133,6 @@ func _begin(id: String, at: Vector3, data: Dictionary, tone: Color) -> void:
 		"cagir":
 			for k in 5:
 				_paper(at + Vector3(0, 1.4, 0), 1)
-			world.say("SFX_003", 1.9)
 		"guclen":
 			fx.ground(Fx.RING, at, 3.2, 0.5, tone)
 			_dust(at, 5, 1.0)
@@ -176,8 +170,6 @@ func _burst(id: String, at: Vector3, data: Dictionary, tone: Color, sign: bool) 
 		_embers(at + Vector3(0, 0.4, 0), 12, 4.0)
 		if ruin and ruin.alive:
 			ruin.marks.add(ruin.marks.SCORCH, at, Vector2.ONE * wide * 0.6, ruin.marks.COOL)
-	if sign:
-		world.say("SFX_009", 0.8)
 	main.camera.shake(0.16)
 
 ## Uçuşan kâğıt ve mektup: Teslimat ağacının izi.

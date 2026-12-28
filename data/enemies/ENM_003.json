@@ -26,23 +26,5 @@
   "tur": "yikil",
   "parca": 9,
   "iz": "levha"
- },
- "ses": {
-  "uyan": [
-   "SFX_005",
-   1.3
-  ],
-  "hazirlan": [
-   "SFX_004",
-   0.7
-  ],
-  "hucum": [
-   "SFX_003",
-   0.5
-  ],
-  "carp": [
-   "SFX_005",
-   0.8
-  ]
  }
 }

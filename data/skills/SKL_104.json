@@ -8,14 +8,14 @@
  "davranis": "nova",
  "mana": 20,
  "bekleme": 5,
- "hasar": 40,
- "hasar_seviye": 15,
+ "hasar": 34,
+ "hasar_seviye": 12.5,
  "yaricap": 4.2,
  "etki": {
   "yanik": {
-   "guc": 8.0,
+   "guc": 6.8,
    "sure": 3,
-   "guc_seviye": 3.0,
+   "guc_seviye": 2.5,
    "hasarla": true
   }
  },

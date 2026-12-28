@@ -96,6 +96,8 @@ func _paint_ground(ci: Control) -> void:
 func _paint_nodes(ci: Control) -> void:
 	var s: float = _routes.node_size
 	var tags := []
+	var icons := [] # Işık, simge, çerçeve ayrı ayrı çizilir: sınıf atlası ile ortak atlas arasında gidip gelmez.
+	var rims := []
 	for id: String in _routes.spots:
 		var active: bool = book.skills[id]["tur"] == "aktif"
 		var at: Vector2 = _routes.spots[id]
@@ -108,12 +110,14 @@ func _paint_nodes(ci: Control) -> void:
 		if id == _selected or (reason == "" and book.rank(id) == 0):
 			Kit.draw(ci, "isik", Rect2(at - Vector2.ONE * s * 0.95, Vector2.ONE * s * 1.9), Color(1.0, 0.62, 0.18, 1.0) if id == _selected else Color(0.9, 0.35, 0.12, 0.75))
 		var inner := s * (0.80 if active else 0.76)
-		Kit.draw(ci, Kit.skill_icon(id), Rect2(at - Vector2.ONE * inner * 0.5, Vector2.ONE * inner), tint)
-		Kit.draw(ci, "durak_aktif" if active else "durak_pasif", Rect2(at - Vector2.ONE * s * 0.5, Vector2.ONE * s), tint)
+		icons.append([Kit.skill_icon(id), Rect2(at - Vector2.ONE * inner * 0.5, Vector2.ONE * inner), tint])
+		rims.append(["durak_aktif" if active else "durak_pasif", Rect2(at - Vector2.ONE * s * 0.5, Vector2.ONE * s), tint])
 		tags.append([Rect2(at + Vector2(-27, s * 0.5 - 13), Vector2(54, 22)), "%d/%d" % [book.rank(id), int(book.skills[id]["en_cok"])], Kit.INK])
 		var slot: int = book.slots.find(id)
 		if slot >= 0:
 			tags.append([Rect2(at + Vector2(s * 0.5 - 22, -s * 0.5 - 6), Vector2(44, 24)), HudBelt.key_name("skill_%d" % (slot + 1)) if not _touch() else str(slot + 1), Kit.WAX])
+	for row: Array in icons + rims:
+		Kit.draw(ci, row[0], row[1], row[2])
 	for row: Array in tags:
 		Kit.draw(ci, "tus", row[0])
 	for row: Array in tags:

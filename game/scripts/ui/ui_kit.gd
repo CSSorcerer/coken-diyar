@@ -81,6 +81,8 @@ static func font(title := false) -> Font:
 static func draw(ci: CanvasItem, name: String, rect: Rect2, tint := Color.WHITE) -> void:
 	if hero != "CHR_001" and (name == "portre" or name.begins_with("yuruyen_")):
 		name = figure(name)
+	elif hero != "CHR_001" and name == "saldiri" and has("saldiri_" + hero): # Düğmede kendi asası.
+		name = "saldiri_" + hero
 	var from := slice(name)
 	ci.draw_texture_rect_region(sheet(name), rect, from, tint)
 

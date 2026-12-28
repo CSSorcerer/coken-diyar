@@ -186,7 +186,7 @@ def feather(): return [shape([(-.05, -.7), (-.34, -.2), (-.3, .4), (.1, 1.05), (
 def candle(): return [put(lathe([(.3, -.9), (.32, -.2), (.28, -.15), (.24, .2), (.18, .22), (.02, .16)], M("beyaz"), 16, .02)), put(lathe([(.6, -.98), (.62, -.86), (.36, -.84), (.02, -.84)], M("pirinc"), 20, 0)), put(ring(.16, .05, M("pirinc")), (.72, 0, -.8)), shape([(0, .6), (.17, .15), (.13, -.08), (0, -.16), (-.13, -.08), (-.15, .15)], glow("ffb03a", 2), .2, .09, pos=(0, 0, .42)), shape([(0, .3), (.08, .05), (0, -.1), (-.08, .05)], glow("ffffff", 3), .24, .04, pos=(0, 0, .38))]
 def heart(): return [shape([(0, -.85), (-.72, -.05), (-.78, .45), (-.42, .74), (0, .42), (.42, .74), (.78, .45), (.72, -.05)], M("kizil"), .7, .3, wrinkle=.02)] + [tube([(Vector((-.12, -.37, .3 - k * .22)), .028), (Vector((.12, -.37, .36 - k * .22)), .028)], M("ip"), 5) for k in range(4)] + [cord([(0, -.36, .45), (.03, -.37, 0), (0, -.34, -.5)], M("murekkep"), .02)]
 def anvil(): return [shape([(-1.0, .45), (-.45, .2), (-.3, -.1), (-.5, -.5), (.5, -.5), (.32, -.1), (.55, .15), (.75, .5), (.0, .56)], M("demir"), .5, .07, smooth=False), put(q := block((.62, .36, .36), M("celik"), .01, 1, .05), (.1, -.05, .95), (0, -.35, 0)), tube([(Vector((.15, -.05, .95)), .06), (Vector((.95, -.05, 1.25)), .06)], M("agac"), 8)]
-def swing(): return [put(q, (0, -.1, 0), (0, .75, 0), .62) for q in staff(hook_lantern())] + [put(ring(R, r, glow(c, 1.4), arc=.3, start=.35), (-.3, .25, -.3)) for R, r, c in ((1.5, .05, "ffd36b"), (1.7, .03, "ffb04a"), (1.32, .025, "fff0c0"))]
+def swing(head=None): return [put(q, (0, -.1, 0), (0, .75, 0), .62) for q in staff(head or hook_lantern())] + [put(ring(R, r, glow(c, 1.4), arc=.3, start=.35), (-.3, .25, -.3)) for R, r, c in ((1.5, .05, "ffd36b"), (1.7, .03, "ffb04a"), (1.32, .025, "fff0c0"))]
 def dash(): return [put(q, (.25, 0, 0), (0, .22, 0), .85) for q in one_boot()] + streaks([((-1.35, .2, .55), (-.2, .2, .45)), ((-1.45, .2, .1), (-.2, .2, .05)), ((-1.3, .2, -.35), (-.25, .2, -.35))], "b8d8ff")
 def nails(): return [tube([(Vector((s * .62, -.05 * s, .62)), .1), (Vector((-s * .55, -.05 * s, -.55)), .07), (Vector((-s * .72, -.05 * s, -.72)), .01)], M("demir"), 8) for s in (-1, 1)] + [put(orb(.17, M("celik"), 2, 0), (s * .66, -.05 * s, .66), (0, s * .78, 0), (1, 1, .5)) for s in (-1, 1)]
 def scale_(): return [tube([(Vector((0, 0, -.95)), .07), (Vector((0, 0, .85)), .06)], M("pirinc"), 8), put(lathe([(.45, -1.02), (.4, -.92), (.02, -.88)], M("pirinc"), 18, 0)), tube([(Vector((-.8, 0, .5)), .045), (Vector((0, 0, .72)), .06), (Vector((.8, 0, .62)), .045)], M("pirinc"), 8)] + [q for x, z in ((-.8, .5), (.8, .62)) for q in [put(lathe([(.02, -.12), (.3, -.02), (.36, .06), (.32, .06)], M("pirinc"), 18, 0), (x, 0, z - .85))] + [cord([(x, 0, z), (x + d, 0, z - .8)], M("ip"), .018) for d in (-.3, .3)]] + [put(q, (-.8, 0, .05), scale=.6) for q in coins(4, .2)]
@@ -200,6 +200,7 @@ SIGNS = {
 for slot, make_ in {"silah": lambda: staff(hook_lantern()), "yan_el": lambda: shield("agac"), "baslik": lambda: cap(), "zirh": lambda: coat(), "eldiven": lambda: gloves(), "kemer": lambda: belt(), "ayakkabi": lambda: boots(), "yuzuk": lambda: finger_ring("altin", lambda: [put(q, (0, -.05, .36), scale=.55) for q in gem()]), "muska": lambda: amulet([put(q, (0, 0, -.28), scale=.85) for q in gem()]), "tas": lambda: gem(), "run": lambda: rune()}.items():
     SIGNS["yuva_" + slot] = ({"silah": 40}.get(slot, 80), {"silah": 120, "zirh": 112, "kemer": 48}.get(slot, 80), make_)
 
+SIGNS["saldiri_CHR_002"] = (112, 112, lambda: swing(simge_tavuk.crook("ffb347", "pirinc"))) # Sınıfın kendi vuruş düğmesi (sınıf atlasına girer).
 # ---------- Küre tutucuları: çelik el canı, kökler manayı taşır. Küre yarıçapı 1, merkezi (0,0,0).
 def on_ball(phi, theta, R): return Vector((math.sin(theta) * math.sin(phi), -math.sin(theta) * math.cos(phi), math.cos(theta))) * R
 def iron_hand():
@@ -248,5 +249,5 @@ def main(names):
 
 if __name__ == "__main__":
     if "--kahraman" in sys.argv: # Yalnız bir sınıfın simgeleri (atlas.py --kahraman).
-        who = sys.argv[sys.argv.index("--kahraman") + 1]; main([n for n, j in jobs().items() if (j[5] or {}).get("sinif") == who])
+        who = sys.argv[sys.argv.index("--kahraman") + 1]; main([n for n, j in jobs().items() if (j[5] or {}).get("sinif") == who or n.endswith("_" + who)])
     else: main(sys.argv[1:])

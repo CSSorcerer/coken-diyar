@@ -158,7 +158,11 @@ func _build_maker() -> void:
 		_button("", Rect2(456 + n * 154, 164, 148, 250), _choose.bind(CLASSES[n]), "Duz").disabled = not is_ready(CLASSES[n])
 	_label(tr(_class + "_ROLE"), Vector2(464, 428), 20, Kit.INK, "Murekkep", 750.0)
 	if tr(_class + "_INTRO") != _class + "_INTRO": # Neden yola çıktığı (GDD 18).
-		_label(tr(_class + "_INTRO"), Vector2(464, 454), 17, DIM, "Murekkep", 760.0).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var told := tr(_class + "_INTRO")
+		var res: Dictionary = Db.get_data(_class).get("kaynak", {})
+		if res.has("fener_yaninda"): # Kaynağının huyu.
+			told += " %s: %s" % [tr(res["ad"]), tr("UI_RES_NEAR_LAMP")]
+		_label(told, Vector2(464, 454), 17, DIM, "Murekkep", 760.0).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_label(tr("UI_NAME"), Vector2(464, 502), 24)
 	var edit := LineEdit.new()
 	edit.text = _name

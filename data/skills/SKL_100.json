@@ -8,15 +8,15 @@
  "davranis": "mermi",
  "mana": 9,
  "bekleme": 0.9,
- "hasar": 16,
- "hasar_seviye": 7,
+ "hasar": 13,
+ "hasar_seviye": 5.5,
  "menzil": 9,
  "adet": 1,
  "etki": {
   "yanik": {
-   "guc": 3.2,
+   "guc": 2.6,
    "sure": 3,
-   "guc_seviye": 1.4,
+   "guc_seviye": 1.1,
    "hasarla": true
   }
  },

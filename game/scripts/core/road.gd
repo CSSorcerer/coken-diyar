@@ -82,9 +82,10 @@ func _boss_fell() -> void:
 	var boss: String = Acts.act(act)["boss"]
 	journey.mark(journey.bosses, boss)
 	main.quests.on_boss(boss)
-	_cue(HUSH, "ACT_%d_CLOSE" % act)
+	var hush := float(Acts.act(act).get("sessizlik_sn", HUSH)) # Uzun ölüm sahnesi bitmeden söz açılmaz.
+	_cue(hush, "ACT_%d_CLOSE" % act)
 	if way_on() != "":
-		_open_at = HUSH
+		_open_at = hush
 
 ## Arenadan ileriye giden yol; sıradaki perde açık değilse "".
 func way_on() -> String:

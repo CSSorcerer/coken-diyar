@@ -84,7 +84,7 @@ func _process(_delta: float) -> bool:
 	worst = maxf(worst, main.swarm_view.swarm.clouds.size())
 	if n > 60 * 420:
 		check(false, "boss %d sn'de ölmedi (can %.0f)" % [n / 60, swarm.hp[boss] if boss >= 0 else 0.0])
-	elif ended == 0 or n < ended + 60 * 11:
+	elif ended == 0 or n < ended + 60 * 9:
 		return false
 	check(stages == [2, 3], "evreler: %s" % str(stages))
 	for kind: String in ["yelpaze", "alan", "spor_bulutu", "cagir", "oku", "kok_vur", "cekme"]:

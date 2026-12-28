@@ -24,7 +24,13 @@
    "assets/models/MDL_078.glb",
    "assets/models/MDL_079.glb",
    "assets/textures/parsomen_renk.jpg",
-   "assets/textures/parsomen_kabartma.png"
+   "assets/textures/parsomen_kabartma.png",
+   "assets/models/MDL_103.glb",
+   "assets/textures/yol_kisi_renk.jpg",
+   "assets/textures/yol_kisi_kabartma.png",
+   "assets/models/MDL_104.glb",
+   "assets/textures/konak_renk.jpg",
+   "assets/textures/konak_kabartma.png"
   ]
  },
  "3": {

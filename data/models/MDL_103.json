@@ -4,7 +4,7 @@
  "sahip": "NPC_005",
  "betik": "tools/blender/MDL_103.py",
  "dosya": "assets/models/MDL_103.glb",
- "ucgen_butce": 18000,
+ "ucgen_butce": 26000,
  "parcalar": [
   "idris",
   "sabiha",
@@ -21,5 +21,5 @@
   "work"
  ],
  "kemik_en_cok": 24,
- "not_": "Sekiz kişi tek GLB, tek atlas (1024). Konak başına en çok 4 kişi çizilir."
+ "not_": "Sekiz kişi tek GLB, ortak iskelet, tek atlas (yol_kisi, 1024). Klip adı <parça>_<klip>. Konak başına en çok 4 kişi çizilir."
 }

@@ -52,10 +52,13 @@ func _process(_delta: float) -> bool:
 	var hero: Node3D = main.player
 	if n == 3:
 		if args[0] != "kasaba":
-			main.load_map(args[0])
-			main.town.return_at = Vector3.INF
-			main.town._set_zone(false)
-			main.town._place(main.start_at)
+			if root.get_node("Db").get_data(args[0]).has("guvenli"): # Konak
+				main.town.enter(Vector3.INF, args[0])
+			else:
+				main.load_map(args[0])
+				main.town.return_at = Vector3.INF
+				main.town._set_zone(false)
+				main.town._place(main.start_at)
 		hero.health.setup(100000.0)
 		swarm.clear()
 		for layer in main.find_children("*", "CanvasLayer", true, false):

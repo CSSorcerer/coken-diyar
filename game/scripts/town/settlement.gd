@@ -35,7 +35,7 @@ func build(id: String, field: Dictionary) -> void:
 	place = id
 	var plan := plan_of(id)
 	var look := Theme_.of(plan["gorunum"])
-	var own: Array = [] if id == "" else [look["takim"], look["yikim"]["takim"], "MDL_103", "MDL_104"]
+	var own: Array = [] if id == "" else [look["takim"], look["yikim"]["takim"]] + _models_in(plan, id)
 	var out_there := [field["takim"], field.get("yikim", {}).get("takim", "")]
 	Models.kept = own + out_there # Zemin kurulurken sahanınki de kalsın.
 	for node in _loose:
@@ -76,6 +76,16 @@ static func residents(db: Node, id: String) -> Array[Dictionary]:
 			var spot: Array = plan["sandik"] if data["gorev"] == "sandik" else data.get("duraklar", {}).get(id, data["konum"])
 			out.append(data.merged({"konum": spot}, true))
 	return out
+
+## Konağın kendi parçalarının ve kişilerinin modelleri.
+static func _models_in(plan: Dictionary, id: String) -> Array:
+	var out := {}
+	for prop: Array in plan["sus"]:
+		if String(prop[0]).contains(":"):
+			out[String(prop[0]).get_slice(":", 0)] = true
+	for person in residents(Db, id):
+		out[person["model"]] = true
+	return out.keys()
 
 func _place(node: Node) -> void:
 	add_child(node)

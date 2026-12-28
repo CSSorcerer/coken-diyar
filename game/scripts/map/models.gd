@@ -4,14 +4,14 @@ extends RefCounted
 const Paint := preload("res://game/shaders/boya.gdshader")
 const KitPaint := preload("res://game/shaders/boya_takim.gdshader")
 const KITS := ["mezarlik", "zindan", "kasaba", "kirik_mezarlik", "kirik_zindan", "tuzak_mezar", "orman", "kirik_orman",
-	"maden", "kirik_maden"] ## Yer ve süs takımları.
+	"maden", "kirik_maden", "konak"] ## Yer ve süs takımları.
 const GLOWING := ["orman", "kirik_orman", "sapkali", "koklu", "mektuplu", "parsomen"] ## Boyasının doygun yeri kendiliğinden ışır (boya.gdshaderinc `nur`).
 const SETS := {"MDL_024": "mezarlik", "MDL_025": "kurye", "MDL_026": "tumsek", "MDL_027": "gozcu", "MDL_028": "toslayan", "MDL_029": "bekci",
 	"MDL_030": "zindan", "MDL_031": "kasaba", "MDL_032": "satici", "MDL_033": "sifaci", "MDL_034": "bilge", "MDL_035": "esya", "MDL_036": "tuzak", "MDL_037": "kirik_mezarlik", "MDL_038": "kirik_zindan",
 	"MDL_060": "geri_donen", "MDL_061": "yasci", "MDL_062": "guve", "MDL_063": "tuzak_mezar", "MDL_064": "yetenek",
 	"MDL_070": "orman", "MDL_071": "kirik_orman",
 	"MDL_073": "sapkali", "MDL_074": "sapkali", "MDL_075": "koklu", "MDL_077": "koklu", "MDL_076": "mektuplu", "MDL_078": "mektuplu", "MDL_079": "parsomen",
-	"MDL_080": "maden", "MDL_081": "kirik_maden"} ## Boyanmış modellerin atlası.
+	"MDL_080": "maden", "MDL_081": "kirik_maden", "MDL_103": "yol_kisi", "MDL_104": "konak"} ## Boyanmış modellerin atlası.
 
 const PackList := preload("res://game/scripts/core/pack_list.gd")
 const TOWN_KIT := "MDL_031" ## Kasaba hep kuruludur.

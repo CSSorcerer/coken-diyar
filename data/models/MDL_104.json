@@ -1,0 +1,20 @@
+{
+ "id": "MDL_104",
+ "ad": "Konak ve yol nesneleri",
+ "sahip": "MAP_011",
+ "betik": "tools/blender/MDL_104.py",
+ "dosya": "assets/models/MDL_104.glb",
+ "ucgen_butce": 24000,
+ "parcalar": [
+  "konak_govde",
+  "konak_kapi",
+  "konak_masa_13",
+  "direk_yosun",
+  "at_yalagi",
+  "mektup",
+  "pul",
+  "on_ikinci",
+  "yol_isigi"
+ ],
+ "not_": "Küçük takım, atlas konak (1024). Zemin ve fener bölge takımından (MDL_070), tezgâh ve kazan MDL_031'den. 3. ve 4. konağın parçaları buraya eklenir."
+}

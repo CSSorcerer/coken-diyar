@@ -2,6 +2,7 @@ extends RefCounted
 ## Perdelerin yolu (data/perdeler.json): konak, geçit taşları, arena, boss. `db`: Db düğümü (sınamada elle verilir).
 
 const PATH := "res://data/perdeler.json"
+const Models := preload("res://game/scripts/map/models.gd")
 const Rim := preload("res://game/scripts/map/rim.gd")
 
 static var _acts: Array = []
@@ -61,5 +62,8 @@ static func boss_of(db: Node, map: Dictionary) -> String:
 ## Döşeme biçimi: bölgenin biçimi henüz yazılmadıysa takımının bilinen biçimi.
 static func style(theme: Dictionary) -> String:
 	var wanted: String = theme["duzen"]
-	var known: bool = Rim.TALL.has(wanted) and (wanted != "arena" or theme["takim"] == "MDL_024")
-	return wanted if known else {"MDL_070": "orman", "MDL_080": "maden"}.get(theme["takim"], "mezarlik")
+	var known: bool = Rim.TALL.has(wanted) and (wanted != "arena" or Models.SETS.get(theme["takim"]) == "mezarlik")
+	if known:
+		return wanted
+	var kit: String = Models.SETS.get(theme["takim"], "")
+	return kit if Rim.TALL.has(kit) else "mezarlik"

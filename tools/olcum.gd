@@ -5,6 +5,7 @@ const BUDGET := {"cizim": 150, "ucgen": 150000, "doku_mb": 256.0, "yikim_ms": 2.
 const Wreck := preload("res://tools/vitrin_yikim.gd")
 
 var main: Node
+var safe := true ## Köy ya da konak.
 var n := 0
 var total_ms := 0.0
 var ticks := 0
@@ -80,14 +81,17 @@ func _process(_delta: float) -> bool:
 	RenderingServer.render_loop_enabled = n % 30 > 26
 	if n == 3:
 		main.player.health.setup(100000.0)
-		if args[0] != "kasaba":
+		safe = args[0] == "kasaba" or root.get_node("Db").get_data(args[0]).has("guvenli")
+		if safe and args[0] != "kasaba": # Konak
+			main.town.enter(Vector3.INF, args[0])
+		elif not safe:
 			main.load_map(args[0])
 			main.town.return_at = Vector3.INF
 			main.town._set_zone(false)
-		stops = _stops(args[0] == "kasaba")
+		stops = _stops(safe)
 	if n > 2 and n % 30 == 3 and n / 30 < stops.size():
-		_stand(stops[n / 30], args[0] == "kasaba")
-	if args[0] != "kasaba" and n > 5:
+		_stand(stops[n / 30], safe)
+	if not safe and n > 5:
 		if n % 30 == 10:
 			_wreck(main.player.position)
 			_events(main.player.position)

@@ -11,7 +11,10 @@ const KINDS := {
 	"koni": preload("res://game/scripts/enemies/moves/koni.gd"), "vagon": preload("res://game/scripts/enemies/moves/vagon.gd"),
 	"sarkit_yagmuru": preload("res://game/scripts/enemies/moves/sarkit_yagmuru.gd"), "hamle": preload("res://game/scripts/enemies/moves/hamle.gd"),
 	"cagir_uyandir": preload("res://game/scripts/enemies/moves/cagir_uyandir.gd"),
+	"ibre_supur": preload("res://game/scripts/enemies/moves/ibre_supur.gd"), "zaman_dur": preload("res://game/scripts/enemies/moves/zaman_dur.gd"),
+	"geri_sar": preload("res://game/scripts/enemies/moves/geri_sar.gd"), "isinlan_vur": preload("res://game/scripts/enemies/moves/isinlan_vur.gd"),
 }
+const Last := preload("res://game/scripts/enemies/last_master.gd")
 const IMPACT := 0.7 ## Klibin darbe anı; `klip_sn` yazılmamışsa boyu buradan çıkar.
 enum { WAVE = 2, AREA = 4, PATH = 5, WRITING = 6, PULL = 7, CONE = 8 } ## leke.gdshader türleri.
 
@@ -52,6 +55,7 @@ static func area(s: RefCounted, i: int, now: Dictionary, what: String, at: Vecto
 
 static func tick_signs(s: RefCounted, delta: float) -> void:
 	s.Act3.Carts.tick(s, delta)
+	Last.tick(s, delta)
 	for n in range(s.signs.size() - 1, -1, -1):
 		s.signs[n]["left"] -= delta
 		if s.signs[n]["left"] <= 0.0:
@@ -126,6 +130,8 @@ static func forget(s: RefCounted, i: int) -> void:
 
 static func act(s: RefCounted, i: int, delta: float, hero: Vector3, data: Dictionary) -> void:
 	var m: Dictionary = s.mind[i]
+	if Last.holds(s, i, delta):
+		return
 	var stage := 1
 	for limit: float in data["evre_esikleri"]:
 		stage += int(s.hp[i] / float(m["tam"]) <= limit)
@@ -160,16 +166,19 @@ static func act(s: RefCounted, i: int, delta: float, hero: Vector3, data: Dictio
 		return
 	m["son"] = pick
 	m["bek"][pick] = float(data["hamleler"][pick]["bekleme"])
+	m["kez_%d" % pick] = int(m.get("kez_%d" % pick, 0)) + 1
 	m["dinlen"] = float(data["hamle_ara"][s.phase[i] - 1])
 	s.boss_moves += 1
 	begin(s, i, data["hamleler"][pick], hero)
 
-## Evresine açık, beklemesi dolmuş, en uzun bekleyen; aynısı art arda gelmez.
+## Evresine açık (`evre`..`son_evre`), hakkı (`kez`) ve beklemesi dolmuş, en uzun bekleyen; aynısı art arda gelmez.
 static func choose(m: Dictionary, moves: Array, stage: int, gap: float) -> int:
 	var best := -1
 	for k in moves.size():
 		var move: Dictionary = moves[k]
 		if int(move.get("evre", 1)) > stage or k == int(m.get("son", -1)) or m["bek"][k] > 0.0 or gap > float(move.get("en_cok_m", 99.0)):
+			continue
+		if stage > int(move.get("son_evre", 99)) or int(m.get("kez_%d" % k, 0)) >= int(move.get("kez", 99)):
 			continue
 		if best < 0 or m["bek"][k] < m["bek"][best]:
 			best = k

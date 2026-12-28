@@ -10,6 +10,7 @@ uniform float yanan = 0.0;     // I'den başlayarak yanan rakam sayısı (0-12).
 uniform float akrep = -0.0087; // Radyan, saat yönü; on ikiye bir var.
 uniform float yelkovan = -0.1047;
 uniform float uyari = 0.0;     // Akrebin süpüreceği yay turuncu yanar (radyan, saat yönü).
+uniform float uyari_y = 0.0;   // Yelkovanınki.
 uniform float kirik = 0.0;     // 0-1: çatlaklar göbekten kıyıya yürür.
 uniform float ince = 1.0;      // 0: düşük kalite, tek sıra çark.
 varying vec3 yer;
@@ -140,12 +141,17 @@ void fragment() {
 	renk = mix(renk, metal, pirinc);
 	renk *= 1.0 - 0.45 * smoothstep(0.22, 0.0, cember) * (1.0 - pirinc);
 
-	// Akrebin yolu: bir saniye önceden turuncu
-	if (uyari > 0.0) {
-		float once = mod(a - akrep, TUR);
-		float serit = step(once, uyari) * step(2.5, r) * step(r, 9.6);
-		renk = mix(renk, vec3(1.0, 0.42, 0.08), serit * (0.22 + 0.25 * smoothstep(uyari - 0.08, uyari, once)));
-		parla += serit * 0.35;
+	// Kolların yolu: bir saniye önceden turuncu, kola yaklaştıkça koyu; içinde kola doğru akan çizikler
+	for (int k = 0; k < 2; k++) {
+		float yay = k == 0 ? uyari : uyari_y;
+		if (yay > 0.0) {
+			float once = mod(a - (k == 0 ? akrep : yelkovan), TUR);
+			float serit = step(once, yay) * step(1.7, r) * step(r, 9.6);
+			float uc = smoothstep(yay - 0.06, yay - 0.02, once);
+			float cizik = smoothstep(0.55, 0.9, abs(sin(r * 5.0 + noise(p * 2.0) * 3.0))) * (1.0 - once / yay);
+			renk = mix(renk, vec3(1.0, 0.30, 0.04), serit * (0.20 + 0.45 * uc + 0.35 * cizik + 0.18 * smoothstep(9.3, 9.55, r)));
+			parla += serit * (0.30 + 0.9 * uc + 0.5 * cizik);
+		}
 	}
 	// Kollar: yelkovan XII'nin bir dakika gerisinde
 	vec2 ya = vec2(sin(yelkovan), -cos(yelkovan));

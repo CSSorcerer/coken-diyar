@@ -6,10 +6,12 @@ var bosses: Array = []
 var letters: Array = [] ## Okunma sırasıyla LETTER_nn.
 var heard: Array = [] ## Bir kez söylenen sözlerin anahtarları.
 var seen: Array = [] ## Gösterilen perde ekranları (ACT_2_OPEN...).
+var son := "" ## Seçilen son: "teslim" ya da "iade" (GDD 16); boş: henüz seçilmedi.
+var deneme := 0 ## Müdür'e kaç kez teslim denendi: kapıdaki kâğıt, saatin vuruşu.
 var hub := "" ## Son dinlenilen konak; "" Fenerli Köy.
 
 func pack() -> Dictionary:
-	return {"boss": bosses, "mektup": letters, "soz": heard, "ekran": seen, "konak": hub}
+	return {"boss": bosses, "mektup": letters, "soz": heard, "ekran": seen, "konak": hub, "son": son, "deneme": deneme}
 
 func unpack(saved: Dictionary) -> void:
 	bosses = saved.get("boss", []).duplicate()
@@ -17,6 +19,8 @@ func unpack(saved: Dictionary) -> void:
 	heard = saved.get("soz", []).duplicate()
 	seen = saved.get("ekran", []).duplicate()
 	hub = saved.get("konak", "")
+	son = saved.get("son", "")
+	deneme = int(saved.get("deneme", 0))
 
 ## Listeye bir kez ekler; ilk kezse doğru döner.
 static func mark(list: Array, what: String) -> bool:

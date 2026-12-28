@@ -8,6 +8,7 @@ const Events := preload("res://tools/vitrin_olay.gd")
 const Land := preload("res://tools/vitrin_mekanik.gd")
 const Act2 := preload("res://tools/vitrin_perde2.gd")
 const Act3 := preload("res://tools/vitrin_perde3.gd")
+const Last := preload("res://tools/vitrin_son.gd")
 const Beasts := preload("res://tools/vitrin_canavar.gd")
 
 var main: Node
@@ -93,6 +94,8 @@ func _process(_delta: float) -> bool:
 			Act2.start(main, args[1].trim_prefix("perde2:"))
 		if args[1].begins_with("perde3:"):
 			Act3.start(main, args[1].trim_prefix("perde3:"))
+		if args[1].begins_with("son:"):
+			Last.start(main, args[1].trim_prefix("son:"))
 		if args[1].begins_with("canavar:"):
 			Beasts.show(main, args[1])
 		if args[1] == "ganimet":
@@ -127,6 +130,8 @@ func _process(_delta: float) -> bool:
 	if args[1].begins_with("perde3:"):
 		Act3.step(main, args[1].trim_prefix("perde3:"), n)
 		Act3.look(main, args[1].trim_prefix("perde3:"))
+	if args[1].begins_with("son:"):
+		Last.step(main, args[1].trim_prefix("son:"), n)
 	if args[1] == "olum" and n == 30:
 		swarm.damage_area(hero.position, 30.0, 99999.0)
 	if args[1] == "sira":

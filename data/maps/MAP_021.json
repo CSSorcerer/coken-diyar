@@ -35,5 +35,12 @@
  "hedef_seviye": [
   24,
   25
- ]
+ ],
+ "mekanik": [
+  {
+   "tur": "kadran"
+  }
+ ],
+ "dayanim": 5.4,
+ "esya_seviyesi": 32
 }

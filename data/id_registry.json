@@ -253,7 +253,7 @@
  },
  "BOS_004": {
   "ad": "Son Posta Müdürü",
-  "status": "planned"
+  "status": "active"
  },
  "BOS_005": {
   "ad": "Boss 5",
@@ -2328,7 +2328,7 @@
  },
  "MAP_021": {
   "ad": "Bir Dakika Kala",
-  "status": "planned"
+  "status": "active"
  },
  "MAP_020": {
   "ad": "Ölü Mektuplar Dairesi",

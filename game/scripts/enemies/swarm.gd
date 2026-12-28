@@ -212,7 +212,7 @@ func damage_points(points: Array[Vector3], radius: float, amount: float, type :=
 
 ## Son elemanı boşalan yere taşır; dolaşan kod sondan başa gitmeli.
 func _remove(i: int, fell: bool) -> void:
-	if not fell and Act3.keeps(self, i): return # Buz tuttu, kalkacak.
+	if not fell and (Act3.keeps(self, i) or Moves.Last.keeps(self, i)): return # Buz tuttu ya da diz çöktü.
 	var at := pos[i]
 	var data: Dictionary = defs[kind[i]].merged({"look": look[i], "etkiler": fx[i].keys(), "boy": mind[i].get("boy", 1.0)})
 	data["tecrube"] *= RANKS[champion[i]]["tecrube"] * power

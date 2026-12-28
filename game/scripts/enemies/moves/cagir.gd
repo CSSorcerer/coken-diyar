@@ -4,6 +4,8 @@ extends RefCounted
 static func begin(s: RefCounted, i: int, now: Dictionary, _hero: Vector3) -> void:
 	var move: Dictionary = now["veri"]
 	now["yer"] = []
+	if not s.defs.has(move["kim"]): # Verisi henüz gelmemiş yavru.
+		return
 	var turn: float = s.rng.randf() * TAU
 	for n in int(move["adet"]):
 		var at: Vector3 = s.pos[i] + Vector3.RIGHT.rotated(Vector3.UP, turn + TAU * n / float(move["adet"])) * (s.girth(i) + 1.9)

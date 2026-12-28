@@ -155,6 +155,10 @@ def yayla(ad, rx, ry, n):
     for k in range(5): y = -ry * .6 + k * ry * .3; w = rx * .7 * math.sqrt(max(.05, 1 - (y / ry) ** 2)); g.append(boru([(V(-w + 2 * w * j / 6, y + .08 * math.sin(j * 1.3 + k), .034 if abs(y) < ry * .5 else .02), .03) for j in range(7)], KUM, 4, .5))
     g += [midye((RR(-rx, rx) * .6, RR(-ry, ry) * .6, .03), RR(.05, .08), (RR(-1, 1), RR(-1, 1), .5)) for k in range(n)] + [put(orb(.09, SEDEF, 1, .02, scale=(1.2, .8, .3)), (rx * .3, -ry * .35, .07))]
     return g
+# Altı mektup, sobanın üstünde ipte kurur (QST_022 bitince): Yusuf ilk kez bir şeyi ateşin yanında yakmadan tutuyor.
+o = [boru([(V(-1.0, 0, -.05), .04), (V(-.98, 0, 1.75), .032)], DIREK, 5), boru([(V(1.0, 0, -.05), .04), (V(.98, 0, 1.75), .032)], DIREK, 5), ip((-.98, 0, 1.7), (.98, 0, 1.7), .07, .01, 6)]
+for k in range(6): x = -.75 + k * .3; o += zarf((x, -.02, 1.5 - .06 * (1 - (x / .98) ** 2)), (math.pi / 2, RR(-.12, .12), 0), .24, k != 3) + [B((.02, .03, .07), GUVERTE, (x, -.01, 1.63 - .06 * (1 - (x / .98) ** 2)), rough=0, bevel=0)]
+ekle("mektup_ipi", o)
 ekle("kum_0", yayla("kum_0", 2.3, 1.5, 4)); ekle("kum_1", yayla("kum_1", 1.5, 1.2, 2) + [yosun((-.6, .3, .04), .35, 1.0), ip((-.5, -.5, .07), (.6, -.2, .07), -.0, .02, 6)])
 
 # ================= Şehir: çamaşır ipi (16: 36). Hepsi yana uçmuşken durmuş; ucunda tek çorap. "camasir"ın dönme yeri iptir (z=0).
@@ -171,6 +175,7 @@ ekle("camasir", o)
 o = [plate([(-.24, -.33), (.24, -.33), (.24, .33), (-.24, .33)], .008, KAGIT, under=True)] + [B((.36 - (k % 3) * .07, .018, .004), MUREKKEP, (-(k % 3) * .035, .2 - k * .065, .011), rough=0, bevel=0) for k in range(6)] + [B((.3, .035, .004), MUREKKEP, (0, .28, .011), rough=0, bevel=0), put(lathe([(.06, 0), (.045, .012)], MUHUR, 9, .003), (.13, -.24, .008))]
 ekle("emir", o)
 def resim(ad, ici): ekle(ad, [plate([(-.23, -.17), (.23, -.17), (.23, .17), (-.23, .17)], .006, KAGIT, under=True)] + ici + [put(orb(.016, PIRINC, 1, 0), (0, .15, .01))])
+ekle("cizim_yer", [plate([(-.23, -.17), (.23, -.17), (.23, .17), (-.23, .17)], .006, KETEN)] + [put(orb(.016, PIRINC, 1, 0), (0, .15, .008))]) # Duvarda resmin açık renkli yeri
 C = lambda pts, m, z=.007: put(plate(pts, .004, m), (0, 0, z))
 resim("cizim_0", [C([(-.1, -.12), (.06, -.12), (.06, .0), (-.02, .09), (-.1, 0)], BEZ), C([(-.05, -.12), (0, -.12), (0, -.05), (-.05, -.05)], SARI, .011), put(lathe([(.045, 0), (.04, .004)], SARI, 9, 0), (.15, .09, .007)), B((.42, .02, .004), YOSUN, (0, -.13, .009), rough=0, bevel=0)]) # Ev
 resim("cizim_1", [C([(-.15, -.05), (.12, -.05), (.07, -.11), (-.1, -.11)], LACI), C([(-.02, -.04), (-.02, .11), (.1, -.02)], KETEN), B((.4, .02, .004), SU, (0, -.13, .009), rough=0, bevel=0), B((.12, .012, .004), LACI, (.12, .11, .009), (0, 0, .3), 0, 0)]) # Kayık, denizi altında

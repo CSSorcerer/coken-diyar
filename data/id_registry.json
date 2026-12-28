@@ -2990,10 +2990,6 @@
   "ad": "Boyanmış konak takımı",
   "status": "active"
  },
- "MDL_105": {
-  "ad": "Gelgit Konağı ve 4. perde eşyaları",
-  "status": "active"
- },
  "MDL_110": {
   "ad": "Boyanmış Tavuk Büyücüsü",
   "status": "active"
@@ -3520,6 +3516,58 @@
  },
  "SFX_210": {
   "ad": "buhar püskürür: vana atar, ızgara titrer",
+  "status": "active"
+ },
+ "MDL_105": {
+  "ad": "Gelgit Konağı ve 4. perde eşyaları",
+  "status": "active"
+ },
+ "MUS_017": {
+  "ad": "Gelgit Konağı: ezgi kayık gibi sallanır, son notası eksik",
+  "status": "active"
+ },
+ "MUS_018": {
+  "ad": "çevre: tepedeki deniz, kuru iskele, gemi gövdesi",
+  "status": "active"
+ },
+ "MUS_019": {
+  "ad": "Batık Şehir: ezgi suyun altından; koro ve cam",
+  "status": "active"
+ },
+ "MUS_020": {
+  "ad": "Kül Ocağı: ezgi kürek vuruşunda, kalın tellerde",
+  "status": "active"
+ },
+ "MUS_021": {
+  "ad": "Saat Kulesi: ezgi tıkırtıyla yürür, dördüncü vuruş hep eksik",
+  "status": "active"
+ },
+ "MUS_022": {
+  "ad": "çevre: ocağın ve kulenin makinesi; kor uğultusu, uzak dişli",
+  "status": "active"
+ },
+ "SFX_251": {
+  "ad": "gemi çanı: tuzlanmış pirinç, ipli tokmak iki kez değer",
+  "status": "active"
+ },
+ "SFX_252": {
+  "ad": "ocak kapağı kapanır: menteşe, demir, ateşin son nefesi",
+  "status": "active"
+ },
+ "SFX_253": {
+  "ad": "regülatör durur: iki tık, sıkışan zarf, boşalan zemberek, kulenin nefesi",
+  "status": "active"
+ },
+ "SFX_254": {
+  "ad": "kâğıt ters döner: kenarı kalkar, havada açılır, yatar",
+  "status": "active"
+ },
+ "SFX_255": {
+  "ad": "uzakta bir zil, sonra açılan kapı; kimse çıkmaz",
+  "status": "active"
+ },
+ "SFX_256": {
+  "ad": "kedi yer ve mırlar: küçük lokmalar, boğazda titreşim",
   "status": "active"
  }
 }

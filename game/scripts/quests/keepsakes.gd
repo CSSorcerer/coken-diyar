@@ -66,7 +66,8 @@ func _process(delta: float) -> void:
 		_place = place
 		clear()
 		_relight()
-		spots.settle()
+		spots.settle(true)
+		main.traps.land.open("hikaye") # 4. perdenin dokunulan hikâyeleri; başka yerde boştur.
 	_sync()
 	_murmur(delta)
 	_time += delta
@@ -216,18 +217,7 @@ func _find(thing: Dictionary) -> void:
 		main.room.painted.furnish([["isik", spot.x, spot.z, 0, 0.8, data["isik"][1]]])
 	if data.has("yanar"):
 		_burn(thing["at"], data["yanar"])
-	if data.has("cevrilir"): # Makas döner, o hattın vagonu bulunduğu uçta kalır; sonuncusu hepsini susturur.
-		var rail := spots.rail_trap(thing["at"])
-		if not rail.is_empty():
-			main.traps.close(rail["id"], rail["tile"])
-		spots.settle()
-		main.traps.land.say("ray_titrer", thing["at"])
-	Audio.play("SFX_007", 0.7)
-	main.camera.shake(0.05)
-	var props: Object = main.arsenal_view.arsenal.props
-	if props and props.w.alive:
-		props.w.puffs.embers(thing["at"] + Vector3(0, 0.4, 0), 10, 1.8)
-		props.w.puffs.dust(thing["at"], 3, 0.8, Vector3.ZERO, 0.35)
+	spots.answer(id, data, thing["at"])
 	var step: int = main.quests.progress(id)
 	var key := "%s_FOUND_%d" % [id, step]
 	if data.has("yanar") or tr(key) != key or tr(id + "_FIND") == id + "_FIND":

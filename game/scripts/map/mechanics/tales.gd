@@ -1,0 +1,115 @@
+extends "res://game/scripts/map/mechanics/kind.gd"
+## 4. perdenin dokunulan küçük hikâyeleri (GDD 16: 35-43). Bölge mekaniği gibi çalışır ama oyunu değiştirmez; konağa yakın durunca düğme çıkar.
+## Hikâyeler iki dosyadadır: tales_city.gd (kedi, çamaşır, heykel), tales_brass.gd (emir, resimler, numara, zil, ayak izleri).
+## Büyük Saat da buradan duyulur: vurmaya yeltenir, vuramaz. Kahraman tek cümle söyler, ipteki çamaşır bir an sallanır.
+
+const SETS := {"sehir": "tales_city", "ocak": "tales_brass", "kule": "tales_brass"}
+const Glow := preload("res://game/scripts/fx/glow.gd")
+
+var spots: Array[Dictionary] = [] ## {"ad", "at", "is": Callable, "hazir": Callable?}: dokunulacak yerler.
+var close := {} ## Yanında durulan; yoksa {}.
+var tale: RefCounted ## Bölgenin hikâye dosyası.
+var clock := 0.0
+var _strike := 0.0
+
+static func tells(look: Dictionary) -> bool:
+	return SETS.has(look.get("duzen", ""))
+
+func settle() -> void:
+	if land.room.painted == null or not tells(land.room.painted.theme):
+		return
+	_strike = rng.randf_range(cfg["saat_ilk"][0], cfg["saat_ilk"][1])
+	tale = (load("res://game/scripts/map/mechanics/%s.gd" % SETS[land.room.painted.theme["duzen"]]) as GDScript).new()
+	tale.begin(self)
+
+func clear() -> void:
+	spots.clear()
+	close = {}
+	tale = null
+
+func add(tag: String, at: Vector3, work: Callable, ready := Callable()) -> void:
+	spots.append({"ad": tag, "at": at, "is": work, "hazir": ready})
+
+func tick(delta: float) -> void:
+	close = {}
+	if tale == null or not land.active():
+		return
+	clock += delta
+	var best: float = cfg["yakin"]
+	for spot: Dictionary in spots:
+		var gap: float = land.flat(spot["at"], land.player.position)
+		if gap < best and (not (spot["hazir"] as Callable).is_valid() or spot["hazir"].call()):
+			best = gap
+			close = spot
+	_strike -= delta
+	if _strike <= 0.0:
+		_strike = rng.randf_range(cfg["saat_ara"][0], cfg["saat_ara"][1])
+		strike()
+	tale.tick(delta)
+
+func draw(s: Node3D, delta: float) -> void:
+	if tale:
+		tale.draw(s, delta)
+
+func offer() -> String:
+	return land.tr("TALE_%s_DO" % close["ad"]) if not close.is_empty() else ""
+
+func use() -> void:
+	if not close.is_empty():
+		(close["is"] as Callable).call(close)
+
+## Saat vurmaya yeltenir: tek boğuk vuruş, gerisi gelmez. Boss yenildiyse gerçekten vurur (ACT_4_CLOSE).
+func strike() -> void:
+	land.say("saat_yeltenir", land.player.position)
+	var s: Node3D = land.stage()
+	if s:
+		s.shaken.emit(0.1)
+	tale.struck()
+	if land.main and rng.randf() < float(cfg["saat_soz"]):
+		tell("%s_CHIME" % land.main.class_id)
+
+## Ekranın altındaki hikâye satırı; `once`: kahramanın yolunda bir kez söylenir.
+func tell(key: String, once := false) -> void:
+	if land.main == null or not land.main.has_node("Emanetler"):
+		return
+	if once and not land.main.hero.journey.mark(land.main.hero.journey.heard, key):
+		return
+	if land.tr(key) != key:
+		land.main.get_node("Emanetler").tell(land.tr(key))
+
+func beaten() -> bool:
+	return land.main != null and land.main.hero.journey.bosses.has("BOS_004")
+
+## Ayakta duran `kind` türü süsler, yer sırasıyla: aynı tohumda hep aynı sıra.
+func props(kind: String) -> Array:
+	var out: Array = []
+	for list: Array in land.room.painted.props.values():
+		out.append_array(list.filter(func(p: Dictionary) -> bool: return p["tur"] == kind and land.inside(p["at"]) and not p.has("kirik")))
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["at"].z * 1000.0 + a["at"].x < b["at"].z * 1000.0 + b["at"].x)
+	return out
+
+## Parçayı bölgenin çizimine ekler; karosuyla birlikte düşer. `on`: karosunu taşıyan süsün yeri.
+func lay(part: String, pose: Transform3D, on := Vector3.INF) -> Dictionary:
+	var layers: Node3D = land.room.painted.layers
+	return layers.add(part, pose.origin, pose.basis, Color.WHITE, layers.cell_of(pose.origin if on == Vector3.INF else on))
+
+func move(item: Dictionary, pose: Transform3D) -> void:
+	land.room.painted.layers.move(item, pose)
+
+## Yola yakın ama yolun dışında, çevresi boş bir karo; yoksa INF.
+func corner(way: Array, share: float, wide: float) -> Vector3:
+	var best := Vector3.INF
+	var cost := INF
+	var aim: Vector3 = way[int((way.size() - 1) * share)]
+	for tile: int in land.room.grid.state.size():
+		var at: Vector3 = land.room.tile_center(tile)
+		if not land.free_tile(tile) or way.has(at) or land.flat(at, land.main.start_at) < 8.0 or land.flat(at, land.main.exit_at) < 6.0 or not land.room.solids.hit(at, wide).is_empty():
+			continue
+		var gap: float = land.flat(at, aim)
+		if gap < cost:
+			cost = gap
+			best = at
+	return best
+
+func road() -> Array:
+	return land.main.get_node("Emanetler").spots.road()

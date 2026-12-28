@@ -196,6 +196,9 @@ func interact() -> void:
 	if near == "nesne":
 		main.get_node("Emanetler").use()
 		return
+	if near == "hikaye":
+		main.traps.land.by["hikaye"].use()
+		return
 	for person in people:
 		if person["veri"]["id"] != near:
 			continue
@@ -208,6 +211,8 @@ func interact() -> void:
 				say(tr("UI_IDENTIFIED") if Trade.identify_all(main.inventory) > 0 else tr("UI_NOTHING"))
 			"gezgin":
 				main.road.speak(person)
+			"sozlesme": # Gece Memuru: ulaşmamış mektupların defteri ondadır.
+				main.road.letters.open()
 			var job:
 				screen.keeper = near
 				screen.open(job)

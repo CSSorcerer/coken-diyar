@@ -16,8 +16,16 @@
  "nesne": {
   "yer": "regulator",
   "renk": "ffd890",
-  "sonra": ["MDL_105", "takoz"],
-  "sonra_yer": [0, 1.05, 0, 1.0],
+  "sonra": [
+   "MDL_105",
+   "takoz"
+  ],
+  "sonra_yer": [
+   0,
+   1.0,
+   -0.36,
+   1.0
+  ],
   "ses": "regulator_durur"
  }
 }

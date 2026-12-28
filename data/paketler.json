@@ -149,10 +149,6 @@
    4
   ],
   "dosya": [
-   "assets/models/MDL_090.glb",
-   "assets/models/MDL_090_sade.glb",
-   "assets/textures/sehir_renk.jpg",
-   "assets/textures/sehir_kabartma.png",
    "assets/models/MDL_091.glb",
    "assets/models/MDL_091_sade.glb",
    "assets/textures/pirinc_renk.jpg",
@@ -182,6 +178,12 @@
    "assets/models/MDL_102.glb",
    "assets/textures/mudur_renk.jpg",
    "assets/textures/mudur_kabartma.png",
+   "assets/audio/MUS_017.ogg",
+   "assets/audio/MUS_018.ogg",
+   "assets/audio/MUS_019.ogg",
+   "assets/audio/MUS_020.ogg",
+   "assets/audio/MUS_021.ogg",
+   "assets/audio/MUS_022.ogg",
    "assets/audio/SFX_195.ogg",
    "assets/audio/SFX_195_2.ogg",
    "assets/audio/SFX_196.ogg",
@@ -215,7 +217,18 @@
    "assets/audio/SFX_209_2.ogg",
    "assets/audio/SFX_209_3.ogg",
    "assets/audio/SFX_210.ogg",
-   "assets/audio/SFX_210_2.ogg"
+   "assets/audio/SFX_210_2.ogg",
+   "assets/audio/SFX_251.ogg",
+   "assets/audio/SFX_251_2.ogg",
+   "assets/audio/SFX_252.ogg",
+   "assets/audio/SFX_252_2.ogg",
+   "assets/audio/SFX_253.ogg",
+   "assets/audio/SFX_253_2.ogg",
+   "assets/audio/SFX_254.ogg",
+   "assets/audio/SFX_254_2.ogg",
+   "assets/audio/SFX_254_3.ogg",
+   "assets/audio/SFX_255.ogg",
+   "assets/audio/SFX_256.ogg"
   ]
  },
  "102": {

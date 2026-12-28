@@ -1,0 +1,26 @@
+{
+ "id": "ITM_170",
+ "ad": "Önce Sen",
+ "yuva": "silah",
+ "sinif": "CHR_004",
+ "silah": "WPN_015",
+ "seviye": 22,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 17
+ },
+ "boyut": [
+  1,
+  3
+ ],
+ "simge": {
+  "tur": "pike",
+  "renk": "e06048",
+  "malzeme": "warmsteel,ribbon"
+ },
+ "sabit": {
+  "can": 0.12,
+  "hasar": 0.15,
+  "oldurme_can": 5
+ }
+}

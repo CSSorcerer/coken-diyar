@@ -1,0 +1,27 @@
+{
+ "id": "SKL_180",
+ "ad": "Küreğin Düzü",
+ "sinif": "CHR_004",
+ "agac": "kurek",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "nova",
+ "mana": 8,
+ "bekleme": 1.4,
+ "hasar": 22,
+ "hasar_seviye": 9,
+ "yaricap": 2.5,
+ "etki": {
+  "sersem": {
+   "guc": 1.0,
+   "sure": 0.5
+  }
+ },
+ "gerekli_seviye": 1,
+ "satir": 0,
+ "sutun": 0,
+ "hasar_turu": "fiziksel",
+ "koni": 0.96,
+ "klip": "attack",
+ "savur": 0.5
+}

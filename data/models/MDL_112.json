@@ -4,7 +4,7 @@
  "sahip": "CHR_004",
  "betik": "tools/blender/MDL_112.py",
  "dosya": "assets/models/MDL_112.glb",
- "ucgen_butce": 9000,
+ "ucgen_butce": 6000,
  "klipler": [
   "idle",
   "run",
@@ -14,8 +14,11 @@
   "hit",
   "die",
   "dig",
+  "tunnel",
   "emerge",
   "scold",
+  "thrust",
+  "touch",
   "rest"
  ],
  "kemik_en_cok": 48

@@ -14,10 +14,11 @@ const SETS := {"MDL_024": "mezarlik", "MDL_025": "kurye", "MDL_026": "tumsek", "
 	"MDL_083": "vardiya", "MDL_084": "vardiya", "MDL_085": "kafesli", "MDL_086": "kafesli", "MDL_087": "donuk", "MDL_088": "donuk", "MDL_089": "ustabasi",
 	"MDL_080": "maden", "MDL_081": "kirik_maden", "MDL_103": "yol_kisi", "MDL_104": "konak",
 	"MDL_110": "tavuk", "MDL_114": "kulucka",
-	"MDL_111": "sovalye", "MDL_117": "kiler"} ## Boyanmış modellerin atlası.
+	"MDL_111": "sovalye", "MDL_117": "kiler",
+	"MDL_112": "nine", "MDL_115": "gomu"} ## Boyanmış modellerin atlası.
 
 const PackList := preload("res://game/scripts/core/pack_list.gd")
-const HEROES := {"kurye": 0.62, "tavuk": 1.05, "sovalye": 0.85} ## Kendi fenerinin altında duranların boya parlaklığı: patlamasın, kararmasın.
+const HEROES := {"kurye": 0.62, "tavuk": 1.05, "sovalye": 0.85, "nine": 0.85} ## Kendi fenerinin altında duranların boya parlaklığı: patlamasın, kararmasın.
 const THIN := "_sade"
 const TOWN_KIT := "MDL_031" ## Kasaba hep kuruludur.
 

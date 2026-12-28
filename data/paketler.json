@@ -237,5 +237,40 @@
    "assets/audio/SFX_194_3.ogg",
    "assets/audio/SFX_194_4.ogg"
   ]
+ },
+ "104": {
+  "gerek": [
+   104
+  ],
+  "dosya": [
+   "assets/models/MDL_112.glb",
+   "assets/textures/nine_renk.jpg",
+   "assets/textures/nine_kabartma.png",
+   "assets/models/MDL_115.glb",
+   "assets/textures/gomu_renk.jpg",
+   "assets/textures/gomu_kabartma.png",
+   "assets/arayuz/kahraman_CHR_004.webp",
+   "assets/audio/SFX_211.ogg",
+   "assets/audio/SFX_211_2.ogg",
+   "assets/audio/SFX_211_3.ogg",
+   "assets/audio/SFX_212.ogg",
+   "assets/audio/SFX_212_2.ogg",
+   "assets/audio/SFX_212_3.ogg",
+   "assets/audio/SFX_213.ogg",
+   "assets/audio/SFX_213_2.ogg",
+   "assets/audio/SFX_214.ogg",
+   "assets/audio/SFX_215.ogg",
+   "assets/audio/SFX_215_2.ogg",
+   "assets/audio/SFX_216.ogg",
+   "assets/audio/SFX_217.ogg",
+   "assets/audio/SFX_217_2.ogg",
+   "assets/audio/SFX_218.ogg",
+   "assets/audio/SFX_219.ogg",
+   "assets/audio/SFX_219_2.ogg",
+   "assets/audio/SFX_219_3.ogg",
+   "assets/audio/SFX_220.ogg",
+   "assets/audio/SFX_221.ogg",
+   "assets/audio/SFX_222.ogg"
+  ]
  }
 }

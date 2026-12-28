@@ -1,0 +1,19 @@
+{
+ "id": "SKL_200",
+ "ad": "Demli Çay",
+ "sinif": "CHR_004",
+ "agac": "eski",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "guclen",
+ "mana": 14,
+ "bekleme": 14,
+ "sure": 8,
+ "mana_sn": 3,
+ "gerekli_seviye": 1,
+ "satir": 0,
+ "sutun": 0,
+ "iyilestir": 0.14,
+ "iyilestir_seviye": 0.014,
+ "klip": "cast"
+}

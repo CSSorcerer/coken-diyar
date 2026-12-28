@@ -1,0 +1,35 @@
+{
+ "id": "SKL_181",
+ "ad": "Toprağı Yar",
+ "sinif": "CHR_004",
+ "agac": "kurek",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "alan",
+ "mana": 14,
+ "bekleme": 3.5,
+ "hasar": 28,
+ "hasar_seviye": 11,
+ "yaricap": 1.3,
+ "desen": "cizgi",
+ "uyari": 0.15,
+ "catlat": true,
+ "gerekli_seviye": 6,
+ "on_kosul": "SKL_180",
+ "satir": 1,
+ "sutun": 0,
+ "hasar_turu": "fiziksel",
+ "adet": 4,
+ "sure": 0.5,
+ "tek": true,
+ "klip": "dig",
+ "etki": {
+  "yavas": {
+   "guc": 0.35,
+   "sure": 1.5
+  }
+ },
+ "sinerji": {
+  "SKL_180": 0.05
+ }
+}

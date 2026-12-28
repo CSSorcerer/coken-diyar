@@ -1357,3 +1357,99 @@ UI_HERO_LOST,"Bağlantı koptu, yolda bekliyor… %%%d","Connection lost, waitin
 UI_TREE_SOGUK,Soğuk,Cold
 UI_TREE_KAPAK,Kapak,Door
 UI_TREE_KILER,Kiler,Larder
+BOS_001_CHR_004,Geç kaldın hanım. Çay soğudu.,"You're late, my dear. The tea's gone cold."
+WPN_014_NAME,Mezarcı Küreği,Gravedigger's Spade
+WPN_015_NAME,Kapı Demiri,Cemetery Pike
+SKL_180_NAME,Küreğin Düzü,Flat of the Spade
+SKL_180_DESC,"Küreğin düzüyle vurur, sersemletir.",The polite side of the spade. Stuns.
+SKL_181_NAME,Toprağı Yar,Break Ground
+SKL_181_DESC,Önünde bir çizgi boyunca yeri yarar.,Split the earth in a line. Weak floor gives way.
+SKL_182_NAME,Sağlam Bel,Strong Back
+SKL_182_DESC,Hasarın artar.,Sixty years of digging. It adds up.
+SKL_183_NAME,Taş İndir,Headstone
+SKL_183_DESC,Mezar taşı düşürür; taş bir süre yolu keser.,"Drop a headstone. It stays a while, and so do they."
+SKL_184_NAME,Alttan,Under and Up
+SKL_184_DESC,"Yerin altından geçer, çıkarken savurur.",Dig in here. Come up there. Mind your heads.
+SKL_185_NAME,Nasır,Callused
+SKL_185_DESC,Savunman artar.,Skin like a good boot.
+SKL_186_NAME,Altüst,Upheaval
+SKL_186_DESC,Çevrende bütün zemini kaldırır.,Heave the whole plot over.
+SKL_187_NAME,Altı Ayak,Six Feet
+SKL_187_DESC,Çukur açar; canı azalan düşman gömülür.,Open a proper grave. Foes near their end do not climb out.
+SKL_190_NAME,Açık Mezar,Open Grave
+SKL_190_DESC,Düşeni tutan bir çukur kazar.,Dig a hole. Something will come along that fits.
+SKL_191_NAME,Mezar Mumu,Grave Candle
+SKL_191_DESC,Işık atan bir mum diker.,"Set a candle. It watches over you, in its way."
+SKL_192_NAME,İyi Toprak,Good Soil
+SKL_192_DESC,Çukur ve mumların güçlenir.,Your graves and candles bite harder.
+SKL_193_NAME,Rahat Uyu,Rest Now
+SKL_193_DESC,İşaretler; ölünce sana can ve toprak verir.,"Name a foe. When it lies down, you are given a little back."
+SKL_194_NAME,Ödünç Eller,Borrowed Hands
+SKL_194_DESC,Topraktan çıkan eller düşmanı tutar.,Hands come up out of the ground and ask them to wait.
+SKL_195_NAME,İsimleri Hatırla,Keep the Names
+SKL_195_DESC,İşaret ve yavaşlatma uzar.,You remember all of them. It makes everything last longer.
+SKL_196_NAME,Cenaze Alayı,Procession
+SKL_196_DESC,Dört fenerci ruh sıra olup yürür.,"Four lantern-bearers walk ahead of you, in step."
+SKL_197_NAME,Gömdüğüm Herkes,Everyone I Buried
+SKL_197_DESC,Gömdüğün herkes on saniye yanında durur.,"They were all fond of you. For ten seconds, they show it."
+SKL_200_NAME,Demli Çay,Strong Tea
+SKL_200_DESC,Can ve nefes yeniler.,Black as the pit and twice as good for you.
+SKL_201_NAME,Azar,Scolding
+SKL_201_DESC,Düşmanı kaçırır ve zayıflatır.,They have faced swords. They have not faced this.
+SKL_202_NAME,İnatçı,Stubborn
+SKL_202_DESC,Azami canın artar.,You will go when the work is done.
+SKL_203_NAME,Tuz Çemberi,Salt Circle
+SKL_203_DESC,Sıradan canavarların giremediği bir çember.,A ring of salt. Common things will not cross it.
+SKL_204_NAME,Güve Duası,Moth Prayer
+SKL_204_DESC,Çevrende ışıklı güveler döner ve yakar.,Bright moths circle your lamp and settle on your enemies.
+SKL_205_NAME,Yaşlı Gözler,Old Eyes
+SKL_205_DESC,Daha iyi ganimet.,You see what others walk past.
+SKL_206_NAME,Yerine Yatır,Lay to Rest
+SKL_206_DESC,Altın ışık düşmandan düşmana atlar.,"A thread of gold light passes from one to the next, tucking them in."
+SKL_207_NAME,Daha Değil,Not Yet
+SKL_207_DESC,Süre içinde ölürsen kalkarsın.,"If you fall while this holds, you get up again. You are busy."
+UI_TREE_KUREK,Kürek,Spade
+UI_TREE_GOMU,Gömü,Burial
+UI_TREE_ESKI,Eski Usul,Old Ways
+UI_RES_BREATH,Nefes,Breath
+UI_RES_SOIL,Toprak,Soil
+CHR_004_INTRO,"Köyde herkesi o gömdü. Kocası artık durmadan kazıyor. Küreğini aldı, onu eve götürecek.",She has buried everyone in the village. Now her husband will not stop digging. She has taken her spade and gone to bring him home.
+CHR_004_HURT,Daha değil.,Not yet.
+CHR_004_LOW,Kendi yerimi seçtim ben. Burası değil.,I've picked my plot. This isn't it.
+CHR_004_CHIME,Duydum. Sağır değilim.,"I heard. I'm old, not deaf."
+UI_RES_BREATH_HUY,"Yakınında ölen her canavar sepetine bir avuç toprak bırakır. Sıradaki Gömü yeteneği hepsini harcar, avuç başına %12 güçlenir.",Every foe that falls near her leaves a handful of soil in the basket. The next Burial skill spends it all and grows 12% stronger for each.
+UI_SK_TOPRAK,Harcanan her toprak,Each soil spent
+UI_SK_OLUNCE_CAN,Ölünce verdiği can,Healing when it dies
+UI_SK_OLUNCE_TOPRAK,Ölünce verdiği toprak,Soil when it dies
+UI_SK_GOM,Canı bunun altına düşen gömülür,Buries foes with less health than
+UI_SK_ENGEL,Yolu kestiği süre,Blocks the way for
+UI_SK_GIREMEZ,Sıradan canavarlar giremez,Common foes cannot enter
+UI_SK_DIRILT,Kalktığında canın,Health when you rise
+UI_SK_MANA_SN,Saniyede kaynak,Resource per second
+UI_SK_CATLAT,Zayıf zemini çökertir,Weak ground gives way
+UI_SK_BAGLI,Tutma,Hold
+UI_SK_MENZIL_ATES,Atış menzili,Reach of its light
+CHR_004_BOS_1,"Biliyorum. İçinde sen yoktun, tadı da yoktu. Bırak artık küreği, bey.","I know, love. It wasn't worth drinking without you. Put the spade down now."
+CHR_004_BOS_2,Kimin için kazıyorsun sen bunu? Herkes yattı. Bir sen kaldın.,Who are you digging that one for? They're all asleep. There's only you left.
+CHR_004_BOS_3,O kürek benim babamın. Dikkatli savur.,That was my father's spade. Mind how you swing it.
+CHR_004_BOS_4,"Hah. Oldu işte. Uyu biraz. Ben buradayım, yanını da kazdım kendime.",There. That's it. Sleep a while. I'm just here. I've dug mine right beside you.
+ITM_161_NAME,Köy Küreği,Village Spade
+ITM_161_LORE,Köyde herkesin bir küreği vardır. Bununkinin sapı en çok tutulanıdır.,Everyone in the village owns a spade. This one's handle has been held the most.
+ITM_162_NAME,Kapı Demiri,Gate Iron
+ITM_162_LORE,"Mezarlık kapısı bir gece sökülmüş. Nine parçasını geri taktırmadı, eline aldı.",The cemetery gate was torn off one night. Granny did not have this bar put back. She kept hold of it.
+ITM_163_NAME,Nemli Kürek,Damp Spade
+ITM_163_LORE,"Yağmurda kazılan yer yumuşaktır, ama insan çabuk üşür. İkisini de bilir.","Ground is soft when it rains, and people get cold quickly. It knows both."
+ITM_164_NAME,Zambaklı Demir,Lily Pike
+ITM_164_LORE,Ucundaki zambak süs diye dövülmüş. Sivri olduğu sonra anlaşılmış.,The lily on the end was forged for show. Only later did anyone notice it was sharp.
+ITM_165_NAME,Sessiz Kürek,The Quiet Spade
+ITM_165_LORE,Ağzına bez sarılmış ki gece kazarken kimse uyanmasın. Aşağıdakiler de.,Cloth is wrapped round the blade so that night digging wakes no one. Below included.
+ITM_166_NAME,Demirci Kargısı,Smith's Long Iron
+ITM_166_LORE,"Demirci, babasının mezarı için para almak istemeyen Nine'ye bunu dövmüş.",The smith forged this for Granny when she would not take money for his father's grave.
+ITM_167_NAME,Ay Ağzı,Moonmouth
+ITM_167_LORE,Her akşam taşa çekilir. Karanlıkta yolu ağzının parlaklığından bulur.,It goes to the whetstone every evening. In the dark she finds the path by the shine of its edge.
+ITM_168_NAME,Kilitli Kapının Çubuğu,Bar of the Locked Gate
+ITM_168_LORE,Bu kapı hiç açılmamış. Çubuğu eksik olduğu hâlde hâlâ kapalı sanılıyor.,"This gate was never opened. It is missing a bar now, and everyone still believes it is shut."
+ITM_169_NAME,Kırk Yıllık Söz,Forty Years' Promise
+ITM_169_LORE,"Sapına iki isim kazınmış. Biri onun, öbürü aşağıda hâlâ kazanın.","Two names are carved in the handle. One is hers. The other is still digging, down there."
+ITM_170_NAME,Önce Sen,After You
+ITM_170_LORE,"Kapıda karşılaşan iki ihtiyarın kavgası üstüne yazılı: önce sen, yok önce sen.","It carries the whole argument of two old people at a gate: after you. No, after you."

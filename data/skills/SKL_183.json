@@ -1,0 +1,34 @@
+{
+ "id": "SKL_183",
+ "ad": "Taş İndir",
+ "sinif": "CHR_004",
+ "agac": "kurek",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "alan",
+ "mana": 18,
+ "bekleme": 6,
+ "hasar": 56,
+ "hasar_seviye": 19,
+ "yaricap": 2,
+ "uyari": 0.5,
+ "menzil": 8,
+ "etki": {
+  "sersem": {
+   "guc": 1.0,
+   "sure": 0.8
+  }
+ },
+ "engel": 5,
+ "gerekli_seviye": 12,
+ "on_kosul": "SKL_181",
+ "satir": 2,
+ "sutun": 0,
+ "hasar_turu": "fiziksel",
+ "sure": 5,
+ "tek": true,
+ "klip": "dig",
+ "sinerji": {
+  "SKL_181": 0.05
+ }
+}

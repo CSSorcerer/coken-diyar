@@ -1,0 +1,33 @@
+{
+ "id": "SKL_194",
+ "ad": "Ödünç Eller",
+ "sinif": "CHR_004",
+ "agac": "gomu",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "alan",
+ "mana": 18,
+ "bekleme": 8,
+ "hasar": 16,
+ "hasar_seviye": 6,
+ "yaricap": 3,
+ "sure": 4,
+ "menzil": 8,
+ "etki": {
+  "bagli": {
+   "guc": 1.0,
+   "sure": 0.55
+  }
+ },
+ "gerekli_seviye": 12,
+ "on_kosul": "SKL_190",
+ "satir": 2,
+ "sutun": 0,
+ "hasar_turu": "fiziksel",
+ "ara": 1.0,
+ "toprak_harcar": true,
+ "klip": "cast",
+ "sinerji": {
+  "SKL_190": 0.05
+ }
+}

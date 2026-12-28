@@ -26,7 +26,7 @@ func n(id: String, key: String, otherwise := 0.0) -> float:
 	return num(book.skills[id], key, maxi(book.rank(id), 1), otherwise)
 
 func cast(id: String, from: Vector3, facing: Vector3) -> void:
-	var s: Dictionary = book.skills[id]
+	var s: Dictionary = Kinds.Nine.begin(self, id)
 	var spot := _spot(from, facing, n(id, "menzil", 6.0))
 	var way := Vector3(spot.x - from.x, 0, spot.z - from.z)
 	way = way.normalized() if way.length() > 0.05 else facing
@@ -68,7 +68,7 @@ func cast(id: String, from: Vector3, facing: Vector3) -> void:
 	book.acted.emit("kullan", from, {"id": id, "yer": spot, "yon": way})
 
 func damage(id: String) -> float:
-	return book.damage_of(id)
+	return book.damage_of(id) * Kinds.Nine.enrich(self, id)
 
 ## Nişan yeri: farenin gösterdiği, yoksa en yakın canavar, o da yoksa öne doğru.
 func _spot(from: Vector3, facing: Vector3, reach: float) -> Vector3:

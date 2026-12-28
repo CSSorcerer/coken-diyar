@@ -277,7 +277,7 @@
  },
  "CHR_004": {
   "ad": "Mezarcı Nine",
-  "status": "planned"
+  "status": "active"
  },
  "CHR_005": {
   "ad": "Saatçi",
@@ -2456,11 +2456,11 @@
  },
  "WPN_014": {
   "ad": "Mezarcı Küreği",
-  "status": "planned"
+  "status": "active"
  },
  "WPN_015": {
   "ad": "Kapı Demiri",
-  "status": "planned"
+  "status": "active"
  },
  "WPN_016": {
   "ad": "Akrep ve Yelkovan",
@@ -2668,99 +2668,99 @@
  },
  "SKL_180": {
   "ad": "Küreğin Düzü",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_181": {
   "ad": "Toprağı Yar",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_182": {
   "ad": "Sağlam Bel",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_183": {
   "ad": "Taş İndir",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_184": {
   "ad": "Alttan",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_185": {
   "ad": "Nasır",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_186": {
   "ad": "Altüst",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_187": {
   "ad": "Altı Ayak",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_190": {
   "ad": "Açık Mezar",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_191": {
   "ad": "Mezar Mumu",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_192": {
   "ad": "İyi Toprak",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_193": {
   "ad": "Rahat Uyu",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_194": {
   "ad": "Ödünç Eller",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_195": {
   "ad": "İsimleri Hatırla",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_196": {
   "ad": "Cenaze Alayı",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_197": {
   "ad": "Gömdüğüm Herkes",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_200": {
   "ad": "Demli Çay",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_201": {
   "ad": "Azar",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_202": {
   "ad": "İnatçı",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_203": {
   "ad": "Tuz Çemberi",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_204": {
   "ad": "Güve Duası",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_205": {
   "ad": "Yaşlı Gözler",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_206": {
   "ad": "Yerine Yatır",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_207": {
   "ad": "Daha Değil",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_220": {
   "ad": "Tik",
@@ -3000,7 +3000,7 @@
  },
  "MDL_112": {
   "ad": "Boyanmış Mezarcı Nine",
-  "status": "planned"
+  "status": "active"
  },
  "MDL_113": {
   "ad": "Boyanmış Saatçi",
@@ -3011,8 +3011,8 @@
   "status": "active"
  },
  "MDL_115": {
-  "ad": "Çağrılar: fenerci ruh ve eller",
-  "status": "planned"
+  "ad": "Nine'nin ruhları ve eşyaları",
+  "status": "active"
  },
  "MDL_116": {
   "ad": "Kurulanlar: kule, serçe, çark",
@@ -3364,6 +3364,94 @@
  },
  "SFX_194": {
   "ad": "zırh yara alır: göçen emaye, titreyen kapak",
+  "status": "active"
+ },
+ "ITM_161": {
+  "ad": "Köy Küreği",
+  "status": "active"
+ },
+ "ITM_162": {
+  "ad": "Kapı Demiri",
+  "status": "active"
+ },
+ "ITM_163": {
+  "ad": "Nemli Kürek",
+  "status": "active"
+ },
+ "ITM_164": {
+  "ad": "Zambaklı Demir",
+  "status": "active"
+ },
+ "ITM_165": {
+  "ad": "Sessiz Kürek",
+  "status": "active"
+ },
+ "ITM_166": {
+  "ad": "Demirci Kargısı",
+  "status": "active"
+ },
+ "ITM_167": {
+  "ad": "Ay Ağzı",
+  "status": "active"
+ },
+ "ITM_168": {
+  "ad": "Kilitli Kapının Çubuğu",
+  "status": "active"
+ },
+ "ITM_169": {
+  "ad": "Kırk Yıllık Söz",
+  "status": "active"
+ },
+ "ITM_170": {
+  "ad": "Önce Sen",
+  "status": "active"
+ },
+ "SFX_211": {
+  "ad": "kürek toprağa girer, kesek dökülür",
+  "status": "active"
+ },
+ "SFX_212": {
+  "ad": "küreğin düzü: tok, çınlayan, biraz ayıp",
+  "status": "active"
+ },
+ "SFX_213": {
+  "ad": "yer yarılır: gümbürtü, kopan kök, kayan toprak",
+  "status": "active"
+ },
+ "SFX_214": {
+  "ad": "mezar taşı iner ve oturur",
+  "status": "active"
+ },
+ "SFX_215": {
+  "ad": "eller topraktan çıkar: hışırtı ve fısıltı",
+  "status": "active"
+ },
+ "SFX_216": {
+  "ad": "kibrit çakılır, mum yanar",
+  "status": "active"
+ },
+ "SFX_217": {
+  "ad": "güveler kanat açar",
+  "status": "active"
+ },
+ "SFX_218": {
+  "ad": "çay dökülür, kaşık bardağa vurur",
+  "status": "active"
+ },
+ "SFX_219": {
+  "ad": "Nine yaralanır: kısık bir 'hıh'",
+  "status": "active"
+ },
+ "SFX_220": {
+  "ad": "Nine azarlar: cık cık, sonra uzun bir 'aaa'",
+  "status": "active"
+ },
+ "SFX_221": {
+  "ad": "alay: alçak mırıltı ve el çanı",
+  "status": "active"
+ },
+ "SFX_222": {
+  "ad": "tuz serpilir",
   "status": "active"
  }
 }

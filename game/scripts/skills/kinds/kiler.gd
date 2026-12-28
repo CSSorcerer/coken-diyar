@@ -1,7 +1,7 @@
 extends RefCounted
 ## Buzdolabı Şövalyesi'nin ek alanları (GDD 18); hangi yetenekte yazılıysa orada işler, sınıfa bağlı değildir.
 ## azalt: süre boyunca (alanda: içindeyken) alınan darbenin bu payı silinir · olmez: can 1'in altına inmez · bitince: süre dolunca yetenek `yaricap` kadar patlar
-## iyilestir (güçlenmede): azami canın bu payı süreye yayılır, `hemen` ise bir anda · iyilestir_sn: alanın içinde saniyede · yansit_mermi: yaklaşan mermi sahibine döner
+## iyilestir (güçlenmede): azami canın bu payı süreye yayılır, `hemen` ise bir anda · iyilestir_sn: alanın içinde saniyede · mana_sn: iyilesirken saniyede kaynak · yansit_mermi: yaklaşan mermi sahibine döner
 ## seker: mermi en yakın yeni hedefe seker · donmusa_carpan: donmuşa bu kat vurur, kırılan yanındakini keser.
 
 const NEAR := 5.0 ## Sekmenin aradığı uzaklık.
@@ -13,7 +13,7 @@ const BITE := 0.5 ## İyileşme lokmaları arası.
 ## Güçlenme başlarken.
 static func arm(w: RefCounted, id: String, e: Dictionary) -> void:
 	var s: Dictionary = w.book.skills[id]
-	if s.has("azalt") or s.has("olmez"):
+	if s.has("azalt") or s.has("olmez") or s.has("dirilt"):
 		w.Kinds.guarded(w)
 	if s.has("iyilestir") and e["tur"] == "guclen":
 		if s.has("hemen"):
@@ -29,6 +29,7 @@ static func hold(w: RefCounted, e: Dictionary, delta: float) -> bool:
 		if e["lokma_an"] <= 0.0:
 			e["lokma_an"] += BITE
 			w.book.vitals.heal(w.book.vitals.max_hp * e["lokma"])
+			w.book.vitals.mana = minf(w.book.vitals.mana + w.n(e["id"], "mana_sn") * BITE, w.book.vitals.max_mana)
 			w.book.acted.emit("lokma", w.book.player.position if w.book.player else Vector3.ZERO, {"id": e["id"]})
 	if w.book.skills[e["id"]].has("yansit_mermi") and w.book.player:
 		_mirror(w, e["id"])

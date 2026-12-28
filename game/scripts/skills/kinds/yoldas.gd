@@ -147,6 +147,8 @@ static func _walk(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> 
 		e["gez"] += delta
 		var back: float = (atan2(-w.book.player.facing.x, -w.book.player.facing.y) if w.book.player else 0.0) + (e["sira"] - 2) * 0.62 + 0.35 * sin(e["gez"] * 0.7 + e["sira"])
 		goal = hero + Vector3(sin(back), 0, cos(back)) * ((2.2 if big else 1.25) + 0.25 * (e["sira"] % 3))
+		if w.book.skills[e["id"]].get("desen", "") == "sira":
+			goal = w.Kinds.Nine.march(w, e, hero)
 		var away := Vector2(goal.x - at.x, goal.z - at.z).length()
 		if away < (0.8 if e["yuru"] <= 0.0 else 0.18):
 			e["yuru"] = 0.0

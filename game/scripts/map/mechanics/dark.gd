@@ -67,7 +67,7 @@ func _light(prop: Dictionary) -> void:
 func clear() -> void:
 	lamps.clear()
 	_eyes.clear()
-	gloom = 0.0
+	left()
 
 func lit_near(at: Vector3) -> float:
 	var best := INF

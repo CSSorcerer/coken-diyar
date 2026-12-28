@@ -76,6 +76,7 @@ func _build_towers() -> void:
 		var node := MultiMeshInstance3D.new()
 		node.multimesh = mm
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		node.lod_bias = [0.12, 0.5, 1.0][Grass.Settings.quality()] # Sisin içindeki karaltı: düşükte sade ağ yeter.
 		far.add_child(node)
 
 ## Süsleri yerleştirir: [parça, x, z, dönüş (derece), ölçek?, y?, yatış?]. "isik" yalnız ışıktır (ocak, pencere).

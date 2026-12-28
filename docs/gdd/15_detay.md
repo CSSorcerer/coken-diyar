@@ -78,5 +78,7 @@ Olay sahnesi `stage.gd`; her olay bir parçadır. Yalnız görüntü ve ses iste
 - Yeni ses gelince yalnız `sounds.gd` tablosu değişir; adım, nabız ve fare sesi orada boş bekler.
 - Görmek için: `bash tools/vitrin.sh MAP_009 olay:<ad> resim.png 31,45,60`; adlar `tools/vitrin_olay.gd` başında.
 
+- Bölge mekaniği ve 2.-3. perde tuzakları: `bash tools/vitrin.sh MAP_012 mekanik:<ad> resim.png 40,90` (adlar `tools/vitrin_mekanik.gd` başında); taslaktaki harita da çekilir ve ölçülür.
+
 ## Sınır
 Detay okunurluğu bozamaz: oyuncu, canavar, tehlike ve ganimet her an seçilir. Detay performans bütçesini aşamaz (11): düşük kalitede katman kalkmaz, parça sayısı azalır.

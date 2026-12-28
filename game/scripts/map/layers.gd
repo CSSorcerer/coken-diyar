@@ -4,8 +4,8 @@ extends Node3D
 
 const Models := preload("res://game/scripts/map/models.gd")
 const Settings := preload("res://game/scripts/core/settings.gd")
-const FINE := [0.026, 0.2, 1.0] ## Kaliteye göre süs ağının inceliği: düşükte uzaktan seçilmeyen köşeler çizilmez.
-const PLENTY := ["mantar", "agac", "moloz", "kristal", "sarkit", "egrelti", "kutuk", "mezar", "kemikler"] ## Çok tekrar eden küçükler ve ağaç.
+const FINE := [0.03, 0.2, 1.0] ## Kaliteye göre süs ağının inceliği: düşükte uzaktan seçilmeyen köşeler çizilmez.
+const PLENTY := ["mantar", "agac", "moloz", "kristal", "sarkit", "egrelti", "kutuk", "mezar", "kemikler", "iri", "catlak", "toz"] ## Çok tekrar eden küçükler ve ağaç.
 const STEP := 1.2 ## Kamera bu kadar kayınca (m) yeniden doldurulur.
 const REACH := 3.4 ## Hücrenin görünme payı: karo köşesi, süsün boyu ve kamera kayması.
 const BULKY := 3.2 ## Bundan büyük parça tek tek sınanır.
@@ -133,7 +133,7 @@ func refresh(camera: Camera3D) -> void:
 	for id: String in _sets:
 		var node: MultiMeshInstance3D = _sets[id]["dugum"]
 		node.custom_aabb = AABB(Vector3(eye.origin.x - 40.0, -26.0, eye.origin.z - 60.0), Vector3(80.0, 28.0, 58.6))
-		node.lod_bias = fine if PLENTY.has(id.get_slice("_", 0)) else 1.0 # Hikâyesi olan süs ve karo hep tam çizilir.
+		node.lod_bias = fine if id == "sutun_kirik" or id.contains("_kirik") or PLENTY.has(id.get_slice(":", id.get_slice_count(":") - 1).get_slice("_", 0)) else 1.0 # Hikâyesi olan süs ve karo hep tam çizilir.
 	fill(camera.get_frustum())
 
 ## Düzlem sırası Camera3D.get_frustum() gibidir.

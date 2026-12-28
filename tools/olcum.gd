@@ -108,6 +108,8 @@ func _process(_delta: float) -> bool:
 	RenderingServer.render_loop_enabled = n % 30 > 26
 	if n == 3:
 		main.player.health.setup(100000.0)
+		if args[0] != "kasaba" and not root.get_node("Db").has_id(args[0]): # Taslaktaki harita da ölçülür.
+			(load("res://tools/vitrin_mekanik.gd") as GDScript).draft(args[0], root.get_node("Db"))
 		if args[0] != "kasaba":
 			main.load_map(args[0])
 			main.town.return_at = Vector3.INF

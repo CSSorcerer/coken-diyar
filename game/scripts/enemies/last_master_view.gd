@@ -217,6 +217,8 @@ func _turn_hands(list: Array, delta: float) -> void:
 		var moving: bool = hand["bek"] <= 0.0
 		node.rotation.y = -float(hand["aci"]) + (0.0 if moving else 0.012 * sin(s.sprites.clock * 60.0))
 		node.position.y = move_toward(node.position.y, (0.62 if hand["ad"] == "akrep" else 0.9) if moving else -0.02 - 0.25 * minf(float(hand["bek"]), 0.6), delta * 3.0)
+		if moving and _still <= 0.0 and Last.touches(hand, s.hero(), 1.6):
+			s.say("ibre_gecer")
 		if moving and _still <= 0.0 and s.rng.randf() < 0.6:
 			var tip: Vector3 = Last.way(hand["aci"]) * s.rng.randf_range(3.0, float(hand["boy"]))
 			s.sprites.burst(Sprites.SPARK, Sprites.STREAK, tip + Vector3(0, 0.3, 0), 1, 3.2, 0.4, 0.26, BRASS, 1.0, 9.0, -Last.way(float(hand["aci"]) + PI * 0.5))

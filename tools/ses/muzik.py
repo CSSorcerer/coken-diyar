@@ -383,10 +383,10 @@ def _():
     return level_to(x, -27)
 
 
-if __name__ == "__main__":
+def uret(kimlikler):
     path = ROOT / "data/id_registry.json"
     reg = json.loads(path.read_text(encoding="utf-8"))
-    for kimlik in sys.argv[1:] or sorted(SONG):
+    for kimlik in kimlikler:
         ad, loop, make = SONG[kimlik]
         s.seed(7000 + int(kimlik[4:]))
         x = make()
@@ -398,3 +398,7 @@ if __name__ == "__main__":
         reg[kimlik] = {"ad": ad, "status": "active"}
         print(kimlik, ad, f"{len(x) / SR:.1f} sn, {(OUT / (kimlik + '.ogg')).stat().st_size // 1024} KB", flush=True)
     path.write_text(json.dumps(dict(sorted(reg.items())), ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    uret(sys.argv[1:] or sorted(SONG))

@@ -20,7 +20,7 @@ K = pathlib.Path(__file__).resolve().parent.parent
 LISTE = K / "data/paketler.json"
 PERDELER = (2, 3, 4)
 # Yalnız ileri perdenin mekaniği ve canavarı çalan sesler (data/ses_olaylari.json olayla bağlar, haritadan ulaşılmaz).
-SES_PERDE = {n: 2 for n in (*range(121, 127), *range(136, 148))} | {n: 3 for n in (*range(127, 136), *range(171, 183))} | {n: 4 for n in range(195, 211)}
+SES_PERDE = {n: 2 for n in (*range(121, 127), *range(136, 148))} | {n: 3 for n in (*range(127, 136), *range(171, 183))} | {n: 4 for n in (*range(195, 211), *range(237, 251))}
 # Yalnız bir kahramanın olaylarında çalan sesler (tests/bolum_paket.gd denetler).
 SES_KAHRAMAN = {2: range(156, 171), 3: range(183, 195), 4: range(211, 223)}
 KAHRAMAN = 100  # Paket numarası: bu + sınıfın sırası
@@ -104,7 +104,8 @@ def cikar() -> dict:
         dosya = [a for m in sorted(atlas) if veri.get(m, {}).get("sahip") == i for a in dosyalar(m)] + [f"assets/arayuz/kahraman_{i}.webp"]
         dosya += [a for s in SES_KAHRAMAN.get(n, ()) for a in dosyalar(f"SFX_{s}")]
         kahraman[str(KAHRAMAN + n)] = {"gerek": [KAHRAMAN + n], "dosya": [a for a in dosya if (K / a).exists()]}
-    return {str(n): {"gerek": sorted({ev[i] for i in perde[n] if i in ev}), "dosya": list(dict.fromkeys(a for i in sorted(ev) if ev[i] == n for a in dosyalar(i)))} for n in PERDELER} | kahraman
+    ek = {4: sorted(str(p.relative_to(K)) for p in (K / "assets/arayuz").glob("son_*.webp")) + dosyalar("MUS_017")}  # Son ekranının resimleri ve ezgisi: haritadan ulaşılmaz.
+    return {str(n): {"gerek": sorted({ev[i] for i in perde[n] if i in ev}), "dosya": list(dict.fromkeys(a for i in sorted(ev) if ev[i] == n for a in dosyalar(i))) + ek.get(n, [])} for n in PERDELER} | kahraman
 
 
 # ================= Paket dosyası (Godot PCK, sürüm 3 ve 4; dizin sonda, dosya yerleri file_base'e göredir)

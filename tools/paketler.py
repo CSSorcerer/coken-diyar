@@ -18,6 +18,8 @@ import sys
 K = pathlib.Path(__file__).resolve().parent.parent
 LISTE = K / "data/paketler.json"
 PERDELER = (2, 3, 4)
+# Yalnız ileri perdenin mekaniği ve canavarı çalan sesler (data/ses_olaylari.json olayla bağlar, haritadan ulaşılmaz).
+SES_PERDE = {n: 2 for n in (*range(121, 127), *range(136, 148))} | {n: 3 for n in range(127, 136)}
 KIMLIK = re.compile(r"(?:CHR|ENM|BOS|WPN|SKL|ITM|AFX|TRP|MDL|SFX|MUS|NPC|QST|SET)_\d{3}")
 
 
@@ -74,7 +76,12 @@ def cikar() -> dict:
         if n > 1 and i not in ana and not any(i in s for s in perde.values()):
             perde[n].add(i)
 
+    for n, p in SES_PERDE.items():
+        perde[p].add(f"SFX_{n}")
+
     def dosyalar(i: str) -> list:
+        if i[:3] == "SFX":  # Çeşitleriyle: SFX_121.ogg, SFX_121_2.ogg...
+            return sorted(str(p.relative_to(K)) for p in (K / "assets/audio").glob(f"{i}*.ogg"))
         ad = [veri.get(i, {}).get("dosya", "")]
         if i in atlas:
             ad += [f"assets/textures/{atlas[i]}_renk.jpg", f"assets/textures/{atlas[i]}_kabartma.png"]

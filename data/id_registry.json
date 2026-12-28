@@ -269,7 +269,7 @@
  },
  "CHR_002": {
   "ad": "Tavuk Büyücüsü",
-  "status": "planned"
+  "status": "active"
  },
  "CHR_003": {
   "ad": "Buzdolabı Şövalyesi",
@@ -2440,11 +2440,11 @@
  },
  "WPN_010": {
   "ad": "Şafak Asası",
-  "status": "planned"
+  "status": "active"
  },
  "WPN_011": {
   "ad": "Rüzgâr Horozu",
-  "status": "planned"
+  "status": "active"
  },
  "WPN_012": {
   "ad": "Buz Maşası",
@@ -2476,99 +2476,99 @@
  },
  "SKL_100": {
   "ad": "İlk Işık",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_101": {
   "ad": "Güneş Tohumu",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_102": {
   "ad": "Ilık Eller",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_103": {
   "ad": "Ötüş",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_104": {
   "ad": "Tan Halkası",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_105": {
   "ad": "Erkenci",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_106": {
   "ad": "Huzme",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_107": {
   "ad": "Kısa Bir Güneş",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_110": {
   "ad": "Civcivler",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_111": {
   "ad": "Bütün Yumurta",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_112": {
   "ad": "Kuluçka Sıcağı",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_113": {
   "ad": "Gömülü Yumurta",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_114": {
   "ad": "Ana Kanadı",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_115": {
   "ad": "Kalabalık Yuva",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_116": {
   "ad": "Kızıl İbik",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_117": {
   "ad": "Her Şey Çıkar",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_120": {
   "ad": "Tüy Yelpazesi",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_121": {
   "ad": "Pırpır",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_122": {
   "ad": "İçi Boş Kemik",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_123": {
   "ad": "Tüy Dökümü",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_124": {
   "ad": "Gagalama Sırası",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_125": {
   "ad": "Astar Kürk",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_126": {
   "ad": "Kabarma",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_127": {
   "ad": "Büyük Göç",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_140": {
   "ad": "Ayaz Savuruş",
@@ -2992,7 +2992,7 @@
  },
  "MDL_110": {
   "ad": "Boyanmış Tavuk Büyücüsü",
-  "status": "planned"
+  "status": "active"
  },
  "MDL_111": {
   "ad": "Boyanmış Buzdolabı Şövalyesi",
@@ -3008,7 +3008,7 @@
  },
  "MDL_114": {
   "ad": "Çağrılar: civciv ve kızıl horoz",
-  "status": "planned"
+  "status": "active"
  },
  "MDL_115": {
   "ad": "Çağrılar: fenerci ruh ve eller",

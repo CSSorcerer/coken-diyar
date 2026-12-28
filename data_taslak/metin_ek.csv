@@ -89,8 +89,6 @@ NPC_009_NAME,Kayıkçı Nazlı,Nazli the Ferrywoman
 NPC_010_NAME,Ateşçi Yusuf,Yusuf the Stoker
 NPC_011_NAME,Elif,Elif
 NPC_012_NAME,Gece Memuru,The Night Clerk
-WPN_010_NAME,Şafak Asası,Dawn Crook
-WPN_011_NAME,Rüzgâr Horozu,Weathercock Rod
 WPN_012_NAME,Buz Maşası,Ice Tongs
 WPN_013_NAME,Kiler Satırı,Larder Cleaver
 WPN_014_NAME,Mezarcı Küreği,Gravedigger's Spade
@@ -98,54 +96,6 @@ WPN_015_NAME,Kapı Demiri,Cemetery Pike
 WPN_016_NAME,Akrep ve Yelkovan,Hour and Minute
 WPN_017_NAME,Sarkaç Asa,Pendulum Staff
 WPN_018_NAME,Damga Çekici,Postmaster's Stamp
-SKL_100_NAME,İlk Işık,First Light
-SKL_100_DESC,Yakan bir ışık kıvılcımı atar.,Hurls a spark of the morning that never came. It burns.
-SKL_101_NAME,Güneş Tohumu,Sunseed
-SKL_101_DESC,Yere sarısı yanan bir yumurta kırar.,Cracks an egg on the ground. The yolk keeps burning.
-SKL_102_NAME,Ilık Eller,Warm Hands
-SKL_102_DESC,Ateş hasarı artar.,Your fire burns hotter.
-SKL_103_NAME,Ötüş,Cockcrow
-SKL_103_DESC,Güneşi çağırır; karanlıkta doğanlar kaçar.,"You call the sun. It does not come, but things born in the dark still run."
-SKL_104_NAME,Tan Halkası,Daybreak Ring
-SKL_104_DESC,Çevrene genişleyen bir şafak halkası yayar.,A ring of dawn opens around you and rolls outward.
-SKL_105_NAME,Erkenci,Early Riser
-SKL_105_DESC,Sıcaklık daha çabuk dolar.,Warmth returns sooner.
-SKL_106_NAME,Huzme,Sunbeam
-SKL_106_DESC,Tuttuğun sürece yakan bir ışık huzmesi.,Hold to pour a beam of late light through everything in line.
-SKL_107_NAME,Kısa Bir Güneş,"The Sun, Briefly"
-SKL_107_DESC,"Küçük bir güneş doğar, beş saniye kalır.","A small sun rises. It stays five seconds, and nobody who sees it forgets."
-SKL_110_NAME,Civcivler,Hatchlings
-SKL_110_DESC,Yanında savaşan civcivler çıkarır.,Two hatchlings follow you. They are small and entirely without fear.
-SKL_111_NAME,Bütün Yumurta,Thrown Egg
-SKL_111_DESC,Patlayan yumurta; bazen içinden civciv çıkar.,"An egg that bursts. Now and then, something hatches from the ruin."
-SKL_112_NAME,Kuluçka Sıcağı,Brooding Heat
-SKL_112_DESC,Çağırdıkların daha sert vurur.,Your brood strikes harder.
-SKL_113_NAME,Gömülü Yumurta,Buried Egg
-SKL_113_DESC,Basınca patlayan bir yumurta gömer.,Bury an egg. The next foe to step there will meet it.
-SKL_114_NAME,Ana Kanadı,Mother's Wing
-SKL_114_DESC,Sana ve civcivlerine kalkan verir.,Folds a warm wing over you and your brood. It soaks up harm.
-SKL_115_NAME,Kalabalık Yuva,Full Clutch
-SKL_115_DESC,Bir civciv daha.,One more hatchling walks with you.
-SKL_116_NAME,Kızıl İbik,Old Redcomb
-SKL_116_DESC,Dev bir horoz ruhu iner ve seni korur.,The first cock that ever crowed comes down to stand guard.
-SKL_117_NAME,Her Şey Çıkar,Everything Hatches
-SKL_117_DESC,Bütün yumurtalar aynı anda çatlar.,"Every egg in the realm cracks at once. For a moment, the world is loud with beginnings."
-SKL_120_NAME,Tüy Yelpazesi,Quill Fan
-SKL_120_DESC,Kanatan tüyler savurur.,A fan of quills that leaves foes bleeding.
-SKL_121_NAME,Pırpır,Flutter
-SKL_121_DESC,"Boşluğun üstünden süzülür, ardında ağır tüyler bırakır.","Glide over the drop, shedding feathers that slow what follows."
-SKL_122_NAME,İçi Boş Kemik,Hollow Bones
-SKL_122_DESC,Daha hızlı yürürsün.,You were built to leave the ground. Almost.
-SKL_123_NAME,Tüy Dökümü,Moulting Cloud
-SKL_123_DESC,Canavarların göremediği bir tüy bulutu.,A cloud of down. Foes inside slow and lose sight of you.
-SKL_124_NAME,Gagalama Sırası,Pecking Order
-SKL_124_DESC,Hedefi işaretler: herkes ona saldırır.,Mark a foe. Your brood knows whose turn it is.
-SKL_125_NAME,Astar Kürk,Down Coat
-SKL_125_DESC,Savunman artar.,"Soft, and very hard to get through."
-SKL_126_NAME,Kabarma,Updraft
-SKL_126_DESC,Çevreni geri iter; kenardakiler düşer.,"Wings open. Foes are thrown back, and some of them find no floor."
-SKL_127_NAME,Büyük Göç,The Long Migration
-SKL_127_DESC,Hayalet sürü ekranı boydan boya geçer.,Ten thousand ghosts fly home through whatever stands in the way.
 SKL_140_NAME,Ayaz Savuruş,Frost Swing
 SKL_140_DESC,Önündekileri biçer ve yavaşlatır.,"A wide, cold arc. What it touches slows."
 SKL_141_NAME,Kapıyı Arala,Open a Crack
@@ -290,9 +240,6 @@ SKL_246_NAME,Çınlama,Chime
 SKL_246_DESC,Ses düşmandan düşmana sıçrar.,"One clear note, passed from foe to foe."
 SKL_247_NAME,Bir Dakika Önce,One Minute Earlier
 SKL_247_DESC,"Can dolar, bekleyen yetenekler hazırlanır.",The minute you would give anything to have back. Here it is.
-UI_TREE_SAFAK,Şafak,Dawn
-UI_TREE_KULUCKA,Kuluçka,Brood
-UI_TREE_TUY,Tüy,Feather
 UI_TREE_SOGUK,Soğuk,Cold
 UI_TREE_KAPAK,Kapak,Door
 UI_TREE_KILER,Kiler,Larder
@@ -553,7 +500,6 @@ ENM_035_TITLE_2,Teyzenin Saati,Auntie's Clock
 UI_UNIQUE_SOCK,Son Çorap,The Last Sock
 ENM_014_TITLE_1,Kopuk Dingil,Dead Axle
 ENM_021_TITLE_1,Fitil Sonu,Wick's End
-UI_RES_WARMTH,Sıcaklık,Warmth
 UI_RES_COLD,Soğuk,Cold
 UI_RES_BREATH,Nefes,Breath
 UI_RES_MINUTES,Dakika,Minutes
@@ -604,22 +550,18 @@ UI_STAT_TUZAK_HASAR,Çukur ve mum hasarı,Grave and candle damage
 UI_STAT_ETKI_SURE,Etki süresi,Effect duration
 UI_STAT_KACINMA,Kaçınma,Evasion
 CHR_001_INTRO,"On üçüncü ulak. Koliyi kapıda buldu ve kimin olduğunu sormadı, yalnız nerede olduğunu.","The thirteenth courier. Found the parcel on the step, and did not ask whose it was, only where."
-CHR_002_INTRO,Şafak Medresesi'nin son hocası. Güneşi her sabah çağırdı. Güneş gelmiyor; o da gidip almaya karar verdi.,"Last Magister of the Dawn College. Called up the sun each morning. It no longer comes, so she is going to fetch it."
 CHR_003_INTRO,"Soğuk Ocak Tarikatı'ndan bir zırh. ""Akşama dönerim"" diyen biri için bir tabak yemek saklıyor. Kapısı hiç açılmadı.","An armour of the Order of the Cold Hearth, keeping one plate of supper for someone who said they would be back by evening. The door has stayed shut."
 CHR_004_INTRO,"Köyde herkesi o gömdü. Kocası artık durmadan kazıyor. Küreğini aldı, onu eve götürecek.",She has buried everyone in the village. Now her husband will not stop digging. She has taken her spade and gone to bring him home.
 CHR_005_INTRO,Büyük Saat'i yaptı ve bir dosta onu nasıl durduracağını öğretti. Diyara bir dakika borçlu.,"Built the Great Clock, and once showed a friend how to stop it. Owes the realm one minute."
 CHR_001_HURT,Koli sağlam.,The parcel's fine.
-CHR_002_HURT,Tüy yeniden çıkar.,Feathers grow back.
 CHR_003_HURT,...,...
 CHR_004_HURT,Daha değil.,Not yet.
 CHR_005_HURT,Bunu bir daha yaşamayacağım.,I shan't be doing that again.
 CHR_001_LOW,Bir kapı daha. Bir kapı daha.,One more door. One more door.
-CHR_002_LOW,Daha sabah olmadı.,It isn't morning yet.
 CHR_003_LOW,(Kapağın içinden zayıf bir ışık.),"(A thin light, from behind the door.)"
 CHR_004_LOW,Kendi yerimi seçtim ben. Burası değil.,I've picked my plot. This isn't it.
 CHR_005_LOW,"Bir dakika. Rica ederim, bir dakika.",One minute. Please. One minute.
 CHR_001_CHIME,Mektup sesi.,That's the sound of post.
-CHR_002_CHIME,Çok geç. Ya da çok erken. İkisi de benim işim.,"Too late, or too early. Either is my profession."
 CHR_003_CHIME,(Uğultusu kesilir. Dinler.),(The hum stops. It listens.)
 CHR_004_CHIME,Duydum. Sağır değilim.,"I heard. I'm old, not deaf."
 CHR_005_CHIME,O sesi ben yapmıştım.,I made that sound.

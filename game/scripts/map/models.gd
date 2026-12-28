@@ -11,9 +11,11 @@ const SETS := {"MDL_024": "mezarlik", "MDL_025": "kurye", "MDL_026": "tumsek", "
 	"MDL_060": "geri_donen", "MDL_061": "yasci", "MDL_062": "guve", "MDL_063": "tuzak_mezar", "MDL_064": "yetenek",
 	"MDL_070": "orman", "MDL_071": "kirik_orman",
 	"MDL_073": "sapkali", "MDL_074": "sapkali", "MDL_075": "koklu", "MDL_077": "koklu", "MDL_076": "mektuplu", "MDL_078": "mektuplu", "MDL_079": "parsomen",
-	"MDL_080": "maden", "MDL_081": "kirik_maden"} ## Boyanmış modellerin atlası.
+	"MDL_080": "maden", "MDL_081": "kirik_maden",
+	"MDL_110": "tavuk", "MDL_114": "kulucka"} ## Boyanmış modellerin atlası.
 
 const PackList := preload("res://game/scripts/core/pack_list.gd")
+const HEROES := ["kurye", "tavuk"] ## Kendi fenerinin altında duranlar: boyası patlamasın.
 const TOWN_KIT := "MDL_031" ## Kasaba hep kuruludur.
 
 static var _kits := {} ## Takım -> {parça: ağ}.
@@ -163,7 +165,7 @@ static func paint(atlas: String) -> ShaderMaterial:
 		mat.set_shader_parameter("kabartma", load("res://assets/textures/%s_kabartma.png" % atlas))
 		mat.set_shader_parameter("kenar", 0.12 if atlas in KITS else 0.32)
 		# Kurye hep kendi fenerinin altında: boyası patlamasın.
-		mat.set_shader_parameter("parlak", 1.35 if atlas in KITS else (0.62 if atlas == "kurye" else 1.1))
+		mat.set_shader_parameter("parlak", 1.35 if atlas in KITS else (0.62 if atlas in HEROES else 1.1))
 		if atlas in GLOWING:
 			mat.set_shader_parameter("nur", 1.15)
 		_paints[atlas] = mat

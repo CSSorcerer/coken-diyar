@@ -843,3 +843,61 @@ UI_ROAD_STALE,"Sen yürürken yol yeniden çizildi. Yolculuğun kaydedildi; deva
 UI_ROAD_RELOAD,Sayfayı yenile,Reload the page
 MAP_012_NAME,Spor Patikası,Sporewood Path
 MAP_016_NAME,Ayaz Yolu,Frostbite Road
+WPN_010_NAME,Şafak Asası,Dawn Crook
+WPN_011_NAME,Rüzgâr Horozu,Weathercock Rod
+SKL_100_NAME,İlk Işık,First Light
+SKL_100_DESC,Yakan bir ışık kıvılcımı atar.,Hurls a spark of the morning that never came. It burns.
+SKL_101_NAME,Güneş Tohumu,Sunseed
+SKL_101_DESC,Yere sarısı yanan bir yumurta kırar.,Cracks an egg on the ground. The yolk keeps burning.
+SKL_102_NAME,Ilık Eller,Warm Hands
+SKL_102_DESC,Ateş hasarı artar.,Your fire burns hotter.
+SKL_103_NAME,Ötüş,Cockcrow
+SKL_103_DESC,Güneşi çağırır; karanlıkta doğanlar kaçar.,"You call the sun. It does not come, but things born in the dark still run."
+SKL_104_NAME,Tan Halkası,Daybreak Ring
+SKL_104_DESC,Çevrene genişleyen bir şafak halkası yayar.,A ring of dawn opens around you and rolls outward.
+SKL_105_NAME,Erkenci,Early Riser
+SKL_105_DESC,Sıcaklık daha çabuk dolar.,Warmth returns sooner.
+SKL_106_NAME,Huzme,Sunbeam
+SKL_106_DESC,Tuttuğun sürece yakan bir ışık huzmesi.,Hold to pour a beam of late light through everything in line.
+SKL_107_NAME,Kısa Bir Güneş,"The Sun, Briefly"
+SKL_107_DESC,"Küçük bir güneş doğar, beş saniye kalır.","A small sun rises. It stays five seconds, and nobody who sees it forgets."
+SKL_110_NAME,Civcivler,Hatchlings
+SKL_110_DESC,Yanında savaşan civcivler çıkarır.,Two hatchlings follow you. They are small and entirely without fear.
+SKL_111_NAME,Bütün Yumurta,Thrown Egg
+SKL_111_DESC,Patlayan yumurta; bazen içinden civciv çıkar.,"An egg that bursts. Now and then, something hatches from the ruin."
+SKL_112_NAME,Kuluçka Sıcağı,Brooding Heat
+SKL_112_DESC,Çağırdıkların daha sert vurur.,Your brood strikes harder.
+SKL_113_NAME,Gömülü Yumurta,Buried Egg
+SKL_113_DESC,Basınca patlayan bir yumurta gömer.,Bury an egg. The next foe to step there will meet it.
+SKL_114_NAME,Ana Kanadı,Mother's Wing
+SKL_114_DESC,Sana ve civcivlerine kalkan verir.,Folds a warm wing over you and your brood. It soaks up harm.
+SKL_115_NAME,Kalabalık Yuva,Full Clutch
+SKL_115_DESC,Bir civciv daha.,One more hatchling walks with you.
+SKL_116_NAME,Kızıl İbik,Old Redcomb
+SKL_116_DESC,Dev bir horoz ruhu iner ve seni korur.,The first cock that ever crowed comes down to stand guard.
+SKL_117_NAME,Her Şey Çıkar,Everything Hatches
+SKL_117_DESC,Bütün yumurtalar aynı anda çatlar.,"Every egg in the realm cracks at once. For a moment, the world is loud with beginnings."
+SKL_120_NAME,Tüy Yelpazesi,Quill Fan
+SKL_120_DESC,Kanatan tüyler savurur.,A fan of quills that leaves foes bleeding.
+SKL_121_NAME,Pırpır,Flutter
+SKL_121_DESC,"Boşluğun üstünden süzülür, ardında ağır tüyler bırakır.","Glide over the drop, shedding feathers that slow what follows."
+SKL_122_NAME,İçi Boş Kemik,Hollow Bones
+SKL_122_DESC,Daha hızlı yürürsün.,You were built to leave the ground. Almost.
+SKL_123_NAME,Tüy Dökümü,Moulting Cloud
+SKL_123_DESC,Canavarların göremediği bir tüy bulutu.,A cloud of down. Foes inside slow and lose sight of you.
+SKL_124_NAME,Gagalama Sırası,Pecking Order
+SKL_124_DESC,Hedefi işaretler: herkes ona saldırır.,Mark a foe. Your brood knows whose turn it is.
+SKL_125_NAME,Astar Kürk,Down Coat
+SKL_125_DESC,Savunman artar.,"Soft, and very hard to get through."
+SKL_126_NAME,Kabarma,Updraft
+SKL_126_DESC,Çevreni geri iter; kenardakiler düşer.,"Wings open. Foes are thrown back, and some of them find no floor."
+SKL_127_NAME,Büyük Göç,The Long Migration
+SKL_127_DESC,Hayalet sürü ekranı boydan boya geçer.,Ten thousand ghosts fly home through whatever stands in the way.
+UI_TREE_SAFAK,Şafak,Dawn
+UI_TREE_KULUCKA,Kuluçka,Brood
+UI_TREE_TUY,Tüy,Feather
+UI_RES_WARMTH,Sıcaklık,Warmth
+CHR_002_INTRO,Şafak Medresesi'nin son hocası. Güneşi her sabah çağırdı. Güneş gelmiyor; o da gidip almaya karar verdi.,"Last Magister of the Dawn College. Called up the sun each morning. It no longer comes, so she is going to fetch it."
+CHR_002_HURT,Tüy yeniden çıkar.,Feathers grow back.
+CHR_002_LOW,Daha sabah olmadı.,It isn't morning yet.
+CHR_002_CHIME,Çok geç. Ya da çok erken. İkisi de benim işim.,"Too late, or too early. Either is my profession."

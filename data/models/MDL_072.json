@@ -4,13 +4,14 @@
  "sahip": "TRP_010",
  "betik": "tools/blender/MDL_072.py",
  "dosya": "assets/models/MDL_072.glb",
- "ucgen_butce": 5000,
+ "ucgen_butce": 9000,
  "parcalar": [
   "puf_dip",
   "puf",
   "kok_dip",
   "kok",
-  "kovuk_agzi",
-  "kok_merdiven"
+  "isik_mantar",
+  "kok_merdiven",
+  "kovuk_agzi"
  ]
 }

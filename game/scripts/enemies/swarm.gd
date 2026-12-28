@@ -51,6 +51,7 @@ var packs := {} ## Öbek -> ortak akıl.
 var omens: Array[Dictionary] = [] ## Önceden belli olan küçük darbeler (mind.gd).
 var blow := {} ## Son karedeki en ağır darbenin türü ve etkisi (harm.gd).
 var hero_way := Vector3.ZERO ## Kahramanın hızı.
+var land: Node3D ## Bölge mekaniği (map/mechanics/mechanics.gd); testte boş.
 var world: RefCounted ## Çevre: mezar, fener, tuzak (surroundings.gd); testte boş.
 var shots: Array[Dictionary] = [] ## Canavar mermileri.
 var slams: Array[Dictionary] = [] ## Boss darbeleri: uyarı süresi dolunca iner.
@@ -122,6 +123,8 @@ func tick(delta: float, player_pos: Vector3, _minutes: float) -> float:
 			pos[i].y -= delta * 9.0
 			if falling[i] <= 0.0:
 				_remove(i, true)
+		elif mind[i].has("havada"): # Zıplatan şapka fırlattı (map/mechanics/caps.gd).
+			pass
 		elif fx[i].is_empty() or Harm.tick(self, i, delta):
 			_think(i, delta, player_pos)
 			if not ground.is_walkable(pos[i]) and not defs[kind[i]].has("dusmez"):

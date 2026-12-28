@@ -24,6 +24,8 @@ static func walk(s: RefCounted, i: int, delta: float, goal: Vector3, pace: float
 		pace *= Status.pace(s.fx[i]) * (1.3 if s.mind[i].has("cosku") else 1.0) * (1.5 if s.traits[i].has("hizli") else 1.0)
 		move = way * float(data["hiz"]) * pace * delta
 	move += push(s, i) * delta * 3.0
+	if s.land:
+		move = s.land.pace(s, i, move, delta)
 	var flies: bool = data.has("ucar")
 	var careful: bool = s.pack[i] >= 0 and not flies ## Öbek kendi ayağıyla boşluğa girmez; karo altından düşerse düşer.
 	for axis: Vector3 in [Vector3(move.x, 0, 0), Vector3(0, 0, move.z)]:

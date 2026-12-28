@@ -2,5 +2,23 @@
  "id": "TRP_001",
  "ad": "Dikenli Plaka",
  "hasar": 15,
- "gecikme": 0.6
+ "gecikme": 0.6,
+ "model": "MDL_036",
+ "parca": [
+  "plaka",
+  "diken"
+ ],
+ "davranis": "basinca",
+ "oynama": {
+  "tur": "yuksel",
+  "y": [
+   -0.82,
+   -0.62,
+   0.0
+  ],
+  "hiz": [
+   2.5,
+   9.0
+  ]
+ }
 }

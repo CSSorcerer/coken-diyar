@@ -2260,19 +2260,19 @@
  },
  "TRP_010": {
   "ad": "Patlak Mantar",
-  "status": "planned"
+  "status": "active"
  },
  "TRP_011": {
   "ad": "Kapan Kök",
-  "status": "planned"
+  "status": "active"
  },
  "TRP_012": {
   "ad": "Sarkıt Rafı",
-  "status": "planned"
+  "status": "active"
  },
  "TRP_013": {
   "ad": "Kaçak Vagon",
-  "status": "planned"
+  "status": "active"
  },
  "TRP_014": {
   "ad": "Dönen Dalga",
@@ -2860,7 +2860,7 @@
  },
  "MDL_072": {
   "ad": "Orman tuzakları ve geçişleri",
-  "status": "planned"
+  "status": "active"
  },
  "MDL_073": {
   "ad": "Boyanmış Şapkacık",
@@ -2900,7 +2900,7 @@
  },
  "MDL_082": {
   "ad": "Maden tuzakları ve geçişleri",
-  "status": "planned"
+  "status": "active"
  },
  "MDL_083": {
   "ad": "Boyanmış Vardiyacı",

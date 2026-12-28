@@ -843,3 +843,7 @@ UI_ROAD_STALE,"Sen yürürken yol yeniden çizildi. Yolculuğun kaydedildi; deva
 UI_ROAD_RELOAD,Sayfayı yenile,Reload the page
 MAP_012_NAME,Spor Patikası,Sporewood Path
 MAP_016_NAME,Ayaz Yolu,Frostbite Road
+TRP_010_NAME,Patlak Mantar,Puffball
+TRP_011_NAME,Kapan Kök,Snare Root
+TRP_012_NAME,Sarkıt Rafı,Icicle Rack
+TRP_013_NAME,Kaçak Vagon,Runaway Cart

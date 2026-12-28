@@ -9,6 +9,7 @@ var main: Node3D
 var _hero_lamp := OmniLight3D.new()
 var _lamps: Array[OmniLight3D] = []
 var _lit: Array = [] ## Işık verilen fenerler; yıkımda titrer, devrilir, söner.
+var _color := Color.WHITE ## Bölge fenerinin rengi; mektup mantarı kendi rengini taşır (`renk`).
 var _wait := 0.0
 var _painted: Node3D ## Şu an görünen bölge.
 var _theme: Dictionary
@@ -54,7 +55,8 @@ func _look(painted: Node3D) -> void:
 	moon.rotation_degrees = Vector3(_theme["ay"]["aci"][0], _theme["ay"]["aci"][1], 0)
 	moon.light_color = Color(_theme["ay"]["renk"] as String)
 	for lamp in _lamps:
-		lamp.light_color = Color(_theme["fener"]["renk"] as String)
+		_color = Color(_theme["fener"]["renk"] as String)
+		lamp.light_color = _color
 		lamp.omni_range = _theme["fener"]["menzil"]
 		lamp.light_energy = _theme["fener"]["guc"]
 	RenderingServer.global_shader_parameter_set("bolge_kenar", Color(_theme["kenar_renk"] as String))
@@ -91,6 +93,7 @@ func _process(delta: float) -> void:
 		_wait = 0.0
 	for n in _lit.size():
 		_lamps[n].position = _lit[n]["yer"]
+		_lamps[n].light_color = _lit[n].get("renk", _color)
 		_lamps[n].light_energy = float(_theme["fener"]["guc"]) * float(_lit[n]["guc"])
 	_wait -= delta
 	if _wait > 0.0:

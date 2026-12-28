@@ -39,7 +39,7 @@ static func run(rows: Array, tiles: RefCounted, tile_size: float, look: String, 
 	me.style = look
 	for i: int in tiles.state.size():
 		var cell := me.cell(i)
-		if tiles.state[i] == TileGrid.SAGLAM and i != start and i != exit and (rows[cell.y] as String)[cell.x] != "T":
+		if tiles.state[i] == TileGrid.SAGLAM and i != start and i != exit and (rows[cell.y] as String)[cell.x] != "T" and not tiles.reserved.has(i):
 			me.open_tiles[cell] = true
 	me._find_path(start, exit)
 	match look:

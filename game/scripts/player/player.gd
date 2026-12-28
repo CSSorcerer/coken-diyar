@@ -24,6 +24,7 @@ var half_depth := 0.0 ## Odanın yarı derinliği.
 var push := Vector3.ZERO ## Savrulma hızı; çabuk söner.
 var is_blocked := Callable() ## Sütun denetimi: konum -> bool.
 
+var terrain: Node3D ## Bölge mekaniği (map/mechanics/mechanics.gd): kayma, rüzgâr, durgunluk.
 var solids: RefCounted ## Süslere çarpma (map/solids.gd); atılırken üstünden geçilir.
 
 var fx := {} ## Durum etkileri (skills/status.gd).
@@ -101,6 +102,8 @@ func step(delta: float, input: Vector2, dash: bool) -> void:
 	var current_speed: float = stats.value("hiz", speed) if stats else speed
 	current_speed *= (1.0 + haste) * Status.pace(fx) * (0.0 if carried else 1.0)
 	move += input.limit_length(1.0) * current_speed * walk_time
+	if terrain and not carried:
+		move = terrain.stride(move, delta, _dash_left > 0.0)
 
 	move += Vector2(push.x, push.z) * delta
 	push = push.move_toward(Vector3.ZERO, delta * 18.0)

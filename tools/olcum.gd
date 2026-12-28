@@ -44,9 +44,10 @@ func _stand(at: Vector3, town: bool) -> void:
 			swarm.Clouds.add(swarm, at + Vector3(k * 3 - 3, 0, -2), 2.6, 9.0)
 		return
 	var late: bool = int(map_of(main.map_id).get("perde", 1)) == 2
+	var third: bool = int(map_of(main.map_id).get("perde", 1)) == 3 and ResourceLoader.exists("res://assets/models/MDL_088.glb") # Modeller gelince.
 	for i in 50:
 		var spot: Vector3 = at + Vector3.RIGHT.rotated(Vector3.UP, i * 0.7) * (3.0 + i * 0.12)
-		main.swarm_view.swarm.spawn("ENM_01%d" % (i % 6) if late else "ENM_00%d" % (1 + i % 6), main.room.nearest_safe(spot), 0.0)
+		main.swarm_view.swarm.spawn("ENM_02%d" % (i % 6) if third else "ENM_01%d" % (i % 6) if late else "ENM_00%d" % (1 + i % 6), main.room.nearest_safe(spot), 0.0)
 
 func map_of(id: String) -> Dictionary: return root.get_node("Db").get_data(id)
 

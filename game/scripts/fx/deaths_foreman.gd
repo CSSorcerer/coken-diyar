@@ -96,6 +96,6 @@ func _shift_goes_up() -> void:
 		var line := _at + Vector3(-5.5 + 0.5 * n, 0, -6.5) # Çıkış galerisi arka kıyıdadır.
 		var at := home.lerp(line, go * go) + Vector3(0.05 * sin(age * 5.0 + n), 0.12, 0)
 		var glow := minf(age * 1.6, 1.0) * clampf((END - _t) * 1.2, 0.0, 1.0)
-		out.now(Sprites.GLOW, Sprites.FLAT, at, 1.5, 0.0, Color(OIL, 0.62 * glow), 1.0)
+		out.now(Sprites.GLOW, Sprites.FLAT, at, 2.0, 0.0, Color(OIL, 0.95 * glow), 1.0)
 		if n % 2 == 0 or count < 20:
-			out.now(Sprites.SPARK, Sprites.FLAT, at + Vector3(0, 0.02, 0), 0.34, 0.0, Color(1.0, 0.9, 0.66, glow), 1.0, age)
+			out.now(Sprites.SPARK, Sprites.FLAT, at + Vector3(0, 0.02, 0), 0.5, 0.0, Color(1.0, 0.9, 0.66, glow), 1.0, age)

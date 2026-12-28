@@ -19,6 +19,7 @@ const UNIQUE_TINTS := {"hizli": Color(1.5, 5.0, 9.0), "zirhli": Color(6.0, 6.0, 
 	"cagiran": Color(4.0, 9.0, 3.0), "isinlanan": Color(8.0, 3.0, 10.0), "aura": Color(10.0, 7.0, 2.0), "vampir": Color(9.0, 1.2, 2.5), "tas": Color(4.0, 4.2, 4.6), "bolunen": Color(2.0, 9.0, 6.5)}
 ## Durum etkisinin gövdedeki rengi.
 const FX_TINTS := {"donma": Color(4.0, 10.0, 14.0), "yavas": Color(1.6, 3.2, 4.6), "yanik": Color(5.5, 2.4, 1.0), "zehir": Color(2.0, 4.6, 1.2), "zayif": Color(3.0, 2.8, 1.3)}
+const STATUE_TINT := Color(0.8, 1.35, 1.75) ## Buz tutmuş vardiyacı: boyası okunur, rengi çekilmiştir.
 const FLASH_TINT := Color(14.0, 14.0, 14.0)
 
 var swarm := Swarm.new()
@@ -168,7 +169,7 @@ func _draw_swarm(delta: float) -> void:
 
 func _tint(i: int) -> Color:
 	if swarm.mind[i].has("heykel"):
-		return FX_TINTS["donma"]
+		return STATUE_TINT
 	for kind: String in FX_TINTS:
 		if swarm.fx[i].has(kind):
 			return FX_TINTS[kind]

@@ -131,6 +131,15 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 | 3 No Whistle | %40-0 | + üç vagon birden, + **omuz hücumu** 9 m: duvara ya da vagona çarparsa 2,5 sn sersemler | ayağını üç kez yere vurur | dış 2 halka kırılır, 5 ada kalır; adalar yavaşça sallanır, aralarında hep en az 2 karo geniş buz köprüsü |
 **Tatlar:** vagon boss'a da çarpar (azami canının %4'ü, vagon başına bir). Ateş yeteneği kırılan karoyu geç dondurur. **Ölüm:** yukarıdan düdük sesi (Zehra); balyozu bırakır, lambasını kendi söndürür, asansör kafesi boş kalır. **İz:** gölün altında ışıklar görünür, yukarı doğru gider.
 
+**Kurallar (koddaki hâli; sayılar veride):**
+- Vardiyacı buz tutarken yanıyorsa donamaz: ateş onu bir kerede öldürür. Heykel kırılınca 1 m yanındaki heykel de kırılır. Adlı olan iki kez kalkar.
+- **Işık zayıflatır** (`isik_zaaf`): yanan lambanın dibinde Fener Yutan ve Ustabaşı 1,2 kat hasar alır. Yutan içerken ağır darbe alırsa lamba yanık kalır; ne kadar yuttuysa ölümü o kadar aydınlıktır.
+- Kanarya yalnız 14 m içinde uyuyan öbek varsa öter; tek darbe susturur. Uyandırdıkları peşini bırakmaz.
+- Vagon raydaysa ve kahraman hatta yakınsa ray boyunca gider. Ocak Atı suya atlamaz; ışık türü darbe onu bir an durdurur (5 sn'de bir).
+- Sarkıt tavandayken vurulmaz; 4 m yaklaşanın önüne iner.
+- Ustabaşı: vagonlar hamleden bağımsız yürür (`act3_carts.gd`). Hücumu buzun kenarında, duvarda ya da vagonda biterse sersemler. Balyoz karoyu çatlatır; kırık suya değen ateş donmayı 5 sn geciktirir.
+- Denemek için: `bash tools/vitrin.sh MAP_018 perde3:usta:koni resim.png 50,72` (sahneler `tools/vitrin_perde3.gd` başında); dövüş `tests/boss3_oyun.gd`; denge `tools/denge_dovus.gd -- perde3`.
+
 **Tuzaklar:** Icicle Rack (TRP_012): basınca raf titrer, 0,9 sn sonra 1,5 m'ye sarkıtlar iner, dondurur; kırık buz 4 sn kaygan kalır. Runaway Cart (TRP_013): makas başlı ray hattı; 7 sn'de bir, 1,2 sn uğultu, hattaki herkesi savurur.
 
 **Görevler:** 015 isim plakaları · 016 üç makas (TRP_013 kapanır) · 017 kanaryalar · 018 çorba (150 sn; düşersen ya da ağır darbede tas dökülür, ocaktan yenisi alınır; taşırken ayaz dolmaz) · 019 boss.

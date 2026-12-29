@@ -2,6 +2,7 @@
  "id": "MAP_005",
  "ad": "Saat Kulesi",
  "perde": 4,
+ "paket": 5,
  "gorunum": "saat_kulesi",
  "odalar": [
   "ROM_055",

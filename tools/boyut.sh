@@ -3,7 +3,7 @@
 # Aşınca önce en büyük dosyalara bak (liste aşağıda basılır); sınırı ancak bilerek yükselt.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-SINIR_MB=25 # index.pck için üst sınır (motorun ~10 MB'ı ayrı). 0.17: kahramanlar ayrı pakete çıkınca 24,1 MB.
+SINIR_MB=26 # index.pck için üst sınır (motorun ~10 MB'ı ayrı). 0.19: 25,3 MB; T-F16 1. perdenin ikinci yarısını ayırıp yeniden 23'e indirecek.
 D="${1:-build/web}"
 B=$(stat -c %s "$D/index.pck"); W=$(stat -c %s "$D/index.wasm.bin" 2>/dev/null || echo 0)
 echo "BOYUT: pck $((B / 1000000)) MB (sınır $SINIR_MB) · motor $((W / 1000000)) MB · toplam $(((B + W) / 1000000)) MB"

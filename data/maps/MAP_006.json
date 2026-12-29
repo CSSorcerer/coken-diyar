@@ -2,6 +2,7 @@
  "id": "MAP_006",
  "ad": "Kül Ocağı",
  "perde": 4,
+ "paket": 5,
  "gorunum": "kul_ocagi",
  "odalar": [
   "ROM_050",

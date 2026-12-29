@@ -30,8 +30,9 @@ func _ready() -> void:
 func _db() -> Node: # Adıyla değil yoluyla: betik testte de tek başına kurulabilsin.
 	return get_node("/root/Db")
 
-func act_of(map: String) -> int:
-	return int(_db().get_data(map).get("perde", 1))
+func act_of(map: String) -> int: # 4. perdenin ikinci yarısı ayrı pakettir: haritanın `paket` alanı.
+	var data: Dictionary = _db().get_data(map)
+	return int(data.get("paket", data.get("perde", 1)))
 
 ## Perdenin bütün dosyaları elde mi?
 func has_act(act: int) -> bool:

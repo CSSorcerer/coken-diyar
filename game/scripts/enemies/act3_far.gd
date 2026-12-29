@@ -9,7 +9,7 @@ static func canary(s: RefCounted, i: int, delta: float, hero: Vector3, data: Dic
 	var song: Dictionary = data["hamleler"][0]
 	var gust: Dictionary = data["hamleler"][1]
 	m["sarki"] = float(m.get("sarki", 1.2)) - delta
-	m["nefes"] = float(m.get("nefes", 0.8)) - delta
+	m["ufler_sn"] = float(m.get("ufler_sn", 0.8)) - delta
 	if s.Moves.step(s, i, delta, hero):
 		return
 	if m["sarki"] <= 0.0:
@@ -18,8 +18,8 @@ static func canary(s: RefCounted, i: int, delta: float, hero: Vector3, data: Dic
 		if not heard.is_empty():
 			s.Moves.begin(s, i, song, hero)
 			return
-	if m["nefes"] <= 0.0 and s.pos[i].distance_to(hero) <= float(gust["menzil"]) * 0.85 and s.Brain.sees(s, s.pos[i], hero):
-		m["nefes"] = float(gust["bekleme"])
+	if m["ufler_sn"] <= 0.0 and s.pos[i].distance_to(hero) <= float(gust["menzil"]) * 0.85 and s.Brain.sees(s, s.pos[i], hero):
+		m["ufler_sn"] = float(gust["bekleme"])
 		s.timer[i] = maxf(s.timer[i], 1.2)
 		s.Moves.begin(s, i, gust, hero)
 		return

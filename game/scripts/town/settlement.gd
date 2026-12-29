@@ -62,6 +62,10 @@ func build(id: String, field: Dictionary) -> void:
 		_place(way)
 	for row: Array in plan.get("tabela", []):
 		signs.append({"anahtar": row[0], "yer": Vector3(row[1], 0, row[2])})
+	if plan.has("canli"): # Konağın kıpırdayan ayrıntıları.
+		var life: Node3D = (load("res://game/scripts/town/life_%s.gd" % plan["canli"]) as GDScript).new()
+		life.home = self
+		_place(life)
 	if id == "": # Köy tek takımla çizilir; konağın takımları artık gerekmez.
 		Models.hold(out_there)
 

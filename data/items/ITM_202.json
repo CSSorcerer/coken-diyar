@@ -1,0 +1,27 @@
+{
+ "id": "ITM_202",
+ "ad": "Kürsü Cübbesi",
+ "yuva": "zirh",
+ "seviye": 34,
+ "gerekli_seviye": 25,
+ "temel": {
+  "stat": "can",
+  "artis": 0.18
+ },
+ "boyut": [
+  2,
+  3
+ ],
+ "simge": {
+  "tur": "coat",
+  "renk": "f0a848",
+  "malzeme": "velvet"
+ },
+ "sabit": {
+  "savunma": 9,
+  "direnc_ates": 0.15
+ },
+ "resim": "ESYA",
+ "set": "SET_007",
+ "kahraman": "CHR_002"
+}

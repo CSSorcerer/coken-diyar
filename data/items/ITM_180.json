@@ -1,0 +1,26 @@
+{
+ "id": "ITM_180",
+ "ad": "On İkiyi Vuran",
+ "yuva": "silah",
+ "sinif": "CHR_005",
+ "silah": "WPN_017",
+ "seviye": 22,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 17
+ },
+ "boyut": [
+  1,
+  3
+ ],
+ "simge": {
+  "tur": "pendulum",
+  "renk": "f0e0a0",
+  "malzeme": "brass,ash"
+ },
+ "sabit": {
+  "cagri_hasar": 0.2,
+  "hasar": 0.15,
+  "mana_dolum": 0.15
+ }
+}

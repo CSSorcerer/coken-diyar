@@ -72,7 +72,8 @@ static func lines(item: Dictionary, inventory: RefCounted) -> String:
 	if data.has("yuvada"):
 		return "\n".join(gem_lines(data))
 	var out := rows(inventory.stats_of(item))
-	for effect: Dictionary in [data.get("etki", {}), Sockets.word_of(item, inventory.items, inventory.words).get("etki", {})]:
+	var at := int(item.get("seviye", 1))
+	for effect: Dictionary in [inventory.Growth.effect(data.get("etki", {}), at), Sockets.word_of(item, inventory.items, inventory.words).get("etki", {})]:
 		if not effect.is_empty():
 			out.append(effect_line(effect))
 	if item.has("yuvalar"):
@@ -84,10 +85,12 @@ static func lines(item: Dictionary, inventory: RefCounted) -> String:
 	if inventory.sets.has(set_id):
 		var set_data: Dictionary = inventory.sets[set_id]
 		out.append("%s (%d/%d)" % [_t(set_id + "_NAME"), inventory.worn_pieces(set_id), set_data["parcalar"].size()])
+		if inventory.worn_pieces(set_id) > 0:
+			at = inventory.Growth.of_set(inventory, set_id)
 		for need: String in set_data["bonus"]:
-			var gifts := rows(set_data["bonus"][need])
+			var gifts := rows(inventory.Growth.apply(set_data["bonus"][need], at))
 			if set_data.get("etki", {}).has(need):
-				gifts.append(effect_line(set_data["etki"][need]))
+				gifts.append(effect_line(inventory.Growth.effect(set_data["etki"][need], at)))
 			out.append("%s %s: %s" % [need, _t("UI_SET_PIECES"), ", ".join(gifts)])
 	return "\n".join(out)
 
@@ -126,7 +129,7 @@ static func effect_line(effect: Dictionary) -> String:
 		if key == "tur":
 			continue
 		var v := float(effect[key])
-		values[key] = "%d%%" % roundi(v * 100.0) if key in ["sans", "oran", "basamak", "esik", "yavas"] or (key == "hasar" and v < 1.0) or (key == "can" and v < 1.0) else String.num(v, 1).trim_suffix(".0")
+		values[key] = "%d%%" % roundi(v * 100.0) if key in ["sans", "oran", "basamak", "esik", "yavas", "hiz"] or (key == "hasar" and v < 1.0) or (key == "can" and v < 1.0) else String.num(v, 1).trim_suffix(".0")
 	return _t("UI_POWER_" + String(effect["tur"]).to_upper()).format(values)
 
 static func value_text(stat: String, value: float) -> String:

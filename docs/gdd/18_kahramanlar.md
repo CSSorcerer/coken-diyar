@@ -30,6 +30,7 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 - Yakın dövüş silahı: `tur: "savurma"`, `aci` (derece), `menzil` (`weapons/swings.gd`). Omuz atılma: `atilma.tur: "omuz"` + `hasar, genislik, savur, sersem` (`player/shove.gd`). Taban zırh: `savunma`. `kaynak.ocak_yaninda` ateş yanında erime.
 - S8'de gelen türler ve alanlar: `nefes` (tutulan koni, `biriktir`/`birikince`), `kiskirt`, `bitince: "halka"`, `azalt`, `olmez`, `iyilestir` (`hemen`), `iyilestir_sn`, `yansit_mermi`, `seker`, `donmusa_carpan` (`skills/kinds/nefes, kiskirt, kiler`).
 - S8a'da gelenler (`skills/kinds/nine.gd`): `tunel` türü (yerin altından geçer, çıkışta vurur); alanlar `toprak_harcar`, `tek` (alan bir kez vurur), `catlat`, `gom`, `engel`, `giremez`, `olunce {iyilestir, toprak}`, `dirilt`, `mana_sn`, `desen: sira`. Gövdede `silah_klibi {WPN: klip}` ve `portre_boy`. Yandaş görüntüsü: `view_brood.gd build()` başka modelle de kurulur (`view_grave_folk.gd`).
+- S8b'de gelenler (`skills/kinds/saatci.gd`, `saatci_iz.gd`, görüntü `view_clock*.gd`): `kur` ve `cark` türleri; alanlar `geri_doner`, `mermi_yavas`, `mermi_dondur`, `geri_sar`, `can_geri`, `yanki`, `tekrar`, `bekleme_sifirla`, `iz_etki`, `bitince {guc, sure}`; silahta `pay`, `deler`, `geri_doner`; sınıfta `zamansiz`.
 - Portre ana pakettedir: `python3 tools/arayuz/atlas.py --portre` (bütün kahramanlar tek `kahraman_portre.webp`).
 - **Kahraman paketi:** Kurye dışındaki kahramanın modeli, dokusu, arayüz atlası ve sesleri `paket_1NN.pck` olur (NN = CHR numarası). `tools/paketler.py` listeyi yapar (sesler `SES_KAHRAMAN`), `core/packs.gd` seçilince ya da kayıttan açılınca indirir; inmeden oyun başlamaz, seçme ekranı paketsiz çalışır.
 - Deneme: `KAHRAMAN=CHR_xxx bash tools/vitrin_yetenek.sh ...`; denge: `tools/denge_dovus.gd`da `BUILDS` ve `HEN`/`KNIGHT` gibi bir liste.
@@ -136,9 +137,9 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 **Spade** (Kürek, `kurek`)
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
 |---|---|---|---|---|---|
-| SKL_180 | Flat of the Spade | koni | 1 | Küreğin düzüyle vurur, sersemletir. | 8 kaynak, 1.4 sn, 28+13, sersem 0.5 sn |
+| SKL_180 | Flat of the Spade | koni | 1 | Küreğin düzüyle vurur, sersemletir. | 6 kaynak, 1.4 sn, 32+15, sersem 0.5 sn |
 | SKL_181 | Break Ground | yer alanı | 6 | Önünde bir çizgi boyunca yeri yarar. | 14 kaynak, 3.5 sn, 28+11, yavas 1.5 sn |
-| SKL_182 | Strong Back | pasif | 4 | Hasarın artar. | +0.06 hasar/puan |
+| SKL_182 | Strong Back | pasif | 4 | Hasarın artar. | +0.08 hasar/puan |
 | SKL_183 | Headstone | yer alanı | 12 | Mezar taşı düşürür; taş bir süre yolu keser. | 18 kaynak, 6 sn, 64+22, sersem 0.8 sn |
 | SKL_184 | Under and Up | tünel | 12 | Yerin altından geçer, çıkarken savurur. | 14 kaynak, 6 sn, 38+14 |
 | SKL_185 | Callused | pasif | 8 | Savunman artar. | +2 savunma/puan |
@@ -194,14 +195,14 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 **Springs** (Zemberek, `zemberek`)
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
 |---|---|---|---|---|---|
-| SKL_230 | Wind-up Turret | kule | 1 | Dişli atan kurmalı bir kule kurar. | 14 kaynak, 5 sn, 8+3 |
-| SKL_231 | Spring Trap | kapan | 6 | Basanı fırlatan yaylı plaka. | 12 kaynak, 4 sn, 34+12, sersem 0.4 sn |
+| SKL_230 | Wind-up Turret | kule | 1 | Dişli atan kurmalı bir kule kurar. | 14 kaynak, 5 sn, 3.6+1.1 |
+| SKL_231 | Spring Trap | kapan | 6 | Basanı fırlatan yaylı plaka. | 12 kaynak, 4 sn, 20+6, sersem 0.4 sn |
 | SKL_232 | Oiled Gears | pasif | 4 | Kurduğun her şey daha sert vurur. | +0.1 cagri_hasar/puan |
-| SKL_233 | Cog Scatter | yelpaze | 12 | Geri dönen dişliler saçar. | 15 kaynak, 3 sn, 16+6, kanama 2 sn |
-| SKL_234 | Tin Sparrow | yoldaş | 12 | İşaretleyen iki teneke serçe. | 20 kaynak, 10 sn, 12+4, isaret 3 sn |
+| SKL_233 | Cog Scatter | yelpaze | 12 | Geri dönen dişliler saçar. | 15 kaynak, 3 sn, 14+5, kanama 2 sn |
+| SKL_234 | Tin Sparrow | yoldaş | 12 | İşaretleyen iki teneke serçe. | 20 kaynak, 10 sn, 6+1.5, isaret 3 sn |
 | SKL_235 | Spare Parts | pasif | 8 | Bir kule ve bir kapan daha. | +1 cagri_adet/puan |
-| SKL_236 | Mainspring | kanal | 18 | Kurdukça güçlenen, bırakınca boşalan yay. | 24 kaynak, 8 sn, 80+26, sersem 0.6 sn |
-| SKL_237 | The Great Escapement | kule | 24 | Dev bir çark kurar; her salınımda biçer. | 48 kaynak, 60 sn, 90+28, kanama 2 sn |
+| SKL_236 | Mainspring | kanal | 18 | Kurdukça güçlenen, bırakınca boşalan yay. | 24 kaynak, 8 sn, 38+11, sersem 0.6 sn |
+| SKL_237 | The Great Escapement | kule | 24 | Dev bir çark kurar; her salınımda biçer. | 48 kaynak, 60 sn, 44+12.5, kanama 2 sn |
 
 **Regret** (Keşke, `keske`)
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
@@ -210,10 +211,12 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 | SKL_241 | Take It Back | ışınlanma | 6 | Üç saniye önceki yerine döner, canının bir kısmını geri alır. | 18 kaynak, 14 sn, 20+8 |
 | SKL_242 | Old Letters | pasif | 4 | Azami dakikan artar. | +0.07 mana/puan |
 | SKL_243 | Second Thoughts | işaret | 12 | İşaret bitince aldığı hasarın bir kısmı yeniden iner. | 12 kaynak, 8 sn, isaret 4 sn |
-| SKL_244 | What If | yelpaze | 12 | Aynı atışın üç olasılığı. | 14 kaynak, 2.5 sn, 26+9 |
+| SKL_244 | What If | yelpaze | 12 | Aynı atışın üç olasılığı. | 14 kaynak, 2.5 sn, 15+4.8 |
 | SKL_245 | Hindsight | pasif | 8 | Darbeden kaçınma şansı. | +0.02 kacinma/puan |
-| SKL_246 | Chime | zincir | 18 | Ses düşmandan düşmana sıçrar. | 20 kaynak, 4 sn, 50+17, sersem 0.25 sn |
+| SKL_246 | Chime | zincir | 18 | Ses düşmandan düşmana sıçrar. | 20 kaynak, 4 sn, 33+10, sersem 0.25 sn |
 | SKL_247 | One Minute Earlier | güçlenme | 24 | Can dolar, bekleyen yetenekler hazırlanır. | 50 kaynak, 100 sn |
+
+**Savunma ve pay:** `azalt` + `kendine` / alan içinde durma: Tick 1,6 sn %34, Slow Minute içinde %35 az hasar (Nine'nin Flat of the Spade'i 3 sn %38). İki kez değen silah `pay` ile bölünür (WPN_016, 017: 0,6). Echo payı 0,25, Second Thoughts 0,22. Borç kürenin içinde on ikiden saat yönünde dolan kırmızı kenardır (tam tur 30 dakika).
 
 **Kurulumlar:** *Seconds* 221 yavaş alan + 220 gidip gelen ibre iki kez vurur · *Springs* 230 kuleler, 231 kapanla içeri fırlat, 237 · *Regret* 240 yankı + 244 üçlü atış; 243 ile hasarı ikiye katla.
 

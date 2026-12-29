@@ -155,6 +155,35 @@ def perde_3():
     for _ in range(60): x, y = r.uniform(8, 472), r.uniform(8, 100); k.ciz([(x, y), (x - 1.4, y + 1)], r.uniform(1, 2), .7) # kar
     return k.son()
 
+def dalga(k, x, y, b, h, yon=1, w=2):
+    """İnerken durmuş dalga: sırtı dolu, tepesi kıvrık, ucunda köpük parmakları; içinde sokak lambası asılı."""
+    q = lambda u, v: (x + yon * u * b, y - v * h); sirt = [q(0, 0), q(.05, .3), q(.14, .62), q(.32, .9), q(.58, 1.0), (x + yon * .84 * b, y - .9 * h), q(.98, .7), q(1.0, .52)]; ic = [q(.92, .6), q(.78, .72), q(.6, .7), q(.48, .5), q(.46, .25), q(.52, 0)]
+    k.bicim(sirt + ic, w, tara=dict(aci=1.2 if yon > 0 else 1.9, ara=4.2, a=.6, solma=lambda u, v: max(.12, min(1, 1 - (yon * (u - x) / b - .05) * 1.3)))); k.ciz([q(.12, .1), q(.2, .5), q(.38, .8), q(.62, .88), q(.86, .76)], 1.2, .8); k.ciz([q(.24, .05), q(.3, .42), q(.46, .68), q(.68, .8)], 1, .65)
+    for u, v in ((.98, .5), (.93, .58), (.84, .66), (1.02, .62), (.9, .82)): k.ciz([q(u, v), q(u + .03, v - .07), q(u - .01, v - .12)], 1.4); k.sil(yay(*q(u + .02, v - .17), 1.6, 2.2, 0, 6.3, 8), 1)
+def balik(k, x, y, b, yon=1, a=1.0): k.bicim(yay(x, y, b * .5, b * .2, 0, 6.283, 16), 1.2, a, tara=dict(aci=.6, ara=2.6, a=.4)); k.bicim([(x - yon * b * .45, y), (x - yon * b * .75, y - b * .2), (x - yon * b * .7, y + b * .2)], 1.1, a); k.sil(yay(x + yon * b * .28, y - b * .04, 1.3, 1.3, 0, 6.3, 7), 1)
+def saat_kulesi(k, x, y, b, w=2):
+    """Büyük Saat: kolları on ikiye bir kala; penceresinde tek ışık."""
+    u = b * .16; k.bicim([(x - u, y), (x - u * .8, y - b * .6), (x + u * .8, y - b * .6), (x + u, y)], w, tara=dict(aci=1.5, ara=4, a=.55, solma=lambda p_, q: max(.1, min(1, (p_ - x) / u * .7 + .45)))); k.bicim([(x - u * 1.15, y - b * .6), (x - u * 1.15, y - b * .86), (x + u * 1.15, y - b * .86), (x + u * 1.15, y - b * .6)], w, tara=dict(aci=1.5, ara=4.4, a=.35)); k.bicim([(x - u * 1.35, y - b * .86), (x - u * .3, y - b * .99), (x, y - b * 1.12), (x + u * .3, y - b * .99), (x + u * 1.35, y - b * .86)], w, tara=dict(aci=.5, ara=3.2, a=.65)); k.ciz([(x, y - b * 1.12), (x, y - b * 1.2)], 1.6)
+    c, r = y - b * .73, u * .92; k.bicim(yay(x, c, r, r, 0, 6.283, 30), w); [k.ciz([(x + math.cos(t) * r * .8, c + math.sin(t) * r * .8), (x + math.cos(t) * r * .95, c + math.sin(t) * r * .95)], 1) for t in np.linspace(0, 6.283, 13)[:-1]]; k.ciz([(x, c), (x - r * .04, c - r * .5)], 2.2, uc=False); k.ciz([(x, c), (x - r * .1, c - r * .8)], 1.5, uc=False)
+    k.bicim([(x - 3, y - b * .3), (x + 3, y - b * .3), (x + 3, y - b * .22), (x - 3, y - b * .22)], 1); k.sil([(x - 1.6, y - b * .29), (x + 1.6, y - b * .29), (x + 1.6, y - b * .23), (x - 1.6, y - b * .23)], 1); k.bicim([(x - u * .4, y), (x - u * .4, y - b * .09), (x, y - b * .13), (x + u * .4, y - b * .09), (x + u * .4, y)], 1.3, tara=dict(aci=1.5, ara=2, a=.9))
+def baca(k, x, y, b, w=1.7):
+    k.bicim([(x - b * .22, y), (x - b * .22, y - b * .34), (x + b * .3, y - b * .34), (x + b * .3, y)], w, tara=dict(aci=0, ara=3.4, a=.45)); k.bicim([(x - b * .12, y - b * .34), (x - b * .08, y - b), (x + b * .08, y - b), (x + b * .12, y - b * .34)], w, tara=dict(aci=1.5, ara=3.2, a=.6)); k.ciz([(x - b * .11, y - b * .97), (x + b * .11, y - b * .97)], 2.4)
+    k.bicim(yay(x + b * .06, y - b * .02, b * .13, b * .22, math.pi, 2 * math.pi, 12), 1.4); k.sil([(x - b * .03, y - 1), (x + b * .02, y - b * .15), (x + b * .06, y - b * .06), (x + b * .1, y - b * .17), (x + b * .15, y - 1)], 1)
+    for n in range(4): k.ciz(yay(x + n * b * .07, y - b * (1.08 + n * .1), b * (.06 + n * .02), b * .05, 1.2, 6.4, 10), 1.3, .9 - n * .15)
+def gemi_yan(k, x, y, b):
+    k.bicim([(x - b * .55, y - b * .3), (x - b * .4, y - b * .02), (x + b * .36, y), (x + b * .5, y - b * .3), (x + b * .34, y - b * .46), (x - b * .3, y - b * .5)], 1.8, tara=dict(aci=.1, ara=4, a=.5)); k.ciz([(x - b * .55, y - b * .3), (x - b * .78, y - b * .5)], 1.8); [(k.bicim(yay(x + u * b, y - b * .24, 4, 4, 0, 6.3, 12), 1.2), k.sil(yay(x + u * b, y - b * .24, 2.6, 2.6, 0, 6.3, 10), 1)) for u in (-.26, -.1)]; k.bicim([(x + b * .1, y), (x + b * .1, y - b * .32), (x + b * .24, y - b * .32), (x + b * .24, y)], 1.4, tara=dict(aci=1.5, ara=2, a=.9))
+def perde_4():
+    """Bir dakika kala: solda inerken durmuş deniz, ortada saat, sağda mektup yakan ocak. Kıyıda yan yatmış gemi; merdivene çıkan küçük ayak izleri."""
+    k = Kalem(480, 240, 21); r = random.Random(12); ay(k, 304, 40, 22); bulut(k, 330, 60, 110); ada(k, 10, 210, 190, 40, 15); ada(k, 196, 352, 198, 44, 16); ada(k, 356, 474, 180, 38, 17)
+    dalga(k, 8, 188, 196, 160); [balik(k, x, y, b, e, .95) for x, y, b, e in ((62, 116, 20, 1), (96, 78, 15, 1), (44, 156, 16, -1))]; fener_ciz(k, 74, 176, 36, 1)
+    for x, w, h in ((122, 26, 30), (150, 22, 22)): k.bicim([(x - w / 2, 190), (x - w / 2, 190 - h), (x + w / 2, 190 - h), (x + w / 2, 190)], 1.5, tara=dict(aci=1.5, ara=3.6, a=.4)); k.bicim([(x - w * .62, 190 - h), (x, 190 - h - 14), (x + w * .62, 190 - h)], 1.6, tara=dict(aci=.5, ara=3, a=.6)); k.sil([(x - 3, 190 - h * .7), (x + 3, 190 - h * .7), (x + 3, 190 - h * .4), (x - 3, 190 - h * .4)], .9)
+    saat_kulesi(k, 272, 198, 142, 2.1); [k.ciz([(300 - n * 2.5, 198 - n * 1.0), (307 - n * 2.5, 198 - n * 1.0)], 1.8, uc=False) for n in range(5)]
+    for n in range(8): x, y = 206 + n * 6.4, 203 + (n % 2) * 3.4 - n * .3; k.sil(yay(x, y, 1.9, 1.1, 0, 6.3, 8), 1)
+    baca(k, 414, 180, 92); [zarf(k, x, y, w, a, .95) for x, y, w, a in ((372, 172, 14, .2), (384, 177, 12, -.3), (366, 178, 12, .5), (440, 72, 12, .5), (456, 52, 10, -.4), (426, 40, 9, .2), (232, 96, 13, -.4), (322, 100, 12, .4), (216, 64, 10, .3))]
+    [k.ciz([(x, y), (x + .7, y + 5)], 1.4, .9) for x, y in ((186, 120), (194, 146), (178, 138), (200, 108), (190, 168))]
+    for _ in range(40): x, y = r.uniform(350, 474), r.uniform(10, 150); k.ciz([(x, y), (x - 1, y + 1)], r.uniform(1, 1.8), .55) # kül
+    return k.son()
+
 def yer(f, seed):
     def g(): k = Kalem(128, 128, seed); f(k); return k.son()
     return g
@@ -191,6 +220,17 @@ def y_gol(k):
     k.bicim(yay(64, 80, 52, 24, 0, 6.283, 40), 1.8, tara=dict(aci=0, ara=5, a=.35)); [k.ciz([(64 + math.cos(t) * 8, 82 + math.sin(t) * 4), (64 + math.cos(t + .2) * 28, 82 + math.sin(t + .2) * 13), (64 + math.cos(t) * 46, 80 + math.sin(t) * 21)], 1.2, .9) for t in (.3, 1.5, 2.6, 3.9, 5.2)]
     for t in np.linspace(.2, 5.7, 8): lamba(k, 64 + math.cos(t) * 50, 80 + math.sin(t) * 22, 13)
     k.bicim([(50, 80), (50, 44), (56, 38), (72, 38), (78, 44), (78, 80)], 1.8, tara=dict(aci=1.5, ara=4, a=.4)); [k.ciz([(x, 42), (x, 80)], 1.2) for x in (57, 64, 71)]; lamba(k, 64, 70, 17); k.ciz([(64, 38), (64, 12)], 1.5); k.ciz([(78, 50), (92, 40), (96, 22)], 2.2); k.bicim([(88, 24), (104, 20), (106, 10), (90, 13)], 1.6, tara=dict(aci=0, ara=2.4, a=.8))
+
+def y_iskele(k): dalga(k, 6, 98, 58, 84, 1, 1.5); gemi_yan(k, 74, 98, 62); k.ciz([(100, 97), (112, 92), (118, 97)], 1.6); k.ciz([(110, 92), (113, 16)], 1.1, .9); zemin(k, 100); balik(k, 84, 34, 14, -1)
+def y_sehir(k):
+    dalga(k, 8, 104, 100, 92, 1, 1.8); balik(k, 38, 62, 14); balik(k, 60, 34, 11)
+    for x, w, h in ((78, 26, 26), (104, 20, 18)): k.bicim([(x - w / 2, 104), (x - w / 2, 104 - h), (x + w / 2, 104 - h), (x + w / 2, 104)], 1.5, tara=dict(aci=1.5, ara=3.4, a=.4)); k.bicim([(x - w * .62, 104 - h), (x, 92 - h), (x + w * .62, 104 - h)], 1.7, tara=dict(aci=.5, ara=3, a=.6)); k.sil([(x - 3, 98 - h * .4), (x + 3, 98 - h * .4), (x + 3, 104 - h * .3), (x - 3, 104 - h * .3)], 1)
+    zemin(k, 105)
+def y_ocak(k): baca(k, 58, 102, 78, 1.9); [zarf(k, x, y, w, a) for x, y, w, a in ((92, 98, 16, .2), (106, 100, 13, -.3), (98, 88, 13, .5), (22, 96, 14, -.2), (88, 40, 12, .4), (104, 24, 10, -.4))]; zemin(k, 104); [k.ciz([(x, y), (x + 1, y + 1)], 1.8, .8) for x, y in ((84, 60), (96, 66), (30, 50), (20, 32), (110, 52))]
+def y_kule(k): saat_kulesi(k, 62, 106, 84, 1.9); zemin(k, 107); [k.sil(yay(92 - n * 4.4, 113 - (n % 2) * 3 - n * .5, 1.6, 1, 0, 6.3, 8), 1) for n in range(5)]; [k.bicim(yay(x, y, r, r, 0, 6.283, 18), 1.3) for x, y, r in ((104, 84, 11), (20, 90, 9))]; [k.ciz([(x + math.cos(t) * r, y + math.sin(t) * r), (x + math.cos(t) * (r + 3), y + math.sin(t) * (r + 3))], 1.7, uc=False) for x, y, r in ((104, 84, 11), (20, 90, 9)) for t in np.linspace(0, 6.283, 9)[:-1]]
+def y_kadran(k):
+    k.bicim(yay(64, 74, 52, 28, 0, 6.283, 44), 2, tara=dict(aci=0, ara=5, a=.3)); k.ciz(yay(64, 74, 43, 22, 0, 6.283, 40), 1, .7); [k.ciz([(64 + math.cos(t) * 45, 74 + math.sin(t) * 23), (64 + math.cos(t) * 50, 74 + math.sin(t) * 26.5)], 2, uc=False) for t in np.linspace(0, 6.283, 13)[:-1]]; k.ciz([(64, 74), (62, 60)], 3, uc=False); k.ciz([(64, 74), (58, 51)], 1.9, uc=False)
+    k.bicim([(88, 66), (88, 50), (92, 38), (100, 38), (104, 50), (104, 66)], 1.6, tara=dict(aci=1.5, ara=2.6, a=.75)); k.bicim(yay(96, 32, 5, 5.6, 0, 6.3, 12), 1.3); k.ciz([(88, 28), (96, 22), (104, 28)], 2.2); zarf(k, 80, 58, 12, .2); [k.ciz([(x, 100), (x + 2, 112)], 1.2, .6) for x in (34, 64, 94)]
 
 def fener():
     k = Kalem(72, 108, 2); k.ciz(yay(36, 18, 10, 12, 3.3, 6.1), 2.4, uc=False); k.bicim([(18, 34), (36, 18), (54, 34)], 2, tara=dict(aci=.5, ara=3.4, a=.7)); k.bicim([(20, 34), (52, 34), (56, 88), (16, 88)], 2); k.bicim([(12, 88), (60, 88), (56, 98), (16, 98)], 2, tara=dict(aci=0, ara=3, a=.7)); k.ciz([(36, 34), (36, 48)], 1.2); k.ciz([(28, 35), (26, 87)], 1.3); k.ciz([(44, 35), (46, 87)], 1.3)
@@ -232,7 +272,7 @@ def zarf_bos():
 def muhur(): p = Image.new("RGBA", (80 * S, 80 * S)); mum(ImageDraw.Draw(p, "RGBA"), 40, 39, 30); return bitir(p, 80, 80)
 def isilti(): y, x = np.mgrid[0:64, 0:64]; r = np.hypot(x - 31.5, y - 31.5) / 32; return np.dstack([np.full((64, 64, 3), 255.), np.clip(1 - r, 0, 1) ** 1.4 * 255]).astype(np.uint8)
 
-RESIM = {"perde_1": perde_1, "perde_2": perde_2, "perde_3": perde_3, "yer_konak": yer(y_konak, 1), "yer_patika": yer(y_patika, 2), "yer_orman": yer(y_orman, 3), "yer_kovuk": yer(y_kovuk, 4), "yer_halka": yer(y_halka, 5), "yer_kuyu": yer(y_kuyu, 6), "yer_ayaz": yer(y_ayaz, 7), "yer_maden": yer(y_maden, 8), "yer_damar": yer(y_damar, 9), "yer_gol": yer(y_gol, 10),
+RESIM = {"perde_1": perde_1, "perde_2": perde_2, "perde_3": perde_3, "perde_4": perde_4, "yer_konak": yer(y_konak, 1), "yer_patika": yer(y_patika, 2), "yer_orman": yer(y_orman, 3), "yer_kovuk": yer(y_kovuk, 4), "yer_halka": yer(y_halka, 5), "yer_kuyu": yer(y_kuyu, 6), "yer_ayaz": yer(y_ayaz, 7), "yer_maden": yer(y_maden, 8), "yer_damar": yer(y_damar, 9), "yer_gol": yer(y_gol, 10), "yer_iskele": yer(y_iskele, 11), "yer_sehir": yer(y_sehir, 12), "yer_ocak": yer(y_ocak, 13), "yer_kule": yer(y_kule, 14), "yer_kadran": yer(y_kadran, 15),
     "fener": fener, "zarf_kapali": zarf_kapali, "zarf_acik": zarf_acik, "zarf_bos": zarf_bos, "muhur": muhur, "isilti": isilti}
 
 if __name__ == "__main__":

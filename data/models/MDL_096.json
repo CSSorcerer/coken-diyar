@@ -17,5 +17,25 @@
   "bare",
   "bare_run"
  ],
- "kemik_en_cok": 32
+ "kemik_en_cok": 32,
+ "kesim": {
+  "kabuk_sol": [
+   [
+    "k_sol"
+   ],
+   ""
+  ],
+  "kabuk_sag": [
+   [
+    "k_sag"
+   ],
+   ""
+  ],
+  "kabuk_sirt": [
+   [
+    "sirt"
+   ],
+   ""
+  ]
+ }
 }

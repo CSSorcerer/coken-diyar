@@ -7,11 +7,13 @@ const Remains := preload("res://game/scripts/fx/remains.gd")
 const Act1 := preload("res://game/scripts/fx/deaths_act1.gd")
 const Act2 := preload("res://game/scripts/fx/deaths_act2.gd")
 const Act3 := preload("res://game/scripts/fx/deaths_act3.gd")
+const Act4 := preload("res://game/scripts/fx/deaths_act4.gd")
 const Foreman := preload("res://game/scripts/fx/deaths_foreman.gd")
 const Vellum := preload("res://game/scripts/fx/deaths_vellum.gd")
 const Keeper := preload("res://game/scripts/fx/deaths_keeper.gd")
 const Act2View := preload("res://game/scripts/enemies/act2_view.gd")
 const Act3View := preload("res://game/scripts/enemies/act3_view.gd")
+const Act4View := preload("res://game/scripts/enemies/act4_view.gd")
 const PackList := preload("res://game/scripts/core/pack_list.gd")
 const Settings := preload("res://game/scripts/core/settings.gd")
 const EYE := Color(0.24, 1.0, 0.6)
@@ -25,6 +27,7 @@ var _boss := {} ## Bekçi'nin ölüm sahnesi.
 var vellum := Vellum.new()
 var foreman := Foreman.new()
 var deeds3 := Act3View.new() ## 3. bölüm canavarlarının yaptıkları.
+var deeds4 := Act4View.new() ## 4. bölüm canavarlarının yaptıkları.
 var deeds := Act2View.new() ## 2. bölüm canavarlarının yaptıkları.
 
 func start() -> void:
@@ -32,6 +35,7 @@ func start() -> void:
 	deeds.start(s)
 	vellum.start(s)
 	deeds3.start(s)
+	deeds4.start(s)
 	foreman.start(s)
 	_gather()
 
@@ -42,6 +46,7 @@ func enter() -> void:
 	deeds.enter()
 	foreman.clear()
 	deeds3.enter()
+	deeds4.enter()
 	_gather()
 
 ## Kopan parçaların listesi: 1. perdenin canavarları hep, ileri perdelerinki yalnız kendi bölgesinde (paketi inmemiş olabilir).
@@ -69,6 +74,7 @@ func tick(delta: float) -> void:
 	deeds.tick(delta)
 	vellum.tick(delta)
 	deeds3.tick(delta)
+	deeds4.tick(delta)
 	foreman.tick(delta)
 	for n in range(_cooling.size() - 1, -1, -1):
 		var c := _cooling[n]
@@ -132,10 +138,8 @@ func _died(at: Vector3, data: Dictionary, fell: bool) -> void:
 			vellum.begin(at, d)
 		"asansor":
 			foreman.begin(at, d)
-		_ when Act3.BODIES.has(body):
-			Act3.died(self, body, at, d)
 		_:
-			Act2.died(self, body, at, d)
+			Act4.kit(body).died(self, body, at, d)
 
 ## Parçayı gövdedeki yerinden koparır; havuz numarası döner.
 func shed(d: Dictionary, part: String, at: Vector3, power: float, up: float, sticks := false, offset := Vector3.ZERO, spun := 0.0) -> int:

@@ -1,0 +1,69 @@
+{
+ "id": "MAP_005",
+ "ad": "Saat Kulesi",
+ "perde": 4,
+ "paket": 5,
+ "gorunum": "saat_kulesi",
+ "odalar": [
+  "ROM_055",
+  "ROM_056",
+  "ROM_057",
+  "ROM_058",
+  "ROM_059",
+  "ROM_060"
+ ],
+ "merkez_oda": "ROM_060",
+ "boyut": [
+  2,
+  4
+ ],
+ "baslangic": [
+  -12,
+  42
+ ],
+ "dusmanlar": [
+  "ENM_033",
+  "ENM_035",
+  "ENM_036"
+ ],
+ "tuzaklar": [
+  "TRP_015",
+  "TRP_017"
+ ],
+ "coken": true,
+ "cokme_aralik": 9,
+ "guc": 6.4,
+ "cikis": "MAP_021",
+ "obek": {
+  "sayi": 24,
+  "boyut": [
+   3,
+   6
+  ],
+  "sampiyon_sans": 0.4,
+  "benzersiz": 3,
+  "en_az_uzaklik": 12
+ },
+ "mekanik": [
+  {
+   "tur": "durus",
+   "aralik": [
+    12,
+    18
+   ],
+   "sure": 2.0,
+   "uyari": 1.0
+  },
+  {
+   "tur": "cark",
+   "sayi": 6,
+   "hiz": 0.5
+  }
+ ],
+ "hedef_seviye": [
+  22,
+  24
+ ],
+ "dayanim": 4.4,
+ "esya_seviyesi": 34
+}

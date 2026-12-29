@@ -71,8 +71,13 @@ func _draw_orbs() -> void:
 		return
 	for k in 2:
 		var r := _radius()
-		var crack := clampf((CRACK_AT - _shown[k]) / CRACK_AT, 0.0, 1.0) if k == 0 else 0.0
+		var crack := clampf((CRACK_AT - _shown[k]) / CRACK_AT, 0.0, 1.0) if k == 0 else _owed()
 		_orbs.draw_texture_rect(GLASS, Rect2(_center(k * 2 - 1) - Vector2(r, r), Vector2(r, r) * 2.0), false, Color(_shown[k], k, _slosh[k], crack))
+
+## Borcun en büyüğüne oranı (0: borç yok ya da sınıf borçlanmaz).
+func _owed() -> float:
+	var h: RefCounted = player.health
+	return clampf(-h.mana / h.debt, 0.0, 1.0) if h.debt > 0.0 else 0.0
 
 func _draw_front() -> void:
 	if player == null:
@@ -103,7 +108,7 @@ func _boss() -> int:
 	if swarm == null or main == null or main.town.inside:
 		return -1
 	var boss: int = swarm.boss_index()
-	return boss if boss >= 0 and swarm.awake[boss] else -1
+	return boss if boss >= 0 and swarm.awake[boss] and not swarm.mind[boss].has("diz") else -1
 
 ## Merdivenin yönünü gösteren tabela oku.
 func _draw_exit_arrow() -> void:

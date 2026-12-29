@@ -1,0 +1,29 @@
+{
+ "id": "ITM_187",
+ "ad": "Sıcak Çorba",
+ "yuva": "kemer",
+ "seviye": 25,
+ "gerekli_seviye": 18,
+ "temel": {
+  "stat": "can_dolum",
+  "artis": 2.0
+ },
+ "boyut": [
+  2,
+  1
+ ],
+ "simge": {
+  "tur": "strap",
+  "renk": "c8662c",
+  "malzeme": "quilted cloth"
+ },
+ "sabit": {
+  "can": 0.12,
+  "direnc_buz": 0.15,
+  "savunma": 6
+ },
+ "resim": "ESYA",
+ "etki": {
+  "tur": "sicak_corba"
+ }
+}

@@ -2,6 +2,7 @@ extends RefCounted
 ## Canavarın aldığı ve verdiği hasar: tür, direnç, özellik, durum etkisi (GDD 03, 04). `s`: sürü, `i`: sıra.
 
 const Status := preload("res://game/scripts/skills/status.gd")
+const Difficulty := preload("res://game/scripts/core/difficulty.gd")
 const MOST := 0.75 ## Direncin üst sınırı.
 
 static func boss(s: RefCounted, i: int) -> String:
@@ -10,7 +11,9 @@ static func boss(s: RefCounted, i: int) -> String:
 ## Bir hasar türüne direnç; eksi değer zaaftır.
 static func resist(s: RefCounted, i: int, type: String) -> float:
 	var out := float((s.defs[s.kind[i]].get("direnc", {}) as Dictionary).get(type, 0.0))
-	if s.champion[i] and s.traits[i].has("tas"):
+	if type != "fiziksel" and out >= 0.0: # Zorluk: zaaf zaaf olarak kalır (GDD 19).
+		out += Difficulty.value("canavar_direnc")
+	if s.traits[i].has("tas"):
 		out += 0.6 if type == "fiziksel" else 0.25
 	if type == "ates" and s.traits[i].has("atesli"): # Kendi ateşinden az yanar.
 		out = maxf(out, MOST)
@@ -20,17 +23,21 @@ static func resist(s: RefCounted, i: int, type: String) -> float:
 static func dealt(s: RefCounted, i: int, amount: float, type: String) -> float:
 	if s.traits[i].has("zirhli"):
 		amount *= 0.6
+	amount *= s.Late.guard(s, i)
 	if type == "isik" and s.defs[s.kind[i]].has("isiga_bakar"):
 		s.Act3.dazzle(s, i, s.defs[s.kind[i]]["isiga_bakar"])
 	if s.Act3.exposed(s, i): # Yanan lambanın dibinde.
 		amount *= float(s.defs[s.kind[i]]["isik_zaaf"][1])
+	if s.mind[i].has("kabuk"): # Hamalın yükü önden geleni tutar.
+		amount = s.Act3.Act4.shell(s, i, amount)
 	if s.mind[i].has("okur") and s.packs.has(-9) and (s.mind[i]["yon"] as Vector3).dot(s.packs[-9]["yer"] - s.pos[i]) < 0.0: # Okuyan boss arkasını görmez.
 		amount *= float(s.defs[s.kind[i]].get("arkadan", 1.0))
 	return amount * (1.0 - resist(s, i, type)) * Status.weakness(s.fx[i])
 
 static func afflict(s: RefCounted, i: int, kind: String, power: float, time: float) -> bool:
-	if s.mind[i].has("heykel") or (s.mind[i].has("sicrar") and kind in Status.HOLDS): # Heykel zaten buz; havadaki asılı kalmaz.
+	if s.mind[i].has("heykel") or s.mind[i].has("bolunur") or (s.mind[i].has("sicrar") and kind in Status.HOLDS): # Heykel zaten buz; ayrılan cüruf yanarsa ayrılması bitmez; havadaki asılı kalmaz.
 		return false
+	time = s.Late.hold(s, i, kind, time)
 	var guard := float((s.defs[s.kind[i]].get("etki_direnc", {}) as Dictionary).get(kind, 0.0))
 	if s.champion[i] == 2 and kind in ["sersem", "korku", "donma"]:
 		guard = maxf(guard, 0.5) # Benzersiz sürüklenmez.
@@ -39,6 +46,8 @@ static func afflict(s: RefCounted, i: int, kind: String, power: float, time: flo
 		return false
 	if s.mind[i].has("hamle") and Status.stopped(s.fx[i]): # Sersemleyen hamlesini yarıda bırakır.
 		s.Moves.cancel(s, i)
+	if fresh and kind in ["sersem", "donma"]:
+		s.Act3.Act4.stunned(s, i)
 	if fresh:
 		s.did.emit("etki_" + kind, s.pos[i], {"id": s.kind[i]})
 	return true
@@ -65,10 +74,10 @@ static func heavier(s: RefCounted, best: float, amount: float, how: Dictionary, 
 
 ## Değme hasarı.
 static func touch(s: RefCounted, i: int, best: float) -> float:
-	if s.mind[i].has("gizli") or s.mind[i].has("heykel") or Status.stopped(s.fx[i]):
+	if s.mind[i].has("gizli") or s.mind[i].has("heykel") or s.mind[i].has("durur") or Status.stopped(s.fx[i]):
 		return best
 	s.mind[i]["degdi"] = true
-	return heavier(s, best, s.damage_of(i), s.defs[s.kind[i]].get("vurus", {}), s.mind[i])
+	return heavier(s, best, s.damage_of(i), s.Late.bite(s, i, s.defs[s.kind[i]].get("vurus", {})), s.mind[i])
 
 ## Darbe kahramana işler: hasar türüyle, etki torbasına, vampir geri beslenir.
 static func strike_hero(player: Node3D, s: RefCounted, amount: float, invuln: float) -> void:
@@ -82,6 +91,7 @@ static func strike_hero(player: Node3D, s: RefCounted, amount: float, invuln: fl
 	s.breath.clear()
 	if amount <= 0.0 or player.is_dashing() or h.invulnerable > 0.0:
 		return
+	amount *= 1.0 + float((player.fx.get("isaret", {}) as Dictionary).get("guc", 0.0)) # "Teslim edilemedi" damgası: o sürerken her darbe daha ağır.
 	if player.guard.is_valid() and player.guard.call(amount, s.blow):
 		h.invulnerable = maxf(h.invulnerable, invuln)
 		return

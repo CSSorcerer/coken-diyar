@@ -1,0 +1,27 @@
+{
+ "id": "ITM_177",
+ "ad": "Akrep ile Yelkovan",
+ "yuva": "silah",
+ "sinif": "CHR_005",
+ "silah": "WPN_016",
+ "kalite": "seckin",
+ "seviye": 24,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 20
+ },
+ "boyut": [
+  1,
+  3
+ ],
+ "yuva_sayisi": 3,
+ "simge": {
+  "tur": "hands",
+  "renk": "78b0ff",
+  "malzeme": "bluesteel,brass"
+ },
+ "ozellik": {
+  "kritik": 0.05
+ },
+ "gerekli_seviye": 18
+}

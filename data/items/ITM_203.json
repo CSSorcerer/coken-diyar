@@ -1,0 +1,27 @@
+{
+ "id": "ITM_203",
+ "ad": "Son Zil",
+ "yuva": "muska",
+ "seviye": 34,
+ "gerekli_seviye": 25,
+ "temel": {
+  "stat": "cagri_hasar",
+  "artis": 0.2
+ },
+ "boyut": [
+  1,
+  1
+ ],
+ "simge": {
+  "tur": "amulet",
+  "renk": "f0a848",
+  "malzeme": "gold"
+ },
+ "sabit": {
+  "mana_dolum": 0.3,
+  "can": 0.08
+ },
+ "resim": "ESYA",
+ "set": "SET_007",
+ "kahraman": "CHR_002"
+}

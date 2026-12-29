@@ -6,23 +6,26 @@ const NAMED := ["benzersiz", "set"]
 var items := {} ## ITM kimliği -> veri.
 var affixes := {} ## AFX kimliği -> veri.
 var rules := {} ## denge.json: ganimet.
+const Difficulty := preload("res://game/scripts/core/difficulty.gd")
 const ClassGear := preload("res://game/scripts/items/class_gear.gd")
 
 var class_id := "" ## Yalnız bu sınıfın silahı düşer; boşsa hepsi.
 var level := 12 ## Bölgenin eşya seviyesi; canavarın rütbesi üstüne eklenir.
 var gold_find := 0.0
+var gold_scale := 1.0 ## Bölgenin altın payı (difficulty.gd: enter).
+var boss_sure := 1.0 ## Boss'un adlı eşya bırakma şansı.
 var rng := RandomNumberGenerator.new()
 
 ## Bölge verisinden eşya seviyesi; yazılmamışsa bölge gücünden.
 static func level_of(map: Dictionary) -> int:
-	return int(map.get("esya_seviyesi", maxi(roundi(float(map.get("guc", 1.0)) * 6.0), 1)))
+	return Difficulty.item_level(int(map.get("esya_seviyesi", maxi(roundi(float(map.get("guc", 1.0)) * 6.0), 1))))
 
 ## `luck` sıradan dışındaki ağırlıkları artırır.
 func roll_rarity(luck: float) -> String:
 	var weights: Dictionary = rules["agirlik"].duplicate()
 	for key: String in weights:
 		if key != "siradan":
-			weights[key] *= 1.0 + luck
+			weights[key] *= (1.0 + luck) * Difficulty.loot_factor(key)
 	return _pick(weights)
 
 ## Ağırlıklı seçim: anahtar -> ağırlık. Boşsa "".
@@ -49,6 +52,8 @@ func base_items(slot := "") -> Array:
 
 ## Başka sınıfın silahı düşmez.
 func _ours(id: String) -> bool:
+	if class_id != "" and items[id].get("kahraman", class_id) != class_id: # Kahraman setinin ortak parçası da yalnız sahibine düşer.
+		return false
 	return ClassGear.fits(items[id], class_id if class_id != "" else "CHR_001")
 
 ## Seviyesi yeten eşyalardan; bölgeye yakın olan daha sık. Hiçbiri yetmezse en düşüğü.
@@ -137,7 +142,7 @@ func drops(monster: Dictionary, luck: float) -> Array[Dictionary]:
 	var at := level + int(rules["rutbe_seviye"][3 if boss else (2 if unique else int(champion))])
 	if champion or rng.randf() < float(rules["altin_sans"]):
 		var amount := rng.randi_range(int(rules["altin"][0]), int(rules["altin"][1]))
-		out.append({"tur": "altin", "miktar": maxi(int(amount * float(monster["tecrube"]) * (1.0 + gold_find)), 1)})
+		out.append({"tur": "altin", "miktar": maxi(int(amount * float(monster["tecrube"]) * gold_scale * (1.0 + gold_find)), 1)})
 	if rng.randf() < float(rules.get("iksir_sans", 0.0)):
 		out.append({"tur": "iksir", "cins": "can" if rng.randf() < 0.6 else "mana"})
 	if rng.randf() < float(rules.get("donus_sans", 0.0)):
@@ -157,6 +162,6 @@ func drops(monster: Dictionary, luck: float) -> Array[Dictionary]:
 			rarity = "benzersiz" if rng.randf() < float(rules.get("benzersiz_sans", 0.0)) else "nadir"
 		# Boss her zaman adlı bir eşya bırakır.
 		if n == 0 and boss:
-			rarity = "benzersiz"
+			rarity = "benzersiz" if boss_sure >= 1.0 or rng.randf() < boss_sure else "nadir"
 		out.append(_entry(make_item(rarity, at)))
 	return out

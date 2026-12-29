@@ -1,0 +1,29 @@
+{
+ "id": "ITM_183",
+ "ad": "Okur Lambası",
+ "yuva": "yan_el",
+ "seviye": 20,
+ "gerekli_seviye": 15,
+ "temel": {
+  "stat": "isik_hasar",
+  "artis": 7
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "simge": {
+  "tur": "lamp",
+  "renk": "66b4ff",
+  "malzeme": "brass"
+ },
+ "sabit": {
+  "yetenek_hasar": 0.15,
+  "mana": 0.1
+ },
+ "resim": "ESYA",
+ "etki": {
+  "tur": "okur_lamba",
+  "hasar": 0.18
+ }
+}

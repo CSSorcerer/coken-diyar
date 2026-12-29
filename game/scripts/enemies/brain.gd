@@ -112,7 +112,7 @@ static func _cover(s: RefCounted, i: int, delta: float, hero: Vector3, m: Dictio
 	return true
 
 static func shoot(s: RefCounted, i: int, direction: Vector3, how := {}, extra := {}) -> void:
-	s.shots.append({"pos": s.pos[i] + Vector3(0, 0.8, 0), "dir": direction, "nasil": s.defs[s.kind[i]].get("mermi", {}) if how.is_empty() else how,
+	s.shots.append({"pos": s.pos[i] + Vector3(0, 0.8, 0), "dir": direction, "nasil": s.Late.bite(s, i, s.defs[s.kind[i]].get("mermi", {}) if how.is_empty() else how),
 		"speed": float(s.defs[s.kind[i]].get("mermi_hizi", 6.0)), "damage": s.damage_of(i), "left": SHOT_LIFE, "cizim": s.defs[s.kind[i]].get("mermi_cizim", "")}.merged(extra, true))
 
 ## Hazırlanır (yön kilitlenir, turuncu çizgi), sonra düz hücum eder. Yönünü değiştiremez:

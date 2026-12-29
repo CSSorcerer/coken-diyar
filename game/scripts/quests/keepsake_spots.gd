@@ -4,6 +4,7 @@ extends RefCounted
 const Furnisher := preload("res://game/scripts/map/furnisher.gd")
 const TileGrid := preload("res://game/scripts/map/tile_grid.gd")
 const APART := 9.0
+const CLOCK_FRONT := Vector3(0, 0, 0.62) ## Regülatörün önünde durulacak yer.
 
 var main: Node3D
 var host: Node3D
@@ -25,6 +26,11 @@ func find(kind: String, nth := 0, total := 1) -> Vector3:
 			return switches[nth]["node"].position if nth < switches.size() else _by_road((nth + 0.5) / total)
 		"merkez":
 			return _middle()
+		"duvar":
+			return _at_wall(rng)
+		"regulator":
+			var clocks := regulators()
+			return clocks[nth]["at"] + CLOCK_FRONT if nth < clocks.size() else Vector3.INF
 	if kind == "mezar" and room.painted:
 		for cell: Vector2i in room.painted.props:
 			for prop: Dictionary in room.painted.props[cell]:
@@ -116,10 +122,77 @@ func _middle() -> Vector3:
 			best = at
 	return best
 
-## Biten görev o bölgenin tuzağını susturur (QST_016); yarım kalanın çevrilmiş makasları da çevrili durur.
-func settle() -> void:
+## Kuledeki hizmet saatleri (QST_023, map/groups_brass.gd: hep üç tane, kırılmaz), hep aynı sırayla.
+func regulators() -> Array:
+	var out: Array = []
+	for list: Array in main.room.painted.props.values():
+		out.append_array(list.filter(func(p: Dictionary) -> bool: return p["tur"] == "regulator" and p["hucre"].x >= 0 and p["hucre"].y >= 0 and p["hucre"].x < main.room.grid.width and p["hucre"].y < main.room.grid.height))
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["at"].z * 1000.0 + a["at"].x > b["at"].z * 1000.0 + b["at"].x)
+	for clock: Dictionary in out:
+		main.room.protect(clock["at"])
+	return out
+
+## Sırtını duvara verebilen boş karo: girişten ve yoldan sapa, birbirinden uzak. Yer daralırsa aralık küçülür; altı ağız her tohumda sığar.
+func _at_wall(rng: RandomNumberGenerator) -> Vector3:
+	var room: Node3D = main.room
+	for apart: float in [11.0, 7.0, 4.0, 2.5]:
+		for strict: bool in [true, false]:
+			var pool: Array[Vector3] = []
+			for i: int in room.grid.state.size():
+				var at: Vector3 = room.tile_center(i)
+				var back: int = i - room.grid.width
+				if back < 0 or room.grid.state[back] != TileGrid.SUTUN or room.grid.state[i] != TileGrid.SAGLAM or at.distance_to(main.start_at) < APART or at.distance_to(main.exit_at) < 4.0:
+					continue
+				if not room.is_solid(at) or strict and (road().has(at) or _crowded(at)) or not room.solids.hit(at, 0.0).is_empty():
+					continue
+				if host.get_children().all(func(n: Node3D) -> bool: return n.position.distance_to(at) > apart or n.is_queued_for_deletion()):
+					pool.append(at)
+			if not pool.is_empty():
+				var best: Vector3 = pool[rng.randi_range(0, pool.size() - 1)] + Vector3(0, 0, -0.55)
+				room.solids.add(best, 0.5)
+				return best
+	return Vector3.INF
+
+## Bulunan nesnenin karşılığı: sesi, savurduğu kor ve toz; makas ve regülatörde makinenin cevabı.
+func answer(id: String, data: Dictionary, at: Vector3) -> void:
+	if data.has("cevrilir"): # Makas döner, o hattın vagonu bulunduğu uçta kalır; sonuncusu hepsini susturur.
+		var rail := rail_trap(at)
+		if not rail.is_empty():
+			main.traps.close(rail["id"], rail["tile"])
+		main.traps.land.say("ray_titrer", at)
+	if data.has("ses"):
+		main.traps.land.say(data["ses"], at)
+	else:
+		Audio.play("SFX_007", 0.7)
+	main.camera.shake(0.05)
+	if main.quests.defs[id].has("sonuc"):
+		settle()
+	if main.quests.defs[id].get("sonuc", {}).has("mekanik_kapat") and main.quests.status(id) == "hazir": # Kule nefes alır.
+		main.traps.land.say("kule_nefes", at)
+		main.camera.shake(0.3)
+		main.get_node("Olaylar").gust(at, 16.0, 1.2, 1.6)
+		main.get_node("Olaylar").puff(at, 8, 2.4, 0.3)
+	var props: Object = main.arsenal_view.arsenal.props
+	if props and props.w.alive:
+		props.w.puffs.embers(at + Vector3(0, 0.4, 0), 10, 1.8)
+		props.w.puffs.dust(at, 3, 0.8, Vector3.ZERO, 0.35)
+
+## Biten görev o bölgenin tuzağını (QST_016) ya da mekaniğini (QST_023) susturur; yarım kalanın çevrilmiş makasları ve durmuş saatleri de öyle durur.
+## `fresh`: bölge yeni kuruldu, önceden sıkıştırılan zarflar yerine konur.
+func settle(fresh := false) -> void:
 	for id: String in main.quests.state:
-		var trap: String = main.quests.defs[id].get("sonuc", {}).get("tuzak_kapat", "")
+		var end: Dictionary = main.quests.defs[id].get("sonuc", {})
+		if end.has("mekanik_kapat") and main.quests.maps_of(id).has(main.map_id):
+			var over: bool = main.quests.status(id) in ["hazir", "bitti"]
+			if over and main.traps.land.by.has(end["mekanik_kapat"]):
+				main.traps.land.by[end["mekanik_kapat"]].close()
+			if fresh:
+				var data: Dictionary = main.quests.defs[id]["nesne"]
+				for clock: Dictionary in regulators().slice(0, 3 if over else main.quests.progress(id)):
+					var on: Array = data["sonra_yer"]
+					var at: Vector3 = clock["at"] + CLOCK_FRONT + Vector3(on[0], on[1], on[2])
+					main.room.painted.layers.add("%s:%s" % data["sonra"], at, Basis.IDENTITY, Color.WHITE, clock["hucre"])
+		var trap: String = end.get("tuzak_kapat", "")
 		if trap == "" or not main.quests.maps_of(id).has(main.map_id):
 			continue
 		if main.quests.status(id) in ["hazir", "bitti"]:

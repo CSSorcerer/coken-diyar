@@ -1,0 +1,27 @@
+{
+ "id": "ITM_213",
+ "ad": "Büyüteçli Gözlük",
+ "yuva": "baslik",
+ "seviye": 34,
+ "gerekli_seviye": 25,
+ "temel": {
+  "stat": "savunma",
+  "artis": 9
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "simge": {
+  "tur": "cap",
+  "renk": "d8a850",
+  "malzeme": "brass,glass"
+ },
+ "sabit": {
+  "kritik": 0.06,
+  "mana": 0.1
+ },
+ "resim": "ESYA",
+ "set": "SET_010",
+ "kahraman": "CHR_005"
+}

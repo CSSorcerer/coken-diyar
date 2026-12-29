@@ -17,7 +17,7 @@ func _quests(db: Node) -> RefCounted:
 
 func test_perde_yolu() -> void:
 	var db: Node = t._db()
-	t.check(Acts.is_open(db, 1) and Acts.is_open(db, 2) and Acts.is_open(db, 3) and not Acts.is_open(db, 4), "ilk üç perde açık, 4. kapalı olmalı")
+	t.check(Acts.is_open(db, 1) and Acts.is_open(db, 2) and Acts.is_open(db, 3) and Acts.is_open(db, 4), "dört perde açık olmalı")
 	t.check(Acts.stops(db, 1) == ["", "MAP_009", "MAP_001", "MAP_007"] and Acts.stops(db, 2) == ["MAP_011", "MAP_002", "MAP_013"] and Acts.stops(db, 3) == ["MAP_015", "MAP_003", "MAP_017"], "duraklar")
 	for plan: Dictionary in Acts.all():
 		var n := int(plan["perde"])
@@ -25,20 +25,21 @@ func test_perde_yolu() -> void:
 			continue
 		var at: String = plan["ilk"]
 		var walked: Array = []
-		while db.get_data(at).has("cikis") and walked.size() < 9: # Çıkışlar arenaya kadar kopmadan gider.
+		while db.has_id(at) and db.get_data(at).has("cikis") and walked.size() < 9: # Çıkışlar arenaya kadar kopmadan gider.
 			walked.append(at)
 			t.check(Acts.of_map(db, at) == n, at + " başka perdede")
 			at = db.get_data(at)["cikis"]
 		t.check(at == plan["arena"], "%d. perdenin yolu arenaya varmıyor: %s" % [n, at])
 		for stone: String in plan["gecitler"]:
 			t.check(walked.has(stone) and not db.get_data(stone).has("gecitsiz"), stone + " geçidi")
-		for id: String in walked + [at]:
+		var built: bool = db.has_id(at) # 4. perdenin arenası gelene dek yol kulede biter (acts.gd leads).
+		for id: String in walked + ([at] if built else []):
 			t.check(not Acts.living(db, db.get_data(id), "dusmanlar").is_empty(), id + " canavarsız")
 			t.check(id == at or db.get_data(id).has("gecitsiz") or (plan["gecitler"] as Array).has(id), id + " geçit listesinde yok")
-		if at == plan["arena"]:
+		if at == plan["arena"] and built:
 			t.check(db.has_id(Acts.boss_of(db, db.get_data(at))), at + " boss'u yok")
 		for side: String in ["OPEN", "CLOSE"]:
-			t.check(SayLines.exists("ACT_%d_%s" % [n, side]), "perde sözü")
+			t.check(not built or SayLines.exists("ACT_%d_%s" % [n, side]), "perde sözü")
 	db.free()
 
 ## 1. perdenin hasarı değişmez; 2. perdede güç^0,66.

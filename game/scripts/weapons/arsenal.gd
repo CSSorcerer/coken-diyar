@@ -55,7 +55,7 @@ func tick(delta: float, from: Vector3, attacking := true, facing := Vector3.ZERO
 			fired += 1
 			_cooldowns[id] = stats.value("bekleme", w["bekleme"])
 	swings.tick(delta, self, from)
-	_move_shots(delta)
+	_move_shots(delta, from)
 	return aimed
 
 ## Hedefe bu mesafeden vurulur.
@@ -90,8 +90,8 @@ func _shoot(w: Dictionary, from: Vector3, facing: Vector3) -> Vector3:
 		shots.append({
 			"pos": from + Vector3(0, HEIGHT, 0),
 			"vel": dir * float(w["mermi_hizi"]),
-			"damage": damage(w), "sira": fired, "delme": int(stats.total("delme")),
-			"left": stats.value("alan", w["menzil"]) * 1.3 / float(w["mermi_hizi"]), "etki": w.get("etki", {}),
+			"damage": damage(w) * float(w.get("pay", 1.0)), "sira": fired, "delme": int(stats.total("delme")) + (99 if w.get("deler", false) else 0),
+			"left": stats.value("alan", w["menzil"]) * 1.3 / float(w["mermi_hizi"]), "etki": w.get("etki", {}), "geri": w.get("geri_doner", false),
 		})
 	return first.normalized()
 
@@ -99,15 +99,25 @@ func _shoot(w: Dictionary, from: Vector3, facing: Vector3) -> Vector3:
 func damage(w: Dictionary) -> float:
 	return stats.value("hasar", float(w["hasar"]) + stats.total("silah_hasari"))
 
-func _move_shots(delta: float) -> void:
+## `geri` (sarkaç): menzilin sonunda döner, dönüşte herkese bir kez daha değer, ele gelince biter.
+func _move_shots(delta: float, hand: Vector3) -> void:
 	var i := shots.size() - 1
 	while i >= 0:
 		var s := shots[i]
 		s["pos"] += s["vel"] * delta
 		s["left"] -= delta
+		if s.has("donus"):
+			var home := Vector3(hand.x - s["pos"].x, 0, hand.z - s["pos"].z)
+			s["vel"] = home.normalized() * (s["vel"] as Vector3).length()
+			s["left"] = 0.0 if home.length() < 0.7 else s["left"]
+		elif s.get("geri", false) and s["left"] <= 0.0:
+			s.merge({"donus": true, "left": 3.0, "delinen": []}, true)
 		var target: int = swarm.first_within(s["pos"], HIT_RADIUS)
 		# Delen mermi aynı canavara iki kez vurmaz.
 		if target >= 0 and (s.get("delinen", []) as Array).any(func(d: Dictionary) -> bool: return is_same(d, swarm.look[target])):
+			target = -1
+		if target >= 0 and swarm.Late.returns(swarm, target, s["vel"]): # Ayna açık: mermi göndericisine döner.
+			s["left"] = 0.0
 			target = -1
 		if target >= 0:
 			if s.get("delme", 0) > 0:

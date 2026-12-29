@@ -1,0 +1,30 @@
+{
+ "id": "ITM_182",
+ "ad": "Yosunkapı Terlikleri",
+ "yuva": "ayakkabi",
+ "seviye": 16,
+ "gerekli_seviye": 12,
+ "temel": {
+  "stat": "hiz",
+  "artis": 0.12
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "simge": {
+  "tur": "slippers",
+  "renk": "6f8f4a",
+  "malzeme": "felt"
+ },
+ "sabit": {
+  "direnc_zehir": 0.3,
+  "savunma": 4,
+  "can": 0.06
+ },
+ "resim": "ESYA",
+ "etki": {
+  "tur": "spor_adimi",
+  "hiz": 0.3
+ }
+}

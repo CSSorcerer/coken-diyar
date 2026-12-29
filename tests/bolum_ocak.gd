@@ -45,8 +45,10 @@ func test_ocak_ve_kule_dosemesi() -> void:
 					t.check(absf(wrapf(entry[3], -180.0, 180.0)) <= 25.01, "%s: %s arkasını dönmüş" % [id, part])
 				t.check(tile != a["start"] and tile != a["exit"], "%s: girişte ya da çıkışta %s" % [id, part])
 				t.check((a["rows"][y] as String)[x] != "T", "%s: tuzakta %s" % [id, part])
+				if id == "MAP_021" and y <= 2: # Müdür'ün odası: karosunu map/mechanics/dial_fall.gd doldurur.
+					continue
 				t.check((grid.state[tile] == TileGrid.SUTUN) == Furnisher.SOLID.has(part), "%s: %s yanlış karoda" % [id, part])
-			t.check(clocks == (3 if id == "MAP_005" else 0), "%s tohum %d: %d hizmet saati" % [id, s, clocks])
+			t.check(clocks == {"MAP_005": 3, "MAP_021": 1}.get(id, 0), "%s tohum %d: %d hizmet saati" % [id, s, clocks])
 			t.check(grid.is_connected_without([] as Array[int]), "%s: yol koptu" % id)
 			a["room"].free()
 		for part: String in WANT[id]:
@@ -194,11 +196,9 @@ func test_ortak_kiriklar() -> void:
 			t.check(Models._open(id).has(part), "%s: %s yok" % [id, part])
 	t.check(Dial.numeral_at(12).z < -11.0 and Dial.numeral_at(3).x > 11.0, "kadran: XII arkada, III sağda")
 
-## Canavarları gelene dek üç bölge taslaktadır: oyundan gidilmez.
-func test_ocak_kapali() -> void:
+## Son arena verisi gelene dek kuleden oraya merdiven konmaz; gelince kendiliğinden açılır.
+func test_arena_verisi_gelince_acilir() -> void:
+	var acts: GDScript = load("res://game/scripts/core/acts.gd")
 	var db: Node = t._db()
-	for id: String in WANT:
-		for other: String in db.registry:
-			if other.begins_with("MAP_") and db.has_id(other) and not db.has_id(id):
-				t.check(db.get_data(other).get("cikis", "") != id, "%s çıkışı henüz kapalı %s bölgesine gidiyor" % [other, id])
+	t.check(acts.leads(db, db.get_data("MAP_005")) == ("MAP_021" if db.has_id("MAP_021") else ""), "kulenin çıkışı")
 	db.free()

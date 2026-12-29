@@ -4,7 +4,7 @@ extends RefCounted
 const Paint := preload("res://game/shaders/boya.gdshader")
 const KitPaint := preload("res://game/shaders/boya_takim.gdshader")
 const KITS := ["mezarlik", "zindan", "kasaba", "kirik_mezarlik", "kirik_zindan", "tuzak_mezar", "orman", "kirik_orman",
-	"maden", "kirik_maden", "tuzak_orman", "tuzak_maden", "konak", "sehir", "pirinc", "kirik_saat", "tuzak_saat"] ## Yer ve süs takımları.
+	"maden", "kirik_maden", "tuzak_orman", "tuzak_maden", "konak", "sehir", "pirinc", "kirik_saat", "tuzak_saat", "gelgit"] ## Yer ve süs takımları.
 const GLOWING := ["orman", "tuzak_orman", "kirik_orman", "sapkali", "koklu", "mektuplu", "parsomen", "vardiya", "ustabasi", "damgali", "iskele", "sehir", "pirinc", "kirik_saat", "tuzak_saat"] ## Boyasının doygun yeri kendiliğinden ışır (boya.gdshaderinc `nur`).
 const SETS := {"MDL_024": "mezarlik", "MDL_025": "kurye", "MDL_026": "tumsek", "MDL_027": "gozcu", "MDL_028": "toslayan", "MDL_029": "bekci",
 	"MDL_030": "zindan", "MDL_031": "kasaba", "MDL_032": "satici", "MDL_033": "sifaci", "MDL_034": "bilge", "MDL_035": "esya", "MDL_036": "tuzak", "MDL_037": "kirik_mezarlik", "MDL_038": "kirik_zindan",
@@ -17,15 +17,16 @@ const SETS := {"MDL_024": "mezarlik", "MDL_025": "kurye", "MDL_026": "tumsek", "
 	"MDL_100": "saniye", "MDL_101": "saniye",
 	"MDL_102": "mudur",
 	"MDL_094": "damgali", "MDL_095": "damgali",
-	"MDL_080": "maden", "MDL_081": "kirik_maden", "MDL_103": "yol_kisi", "MDL_104": "konak",
+	"MDL_080": "maden", "MDL_081": "kirik_maden", "MDL_103": "yol_kisi", "MDL_104": "konak", "MDL_105": "gelgit",
 	"MDL_090": "sehir",
 	"MDL_091": "pirinc", "MDL_092": "kirik_saat", "MDL_093": "tuzak_saat",
 	"MDL_110": "tavuk", "MDL_114": "kulucka",
 	"MDL_111": "sovalye", "MDL_117": "kiler",
+	"MDL_113": "saatci", "MDL_116": "zemberek",
 	"MDL_112": "nine", "MDL_115": "gomu"} ## Boyanmış modellerin atlası.
 
 const PackList := preload("res://game/scripts/core/pack_list.gd")
-const HEROES := {"kurye": 0.62, "tavuk": 1.05, "sovalye": 0.85, "nine": 0.98} ## Kendi fenerinin altında duranların boya parlaklığı: patlamasın, kararmasın.
+const HEROES := {"kurye": 0.62, "tavuk": 1.05, "sovalye": 0.85, "nine": 0.98, "saatci": 1.1, "mudur": 2.1} ## Kendi fenerinin altında duranların boya parlaklığı: patlamasın, kararmasın. Müdür'ün lacivert ceketi siyah camda okunsun.
 const THIN := "_sade"
 const TOWN_KIT := "MDL_031" ## Kasaba hep kuruludur.
 

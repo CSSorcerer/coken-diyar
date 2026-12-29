@@ -5,6 +5,7 @@ signal leveled
 signal changed
 
 const Stats := preload("res://game/scripts/player/stats.gd")
+const Difficulty := preload("res://game/scripts/core/difficulty.gd")
 const ATTRIBUTES := ["guc", "ceviklik", "canlilik", "enerji"]
 
 var title := "" ## Oyuncunun verdiği ad.
@@ -17,7 +18,9 @@ var spent := {"guc": 0, "ceviklik": 0, "canlilik": 0, "enerji": 0}
 
 var waypoints: Array = ["MAP_009"] ## Bulunan geçit taşları.
 var journey := preload("res://game/scripts/core/journey.gd").new() ## Boss, mektup, söz, son konak.
-var reset_used := false ## Puanlar bir kez sıfırlanabilir.
+var reset_used := false ## Puanlar bir kez sıfırlanabilir (her denemede).
+var difficulty := "normal" ## Hangi denemede (difficulty.gd).
+var attempts: Array = ["normal"] ## Açılmış denemeler.
 
 var rules := {} ## denge.json.
 var stats: RefCounted
@@ -29,7 +32,7 @@ func setup(class_data: Dictionary, denge: Dictionary, stat_sheet: RefCounted, vi
 	rules = denge
 	stats = stat_sheet
 	health = vitals
-	max_level = denge["en_cok_seviye"]
+	max_level = maxi(int(denge["en_cok_seviye"]), int(Difficulty.value("seviye_siniri")))
 
 func required() -> float:
 	return float(rules["seviye_taban"]) + float(rules["seviye_carpan"]) * level * level
@@ -88,4 +91,4 @@ func refresh() -> void:
 	health.mana_regen = stats.value("mana_dolum", base["mana_dolum"])
 	health.armor = stats.total("savunma") + float(base.get("savunma", 0.0)) # Şövalye zırhıyla doğar.
 	for kind: String in ["fiziksel", "isik", "ates", "buz", "zehir"]:
-		health.resist[kind] = clampf(stats.total("direnc_" + kind) + (stats.total("direnc_hepsi") if kind != "fiziksel" else 0.0), -1.0, float(rules["savas"]["direnc_en_cok"]))
+		health.resist[kind] = clampf(stats.total("direnc_" + kind) + (stats.total("direnc_hepsi") + Difficulty.value("direnc_cezasi") if kind != "fiziksel" else 0.0), -1.0, float(rules["savas"]["direnc_en_cok"]))

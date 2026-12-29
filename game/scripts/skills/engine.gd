@@ -120,7 +120,7 @@ func touch(id: String, i: int, amount: float, from: Vector3) -> void:
 func shoot(id: String, from: Vector3, way: Vector3, count: int, amount := -1.0) -> void:
 	var fan := n(id, "yay", 0.18)
 	for k in count:
-		live.append({"tur": "mermi", "id": id, "pos": from, "vel": way.rotated(Vector3.UP, fan * (k - (count - 1) * 0.5)) * n(id, "hiz", 14.0),
+		live.append({"tur": "ibre" if book.skills[id].has("geri_doner") else "mermi", "id": id, "pos": from, "vel": way.rotated(Vector3.UP, fan * (k - (count - 1) * 0.5)) * n(id, "hiz", 14.0),
 			"left": n(id, "menzil", 8.0) * 1.3 / n(id, "hiz", 14.0), "hasar": damage(id) if amount < 0.0 else amount, "delme": int(n(id, "delme")), "vurulan": []})
 
 ## Işık bir canavardan ötekine atlar; her sıçrayışta biraz söner.
@@ -171,7 +171,7 @@ func _nova(id: String, from: Vector3, way: Vector3) -> void:
 func _place(id: String, s: Dictionary, spot: Vector3) -> void:
 	if book.room and not book.room.is_solid(spot):
 		spot = book.room.nearest_safe(spot)
-	var most := int(n(id, "en_cok_kurulu", 1.0))
+	var most := int(n(id, "en_cok_kurulu", 1.0)) + int(s.get("kurma", 0)) * int(book.stats.total("cagri_adet"))
 	var mine := live.filter(func(e: Dictionary) -> bool: return e["id"] == id and e["tur"] in PLACED)
 	if mine.size() >= most: # En eskisi sökülür.
 		live.erase(mine[0])
@@ -247,3 +247,4 @@ func clear() -> void:
 		if not Kinds.stays(e):
 			Live.close(self, e, "")
 	live.assign(kept)
+	Kinds.Clock.Past.forget(self)

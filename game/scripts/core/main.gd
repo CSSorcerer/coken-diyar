@@ -55,6 +55,7 @@ var road := Road.new()
 
 func _ready() -> void:
 	add_to_group("kayit")
+	Hero.Difficulty.now = Save.active_tier()
 	InputSetup.ensure()
 	var denge: Dictionary = Db.read_json("res://data/denge.json")
 	karo = denge["karo"]
@@ -63,7 +64,7 @@ func _ready() -> void:
 	player.fall_invuln = denge["dusme_dokunulmazlik_sn"]
 	room.target = player
 	var defs: Dictionary = Db.all("ENM_")
-	defs.merge(Db.all("BOS_"))
+	defs.merge(Hero.Difficulty.quicken(Db.all("BOS_")))
 	swarm_view.setup(defs, denge, room, player)
 	exit_marker = Models.build("MDL_036", ["merdiven"])
 	add_child(exit_marker)
@@ -128,9 +129,9 @@ func load_map(id: String) -> void:
 	var start: Array = map.get("baslangic", [0, 0])
 	start_at = room.nearest_safe(Vector3(start[0], 0, start[1])) if map.has("baslangic") else Vector3.ZERO
 	room.protect(start_at)
-	exit_at = room.farthest(start_at) if map.has("cikis") else Vector3.INF
-	exit_marker.visible = map.has("cikis")
-	if map.has("cikis"):
+	exit_at = room.farthest(start_at) if Acts.leads(Db, map) != "" else Vector3.INF
+	exit_marker.visible = exit_at != Vector3.INF
+	if exit_marker.visible:
 		room.protect(exit_at)
 		exit_marker.position = exit_at
 	traps.build(rows, Acts.living(Db, map, "tuzaklar"), map_seed + 3)
@@ -139,8 +140,7 @@ func load_map(id: String) -> void:
 	room.painted.furnish(Furnisher.run(rows, room.grid, room.tile_size, Acts.style(room.painted.theme), map_seed + 2, room.tile_at(start_at), last))
 	var swarm: RefCounted = swarm_view.swarm
 	swarm_view.clear()
-	swarm.power = map["guc"]
-	swarm.damage_power = Acts.damage_power(map)
+	Hero.Difficulty.enter(self, map)
 	swarm.tough = map.get("dayanim", 1.0)
 	loot.level = Loot.level_of(map)
 	if map.has("obek"):

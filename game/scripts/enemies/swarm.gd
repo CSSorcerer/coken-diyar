@@ -14,6 +14,7 @@ const Packs := preload("res://game/scripts/enemies/packs.gd")
 const Harm := preload("res://game/scripts/enemies/harm.gd")
 const Mind := preload("res://game/scripts/enemies/mind.gd")
 const Traits := preload("res://game/scripts/enemies/traits.gd")
+const Late := preload("res://game/scripts/enemies/late_traits.gd")
 const Clouds := preload("res://game/scripts/enemies/clouds.gd")
 const Moves := preload("res://game/scripts/enemies/boss_moves.gd")
 const Act2 := preload("res://game/scripts/enemies/act2.gd")
@@ -116,7 +117,7 @@ func _think(i: int, delta: float, player_pos: Vector3) -> void:
 	elif fx[i].has("korku"):
 		walk(i, delta, pos[i] * 2.0 - player_pos, 1.1)
 	else:
-		if champion[i]:
+		if not traits[i].is_empty():
 			Traits.act(self, i, delta, player_pos)
 		Brain.act(self, i, delta, player_pos)
 
@@ -126,6 +127,7 @@ func tick(delta: float, player_pos: Vector3, _minutes: float) -> float:
 	Mind.survey(self, delta, player_pos)
 	tug = Vector3.ZERO
 	Moves.tick_signs(self, delta)
+	Late.tick(self, delta, player_pos)
 	var hit := 0.0
 	var i := count() - 1
 	while i >= 0:
@@ -151,7 +153,7 @@ func tick(delta: float, player_pos: Vector3, _minutes: float) -> float:
 	hit = Harm.heavier(self, hit, BossBrain.move_slams(self, delta, player_pos), {})
 	return Mind.move_omens(self, delta, player_pos, hit)
 
-func damage_of(i: int) -> float: return 0.0 if mind[i].has("kopya") else float(defs[kind[i]]["hasar"]) * float(RANKS[champion[i]]["hasar"]) * damage_power * (1.25 if mind[i].has("cosku") else 1.0)
+func damage_of(i: int) -> float: return 0.0 if mind[i].has("kopya") else float(defs[kind[i]]["hasar"]) * float(RANKS[champion[i]]["hasar"]) * damage_power * (1.25 if mind[i].has("cosku") else 1.0) * float(mind[i].get("vurus_kat", 1.0))
 
 ## Gövdenin sıradan canavardan fazlası (boss).
 func girth(i: int) -> float: return maxf(float(defs[kind[i]].get("yaricap", RADIUS)) - RADIUS, 0.0)
@@ -183,7 +185,7 @@ func hit(i: int, amount: float, type := "fiziksel") -> void:
 ## Direnci, zaafı hesaplanmış darbe (birkaç türü olan silah darbesi doğrudan buraya gelir).
 func wound(i: int, amount: float) -> void:
 	if mind[i].has("dokunulmaz"):
-		return
+		return Act3.Act4.refused(self, i)
 	hp[i] -= amount
 	flash[i] = 0.1
 	if pack[i] >= 0:
@@ -212,15 +214,13 @@ func damage_points(points: Array[Vector3], radius: float, amount: float, type :=
 
 ## Son elemanı boşalan yere taşır; dolaşan kod sondan başa gitmeli.
 func _remove(i: int, fell: bool) -> void:
-	if not fell and Act3.keeps(self, i): return # Buz tuttu, kalkacak.
+	if not fell and (Act3.keeps(self, i) or Moves.Last.keeps(self, i)): return # Buz tuttu ya da diz çöktü.
 	var at := pos[i]
 	var data: Dictionary = defs[kind[i]].merged({"look": look[i], "etkiler": fx[i].keys(), "boy": mind[i].get("boy", 1.0)})
 	data["tecrube"] *= RANKS[champion[i]]["tecrube"] * power
-	if mind[i].has("kopya"):
+	if mind[i].has("kopya") or mind[i].has("gitti"):
 		data.merge({"ganimetsiz": true, "tecrube": 0.0}, true)
-	if champion[i]:
-		data["sampiyon"] = true
-		data["benzersiz"] = champion[i] == 2
+	if champion[i]: data.merge({"sampiyon": true, "benzersiz": champion[i] == 2}, true)
 	Moves.forget(self, i)
 	var heirs := Traits.dying(self, i, fell)
 	var last := count() - 1

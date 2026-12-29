@@ -180,11 +180,11 @@ func _build_detail() -> void:
 	if item.is_empty():
 		Kit.label(stage, tr("UI_BAG_HINT" if ItemTip.enabled else "UI_BAG_HINT_TOUCH"), Vector2(560, 500), 20, "Murekkep", Color.TRANSPARENT, 480.0)
 		return
-	_describe(stage, item, Vector2(530, 404))
+	var worn: Dictionary = inventory.equipped.get(inventory.slot_for(item), {}) if not _selected.has("yuva") else {}
+	_describe(stage, item, Vector2(530, 404), 336.0 if not worn.is_empty() else 665.0)
 	if _selected.has("yuva"):
 		Kit.button(stage, tr("UI_UNEQUIP"), Rect2(530, 622, 210, 72), _act.bind("cikar"))
 		return
-	var worn: Dictionary = inventory.equipped.get(inventory.slot_for(item), {})
 	if not worn.is_empty():
 		_compare(stage, item, worn, Vector2(880, 408))
 	var known: bool = item["tanimli"]
@@ -192,12 +192,27 @@ func _build_detail() -> void:
 	b.disabled = inventory.scrolls <= 0 if not known else not inventory.usable(item) or not inventory.items[item["item"]].has("temel")
 	Kit.button(stage, tr("UI_DROP"), Rect2(756, 622, 210, 72), _act.bind("at"))
 
-## Kâğıda yazılı eşya kaydı. Uzun liste küçülür ki düğmelerin üstünde kalsın.
-func _describe(stage: Control, item: Dictionary, at: Vector2) -> void:
+## Kâğıda yazılı eşya kaydı. Uzun liste küçülür ki düğmelerin üstünde kalsın; yanında karşılaştırma yoksa bütün kâğıda yayılır.
+## Hikâyesi yeri varsa yazar: dokunmatikte bilgi kutusu açılmaz, söz yalnız burada okunur.
+func _describe(stage: Control, item: Dictionary, at: Vector2, wide: float) -> void:
 	Kit.label(stage, ItemText.title(item), at, 26, "MurekkepBaslik", ItemText.ink(item))
 	Kit.label(stage, ItemText.kind_line(item, inventory), at + Vector2(0, 34), 17, "Murekkep", Color(Kit.INK, 0.7))
 	var text := ItemText.lines(item, inventory)
-	Kit.label(stage, text, at + Vector2(0, 58), _fitting(text), "Murekkep", Color.TRANSPARENT, 336.0)
+	var room := 152.0
+	var lore := ItemText.lore(item)
+	var broad := minf(wide, 530.0) # Kâğıdın damgasına değmez.
+	var taken := _tall(lore, broad, 16) + 3.0
+	if lore != "" and _tall(text, wide, 14) + taken <= room:
+		Kit.label(stage, lore, at + Vector2(0, 58), 16, "Murekkep", Color(Kit.INK, 0.62), broad)
+		at.y += taken
+		room -= taken
+	var px := 19
+	while px > 13 and _tall(text, wide, px) > room:
+		px -= 1
+	Kit.label(stage, text, at + Vector2(0, 58), px, "Murekkep", Color.TRANSPARENT, wide)
+
+func _tall(text: String, wide: float, px: int) -> float:
+	return Kit.font().get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, wide, px).y
 
 ## Üstündekiyle fark: yeşil kazanç, kırmızı kayıp.
 func _compare(stage: Control, item: Dictionary, worn: Dictionary, at: Vector2) -> void:
@@ -209,12 +224,6 @@ func _compare(stage: Control, item: Dictionary, worn: Dictionary, at: Vector2) -
 	var px := 18 if rows.size() <= 9 else 15
 	for n in mini(rows.size(), 12):
 		Kit.label(stage, rows[n]["yazi"], at + Vector2(0, 78 + n * (px + 5)), px, "Murekkep", ItemText.GOOD_INK if rows[n]["iyi"] else ItemText.BAD_INK)
-
-func _fitting(text: String) -> int:
-	var rows := 0
-	for line in text.split("\n"):
-		rows += 1 + int(line.length() / 44.0)
-	return clampi(int(150.0 / maxi(rows, 1)) - 2, 13, 19)
 
 func _act(what: String) -> void:
 	match what:

@@ -15,5 +15,19 @@
   "parry",
   "blink"
  ],
- "kemik_en_cok": 32
+ "kemik_en_cok": 32,
+ "kesim": {
+  "sarkac": [
+   [
+    "sarkac"
+   ],
+   ""
+  ],
+  "kafa": [
+   [
+    "kafa"
+   ],
+   ""
+  ]
+ }
 }

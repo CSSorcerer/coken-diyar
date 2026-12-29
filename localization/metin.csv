@@ -1363,7 +1363,7 @@ BOS_001_CHR_004,Geç kaldın hanım. Çay soğudu.,"You're late, my dear. The te
 WPN_014_NAME,Mezarcı Küreği,Gravedigger's Spade
 WPN_015_NAME,Kapı Demiri,Cemetery Pike
 SKL_180_NAME,Küreğin Düzü,Flat of the Spade
-SKL_180_DESC,"Küreğin düzüyle vurur, sersemletir.",The polite side of the spade. Stuns.
+SKL_180_DESC,"Küreğin düzüyle vurur, sersemletir. Üç saniye küreğin ardında durursun: darbeler hafif gelir.","The polite side of the spade: it stuns. For three seconds you stand behind it, and blows land lighter."
 SKL_181_NAME,Toprağı Yar,Break Ground
 SKL_181_DESC,Önünde bir çizgi boyunca yeri yarar.,Split the earth in a line. Weak floor gives way.
 SKL_182_NAME,Sağlam Bel,Strong Back
@@ -1457,3 +1457,401 @@ ITM_170_NAME,Önce Sen,After You
 ITM_170_LORE,"Kapıda karşılaşan iki ihtiyarın kavgası üstüne yazılı: önce sen, yok önce sen.","It carries the whole argument of two old people at a gate: after you. No, after you."
 TRP_016_NAME,Buhar Izgarası,Steam Grate
 TRP_017_NAME,Sarkaç,Pendulum
+ENM_030_NAME,Boğulmuş Memur,Drowned Clerk
+ENM_031_NAME,Sahte Fener,False Lantern
+ENM_032_NAME,Midyeli Hamal,Barnacle Porter
+ENM_033_NAME,Kül Kâtibi,Ash Scribe
+ENM_034_NAME,Cüruf,Slag
+ENM_035_NAME,Tıkırdak,Ticker
+ENM_036_NAME,Saniye Kolu,Second Hand
+ENM_037_NAME,İmzasız,The Unsigned
+MAP_004_NAME,Batık Şehir,Sunken City
+MAP_006_NAME,Kül Ocağı,Ash Furnace
+MAP_005_NAME,Saat Kulesi,Clock Tower
+ENM_030_TITLE_1,Alıcı Balık,Addressee: Fish
+ENM_031_TITLE_1,Tuzlu Rıza,Brine Riza
+ENM_032_TITLE_1,Kısmet'in Kaptanı,Captain of the Fortune
+ENM_033_TITLE_1,Emir On Üç,Order Thirteen
+ENM_034_TITLE_1,Közün Kızı,Ember's Daughter
+ENM_034_TITLE_2,Yanmayan,The One That Wouldn't Burn
+ENM_036_TITLE_1,Eksik Diş,Missing Tooth
+ENM_035_TITLE_1,Çeyrek Kala,Quarter To
+ENM_036_TITLE_2,Sabırlı,The Patient One
+ENM_036_TITLE_3,Numara Bir,Now Serving One
+ENM_035_TITLE_2,Teyzenin Saati,Auntie's Clock
+MAP_019_NAME,Gelgit Konağı,Low Tide Relay
+QST_020_NAME,Gelgitin Sakladığı,What the Tide Kept
+QST_020_DESC,Batık Şehir'de 5 gemi çanı topla.,Recover five ship's bells from the Sunken City.
+QST_021_NAME,Sahte Fenerler,False Lanterns
+QST_021_DESC,8 Sahte Fener söndür.,Put out eight False Lanterns before they lure anyone else.
+QST_022_NAME,Gönderen Adresi,Return Address
+QST_022_DESC,Kül Ocağı'ndaki 6 ağızdan yanmamış mektupları kurtar.,Pull the unburnt letters from six furnace mouths.
+QST_023_NAME,Hiçbir Şeyi Kurma,Wind Nothing
+QST_023_DESC,Saat Kulesi'ndeki 3 regülatörü durdur.,Jam the three governors inside the Clock Tower.
+QST_024_NAME,Son Teslimat,The Last Delivery
+QST_024_DESC,Koliyi sahibine ver.,Deliver the parcel.
+NPC_009_NAME,Kayıkçı Nazlı,Nazli the Ferrywoman
+NPC_010_NAME,Ateşçi Yusuf,Yusuf the Stoker
+NPC_012_NAME,Gece Memuru,The Night Clerk
+ACT_4_OPEN,Dalga şehrin üstünde duruyor. İneceği anda durdurdular. Balıklar bekliyor. Kulenin tepesinde biri de bekliyor.,"The wave stands over the city. They stopped it on the moment it would fall. The fish are waiting. At the top of the tower, so is someone else."
+NPC_009_IDLE_1,Kayığım hazır. Deniz değil.,My boat's ready. It's the sea that isn't.
+NPC_009_IDLE_2,Yukarı bakma. Bakarsan ıslanmış gibi yürürsün.,Don't look up. You'll walk as if you're already wet.
+NPC_009_IDLE_3,O balığı doğduğumdan beri tanırım. Aynı balık. Aynı yer.,I've known that fish since I was a girl. Same fish. Same spot.
+NPC_010_IDLE_1,Emir şuydu: okunmayanı yak. Okumadım. Yaktım. En kötüsü de bu.,The order was: burn what can't be delivered. I didn't read them. I burned them. That's the worst of it.
+NPC_010_IDLE_2,"Yanığa kül iyi gelmez. Bana söylediler, dinlemedim.",Ash is no good on a burn. They told me. I didn't listen.
+NPC_010_IDLE_3,"Ocağa bir kere daha uğrarsan, kapağı kapat. Çocuklar için.","If you pass the furnace again, shut the door. For the children's letters."
+NPC_012_IDLE_1,Lütfen sıra numaranızı alınız. Bugün 1 numarayı kabul ediyoruz. Uzun süredir.,Kindly take a number. We are now serving number one. We have been for some time.
+NPC_012_IDLE_2,Şikâyetler üst kattadır. Üst kat düşmüştür.,Complaints are handled on the upper floor. The upper floor has fallen.
+NPC_012_IDLE_3,Ben bir palto askısı değilim efendim. Askı benim makamımdır.,I am not a coat stand. The stand is my office.
+NPC_009_HI_CHR_001,"Bilet yok, pul olur. Pulun da yoksa hikâye olur.",No ticket? A stamp will do. No stamp? Then a story.
+NPC_009_HI_CHR_002,"Martılar senden çekinir. Haklılar, sen onların profesörüsün.",The gulls are shy of you. Quite right. You're practically faculty.
+NPC_009_HI_CHR_003,"Seni karşıya geçiremem, batarız. Yanında yürürüm.","I can't ferry you, we'd sink. I'll walk beside you instead."
+NPC_009_HI_CHR_004,Denizde mezar kazılmaz Nine. Bizimkiler o yüzden dolaşır.,"You can't dig a grave in the sea, Granny. That's why ours wander."
+NPC_009_HI_CHR_005,O dalgayı sen astın. Güzel asmışsın. Şimdi indir.,You hung that wave up there. Neat work. Now take it down.
+NPC_010_HI_CHR_001,"Sana ait on dört mektup yaktım. Say, bir gün hesabını sorarsın.",I burned fourteen of yours. Keep the count. You'll want to ask me about it one day.
+NPC_010_HI_CHR_002,Ateş senden utanıyor Hocam. Seninki bir şeyi başlatıyor. Benimki hep bitirdi.,"The fire's ashamed in front of you, Magister. Yours starts things. Mine only ever finished them."
+NPC_010_HI_CHR_003,Kapağın kapalı kalsın. Burada her şey yanar.,Keep that door shut. Everything burns in here.
+NPC_010_HI_CHR_004,"Külü gömer misin? Hangisi kimindi, bilmiyorum.",Would you bury ash? I couldn't tell you whose it was.
+NPC_010_HI_CHR_005,Ocak kuleyi döndürsün diye kuruldu. Yani ikimiz aynı makineyiz.,The furnace was built to turn your tower. So you and I are one machine.
+NPC_012_HI_CHR_001,"Personel girişi arkadadır. Arka, düşmüştür.",Staff entrance is at the rear. The rear has fallen.
+NPC_012_HI_CHR_002,Kümes hayvanları yönetmeliği... burada. Siz muafsınız Hocam.,"Regulations concerning poultry... here. You are exempt, Magister."
+NPC_012_HI_CHR_003,"Bozulabilir gönderi. Dik tutunuz. Anladım efendim, tutuyoruz.",Perishable. Keep upright. Understood. We shall.
+NPC_012_HI_CHR_004,Alıcısı vefat etmiş gönderiler sizin masanıza hanımefendi.,"Items for the deceased go to your desk, madam."
+NPC_012_HI_CHR_005,Mesai saatinin bitmesini siz mi önlediniz efendim? Bir dilekçem var.,"Was it you, sir or madam, who prevented the end of office hours? I have a letter."
+QST_020_TALK,"Beş gemi, beş çan. Deniz durunca çanlar yere düştü. Getir, adlarıyla anayım.","Five ships, five bells. When the sea stopped they simply fell. Bring them, and I'll say each one's name."
+QST_020_BACK,Umut. Kısmet. Ana Hatun. Dönüş. Bir de adı silinen. En çok onu çalacağım.,Hope. Fortune. Lady Mother. The Return. And one worn blank. I'll ring that one most.
+QST_021_TALK,Her ışığa güvenme. Bazıları ağız.,Don't trust every lamp. Some of them are mouths.
+QST_021_BACK,"Bu sabah kıyıda üç kişi buldum. Yürüyorlardı. Aç, ıslak, sağ.","Found three people on the shore this morning. Walking. Hungry, wet, alive."
+QST_022_TALK,"Ocağın altı ağzı var. Dibinde yanmamış olanlar kalır. Ben elimi sokamıyorum artık. Bak, neden.","The furnace has six mouths. Some letters fall to the bottom and don't burn. I can't put my hands in any more. Look, and you'll see why."
+QST_022_BACK,"Altı mektup. Altı. Kaç bin yaktım, sen altı getirdin. Yine de altı.","Six letters. Six. I burned them in thousands, and you've brought me six. Still. Six."
+QST_023_TALK,"Üç regülatör kuleyi durduruyor. Durdurmayı durdur. Kulağa saçma geliyor, saatçiler böyle konuşur.",Three governors hold the tower still. Stop them from stopping it. Sounds daft. That's how clock people talk.
+QST_023_BACK,Kule nefes aldı. Duydun mu? Tik. Tak yok daha.,The tower took a breath. Hear it? Tick. No tock yet.
+QST_024_TALK,"Yukarıda bir adam var. Koli onun. Kavga eder, sen yine de ver.",There's a man at the top. It's his parcel. He'll fight you. Give it to him anyway.
+QST_024_BACK,Denize bir damla düştü. Bir damla. Saydım.,A drop fell from the sea. One drop. I counted.
+NPC_009_ACT_4,"Şehir denizin altında, deniz şehrin üstünde. İkisine de günaydın de. Alınırlar.","The city's under the sea, and the sea's over the city. Say good morning to both. They take offence."
+NPC_009_BOS_004,"Su bir karış indi. Kayığım kıpırdadı. Ağlamadım, tuz kaçtı.",The water's down a hand's width. My boat moved. I'm not crying. It's the salt.
+NPC_010_ACT_4,"Ocak hâlâ yanıyor. Ben çıktım, o çıkmadı.",The furnace is still lit. I walked out. It didn't.
+NPC_010_BOS_004,Bu sabah bacadan duman çıkmadı. Bir saat baktım. Çıkmadı.,No smoke from the chimney this morning. I watched it for an hour. None.
+NPC_012_ACT_4,"Kule kapalıdır. Açılış saati, saat vurunca. Saat vurmamaktadır.",The tower is closed. It opens when the clock strikes. The clock does not strike.
+NPC_012_BOS_004,Sayın Müdür makamında değildir. Bir numara yanmıştır efendim. İki numara.,"The Postmaster is not at his desk. A number has come up. Number two, if you please."
+NPC_011_ACT_4,"Bu merdivende kaç basamak var, biliyorum. Her gün çıkıyorum. Kapıyı çalmaya gelince uykum geliyor.","I know how many stairs there are in the tower. I go up every day. When it's time to knock, I get sleepy."
+NPC_011_BOS_004,Saat vurdu! Bir kere. Saydım. Babam bir kere sonra eve gelirdi... az kaldı.,The clock struck! Once. I counted. Papa used to come home after it struck. It's nearly time.
+NPC_005_ACT_4,"Kıyı uzak yol. Ekmeği sar, iki kişilik sar.",It's a long road to the shore. Wrap the bread. Wrap enough for two.
+NPC_006_ACT_4,"Deniz mantar yemez, mantar yemez. Ama dinler. Yavaş konuş.","The sea won't touch mushrooms, won't touch them. But it listens. Speak slowly."
+NPC_007_ACT_4,"Kulede yüz kırk dört basamak var. Işıksız olanı say, bana söyle.","There are a hundred and forty-four steps in that tower. Count the ones without a light, and tell me."
+NPC_008_ACT_4,Saat de makas gibidir. Biri çevirdi. Biri geri çevirir.,A clock's only a switch. Somebody threw it one way. Somebody can throw it back.
+QST_020_WAIT,Çanı bulunca hemen çalma. Önce kumunu dök. Sonra adını dinle.,"When you find one, don't ring it straight off. Tip the sand out. Then listen for its name."
+QST_020_FOUND_1,Birinci çan. İçinde kurumuş bir deniz ve bir düğme var.,"The first bell. Inside it, a dried-up inch of sea, and a button."
+QST_020_FOUND_2,İkinci çan. İpi hâlâ ıslak. Biri az önce çalmış gibi.,"The second. Its rope is still wet, as if somebody had just let go."
+QST_020_FOUND_3,Üçüncü çan. Kenarında bir diş izi: fırtınada ipi ağzıyla tutmuşlar.,The third. Tooth marks on the rim. In that weather you hold on with whatever you have.
+QST_020_FOUND_4,Dördüncü çan. Üstünde sefer çentikleri. Sonuncusu yarım.,The fourth. Voyages are notched along its shoulder. The last notch is only half cut.
+QST_020_FOUND_5,"Beşinci çan. Adı elle silinmiş, yıllarca, okşaya okşaya.","The fifth. The name has been worn away by a hand, over years, kindly."
+QST_021_WAIT,Gerçek fenere böcek konar. Ötekine konmaz. Böceğe güven.,Moths will sit on a real lamp. They won't go near the other kind. Trust the moth.
+QST_022_DO,"Mektupları al, kapağı kapat","Take the letters, shut the door"
+QST_022_WAIT,"Altı ağız. Elini değil, kancayı sok. Kapağını da kapat.","Six mouths. Use the hook, not your hand. And shut each door after."
+QST_022_FOUND_1,Kenarı kavrulmuş bir zarf. İçinde bir tarif: kaynanam gelmeden pişir.,"An envelope, brown at the edge. Inside, a recipe: cook this before my mother-in-law arrives."
+QST_022_FOUND_2,Yalnız gönderenin adı kalmış. O kadarı yeter.,Only the sender's name has survived. That will do.
+QST_022_FOUND_3,"Bir çocuğun yazısı. Mürekkep değil, kömür. Zaten ateşten gelmiş gibi.",A child's hand. Not ink but charcoal. It was half fire to begin with.
+QST_022_FOUND_4,"Boş kâğıt. Katlayan biri çok düşünmüş, dört kez katlamış.","A blank sheet. Whoever folded it thought hard about it, and folded it four times."
+QST_022_FOUND_5,"""Cevap yazmana gerek yok"" diyor. Altında üç satır boşluk.","It says: no need to reply. Beneath that, three empty lines."
+QST_022_FOUND_6,Altıncı. Alıcı: ocakçı Yusuf. Hiç açılmamış.,"The sixth. Addressed to one Yusuf, stoker. Never opened."
+QST_023_DO,Zarfı sarkaca sıkıştır,Wedge an envelope in the pendulum
+QST_023_WAIT,Kuleye çıkınca çarklara kulak ver. Hepsi aynı anda susarsa sen de dur.,"When you're up there, mind the wheels. If they all stop at once, stop with them."
+QST_023_FOUND_1,Sarkaç zarfa dayandı. Yukarıda bir çark hapşırdı.,"The pendulum leans on the envelope. Somewhere above, a wheel sneezes."
+QST_023_FOUND_2,İkincisi de sustu. Kule omuzlarını indirdi.,The second falls quiet. The tower lets its shoulders down.
+QST_023_FOUND_3,Üçüncüsü. Duvarların içinden uzun bir nefes geçti. Burada zaman artık durmayacak.,The third. A long breath goes through the walls. Time will not stop here again.
+QST_024_WAIT,"Kapıyı çal. Kimse çalmadı, belki hepsi bundan.",Knock first. Nobody ever has. Perhaps that's all it was.
+TALE_KEDI_DO,Kediye balık ver,Give the cat a fish
+TALE_KEDI,Kedi yer. Sana bakmaz. Öbür balığa bakar.,The cat eats. It does not look at you. It is looking at the other fish.
+TALE_KEDI_SON,Kılçığı kabın kenarına koydu. Yarın da gelecek.,"It sets the bones on the edge of the dish. It will be here tomorrow, too."
+TALE_KEDI_TOK,"Kedi tok. Balık için değil, arkadaşlık için oturuyor.",The cat is full. It isn't here for the fish now. It's here for the company.
+TALE_HEYKEL_DO,Ulağın burnunu okşa,Rub the courier's nose
+TALE_HEYKEL_1,"Bir pul düştü. Uğur, dediler. Belki yalnızca gevşekti.","A stamp drops out. For luck, they say. Or it was only loose."
+TALE_HEYKEL_2,Bir pul daha. Heykelin yüzünde gururlu bir sıkıntı var.,Another one. The statue wears a look of dignified discomfort.
+TALE_HEYKEL_3,Sonuncusu. Burnu artık yüzünden parlak.,That was the last. The nose is now brighter than the face.
+TALE_HEYKEL_BOS,Pul kalmadı. Burun kaldı. O da uğurdur.,No stamps left. There's still the nose. That's luck enough.
+TALE_EMIR,Üstteki kâğıt kendi kendine döndü. Arkası boş. Emrin gerekçesi hiç yazılmamış.,The top sheet turned itself over. The back is blank. Nobody ever wrote down why.
+TALE_RESIM_DO,Resmi yerine as,Pin the drawing back up
+TALE_RESIM_1,"Bir ev, bir güneş. Güneş sarı kalemle iki kez boyanmış, tutsun diye.","A house and a sun. The sun has been coloured in twice, to make it stay."
+TALE_RESIM_2,Bir kayık. Deniz kayığın altında. Çizen o zamanlar öyle biliyormuş.,A boat. The sea is underneath it. That is how it used to be done.
+TALE_RESIM_3,"Büyük biri ve küçük biri, el ele. Küçüğünde fener var.","Somebody big and somebody small, holding hands. The small one has the lantern."
+TALE_NUMARA_DO,Numara al,Take a number
+TALE_NUMARA_1,İki numara. Tabelada bir yazıyor.,Number two. The board says one.
+TALE_NUMARA_2,Yine iki.,"Two, again."
+TALE_NUMARA_3,"İki. Rulo bitti. Sıra sende, ama bir numaradan sonra.","Two. The roll is finished. You are next, directly after number one."
+TALE_NUMARA_BOS,"Kol dönüyor, kâğıt gelmiyor. Makine özür diler gibi tıkladı.","The handle turns and nothing comes. The machine clicks, as if to apologise."
+TALE_ZIL_DO,Zilin yerine bas,Press where the bell was
+TALE_ZIL_1,Zil yok. Yine de uzakta bir yerde çaldı. Bir kapı açıldı. Kimse çıkmadı.,"There is no bell. It rings all the same, a long way off. A door opens. Nobody comes out."
+TALE_ZIL_2,Aynı kapı. Bu kez biraz daha uzun açık kaldı.,The same door. It stays open a little longer this time.
+TALE_ZIL_3,Parmağının izi de parladı. Artık sen de çalmışlardansın.,Your fingerprint has begun to shine as well. You are one of the people who rang.
+TALE_IZ,"Küçük, ıslak ayak izleri. Hepsi yukarı çıkıyor. İnen yok.",Small wet footprints on the steps. They all go up. None of them come down.
+CHR_001_CHIME,Geç kaldım mı? Hayır. Daha vurmadı.,Am I late? No. It hasn't struck yet.
+MAP_021_NAME,Bir Dakika Kala,The Minute Before
+BOS_004_NAME,Son Posta Müdürü,The Last Postmaster
+ACT_4_CLOSE,Saat bir kez vurdu.,The clock struck once.
+ACT_4_CLOSE_2,Saat iki kez vurdu. Doğudaki pencerelerden biri açıldı.,"The clock struck twice. To the east, somebody opened a window."
+ACT_4_CLOSE_3,"Saat vurdu, sonra çalışmaya devam etti. Bir dakika, sonra bir dakika daha.","The clock struck, and then went on running. One minute, and then one more."
+ACT_4_CLOSE_4,Saat üç kez vurdu. Masada yarının mektupları seni bekliyordu.,"The clock struck three times. On the desk, tomorrow's letters were waiting for you."
+END_NORMAL_1,"Müdür dizinin üstüne çöktü. Koliye baktı, adını okudu, eli uzandı. Sonra yelkovana uzandı.","The Postmaster went down on one knee. He looked at the parcel, and read his own name, and reached out. Then he reached past it, for the minute hand."
+END_NORMAL_2,Kapıda bir kâğıt vardı: BİRİNCİ DENEME. EVDE YOKTUNUZ.,There was a slip on the door. FIRST ATTEMPT. SORRY WE MISSED YOU.
+END_NORMAL_3,"Ama saat bir kez vurmuştu, ve o gece hiçbir köy düşmedi. Koliyi sırtına aldın. Yol, yeniden, en baştan.","But the clock had struck once, and no village fell that night. You put the parcel on your back. The road again, from the beginning."
+END_NIGHTMARE_1,Bu kez kapıyı açtı. İmzaladı. Koliyi iki eliyle tuttu ve sıcaklığını duydu.,This time he opened the door. He signed. He held the parcel in both hands and felt that it was warm.
+END_NIGHTMARE_2,"Bu adreste böyle biri yok, dedi. Uzun zamandır yok.","No one by that name at this address, he said. Not for a long time."
+END_NIGHTMARE_3,"İKİNCİ DENEME. Saat iki vurdu. Doğuda, çok uzakta, gök bir ton açıldı.","SECOND ATTEMPT. The clock struck twice. Far to the east, the sky went one shade lighter."
+END_HELL_1,SON BİLDİRİM.,FINAL NOTICE.
+END_CHOICE_DELIVER,Koliyi ver,Deliver the parcel
+END_CHOICE_RETURN,Koliyi Elif'e götür,Return it to Elif
+END_DELIVER_1,"İpi çözdü. İçinde küçük bir fener vardı, hâlâ yanıyordu, ve bir çocuğun el yazısı: Geç çalışınca yolunu bul diye.","He untied the string. Inside was a small lantern, still lit, and a card in a child's hand: So you can find your way home when you work late."
+END_DELIVER_2,"Saat üçüncü kez vurdu ve durmadı. Haber geldi. Dalga indi. Vardiya bitti. Güneş, biraz mahcup, doğdu.","The clock struck a third time and did not stop. The news arrived. The wave fell. The shift ended. The sun came up, a little embarrassed."
+END_DELIVER_3,"Düşen yerler geri gelmedi. Ama bir daha hiçbir yer düşmedi. Kızın durduğu basamakta bir pul kaldı, daha ıslaktı.","What had fallen did not come back. But nothing fell again. On the step where the girl used to stand there was one stamp, still wet."
+END_RETURN_1,"Koliyi açmadın. Basamakta bekleyen kıza götürdün. Aldı, güldü, ve feneri tanıdı.","You did not open it. You took it back down the stairs, to the girl who had been waiting on every step. She took it, and laughed, because she knew the lantern."
+END_RETURN_2,Yolu artık görüyordu. Eve gitti.,She could see the way now. She went home.
+END_RETURN_3,Yukarıda bir sandalye boş kaldı. Birinin diyarın mektuplarını taşıması gerekir. Kapıya senin adını yazdılar.,Upstairs there was an empty chair. Someone has to carry the realm's letters. They have painted your name on the door.
+BOS_004_SAY_1,Mesai bitti. Daha doğrusu bitmeyecek. Yarın gelin.,"We are closed. Or rather, we will never close. Come back tomorrow."
+BOS_004_SAY_2,O kolinin ağırlığını biliyorum. Bir çocuk kadar. Taşıma onu buraya.,I know what that parcel weighs. About as much as a child. Do not bring it up here.
+BOS_004_SAY_3,Bir dakika. Yalnız bir dakika istedim.,One minute. All I asked for was one minute.
+BOS_004_SAY_4,"Haber gelmezse, olmamıştır.","If the news never comes, it never happened."
+BOS_004_DIE,Kapıyı... çalabilirdin.,You could have... knocked.
+BOS_004_CHR_005,Usta. Bana durdurmayı öğrettin. Başlatmayı neden öğretmedin?,Master. You taught me how to stop it. Why did you never teach me how to start?
+BOS_004_CHR_001,On üçüncü. Ötekiler kapıyı çalıp beklerdi. Sen de öyle yap.,"The thirteenth. The others knocked, and waited. Do as they did."
+BOS_004_CHR_002,"Magister. Onu bir daha çağırmayın. Güneş gelirse, sabah olur. Sabah olursa, haber.","Magister. Do not call it again. If the sun comes, it is morning. If it is morning, there is news."
+BOS_004_CHR_003,"Tarikat yemeği ılık saklar, bilirim. Ben de bir dakikayı sakladım. Aynı şey.","Your order keeps a supper warm, I know. I have kept a minute. It is the same thing."
+BOS_004_CHR_004,Hanımefendi. Kocanıza da söyledim: kimseyi gömmeyin. Kimse varmadı.,Madam. I told your husband too: bury no one. No one has arrived.
+LETTER_DELIVER,Koli,The parcel
+LETTER_DELIVER_DO,Koliyi teslim et,Deliver the parcel
+END_SLIP_1,BİRİNCİ DENEME,FIRST ATTEMPT
+END_SLIP_SORRY,Evde yoktunuz.,Sorry we missed you.
+END_DOOR_TITLE,POSTA MÜDÜRÜ,POSTMASTER
+END_HERO_CHR_001,"Kolinin sırtındaki yeri hâlâ sıcaktı. Kurye çantasını düzeltti ve yolun geri kalanını, bu kez boş elle, yürüdü.","The place on your back where it had been was still warm. The Courier straightened the strap, and walked the rest of the road with nothing to carry."
+END_HERO_CHR_002,"Tavuk Büyücüsü boğazını temizledi. O sabah çağırması gerekmedi. Yine de öttü, ayıp olmasın diye.","The Chicken Mage cleared her throat. That morning it did not need calling. She crowed anyway, so as not to seem rude."
+END_HERO_CHR_003,"Buzdolabı Şövalyesi kapağını araladı. İçeride bir tabak daha vardı. Akşama döneceğini söyleyen biri, sonunda dönebilirdi.",The Fridge Knight opened the door a crack. There was one plate left inside. Someone who had said they would be home by evening could now be on their way.
+END_HERO_CHR_004,"Mezarcı Nine küreğini omzuna aldı. Eve gidelim, dedi yanındaki boşluğa. Boşluk kapıyı ona tuttu.","Granny Gravedigger put the spade on her shoulder. Home, then, she said to the empty air beside her. The empty air held the door."
+END_HERO_CHR_005,Saatçi borcunu ödedi: tam bir dakika. Sonra oturup ilk kez saatin çalışmasını dinledi.,"The Clockmaker had paid it back: one minute, exactly. Then they sat down and, for the first time, listened to it run."
+WPN_016_NAME,Akrep ve Yelkovan,Hour and Minute
+WPN_017_NAME,Sarkaç Asa,Pendulum Staff
+SKL_220_NAME,Tik,Tick
+SKL_220_DESC,"Delip geri dönen bir saniye ibresi atar. O dönene dek sana gelen darbeler biraz geç kalır, hafif iner.","Throw a second. It passes through, and comes back. Until it does, blows against you land a little late, and lighter."
+SKL_221_NAME,Yavaş Dakika,Slow Minute
+SKL_221_DESC,"İçinde her şey ağır akar: canavar, mermi, çöken karo. İçinde durursan darbeler de hafif gelir.","A pocket where every second drags its feet: foes, shots, even falling ground. Stand in it and blows land softer."
+SKL_222_NAME,Sakin El,Steady Hands
+SKL_222_DESC,Daha hızlı vurursun.,You have set finer things than this.
+SKL_223_NAME,Kronometre,Stopwatch
+SKL_223_DESC,Çevrendekileri bir an durdurur.,Click. Everything near you waits.
+SKL_224_NAME,Atla,Skip
+SKL_224_DESC,"Bir saniyeyi atlar, ileride belirirsin.",Leave out one second. Arrive on the far side of it.
+SKL_225_NAME,Fazladan Saniye,Extra Second
+SKL_225_DESC,Yavaşlatma ve durdurma uzar.,Your slows and stops last longer.
+SKL_226_NAME,Ödünç Zaman,Borrowed Time
+SKL_226_DESC,Çok hızlanırsın; sonunda bedelini ödersin.,Move fast now. Pay it back in a moment.
+SKL_227_NAME,Duran Saat,The Stopped Hour
+SKL_227_DESC,"Her şey bir an durur: canavarlar, havadaki mermiler, çöken yer. Bosslar daha kısa durur.","You did it once before, and it broke the world. This time, only a breath. Bosses are held for less."
+SKL_230_NAME,Kurma Oyuncak,Wind-up Turret
+SKL_230_DESC,Dişli atan kurmalı bir kule kurar.,A small brass fellow who throws cogs until he runs down.
+SKL_231_NAME,Yaylı Kapan,Spring Trap
+SKL_231_DESC,Basanı fırlatan yaylı plaka.,Step on it and find out where you land.
+SKL_232_NAME,Yağlı Dişliler,Oiled Gears
+SKL_232_DESC,Kurduğun her şey daha sert vurur.,Everything you build strikes harder.
+SKL_233_NAME,Dişli Saçması,Cog Scatter
+SKL_233_DESC,Geri dönen dişliler saçar.,"A handful of cogs, thrown hard. They know the way back."
+SKL_234_NAME,Teneke Serçe,Tin Sparrow
+SKL_234_DESC,İşaretleyen iki teneke serçe.,Two tin sparrows. They point out who is next.
+SKL_235_NAME,Yedek Parça,Spare Parts
+SKL_235_DESC,Bir kule ve bir kapan daha.,Room for one more of everything.
+SKL_236_NAME,Ana Zemberek,Mainspring
+SKL_236_DESC,"Basılı tuttukça kurulur, bırakınca bir çizgi boyunca boşalır. Dolarsa kendi boşalır.","Hold to wind it as far as you dare. Let go, and it empties itself along a line."
+SKL_237_NAME,Büyük Maşa,The Great Escapement
+SKL_237_DESC,Dev bir çark kurar; her salınımda biçer.,A great wheel swings from nowhere. Tock.
+SKL_240_NAME,Yankı,Echo
+SKL_240_DESC,Bir gölgen vuruşlarını tekrar eder.,The one you were a moment ago repeats your blows.
+SKL_241_NAME,Geri Al,Take It Back
+SKL_241_DESC,"Üç saniye önceki yerine döner, canının bir kısmını geri alır.","Return to where you stood three seconds ago, and to some of the health you had."
+SKL_242_NAME,Eski Mektuplar,Old Letters
+SKL_242_DESC,Azami dakikan artar.,You kept all of them. They keep you going.
+SKL_243_NAME,Bir Daha Düşün,Second Thoughts
+SKL_243_DESC,İşaret bitince aldığı hasarın bir kısmı yeniden iner.,"Mark a foe. When the mark ends, part of what it suffered happens again."
+SKL_244_NAME,Ya Öyle Olsaydı,What If
+SKL_244_DESC,Aynı atışın üç olasılığı.,"One shot, three ways it could have gone."
+SKL_245_NAME,Sonradan Akıl,Hindsight
+SKL_245_DESC,Darbeden kaçınma şansı.,A growing chance that a blow simply did not happen.
+SKL_246_NAME,Çınlama,Chime
+SKL_246_DESC,Ses düşmandan düşmana sıçrar.,"One clear note, passed from foe to foe."
+SKL_247_NAME,Bir Dakika Önce,One Minute Earlier
+SKL_247_DESC,"Can dolar, bekleyen yetenekler hazırlanır.",The minute you would give anything to have back. Here it is.
+CHR_005_INTRO,Büyük Saat'i yaptı ve bir dosta onu nasıl durduracağını öğretti. Diyara bir dakika borçlu.,"Built the Great Clock, and once showed a friend how to stop it. Owes the realm one minute."
+CHR_005_HURT,Bunu bir daha yaşamayacağım.,I shan't be doing that again.
+CHR_005_LOW,"Bir dakika. Rica ederim, bir dakika.",One minute. Please. One minute.
+CHR_005_CHIME,O sesi ben yapmıştım.,I made that sound.
+UI_TREE_SANIYE,Saniye,Seconds
+UI_TREE_ZEMBEREK,Zemberek,Springs
+UI_TREE_KESKE,Keşke,Regret
+UI_RES_MINUTES,Dakika,Minutes
+UI_RES_MINUTES_HUY,"Dakikası bitince borçlanır: yetenek yine çalışır, borcu beş saniyede canıyla öder.","When the minutes run out, skills still work on credit; the debt is paid back in health over five seconds."
+UI_SK_GERI_DONER,"Geri döner, dönüşte yeniden vurur","Comes back, and strikes again on the way"
+UI_SK_MERMI_YAVAS,İçinde merminin hızı,Speed of shots inside
+UI_SK_MERMI_DONDUR,Havadaki mermiler düşer,"Shots in the air stop, then drop"
+UI_SK_YANKI,Yankının gücü,Strength of the echo
+UI_SK_TEKRAR,Yeniden inen pay,Suffered again
+UI_SK_GERI_SAR,Geri dönüş,Goes back
+UI_SK_CAN_GERI,Geri alınan can,Lost health regained
+UI_SK_BEKLEME_SIFIRLA,"Bekleyen yetenekler hazır olur, borç silinir","Other skills are ready at once, and any debt is forgiven"
+UI_SK_KUR_SN,Kurma süresi,Winding time
+UI_SK_BEDEL,Bedeli: yavaşlama,The price: slowed
+UI_SK_BOSLUGA_ITER,Boşluğa savurabilir,Can throw foes off the edge
+CHR_005_BOS_001_1,Bekçi. Toprağa saymayı bıraktıran benim saatimdi. Kabahat küreğinizde değil.,Warden. It was my clock that told the ground to stop counting. The fault is not in your spade.
+CHR_005_BOS_001_2,Bir dakikadır çalışıyorsunuz. Bu kadar uzun sürdüğü için özür dilerim.,You have been working for one minute. I am sorry it has been such a long one.
+CHR_005_BOS_001_3,İşte. Bu vardı. Duydum.,There. That one arrived. I heard it.
+CHR_005_BOS_002_1,Hanımefendi. Benimkileri de kimse okumadı. Göndermedim çünkü.,Madam. No one has read mine either. I never sent them.
+CHR_005_BOS_002_2,"Yavaş okuyun, rica ederim. Bende vakit var, az çok.","Read slowly, please. I have time. More or less."
+CHR_005_BOS_002_3,Size bir satır borcum olsun. Bu kez postalarım.,I owe you one line. This time I shall post it.
+CHR_005_BOS_003_1,Düdüğünüz benim saatime bağlıydı ustabaşı. Çalmadıysa sizin suçunuz değil.,"Your whistle ran off my clock, foreman. If it never blew, that was not your doing."
+CHR_005_BOS_003_2,Yirmi üç kişi. Ben de saydım. Her gece sayıyorum.,Twenty-three. I have counted them too. I do it most nights.
+CHR_005_BOS_003_3,"Paydos. Geç kaldı, ama doğru çaldı.","Shift's over. It was late, but it rang true."
+CHR_005_BOS_004_1,Çünkü sormadın Halim. Ben de sana söylemedim.,"Because you never asked, Halim. And I never told you."
+CHR_005_BOS_004_2,"Dakikan bende. Bırak yerine koyayım, eski dostum.","I have your minute here, old friend. Let me put it back."
+CHR_005_BOS_004_3,Vurdu. Artık açabilirsin.,There. It has struck. You can open it now.
+ITM_171_NAME,Çırak İbreleri,Apprentice Hands
+ITM_171_LORE,Bir kasaba saatinden sökülmüş. Kasaba geç kaldığını hiç fark etmemiş.,Taken from a town clock. The town never noticed it was late.
+ITM_172_NAME,Duvar Saati Sarkacı,Hall-clock Pendulum
+ITM_172_LORE,Bir koridorda kırk yıl gidip gelmiş. Şimdi ilk kez bir yere gidiyor.,It went back and forth in a hallway for forty years. This is the first time it has gone anywhere.
+ITM_173_NAME,Yağlı İbreler,Oiled Hands
+ITM_173_LORE,Her akşam bir damla yağ. Elleri titremeyen tek saat onunki.,One drop of oil every evening. It is the only clock whose hands never shake.
+ITM_174_NAME,Metronom Asa,Metronome Staff
+ITM_174_LORE,Bir piyano öğretmenine aitmiş. Hâlâ çocuklardan biri yavaş çalıyor sanıyor.,It belonged to a piano teacher. It still believes one of the children is playing too slowly.
+ITM_175_NAME,Tavlanmış Mavi,Tempered Blue
+ITM_175_LORE,Çelik tam mavileştiği anda ateşten alınır. Bir saniye sonra siyahtır. O bir saniyeyi hep yakaladı.,Steel is lifted from the fire the moment it turns blue. One second later it is black. That second was never once missed.
+ITM_176_NAME,Kule Ağırlığı,Tower Weight
+ITM_176_LORE,Büyük Saat'in yedek ağırlığı. Takılsaydı saat bir gün ileri giderdi.,"The Great Clock's spare weight. Had it been fitted, the clock would have run a day ahead."
+ITM_177_NAME,Akrep ile Yelkovan,Hour and Minute
+ITM_177_LORE,İki ibre hiç üst üste gelmez. Birinin öbürünü hep beklediği söylenir.,The two hands never meet. They say one of them is always waiting for the other.
+ITM_178_NAME,Bölünmeyen Dakika,The Undivided Minute
+ITM_178_LORE,Altmışa bölünmeyi reddeden bir dakikadan yapılmış. Ustası ısrar etmemiş.,Made from a minute that refused to be cut into sixty. Its maker did not insist.
+ITM_179_NAME,"Halim'e, Teşekkürle","To Halim, With Thanks"
+ITM_179_LORE,"Kutusunda bir kart var: ""Durdurmak için sağdaki kola bas."" Yazan pişman, el yazısı düzgün.","There is a card in the case: ""To stop it, press the lever on the right."" The writer is sorry. The handwriting is perfect."
+ITM_180_NAME,On İkiyi Vuran,The One That Strikes Twelve
+ITM_180_LORE,"Hiç vurmadı. Ustası her gece başında bekliyor, belki bu gece diye.","It never has. Its maker sits up with it every night, in case it is tonight."
+UI_DIFF,Zorluk,Difficulty
+UI_DIFF_NORMAL,Normal,Normal
+UI_DIFF_NORMAL_SUB,Birinci deneme,First attempt
+UI_DIFF_NIGHTMARE,Kâbus,Nightmare
+UI_DIFF_NIGHTMARE_SUB,İkinci deneme,Second attempt
+UI_DIFF_HELL,Cehennem,Hell
+UI_DIFF_HELL_SUB,Son bildirim,Final notice
+UI_DIFF_RESIST,Dirençlerin düştü,Your resistances are lowered
+UI_TRAIT_BUZLU,Buz tutmuş,Frostbound
+UI_TRAIT_ZEHIRLI,Küflenmiş,Mouldered
+UI_TRAIT_YANSITAN,Göndericiye iade,Return to sender
+UI_TRAIT_KALKANLI,Taahhütlü,Registered
+UI_TRAIT_GOLGELI,Karartılmış,Redacted
+UI_TRAIT_ZAMANSIZ,Tarihsiz,Undated
+UI_TRAIT_IKIZ,İki nüsha,In duplicate
+UI_DIFF_HERE,Şu anki deneme,Current attempt
+UI_DIFF_GO,Yeniden yola çık,Set out again
+UI_DIFF_CLOSED,Önce bir öncekini bitir,Finish the one before
+UI_DIFF_NONE,yok,none
+UI_DIFF_NOTE,"Seviyen, eşyan, altının ve sandığın seninle gelir. Yol, görevler ve boss’lar her denemede baştan başlar.","Your level, gear, gold and stash come with you. The road, the quests and the bosses start over in each attempt."
+UI_DIFF_ROW_LEVEL,Kahraman seviyesi,Hero level
+UI_DIFF_ROW_RESIST,Dirençlerine ceza,Your resistances
+UI_DIFF_ROW_MONSTER,Canavar direnci,Monster resistances
+UI_DIFF_ROW_DEATH,Ölünce altın kaybı,Gold lost on death
+UI_DIFF_ROW_LOOT,Altın / benzersiz eşya,Gold / unique items
+UI_DIFF_ROW_TRAITS,Yeni canavarlar: %s.,New monster marks: %s.
+UI_DIFF_FIRST,"Koli köyden ilk kez çıkıyor. İpi yeni, köşeleri sağlam.","The parcel leaves the village for the first time. New string, sound corners."
+UI_STAT_YETENEK_GUCU,Yetenek kuvveti,Skill Strength
+UI_DIFF_OPENED,Yeni bir teslim denemesi açıldı: %s (%s). Geçit haritasından ya da kahraman seçiminden başlatabilirsin.,A new delivery attempt is open: %s (%s). Start it from the road map or from the hero list.
+WPN_018_NAME,Damga Çekici,Postmaster's Stamp
+ITM_181_NAME,Gönderilmemiş,Unsent
+ITM_181_LORE,"İçinde katlanmış bir mektup var. Mühürlü, adresli. Yalnız cesaret eksik.","A letter folded very small. Sealed, addressed, stamped. Only the nerve was missing."
+ITM_182_NAME,Yosunkapı Terlikleri,Mossgate Slippers
+ITM_182_LORE,Kapının içinde bırakılmışlardı. Orman onları giymeyi denemiş.,Left just inside the gate. The forest had been trying them on.
+ITM_183_NAME,Okur Lambası,Reader's Lamp
+ITM_183_LORE,Mavi mantarlar ondan saklanmaz: onları okuyan son kişinin elindeydi.,The blue caps do not hide from it. It belonged to the last person who read them.
+ITM_184_NAME,On İkincinin Heybesi,The Twelfth's Satchel
+ITM_184_LORE,"On ikinci ulak geri dönmedi. Heybesi döndü, bir göz fazlasıyla.","The twelfth courier never came back. The satchel did, with one pocket more than it left with."
+ITM_185_NAME,Yirmi Dört,Twenty-Four
+ITM_185_LORE,Vardiya defterinde yirmi üç lamba yazar. Bu yirmi dördüncüsü.,The shift book lists twenty-three lamps. This is the twenty-fourth.
+ITM_186_NAME,Cemal'in Onuncusu,Cemal's Tenth
+ITM_186_LORE,Bir parmağı boş. Cemal onu madende bıraktı; eldiven hâlâ sayıyor.,One finger is empty. Cemal left it in the mine. The glove still counts to ten.
+ITM_187_NAME,Sıcak Çorba,Hot Soup
+ITM_187_LORE,"Kapağı sıkı. Yolda içilmez, yalnız taşınır; ikisi de ısıtır.",The lid is tight. You do not drink it on the road. Carrying it is warm enough.
+ITM_188_NAME,Düdük,The Whistle
+ITM_188_LORE,Bir kere çalınır: vardiya biter. Kimse iki kere çalındığını duymadı.,"Blown once, the shift is over. Nobody was left to hear it blown twice."
+ITM_189_NAME,On Üçüncü Emir,Order Thirteen
+ITM_189_LORE,On ikisi yazılıydı. On üçüncüsü yalnız damgalandı.,Twelve orders were written down. The thirteenth was only stamped.
+ITM_190_NAME,Kabaran Su,High Water
+ITM_190_LORE,Kumaşta suyun çıktığı yer çizilidir. Her giyende biraz daha yukarıda.,There is a line on the cloth where the water stopped. It is a little higher on everyone who wears it.
+ITM_191_NAME,Çeyrek Kala,Quarter To
+ITM_191_LORE,Hep çeyrek kala. Neye olduğunu kimse söylemedi.,It is always a quarter to. Nobody ever said to what.
+ITM_192_NAME,Kara Kenarlı Zarf,The Black-Edged Letter
+ITM_192_LORE,Açılamaz. Kime yazıldığını biliyorsun. Taşıdıkça ağırlaşıyor.,It cannot be opened. You know who it is for. It gets heavier the longer you carry it.
+ITM_193_NAME,Geç Vardiya Kasketi,Late Shift Hood
+ITM_193_LORE,Lambası içeriden yanar.,The lamp on it burns from the inside.
+ITM_194_NAME,Geç Vardiya Ceketi,Late Shift Jacket
+ITM_194_LORE,"Sırtında numarası var. Üstü çizilmiş, altına aynısı yazılmış.","The number on the back was crossed out, and the same number written under it."
+ITM_195_NAME,Geç Vardiya Postalı,Late Shift Boots
+ITM_195_LORE,Çıkış yönünü bilirler. Kimse onlara sormadı.,They know the way out. Nobody asked them.
+SET_005_NAME,Geç Vardiya,Late Shift
+ITM_196_NAME,Kâtip Siperliği,Clerk's Visor
+ITM_196_LORE,Yeşil camın ardından herkes biraz borçlu görünür.,"Seen through the green shade, everyone looks a little in arrears."
+ITM_197_NAME,Mesai Yeleği,Office Waistcoat
+ITM_197_LORE,"Düğmeleri dokuzda iliklenir, beşte çözülür. Kendi kendine.",It buttons itself at nine and unbuttons itself at five.
+ITM_198_NAME,Gelen Evrak,The In-Tray
+ITM_198_LORE,Üst sıra dün geldi. Alt sıra sensin.,The top sheet came yesterday. The bottom sheet is you.
+ITM_199_NAME,Onay Mührü,Seal of Approval
+ITM_199_LORE,Bastığı yerde yalnız bir sözcük çıkar: BEKLEYİN.,Wherever it is pressed it leaves one word: WAIT.
+SET_006_NAME,Mesai Saatleri,Office Hours
+ITM_200_NAME,Başhocanın Değneği,The Head's Crook
+ITM_200_LORE,"Bir kere yere vurur, sınıf susar. Güneş de.",One tap on the floor and the class goes quiet. So does the sun.
+ITM_201_NAME,Mezuniyet Kepi,The Graduation Cap
+ITM_201_LORE,Havaya atılmadı. O sabah olmadı.,It was never thrown in the air. That morning did not come.
+ITM_202_NAME,Kürsü Cübbesi,The Lectern Gown
+ITM_202_LORE,"Yıldız haritası astarda. Bazı yıldızlar sökülmüş, yerleri işaretli.","The star chart is on the lining. Some stars were unpicked, and their places marked."
+ITM_203_NAME,Son Zil,The Last Bell
+ITM_203_LORE,Ders bitmedi. Yalnız zil bitti.,The lesson did not end. Only the bell did.
+SET_007_NAME,Şafak Medresesi,Dawn College
+ITM_204_NAME,Ocakbaşı Satırı,The Hearthside Cleaver
+ITM_204_LORE,Ekmeği on kişiye böldü. Sonra dokuza.,It cut the bread for ten. Then for nine.
+ITM_205_NAME,Kapak Miğfer,The Lid
+ITM_205_LORE,Tencerenin kapağıydı. Altında hâlâ bir şey bekliyor.,It was the lid of a pot. Something under it is still being kept.
+ITM_206_NAME,Fırın Eldiveni,The Oven Mitts
+ITM_206_LORE,Sıcağa dayanıklı. Artık gerekmiyor.,Proof against heat. It has not come up lately.
+ITM_207_NAME,Mutfak Kapısı,The Kitchen Door
+ITM_207_LORE,İçeriden hep ışık sızardı. Kolu hâlâ ılık.,There was always light under it. The handle is still warm.
+SET_008_NAME,Sönük Ocak,Cold Hearth
+ITM_208_NAME,Bayramlık Kürek,The Good Spade
+ITM_208_LORE,Yalnız tanıdıklar için kullanılırdı. Hiç paslanmadı.,Kept for people she knew. It never got the chance to rust.
+ITM_209_NAME,Cenaze Şapkası,The Funeral Hat
+ITM_209_LORE,Çıkarılacağı yeri bilir.,It knows when to come off.
+ITM_210_NAME,Ütülü Ceket,The Pressed Coat
+ITM_210_LORE,Cebinde katlı bir konuşma var. Kimin için olduğu boş bırakılmış.,"There is a speech folded in the pocket, with a gap where the name goes."
+ITM_211_NAME,Parlak Ayakkabılar,The Polished Shoes
+ITM_211_LORE,Çamur onlara değmez. Çamur da saygılıdır.,Mud does not touch them. Even mud has manners.
+SET_009_NAME,Zangoçun Bayramlığı,Sexton's Sunday Best
+ITM_212_NAME,Çırağın İbreleri,The Apprentice's Hands
+ITM_212_LORE,Ustası ona iki ibre verdi. Üçüncüsünü sormadı.,The master gave him two hands. He was told not to ask about the third.
+ITM_213_NAME,Büyüteçli Gözlük,The Loupe
+ITM_213_LORE,Saniyenin içini görür. Orada da biri bekliyor.,It sees inside a second. Somebody is waiting in there too.
+ITM_214_NAME,Alet Kemeri,The Tool Roll
+ITM_214_LORE,Her aletin yeri çizili. Biri hep boş.,Every tool has its outline. One outline is always empty.
+ITM_215_NAME,Yedek Zemberek,The Spare Mainspring
+ITM_215_LORE,Biri durursa diye.,In case one of us stops.
+SET_010_NAME,Ayarcı Çırağı,Regulator's Apprentice
+UI_POWER_FISILTI,Öldürdüklerin {sans} şansla gönderilmemiş bir satır fısıldar ve {mana} mana verir,{sans} chance for the slain to whisper an unsent line and give {mana} mana
+UI_POWER_SPOR_ADIMI,Spor bulutunun içinde hız +{hiz},Speed +{hiz} inside a spore cloud
+UI_POWER_OKUR_LAMBA,Mavi mantarlar yanında kısılmaz; yanan bir ışığın 5 m yakınında hasar +{hasar},Blue letter-caps never dim beside you. Damage +{hasar} within 5 m of a burning light
+UI_POWER_ON_IKINCI,İksir kemerine {adet} yuva ekler,Adds {adet} more potion slot to your belt
+UI_POWER_YIRMI_DORT,Fenerin {oran} daha uzağı aydınlatır; yakınında yanan ışık yokken hasar +{hasar},Your lantern reaches {oran} farther. Damage +{hasar} while no other light burns near you
+UI_POWER_ONUNCU,Her {her}. atış {kat} kat vurur,Every {her}th strike lands for {kat} times the damage
+UI_POWER_SICAK_CORBA,Ayaz göstergesi hiç dolmaz,The frost never builds up on you
+UI_POWER_DUDUK,"Nara, dalga ve auraların yarıçapı +{oran}","Shouts, bursts and auras reach {oran} farther"
+UI_POWER_EMIR,İşaretli canavarlara silah hasarı +{hasar}; damga her vuruşta işaretler,Weapon damage +{hasar} against marked monsters. Every blow of the stamp leaves a mark
+UI_POWER_SU_PERDESI,Su perdesi {yaricap} m yakına gelen bir mermiyi yana iter ({bekleme} sn'de bir),"A curtain of water turns aside one shot that comes within {yaricap} m, every {bekleme} s"
+UI_POWER_CEYREK_KALA,Her {her} sn'de bir sıradaki yeteneğin beklemesi olmaz,Every {her} s your next skill has no cooldown
+UI_POWER_KARA_ZARF,"Bölgede her {her} ölümde hasar +{basamak}, azami can -{can}; en çok {en_cok} kez","Every {her} kills in a region: damage +{basamak}, maximum life -{can}, up to {en_cok} times"
+UI_WHISPER_1,Yarın yazarım.,I will write tomorrow.
+UI_WHISPER_2,Bunu yüz yüze söylemek isterdim.,I wanted to say this in person.
+UI_WHISPER_3,Atkıyı hâlâ takıyorum.,I still wear the scarf.
+UI_WHISPER_4,Kapıyı kilitlemedim.,I did not lock the door.
+UI_WHISPER_5,"Adresini kaybettim, seni değil.","I lost your address, not you."
+UI_WHISPER_6,Cevap gelmezse anlarım.,"If you do not answer, I will understand."
+UI_WHISPER_7,Affettim. Söylemeyi unuttum.,I forgave you. I forgot to mention it.
+UI_WHISPER_8,İyiyim. Bu satır doğru değil.,I am well. That line is not true.

@@ -47,6 +47,18 @@ func setup(main_node: Node3D, denge: Dictionary) -> void:
 	powers.armed.connect(_armed)
 	powers.frozen.connect(_frozen)
 	powers.saved.connect(_saved)
+	powers.late.wake_health = main.hero.refresh
+	main.skill_view.book.cast.connect(func(_kind: String) -> void: powers.late.on_cast(main.skill_view.book.cooldowns, main.skill_view.book.casting))
+	powers.late.whispered.connect(_whispered)
+	powers.late.parted.connect(func(at: Vector3) -> void:
+		Audio.event("kalkan_tutar", at)
+		_ring(at, 1.6, TINTS["buz"]))
+	powers.late.chimed.connect(func() -> void:
+		Audio.event("silkinir")
+		_ring(main.player.position, 2.4, Color(0.95, 0.72, 0.36)))
+	powers.late.grown.connect(func(_steps: int) -> void:
+		Audio.event("sayfa_savrulur")
+		_ring(main.player.position, 2.0, Color(0.3, 0.26, 0.4)))
 	main.inventory.changed.connect(refresh)
 	_last = main.player.position
 	refresh()
@@ -61,6 +73,11 @@ func refresh() -> void:
 	main.player.dash_cooldown = float(main.hero.base["atilma"]["bekleme"]) * (1.0 - clampf(stats.total("atilma"), 0.0, float(cfg["atilma_en_cok"])))
 	main.loot.gold_find = stats.total("altin_bulma")
 	powers.active = main.inventory.effects()
+	powers.late.refresh()
+	main.inventory.belt_size = int(main.potion_rules["kemer"]) + int(powers.active.get("on_ikinci", {}).get("adet", 0))
+	var stage: Node3D = main.get_node_or_null("Olaylar")
+	if stage and stage.lamp: # Yirmi dördüncü lamba: kahramanın feneri daha uzağı aydınlatır (karanlıkta dark.gd).
+		stage.lamp.omni_range = 8.5 * (1.0 + stats.total("gorus"))
 
 func _process(delta: float) -> void:
 	if main == null:
@@ -160,3 +177,15 @@ func _saved() -> void:
 	if ruin.alive:
 		ruin.marks.add(ruin.marks.RING, main.player.position, Vector2.ONE * 7.0, 0.7, 0.0, TINTS["isik"])
 		_sparks(main.player.position + Vector3(0, 0.8, 0), 16, 4.0, TINTS["isik"])
+
+func _ring(at: Vector3, wide: float, tint: Color) -> void:
+	if ruin.alive:
+		ruin.marks.add(ruin.marks.RING, Vector3(at.x, 0, at.z), Vector2.ONE * wide * 2.0, 0.5, 0.0, tint)
+		_sparks(at + Vector3(0, 0.8, 0), 7, 2.4, tint)
+
+## Gönderilmemiş mektup: ölenin yanında, ağır ağır yükselen tek satır.
+func _whispered(at: Vector3, line: int) -> void:
+	main.numbers.next = {"renk": Color(0.62, 0.82, 1.0), "boy": 21}
+	main.numbers.add(at, 0.0)
+	main.numbers.numbers[-1]["text"] = tr("UI_WHISPER_%d" % line)
+	Audio.event("fisilti", at)

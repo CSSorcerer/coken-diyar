@@ -1,0 +1,27 @@
+{
+ "id": "ITM_210",
+ "ad": "Ütülü Ceket",
+ "yuva": "zirh",
+ "seviye": 34,
+ "gerekli_seviye": 25,
+ "temel": {
+  "stat": "can",
+  "artis": 0.22
+ },
+ "boyut": [
+  2,
+  3
+ ],
+ "simge": {
+  "tur": "coat",
+  "renk": "a8b890",
+  "malzeme": "wool"
+ },
+ "sabit": {
+  "savunma": 10,
+  "direnc_zehir": 0.15
+ },
+ "resim": "ESYA",
+ "set": "SET_009",
+ "kahraman": "CHR_004"
+}

@@ -13,5 +13,19 @@
   "die",
   "pause"
  ],
- "kemik_en_cok": 32
+ "kemik_en_cok": 32,
+ "kesim": {
+  "anahtar": [
+   [
+    "anahtar"
+   ],
+   ""
+  ],
+  "kulak": [
+   [
+    "kulak_sol"
+   ],
+   ""
+  ]
+ }
 }

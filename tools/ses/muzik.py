@@ -383,10 +383,121 @@ def _():
     return level_to(x, -27)
 
 
-if __name__ == "__main__":
+# --- 4. perde: ezginin son notası hiç gelmez (GDD 16: haber varmazsa olmamış demektir). Bitişi son boss'undur. ---
+OPEN = [x for x in MELODY if x[0] < 60]
+
+
+@song("MUS_023", "Gelgit Konağı: ezgi kayık gibi sallanır, son notası eksik")
+def _():
+    tr = Track(72)
+    for bar, chord in enumerate(CHORDS):
+        for k, step in enumerate((0, 2, 1, 2, 1, 2)):  # Altılı kürek: her ölçüde iki çekiş.
+            tr.add(bar * 4 + k * 2 / 3, lute(chord[step] + (0 if k == 0 else 12), 2.0, .65), .13 if k % 3 == 0 else .07, .3 - .12 * step, .4)
+        tr.add(bar * 4, lute(chord[0] - 12 if chord[0] > 43 else chord[0], 2.6, .85), .16, 0, .25)
+        for k, note in enumerate(chord):
+            tr.add(bar * 4, strings(note, 4 * tr.beat, 1.4, 1.8, .65, 3), .026, (k - 1) * .5, .7)
+        tr.add(bar * 4 + 2, band(white(1.6), 260, 1500, 1) * rise(int(1.6 * SR), .7, .8), .035, -.5 if bar % 2 else .5, .8)  # Kürek suya değil kuma değer.
+    for beat, length, note in OPEN:
+        tr.add(beat, flute(note, length * tr.beat * .93, .4), .07, -.2, .7)
+        if 32 <= beat < 48:
+            tr.add(beat, strings(note - 12, length * tr.beat * .9, .3, .8, 1.0, 2, 1.3), .08, .3, .6)
+    for beat in (0, 30.67, 62):
+        tr.add(beat, bell(hz(74), 3.2, 1.4, .3), .035, .55, 1.1)
+    return tr.master(2.2, 3000, -21)
+
+
+@song("MUS_019", "Batık Şehir: ezgi suyun altından; koro ve cam")
+def _():
+    tr = Track(72)
+    for bar in range(0, 16, 2):
+        a, b = CHORDS[bar], CHORDS[bar + 1]
+        for c, at in ((a, 0), (b, 4)):
+            tr.add(bar * 4 + at, choir(c[0] + 12, 4 * tr.beat, "u", 1.6, 2.2, 4), .045, -.4, 1.0)
+            tr.add(bar * 4 + at, choir(c[2] + (12 if c[2] < 52 else 0), 4 * tr.beat, "o", 1.8, 2.2, 3), .03, .4, 1.0)
+        tr.add(bar * 4, strings(a[0] - 12 if a[0] > 43 else a[0], 8 * tr.beat, 2.2, 2.4, .55, 3, .2), .10, 0, .5)
+    for beat, length, note in OPEN:  # Camın içinden: her nota bir öncekinin yankısına değer.
+        tr.add(beat, bell(hz(note + 12), 2.8, 3.6, .04), .055, -.3, 1.1)
+        tr.add(beat + .75, bell(hz(note), 2.2, 3.8, .0), .03, .5, 1.3)
+        if length >= 3:
+            tr.add(beat, flute(note + 12, length * tr.beat, .7), .022, .2, 1.2)
+    for bar in range(16):
+        for k, step in enumerate((0, 1, 2)):  # Yükselen kabarcıklar.
+            tr.add(bar * 4 + 2.5 + k * .25, bell(hz(CHORDS[bar][step] + 36), .5, 2.5, 0), .012, .6 - .3 * k, 1.0)
+        if bar % 4 == 0:
+            tr.add(bar * 4, drum(1.7, .05), .28, 0, 1.0)
+    return tr.master(4.4, 2100, -22)
+
+
+@song("MUS_020", "Kül Ocağı: ezgi kürek vuruşunda, kalın tellerde")
+def _():
+    tr = Track(72)
+    bed(tr, .03, .12, 1.2)
+    for bar, chord in enumerate(CHORDS):
+        for b, g in ((0, 1), (2, .7)):
+            tr.add(bar * 4 + b, drum(1.25, .15), .30 * g, -.1, .5)
+        tr.add(bar * 4 + 1, s.scrape(.5, 500, 4200, 70), .05, .4, .5)  # Kürek küle girer...
+        tr.add(bar * 4 + 1.75, hit("demir", 1.3, .6, .7, .35), .05, .45, .7)  # ...ızgaraya değer.
+        if bar % 2:
+            tr.add(bar * 4 + 3, hit("demir", 2.2, .4, 1.2, .6), .035, -.6, .9)
+    for beat, length, note in OPEN:
+        tr.add(beat, strings(note - 24, length * tr.beat * .95, .15, .6, 1.2, 4, .8), .17, -.15, .5)
+        tr.add(beat, drive(strings(note - 12, length * tr.beat * .9, .3, .7, .9, 3, 1.0), 1.2), .06, .25, .6)
+        if 16 <= beat < 32:
+            tr.add(beat, choir(note, length * tr.beat, "o", .4, 1.0, 4), .035, .5, .9)
+    return tr.master(2.4, 2300, -21.5)
+
+
+@song("MUS_021", "Saat Kulesi: ezgi tıkırtıyla yürür, dördüncü vuruş hep eksik")
+def _():
+    tr = Track(72)
+    for bar, chord in enumerate(CHORDS):
+        for b in range(4):  # Tik, tak, tik... ve boşluk: saat vurmaya yeltenir, vuramaz.
+            if b == 3:
+                continue
+            tr.add(bar * 4 + b, hit("kemik", .8 if b % 2 else 1.0, .8, .14, .3), .10, -.35 if b % 2 else .35, .5)
+            tr.add(bar * 4 + b, hit("demir", .4, .6, .12, .25), .028, -.35 if b % 2 else .35, .5)
+        for k, step in enumerate((0, 1, 2, 1, 2, 1)):
+            tr.add(bar * 4 + k * .5, lute(chord[step] + 12, 1.2, .35), .06, .1 * (k - 2), .5)
+        tr.add(bar * 4, strings(chord[0] - 12 if chord[0] > 45 else chord[0], 3 * tr.beat, .3, .8, .7, 3, .3), .10, 0, .4)
+        tr.add(bar * 4, strings(chord[1] + 12, 3 * tr.beat, .8, 1.0, 1.2, 3), .022, .4, .8)
+    for beat, length, note in OPEN:
+        tr.add(beat, bell(hz(note), 2.0, 2.0, .25), .10, -.15, .9)
+        tr.add(beat, strings(note, min(length, 2.6) * tr.beat * .9, .2, .6, 1.0, 2, 1.2), .06, .3, .7)
+    return tr.master(3.2, 2700, -21.5)
+
+
+@song("MUS_018", "çevre: tepedeki deniz, kuru iskele, gemi gövdesi")
+def _():
+    sec = 24
+    x = ground(sec, 1, ((45, 160, .35, .35, 1.4), (200, 700, .3, .05, .32), (2200, 6500, .5, .0, .035)))
+    for ch in range(2):
+        for f in (61.0, 91.7):
+            k = round(f * sec) / sec
+            x[:, ch] += np.sin(TAU * k * T(sec) + ch * 1.1) * slow(sec, .3, 0, 1, True) * .09
+        for _k in range(3):  # Yan yatmış gövde ağır ağır gıcırdar.
+            v = s.creak(u(1.2, 2.0), u(90, 130), u(130, 190), "demir", (5, 11)) * .16
+            at = (int(u(0, sec) * SR) + np.arange(len(v))) % len(x)
+            np.add.at(x[:, ch], at, shape(v, lambda f: s.bp(f, 90, 900, 1.2)))
+    return level_to(x, -27)
+
+
+@song("MUS_022", "çevre: ocağın ve kulenin makinesi; kor uğultusu, uzak dişli")
+def _():
+    sec = 24
+    x = ground(sec, 1, ((40, 140, .4, .45, 1.6), (160, 480, .6, .15, .4), (1200, 3800, .6, .0, .035)))
+    for ch in range(2):
+        x[:, ch] += s.fire(sec, 5, .5, True) * .30
+        for n in range(24):  # Saniyede bir, iki kat aşağıdan.
+            v = hit("demir", 2.4, .3, .6, .4) * (.055 if n % 2 else .08)
+            at = (int((n + .02 * ch) * SR) + np.arange(len(v))) % len(x)
+            np.add.at(x[:, ch], at, shape(v, lambda f: s.bp(f, 60, 700, 1.2)))
+    return level_to(x, -27)
+
+
+def uret(kimlikler):
     path = ROOT / "data/id_registry.json"
     reg = json.loads(path.read_text(encoding="utf-8"))
-    for kimlik in sys.argv[1:] or sorted(SONG):
+    for kimlik in kimlikler:
         ad, loop, make = SONG[kimlik]
         s.seed(7000 + int(kimlik[4:]))
         x = make()
@@ -398,3 +509,7 @@ if __name__ == "__main__":
         reg[kimlik] = {"ad": ad, "status": "active"}
         print(kimlik, ad, f"{len(x) / SR:.1f} sn, {(OUT / (kimlik + '.ogg')).stat().st_size // 1024} KB", flush=True)
     path.write_text(json.dumps(dict(sorted(reg.items())), ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    uret(sys.argv[1:] or sorted(SONG))

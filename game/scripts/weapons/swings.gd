@@ -6,6 +6,7 @@ signal swung(way: Vector3, time: float) ## Savurma başladı; `time`: bir vuruş
 signal cut(at: Vector3, way: Vector3, reach: float, cone: float, hits: int) ## Darbe indi.
 
 const HIT_AT := 0.45 ## Klipte vuruş anı.
+const SECOND := 0.3 ## İkinci elin ilkinden sonraki yeri (vuruşun payı).
 const WIDER := 16.0 ## Fazladan ışık ya da delme başına derece.
 const HARDER := 0.07
 
@@ -40,6 +41,8 @@ func tick(delta: float, a: RefCounted, from: Vector3) -> void:
 	var p := pending
 	pending = {}
 	var w: Dictionary = p["silah"]
+	if int(p.get("kalan", w["adet"])) > 1: # Çift silah: ikincisi aynı vuruşun içinde arkadan gelir.
+		pending = p.merged({"left": _time * SECOND, "kalan": int(p.get("kalan", w["adet"])) - 1}, true)
 	var more: float = a.stats.total("mermi_adet") + a.stats.total("delme")
 	var reach: float = a.stats.value("alan", w["menzil"])
 	var cone := deg_to_rad(minf(float(w["aci"]) + WIDER * more, 330.0)) * 0.5
@@ -50,7 +53,7 @@ func tick(delta: float, a: RefCounted, from: Vector3) -> void:
 		if swarm.falling[i] > 0.0 or gap.length() > reach + swarm.girth(i) or (gap.length() > 0.5 and gap.angle_to(p["yon"]) > cone):
 			continue
 		hits += 1
-		var blow := {"pos": from, "vel": p["yon"], "damage": a.damage(w) * (1.0 + HARDER * more), "sira": p["sira"], "etki": w.get("etki", {})}
+		var blow := {"pos": from, "vel": p["yon"], "damage": a.damage(w) * float(w.get("pay", 1.0)) * (1.0 + HARDER * more), "sira": p["sira"], "etki": w.get("etki", {})}
 		if a.strike.is_valid():
 			a.strike.call(i, blow)
 		else:

@@ -1,0 +1,27 @@
+{
+ "id": "ITM_206",
+ "ad": "Fırın Eldiveni",
+ "yuva": "eldiven",
+ "seviye": 34,
+ "gerekli_seviye": 25,
+ "temel": {
+  "stat": "savunma",
+  "artis": 10
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "simge": {
+  "tur": "wraps",
+  "renk": "8cc4e0",
+  "malzeme": "quilted wool"
+ },
+ "sabit": {
+  "can_dolum": 1.2,
+  "bekleme": -0.06
+ },
+ "resim": "ESYA",
+ "set": "SET_008",
+ "kahraman": "CHR_003"
+}

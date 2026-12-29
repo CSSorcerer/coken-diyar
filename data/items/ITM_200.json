@@ -1,0 +1,29 @@
+{
+ "id": "ITM_200",
+ "ad": "Başhocanın Değneği",
+ "yuva": "silah",
+ "seviye": 34,
+ "gerekli_seviye": 25,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 18
+ },
+ "boyut": [
+  1,
+  3
+ ],
+ "simge": {
+  "tur": "crook",
+  "renk": "f0a848",
+  "malzeme": "gold"
+ },
+ "sabit": {
+  "ates_yuzde": 0.15,
+  "mana": 0.12
+ },
+ "resim": "ESYA",
+ "set": "SET_007",
+ "kahraman": "CHR_002",
+ "sinif": "CHR_002",
+ "silah": "WPN_010"
+}

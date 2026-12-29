@@ -1,0 +1,34 @@
+{
+ "id": "MDL_116",
+ "ad": "Saatçi'nin kurdukları",
+ "sahip": "CHR_005",
+ "betik": "tools/blender/MDL_116.py",
+ "dosya": "assets/models/MDL_116.glb",
+ "ucgen_butce": 5400,
+ "parcalar": [
+  "serce",
+  "kule_ayak",
+  "kule_bas",
+  "anahtar",
+  "kapan_taban",
+  "kapan_kapak",
+  "yay",
+  "cark",
+  "kol",
+  "masa",
+  "ibre",
+  "disli",
+  "saat",
+  "akrep",
+  "yelkovan",
+  "zemberek"
+ ],
+ "klipler": [
+  "idle",
+  "run",
+  "attack",
+  "hit",
+  "die"
+ ],
+ "kemik_en_cok": 24
+}

@@ -138,7 +138,7 @@ func _dim() -> void:
 
 ## Yakıcı mı: külün içinden parlayacak olan.
 static func burns(def: Dictionary) -> bool:
-	return def.get("tur", "") == "ates" or def.get("hasar_turu", "") == "ates" or (def.get("etki", {}) as Dictionary).has("yanik") or (def.get("mermi", {}) as Dictionary).get("tur", "") == "ates" or def.has("ates_izi")
+	return def.get("tur", "") == "ates" or def.get("hasar_turu", "") == "ates" or (def.get("etki", {}) as Dictionary).has("yanik") or (def.get("mermi", {}) as Dictionary).get("tur", "") == "ates" or def.has("iz_birak")
 
 func draw(s: Node3D, delta: float) -> void:
 	var hero: Vector3 = land.player.position

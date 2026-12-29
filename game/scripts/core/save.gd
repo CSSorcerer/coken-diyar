@@ -2,6 +2,7 @@ extends RefCounted
 ## Kahramanın kayda dönüşmesi ve geri kurulması (GDD 11). Dosya ve kahraman listesi roster.gd'dedir.
 
 const Roster := preload("res://game/scripts/core/roster.gd")
+const Attempts := Roster.Migrations.Attempts
 const VERSION := Roster.Migrations.VERSION
 const PATH := "user://save.json"
 
@@ -17,7 +18,7 @@ static func snapshot(hero: RefCounted, inventory: RefCounted, book: RefCounted, 
 		"altin": inventory.gold, "tomar": inventory.scrolls, "kemer": inventory.belt,
 		"donus": inventory.portals, "sandik": stash.bag if stash else [], "gorevler": quests,
 		"gecitler": hero.waypoints, "sifirlandi": hero.reset_used,
-		"yolculuk": hero.journey.pack(),
+		"yolculuk": hero.journey.pack(), "zorluk": hero.difficulty, "denemeler": hero.attempts,
 	}}
 
 ## Kaydı yeni kurulmuş nesnelere uygular. Bilinmeyen kimlik atlanır.
@@ -31,6 +32,8 @@ static func apply(data: Dictionary, hero: RefCounted, inventory: RefCounted, boo
 	hero.waypoints = k.get("gecitler", ["MAP_009", "MAP_001"])
 	hero.reset_used = bool(k.get("sifirlandi", false))
 	hero.journey.unpack(k.get("yolculuk", {}))
+	hero.difficulty = k.get("zorluk", "normal")
+	hero.attempts = k.get("denemeler", ["normal"]).duplicate()
 	# Nitelikler yeniden harcanarak uygulanır.
 	var total := 0
 	for attribute: String in k["nitelik"]:
@@ -89,7 +92,7 @@ static func write(data: Dictionary, path := PATH) -> bool:
 		Roster.create("Courier", data["kahraman"]["sinif"], path)
 		hero = Roster.current(all)
 	hero.erase("yeni")
-	hero.merge(data["kahraman"], true)
+	hero.merge(Attempts.fold(data["kahraman"], hero), true)
 	all["sandik"] = hero.get("sandik", [])
 	hero.erase("sandik")
 	var now := Time.get_unix_time_from_system()
@@ -111,7 +114,7 @@ static func read(path := PATH) -> Dictionary:
 	var hero := Roster.current(all)
 	if hero.is_empty() or hero.has("yeni"):
 		return {}
-	var copy := hero.duplicate(true)
+	var copy := Attempts.unfold(hero)
 	copy["sandik"] = (all["sandik"] as Array).duplicate(true)
 	return {"save_version": VERSION, "game_version": all["game_version"], "kahraman": copy}
 
@@ -119,6 +122,16 @@ static func read(path := PATH) -> Dictionary:
 static func active_class(path := PATH) -> String:
 	var id: String = Roster.current(Roster.open(path)).get("sinif", "CHR_001")
 	return id if FileAccess.file_exists("res://data/characters/%s.json" % id) else "CHR_001"
+
+## Seçili kahramanın denemesi (difficulty.gd: now).
+static func active_tier(path := PATH) -> String:
+	return Roster.current(Roster.open(path)).get("zorluk", "normal")
+
+## Seçili kahramanı öbür denemeye geçirir; sahne ardından yeniden kurulur.
+static func change_tier(id: String, path := PATH) -> bool:
+	var all := Roster.open(path)
+	Roster.current(all)["zorluk"] = id
+	return Roster.store(all, path)
 
 static func active_name(path := PATH) -> String:
 	return Roster.current(Roster.open(path)).get("ad", "")

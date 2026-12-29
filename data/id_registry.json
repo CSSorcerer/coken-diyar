@@ -253,7 +253,7 @@
  },
  "BOS_004": {
   "ad": "Son Posta Müdürü",
-  "status": "planned"
+  "status": "active"
  },
  "BOS_005": {
   "ad": "Boss 5",
@@ -281,7 +281,7 @@
  },
  "CHR_005": {
   "ad": "Saatçi",
-  "status": "planned"
+  "status": "active"
  },
  "ENM_001": {
   "ad": "Tümsek",
@@ -305,6 +305,94 @@
  },
  "ENM_006": {
   "ad": "Mektup Güveleri",
+  "status": "active"
+ },
+ "ENM_010": {
+  "ad": "Şapkacık",
+  "status": "active"
+ },
+ "ENM_011": {
+  "ad": "Çan Mantarı",
+  "status": "active"
+ },
+ "ENM_012": {
+  "ad": "Kökayak",
+  "status": "active"
+ },
+ "ENM_013": {
+  "ad": "Yitik Güvercin",
+  "status": "active"
+ },
+ "ENM_014": {
+  "ad": "Kütük Yuvarlayan",
+  "status": "active"
+ },
+ "ENM_015": {
+  "ad": "Ödünç Ses",
+  "status": "active"
+ },
+ "ENM_016": {
+  "ad": "Spor Yavrusu",
+  "status": "active"
+ },
+ "ENM_020": {
+  "ad": "Vardiyacı",
+  "status": "active"
+ },
+ "ENM_021": {
+  "ad": "Fener Yutan",
+  "status": "active"
+ },
+ "ENM_022": {
+  "ad": "Kanarya",
+  "status": "active"
+ },
+ "ENM_023": {
+  "ad": "Başıboş Vagon",
+  "status": "active"
+ },
+ "ENM_024": {
+  "ad": "Ocak Atı",
+  "status": "active"
+ },
+ "ENM_025": {
+  "ad": "Sarkıt",
+  "status": "active"
+ },
+ "ENM_026": {
+  "ad": "Yarım Vardiyacı",
+  "status": "active"
+ },
+ "ENM_030": {
+  "ad": "Boğulmuş Memur",
+  "status": "active"
+ },
+ "ENM_031": {
+  "ad": "Sahte Fener",
+  "status": "active"
+ },
+ "ENM_032": {
+  "ad": "Midyeli Hamal",
+  "status": "active"
+ },
+ "ENM_033": {
+  "ad": "Kül Kâtibi",
+  "status": "active"
+ },
+ "ENM_034": {
+  "ad": "Cüruf",
+  "status": "active"
+ },
+ "ENM_035": {
+  "ad": "Tıkırdak",
+  "status": "active"
+ },
+ "ENM_036": {
+  "ad": "Saniye Kolu",
+  "status": "active"
+ },
+ "ENM_037": {
+  "ad": "İmzasız",
   "status": "active"
  },
  "ITM_001": {
@@ -867,6 +955,126 @@
   "ad": "Kış Turu Düdüğü",
   "status": "active"
  },
+ "ITM_141": {
+  "ad": "Şafak Değneği",
+  "status": "active"
+ },
+ "ITM_142": {
+  "ad": "Rüzgâr Horozu",
+  "status": "active"
+ },
+ "ITM_143": {
+  "ad": "Tünek Asası",
+  "status": "active"
+ },
+ "ITM_144": {
+  "ad": "Sabah Duası Değneği",
+  "status": "active"
+ },
+ "ITM_145": {
+  "ad": "Fırtına Yelkovanı",
+  "status": "active"
+ },
+ "ITM_146": {
+  "ad": "Kargalık Sırığı",
+  "status": "active"
+ },
+ "ITM_147": {
+  "ad": "Tepe Noktası",
+  "status": "active"
+ },
+ "ITM_148": {
+  "ad": "Dört Yel",
+  "status": "active"
+ },
+ "ITM_149": {
+  "ad": "Son Ders",
+  "status": "active"
+ },
+ "ITM_150": {
+  "ad": "İlk Yumurtanın Çivisi",
+  "status": "active"
+ },
+ "ITM_151": {
+  "ad": "Buzcu Maşası",
+  "status": "active"
+ },
+ "ITM_152": {
+  "ad": "Kiler Satırı",
+  "status": "active"
+ },
+ "ITM_153": {
+  "ad": "Kırağılı Kıskaç",
+  "status": "active"
+ },
+ "ITM_154": {
+  "ad": "Kasap Yemini",
+  "status": "active"
+ },
+ "ITM_155": {
+  "ad": "Buzul Kancası",
+  "status": "active"
+ },
+ "ITM_156": {
+  "ad": "Soğuk Dövme Satır",
+  "status": "active"
+ },
+ "ITM_157": {
+  "ad": "Kışın Avucu",
+  "status": "active"
+ },
+ "ITM_158": {
+  "ad": "Şölen Bölen",
+  "status": "active"
+ },
+ "ITM_159": {
+  "ad": "Son Buz Kalıbı",
+  "status": "active"
+ },
+ "ITM_160": {
+  "ad": "Yemekten Önce",
+  "status": "active"
+ },
+ "ITM_161": {
+  "ad": "Köy Küreği",
+  "status": "active"
+ },
+ "ITM_162": {
+  "ad": "Kapı Demiri",
+  "status": "active"
+ },
+ "ITM_163": {
+  "ad": "Nemli Kürek",
+  "status": "active"
+ },
+ "ITM_164": {
+  "ad": "Zambaklı Demir",
+  "status": "active"
+ },
+ "ITM_165": {
+  "ad": "Sessiz Kürek",
+  "status": "active"
+ },
+ "ITM_166": {
+  "ad": "Demirci Kargısı",
+  "status": "active"
+ },
+ "ITM_167": {
+  "ad": "Ay Ağzı",
+  "status": "active"
+ },
+ "ITM_168": {
+  "ad": "Kilitli Kapının Çubuğu",
+  "status": "active"
+ },
+ "ITM_169": {
+  "ad": "Kırk Yıllık Söz",
+  "status": "active"
+ },
+ "ITM_170": {
+  "ad": "Önce Sen",
+  "status": "active"
+ },
  "MAP_001": {
   "ad": "Çöken Mezarlık",
   "status": "active"
@@ -881,15 +1089,15 @@
  },
  "MAP_004": {
   "ad": "Batık Şehir",
-  "status": "planned"
+  "status": "active"
  },
  "MAP_005": {
   "ad": "Saat Kulesi",
-  "status": "planned"
+  "status": "active"
  },
  "MAP_006": {
   "ad": "Kül Ocağı",
-  "status": "planned"
+  "status": "active"
  },
  "MAP_007": {
   "ad": "Yeraltı Mezarı",
@@ -906,6 +1114,54 @@
  "MAP_010": {
   "ad": "Örnek Köşe",
   "status": "deprecated"
+ },
+ "MAP_011": {
+  "ad": "Yosunkapı Konağı",
+  "status": "active"
+ },
+ "MAP_012": {
+  "ad": "Spor Patikası",
+  "status": "active"
+ },
+ "MAP_013": {
+  "ad": "Kovuk",
+  "status": "active"
+ },
+ "MAP_014": {
+  "ad": "Okuma Halkası",
+  "status": "active"
+ },
+ "MAP_015": {
+  "ad": "Kuyubaşı Konağı",
+  "status": "active"
+ },
+ "MAP_016": {
+  "ad": "Ayaz Yolu",
+  "status": "active"
+ },
+ "MAP_017": {
+  "ad": "Durgun Damar",
+  "status": "active"
+ },
+ "MAP_018": {
+  "ad": "Lamba Gölü",
+  "status": "active"
+ },
+ "MAP_019": {
+  "ad": "Gelgit Konağı",
+  "status": "active"
+ },
+ "MAP_020": {
+  "ad": "Ölü Mektuplar Dairesi",
+  "status": "planned"
+ },
+ "MAP_021": {
+  "ad": "Bir Dakika Kala",
+  "status": "active"
+ },
+ "MAP_022": {
+  "ad": "Kayıp Eşya",
+  "status": "planned"
  },
  "MDL_001": {
   "ad": "Kurye",
@@ -1102,6 +1358,178 @@
   "ad": "Kurye'nin yetenek eşyaları",
   "status": "active"
  },
+ "MDL_070": {
+  "ad": "Boyanmış orman takımı",
+  "status": "active"
+ },
+ "MDL_071": {
+  "ad": "Kırık parçalar: orman",
+  "status": "active"
+ },
+ "MDL_072": {
+  "ad": "Orman tuzakları ve geçişleri",
+  "status": "active"
+ },
+ "MDL_073": {
+  "ad": "Boyanmış Şapkacık",
+  "status": "active"
+ },
+ "MDL_074": {
+  "ad": "Boyanmış Çan Mantarı",
+  "status": "active"
+ },
+ "MDL_075": {
+  "ad": "Boyanmış Kökayak",
+  "status": "active"
+ },
+ "MDL_076": {
+  "ad": "Boyanmış Yitik Güvercin",
+  "status": "active"
+ },
+ "MDL_077": {
+  "ad": "Boyanmış Kütük Yuvarlayan",
+  "status": "active"
+ },
+ "MDL_078": {
+  "ad": "Boyanmış Ödünç Ses",
+  "status": "active"
+ },
+ "MDL_079": {
+  "ad": "Boyanmış Parşömen Ana",
+  "status": "active"
+ },
+ "MDL_080": {
+  "ad": "Boyanmış buz madeni takımı",
+  "status": "active"
+ },
+ "MDL_081": {
+  "ad": "Kırık parçalar: maden",
+  "status": "active"
+ },
+ "MDL_082": {
+  "ad": "Maden tuzakları ve geçişleri",
+  "status": "active"
+ },
+ "MDL_083": {
+  "ad": "Boyanmış Vardiyacı",
+  "status": "active"
+ },
+ "MDL_084": {
+  "ad": "Boyanmış Fener Yutan",
+  "status": "active"
+ },
+ "MDL_085": {
+  "ad": "Boyanmış Kanarya",
+  "status": "active"
+ },
+ "MDL_086": {
+  "ad": "Boyanmış Başıboş Vagon",
+  "status": "active"
+ },
+ "MDL_087": {
+  "ad": "Boyanmış Ocak Atı",
+  "status": "active"
+ },
+ "MDL_088": {
+  "ad": "Boyanmış Sarkıt",
+  "status": "active"
+ },
+ "MDL_089": {
+  "ad": "Boyanmış Aşağıdaki Ustabaşı",
+  "status": "active"
+ },
+ "MDL_090": {
+  "ad": "Boyanmış batık şehir takımı",
+  "status": "active"
+ },
+ "MDL_091": {
+  "ad": "Boyanmış pirinç ve kül takımı",
+  "status": "active"
+ },
+ "MDL_092": {
+  "ad": "Kırık parçalar: şehir, ocak ve kule",
+  "status": "active"
+ },
+ "MDL_093": {
+  "ad": "Dördüncü perde tuzakları",
+  "status": "active"
+ },
+ "MDL_094": {
+  "ad": "Boyanmış Boğulmuş Memur",
+  "status": "active"
+ },
+ "MDL_095": {
+  "ad": "Boyanmış Sahte Fener",
+  "status": "active"
+ },
+ "MDL_096": {
+  "ad": "Boyanmış Midyeli Hamal",
+  "status": "active"
+ },
+ "MDL_097": {
+  "ad": "Boyanmış Kül Kâtibi",
+  "status": "active"
+ },
+ "MDL_098": {
+  "ad": "Boyanmış Cüruf",
+  "status": "active"
+ },
+ "MDL_099": {
+  "ad": "Boyanmış Tıkırdak",
+  "status": "active"
+ },
+ "MDL_100": {
+  "ad": "Boyanmış Saniye Kolu",
+  "status": "active"
+ },
+ "MDL_101": {
+  "ad": "Boyanmış İmzasız",
+  "status": "active"
+ },
+ "MDL_102": {
+  "ad": "Boyanmış Son Posta Müdürü",
+  "status": "active"
+ },
+ "MDL_103": {
+  "ad": "Yol kişileri",
+  "status": "active"
+ },
+ "MDL_104": {
+  "ad": "Boyanmış konak takımı",
+  "status": "active"
+ },
+ "MDL_110": {
+  "ad": "Boyanmış Tavuk Büyücüsü",
+  "status": "active"
+ },
+ "MDL_111": {
+  "ad": "Boyanmış Buzdolabı Şövalyesi",
+  "status": "active"
+ },
+ "MDL_112": {
+  "ad": "Boyanmış Mezarcı Nine",
+  "status": "active"
+ },
+ "MDL_113": {
+  "ad": "Boyanmış Saatçi",
+  "status": "active"
+ },
+ "MDL_114": {
+  "ad": "Çağrılar: civciv ve kızıl horoz",
+  "status": "active"
+ },
+ "MDL_115": {
+  "ad": "Nine'nin ruhları ve eşyaları",
+  "status": "active"
+ },
+ "MDL_116": {
+  "ad": "Saatçi'nin kurdukları",
+  "status": "active"
+ },
+ "MDL_117": {
+  "ad": "Şövalye'nin kileri: yetenek eşyaları",
+  "status": "active"
+ },
  "MUS_001": {
   "ad": "sakin: mezarlık ağıdı",
   "status": "active"
@@ -1166,6 +1594,38 @@
   "ad": "Sandık",
   "status": "active"
  },
+ "NPC_005": {
+  "ad": "Konakçı İdris",
+  "status": "active"
+ },
+ "NPC_006": {
+  "ad": "Otacı Sabiha",
+  "status": "active"
+ },
+ "NPC_007": {
+  "ad": "Lambacı Zehra",
+  "status": "active"
+ },
+ "NPC_008": {
+  "ad": "Dokuzparmak Cemal",
+  "status": "active"
+ },
+ "NPC_009": {
+  "ad": "Kayıkçı Nazlı",
+  "status": "active"
+ },
+ "NPC_010": {
+  "ad": "Ateşçi Yusuf",
+  "status": "active"
+ },
+ "NPC_011": {
+  "ad": "Elif",
+  "status": "active"
+ },
+ "NPC_012": {
+  "ad": "Gece Memuru",
+  "status": "active"
+ },
  "QST_001": {
   "ad": "Mezarlık temizliği",
   "status": "active"
@@ -1197,6 +1657,74 @@
  "QST_008": {
   "ad": "Artık çalma",
   "status": "active"
+ },
+ "QST_010": {
+  "ad": "Yol Hatırlar",
+  "status": "active"
+ },
+ "QST_011": {
+  "ad": "Okuduğuna Dikkat",
+  "status": "active"
+ },
+ "QST_012": {
+  "ad": "Yosun Altındaki Çanlar",
+  "status": "active"
+ },
+ "QST_013": {
+  "ad": "On Üçüncü Tabak",
+  "status": "active"
+ },
+ "QST_014": {
+  "ad": "Parşömen Ana",
+  "status": "active"
+ },
+ "QST_015": {
+  "ad": "Yirmi Üç Lamba",
+  "status": "active"
+ },
+ "QST_016": {
+  "ad": "Makas",
+  "status": "active"
+ },
+ "QST_017": {
+  "ad": "Şarkıyı Bitir",
+  "status": "active"
+ },
+ "QST_018": {
+  "ad": "Gececilere Çorba",
+  "status": "active"
+ },
+ "QST_019": {
+  "ad": "Aşağıdaki Ustabaşı",
+  "status": "active"
+ },
+ "QST_020": {
+  "ad": "Gelgitin Sakladığı",
+  "status": "active"
+ },
+ "QST_021": {
+  "ad": "Sahte Fenerler",
+  "status": "active"
+ },
+ "QST_022": {
+  "ad": "Gönderen Adresi",
+  "status": "active"
+ },
+ "QST_023": {
+  "ad": "Hiçbir Şeyi Kurma",
+  "status": "active"
+ },
+ "QST_024": {
+  "ad": "Son Teslimat",
+  "status": "active"
+ },
+ "QST_025": {
+  "ad": "Damgalı Kız",
+  "status": "active"
+ },
+ "QST_026": {
+  "ad": "Ölü Mektuplar",
+  "status": "planned"
  },
  "ROM_001": {
   "ad": "Mezarlık odası 1",
@@ -1252,6 +1780,190 @@
  },
  "ROM_014": {
   "ad": "Zindan kapanı",
+  "status": "active"
+ },
+ "ROM_015": {
+  "ad": "Yosun kapısı",
+  "status": "active"
+ },
+ "ROM_016": {
+  "ad": "Eğri patika",
+  "status": "active"
+ },
+ "ROM_017": {
+  "ad": "Sayfa açıklığı",
+  "status": "active"
+ },
+ "ROM_018": {
+  "ad": "Devrik ulak arabası",
+  "status": "active"
+ },
+ "ROM_019": {
+  "ad": "Halka mantarlık",
+  "status": "active"
+ },
+ "ROM_020": {
+  "ad": "Bataklık gözü",
+  "status": "active"
+ },
+ "ROM_021": {
+  "ad": "Kök labirenti",
+  "status": "active"
+ },
+ "ROM_022": {
+  "ad": "Zıplama yarığı",
+  "status": "active"
+ },
+ "ROM_023": {
+  "ad": "Mektup ağacı",
+  "status": "active"
+ },
+ "ROM_024": {
+  "ad": "Eski posta çeşmesi",
+  "status": "active"
+ },
+ "ROM_025": {
+  "ad": "Kovuk dehlizi",
+  "status": "active"
+ },
+ "ROM_026": {
+  "ad": "Lif perdesi",
+  "status": "active"
+ },
+ "ROM_027": {
+  "ad": "Çürük taban",
+  "status": "active"
+ },
+ "ROM_028": {
+  "ad": "Okuma odası",
+  "status": "active"
+ },
+ "ROM_029": {
+  "ad": "Gövdenin kalbi",
+  "status": "active"
+ },
+ "ROM_030": {
+  "ad": "Kule ayağı",
+  "status": "active"
+ },
+ "ROM_031": {
+  "ad": "Donmuş dere",
+  "status": "active"
+ },
+ "ROM_032": {
+  "ad": "Vagon mezarlığı",
+  "status": "active"
+ },
+ "ROM_033": {
+  "ad": "Son lamba",
+  "status": "active"
+ },
+ "ROM_034": {
+  "ad": "Ray kavşağı",
+  "status": "active"
+ },
+ "ROM_035": {
+  "ad": "Direkli galeri",
+  "status": "active"
+ },
+ "ROM_036": {
+  "ad": "Çatlak göl",
+  "status": "active"
+ },
+ "ROM_037": {
+  "ad": "Kuyu ağzı",
+  "status": "active"
+ },
+ "ROM_038": {
+  "ad": "Yemek odası",
+  "status": "active"
+ },
+ "ROM_039": {
+  "ad": "Asansör sahanlığı",
+  "status": "active"
+ },
+ "ROM_040": {
+  "ad": "Durgun damar",
+  "status": "active"
+ },
+ "ROM_041": {
+  "ad": "Ayna salonu",
+  "status": "active"
+ },
+ "ROM_042": {
+  "ad": "Buz köprüsü",
+  "status": "active"
+ },
+ "ROM_043": {
+  "ad": "Nefes mahzeni",
+  "status": "active"
+ },
+ "ROM_044": {
+  "ad": "Donmuş vardiya",
+  "status": "active"
+ },
+ "ROM_045": {
+  "ad": "Batık sokak",
+  "status": "active"
+ },
+ "ROM_046": {
+  "ad": "Kurumuş kanal",
+  "status": "active"
+ },
+ "ROM_047": {
+  "ad": "Pazar meydanı",
+  "status": "active"
+ },
+ "ROM_048": {
+  "ad": "Asılı dalga",
+  "status": "active"
+ },
+ "ROM_049": {
+  "ad": "Posta sarayı",
+  "status": "active"
+ },
+ "ROM_050": {
+  "ad": "Okunmayan mektuplar",
+  "status": "active"
+ },
+ "ROM_051": {
+  "ad": "Kül hendeği",
+  "status": "active"
+ },
+ "ROM_052": {
+  "ad": "Ateşçi yolu",
+  "status": "active"
+ },
+ "ROM_053": {
+  "ad": "Izgara salonu",
+  "status": "active"
+ },
+ "ROM_054": {
+  "ad": "Ocağın ağzı",
+  "status": "active"
+ },
+ "ROM_055": {
+  "ad": "Dişli sahanlığı",
+  "status": "active"
+ },
+ "ROM_056": {
+  "ad": "Sarkaç kuyusu",
+  "status": "active"
+ },
+ "ROM_057": {
+  "ad": "Yay merdiveni",
+  "status": "active"
+ },
+ "ROM_058": {
+  "ad": "Çan katı",
+  "status": "active"
+ },
+ "ROM_059": {
+  "ad": "Kadran",
+  "status": "active"
+ },
+ "ROM_060": {
+  "ad": "Bekleme odası",
   "status": "active"
  },
  "SET_001": {
@@ -1750,6 +2462,438 @@
   "ad": "karga: leşin yerini bilir",
   "status": "active"
  },
+ "SFX_121": {
+  "ad": "kese şişer: solungaç",
+  "status": "active"
+ },
+ "SFX_122": {
+  "ad": "puf: kese kusar",
+  "status": "active"
+ },
+ "SFX_123": {
+  "ad": "spor patlar: boğuk gümleme",
+  "status": "active"
+ },
+ "SFX_124": {
+  "ad": "şapka fırlatır: derin bom",
+  "status": "active"
+ },
+ "SFX_125": {
+  "ad": "mektup fısıldar",
+  "status": "active"
+ },
+ "SFX_126": {
+  "ad": "kök fırlar ve kapanır",
+  "status": "active"
+ },
+ "SFX_127": {
+  "ad": "buz çatlar",
+  "status": "active"
+ },
+ "SFX_128": {
+  "ad": "buz kırılır, su açılır",
+  "status": "active"
+ },
+ "SFX_129": {
+  "ad": "buzda kayma gıcırtısı",
+  "status": "active"
+ },
+ "SFX_130": {
+  "ad": "ray titrer: uzaktan gelen uğultu",
+  "status": "active"
+ },
+ "SFX_131": {
+  "ad": "vagon geçer",
+  "status": "active"
+ },
+ "SFX_132": {
+  "ad": "tipi: üç perde uğultu",
+  "status": "active"
+ },
+ "SFX_133": {
+  "ad": "durgun an: uzayan tek nota",
+  "status": "active"
+ },
+ "SFX_134": {
+  "ad": "diş takırdar",
+  "status": "active"
+ },
+ "SFX_135": {
+  "ad": "derin nefes: ısınır",
+  "status": "active"
+ },
+ "SFX_136": {
+  "ad": "mantar puf: spor çıkar",
+  "status": "active"
+ },
+ "SFX_137": {
+  "ad": "küçük mantar: ince, meraklı ses",
+  "status": "active"
+ },
+ "SFX_138": {
+  "ad": "yutulan çanın son, gerçek sesi",
+  "status": "active"
+ },
+ "SFX_139": {
+  "ad": "kök yerden fışkırır",
+  "status": "active"
+ },
+ "SFX_140": {
+  "ad": "yitik güvercin: boğuk kur",
+  "status": "active"
+ },
+ "SFX_141": {
+  "ad": "kütük yuvarlanır: tahta ve çember",
+  "status": "active"
+ },
+ "SFX_142": {
+  "ad": "Ödünç Ses çağırır: tanıdık, ama ağzı yok",
+  "status": "active"
+ },
+ "SFX_143": {
+  "ad": "spor bulutu patlar",
+  "status": "active"
+ },
+ "SFX_144": {
+  "ad": "Parşömen Ana okur: binlerce sayfanın sesi",
+  "status": "active"
+ },
+ "SFX_145": {
+  "ad": "sayfalar savrulur",
+  "status": "active"
+ },
+ "SFX_146": {
+  "ad": "bütün sayfalar aynı anda yere iner",
+  "status": "active"
+ },
+ "SFX_147": {
+  "ad": "Parşömen Ana inler: evre değişir",
+  "status": "active"
+ },
+ "SFX_156": {
+  "ad": "Tavuk gıdaklar (atış, hazırlık)",
+  "status": "active"
+ },
+ "SFX_157": {
+  "ad": "Ötüş: güneşi çağırır",
+  "status": "active"
+ },
+ "SFX_158": {
+  "ad": "civciv",
+  "status": "active"
+ },
+ "SFX_159": {
+  "ad": "yumurta çatlar, civciv çıkar",
+  "status": "active"
+ },
+ "SFX_160": {
+  "ad": "yumurta patlar",
+  "status": "active"
+ },
+ "SFX_161": {
+  "ad": "kanat çırpar",
+  "status": "active"
+ },
+ "SFX_162": {
+  "ad": "şafak halkası: ışık kabarır",
+  "status": "active"
+ },
+ "SFX_163": {
+  "ad": "küçük güneş doğar",
+  "status": "active"
+ },
+ "SFX_164": {
+  "ad": "Old Redcomb iner ve öter",
+  "status": "active"
+ },
+ "SFX_165": {
+  "ad": "gaga vurur",
+  "status": "active"
+ },
+ "SFX_166": {
+  "ad": "telekler savrulur",
+  "status": "active"
+ },
+ "SFX_167": {
+  "ad": "Tavuk yaralanır",
+  "status": "active"
+ },
+ "SFX_168": {
+  "ad": "Tavuk'un son sözü",
+  "status": "active"
+ },
+ "SFX_169": {
+  "ad": "büyük göç geçer",
+  "status": "active"
+ },
+ "SFX_170": {
+  "ad": "toprağı eşeler, sonra utanır",
+  "status": "active"
+ },
+ "SFX_171": {
+  "ad": "vardiyacı buz tutar: ses de donar",
+  "status": "active"
+ },
+ "SFX_172": {
+  "ad": "buz kırılır, içinden adam çıkar",
+  "status": "active"
+ },
+ "SFX_173": {
+  "ad": "vardiyacı: öksürür, kendi kendine sayar",
+  "status": "active"
+ },
+ "SFX_174": {
+  "ad": "fener yutulur: yağ boğazdan iner, alev tıslar",
+  "status": "active"
+ },
+ "SFX_175": {
+  "ad": "Kanarya öter: hep aynı yerde kesilen şarkı",
+  "status": "active"
+ },
+ "SFX_176": {
+  "ad": "kafes sarsılır: tel, kapı, tüy",
+  "status": "active"
+ },
+ "SFX_177": {
+  "ad": "Ocak Atı: soluk verir, kısık kişner",
+  "status": "active"
+ },
+ "SFX_178": {
+  "ad": "Sarkıt dua eder: camın kenarında dönen parmak",
+  "status": "active"
+ },
+ "SFX_179": {
+  "ad": "Ustabaşı: asansör kafesinden gelen buyruk",
+  "status": "active"
+ },
+ "SFX_180": {
+  "ad": "balyoz buza iner",
+  "status": "active"
+ },
+ "SFX_181": {
+  "ad": "göl kırılır: buz bir uçtan öbürüne yarılır",
+  "status": "active"
+ },
+ "SFX_182": {
+  "ad": "paydos düdüğü: yukarıdan, yıllar sonra",
+  "status": "active"
+ },
+ "SFX_183": {
+  "ad": "kapak çarpar: emaye, demir, içerideki raflar",
+  "status": "active"
+ },
+ "SFX_184": {
+  "ad": "sürgü açılır, içeriden soğuk iner",
+  "status": "active"
+ },
+ "SFX_185": {
+  "ad": "uğultu: çalışır, titrer, kesilir; bir an sessizlik",
+  "status": "active"
+ },
+ "SFX_186": {
+  "ad": "buz tutar: çıtırdayarak yayılır",
+  "status": "active"
+ },
+ "SFX_187": {
+  "ad": "buz kırılır: tok çatlak, dökülen kıymık",
+  "status": "active"
+ },
+ "SFX_188": {
+  "ad": "maşa ya da satır savrulur",
+  "status": "active"
+ },
+ "SFX_189": {
+  "ad": "demir ete iner",
+  "status": "active"
+ },
+ "SFX_190": {
+  "ad": "tangırtı: bütün raflar sallanır",
+  "status": "active"
+ },
+ "SFX_191": {
+  "ad": "konserve çarpar ve seker",
+  "status": "active"
+ },
+ "SFX_192": {
+  "ad": "kavanoz kırılır, içindeki fokurdar",
+  "status": "active"
+ },
+ "SFX_193": {
+  "ad": "kapak kalkar, tabak buğulanır: eve gelinmiş",
+  "status": "active"
+ },
+ "SFX_194": {
+  "ad": "zırh yara alır: göçen emaye, titreyen kapak",
+  "status": "active"
+ },
+ "SFX_195": {
+  "ad": "asılı dalga gerilir: damlalar sıklaşır, su inler",
+  "status": "active"
+ },
+ "SFX_196": {
+  "ad": "dalga iner: gövde yere vurur, köpük yayılır",
+  "status": "active"
+ },
+ "SFX_197": {
+  "ad": "balık çırpınır: ıslak kuyruk taşta",
+  "status": "active"
+ },
+ "SFX_198": {
+  "ad": "mermi su perdesine saplanır: boğuk şlap",
+  "status": "active"
+ },
+ "SFX_199": {
+  "ad": "perde donar: su cama döner",
+  "status": "active"
+ },
+ "SFX_200": {
+  "ad": "dönen dalga yükselir: burgaç",
+  "status": "active"
+ },
+ "SFX_201": {
+  "ad": "iade presi iner: demir kafa, mühür mürekkebi",
+  "status": "active"
+ },
+ "SFX_202": {
+  "ad": "tepedeki deniz inler: batık çan ve uzak gövde",
+  "status": "active"
+ },
+ "SFX_203": {
+  "ad": "bant yürür: makara gıcırdar, zincir baklaları geçer",
+  "status": "active"
+ },
+ "SFX_204": {
+  "ad": "mektup ocağa düşer: kâğıt kıvrılır, parlar, biter",
+  "status": "active"
+ },
+ "SFX_205": {
+  "ad": "baca öksürür: tıkanan hava, dökülen is",
+  "status": "active"
+ },
+ "SFX_206": {
+  "ad": "kül iner: boğuk hışırtı, bütün sesleri örter",
+  "status": "active"
+ },
+ "SFX_207": {
+  "ad": "kule ağırlaşır: çarklar birer birer yavaşlar",
+  "status": "active"
+ },
+ "SFX_208": {
+  "ad": "zaman durur: tek tik, sonra sağırlık",
+  "status": "active"
+ },
+ "SFX_209": {
+  "ad": "çark takırdar: diş dişe geçer",
+  "status": "active"
+ },
+ "SFX_210": {
+  "ad": "buhar püskürür: vana atar, ızgara titrer",
+  "status": "active"
+ },
+ "SFX_211": {
+  "ad": "kürek toprağa girer, kesek dökülür",
+  "status": "active"
+ },
+ "SFX_212": {
+  "ad": "küreğin düzü: tok, çınlayan, biraz ayıp",
+  "status": "active"
+ },
+ "SFX_213": {
+  "ad": "yer yarılır: gümbürtü, kopan kök, kayan toprak",
+  "status": "active"
+ },
+ "SFX_214": {
+  "ad": "mezar taşı iner ve oturur",
+  "status": "active"
+ },
+ "SFX_215": {
+  "ad": "eller topraktan çıkar: hışırtı ve fısıltı",
+  "status": "active"
+ },
+ "SFX_216": {
+  "ad": "kibrit çakılır, mum yanar",
+  "status": "active"
+ },
+ "SFX_217": {
+  "ad": "güveler kanat açar",
+  "status": "active"
+ },
+ "SFX_218": {
+  "ad": "çay dökülür, kaşık bardağa vurur",
+  "status": "active"
+ },
+ "SFX_219": {
+  "ad": "Nine yaralanır: kısık bir 'hıh'",
+  "status": "active"
+ },
+ "SFX_220": {
+  "ad": "Nine azarlar: cık cık, sonra uzun bir 'aaa'",
+  "status": "active"
+ },
+ "SFX_221": {
+  "ad": "alay: alçak mırıltı ve el çanı",
+  "status": "active"
+ },
+ "SFX_222": {
+  "ad": "tuz serpilir",
+  "status": "active"
+ },
+ "SFX_223": {
+  "ad": "memur: suyun içinden boğuk nefes, kabarcık",
+  "status": "active"
+ },
+ "SFX_224": {
+  "ad": "damga iner: tahta sap, ıslak kâğıt",
+  "status": "active"
+ },
+ "SFX_225": {
+  "ad": "sahte fener: taş ağız açılır, dişler kapanır",
+  "status": "active"
+ },
+ "SFX_226": {
+  "ad": "midye kabuğu darbeyi tutar",
+  "status": "active"
+ },
+ "SFX_227": {
+  "ad": "kabuk kırılır: yük yarılır, midyeler saçılır",
+  "status": "active"
+ },
+ "SFX_228": {
+  "ad": "sandık yere çalınır",
+  "status": "active"
+ },
+ "SFX_229": {
+  "ad": "kâtip okur: kâğıt hışırtısı, kor nefesi",
+  "status": "active"
+ },
+ "SFX_230": {
+  "ad": "beş mektup birden tutuşup uçar",
+  "status": "active"
+ },
+ "SFX_231": {
+  "ad": "cüruf: koyu fokurtu, altında kor",
+  "status": "active"
+ },
+ "SFX_232": {
+  "ad": "cüruf ayrılır ve cam olur: gerilme, çatlama",
+  "status": "active"
+ },
+ "SFX_233": {
+  "ad": "tık: pirinç diş oturur",
+  "status": "active"
+ },
+ "SFX_234": {
+  "ad": "yay boşalır: gittikçe pesleşen vızıltı, son tık",
+  "status": "active"
+ },
+ "SFX_235": {
+  "ad": "ibre çınlar: çelik çeliğe",
+  "status": "active"
+ },
+ "SFX_236": {
+  "ad": "boş üniforma: kumaş savrulur, düğme şıkırdar",
+  "status": "active"
+ },
  "SKL_001": {
   "ad": "Koli Fırlat",
   "status": "active"
@@ -1905,574 +3049,6 @@
  "SKL_056": {
   "ad": "Kestirme",
   "status": "active"
- },
- "TRP_001": {
-  "ad": "Dikenli Plaka",
-  "status": "active"
- },
- "TRP_002": {
-  "ad": "Alev Çatlağı",
-  "status": "active"
- },
- "TRP_003": {
-  "ad": "Salınan Çan",
-  "status": "active"
- },
- "TRP_004": {
-  "ad": "Aç Mezar",
-  "status": "active"
- },
- "TRP_005": {
-  "ad": "Ölü Mektup Kutusu",
-  "status": "active"
- },
- "UPG_001": {
-  "ad": "Keskin Işık",
-  "status": "deprecated"
- },
- "UPG_002": {
-  "ad": "Hızlı Ayak",
-  "status": "deprecated"
- },
- "UPG_003": {
-  "ad": "Kalın Pelerin",
-  "status": "deprecated"
- },
- "UPG_004": {
-  "ad": "Çabuk El",
-  "status": "deprecated"
- },
- "UPG_005": {
-  "ad": "Mıknatıs",
-  "status": "deprecated"
- },
- "UPG_006": {
-  "ad": "Geniş Alan",
-  "status": "deprecated"
- },
- "UPG_007": {
-  "ad": "Dönen Koliler",
-  "status": "deprecated"
- },
- "UPG_008": {
-  "ad": "Posta Kuşu",
-  "status": "deprecated"
- },
- "UPG_009": {
-  "ad": "Fener Asası",
-  "status": "deprecated"
- },
- "WAV_001": {
-  "ad": "Mezarlık dalgaları",
-  "status": "deprecated"
- },
- "WPN_001": {
-  "ad": "Fener Asası",
-  "status": "active"
- },
- "WPN_002": {
-  "ad": "Dönen Koliler",
-  "status": "active"
- },
- "WPN_003": {
-  "ad": "Posta Kuşu",
-  "status": "active"
- },
- "MDL_070": {
-  "ad": "Boyanmış orman takımı",
-  "status": "active"
- },
- "MDL_071": {
-  "ad": "Kırık parçalar: orman",
-  "status": "active"
- },
- "ROM_015": {
-  "ad": "Yosun kapısı",
-  "status": "active"
- },
- "ROM_016": {
-  "ad": "Eğri patika",
-  "status": "active"
- },
- "ROM_017": {
-  "ad": "Sayfa açıklığı",
-  "status": "active"
- },
- "ROM_018": {
-  "ad": "Devrik ulak arabası",
-  "status": "active"
- },
- "ROM_019": {
-  "ad": "Halka mantarlık",
-  "status": "active"
- },
- "ROM_020": {
-  "ad": "Bataklık gözü",
-  "status": "active"
- },
- "ROM_021": {
-  "ad": "Kök labirenti",
-  "status": "active"
- },
- "ROM_022": {
-  "ad": "Zıplama yarığı",
-  "status": "active"
- },
- "ROM_023": {
-  "ad": "Mektup ağacı",
-  "status": "active"
- },
- "ROM_024": {
-  "ad": "Eski posta çeşmesi",
-  "status": "active"
- },
- "ROM_025": {
-  "ad": "Kovuk dehlizi",
-  "status": "active"
- },
- "ROM_026": {
-  "ad": "Lif perdesi",
-  "status": "active"
- },
- "ROM_027": {
-  "ad": "Çürük taban",
-  "status": "active"
- },
- "ROM_028": {
-  "ad": "Okuma odası",
-  "status": "active"
- },
- "ROM_029": {
-  "ad": "Gövdenin kalbi",
-  "status": "active"
- },
- "ROM_030": {
-  "ad": "Kule ayağı",
-  "status": "active"
- },
- "ROM_031": {
-  "ad": "Donmuş dere",
-  "status": "active"
- },
- "ROM_032": {
-  "ad": "Vagon mezarlığı",
-  "status": "active"
- },
- "ROM_033": {
-  "ad": "Son lamba",
-  "status": "active"
- },
- "ROM_034": {
-  "ad": "Ray kavşağı",
-  "status": "active"
- },
- "ROM_035": {
-  "ad": "Direkli galeri",
-  "status": "active"
- },
- "ROM_036": {
-  "ad": "Çatlak göl",
-  "status": "active"
- },
- "ROM_037": {
-  "ad": "Kuyu ağzı",
-  "status": "active"
- },
- "ROM_038": {
-  "ad": "Yemek odası",
-  "status": "active"
- },
- "ROM_039": {
-  "ad": "Asansör sahanlığı",
-  "status": "active"
- },
- "ROM_040": {
-  "ad": "Durgun damar",
-  "status": "active"
- },
- "ROM_041": {
-  "ad": "Ayna salonu",
-  "status": "active"
- },
- "ROM_042": {
-  "ad": "Buz köprüsü",
-  "status": "active"
- },
- "ROM_043": {
-  "ad": "Nefes mahzeni",
-  "status": "active"
- },
- "ROM_044": {
-  "ad": "Donmuş vardiya",
-  "status": "active"
- },
- "ROM_045": {
-  "ad": "Batık sokak",
-  "status": "active"
- },
- "ROM_046": {
-  "ad": "Kurumuş kanal",
-  "status": "active"
- },
- "ROM_047": {
-  "ad": "Pazar meydanı",
-  "status": "active"
- },
- "ROM_048": {
-  "ad": "Asılı dalga",
-  "status": "active"
- },
- "ROM_049": {
-  "ad": "Posta sarayı",
-  "status": "active"
- },
- "ROM_050": {
-  "ad": "Okunmayan mektuplar",
-  "status": "active"
- },
- "ROM_051": {
-  "ad": "Kül hendeği",
-  "status": "active"
- },
- "ROM_052": {
-  "ad": "Ateşçi yolu",
-  "status": "active"
- },
- "ROM_053": {
-  "ad": "Izgara salonu",
-  "status": "active"
- },
- "ROM_054": {
-  "ad": "Ocağın ağzı",
-  "status": "active"
- },
- "ROM_055": {
-  "ad": "Dişli sahanlığı",
-  "status": "active"
- },
- "ROM_056": {
-  "ad": "Sarkaç kuyusu",
-  "status": "active"
- },
- "ROM_057": {
-  "ad": "Yay merdiveni",
-  "status": "active"
- },
- "ROM_058": {
-  "ad": "Çan katı",
-  "status": "active"
- },
- "ROM_059": {
-  "ad": "Kadran",
-  "status": "active"
- },
- "ROM_060": {
-  "ad": "Bekleme odası",
-  "status": "active"
- },
- "ENM_010": {
-  "ad": "Şapkacık",
-  "status": "active"
- },
- "ENM_011": {
-  "ad": "Çan Mantarı",
-  "status": "active"
- },
- "ENM_012": {
-  "ad": "Kökayak",
-  "status": "active"
- },
- "ENM_013": {
-  "ad": "Yitik Güvercin",
-  "status": "active"
- },
- "ENM_014": {
-  "ad": "Kütük Yuvarlayan",
-  "status": "active"
- },
- "ENM_015": {
-  "ad": "Ödünç Ses",
-  "status": "active"
- },
- "ENM_016": {
-  "ad": "Spor Yavrusu",
-  "status": "active"
- },
- "ENM_020": {
-  "ad": "Vardiyacı",
-  "status": "active"
- },
- "ENM_021": {
-  "ad": "Fener Yutan",
-  "status": "active"
- },
- "ENM_022": {
-  "ad": "Kanarya",
-  "status": "active"
- },
- "ENM_023": {
-  "ad": "Başıboş Vagon",
-  "status": "active"
- },
- "ENM_024": {
-  "ad": "Ocak Atı",
-  "status": "active"
- },
- "ENM_025": {
-  "ad": "Sarkıt",
-  "status": "active"
- },
- "ENM_026": {
-  "ad": "Yarım Vardiyacı",
-  "status": "active"
- },
- "ENM_030": {
-  "ad": "Boğulmuş Memur",
-  "status": "planned"
- },
- "ENM_031": {
-  "ad": "Sahte Fener",
-  "status": "planned"
- },
- "ENM_032": {
-  "ad": "Midyeli Hamal",
-  "status": "planned"
- },
- "ENM_033": {
-  "ad": "Kül Kâtibi",
-  "status": "planned"
- },
- "ENM_034": {
-  "ad": "Cüruf",
-  "status": "planned"
- },
- "ENM_035": {
-  "ad": "Tıkırdak",
-  "status": "planned"
- },
- "ENM_036": {
-  "ad": "Saniye Kolu",
-  "status": "planned"
- },
- "ENM_037": {
-  "ad": "İmzasız",
-  "status": "planned"
- },
- "TRP_010": {
-  "ad": "Patlak Mantar",
-  "status": "active"
- },
- "TRP_011": {
-  "ad": "Kapan Kök",
-  "status": "active"
- },
- "TRP_012": {
-  "ad": "Sarkıt Rafı",
-  "status": "active"
- },
- "TRP_013": {
-  "ad": "Kaçak Vagon",
-  "status": "active"
- },
- "TRP_014": {
-  "ad": "Dönen Dalga",
-  "status": "active"
- },
- "TRP_015": {
-  "ad": "İade Presi",
-  "status": "active"
- },
- "TRP_016": {
-  "ad": "Buhar Izgarası",
-  "status": "active"
- },
- "TRP_017": {
-  "ad": "Sarkaç",
-  "status": "active"
- },
- "MAP_011": {
-  "ad": "Yosunkapı Konağı",
-  "status": "active"
- },
- "MAP_012": {
-  "ad": "Spor Patikası",
-  "status": "active"
- },
- "MAP_013": {
-  "ad": "Kovuk",
-  "status": "active"
- },
- "MAP_014": {
-  "ad": "Okuma Halkası",
-  "status": "active"
- },
- "MAP_015": {
-  "ad": "Kuyubaşı Konağı",
-  "status": "active"
- },
- "MAP_016": {
-  "ad": "Ayaz Yolu",
-  "status": "active"
- },
- "MAP_017": {
-  "ad": "Durgun Damar",
-  "status": "active"
- },
- "MAP_018": {
-  "ad": "Lamba Gölü",
-  "status": "active"
- },
- "MAP_019": {
-  "ad": "Gelgit Konağı",
-  "status": "planned"
- },
- "MAP_021": {
-  "ad": "Bir Dakika Kala",
-  "status": "planned"
- },
- "MAP_020": {
-  "ad": "Ölü Mektuplar Dairesi",
-  "status": "planned"
- },
- "MAP_022": {
-  "ad": "Kayıp Eşya",
-  "status": "planned"
- },
- "QST_010": {
-  "ad": "Yol Hatırlar",
-  "status": "active"
- },
- "QST_011": {
-  "ad": "Okuduğuna Dikkat",
-  "status": "active"
- },
- "QST_012": {
-  "ad": "Yosun Altındaki Çanlar",
-  "status": "active"
- },
- "QST_013": {
-  "ad": "On Üçüncü Tabak",
-  "status": "active"
- },
- "QST_014": {
-  "ad": "Parşömen Ana",
-  "status": "active"
- },
- "QST_015": {
-  "ad": "Yirmi Üç Lamba",
-  "status": "active"
- },
- "QST_016": {
-  "ad": "Makas",
-  "status": "active"
- },
- "QST_017": {
-  "ad": "Şarkıyı Bitir",
-  "status": "active"
- },
- "QST_018": {
-  "ad": "Gececilere Çorba",
-  "status": "active"
- },
- "QST_019": {
-  "ad": "Aşağıdaki Ustabaşı",
-  "status": "active"
- },
- "QST_020": {
-  "ad": "Gelgitin Sakladığı",
-  "status": "planned"
- },
- "QST_021": {
-  "ad": "Sahte Fenerler",
-  "status": "planned"
- },
- "QST_022": {
-  "ad": "Gönderen Adresi",
-  "status": "planned"
- },
- "QST_023": {
-  "ad": "Hiçbir Şeyi Kurma",
-  "status": "planned"
- },
- "QST_024": {
-  "ad": "Son Teslimat",
-  "status": "planned"
- },
- "QST_025": {
-  "ad": "Damgalı Kız",
-  "status": "active"
- },
- "QST_026": {
-  "ad": "Ölü Mektuplar",
-  "status": "planned"
- },
- "NPC_005": {
-  "ad": "Konakçı İdris",
-  "status": "active"
- },
- "NPC_006": {
-  "ad": "Otacı Sabiha",
-  "status": "active"
- },
- "NPC_007": {
-  "ad": "Lambacı Zehra",
-  "status": "active"
- },
- "NPC_008": {
-  "ad": "Dokuzparmak Cemal",
-  "status": "active"
- },
- "NPC_009": {
-  "ad": "Kayıkçı Nazlı",
-  "status": "planned"
- },
- "NPC_010": {
-  "ad": "Ateşçi Yusuf",
-  "status": "planned"
- },
- "NPC_011": {
-  "ad": "Elif",
-  "status": "active"
- },
- "NPC_012": {
-  "ad": "Gece Memuru",
-  "status": "planned"
- },
- "WPN_010": {
-  "ad": "Şafak Asası",
-  "status": "active"
- },
- "WPN_011": {
-  "ad": "Rüzgâr Horozu",
-  "status": "active"
- },
- "WPN_012": {
-  "ad": "Buz Maşası",
-  "status": "active"
- },
- "WPN_013": {
-  "ad": "Kiler Satırı",
-  "status": "active"
- },
- "WPN_014": {
-  "ad": "Mezarcı Küreği",
-  "status": "active"
- },
- "WPN_015": {
-  "ad": "Kapı Demiri",
-  "status": "active"
- },
- "WPN_016": {
-  "ad": "Akrep ve Yelkovan",
-  "status": "planned"
- },
- "WPN_017": {
-  "ad": "Sarkaç Asa",
-  "status": "planned"
- },
- "WPN_018": {
-  "ad": "Damga Çekici",
-  "status": "planned"
  },
  "SKL_100": {
   "ad": "İlk Işık",
@@ -2764,758 +3340,650 @@
  },
  "SKL_220": {
   "ad": "Tik",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_221": {
   "ad": "Yavaş Dakika",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_222": {
   "ad": "Sakin El",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_223": {
   "ad": "Kronometre",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_224": {
   "ad": "Atla",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_225": {
   "ad": "Fazladan Saniye",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_226": {
   "ad": "Ödünç Zaman",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_227": {
   "ad": "Duran Saat",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_230": {
   "ad": "Kurma Oyuncak",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_231": {
   "ad": "Yaylı Kapan",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_232": {
   "ad": "Yağlı Dişliler",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_233": {
   "ad": "Dişli Saçması",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_234": {
   "ad": "Teneke Serçe",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_235": {
   "ad": "Yedek Parça",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_236": {
   "ad": "Ana Zemberek",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_237": {
   "ad": "Büyük Maşa",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_240": {
   "ad": "Yankı",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_241": {
   "ad": "Geri Al",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_242": {
   "ad": "Eski Mektuplar",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_243": {
   "ad": "Bir Daha Düşün",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_244": {
   "ad": "Ya Öyle Olsaydı",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_245": {
   "ad": "Sonradan Akıl",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_246": {
   "ad": "Çınlama",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_247": {
   "ad": "Bir Dakika Önce",
-  "status": "planned"
- },
- "MDL_072": {
-  "ad": "Orman tuzakları ve geçişleri",
-  "status": "active"
- },
- "MDL_073": {
-  "ad": "Boyanmış Şapkacık",
-  "status": "active"
- },
- "MDL_074": {
-  "ad": "Boyanmış Çan Mantarı",
-  "status": "active"
- },
- "MDL_075": {
-  "ad": "Boyanmış Kökayak",
-  "status": "active"
- },
- "MDL_076": {
-  "ad": "Boyanmış Yitik Güvercin",
-  "status": "active"
- },
- "MDL_077": {
-  "ad": "Boyanmış Kütük Yuvarlayan",
-  "status": "active"
- },
- "MDL_078": {
-  "ad": "Boyanmış Ödünç Ses",
-  "status": "active"
- },
- "MDL_079": {
-  "ad": "Boyanmış Parşömen Ana",
-  "status": "active"
- },
- "MDL_080": {
-  "ad": "Boyanmış buz madeni takımı",
-  "status": "active"
- },
- "MDL_081": {
-  "ad": "Kırık parçalar: maden",
-  "status": "active"
- },
- "MDL_082": {
-  "ad": "Maden tuzakları ve geçişleri",
-  "status": "active"
- },
- "MDL_083": {
-  "ad": "Boyanmış Vardiyacı",
-  "status": "active"
- },
- "MDL_084": {
-  "ad": "Boyanmış Fener Yutan",
-  "status": "active"
- },
- "MDL_085": {
-  "ad": "Boyanmış Kanarya",
-  "status": "active"
- },
- "MDL_086": {
-  "ad": "Boyanmış Başıboş Vagon",
-  "status": "active"
- },
- "MDL_087": {
-  "ad": "Boyanmış Ocak Atı",
-  "status": "active"
- },
- "MDL_088": {
-  "ad": "Boyanmış Sarkıt",
-  "status": "active"
- },
- "MDL_089": {
-  "ad": "Boyanmış Aşağıdaki Ustabaşı",
-  "status": "active"
- },
- "MDL_090": {
-  "ad": "Boyanmış batık şehir takımı",
-  "status": "active"
- },
- "MDL_091": {
-  "ad": "Boyanmış pirinç ve kül takımı",
-  "status": "active"
- },
- "MDL_092": {
-  "ad": "Kırık parçalar: şehir, ocak ve kule",
-  "status": "active"
- },
- "MDL_093": {
-  "ad": "Dördüncü perde tuzakları",
-  "status": "active"
- },
- "MDL_094": {
-  "ad": "Boyanmış Boğulmuş Memur",
   "status": "active"
  },
- "MDL_095": {
-  "ad": "Boyanmış Sahte Fener",
+ "TRP_001": {
+  "ad": "Dikenli Plaka",
   "status": "active"
  },
- "MDL_096": {
-  "ad": "Boyanmış Midyeli Hamal",
+ "TRP_002": {
+  "ad": "Alev Çatlağı",
   "status": "active"
  },
- "MDL_097": {
-  "ad": "Boyanmış Kül Kâtibi",
+ "TRP_003": {
+  "ad": "Salınan Çan",
   "status": "active"
  },
- "MDL_098": {
-  "ad": "Boyanmış Cüruf",
+ "TRP_004": {
+  "ad": "Aç Mezar",
   "status": "active"
  },
- "MDL_099": {
-  "ad": "Boyanmış Tıkırdak",
+ "TRP_005": {
+  "ad": "Ölü Mektup Kutusu",
   "status": "active"
  },
- "MDL_100": {
-  "ad": "Boyanmış Saniye Kolu",
+ "TRP_010": {
+  "ad": "Patlak Mantar",
   "status": "active"
  },
- "MDL_101": {
-  "ad": "Boyanmış İmzasız",
+ "TRP_011": {
+  "ad": "Kapan Kök",
   "status": "active"
  },
- "MDL_102": {
-  "ad": "Boyanmış Son Posta Müdürü",
+ "TRP_012": {
+  "ad": "Sarkıt Rafı",
   "status": "active"
  },
- "MDL_103": {
-  "ad": "Yol kişileri",
+ "TRP_013": {
+  "ad": "Kaçak Vagon",
   "status": "active"
  },
- "MDL_104": {
-  "ad": "Boyanmış konak takımı",
+ "TRP_014": {
+  "ad": "Dönen Dalga",
   "status": "active"
  },
- "MDL_110": {
-  "ad": "Boyanmış Tavuk Büyücüsü",
+ "TRP_015": {
+  "ad": "İade Presi",
   "status": "active"
  },
- "MDL_111": {
-  "ad": "Boyanmış Buzdolabı Şövalyesi",
+ "TRP_016": {
+  "ad": "Buhar Izgarası",
   "status": "active"
  },
- "MDL_112": {
-  "ad": "Boyanmış Mezarcı Nine",
+ "TRP_017": {
+  "ad": "Sarkaç",
   "status": "active"
  },
- "MDL_113": {
-  "ad": "Boyanmış Saatçi",
-  "status": "planned"
+ "UPG_001": {
+  "ad": "Keskin Işık",
+  "status": "deprecated"
  },
- "MDL_114": {
-  "ad": "Çağrılar: civciv ve kızıl horoz",
-  "status": "active"
- },
- "MDL_115": {
-  "ad": "Nine'nin ruhları ve eşyaları",
-  "status": "active"
- },
- "MDL_116": {
-  "ad": "Kurulanlar: kule, serçe, çark",
-  "status": "planned"
- },
- "MDL_117": {
-  "ad": "Şövalye'nin kileri: yetenek eşyaları",
-  "status": "active"
- },
- "SFX_121": {
-  "ad": "kese şişer: solungaç",
-  "status": "active"
- },
- "SFX_122": {
-  "ad": "puf: kese kusar",
-  "status": "active"
- },
- "SFX_123": {
-  "ad": "spor patlar: boğuk gümleme",
-  "status": "active"
- },
- "SFX_124": {
-  "ad": "şapka fırlatır: derin bom",
-  "status": "active"
- },
- "SFX_125": {
-  "ad": "mektup fısıldar",
-  "status": "active"
- },
- "SFX_126": {
-  "ad": "kök fırlar ve kapanır",
-  "status": "active"
- },
- "SFX_127": {
-  "ad": "buz çatlar",
-  "status": "active"
- },
- "SFX_128": {
-  "ad": "buz kırılır, su açılır",
-  "status": "active"
- },
- "SFX_129": {
-  "ad": "buzda kayma gıcırtısı",
-  "status": "active"
- },
- "SFX_130": {
-  "ad": "ray titrer: uzaktan gelen uğultu",
-  "status": "active"
- },
- "SFX_131": {
-  "ad": "vagon geçer",
-  "status": "active"
- },
- "SFX_132": {
-  "ad": "tipi: üç perde uğultu",
-  "status": "active"
- },
- "SFX_133": {
-  "ad": "durgun an: uzayan tek nota",
-  "status": "active"
- },
- "SFX_134": {
-  "ad": "diş takırdar",
-  "status": "active"
+ "UPG_002": {
+  "ad": "Hızlı Ayak",
+  "status": "deprecated"
  },
- "SFX_135": {
-  "ad": "derin nefes: ısınır",
-  "status": "active"
- },
- "SFX_136": {
-  "ad": "mantar puf: spor çıkar",
-  "status": "active"
+ "UPG_003": {
+  "ad": "Kalın Pelerin",
+  "status": "deprecated"
  },
- "SFX_137": {
-  "ad": "küçük mantar: ince, meraklı ses",
-  "status": "active"
- },
- "SFX_138": {
-  "ad": "yutulan çanın son, gerçek sesi",
-  "status": "active"
+ "UPG_004": {
+  "ad": "Çabuk El",
+  "status": "deprecated"
  },
- "SFX_139": {
-  "ad": "kök yerden fışkırır",
-  "status": "active"
+ "UPG_005": {
+  "ad": "Mıknatıs",
+  "status": "deprecated"
  },
- "SFX_140": {
-  "ad": "yitik güvercin: boğuk kur",
-  "status": "active"
+ "UPG_006": {
+  "ad": "Geniş Alan",
+  "status": "deprecated"
  },
- "SFX_141": {
-  "ad": "kütük yuvarlanır: tahta ve çember",
-  "status": "active"
+ "UPG_007": {
+  "ad": "Dönen Koliler",
+  "status": "deprecated"
  },
- "SFX_142": {
-  "ad": "Ödünç Ses çağırır: tanıdık, ama ağzı yok",
-  "status": "active"
+ "UPG_008": {
+  "ad": "Posta Kuşu",
+  "status": "deprecated"
  },
- "SFX_143": {
-  "ad": "spor bulutu patlar",
-  "status": "active"
+ "UPG_009": {
+  "ad": "Fener Asası",
+  "status": "deprecated"
  },
- "SFX_144": {
-  "ad": "Parşömen Ana okur: binlerce sayfanın sesi",
-  "status": "active"
+ "WAV_001": {
+  "ad": "Mezarlık dalgaları",
+  "status": "deprecated"
  },
- "SFX_145": {
-  "ad": "sayfalar savrulur",
+ "WPN_001": {
+  "ad": "Fener Asası",
   "status": "active"
  },
- "SFX_146": {
-  "ad": "bütün sayfalar aynı anda yere iner",
+ "WPN_002": {
+  "ad": "Dönen Koliler",
   "status": "active"
  },
- "SFX_147": {
-  "ad": "Parşömen Ana inler: evre değişir",
+ "WPN_003": {
+  "ad": "Posta Kuşu",
   "status": "active"
  },
- "ITM_141": {
-  "ad": "Şafak Değneği",
+ "WPN_010": {
+  "ad": "Şafak Asası",
   "status": "active"
  },
- "ITM_142": {
+ "WPN_011": {
   "ad": "Rüzgâr Horozu",
   "status": "active"
  },
- "ITM_143": {
-  "ad": "Tünek Asası",
+ "WPN_012": {
+  "ad": "Buz Maşası",
   "status": "active"
  },
- "ITM_144": {
-  "ad": "Sabah Duası Değneği",
-  "status": "active"
- },
- "ITM_145": {
-  "ad": "Fırtına Yelkovanı",
-  "status": "active"
- },
- "ITM_146": {
-  "ad": "Kargalık Sırığı",
-  "status": "active"
- },
- "ITM_147": {
-  "ad": "Tepe Noktası",
-  "status": "active"
- },
- "ITM_148": {
-  "ad": "Dört Yel",
-  "status": "active"
- },
- "ITM_149": {
-  "ad": "Son Ders",
-  "status": "active"
- },
- "ITM_150": {
-  "ad": "İlk Yumurtanın Çivisi",
-  "status": "active"
- },
- "SFX_156": {
-  "ad": "Tavuk gıdaklar (atış, hazırlık)",
-  "status": "active"
- },
- "SFX_157": {
-  "ad": "Ötüş: güneşi çağırır",
-  "status": "active"
- },
- "SFX_158": {
-  "ad": "civciv",
-  "status": "active"
- },
- "SFX_159": {
-  "ad": "yumurta çatlar, civciv çıkar",
-  "status": "active"
- },
- "SFX_160": {
-  "ad": "yumurta patlar",
-  "status": "active"
- },
- "SFX_161": {
-  "ad": "kanat çırpar",
-  "status": "active"
- },
- "SFX_162": {
-  "ad": "şafak halkası: ışık kabarır",
-  "status": "active"
- },
- "SFX_163": {
-  "ad": "küçük güneş doğar",
-  "status": "active"
- },
- "SFX_164": {
-  "ad": "Old Redcomb iner ve öter",
-  "status": "active"
- },
- "SFX_165": {
-  "ad": "gaga vurur",
-  "status": "active"
- },
- "SFX_166": {
-  "ad": "telekler savrulur",
-  "status": "active"
- },
- "SFX_167": {
-  "ad": "Tavuk yaralanır",
-  "status": "active"
- },
- "SFX_168": {
-  "ad": "Tavuk'un son sözü",
-  "status": "active"
- },
- "SFX_169": {
-  "ad": "büyük göç geçer",
-  "status": "active"
- },
- "SFX_170": {
-  "ad": "toprağı eşeler, sonra utanır",
-  "status": "active"
- },
- "SFX_171": {
-  "ad": "vardiyacı buz tutar: ses de donar",
-  "status": "active"
- },
- "SFX_172": {
-  "ad": "buz kırılır, içinden adam çıkar",
-  "status": "active"
- },
- "SFX_173": {
-  "ad": "vardiyacı: öksürür, kendi kendine sayar",
-  "status": "active"
- },
- "SFX_174": {
-  "ad": "fener yutulur: yağ boğazdan iner, alev tıslar",
-  "status": "active"
- },
- "SFX_175": {
-  "ad": "Kanarya öter: hep aynı yerde kesilen şarkı",
-  "status": "active"
- },
- "SFX_176": {
-  "ad": "kafes sarsılır: tel, kapı, tüy",
-  "status": "active"
- },
- "SFX_177": {
-  "ad": "Ocak Atı: soluk verir, kısık kişner",
-  "status": "active"
- },
- "SFX_178": {
-  "ad": "Sarkıt dua eder: camın kenarında dönen parmak",
-  "status": "active"
- },
- "SFX_179": {
-  "ad": "Ustabaşı: asansör kafesinden gelen buyruk",
-  "status": "active"
- },
- "SFX_180": {
-  "ad": "balyoz buza iner",
-  "status": "active"
- },
- "SFX_181": {
-  "ad": "göl kırılır: buz bir uçtan öbürüne yarılır",
-  "status": "active"
- },
- "SFX_182": {
-  "ad": "paydos düdüğü: yukarıdan, yıllar sonra",
-  "status": "active"
- },
- "ITM_151": {
-  "ad": "Buzcu Maşası",
-  "status": "active"
- },
- "ITM_152": {
+ "WPN_013": {
   "ad": "Kiler Satırı",
   "status": "active"
  },
- "ITM_153": {
-  "ad": "Kırağılı Kıskaç",
+ "WPN_014": {
+  "ad": "Mezarcı Küreği",
   "status": "active"
  },
- "ITM_154": {
-  "ad": "Kasap Yemini",
-  "status": "active"
- },
- "ITM_155": {
-  "ad": "Buzul Kancası",
-  "status": "active"
- },
- "ITM_156": {
-  "ad": "Soğuk Dövme Satır",
-  "status": "active"
- },
- "ITM_157": {
-  "ad": "Kışın Avucu",
-  "status": "active"
- },
- "ITM_158": {
-  "ad": "Şölen Bölen",
-  "status": "active"
- },
- "ITM_159": {
-  "ad": "Son Buz Kalıbı",
-  "status": "active"
- },
- "ITM_160": {
-  "ad": "Yemekten Önce",
-  "status": "active"
- },
- "SFX_183": {
-  "ad": "kapak çarpar: emaye, demir, içerideki raflar",
-  "status": "active"
- },
- "SFX_184": {
-  "ad": "sürgü açılır, içeriden soğuk iner",
-  "status": "active"
- },
- "SFX_185": {
-  "ad": "uğultu: çalışır, titrer, kesilir; bir an sessizlik",
-  "status": "active"
- },
- "SFX_186": {
-  "ad": "buz tutar: çıtırdayarak yayılır",
-  "status": "active"
- },
- "SFX_187": {
-  "ad": "buz kırılır: tok çatlak, dökülen kıymık",
-  "status": "active"
- },
- "SFX_188": {
-  "ad": "maşa ya da satır savrulur",
-  "status": "active"
- },
- "SFX_189": {
-  "ad": "demir ete iner",
-  "status": "active"
- },
- "SFX_190": {
-  "ad": "tangırtı: bütün raflar sallanır",
-  "status": "active"
- },
- "SFX_191": {
-  "ad": "konserve çarpar ve seker",
-  "status": "active"
- },
- "SFX_192": {
-  "ad": "kavanoz kırılır, içindeki fokurdar",
-  "status": "active"
- },
- "SFX_193": {
-  "ad": "kapak kalkar, tabak buğulanır: eve gelinmiş",
-  "status": "active"
- },
- "SFX_194": {
-  "ad": "zırh yara alır: göçen emaye, titreyen kapak",
-  "status": "active"
- },
- "ITM_161": {
-  "ad": "Köy Küreği",
-  "status": "active"
- },
- "ITM_162": {
+ "WPN_015": {
   "ad": "Kapı Demiri",
   "status": "active"
  },
- "ITM_163": {
-  "ad": "Nemli Kürek",
+ "WPN_016": {
+  "ad": "Akrep ve Yelkovan",
   "status": "active"
  },
- "ITM_164": {
-  "ad": "Zambaklı Demir",
+ "WPN_017": {
+  "ad": "Sarkaç Asa",
   "status": "active"
  },
- "ITM_165": {
-  "ad": "Sessiz Kürek",
+ "WPN_018": {
+  "ad": "Damga Çekici",
   "status": "active"
  },
- "ITM_166": {
-  "ad": "Demirci Kargısı",
+ "MDL_105": {
+  "ad": "Gelgit Konağı ve 4. perde eşyaları",
   "status": "active"
  },
- "ITM_167": {
-  "ad": "Ay Ağzı",
+ "MUS_023": {
+  "ad": "Gelgit Konağı: ezgi kayık gibi sallanır, son notası eksik",
   "status": "active"
  },
- "ITM_168": {
-  "ad": "Kilitli Kapının Çubuğu",
+ "MUS_018": {
+  "ad": "çevre: tepedeki deniz, kuru iskele, gemi gövdesi",
   "status": "active"
  },
- "ITM_169": {
-  "ad": "Kırk Yıllık Söz",
+ "MUS_019": {
+  "ad": "Batık Şehir: ezgi suyun altından; koro ve cam",
   "status": "active"
  },
- "ITM_170": {
-  "ad": "Önce Sen",
+ "MUS_020": {
+  "ad": "Kül Ocağı: ezgi kürek vuruşunda, kalın tellerde",
   "status": "active"
  },
- "SFX_211": {
-  "ad": "kürek toprağa girer, kesek dökülür",
+ "MUS_021": {
+  "ad": "Saat Kulesi: ezgi tıkırtıyla yürür, dördüncü vuruş hep eksik",
   "status": "active"
  },
- "SFX_212": {
-  "ad": "küreğin düzü: tok, çınlayan, biraz ayıp",
+ "MUS_022": {
+  "ad": "çevre: ocağın ve kulenin makinesi; kor uğultusu, uzak dişli",
   "status": "active"
  },
- "SFX_213": {
-  "ad": "yer yarılır: gümbürtü, kopan kök, kayan toprak",
+ "SFX_251": {
+  "ad": "gemi çanı: tuzlanmış pirinç, ipli tokmak iki kez değer",
   "status": "active"
  },
- "SFX_214": {
-  "ad": "mezar taşı iner ve oturur",
+ "SFX_252": {
+  "ad": "ocak kapağı kapanır: menteşe, demir, ateşin son nefesi",
   "status": "active"
  },
- "SFX_215": {
-  "ad": "eller topraktan çıkar: hışırtı ve fısıltı",
+ "SFX_253": {
+  "ad": "regülatör durur: iki tık, sıkışan zarf, boşalan zemberek, kulenin nefesi",
   "status": "active"
  },
- "SFX_216": {
-  "ad": "kibrit çakılır, mum yanar",
+ "SFX_254": {
+  "ad": "kâğıt ters döner: kenarı kalkar, havada açılır, yatar",
   "status": "active"
  },
- "SFX_217": {
-  "ad": "güveler kanat açar",
+ "SFX_255": {
+  "ad": "uzakta bir zil, sonra açılan kapı; kimse çıkmaz",
   "status": "active"
  },
- "SFX_218": {
-  "ad": "çay dökülür, kaşık bardağa vurur",
+ "SFX_256": {
+  "ad": "kedi yer ve mırlar: küçük lokmalar, boğazda titreşim",
   "status": "active"
  },
- "SFX_219": {
-  "ad": "Nine yaralanır: kısık bir 'hıh'",
+ "MUS_013": {
+  "ad": "son boss: tik tak üstünde hep yarım kalan ezgi",
   "status": "active"
  },
- "SFX_220": {
-  "ad": "Nine azarlar: cık cık, sonra uzun bir 'aaa'",
+ "MUS_014": {
+  "ad": "son boss 3. evre katmanı: geriye çalan çanlar",
   "status": "active"
  },
- "SFX_221": {
-  "ad": "alay: alçak mırıltı ve el çanı",
+ "MUS_015": {
+  "ad": "son boss 4. evre katmanı: iki kol birden",
   "status": "active"
  },
- "SFX_222": {
-  "ad": "tuz serpilir",
+ "MUS_016": {
+  "ad": "bekleyiş: ezginin son cümlesi, son notası yok",
   "status": "active"
  },
- "SFX_195": {
-  "ad": "asılı dalga gerilir: damlalar sıklaşır, su inler",
+ "MUS_017": {
+  "ad": "son: ezgi ilk kez tamamlanır",
   "status": "active"
  },
- "SFX_196": {
-  "ad": "dalga iner: gövde yere vurur, köpük yayılır",
+ "SFX_237": {
+  "ad": "Müdür konuşur: kısık, kâğıt hışırtılı",
   "status": "active"
  },
- "SFX_197": {
-  "ad": "balık çırpınır: ıslak kuyruk taşta",
+ "SFX_238": {
+  "ad": "Müdür yaralanır: soluğunu tutar",
   "status": "active"
  },
- "SFX_198": {
-  "ad": "mermi su perdesine saplanır: boğuk şlap",
+ "SFX_239": {
+  "ad": "deste açılır, dokuz zarf fırlar",
   "status": "active"
  },
- "SFX_199": {
-  "ad": "perde donar: su cama döner",
+ "SFX_240": {
+  "ad": "damga iner: ıslak mürekkep, tahta sap, çatlayan cam",
   "status": "active"
  },
- "SFX_200": {
-  "ad": "dönen dalga yükselir: burgaç",
+ "SFX_241": {
+  "ad": "Müdür katlanır: mektup gibi, bir anda",
   "status": "active"
  },
- "SFX_201": {
-  "ad": "iade presi iner: demir kafa, mühür mürekkebi",
+ "SFX_242": {
+  "ad": "kadranın kolu yatağından kopar",
   "status": "active"
  },
- "SFX_202": {
-  "ad": "tepedeki deniz inler: batık çan ve uzak gövde",
+ "SFX_243": {
+  "ad": "kol döner: demir uğultu, geçen rüzgâr",
   "status": "active"
  },
- "SFX_203": {
-  "ad": "bant yürür: makara gıcırdar, zincir baklaları geçer",
+ "SFX_244": {
+  "ad": "zaman durur: bütün sesler çekilir, tik geriye işler",
   "status": "active"
  },
- "SFX_204": {
-  "ad": "mektup ocağa düşer: kâğıt kıvrılır, parlar, biter",
+ "SFX_245": {
+  "ad": "zaman akar: asılı mektuplar birden iner",
   "status": "active"
  },
- "SFX_205": {
-  "ad": "baca öksürür: tıkanan hava, dökülen is",
+ "SFX_246": {
+  "ad": "geri sarar: kurulan yay, tersinden adımlar",
   "status": "active"
  },
- "SFX_206": {
-  "ad": "kül iner: boğuk hışırtı, bütün sesleri örter",
+ "SFX_247": {
+  "ad": "bir saat dilimi düşer: mine kırılır, pirinç kopar",
   "status": "active"
  },
- "SFX_207": {
-  "ad": "kule ağırlaşır: çarklar birer birer yavaşlar",
+ "SFX_248": {
+  "ad": "kadran kırılır: cam göbekten kıyıya yarılır",
   "status": "active"
  },
- "SFX_208": {
-  "ad": "zaman durur: tek tik, sonra sağırlık",
+ "SFX_249": {
+  "ad": "diz çöker: düşen yelkovan, eteğin hışırtısı, uzun soluk",
   "status": "active"
  },
- "SFX_209": {
-  "ad": "çark takırdar: diş dişe geçer",
+ "SFX_250": {
+  "ad": "Büyük Saat vurur: yıllar sonra ilk kez",
   "status": "active"
  },
- "SFX_210": {
-  "ad": "buhar püskürür: vana atar, ızgara titrer",
+ "ITM_171": {
+  "ad": "Çırak İbreleri",
+  "status": "active"
+ },
+ "ITM_172": {
+  "ad": "Duvar Saati Sarkacı",
+  "status": "active"
+ },
+ "ITM_173": {
+  "ad": "Yağlı İbreler",
+  "status": "active"
+ },
+ "ITM_174": {
+  "ad": "Metronom Asa",
+  "status": "active"
+ },
+ "ITM_175": {
+  "ad": "Tavlanmış Mavi",
+  "status": "active"
+ },
+ "ITM_176": {
+  "ad": "Kule Ağırlığı",
+  "status": "active"
+ },
+ "ITM_177": {
+  "ad": "Akrep ile Yelkovan",
+  "status": "active"
+ },
+ "ITM_178": {
+  "ad": "Bölünmeyen Dakika",
+  "status": "active"
+ },
+ "ITM_179": {
+  "ad": "Halim'e, Teşekkürle",
+  "status": "active"
+ },
+ "ITM_180": {
+  "ad": "On İkiyi Vuran",
+  "status": "active"
+ },
+ "SFX_257": {
+  "ad": "saatin tıkı: kuru, yakın, iki sesli",
+  "status": "active"
+ },
+ "SFX_258": {
+  "ad": "ibre fırlar: ince çelik vızıltısı",
+  "status": "active"
+ },
+ "SFX_259": {
+  "ad": "ibre ele döner, kabzaya oturur",
+  "status": "active"
+ },
+ "SFX_260": {
+  "ad": "zemberek kurulur: cırcır ve gerilen yay",
+  "status": "active"
+ },
+ "SFX_261": {
+  "ad": "yay boşalır: uzun, çınlayan bir kırbaç",
+  "status": "active"
+ },
+ "SFX_262": {
+  "ad": "zaman durur: çan içe çekilir, ses sağırlaşır",
+  "status": "active"
+ },
+ "SFX_263": {
+  "ad": "zaman geri sarar: ters tıklar, ters nefes",
+  "status": "active"
+ },
+ "SFX_264": {
+  "ad": "dişli çarpar ve seker",
+  "status": "active"
+ },
+ "SFX_265": {
+  "ad": "büyük maşa: tok bir TAK, ardında dev çarkın kayışı",
+  "status": "active"
+ },
+ "SFX_266": {
+  "ad": "teneke serçe: iki cik, bir gıcırtı",
+  "status": "active"
+ },
+ "SFX_267": {
+  "ad": "Saatçi yaralanır: dişlerinin arasından kısa bir nefes",
+  "status": "active"
+ },
+ "SFX_268": {
+  "ad": "tek temiz nota: masa çanı",
+  "status": "active"
+ },
+ "SFX_269": {
+  "ad": "kırağı halkası kapanır: buz gerilir, incelir",
+  "status": "active"
+ },
+ "SFX_270": {
+  "ad": "kırağı halkası patlar: cam gibi dağılan buz",
+  "status": "active"
+ },
+ "SFX_271": {
+  "ad": "küfe basılır: ıslak, sönük, kabarcıklı",
+  "status": "active"
+ },
+ "SFX_272": {
+  "ad": "ayna dolar: camın kenarında gezen parmak",
+  "status": "active"
+ },
+ "SFX_273": {
+  "ad": "mermi göndericisine döner: çın ve vınlama",
+  "status": "active"
+ },
+ "SFX_274": {
+  "ad": "ibre silkinir: iki ters tik",
+  "status": "active"
+ },
+ "SFX_275": {
+  "ad": "iki nüsha ayrılır: karbon kâğıdı kopar, ses ikiye bölünür",
+  "status": "active"
+ },
+ "SFX_276": {
+  "ad": "yeni deneme damgası: tok basış, ip gerilir, zil uzakta",
+  "status": "active"
+ },
+ "ITM_181": {
+  "ad": "Gönderilmemiş",
+  "status": "active"
+ },
+ "ITM_182": {
+  "ad": "Yosunkapı Terlikleri",
+  "status": "active"
+ },
+ "ITM_183": {
+  "ad": "Okur Lambası",
+  "status": "active"
+ },
+ "ITM_184": {
+  "ad": "On İkincinin Heybesi",
+  "status": "active"
+ },
+ "ITM_185": {
+  "ad": "Yirmi Dört",
+  "status": "active"
+ },
+ "ITM_186": {
+  "ad": "Cemal'in Onuncusu",
+  "status": "active"
+ },
+ "ITM_187": {
+  "ad": "Sıcak Çorba",
+  "status": "active"
+ },
+ "ITM_188": {
+  "ad": "Düdük",
+  "status": "active"
+ },
+ "ITM_189": {
+  "ad": "On Üçüncü Emir",
+  "status": "active"
+ },
+ "ITM_190": {
+  "ad": "Kabaran Su",
+  "status": "active"
+ },
+ "ITM_191": {
+  "ad": "Çeyrek Kala",
+  "status": "active"
+ },
+ "ITM_192": {
+  "ad": "Kara Kenarlı Zarf",
+  "status": "active"
+ },
+ "ITM_193": {
+  "ad": "Geç Vardiya Kasketi",
+  "status": "active"
+ },
+ "ITM_194": {
+  "ad": "Geç Vardiya Ceketi",
+  "status": "active"
+ },
+ "ITM_195": {
+  "ad": "Geç Vardiya Postalı",
+  "status": "active"
+ },
+ "ITM_196": {
+  "ad": "Kâtip Siperliği",
+  "status": "active"
+ },
+ "ITM_197": {
+  "ad": "Mesai Yeleği",
+  "status": "active"
+ },
+ "ITM_198": {
+  "ad": "Gelen Evrak",
+  "status": "active"
+ },
+ "ITM_199": {
+  "ad": "Onay Mührü",
+  "status": "active"
+ },
+ "ITM_200": {
+  "ad": "Başhocanın Değneği",
+  "status": "active"
+ },
+ "ITM_201": {
+  "ad": "Mezuniyet Kepi",
+  "status": "active"
+ },
+ "ITM_202": {
+  "ad": "Kürsü Cübbesi",
+  "status": "active"
+ },
+ "ITM_203": {
+  "ad": "Son Zil",
+  "status": "active"
+ },
+ "ITM_204": {
+  "ad": "Ocakbaşı Satırı",
+  "status": "active"
+ },
+ "ITM_205": {
+  "ad": "Kapak Miğfer",
+  "status": "active"
+ },
+ "ITM_206": {
+  "ad": "Fırın Eldiveni",
+  "status": "active"
+ },
+ "ITM_207": {
+  "ad": "Mutfak Kapısı",
+  "status": "active"
+ },
+ "ITM_208": {
+  "ad": "Bayramlık Kürek",
+  "status": "active"
+ },
+ "ITM_209": {
+  "ad": "Cenaze Şapkası",
+  "status": "active"
+ },
+ "ITM_210": {
+  "ad": "Ütülü Ceket",
+  "status": "active"
+ },
+ "ITM_211": {
+  "ad": "Parlak Ayakkabılar",
+  "status": "active"
+ },
+ "ITM_212": {
+  "ad": "Çırağın İbreleri",
+  "status": "active"
+ },
+ "ITM_213": {
+  "ad": "Büyüteçli Gözlük",
+  "status": "active"
+ },
+ "ITM_214": {
+  "ad": "Alet Kemeri",
+  "status": "active"
+ },
+ "ITM_215": {
+  "ad": "Yedek Zemberek",
+  "status": "active"
+ },
+ "SET_005": {
+  "ad": "Geç Vardiya",
+  "status": "active"
+ },
+ "SET_006": {
+  "ad": "Mesai Saatleri",
+  "status": "active"
+ },
+ "SET_007": {
+  "ad": "Şafak Medresesi",
+  "status": "active"
+ },
+ "SET_008": {
+  "ad": "Sönük Ocak",
+  "status": "active"
+ },
+ "SET_009": {
+  "ad": "Zangoçun Bayramlığı",
+  "status": "active"
+ },
+ "SET_010": {
+  "ad": "Ayarcı Çırağı",
   "status": "active"
  }
 }

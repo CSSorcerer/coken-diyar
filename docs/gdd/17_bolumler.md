@@ -163,12 +163,26 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 |---|---|---|---|---|---|---|---|---|---|
 | ENM_030 | Drowned Clerk (Boğulmuş Memur) | 20 | 2.7 | 12 | 1 | yakın, damgalar | cübbesinden su akan memur, elinde defter | dalga inerken masasındaydı; damgası işaretler | içindeki su boşalır, giysi kalır |
 | ENM_031 | False Lantern (Sahte Fener) | 48 | 3.0 | 22 | 3 | pusu | sokak feneri; altında ağız | balığın feneri. Bazen sahte altın parıltısı gösterir (%25). Gerçek fenerden farkı: böcek konmaz, alevi rüzgâra ters eğilir | ışık son bir kez davet eder, söner |
-| ENM_032 | Barnacle Porter (Midyeli Hamal) | 99 | 1.7 | 21 | 4 | kalkanlı ağır | kapı kadar geniş, önü midye kaplı | limandan sandık taşıyan hamal. Önden %80 az hasar; ağır yetenek kabuğu kırar | kabuk saçılır, altından sıradan bir adam çıkar, kül olur |
+| ENM_032 | Barnacle Porter (Midyeli Hamal) | 86 | 1.7 | 19 | 4 | kalkanlı ağır | kapı kadar geniş, önü midye kaplı | limandan sandık taşıyan hamal. Önden %80 az hasar; ağır yetenek kabuğu kırar | kabuk saçılır, altından sıradan bir adam çıkar, kül olur |
 | ENM_033 | Ash Scribe (Kül Kâtibi) | 37 | 2.1 | 14 | 3 | yelpaze, yakar | yanık kâğıt cübbe, yüzü yanan bir mektup | yakılanların hepsini ezbere bilen kâtip | satır satır yanar |
-| ENM_034 | Slag (Cüruf) | 82 | 1.8 | 20 | 4 | bölünen, ateş izi | erimiş cam ve kömür yığını, içinde okunmayan yazı | yanmayan mürekkep. Ölünce ikiye bölünür | çekirdek soğur, cam olur |
+| ENM_034 | Slag (Cüruf) | 60 | 1.8 | 18 | 4 | bölünen, ateş izi | erimiş cam ve kömür yığını, içinde okunmayan yazı | yanmayan mürekkep. Ölünce ikiye bölünür | çekirdek soğur, cam olur |
 | ENM_035 | Ticker (Tıkırdak) | 34 | 5.2 | 17 | 2 | tık-tık yürüyen | pirinç tazı, yay kuyruk | kulenin bekçi köpeği; hepsi aynı anda yürür, aynı anda durur (0,7 sn) | yayı boşalır, kendi çevresinde döner |
 | ENM_036 | Second Hand (Saniye Kolu) | 68 | 2.6 | 23 | 5 | düellocu | saat ibresinden bacaklar, tek kılıç | kaybolan saniyelerin kolu. Durduğu an vurursan savuşturur; sersemletme savuşturmayı bozar | ibre yere saplanır, titrer |
 | ENM_037 | The Unsigned (İmzasız) | 31 | 3.6 | 16 | 1.5 | çağrılan, atılır | içi boş gri ulak üniforması | henüz işe alınmamış ulaklar | üniforma çöker, düğmeler yuvarlanır |
+
+**Oyundaki kuralları** (`enemies/act4.gd`: Memur, Fener, Hamal · `act4_ash.gd`: Kâtip, Cüruf · `act4_brass.gd`: Tıkırdak, Saniye Kolu, İmzasız; verideki `akil` seçer, görüntü `act4_view.gd` + `act4_show.gd`, ölümler `fx/deaths_act4.gd` + `deaths_clock.gd`):
+- Memur `damga`: yolu 0,5 sn yanar, ıslak yaprak uçar, işaretler (+%20 hasar alırsın). Sersemleyen damgasını düşürür.
+- Fener: öbeği uyansa da dibine (2,8 m) gelinmeden ya da vurulmadan kıpırdamaz; kalkarken 0,5 sn uyarıyla ağzını kapar. Yemi kalkınca kaybolur.
+- Hamal `kalkan`: önden 130° içinde %80 tutar, saniyede 1,5 radyan döner (yanından dolan). Tek darbede canının %35'i ya da birikip canı kadarı kabuğu kırar; altındaki adam hızlıdır ama yarım vurur.
+- Kâtip: beş yol 0,5 sn yanar, yanan beş mektup birden uçar. Kül yağarken Kâtip ve Cüruf külün içinden parlar.
+- Cüruf: saniyede bir turuncu halkalı köz bırakır (3 sn). Ölünce 0,7 sn ayrılır (dokunulmaz, zararsız), iki yarısı %35 canla kalkar; yarılar bir daha bölünmez.
+- Tıkırdak: tek saat bütün sürü içindir (`tik` / `tak`). Adımın yönü baştan kilitlidir; dururken ısırmaz: vurma zamanıdır.
+- Saniye Kolu: beyaz halkalı kılıç duruşunda vurulan savuşturulur (turuncu değil: tehlike yaklaşmak değil vurmaktır), sersem ya da donma duruşu bozar. Kırpılır, yanında belirir, 0,6 sn sonra saplar, 0,9 sn açık kalır.
+- İmzasız: atılıp sarılır, yarım saniye tutar; atılma kurtarır.
+- Zaman durunca hepsi (mermi, uyarı, köz, düşen karo, kulenin tıkı) olduğu yerde kalır: `tests/durus_oyun.gd`.
+
+**Yol:** konak (MAP_019) ya da son arena (MAP_021) veride değilse yol onsuz işler: `core/acts.gd` `door` (perdenin kapısı: konak, yoksa ilk bölge) ve `leads` (çıkış; verisi olmayan yere merdiven konmaz). Verileri gelince kendiliğinden araya girerler, kod değişmez.
+**Denemek için:** `bash tools/vitrin.sh MAP_005 perde4:saniye resim.png 90,130` (sahneler `tools/vitrin_canavar4.gd`); bölge dengesi `tools/denge_gezi.gd` (gerçek sahne), öbek dengesi `tools/denge_dovus.gd -- perde4`.
 
 **Şampiyonlar:** göz ışığının çevresinde pirinç çember.  Addressee: Fish (Drowned Clerk): her vuruşta bir balık düşürür, balık yere değmez. Quarter To (Ticker): dört saniyede bir üç adım birden atar.
 
@@ -209,8 +223,8 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 | Ice Mine | 3.5 | 16-17 | 1.7 sn | 5.2 sn | - | 6.4 |
 | The Still Vein | 4.1 | 17-19 | 2.0 sn | 6.0 sn | - | 6.0 |
 | Lamplake | 3.8 | 19-19 | 0.4 sn | 1.1 sn | 110 sn | 6.2 |
-| Sunken City | 4.7 | 19-21 | 2.3 sn | 7.0 sn | - | 7.6 |
-| Ash Furnace | 5.5 | 21-22 | 2.6 sn | 7.7 sn | - | 7.6 |
+| Sunken City | 4.7 | 20-21 | 2.1 sn | 6.2 sn | - | 7.8 |
+| Ash Furnace | 5.5 | 21-22 | 2.2 sn | 6.6 sn | - | 8.9 |
 | Clock Tower | 6.4 | 22-24 | 2.1 sn | 6.2 sn | - | 6.2 |
 | The Minute Before | 6.0 | 24-25 | 1.2 sn | 3.5 sn | 141 sn | 4.8 |
 - **Bölge hasar gücü ayrı:** hasar = taban x `guc^0.66` (can ve tecrübe `guc` ile). Yoksa ileri bölgede iki darbede ölünür. Harita `guc` alanı aynı kalır; `swarm.gd: damage_of` üs alır.
@@ -225,6 +239,8 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 | 3 | *Twenty-Four* · başlık · yirmi dördüncü lamba: karanlıkta görüş · *Cemal's Tenth* · eldiven · saldırı hızı; bir parmağı boş · *Hot Soup* · kemer · can dolumu, ayaz dolmaz · *The Whistle* · muska · nara yarıçapı |
 | 4 | *Order Thirteen* · silah (WPN_018) · işaretliye hasar · *High Water* · zırh · ateş direnci, su perdesi mermi iter · *Quarter To* · yüzük · yetenek beklemesi · *The Black-Edged Letter* · yan el · açılamaz; taşıdıkça hasar artar, can azalır |
 Setler: Late Shift (3 parça, P3), Office Hours (4 parça, P4), Dawn College, Cold Hearth, Sexton's Sunday Best, Regulator's Apprentice (kahraman setleri, Kâbus'tan sonra).
+
+Kimlikler: benzersizler ITM_181-192 (tablodaki sırayla), SET_005 Late Shift (ITM_193-195), 006 Office Hours (196-199), 007 Dawn College (200-203), 008 Cold Hearth (204-207), 009 Sexton's Sunday Best (208-211), 010 Regulator's Apprentice (212-215). Güçleri `combat/powers_late.gd`.
 
 ## Görev türleri (yeni sözleşme)
 `tur`: `oldur` (bugünkü), `topla` (yerden ya da `dusurur` canavarından), `etkiles` (haritada `nesne`; `sayi` tane tohumla konur, çıkış yolundan en çok 8 karo uzak), `tasi` (`sure` içinde götür), `bitir` (haritayı bitir). Alan `tur` yoksa `oldur`. `sonuc` görev bitince bölge mekaniğini ya da tuzağı kapatır. Sözler `QST_nnn_TALK` (verirken), `_BACK` (teslimde), `_FIND/_DONE` (yerinde). Ek sözler: `_WAIT` (iş sürerken), `_DO` (kullanma düğmesi), `_FOUND_n` (n. nesnede), `_WHISPER_n` (taşınırken; veride `fisilti`: kaç tane). `nesne`: `yer` (yol, merkez, issiz, mezar), `parca`, `yanar` (kullanınca takımın yanan parçası olur, kalıcıdır), `kalir`, `sonra`, `isik`. `haritalar`: her bölgede bir tane. `yer: ray` hattın kendi makasıdır (`cevrilir`: o hattın vagonu durur). `dusurur, dusme_sans, dusme_artis`: parça o canavardan düşer, her boş dönüşte olasılık artar. `yedek`: hedef canavarın verisi yokken geçerli alanlar. `yeniden, dokulur` (tasi): kap dökülür ya da soğursa görev düşmez, konağın `ocak`ında dolar; süre yalnız görevin bölgesinde işler (`quests/soup.gd`). Boss'u önceden yenen kahraman boss görevini hazır alır. Boss, okunan mektup, duyulan söz kayıtta `yolculuk` alanındadır.

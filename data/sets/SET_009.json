@@ -1,0 +1,32 @@
+{
+ "id": "SET_009",
+ "ad": "Zangoçun Bayramlığı",
+ "kahraman": "CHR_004",
+ "parcalar": [
+  "ITM_208",
+  "ITM_209",
+  "ITM_210",
+  "ITM_211"
+ ],
+ "bonus": {
+  "2": {
+   "tuzak_hasar": 0.25,
+   "can": 0.12
+  },
+  "3": {
+   "etki_sure": 0.25,
+   "hasar": 0.15
+  },
+  "4": {
+   "tuzak_hasar": 0.3,
+   "can_dolum": 2.0
+  }
+ },
+ "etki": {
+  "4": {
+   "tur": "son_nefes",
+   "bekleme": 60,
+   "can": 0.4
+  }
+ }
+}

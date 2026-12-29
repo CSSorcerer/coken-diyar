@@ -16,7 +16,8 @@ const SINK := 0.8
 ## Köşe rengiyle çarpılır: 1'den büyük değer parlatır.
 const CHAMPION_TINT := Color(7.0, 4.5, 1.0)
 const UNIQUE_TINTS := {"hizli": Color(1.5, 5.0, 9.0), "zirhli": Color(6.0, 6.0, 7.0), "atesli": Color(12.0, 3.0, 1.0),
-	"cagiran": Color(4.0, 9.0, 3.0), "isinlanan": Color(8.0, 3.0, 10.0), "aura": Color(10.0, 7.0, 2.0), "vampir": Color(9.0, 1.2, 2.5), "tas": Color(4.0, 4.2, 4.6), "bolunen": Color(2.0, 9.0, 6.5)}
+	"cagiran": Color(4.0, 9.0, 3.0), "isinlanan": Color(8.0, 3.0, 10.0), "aura": Color(10.0, 7.0, 2.0), "vampir": Color(9.0, 1.2, 2.5), "tas": Color(4.0, 4.2, 4.6), "bolunen": Color(2.0, 9.0, 6.5),
+	"buzlu": Color(3.0, 8.0, 11.0), "zehirli": Color(4.0, 6.5, 1.0), "yansitan": Color(9.0, 10.0, 12.0), "kalkanli": Color(9.0, 1.6, 1.4), "golgeli": Color(0.16, 0.15, 0.2), "zamansiz": Color(8.0, 5.6, 2.2), "ikiz": Color(3.0, 2.8, 9.0)}
 ## Durum etkisinin gövdedeki rengi.
 const FX_TINTS := {"donma": Color(4.0, 10.0, 14.0), "yavas": Color(1.6, 3.2, 4.6), "yanik": Color(5.5, 2.4, 1.0), "zehir": Color(2.0, 4.6, 1.2), "zayif": Color(3.0, 2.8, 1.3)}
 const STATUE_TINT := Color(0.8, 1.35, 1.75) ## Buz tutmuş vardiyacı: boyası okunur, rengi çekilmiştir.
@@ -99,7 +100,7 @@ func _fall_down(at: Vector3, data: Dictionary, fell: bool) -> void:
 	if fell or not d.has("size"):
 		return
 	d["from"] = Anim.row(d, PoseBank.of(data["model"])["clips"])
-	d.merge({"id": data["id"], "at": at, "clip": "die", "t": 0.0, "mix": 0.0}, true)
+	d.merge({"id": data["id"], "at": at, "clip": "die", "t": d.get("olum_an", 0.0), "mix": 0.0}, true)
 	_corpses.append(d)
 	if _corpses.size() > corpse_cap:
 		for old in _corpses: # En eskisi yerine batar, birden silinmez.
@@ -175,6 +176,10 @@ func _tint(i: int) -> Color:
 			return FX_TINTS[kind]
 	if swarm.champion[i] == 2:
 		return UNIQUE_TINTS[swarm.traits[i][0]]
+	if swarm.traits[i].has("golgeli"):
+		return UNIQUE_TINTS["golgeli"]
+	if swarm.champion[i] == 0 and not swarm.traits[i].is_empty(): # Cehennem'in tek özellikli sıradanı: soluk bir pay.
+		return Color.WHITE.lerp(UNIQUE_TINTS[swarm.traits[i][0]], 0.3)
 	return CHAMPION_TINT if swarm.champion[i] == 1 else Color.WHITE
 
 func _stand(d: Dictionary, at: Vector3) -> Transform3D:

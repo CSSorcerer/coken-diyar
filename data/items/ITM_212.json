@@ -1,0 +1,29 @@
+{
+ "id": "ITM_212",
+ "ad": "Çırağın İbreleri",
+ "yuva": "silah",
+ "seviye": 34,
+ "gerekli_seviye": 25,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 15
+ },
+ "boyut": [
+  1,
+  3
+ ],
+ "simge": {
+  "tur": "hands",
+  "renk": "d8a850",
+  "malzeme": "brass"
+ },
+ "sabit": {
+  "bekleme": -0.08,
+  "kritik": 0.05
+ },
+ "resim": "ESYA",
+ "set": "SET_010",
+ "kahraman": "CHR_005",
+ "sinif": "CHR_005",
+ "silah": "WPN_016"
+}

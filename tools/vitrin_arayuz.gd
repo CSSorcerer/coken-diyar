@@ -1,6 +1,6 @@
 extends SceneTree
 ## Arayüz ekranlarının oyun içi resimleri: `bash tools/vitrin_arayuz.sh <ekran,ekran|hepsi> <klasör> [dokun] [tr] [MAP_xxx]`.
-## Ekranlar: baslik ayar hud canta canta2 karakter yetenek yetenek2 gorev gorev2 satici sandik gecit tus ipucu kol yok (arayüzsüz: çizim farkı için) harita harita2 acilis kapanis gecit2 mektup (3. perde: acilis3 kapanis3 gecit3 konakgorev3 soz3 mektup3 corba) konakgorev soz olum seviye bolge boss. Her resimde o andaki çizim çağrısını da yazar.
+## Ekranlar: baslik ayar hud borc (KAHRAMAN=CHR_005) canta canta2 karakter yetenek yetenek2 gorev gorev2 satici sandik gecit tus ipucu kol yok (arayüzsüz: çizim farkı için) harita harita2 acilis kapanis gecit2 mektup (4. perde: acilis4 gecit4 konakgorev4 konak4 soz4 memur4 yusuf4 elif4 satici4 defter4) (3. perde: acilis3 kapanis3 gecit3 konakgorev3 soz3 mektup3 corba) konakgorev soz olum seviye bolge boss. Her resimde o andaki çizim çağrısını da yazar.
 
 const ALL := ["hud", "bolge", "seviye", "canta", "canta2", "karakter", "yetenek", "yetenek2", "gorev", "gorev2", "satici", "sandik", "gecit", "dustu", "tus", "ayar", "harita", "harita2", "tezgah", "kumar", "kahraman", "yeni", "yetenek3", "boss", "ipucu", "kol", "acilis", "kapanis", "gecit2", "mektup", "konakgorev", "soz", "olum"]
 
@@ -46,6 +46,11 @@ func _fill() -> void:
 		book.slots.assign(["SKL_180", "SKL_190", "SKL_191", "SKL_200"])
 		bag.equipped["silah"] = {"item": "ITM_165", "nadirlik": "nadir", "ekler": [["AFX_002", 0.05]], "tanimli": true}
 		bag.changed.emit()
+	if main.class_id == "CHR_005":
+		book.ranks = {"SKL_220": 3, "SKL_221": 2, "SKL_222": 1, "SKL_224": 1, "SKL_230": 2, "SKL_231": 1, "SKL_240": 1, "SKL_241": 1}
+		book.slots.assign(["SKL_220", "SKL_221", "SKL_230", "SKL_241"])
+		bag.equipped["silah"] = {"item": "ITM_175", "nadirlik": "nadir", "ekler": [["AFX_002", 0.05]], "tanimli": true}
+		bag.changed.emit()
 	main.quests.state = {"QST_001": {"durum": "aktif", "sayi": 9}, "QST_002": {"durum": "bitti", "sayi": 3}, "QST_003": {"durum": "hazir", "sayi": 10}}
 	main.hero.waypoints = ["MAP_009", "MAP_001"]
 
@@ -60,9 +65,9 @@ func _open(what: String) -> void:
 		"yetenek", "yetenek2", "yetenek3":
 			ui.get_node("Agac").toggle()
 			if what == "yetenek2":
-				ui.get_node("Agac").select({"CHR_001": "SKL_001", "CHR_002": "SKL_110", "CHR_004": "SKL_190"}.get(main.class_id, "SKL_141"))
+				ui.get_node("Agac").select({"CHR_001": "SKL_001", "CHR_002": "SKL_110", "CHR_004": "SKL_190", "CHR_005": "SKL_221"}.get(main.class_id, "SKL_141"))
 			elif what == "yetenek3":
-				ui.get_node("Agac").select({"CHR_001": "SKL_036", "CHR_002": "SKL_117", "CHR_004": "SKL_196"}.get(main.class_id, "SKL_157"))
+				ui.get_node("Agac").select({"CHR_001": "SKL_036", "CHR_002": "SKL_117", "CHR_004": "SKL_196", "CHR_005": "SKL_237"}.get(main.class_id, "SKL_157"))
 		"gorev": main.town.journal.open("")
 		"gorev2": main.town.journal.open("QST_004")
 		"satici", "sandik": main.town.screen.open(what)
@@ -94,6 +99,7 @@ func _open(what: String) -> void:
 			main.menu._toggle_letter()
 		"baslik": pass
 		"yok": ui.visible = false
+		"borc": main.player.health.mana = -26.0 # Saatçi'nin borcu kürede kırmızı kenardır.
 		"ipucu":
 			ui.get_node("Envanter").toggle()
 			ui.get_node("Envanter")._tip.point = Vector2(560, 180)
@@ -129,6 +135,32 @@ func _open(what: String) -> void:
 				"corba":
 					main.quests.accept("QST_018")
 					main.town.travel("MAP_017")
+		"acilis4":
+			main.road.act_screen.open("ACT_4_OPEN")
+			main.road.act_screen._t = 9.0
+		"gecit4", "konakgorev4", "konak4", "soz4", "memur4", "yusuf4", "elif4", "satici4", "defter4": # 4. perde
+			if what == "gecit4": # Haritalar kapalıyken de yolun bütünü görünsün.
+				for id: String in ["MAP_004", "MAP_006", "MAP_005"]:
+					if not root.get_node("Db").has_id(id):
+						(load("res://tools/vitrin_mekanik.gd") as GDScript).draft(id, root.get_node("Db"))
+			main.hero.journey.bosses = ["BOS_001", "BOS_002", "BOS_003"]
+			main.hero.journey.seen = ["ACT_2_OPEN", "ACT_3_OPEN", "ACT_4_OPEN"]
+			main.hero.waypoints = ["MAP_009", "MAP_011", "MAP_002", "MAP_015", "MAP_003", "MAP_017", "MAP_019", "MAP_004", "MAP_006"]
+			main.town.enter(Vector3.INF, "MAP_019")
+			match what:
+				"gecit4": main.town.travel_screen.open()
+				"konakgorev4": main.town.journal.open("QST_020")
+				"soz4": main.town._place(Vector3(-4.0, 0, -2.4))
+				"memur4": main.town._place(Vector3(6.0, 0, 3.0))
+				"yusuf4": main.town._place(Vector3(6.4, 0, -1.2))
+				"elif4": main.town._place(Vector3(2.0, 0, 8.4))
+				"satici4":
+					main.town.screen.keeper = "NPC_009"
+					main.town.screen.open("satici")
+				"defter4":
+					main.town._place(Vector3(6.0, 0, 3.0))
+					main.town._process(0.0)
+					main.town.interact()
 		"gecit2", "konakgorev", "soz":
 			main.hero.journey.bosses = ["BOS_001"]
 			main.hero.journey.seen = ["ACT_2_OPEN"]
@@ -145,6 +177,32 @@ func _open(what: String) -> void:
 			main.hero.journey.letters = ["LETTER_01", "LETTER_02", "LETTER_03", "LETTER_05", "LETTER_07", "LETTER_08", "LETTER_10"]
 			main.road.letters.open()
 			main.road.letters.pick("LETTER_10")
+		"zorluk", "zorluk1", "zorluk3": # Üç teslim denemesi: ikisi açık, yalnız ilki, hepsi.
+			main.menu.tiers.open({"zorluk": "kabus" if what == "zorluk3" else "normal", "denemeler": ["normal"] if what == "zorluk1" else (["normal", "kabus"] if what == "zorluk" else ["normal", "kabus", "cehennem"])}, func(_id: String) -> void: pass)
+			main.menu.tiers._look(2 if what == "zorluk3" else 1)
+		"gecit_z", "kahraman_z", "karakter_z":
+			main.hero.attempts = ["normal", "kabus"]
+			main.hero.difficulty = "kabus"
+			match what:
+				"gecit_z": main.town.travel_screen.open()
+				"karakter_z": ui.get_node("Karakter").toggle()
+				"kahraman_z": main.menu._heroes.open()
+		"esya15a", "esya15b", "esya15c", "esya15d": # T-F15 eşyaları: çantada simgeler, yanında bir bilgi kutusu.
+			var ids := range(181, 216).map(func(k: int) -> String: return "ITM_%d" % k)
+			var fresh := func(id: String) -> Dictionary: return {"item": id, "nadirlik": "set" if main.inventory.items[id].has("set") else "benzersiz", "ekler": [], "tanimli": true, "seviye": 30}
+			var page: int = ["esya15a", "esya15b", "esya15c", "esya15d"].find(what)
+			main.inventory.bag.clear()
+			main.inventory.equipped.clear()
+			main.hero.level = 45
+			main.hero.spent["guc"] = 60
+			var worn: Array = [["ITM_185", "ITM_190", "ITM_186", "ITM_187", "ITM_182", "ITM_183", "ITM_181", "ITM_191"], ["ITM_193", "ITM_194", "ITM_195", "ITM_189"], ["ITM_196", "ITM_197", "ITM_198", "ITM_199"], ["ITM_188", "ITM_192", "ITM_184"]][page]
+			for id: String in worn:
+				main.inventory.equipped[main.inventory.slot_for(fresh.call(id))] = fresh.call(id)
+			for id: String in ids.filter(func(i: String) -> bool: return not worn.has(i)).slice([0, 0, 12, 22][page]):
+				main.inventory.add(fresh.call(id))
+			main.inventory.changed.emit()
+			ui.get_node("Envanter").toggle()
+			ui.get_node("Envanter").select({"yuva": main.inventory.slot_for(fresh.call(worn[0]))} if page % 2 == 0 else {"sira": 0})
 		"olum": ui.get_node("Son").open()
 		"seviye": main.hero.leveled.emit()
 		"boss":
@@ -194,10 +252,10 @@ func _process(_delta: float) -> bool:
 		main.road._cues.clear()
 		main.road.act_screen.visible = false
 		paused = false
-	RenderingServer.render_loop_enabled = n - wait > (40 if at < 0 or list[at] != "soz" else 150)
+	RenderingServer.render_loop_enabled = n - wait > (40 if at < 0 or list[at] not in ["soz", "soz4", "memur4", "yusuf4", "elif4"] else 230)
 	if n < 12:
 		return false
-	if at < 0 or n - wait >= (46 if at < 0 or list[at] != "soz" else 156):
+	if at < 0 or n - wait >= (46 if at < 0 or list[at] not in ["soz", "soz4", "memur4", "yusuf4", "elif4"] else 236):
 		if at >= 0:
 			var path := "%s/%s.png" % [args[1], list[at]]
 			root.get_texture().get_image().save_png(path)

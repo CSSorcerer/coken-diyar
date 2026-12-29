@@ -4,6 +4,7 @@ extends Node3D
 ## `govde.atilma` atılırken, `govde.dongu` dönen yetenek klipleridir (Şövalye: shoulder, guard, breath). Yakın dövüşte vuruş klibi `phase`e uyar.
 ## CHR verisindeki `govde` ışığın ve merminin doğduğu yeri, kaynağa göre kısılan alevi, silahın görünen başını söyler (fx/, atmosphere.gd).
 
+const Stamp := preload("res://game/scripts/player/stamp_head.gd")
 const Models := preload("res://game/scripts/map/models.gd")
 const Save := preload("res://game/scripts/core/save.gd")
 const LOOPS := ["idle", "run", "attack", "run_attack", "glide", "channel"]
@@ -29,6 +30,7 @@ var _dash := "glide"
 var _flames: Array[int] = []
 var _heads := {} ## WPN kimliği -> silah başının kemiği.
 var _weapon := ""
+var _stamp := Stamp.new() ## Her sınıfın taşıyabildiği damga çekicinin başı.
 var _warm := 1.0
 var _still := 0.0 ## Ne kadardır boşta.
 var _empty := 0.0 ## Koli fırlatıldı: sırtına yenisi binene kadar yok.
@@ -48,7 +50,7 @@ func _ready() -> void:
 	for bone: String in _body.get("alev", []):
 		_flames.append(_bones.find_bone(bone))
 	for id: String in _body.get("silah_basi", {}):
-		_heads[id] = _bones.find_bone(_body["silah_basi"][id])
+		_heads[id] = ([_body["silah_basi"][id]] if _body["silah_basi"][id] is String else _body["silah_basi"][id]).map(_bones.find_bone) # Çift silah: iki kemik.
 	if not _flames.is_empty() or not _heads.is_empty():
 		anim.mixer_applied.connect(_dress)
 	_dash = _body.get("atilma", "glide")
@@ -80,13 +82,16 @@ func _dress() -> void:
 	for bone in _flames:
 		_bones.set_bone_pose_scale(bone, Vector3(lerpf(0.7, 1.0, _warm) + flare * 0.25, tall, lerpf(0.7, 1.0, _warm) + flare * 0.25))
 	for id: String in _heads:
-		_bones.set_bone_pose_scale(_heads[id], Vector3.ONE * (1.0 if id == _weapon else 0.001))
+		for bone: int in _heads[id]:
+			_bones.set_bone_pose_scale(bone, Vector3.ONE * (1.0 if id == _weapon else 0.001))
 
 ## `govde` içindeki tek sözcüklük huy ("" yoksa).
 func body_word(key: String) -> String:
 	return _body.get(key, "")
 
 func arm(weapon: String) -> void:
+	if weapon != _weapon and Stamp.ID in [weapon, _weapon]:
+		_stamp.show(_bones, _heads.values()[0][0] if not _heads.is_empty() else _lantern, weapon == Stamp.ID)
 	_weapon = weapon
 
 func _once(id: String, speed := 1.0) -> void:

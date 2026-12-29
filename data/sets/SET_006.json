@@ -1,0 +1,32 @@
+{
+ "id": "SET_006",
+ "ad": "Mesai Saatleri",
+ "parcalar": [
+  "ITM_196",
+  "ITM_197",
+  "ITM_198",
+  "ITM_199"
+ ],
+ "bonus": {
+  "2": {
+   "mana": 0.15,
+   "direnc_isik": 0.15
+  },
+  "3": {
+   "yetenek_hasar": 0.2,
+   "yetenek_bekleme": -0.06
+  },
+  "4": {
+   "yetenek_hasar": 0.2,
+   "mana_dolum": 0.4
+  }
+ },
+ "etki": {
+  "4": {
+   "tur": "koli_yagmuru",
+   "her": 9,
+   "hasar": 70,
+   "yaricap": 2.6
+  }
+ }
+}

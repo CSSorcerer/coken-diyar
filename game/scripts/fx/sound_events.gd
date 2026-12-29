@@ -70,7 +70,7 @@ func _fight() -> void:
 			audio.event("canavar_duser", at)
 		else:
 			audio.event(creatures.of(data["id"], "olur"), at, 2.0 if data.has("sampiyon") else 0.0, 0.88 if data.has("sampiyon") else 1.0)
-		if data.has("evre_esikleri"):
+		if data.has("evre_esikleri") and not data.has("son"): # Son boss'un ezgisi hikâyeyle başlar (core/last_post.gd).
 			_stinger = 4.6 if not data.has("arena") else 9.4) # Parşömen Ana'nın sessizliği bölünmez.
 	swarm.slammed.connect(func(at: Vector3, _radius: float) -> void: audio.event(creatures.boss("darbe"), at))
 	swarm.boss_stage.connect(func(stage: int) -> void:

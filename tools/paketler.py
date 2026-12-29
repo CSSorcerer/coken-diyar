@@ -18,11 +18,11 @@ import sys
 
 K = pathlib.Path(__file__).resolve().parent.parent
 LISTE = K / "data/paketler.json"
-PERDELER = (2, 3, 4)
+PERDELER = (2, 3, 4, 5)  # 5: 4. perdenin ikinci yarısı (ocak, kule, son arena); haritanın `paket` alanı perdesinden ayırır
 # Yalnız ileri perdenin mekaniği ve canavarı çalan sesler (data/ses_olaylari.json olayla bağlar, haritadan ulaşılmaz).
-SES_PERDE = {n: 2 for n in (*range(121, 127), *range(136, 148))} | {n: 3 for n in (*range(127, 136), *range(171, 183))} | {n: 4 for n in range(195, 211)}
+SES_PERDE = {n: 2 for n in (*range(121, 127), *range(136, 148),)} | {n: 3 for n in (*range(127, 136), *range(171, 183),)} | {n: 4 for n in (*range(195, 203), *range(223, 237), *range(251, 257),)} | {n: 5 for n in (*range(203, 211), *range(237, 251))}
 # Yalnız bir kahramanın olaylarında çalan sesler (tests/bolum_paket.gd denetler).
-SES_KAHRAMAN = {2: range(156, 171), 3: range(183, 195), 4: range(211, 223)}
+SES_KAHRAMAN = {2: range(156, 171), 3: range(183, 195), 4: range(211, 223), 5: range(257, 269)}
 KAHRAMAN = 100  # Paket numarası: bu + sınıfın sırası
 KIMLIK = re.compile(r"(?:CHR|ENM|BOS|WPN|SKL|ITM|AFX|TRP|MDL|SFX|MUS|NPC|QST|SET)_\d{3}")
 
@@ -62,9 +62,9 @@ def cikar() -> dict:
     kok = KIMLIK.findall(json.dumps([oku(K / "data/kasaba.json"), gorunum["kasaba"], sesler.get("kasaba", {}), sesler.get("varsayilan", {}), sesler.get("arena", {})]))
     kok += [i for i, d in veri.items() if i[:3] in ("CHR", "WPN", "SKL", "ITM", "SET") or (i[:3] == "NPC" and not d.get("harita"))]
     for p in (K / "game/scripts").rglob("*.gd"):
-        if p.name != "models.gd":
+        if p.name != "models.gd" and not p.name.startswith(("tales_", "life_")):  # Bu ikisi yalnız kendi perdesinin haritasında kurulur; paket o zaman inmiştir.
             kok += re.findall(r'"(MDL_\d{3})', p.read_text(encoding="utf-8"))
-    haritalar = {i: int(d.get("perde", 1)) for i, d in veri.items() if i.startswith("MAP")}
+    haritalar = {i: int(d.get("paket", d.get("perde", 1))) for i, d in veri.items() if i.startswith("MAP")}
     for i, n in haritalar.items():
         if n < 2:
             kok += haritanin(i)
@@ -104,7 +104,12 @@ def cikar() -> dict:
         dosya = [a for m in sorted(atlas) if veri.get(m, {}).get("sahip") == i for a in dosyalar(m)] + [f"assets/arayuz/kahraman_{i}.webp"]
         dosya += [a for s in SES_KAHRAMAN.get(n, ()) for a in dosyalar(f"SFX_{s}")]
         kahraman[str(KAHRAMAN + n)] = {"gerek": [KAHRAMAN + n], "dosya": [a for a in dosya if (K / a).exists()]}
-    return {str(n): {"gerek": sorted({ev[i] for i in perde[n] if i in ev}), "dosya": list(dict.fromkeys(a for i in sorted(ev) if ev[i] == n for a in dosyalar(i)))} for n in PERDELER} | kahraman
+    ek = {5: sorted(str(p.relative_to(K)) for p in (K / "assets/arayuz").glob("son_*.webp")) + dosyalar("MUS_017")}  # Son ekranının resimleri ve ezgisi: haritadan ulaşılmaz.
+    ilk, cikti = {}, {}  # Ortak atlas ilk geçtiği paketindir; sonraki paket onu `gerek` ile ister.
+    for n in PERDELER:
+        dosya = list(dict.fromkeys(a for i in sorted(ev) if ev[i] == n for a in dosyalar(i))) + ek.get(n, [])
+        cikti[str(n)] = {"gerek": sorted({ev[i] for i in perde[n] if i in ev} | {ilk.setdefault(a, n) for a in dosya}), "dosya": [a for a in dosya if ilk.setdefault(a, n) == n]}
+    return cikti | kahraman
 
 
 # ================= Paket dosyası (Godot PCK, sürüm 3 ve 4; dizin sonda, dosya yerleri file_base'e göredir)

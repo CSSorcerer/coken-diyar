@@ -1,0 +1,31 @@
+{
+ "id": "QST_023",
+ "ad": "Hiçbir Şeyi Kurma",
+ "veren": "NPC_010",
+ "tur": "etkiles",
+ "hedef": "regulator",
+ "sayi": 3,
+ "odul": {
+  "altin": 1800,
+  "nitelik_puani": 5
+ },
+ "harita": "MAP_005",
+ "sonuc": {
+  "mekanik_kapat": "durus"
+ },
+ "nesne": {
+  "yer": "regulator",
+  "renk": "ffd890",
+  "sonra": [
+   "MDL_105",
+   "takoz"
+  ],
+  "sonra_yer": [
+   0,
+   1.0,
+   -0.36,
+   1.0
+  ],
+  "ses": "regulator_durur"
+ }
+}

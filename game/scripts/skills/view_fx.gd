@@ -3,7 +3,7 @@ extends Node3D
 ## Kısa ömürlüler `list`te yaşlanır; her karede yeniden verilenler `now` ile o kare çizilir.
 
 const Air := preload("res://game/scripts/map/air.gd")
-enum { RING, BEAM, CHAIN, STARS, STAMP, GLOW, HALO, LETTER, ICE, SLASH, FLASH, TOLL, KNOT, SUN, YOLK, QUILL, DAWN, WING, BIRD, PECK, SHADE, HEARTH, BREATH, PLATE, SNOW, PIT = 40, SALT }
+enum { RING, BEAM, CHAIN, STARS, STAMP, GLOW, HALO, LETTER, ICE, SLASH, FLASH, TOLL, KNOT, SUN, YOLK, QUILL, DAWN, WING, BIRD, PECK, SHADE, HEARTH, BREATH, PLATE, SNOW, PIT = 40, SALT, DIAL = 50, GEAR, HEAVY, SWEEP, REWIND }
 const CAP := 160
 const FLOOR := 0.13 ## Yere yatan işaretlerin yüksekliği.
 

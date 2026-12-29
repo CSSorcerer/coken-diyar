@@ -1,0 +1,27 @@
+{
+ "id": "ITM_207",
+ "ad": "Mutfak Kapısı",
+ "yuva": "yan_el",
+ "seviye": 34,
+ "gerekli_seviye": 25,
+ "temel": {
+  "stat": "savunma",
+  "artis": 14
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "simge": {
+  "tur": "shield",
+  "renk": "8cc4e0",
+  "malzeme": "oak,iron"
+ },
+ "sabit": {
+  "blok": 0.15,
+  "can": 0.08
+ },
+ "resim": "ESYA",
+ "set": "SET_008",
+ "kahraman": "CHR_003"
+}

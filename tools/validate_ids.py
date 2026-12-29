@@ -42,7 +42,8 @@ STAT={"hasar","hiz","can","bekleme","toplama","alan","sans","yansitma","savunma"
 "can_calma","mana_calma","oldurme_can","can_dolum","altin_bulma","blok","toparlanma","atilma","yetenek_hasar","yetenek_bekleme","mermi_adet","delme",
 "isik_yak","alindi","sicim","kis_yolu",
 "ates_yuzde","buz_yuzde","cagri_hasar","cagri_adet","tuzak_hasar","etki_sure","kacinma"}
-GUC={"patlayan_olu","zincir","her_ucuncu","durgun","son_gayret","hasat","kan_bedeli","donduran","solgun_cevre","blok_dalgasi","koli_yagmuru","son_nefes","mana_kalkani","altin_zirh","atilma_kolisi"}
+GUC={"patlayan_olu","zincir","her_ucuncu","durgun","son_gayret","hasat","kan_bedeli","donduran","solgun_cevre","blok_dalgasi","koli_yagmuru","son_nefes","mana_kalkani","altin_zirh","atilma_kolisi",
+"fisilti","spor_adimi","okur_lamba","on_ikinci","yirmi_dort","onuncu","sicak_corba","duduk","emir","su_perdesi","ceyrek_kala","kara_zarf"}
 for i,f in files.items():
     d=load(f); st=[d.get("stat"),(d.get("temel") or {}).get("stat"),*(d.get("sabit") or {}),*(d.get("ozellik") or {}),*(k for g in (d.get("yuvada") or {}).values() for k in g)]
     guc=[]

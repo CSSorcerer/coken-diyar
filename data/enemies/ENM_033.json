@@ -1,0 +1,45 @@
+{
+ "id": "ENM_033",
+ "ad": "Kül Kâtibi",
+ "can": 37,
+ "hiz": 2.1,
+ "hasar": 14,
+ "tecrube": 3,
+ "model": "MDL_097",
+ "davranis": "nisan",
+ "menzil": 8.5,
+ "atis_bekleme": 2.6,
+ "mermi_hizi": 6.5,
+ "yelpaze": 5,
+ "yelpaze_aci": 60,
+ "direnc": {
+  "ates": 1.0,
+  "buz": -0.5
+ },
+ "olum": {
+  "tur": "yan",
+  "parca": 2,
+  "iz": "kul"
+ },
+ "adlar": 1,
+ "akil": "kul_katip",
+ "yavru": "ENM_037",
+ "nisan_sn": 0.5,
+ "obek_boyut": [
+  2,
+  4
+ ],
+ "mermi": {
+  "tur": "ates",
+  "etki": {
+   "yanik": [
+    2.8,
+    2.5
+   ]
+  }
+ },
+ "mermi_cizim": "kul_mektup",
+ "yasak_ozellik": [
+  "tas"
+ ]
+}

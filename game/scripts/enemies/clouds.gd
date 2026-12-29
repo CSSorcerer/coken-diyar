@@ -26,6 +26,7 @@ static func ignite(s: RefCounted, at: Vector3, radius: float) -> void:
 			s.did.emit("spor_fitil", c["pos"], {"yari": float(c["yari"]) * float(rules()["patlama_kat"]), "sure": c["fitil"]})
 
 static func tick(s: RefCounted, delta: float, hero: Vector3) -> void:
+	s.Act3.Act4.world(s, delta, hero)
 	for n in range(s.clouds.size() - 1, -1, -1):
 		var c: Dictionary = s.clouds[n]
 		c["left"] -= delta

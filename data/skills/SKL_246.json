@@ -1,0 +1,32 @@
+{
+ "id": "SKL_246",
+ "ad": "Çınlama",
+ "sinif": "CHR_005",
+ "agac": "keske",
+ "en_cok": 10,
+ "tur": "aktif",
+ "davranis": "zincir",
+ "mana": 20,
+ "bekleme": 4,
+ "hasar": 33,
+ "hasar_seviye": 10,
+ "menzil": 8,
+ "azalma": 0.9,
+ "etki": {
+  "sersem": {
+   "guc": 1.0,
+   "sure": 0.25
+  }
+ },
+ "gerekli_seviye": 18,
+ "on_kosul": "SKL_244",
+ "satir": 3,
+ "sutun": 0,
+ "hasar_turu": "isik",
+ "adet": 6,
+ "sicrama_m": 5,
+ "klip": "cast",
+ "sinerji": {
+  "SKL_244": 0.05
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "id": "ENM_032",
+ "ad": "Midyeli Hamal",
+ "can": 86,
+ "hiz": 1.7,
+ "hasar": 19,
+ "tecrube": 4,
+ "model": "MDL_096",
+ "davranis": "kalkan",
+ "kalkan": {
+  "aci": 130,
+  "azalt": 0.8,
+  "kirilma": 0.35,
+  "dayanim": 1.0,
+  "donus": 1.5,
+  "ciplak_hasar": 0.5,
+  "ciplak_hiz": 1.7
+ },
+ "yaricap": 0.65,
+ "hamleler": [
+  {
+   "tur": "koni",
+   "aci": 110,
+   "menzil": 2.6,
+   "uyari": 0.8,
+   "bekleme": 3.0,
+   "hasar": 1.0,
+   "vurus": {
+    "tur": "fiziksel",
+    "etki": {
+     "sersem": [
+      1.0,
+      0.4
+     ]
+    }
+   },
+   "klip": "slam",
+   "klip_sn": 1.14,
+   "olay": "sandik_carpar"
+  }
+ ],
+ "direnc": {},
+ "etki_direnc": {
+  "kanama": 0.5
+ },
+ "olum": {
+  "tur": "yikil",
+  "parca": 9,
+  "iz": "midye"
+ },
+ "taktik": "kusat",
+ "adlar": 1,
+ "akil": "hamal",
+ "yavru": "ENM_030",
+ "obek_boyut": [
+  1,
+  2
+ ],
+ "yasak_ozellik": [
+  "zirhli",
+  "tas",
+  "isinlanan"
+ ]
+}

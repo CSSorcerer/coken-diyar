@@ -24,6 +24,7 @@ static func connect_all(main: Node3D, denge: Dictionary) -> void:
 			known.assign(now)
 			main.inventory.changed.emit())
 	var war := War.new()
+	war.name = "Savas"
 	main.arsenal_view.add_child(war)
 	war.setup(main, denge)
 	var fall := Fall.new()

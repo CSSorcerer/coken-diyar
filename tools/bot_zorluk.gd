@@ -2,6 +2,8 @@ extends SceneTree
 ## Oyunun kendisinde zorluk denemesi: kaba bir oyuncu bölgeyi baştan sona gezer, dövüşür, iksir içer; ölünce yerinde kalkar ve sayılır.
 ## `XDG_DATA_HOME=$(mktemp -d) KAHRAMAN=CHR_003 godot --headless --fixed-fps 60 --script tools/bot_zorluk.gd -- <normal|kabus|cehennem> <harita> <seviye> <eşya seviyesi> [ağaç] [dakika]`
 
+## ESYA=ITM_181,ITM_189: bu adlı eşyalar da kuşanılır, güçlerinin kaç kez çalıştığı yazılır.
+
 const Difficulty := preload("res://game/scripts/core/difficulty.gd")
 const Outfit := preload("res://tools/kusam.gd")
 const Duel := preload("res://tools/denge_dovus.gd")
@@ -18,6 +20,9 @@ var _sec := 0.0
 var _hp := 0.0
 var _way: Array[Vector3] = []
 var _melee := false
+var rang := {}
+var _least := 9999
+var _since := 0 ## 45 sn hiç ölen olmazsa (kopuk adada kalan canavar) biter.
 
 func _process(_delta: float) -> bool:
 	if main == null:
@@ -47,10 +52,13 @@ func _process(_delta: float) -> bool:
 	_play()
 	_hp = health.hp
 	var left: int = main.swarm_view.swarm.count()
-	if left > first * 0.05 and n < int(float(args[5]) if args.size() > 5 else 8.0) * 3600:
+	if left < _least:
+		_least = left
+		_since = n
+	if left > first * 0.05 and (n - _since < 2700 or first < 5) and n < int(float(args[5]) if args.size() > 5 else 8.0) * 3600:
 		return false
 	print("BOT %s %s %s sv%s eşya%s: %d canavardan %d kaldı, %.1f dk, ölüm %d, iksir %d, giden can %%%d, en kötü saniye %%%d, sonunda sv%d, altın %d, eşya %d" % [
-		args[0], args[1], main.class_id, args[2], args[3], first, left, n / 3600.0, deaths, drunk, roundi(lost * 100), roundi(worst * 100), main.hero.level, main.inventory.gold, main.inventory.bag.size()])
+		args[0], args[1], main.class_id, args[2], args[3], first, left, n / 3600.0, deaths, drunk, roundi(lost * 100), roundi(worst * 100), main.hero.level, main.inventory.gold, main.inventory.bag.size()] + (" güçler %s kemer %d" % [rang, main.inventory.belt_size] if not rang.is_empty() else ""))
 	quit()
 	return true
 
@@ -77,6 +85,16 @@ func _ready_hero() -> void:
 		book.slots[k] = ready[k] if k < ready.size() else ""
 	var worn: RefCounted = Outfit.bag(root.get_node("Db"), main.class_id, int(args[3]))
 	main.inventory.equipped = worn.equipped
+	for id: String in OS.get_environment("ESYA").split(",", false):
+		var named := {"item": id, "nadirlik": "benzersiz", "ekler": [], "tanimli": true, "seviye": int(args[3])}
+		main.inventory.equipped[main.inventory.slot_for(named)] = named
+	hero.spent["guc"] = 200
+	var late: RefCounted = main.arsenal_view.get_node("Savas").powers.late if main.arsenal_view.has_node("Savas") else null
+	if late:
+		late.whispered.connect(func(_a: Vector3, _n: int) -> void: rang["fisilti"] = rang.get("fisilti", 0) + 1)
+		late.parted.connect(func(_a: Vector3) -> void: rang["su"] = rang.get("su", 0) + 1)
+		late.chimed.connect(func() -> void: rang["ceyrek"] = rang.get("ceyrek", 0) + 1)
+		late.grown.connect(func(_s: int) -> void: rang["zarf"] = rang.get("zarf", 0) + 1)
 	main.inventory.belt.assign(["can", "can", "can", "mana"])
 	main.inventory.changed.emit()
 	hero.refresh()

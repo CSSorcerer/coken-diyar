@@ -146,18 +146,25 @@ func _paint(ci: Control) -> void:
 		if not is_open(n): # Kilitli fiş ipe bağlıdır.
 			for k in 4:
 				Kit.draw(ci, "ip", Rect2(box.position + Vector2(8 + k * 92, 419), Vector2(94, 16)))
-	for n in count:
-		var id: String = Difficulty.order()[n]
-		var box := _slip(n)
-		var ink := Color(Kit.INK, 1.0 if is_open(n) else 0.8)
-		Kit.write(ci, box.position + Vector2(30, 158), tr(rules_name(id)), 330, 38, Kit.WAX if is_open(n) else ink, HORIZONTAL_ALIGNMENT_LEFT, true, false)
-		Kit.write(ci, box.position + Vector2(30, 190), tr(rules_name(id) + "_SUB"), 330, 20, Color(ink, 0.75), HORIZONTAL_ALIGNMENT_LEFT, false, false)
-		for k in TAKES.size():
-			var y := 232.0 + k * 33
-			Kit.write(ci, box.position + Vector2(32, y), tr(TAKES[k]), 230, 18, Color(ink, 0.85), HORIZONTAL_ALIGNMENT_LEFT, false, false)
-			Kit.write(ci, box.position + Vector2(230, y), _value(TAKES[k], id), 122, 19, Kit.WAX if n > 0 and is_open(n) else ink, HORIZONTAL_ALIGNMENT_RIGHT, false, false)
-		var told := _new_traits(n)
-		ci.draw_multiline_string(Kit.font(), box.position + Vector2(32, 397), (tr("UI_DIFF_ROW_TRAITS") % told) if told != "" else tr("UI_DIFF_FIRST"), HORIZONTAL_ALIGNMENT_LEFT, 322, 15, 2, Color(ink, 0.85))
+	for pass_ in 4: # Aynı boydaki yazılar art arda: her boy tek çizim.
+		for n in count:
+			_write(ci, n, pass_)
+
+func _write(ci: Control, n: int, pass_: int) -> void:
+	var id: String = Difficulty.order()[n]
+	var at := _slip(n).position
+	var ink := Color(Kit.INK, 1.0 if is_open(n) else 0.8)
+	match pass_:
+		0: Kit.write(ci, at + Vector2(30, 158), tr(rules_name(id)), 330, 38, Kit.WAX if is_open(n) else ink, HORIZONTAL_ALIGNMENT_LEFT, true, false)
+		1: Kit.write(ci, at + Vector2(30, 190), tr(rules_name(id) + "_SUB"), 330, 20, Color(ink, 0.75), HORIZONTAL_ALIGNMENT_LEFT, false, false)
+		2:
+			for k in TAKES.size():
+				var y := 232.0 + k * 33
+				Kit.write(ci, at + Vector2(32, y), tr(TAKES[k]), 230, 18, Color(ink, 0.85), HORIZONTAL_ALIGNMENT_LEFT, false, false)
+				Kit.write(ci, at + Vector2(230, y), _value(TAKES[k], id), 122, 18, Kit.WAX if n > 0 and is_open(n) else ink, HORIZONTAL_ALIGNMENT_RIGHT, false, false)
+		3:
+			var told := _new_traits(n)
+			ci.draw_multiline_string(Kit.font(), at + Vector2(32, 397), (tr("UI_DIFF_ROW_TRAITS") % told) if told != "" else tr("UI_DIFF_FIRST"), HORIZONTAL_ALIGNMENT_LEFT, 322, 15, 2, Color(ink, 0.85))
 
 static func rules_name(id: String) -> String:
 	return Difficulty.rules()[id]["ad"]

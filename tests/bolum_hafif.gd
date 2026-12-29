@@ -4,6 +4,7 @@ extends RefCounted
 const Device := preload("res://game/scripts/core/device.gd")
 const PackList := preload("res://game/scripts/core/pack_list.gd")
 const Models := preload("res://game/scripts/map/models.gd")
+const PoseBank := preload("res://game/scripts/enemies/pose_bank.gd")
 
 var t: SceneTree ## tests/run.gd
 
@@ -26,3 +27,19 @@ func test_ana_paket_ilk_bolge() -> void:
 		t.check(PackList.plan()["1"]["dosya"].has("assets/models/%s.glb" % id), id + " paket_1'de olmalı")
 	t.check(Models.mesh("MDL_024:aletler").get_surface_count() > 0, "mezarcının aletleri mezarlık takımında olmalı")
 	db.free()
+
+## 1. perdenin sade takımları karo ve duvarı taşır, asılından en az üçte bir hafiftir; ezilen canavar gövdesi boş kalmaz.
+func test_birinci_perde_sadesi() -> void:
+	var count := func(mesh: Mesh) -> int:
+		return range(mesh.get_surface_count()).reduce(func(sum: int, s: int) -> int: return sum + (mesh.surface_get_arrays(s)[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3, 0)
+	for kit: String in ["MDL_024", "MDL_030"]:
+		t.check(Models.has_lean(kit), kit + " sadesi yok")
+		var full := 0
+		var thin := 0
+		for n in 16:
+			full += count.call(Models.mesh("%s:zemin_%d" % [kit, n]))
+			thin += count.call(Models.lean("%s:zemin_%d" % [kit, n]))
+		t.check(thin < full * 0.67 and thin > 16 * 60, "%s karoları %d -> %d" % [kit, full, thin])
+	for beast: String in ["MDL_026", "MDL_028", "MDL_061"]:
+		var low: int = count.call(PoseBank.body(beast, 0))
+		t.check(low > 300 and low < count.call(PoseBank.body(beast, 2)) * 0.6, "%s düşük kalitede %d üçgen" % [beast, low])

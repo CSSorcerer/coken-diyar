@@ -8,6 +8,7 @@ const PoseBank := preload("res://game/scripts/enemies/pose_bank.gd")
 const Theme_ := preload("res://game/scripts/map/theme.gd")
 const Town := preload("res://game/scripts/town/town.gd")
 const Save := preload("res://game/scripts/core/save.gd")
+const Settings := preload("res://game/scripts/core/settings.gd")
 const AutoQuality := preload("res://game/scripts/fx/auto_quality.gd")
 const Warm := preload("res://game/scripts/core/warm.gd")
 const MAIN := "res://game/scenes/main.tscn"
@@ -35,7 +36,7 @@ func _ready() -> void:
 	var n := 0
 	for id: String in beasts:
 		if not PackList.is_late(beasts[id]["model"]):
-			PoseBank.of(beasts[id]["model"])
+			PoseBank.body(beasts[id]["model"], 2 if beasts[id].has("evre_esikleri") else Settings.quality())
 		n += 1
 		await _step(0.5 + 0.2 * n / beasts.size(), "UI_BOOT_BEASTS")
 	await _step(0.7, "UI_BOOT_TOWN")

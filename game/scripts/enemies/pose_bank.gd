@@ -4,16 +4,25 @@ extends RefCounted
 
 const Models := preload("res://game/scripts/map/models.gd")
 const FPS := 30.0
-const KEEP := 0.45 ## Sade modelde kalacak en az üçgen oranı.
+const KEEP := [0.38, 0.45, 1.0] ## Kaliteye göre gövdede kalacak en az üçgen oranı (içe aktarıcının sade listelerinden seçilir). Daha azında eller ve asılı künyeler kopuyor.
+const THIN := {"MDL_028": 0.22, "MDL_062": 0.18,
+	"MDL_025": 0.2, "MDL_110": 0.2, "MDL_111": 0.2, "MDL_112": 0.2, "MDL_113": 0.2} ## Düşük kalitede daha yalını da aynı görünenler (yan yana resimle bakıldı); kahramanlarınki saydam atılma hayalidir.
 const PACK := 32 ## UV2.x = ilk kemik * PACK + ikinci kemik.
 
 static var _sets := {}
 
-## {"mesh": Mesh, "lean": zayıf aygıt için az üçgenli hâli, "clips": {ad: {"row": ilk satır, "frames": kare, "length": sn}}, "texture": poz dokusu}
+## {"kaynak": iskeletli ağ, "govde": kaliteye göre çizilen ağlar (body), "clips": {ad: {"row": ilk satır, "frames": kare, "length": sn}}, "texture": poz dokusu}
 static func of(id: String) -> Dictionary:
 	if not _sets.has(id):
 		_sets[id] = _bake(id)
 	return _sets[id]
+
+## Çizilecek ağ; `level`: görüntü kalitesi 0-2. İlk istenişte hazırlanır.
+static func body(id: String, level: int) -> Mesh:
+	var bank := of(id)
+	if not bank["govde"].has(level):
+		bank["govde"][level] = _mesh(bank["kaynak"], bank["texture"], THIN.get(id, KEEP[0]) if level == 0 else KEEP[level])
+	return bank["govde"][level]
 
 ## İleri perdenin canavarı bölgesinden çıkınca bellekten düşer.
 static func drop(id: String) -> void:
@@ -39,10 +48,9 @@ static func _bake(id: String) -> Dictionary:
 		data.append_array(row)
 	var image := Image.create_from_data(body.skin.get_bind_count() * 3, rows.size(), false, Image.FORMAT_RGBAF, data.to_byte_array())
 	var texture := ImageTexture.create_from_image(image)
-	var mesh := _mesh(body.mesh, texture)
-	var lean := _mesh(body.mesh, texture, true)
+	var source := body.mesh
 	scene.free()
-	return {"mesh": mesh, "lean": lean, "clips": clips, "texture": texture}
+	return {"kaynak": source, "govde": {}, "clips": clips, "texture": texture}
 
 ## Bir andaki bütün kemik matrisleri; kemik başına üç satır.
 static func _row(bones: Skeleton3D, skin: Skin, a: Animation, time: float) -> PackedFloat32Array:
@@ -74,7 +82,7 @@ static func _row(bones: Skeleton3D, skin: Skin, a: Animation, time: float) -> Pa
 	return out
 
 ## Kemik bilgisini UV2'ye taşır, gözü ve gövdeyi tek yüzeyde toplar; malzeme pozu dokudan okur.
-static func _mesh(source: Mesh, texture: Texture2D, lean := false) -> ArrayMesh:
+static func _mesh(source: Mesh, texture: Texture2D, keep: float) -> ArrayMesh:
 	var lists: Array = []
 	for s in source.get_surface_count():
 		var arrays := source.surface_get_arrays(s)
@@ -98,8 +106,8 @@ static func _mesh(source: Mesh, texture: Texture2D, lean := false) -> ArrayMesh:
 					b = k
 			var total := weight[a] + weight[b]
 			packed[v] = Vector2(bone[a] * PACK + bone[b], weight[a] / total if total > 0.0 else 1.0)
-		if lean:
-			arrays[Mesh.ARRAY_INDEX] = _fewer(source, s, arrays[Mesh.ARRAY_INDEX])
+		if keep < 1.0:
+			arrays[Mesh.ARRAY_INDEX] = _fewer(source, s, arrays[Mesh.ARRAY_INDEX], keep)
 		arrays[Mesh.ARRAY_TEX_UV2] = packed
 		arrays[Mesh.ARRAY_BONES] = null
 		arrays[Mesh.ARRAY_WEIGHTS] = null
@@ -109,8 +117,8 @@ static func _mesh(source: Mesh, texture: Texture2D, lean := false) -> ArrayMesh:
 	mesh.custom_aabb = source.get_aabb().grow(1.0)
 	return mesh
 
-## İçe aktarırken hazırlanan sade üçgen listelerinden, en az yarısını koruyan en küçüğü.
-static func _fewer(source: Mesh, s: int, full: PackedInt32Array) -> PackedInt32Array:
+## İçe aktarırken hazırlanan sade üçgen listelerinden, `keep` payını koruyan en küçüğü.
+static func _fewer(source: Mesh, s: int, full: PackedInt32Array, keep: float) -> PackedInt32Array:
 	var best := full
 	var info := RenderingServer.mesh_get_surface(source.get_rid(), s)
 	for lod: Dictionary in info.get("lods", []):
@@ -121,7 +129,7 @@ static func _fewer(source: Mesh, s: int, full: PackedInt32Array) -> PackedInt32A
 		list.resize(bytes.size() / (4 if wide else 2))
 		for n in list.size():
 			list[n] = bytes.decode_u32(n * 4) if wide else bytes.decode_u16(n * 2)
-		if list.size() >= full.size() * KEEP and list.size() < best.size():
+		if list.size() >= full.size() * keep and list.size() < best.size():
 			best = list
 	return best
 

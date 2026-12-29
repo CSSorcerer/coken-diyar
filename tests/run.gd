@@ -1307,7 +1307,5 @@ func test_acilis_sahnesi() -> void:
 	var text := FileAccess.get_file_as_string("res://localization/metin.csv")
 	for key: String in ["UI_BOOT_PAINT", "UI_BOOT_BEASTS", "UI_BOOT_TOWN", "UI_BOOT_LANTERNS"]:
 		check(text.contains(key + ","), key + " yazısı yok")
-	var view: Node = load("res://game/scripts/enemies/swarm_view.gd").new()
-	check(view.has_method("warm_layers"), "sürü ısıtma katmanı vermiyor")
-	view.free()
+	check(FileAccess.get_file_as_string("res://game/scripts/core/boot.gd").contains("Warm.run("), "açılış çizim türlerini ısıtmıyor")
 

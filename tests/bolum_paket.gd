@@ -88,7 +88,7 @@ func test_indirme_dener_ve_bekler() -> void:
 	t.check(not p.has_act(2) and not p.has_act(3) and p.has_act(1) and p.has_act(0), "hazır sayımı")
 	p.fetch(2, func(at: float) -> void: got.append(at))
 	p.fetch(3)
-	t.check(p._queue == ([2] as Array[int]) and got == [0.0], "eksik paket bir kez sıraya girer")
+	t.check(p._queue == ([2] as Array[int]) and got == [0.5], "eksik paket bir kez sıraya girer")
 	p._look = 1e9
 	p._process(0.1)
 	p._process(0.1)

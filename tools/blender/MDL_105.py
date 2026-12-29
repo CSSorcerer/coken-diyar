@@ -13,7 +13,7 @@ r_ = random.Random(105); RR = r_.uniform
 KARINA = paint("karina", "142834", "2c5464", "7ea6a4", scale=1.3, stroke=(.3, 2.2, 2.2), bump=.7, edge=.8, moss=.35, moss_color="3f6a58", stain="7a5a34"); GUVERTE = paint("guverte", "3a2c22", "8c7254", "d4bc90", scale=1.5, stroke=(.3, 2.4, 2.4), bump=.6, edge=.7, stain="4a6a6a")
 DIREK = paint("direk", "20180f", "5e4a34", "a68a60", scale=1.7, stroke=(2, 2, .4), bump=.7, edge=.8, stain="35565a"); MAVI = paint("mavi", "10243c", "2f5a86", "86acc8", scale=1.6, stroke=(.4, 2, 2), bump=.5, edge=.9, stain="7a8a80"); BAKIR = paint("bakir", "143c38", "3f8a78", "a8dcc0", scale=2, edge=1.0, bump=.3, stain="6a4020")
 PIRINC = paint("pirinc", "4a2c0c", "b4822e", "ffe290", scale=3, edge=1.0, stain="2f6a5c"); DEMIR = paint("demir", "10161a", "343e42", "88989a", scale=2.4, edge=1, stain="8a4a28"); PAS = paint("pas", "1e120c", "6a3e26", "b87a50", scale=2.6, edge=.8, bump=.6)
-YELKEN = paint("yelken", "5a6460", "b4b49e", "f0ecd2", scale=1.2, bump=.6, edge=.5, stain="7a9a90"); IP = paint("ip", "3c3020", "94805a", "dccba0", scale=5, bump=.6, edge=.5); KUM = paint("kum", "2c2a24", "5e5540", "94845f", scale=.9, stroke=(.5, 2.4, 1), bump=.5, edge=.15, stain="3a5a58"); KUL = paint("kul", "24222a", "5a565c", "a09c98", scale=1.6, bump=.6, edge=.3)
+YELKEN = paint("yelken", "5a6460", "b4b49e", "f0ecd2", scale=1.2, bump=.6, edge=.5, stain="7a9a90"); IP = paint("ip", "3c3020", "94805a", "dccba0", scale=5, bump=.6, edge=.5); KUM = paint("kum", "3a372c", "7c7458", "a89c78", scale=1.6, stroke=(.5, 2.4, 1), bump=.7, edge=.1, stain="56665c"); NEMLI = paint("nemli", "2c302a", "5a5a48", "78765c", scale=1.8, stroke=(.5, 2.4, 1), bump=.6, edge=.05, stain="3a5a58"); ISLAK = paint("islak", "1e2c2c", "3a4c48", "52625a", scale=2, stroke=(.5, 2.4, 1), bump=.4, edge=0, stain="2c5050"); KUL = paint("kul", "24222a", "5a565c", "a09c98", scale=1.6, bump=.6, edge=.3)
 KAGIT = paint("kagit", "9a865c", "ead9aa", "fff8dc", scale=2, stroke=(.6, 2, 2), edge=.6, stain="b08a50"); MUREKKEP = paint("murekkep", "120e14", "2a2028", "4c3c40", edge=.1); MUHUR = paint("muhur", "56090f", "b01e22", "f2705c", scale=2.2, edge=.8); BEZ = paint("bez", "7a2a20", "bc5038", "f09a74", scale=2.2, stroke=(2, .6, 1), edge=.5); SARI = paint("sari", "7a5414", "dca63a", "ffe48c", scale=2, edge=.5)
 MIDYE = paint("midye", "141a2c", "38486c", "a4b8cc", scale=3, edge=1, bump=.5); SEDEF = paint("sedef", "9a8a90", "d8c8c4", "fff4ea", scale=2.6, edge=.5); YOSUN = paint("yosun", "0a201a", "1f4a3a", "5a9270", scale=2.2, bump=.6, edge=.5); TUGLA = paint("tugla", "2a1412", "6a3428", "a8644c", scale=1.4, crack=.6, bump=.7, edge=.7); OYUK = paint("oyuk", "06080c", "10141a", "1e262c", edge=.05); KETEN = paint("keten", "6c7c84", "bccac8", "f8f8ea", scale=1.6, bump=.5, edge=.5); LACI = paint("laci", "14203a", "33507c", "84a0c8", scale=1.8, stroke=(2.2, 2.2, .5), edge=.6); SU = paint("su", "06303c", "177078", "8ae0d4", scale=1.1, edge=.4, bump=.1); ISLAK = paint("islak", "0c2028", "1c4450", "4c8c94", scale=1.4, edge=.1, bump=.1); PARLAK = paint("parlak", "a87820", "f0c860", "fffbe0", scale=1, edge=.3, bump=.05)
 PENCERE, ALEV, KOZ, SICAK = light("pencere", "ffa63c"), light("alev", "ffc861"), light("koz", "ff7a24"), light("sicak", "ffd88a")
@@ -147,11 +147,16 @@ ekle("kayik", o)
 
 # Sürüklenmiş kum: iskelenin taşını örten alçak yayla; üstünde dalganın çekilirken bıraktığı kıvrımlar, kabuk ve bir çift çıplak ayak izi.
 def yayla(ad, rx, ry, n):
-    bm = bmesh.new(); hal = []; s_ = RR(0, 50)
-    for t, z in ((1, -.01), (.8, .03), (.5, .05)): hal.append([bm.verts.new((math.cos(a) * rx * t * (1 + .42 * noise.noise(V(math.cos(a) * 1.5, math.sin(a) * 1.5, s_)) + .14 * noise.noise(V(math.cos(a) * 4, math.sin(a) * 4, s_))), math.sin(a) * ry * t * (1 + .42 * noise.noise(V(math.cos(a) * 1.5, math.sin(a) * 1.5, s_)) + .14 * noise.noise(V(math.cos(a) * 4, math.sin(a) * 4, s_))), z + .012 * math.sin(a * 5 + t * 9))) for a in [math.tau * k / 26 for k in range(26)]])
-    for a, b_ in zip(hal, hal[1:]):
-        for k in range(26): bm.faces.new((a[k], a[(k + 1) % 26], b_[(k + 1) % 26], b_[k]))
-    bm.faces.new(hal[-1]); g = [make(bm, KUM, .012, 2, sharp=80)]
+    """Kıyısı parmak parmak çekilmiş; dışı ıslak ve taşın rengine yakın, içi kurumuş ve açık: leke değil, incelerek biten kum."""
+    N = 52; hal = []; s_ = RR(0, 50); kat = (ISLAK, NEMLI, KUM); g = []
+    def kiyi(a, t): u, v = math.cos(a), math.sin(a); parmak = .30 * max(0, noise.noise(V(u * 5.5, v * 5.5, s_ + 9))) * abs(u) - .20 * max(0, noise.noise(V(u * 8, v * 8, s_ + 3))); return 1 + .34 * noise.noise(V(u * 1.4, v * 1.4, s_)) + (.10 * noise.noise(V(u * 9, v * 9, s_ + t))) + parmak * (1.6 if t > .9 else 1.1)
+    for t, z in ((1, -.012), (.80, .018), (.60, .034), (.34, .05)): hal.append([(math.cos(a) * rx * t * kiyi(a, t), math.sin(a) * ry * t * kiyi(a, t), z + .008 * math.sin(a * 5 + t * 9)) for a in [math.tau * k / N for k in range(N)]])
+    for m, a, b_ in zip(kat, hal, hal[1:]):
+        bm = bmesh.new(); x, y = [[bm.verts.new(c) for c in h] for h in (a, b_)]
+        for k in range(N): bm.faces.new((x[k], x[(k + 1) % N], y[(k + 1) % N], y[k]))
+        if m is KUM: bm.faces.new(y)
+        g.append(make(bm, m, .0, 2, sharp=80))
+    for k in range(9): a = RR(0, math.tau); d = RR(1.02, 1.22) * kiyi(a, 1); r = RR(.05, .15); g.append(put(orb(1, NEMLI, 1, .1, scale=(r * 1.7, r * .8, .02)), (math.cos(a) * rx * d, math.sin(a) * ry * d, .004), (0, 0, RR(-.3, .3)))) # Savrulan serpinti
     for k in range(5): y = -ry * .6 + k * ry * .3; w = rx * .7 * math.sqrt(max(.05, 1 - (y / ry) ** 2)); g.append(boru([(V(-w + 2 * w * j / 6, y + .08 * math.sin(j * 1.3 + k), .034 if abs(y) < ry * .5 else .02), .017) for j in range(7)], KUM, 4, .5))
     g += [midye((RR(-rx, rx) * .6, RR(-ry, ry) * .6, .03), RR(.05, .08), (RR(-1, 1), RR(-1, 1), .5)) for k in range(n)] + [put(orb(.09, SEDEF, 1, .02, scale=(1.2, .8, .3)), (rx * .3, -ry * .35, .07))]
     return g
@@ -159,7 +164,7 @@ def yayla(ad, rx, ry, n):
 o = [boru([(V(-1.0, 0, -.05), .04), (V(-.98, 0, 1.75), .032)], DIREK, 5), boru([(V(1.0, 0, -.05), .04), (V(.98, 0, 1.75), .032)], DIREK, 5), ip((-.98, 0, 1.7), (.98, 0, 1.7), .07, .01, 6)]
 for k in range(6): x = -.75 + k * .3; o += zarf((x, -.02, 1.5 - .06 * (1 - (x / .98) ** 2)), (math.pi / 2, RR(-.12, .12), 0), .24, k != 3) + [B((.02, .03, .07), GUVERTE, (x, -.01, 1.63 - .06 * (1 - (x / .98) ** 2)), rough=0, bevel=0)]
 ekle("mektup_ipi", o)
-ekle("kum_0", yayla("kum_0", 2.3, 1.5, 4)); ekle("kum_1", yayla("kum_1", 1.5, 1.2, 2) + [yosun((-.6, .3, .04), .35, 1.0), ip((-.5, -.5, .07), (.6, -.2, .07), -.0, .02, 6)])
+ekle("kum_0", yayla("kum_0", 2.3, 1.05, 4)); ekle("kum_1", yayla("kum_1", 1.5, .8, 2) + [yosun((-.6, .3, .04), .35, 1.0), ip((-.5, -.5, .07), (.6, -.2, .07), -.0, .02, 6)])
 
 # ================= Şehir: çamaşır ipi (16: 36). Hepsi yana uçmuşken durmuş; ucunda tek çorap. "camasir"ın dönme yeri iptir (z=0).
 def corap(x, m): return put(plate([(-.05, 0), (.05, 0), (.055, -.24), (.17, -.3), (.16, -.37), (-.04, -.36), (-.05, -.24)], .03, m, .004, under=True), (x, 0, -.02), (math.pi / 2, 0, 0))

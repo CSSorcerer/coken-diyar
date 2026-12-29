@@ -62,7 +62,7 @@ def cikar() -> dict:
     kok = KIMLIK.findall(json.dumps([oku(K / "data/kasaba.json"), gorunum["kasaba"], sesler.get("kasaba", {}), sesler.get("varsayilan", {}), sesler.get("arena", {})]))
     kok += [i for i, d in veri.items() if i[:3] in ("CHR", "WPN", "SKL", "ITM", "SET") or (i[:3] == "NPC" and not d.get("harita"))]
     for p in (K / "game/scripts").rglob("*.gd"):
-        if p.name != "models.gd":
+        if p.name != "models.gd" and not p.name.startswith(("tales_", "life_")):  # Bu ikisi yalnız kendi perdesinin haritasında kurulur; paket o zaman inmiştir.
             kok += re.findall(r'"(MDL_\d{3})', p.read_text(encoding="utf-8"))
     haritalar = {i: int(d.get("perde", 1)) for i, d in veri.items() if i.startswith("MAP")}
     for i, n in haritalar.items():

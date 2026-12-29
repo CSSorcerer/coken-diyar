@@ -5,7 +5,7 @@ extends SceneTree
 ## Kahraman yürütülmez, varacağı yere konur; ama varacağı her yer önce karo karo aranır: yol yoksa sınama kalır.
 
 const Save := preload("res://game/scripts/core/save.gd")
-const Acts := preload("res://game/scripts/core/acts.gd")
+const QUESTS := ["QST_020", "QST_021", "QST_022", "QST_023", "QST_024"]
 
 var main: Node
 var n := 0
@@ -114,6 +114,15 @@ func _start() -> void:
 	main.hero.waypoints = ["MAP_009", "MAP_011", "MAP_015"]
 	main.town.travel("MAP_019")
 
+func _listen() -> void:
+	var screen: Control = main.road.act_screen
+	if screen._panel:
+		shown.append(screen._key)
+		screen.close()
+	var text: String = main.get_node("Emanetler").caption.text
+	if text != "" and (told.is_empty() or told[-1] != text):
+		told.append(text)
+
 func _process(_delta: float) -> bool:
 	if main == null:
 		seed(5)
@@ -123,13 +132,7 @@ func _process(_delta: float) -> bool:
 		root.add_child(main)
 		return false
 	n += 1
-	var screen: Control = main.road.act_screen
-	if screen._panel:
-		shown.append(screen._key)
-		screen.close()
-	var text: String = main.get_node("Emanetler").caption.text
-	if text != "" and (told.is_empty() or told[-1] != text):
-		told.append(text)
+	_listen()
 	if n < 4 or wait > 0:
 		wait -= 1
 		return false
@@ -149,7 +152,7 @@ func _process(_delta: float) -> bool:
 			check(life.size() == 1 and not life[0].visible, "çanlar erken asılmış")
 			for npc: String in ["NPC_009", "NPC_010", "NPC_011"]:
 				_talk(npc)
-			for id: String in ["QST_020", "QST_021", "QST_022", "QST_023", "QST_024"]:
+			for id: String in QUESTS:
 				check(q.status(id) == "aktif", id + " alınmadı: " + q.status(id))
 			_talk("NPC_012")
 			main.town.interact()
@@ -239,7 +242,7 @@ func _process(_delta: float) -> bool:
 		12:
 			for npc: String in ["NPC_009", "NPC_010"]:
 				_talk(npc)
-			for id: String in ["QST_020", "QST_021", "QST_022", "QST_023", "QST_024"]:
+			for id: String in QUESTS:
 				check(q.status(id) == "bitti", "%s bitmedi: %s" % [id, q.status(id)])
 			main.town._place(Vector3(-4.2, 0, -5.4))
 			wait = 60 * 4

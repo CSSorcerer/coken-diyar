@@ -149,6 +149,10 @@
    4
   ],
   "dosya": [
+   "assets/models/MDL_090.glb",
+   "assets/models/MDL_090_sade.glb",
+   "assets/textures/sehir_renk.jpg",
+   "assets/textures/sehir_kabartma.png",
    "assets/models/MDL_091.glb",
    "assets/models/MDL_091_sade.glb",
    "assets/textures/pirinc_renk.jpg",
@@ -178,6 +182,9 @@
    "assets/models/MDL_102.glb",
    "assets/textures/mudur_renk.jpg",
    "assets/textures/mudur_kabartma.png",
+   "assets/models/MDL_105.glb",
+   "assets/textures/gelgit_renk.jpg",
+   "assets/textures/gelgit_kabartma.png",
    "assets/audio/MUS_017.ogg",
    "assets/audio/MUS_018.ogg",
    "assets/audio/MUS_019.ogg",

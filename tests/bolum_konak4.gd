@@ -3,7 +3,6 @@ extends RefCounted
 
 const Models := preload("res://game/scripts/map/models.gd")
 const SayLines := preload("res://game/scripts/town/say_lines.gd")
-const Settlement := preload("res://game/scripts/town/settlement.gd")
 const Acts := preload("res://game/scripts/core/acts.gd")
 const QUESTS := ["QST_020", "QST_021", "QST_022", "QST_023", "QST_024"]
 

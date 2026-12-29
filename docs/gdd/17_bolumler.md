@@ -223,8 +223,8 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 | Ice Mine | 3.5 | 16-17 | 1.7 sn | 5.2 sn | - | 6.4 |
 | The Still Vein | 4.1 | 17-19 | 2.0 sn | 6.0 sn | - | 6.0 |
 | Lamplake | 3.8 | 19-19 | 0.4 sn | 1.1 sn | 110 sn | 6.2 |
-| Sunken City | 4.7 | 19-21 | 2.3 sn | 7.0 sn | - | 7.6 |
-| Ash Furnace | 5.5 | 21-22 | 2.6 sn | 7.7 sn | - | 7.6 |
+| Sunken City | 4.7 | 20-21 | 2.1 sn | 6.2 sn | - | 7.8 |
+| Ash Furnace | 5.5 | 21-22 | 2.2 sn | 6.6 sn | - | 8.9 |
 | Clock Tower | 6.4 | 22-24 | 2.1 sn | 6.2 sn | - | 6.2 |
 | The Minute Before | 6.0 | 24-25 | 1.2 sn | 3.5 sn | 141 sn | 4.8 |
 - **Bölge hasar gücü ayrı:** hasar = taban x `guc^0.66` (can ve tecrübe `guc` ile). Yoksa ileri bölgede iki darbede ölünür. Harita `guc` alanı aynı kalır; `swarm.gd: damage_of` üs alır.

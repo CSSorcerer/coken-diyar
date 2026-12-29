@@ -126,7 +126,7 @@ func test_hamal_sandigi() -> void:
 	for n in 60:
 		s.pos[0] = Vector3(2, 0, 0)
 		hit = maxf(hit, s.tick(STEP, Vector3.ZERO, 0.0))
-	t.check(is_equal_approx(hit, 21.0) and s.blow["etki"].has("sersem") and _heard("sandik_carpar") == 1, "sandık sersemletmeli")
+	t.check(is_equal_approx(hit, 19.0) and s.blow["etki"].has("sersem") and _heard("sandik_carpar") == 1, "sandık sersemletmeli")
 
 func test_kul_katibi() -> void:
 	var s := _swarm()

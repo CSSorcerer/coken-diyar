@@ -170,6 +170,20 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 | ENM_036 | Second Hand (Saniye Kolu) | 68 | 2.6 | 23 | 5 | düellocu | saat ibresinden bacaklar, tek kılıç | kaybolan saniyelerin kolu. Durduğu an vurursan savuşturur; sersemletme savuşturmayı bozar | ibre yere saplanır, titrer |
 | ENM_037 | The Unsigned (İmzasız) | 31 | 3.6 | 16 | 1.5 | çağrılan, atılır | içi boş gri ulak üniforması | henüz işe alınmamış ulaklar | üniforma çöker, düğmeler yuvarlanır |
 
+**Oyundaki kuralları** (`enemies/act4.gd`: Memur, Fener, Hamal · `act4_ash.gd`: Kâtip, Cüruf · `act4_brass.gd`: Tıkırdak, Saniye Kolu, İmzasız; verideki `akil` seçer, görüntü `act4_view.gd` + `act4_show.gd`, ölümler `fx/deaths_act4.gd` + `deaths_clock.gd`):
+- Memur `damga`: yolu 0,5 sn yanar, ıslak yaprak uçar, işaretler (+%20 hasar alırsın). Sersemleyen damgasını düşürür.
+- Fener: öbeği uyansa da dibine (2,8 m) gelinmeden ya da vurulmadan kıpırdamaz; kalkarken 0,5 sn uyarıyla ağzını kapar. Yemi kalkınca kaybolur.
+- Hamal `kalkan`: önden 130° içinde %80 tutar, saniyede 1,5 radyan döner (yanından dolan). Tek darbede canının %35'i ya da birikip 1,3 katı kabuğu kırar; altındaki adam hızlıdır ama yarım vurur.
+- Kâtip: beş yol 0,5 sn yanar, yanan beş mektup birden uçar. Kül yağarken Kâtip ve Cüruf külün içinden parlar.
+- Cüruf: 0,8 sn'de bir turuncu halkalı köz bırakır (3 sn). Ölünce 0,7 sn ayrılır (dokunulmaz, zararsız), iki yarısı %35 canla kalkar; yarılar bir daha bölünmez.
+- Tıkırdak: tek saat bütün sürü içindir (`tik` / `tak`). Adımın yönü baştan kilitlidir; dururken ısırmaz: vurma zamanıdır.
+- Saniye Kolu: beyaz halkalı kılıç duruşunda vurulan savuşturulur (turuncu değil: tehlike yaklaşmak değil vurmaktır), sersem ya da donma duruşu bozar. Kırpılır, yanında belirir, 0,6 sn sonra saplar, 0,9 sn açık kalır.
+- İmzasız: atılıp sarılır, yarım saniye tutar; atılma kurtarır.
+- Zaman durunca hepsi (mermi, uyarı, köz, düşen karo, kulenin tıkı) olduğu yerde kalır: `tests/durus_oyun.gd`.
+
+**Yol:** konak (MAP_019) ya da son arena (MAP_021) veride değilse yol onsuz işler: `core/acts.gd` `door` (perdenin kapısı: konak, yoksa ilk bölge) ve `leads` (çıkış; verisi olmayan yere merdiven konmaz). Verileri gelince kendiliğinden araya girerler, kod değişmez.
+**Denemek için:** `bash tools/vitrin.sh MAP_005 perde4:saniye resim.png 90,130` (sahneler `tools/vitrin_canavar4.gd`); bölge dengesi `tools/denge_gezi.gd` (gerçek sahne), öbek dengesi `tools/denge_dovus.gd -- perde4`.
+
 **Şampiyonlar:** göz ışığının çevresinde pirinç çember.  Addressee: Fish (Drowned Clerk): her vuruşta bir balık düşürür, balık yere değmez. Quarter To (Ticker): dört saniyede bir üç adım birden atar.
 
 ### The Last Postmaster (BOS_004)

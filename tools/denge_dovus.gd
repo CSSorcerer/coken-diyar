@@ -2,7 +2,7 @@ extends SceneTree
 ## Gerçek sürü, silah darbesi (blows.gd) ve yetenek koduyla dövüş benzetimi (GDD 14):
 ## `godot --headless --script tools/denge_dovus.gd -- [ağaç] [tekrar]`. Her basamakta her ağaç birkaç öbekle ve arenada boss'la dövüşür:
 ## süre, kaybedilen can oranı, sıradan canavara gereken asa vuruşu. Eşya: ganimet_sim.py'nin bölge sonu ortalaması.
-## 2. ve 3. perde: ilk değişken `perde2` ya da `perde3` olur (`-- perde2 [ağaç] [tekrar]`); açılmamış harita taslaktan okunur.
+## 2. ve 3. perde: ilk değişken `perde2`, `perde3` ya da `perde4` olur (`-- perde2 [ağaç] [tekrar]`); açılmamış harita taslaktan okunur.
 ## Oyuncu yerine kaba bir akıl oynar (vurur, dibine gelen olunca çekilir, boss gölgesinden kaçar); karşılaştırma içindir.
 
 const STEP := 1.0 / 30.0
@@ -14,6 +14,10 @@ const LATE3 := { ## 3. perde: eşya aynı eğimle büyür.
 	16: ["MAP_016", 1.5], 17: ["MAP_003", 1.6], 18: ["MAP_017", 1.7], 19: ["MAP_018", 1.8],
 }
 const LATE_PACKS3 := {"Vardiyacı": ["ENM_020", 5], "Yutan": ["ENM_021", 3], "Kanarya": ["ENM_022", 2], "Vagon": ["ENM_023", 1], "At": ["ENM_024", 2], "Sarkıt": ["ENM_025", 2]}
+const LATE4 := { ## 4. perde.
+	20: ["MAP_004", 1.9], 22: ["MAP_006", 2.0], 23: ["MAP_005", 2.1],
+}
+const LATE_PACKS4 := {"Memur": ["ENM_030", 5], "Fener": ["ENM_031", 3], "Hamal": ["ENM_032", 2], "Kâtip": ["ENM_033", 3], "Cüruf": ["ENM_034", 2], "Tıkırdak": ["ENM_035", 4], "Saniye": ["ENM_036", 2]}
 var STAGES := { ## Seviye -> bölge ve ortalama eşya.
 	2: ["MAP_009", {"savunma": 2.0, "silah_hasari": 1.0}],
 	4: ["MAP_009", {"savunma": 4.6, "silah_hasari": 2.5, "zehir_hasar": 1.6, "isik_hasar": 1.2, "hasar": 0.09, "can": 0.14}],
@@ -61,8 +65,8 @@ func _init() -> void:
 	db.reload()
 	kit = load("res://tests/bolum_yetenek.gd")
 	var args := Array(OS.get_cmdline_user_args())
-	if args.size() > 0 and args[0] in ["perde2", "perde3"]:
-		_late(args.pop_front() == "perde3")
+	if args.size() > 0 and args[0] in ["perde2", "perde3", "perde4"]:
+		_late(int((args.pop_front() as String).right(1)))
 	var tries := int(args[1]) if args.size() > 1 else 3
 	print("%-17s %3s  %s" % ["ağaç", "sv", "  ".join((PACKS.keys() + ["Şampiyon", "Boss"]).map(func(k: String) -> String: return "%-12s" % k))])
 	for build: String in BUILDS:
@@ -95,10 +99,10 @@ func _init() -> void:
 		print("asa vuruşu, seviye %d (%s): %s" % [level, STAGES[level][0], ", ".join(rows)])
 	quit()
 
-func _late(third: bool) -> void:
+func _late(act: int) -> void:
 	var worn: Dictionary = STAGES[13][1]
 	STAGES = {}
-	var plan: Dictionary = LATE3 if third else LATE
+	var plan: Dictionary = {2: LATE, 3: LATE3, 4: LATE4}[act]
 	for level: int in plan:
 		var id: String = plan[level][0]
 		if not db.has_id(id):
@@ -107,8 +111,8 @@ func _late(third: bool) -> void:
 		for key: String in worn:
 			gear[key] = worn[key] * plan[level][1]
 		STAGES[level] = [id, gear]
-	PACKS = LATE_PACKS3 if third else LATE_PACKS
-	BOSS = ["BOS_003", 19, "MAP_018"] if third else ["BOS_002", 15, "MAP_014"]
+	PACKS = {2: LATE_PACKS, 3: LATE_PACKS3, 4: LATE_PACKS4}[act]
+	BOSS = {2: ["BOS_002", 15, "MAP_014"], 3: ["BOS_003", 19, "MAP_018"], 4: ["BOS_004", 0, "MAP_021"]}[act] # 4: boss işçisi seviyesini yazar (24).
 
 func _cell(build: String, level: int, pack: Array, tries: int, rank: int) -> String:
 	var time := 0.0

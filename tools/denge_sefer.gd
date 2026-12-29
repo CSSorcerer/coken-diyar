@@ -88,9 +88,11 @@ func _open() -> bool:
 		held["kahraman"]["zorluk"] = tier
 		Save.write(held)
 		Save.change_tier(tier)
+	elif tier != "normal":
+		Save.change_tier(tier)
 	main = (load("res://game/scenes/main.tscn") as PackedScene).instantiate()
 	root.add_child(main)
-	if stage > 0 and not FileAccess.file_exists(old):
+	if (stage > 0 or tier != "normal") and not FileAccess.file_exists(old):
 		_make_up()
 	return false
 
@@ -101,6 +103,7 @@ func _file(k: int, of := tier) -> String:
 ## Kayıtsız başlangıç: beklenen seviye ve kuşam.
 func _make_up() -> void:
 	var hero: RefCounted = main.hero
+	hero.difficulty = tier
 	hero.level = LEVELS[stage] + {"normal": 0, "kabus": 23, "cehennem": 40}[tier]
 	hero.points = (hero.level - 1) * 5
 	hero.skill_points = hero.level - 1

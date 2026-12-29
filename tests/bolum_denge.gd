@@ -100,3 +100,20 @@ func test_cizilmeden_yazilan_gorunum_sesi_bozmaz() -> void:
 	t.check(not s.look[0].has("ses_at"), "çizilmemiş canavar dinlendi")
 	sounds.main.player.free()
 	sounds.main.free()
+
+## Zor denemede her boss'un kendi çarpanı uygulanır; Normal'e dokunulmaz.
+func test_boss_perde_carpani() -> void:
+	var rule: GDScript = load("res://game/scripts/core/difficulty.gd")
+	var db: Node = t._db()
+	var plain: Dictionary = db.all("BOS_")
+	var was: String = rule.now
+	rule.now = "normal"
+	t.check(rule.quicken(plain) == plain, "Normal değişmemeli")
+	for tier: String in ["kabus", "cehennem"]:
+		rule.now = tier
+		var out: Dictionary = rule.quicken(plain)
+		for id: String in rule.rules()[tier]["boss_perde"]:
+			var own: Dictionary = rule.rules()[tier]["boss_perde"][id]
+			t.check(is_equal_approx(out[id]["can"], float(plain[id]["can"]) * own["can"]) and is_equal_approx(out[id]["hasar"], float(plain[id]["hasar"]) * own["hasar"]), "%s %s çarpanı" % [tier, id])
+	rule.now = was
+	db.free()

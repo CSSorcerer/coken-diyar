@@ -1,7 +1,7 @@
 {
  "id": "BOS_003",
  "ad": "Aşağıdaki Ustabaşı",
- "can": 2350,
+ "can": 2600,
  "hiz": 1.8,
  "hasar": 22,
  "evre_esikleri": [
@@ -23,7 +23,7 @@
  ],
  "direnc": {
   "buz": 1.0,
-  "ates": -0.25
+  "ates": -0.15
  },
  "cagri_sinir": 14,
  "hamleler": [

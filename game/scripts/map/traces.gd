@@ -12,6 +12,7 @@ var _main: Node
 var _place := ""
 var _print := Vector3.INF
 var _grave: MeshInstance3D
+var _ring: MeshInstance3D ## Buzda kalan yuvarlak iz.
 var _wait := -1.0
 var _stood := 0.0
 
@@ -50,6 +51,9 @@ func _leave() -> void:
 	if _grave:
 		_grave.queue_free()
 		_grave = null
+	if _ring:
+		_ring.queue_free()
+		_ring = null
 	if _main.map_id != LAKE:
 		return
 	var near := 4.0 # Ortadaki küçük mum halkası (arena_groups.gd _lake).
@@ -58,6 +62,11 @@ func _leave() -> void:
 			if prop["tur"] == "mumlar" and (prop["at"] as Vector3).length() < near:
 				near = prop["at"].length()
 				_print = prop["at"]
+	if _print == Vector3.INF: # O karo doluydu: mum yok ama fenerin izi yine buzda.
+		_print = _main.room.nearest_safe(Vector3(0, 0, 3.2))
+	_ring = Glow.disc(Color(1.0, 0.7, 0.36, 0.3), 1.5)
+	_ring.position = _print + Vector3(0, 0.05, 0)
+	add_child(_ring)
 
 ## Üstünde durunca koli ısınır; bir kez de söylenir.
 func _stand(delta: float) -> void:

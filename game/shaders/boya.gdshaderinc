@@ -134,7 +134,7 @@ void fragment() {
 			float yesil = smoothstep(0.04, 0.28, isik.g - max(isik.r, isik.b * 0.9));
 			vec3 q = govde * 34.0;
 			float benek = 0.5 + 0.25 * (sin(q.x + 1.7 * sin(q.y * 0.8 + TIME * 0.7)) + sin(q.z + 1.3 * sin(q.x * 0.9 - TIME * 0.5) + q.y));
-			EMISSION = mix(EMISSION, vec3(1.0, 0.56, 0.10) * isik.g * 1.15, smoothstep(1.02 - goz_altin, 0.86 - goz_altin, benek) * yesil);
+			EMISSION = mix(EMISSION, vec3(1.0, 0.56, 0.10) * isik.g * 1.15, smoothstep(0.84 - goz_altin, 1.0 - goz_altin, benek) * yesil);
 		}
 #endif
 	}

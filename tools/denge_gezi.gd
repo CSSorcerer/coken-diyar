@@ -55,6 +55,7 @@ func _process(_delta: float) -> bool:
 		main.ground_loot.set_process(false) # Yerden alınan eşya deneme eşyasını bozmasın.
 		main.road._cues.clear() # Açılış ekranı oyunu durdurmasın.
 		main.mouse.set_process(false) # Yürüten ve vuran bottur.
+		hero.health.cheat = func() -> void: hero.health.hp = 0.01 # Düşme ekranı oyunu durdurmasın: ölümü aşağıda sayılır.
 		last_hp = hero.health.hp
 		return false
 	var h: RefCounted = hero.health

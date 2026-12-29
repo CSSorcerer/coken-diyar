@@ -105,7 +105,7 @@ func test_hamal_kabugu() -> void:
 	t.check(_heard("kabuk_kirilir") == 1 and s.mind[0].has("ciplak") and s.count() == 1, "ağır darbe kabuğu kırmalı")
 	t.check(s.mind[0]["klip"] == "break", "kırılma klibi")
 	_run(s, 60, s.pos[0] + Vector3(6, 0, 0))
-	t.check(s.mind[0]["klip"] in ["bare", "bare_run"] and is_equal_approx(s.damage_of(0), 21.0 * 0.5), "altındaki adam zayıf vurur")
+	t.check(s.mind[0]["klip"] in ["bare", "bare_run"] and is_equal_approx(s.damage_of(0), 19.0 * 0.5), "altındaki adam zayıf vurur")
 	# Küçük darbeler de birikir.
 	s = _swarm()
 	_put(s, "ENM_032", Vector3(3, 0, 0))

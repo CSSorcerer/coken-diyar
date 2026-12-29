@@ -163,9 +163,9 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 |---|---|---|---|---|---|---|---|---|---|
 | ENM_030 | Drowned Clerk (Boğulmuş Memur) | 20 | 2.7 | 12 | 1 | yakın, damgalar | cübbesinden su akan memur, elinde defter | dalga inerken masasındaydı; damgası işaretler | içindeki su boşalır, giysi kalır |
 | ENM_031 | False Lantern (Sahte Fener) | 48 | 3.0 | 22 | 3 | pusu | sokak feneri; altında ağız | balığın feneri. Bazen sahte altın parıltısı gösterir (%25). Gerçek fenerden farkı: böcek konmaz, alevi rüzgâra ters eğilir | ışık son bir kez davet eder, söner |
-| ENM_032 | Barnacle Porter (Midyeli Hamal) | 86 | 1.7 | 21 | 4 | kalkanlı ağır | kapı kadar geniş, önü midye kaplı | limandan sandık taşıyan hamal. Önden %80 az hasar; ağır yetenek kabuğu kırar | kabuk saçılır, altından sıradan bir adam çıkar, kül olur |
+| ENM_032 | Barnacle Porter (Midyeli Hamal) | 86 | 1.7 | 19 | 4 | kalkanlı ağır | kapı kadar geniş, önü midye kaplı | limandan sandık taşıyan hamal. Önden %80 az hasar; ağır yetenek kabuğu kırar | kabuk saçılır, altından sıradan bir adam çıkar, kül olur |
 | ENM_033 | Ash Scribe (Kül Kâtibi) | 37 | 2.1 | 14 | 3 | yelpaze, yakar | yanık kâğıt cübbe, yüzü yanan bir mektup | yakılanların hepsini ezbere bilen kâtip | satır satır yanar |
-| ENM_034 | Slag (Cüruf) | 60 | 1.8 | 20 | 4 | bölünen, ateş izi | erimiş cam ve kömür yığını, içinde okunmayan yazı | yanmayan mürekkep. Ölünce ikiye bölünür | çekirdek soğur, cam olur |
+| ENM_034 | Slag (Cüruf) | 60 | 1.8 | 18 | 4 | bölünen, ateş izi | erimiş cam ve kömür yığını, içinde okunmayan yazı | yanmayan mürekkep. Ölünce ikiye bölünür | çekirdek soğur, cam olur |
 | ENM_035 | Ticker (Tıkırdak) | 34 | 5.2 | 17 | 2 | tık-tık yürüyen | pirinç tazı, yay kuyruk | kulenin bekçi köpeği; hepsi aynı anda yürür, aynı anda durur (0,7 sn) | yayı boşalır, kendi çevresinde döner |
 | ENM_036 | Second Hand (Saniye Kolu) | 68 | 2.6 | 23 | 5 | düellocu | saat ibresinden bacaklar, tek kılıç | kaybolan saniyelerin kolu. Durduğu an vurursan savuşturur; sersemletme savuşturmayı bozar | ibre yere saplanır, titrer |
 | ENM_037 | The Unsigned (İmzasız) | 31 | 3.6 | 16 | 1.5 | çağrılan, atılır | içi boş gri ulak üniforması | henüz işe alınmamış ulaklar | üniforma çöker, düğmeler yuvarlanır |

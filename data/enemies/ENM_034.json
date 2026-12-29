@@ -3,7 +3,7 @@
  "ad": "Cüruf",
  "can": 60,
  "hiz": 1.8,
- "hasar": 20,
+ "hasar": 18,
  "tecrube": 2,
  "model": "MDL_098",
  "davranis": "yuru",
@@ -13,7 +13,7 @@
   "sure": 3.0,
   "etki": {
    "yanik": [
-    1.9,
+    1.5,
     1.5
    ]
   }

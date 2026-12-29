@@ -5,7 +5,7 @@ extends Control
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const Banner := preload("res://game/scripts/ui/banner.gd")
 const WIDE := 172.0 ## Bir damganın eni.
-const SLIP_TIME := 8.0
+const SLIP_TIME := 7.0
 const SLIP_WAIT := 3.1 ## Bölge adı okunsun, sonra fiş gelsin.
 
 var office: Node

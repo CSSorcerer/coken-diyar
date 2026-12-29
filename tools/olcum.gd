@@ -59,7 +59,7 @@ func _stand(at: Vector3, town: bool) -> void:
 		return
 	var kinds: Array = ["ENM_002", "ENM_003", "ENM_004", "ENM_005", "ENM_006", "ENM_001"] # 1. perdede hepsi; sonra bölgenin kendi canavarları.
 	if int(map_of(main.map_id).get("perde", 1)) > 1:
-		kinds = main.Acts.living(root.get_node("Db"), map_of(main.map_id), "dusmanlar")
+		kinds = main.road.office.kinds if main.road.office.n > 0 else main.Acts.living(root.get_node("Db"), map_of(main.map_id), "dusmanlar")
 	for i in 50:
 		var spot: Vector3 = at + Vector3.RIGHT.rotated(Vector3.UP, i * 0.7) * (3.0 + i * 0.12)
 		main.swarm_view.swarm.spawn(kinds[i % kinds.size()], main.room.nearest_safe(spot), 0.0)

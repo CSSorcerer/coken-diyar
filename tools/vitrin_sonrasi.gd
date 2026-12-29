@@ -33,7 +33,7 @@ func _process(_d: float) -> bool:
 		main.player.health.setup(1e7)
 	main.town._message_left = 0.0
 	for banner: Node in main.get_node("Ui").get_children():
-		if banner.get("_place_left") != null and not list[maxi(at, 0)].begins_with("kat"):
+		if banner.get("_place_left") != null:
 			banner._place_left = 0.0 # Yer adı sahneyi örtmesin.
 	if wait > 0:
 		wait -= 1
@@ -80,7 +80,7 @@ func _open(what: String) -> void:
 	if what.begins_with("kat"):
 		_floor(num)
 		main.road.office._process(0.01)
-		main.road.office.strip._slip = 7.0 + wait / 60.0
+		main.road.office.strip._slip = 5.0 + wait / 60.0
 	elif what.begins_with("dovus"):
 		_floor(num)
 		var s: RefCounted = main.swarm_view.swarm
@@ -140,6 +140,7 @@ func _open(what: String) -> void:
 			main.town.pass_to("MAP_022")
 			if what != "kayip":
 				main.swarm_view.swarm.clear()
+			main.traps.land.open("hikaye")
 			main.traps.land.tick(0.01)
 		if what != "kayip":
 			for shelf: Dictionary in main.traps.land.by["hikaye"].tale.shelves:

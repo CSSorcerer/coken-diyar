@@ -18,6 +18,7 @@ var n := 0 ## Bulunulan kat; 0: dairede değil.
 var next := 1 ## Sıradaki kurulacak kat.
 var order: Array = [] ## Bu inişin şerh sırası.
 var active: Array = []
+var kinds: Array = [] ## Bu katın canavar türleri.
 var total := 0
 var sent := 0 ## Bu katta teslim edilen (kesilen).
 var cleared := false
@@ -74,7 +75,9 @@ func plan(map: Dictionary) -> Dictionary:
 	sent = 0
 	parcel = {}
 	active = Floor.notes(order, n, cfg)
-	return Floor.plan(map, n, active, rng)
+	var here := Floor.plan(map, n, active, rng)
+	kinds = here["dusmanlar"]
+	return here
 
 func deepest() -> int:
 	return main.hero.journey.kat

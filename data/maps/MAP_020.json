@@ -43,12 +43,12 @@
  "obek": {
   "sayi": 12,
   "boyut": [
-   3,
+   2,
    5
   ],
   "sampiyon_sans": 0.4,
   "benzersiz": 2,
-  "en_az_uzaklik": 11
+  "en_az_uzaklik": 13
  },
  "mekanik": [
   {
@@ -126,7 +126,7 @@
     ]
    ]
   ],
-  "oda_obek": 2.4,
+  "oda_obek": 2.2,
   "oda_benzersiz": 0.34,
   "seviye_art": 1,
   "seviye_en_cok": 46,

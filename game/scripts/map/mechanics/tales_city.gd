@@ -1,5 +1,6 @@
 extends RefCounted
 ## Batık Şehir'in dokunulan hikâyeleri (GDD 16): balığın altında bekleyen kedi (35), dalganın rüzgârında durmuş çamaşır (36), burnu parlayan ulak heykeli (37).
+## Saat vurunca ipten düşen tek çorap ve posta sarayının Kayıp Eşya dolabı: tales_drawer.gd.
 
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
 const FISH := "MDL_090:balik"
@@ -12,6 +13,7 @@ var t: RefCounted ## tales.gd
 var cats: Array[Dictionary] = []
 var lines: Array[Dictionary] = []
 var statues: Array[Dictionary] = []
+var drawer := preload("res://game/scripts/map/mechanics/tales_drawer.gd").new()
 
 func begin(host: RefCounted) -> void:
 	t = host
@@ -22,6 +24,7 @@ func begin(host: RefCounted) -> void:
 		statues.append({"sus": prop, "sayi": 0, "parla": 0.0})
 		t.add("HEYKEL", prop["at"] + Vector3(0, 0, 0.9), _rub.bind(statues[-1]))
 	_hang_washing()
+	drawer.begin(t)
 
 # --- 36: çamaşır ---
 
@@ -44,6 +47,7 @@ func struck() -> void:
 	for line in lines:
 		line["t"] = SWING
 		t.land.say("camasir_sallanir", line["at"])
+		drawer.shed(line["at"])
 
 # --- 35: kedi ---
 
@@ -127,6 +131,7 @@ func _eat(cat: Dictionary, delta: float) -> void:
 		t.tell("TALE_KEDI_SON")
 
 func draw(s: Node3D, delta: float) -> void:
+	drawer.draw(s)
 	for statue in statues: # Okşandıkça parlayan burun: izi kalır.
 		statue["parla"] = move_toward(statue["parla"], 0.0, delta * 0.7)
 		var at: Vector3 = statue["sus"]["at"] + (statue["sus"]["durus"] as Basis) * NOSE

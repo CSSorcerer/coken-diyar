@@ -10,5 +10,6 @@
   "esya": "nadir"
  },
  "harita": "MAP_020",
- "tekrar": true
+ "tekrar": true,
+ "sonra_boss": "BOS_004"
 }

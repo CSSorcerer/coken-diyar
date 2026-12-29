@@ -1855,3 +1855,110 @@ UI_WHISPER_5,"Adresini kaybettim, seni değil.","I lost your address, not you."
 UI_WHISPER_6,Cevap gelmezse anlarım.,"If you do not answer, I will understand."
 UI_WHISPER_7,Affettim. Söylemeyi unuttum.,I forgave you. I forgot to mention it.
 UI_WHISPER_8,İyiyim. Bu satır doğru değil.,I am well. That line is not true.
+MAP_020_NAME,Ölü Mektuplar Dairesi,Dead Letter Office
+MAP_022_NAME,Kayıp Eşya,Lost Property
+QST_026_NAME,Ölü Mektuplar,Dead Letters
+QST_026_DESC,Ölü Mektuplar Dairesi'nde bir katı temizle.,Clear one floor of the Dead Letter Office.
+QST_026_TALK,Dairede yerine ulaşmamış bir gönderi tespit edilmiştir. Hepsi öyledir. Birinden başlayınız.,"The Office has identified one undelivered item. In fact, all of them. Kindly begin with one."
+QST_026_BACK,"Teslim edildi. Makbuzunuz. Bir sonraki, mümkünse, biraz daha derindedir.","Delivered. Your receipt. The next one is, if convenient, slightly further down."
+UI_FLOOR,Kat,Floor
+SERH_BAKIM,Dikkat: Kırılır,Handle with Care
+SERH_BAKIM_NE,Kırılan her şey patlar. Onlara da.,Everything that breaks explodes. It is not fussy whom it hurts.
+SERH_KATLAMA,Katlamayınız,Do Not Bend
+SERH_KATLAMA_NE,Kimse ışınlanmaz. Hepsi zırhlıdır.,Nobody blinks about. Everybody wears armour.
+SERH_TAKSA,Taksa Borcu,Postage Due
+SERH_TAKSA_NE,Altın düşmez. Eşya iki kat düşer.,No gold falls. Everything else falls twice.
+SERH_GECIKME,Gecikmiş,Overdue
+SERH_GECIKME_NE,Zemin üç kat hızlı çöker.,The floor gives way nearly three times as often.
+SERH_TAAHHUT,Taahhütlü,Registered Post
+SERH_TAAHHUT_NE,Her öbeğin başında bir şampiyon durur.,Every pack is signed for by a champion.
+SERH_YAK,Okuyunca Yakınız,Burn After Reading
+SERH_YAK_NE,"Durmadan kül yağar, kâtipler ateş gönderir.","Ash keeps falling, and the clerks reply in fire."
+UI_OFFICE_LEFT,%d teslim kaldı,%d still to deliver
+UI_OFFICE_STAIRS,Kat bitti. Merdiven açık.,Floor cleared. The stairs are open.
+UI_OFFICE_CLEAR,Kat bitti. Merdiven açıldı.,Floor cleared. The stairs are open.
+UI_OFFICE_DOOR,Merdiven: in ya da kolini al,"The stairs: go down, or take your parcel"
+UI_OFFICE_OPEN,Yeni geçit taşı: Ölü Mektuplar Dairesi,New waypoint: Dead Letter Office
+UI_OFFICE_DONE,%d. kat bitti,Floor %d cleared
+UI_OFFICE_PARCEL,Bu katın kolisi,This floor's parcel
+UI_OFFICE_POSTED,Bu katın kolisini aldın. Aşağıda yenisi var.,You already have this floor's parcel. There is another one below.
+UI_OFFICE_MORE,ve %d eşya daha,and %d more
+UI_OFFICE_LETTER,Arkasından çıkan mektup,"A letter, found behind it"
+UI_OFFICE_STRONGER,İlk kattan %%%d daha güçlü.,%d%% stronger than the first floor.
+UI_OFFICE_NO_NOTES,Şerh yok. Her üç katta bir yeni şerh düşülür ve bütün katı değiştirir.,"No annotations yet. A new one is added every third floor, and it changes the whole floor."
+UI_OFFICE_NEW,yeni,new
+UI_OFFICE_RULE,İnersen bu koli yukarı postalanır ve kaybolmaz. Aşağıda düşersen yalnız o katın kolisi gider.,"If you go down, this parcel is posted upstairs and is safe. Fall below, and only that floor's parcel is lost."
+UI_OFFICE_TAKE,Kolini al ve çık,Take the parcel and leave
+UI_OFFICE_DOWN,%d. kata in,Go down to floor %d
+UI_OFFICE_WHICH,Hangi kattan?,Which floor?
+UI_OFFICE_DEEPEST,En derin kat: %d,Deepest floor: %d
+UI_OFFICE_NOTES,%d şerh,annotations: %d
+UI_OFFICE_HANDED,"Gece Memuru kolini uzattı: %d eşya, %d altın.","The Night Clerk slides your parcel across: %d items, %d gold."
+UI_OFFICE_KEPT,%d eşya sığmadı. Memur saklıyor; yer açıp yanına gel.,%d would not fit. The Clerk is holding them; make room and come back to the desk.
+QST_026_WAIT,"Taş, Batık Şehir'in ötesindedir. Kat bitince ininiz ya da kolinizi alıp çıkınız. İkisi de usuldendir.","The stone lies beyond the tower. When a floor is done, go down or take your parcel and leave. Both are in order."
+LETTERS_CLOSE_TITLE,Hepsi Teslim Edildi,All Delivered
+LETTERS_CLOSE,"Yirmi dört mektup. Her biri geç, her biri okunmuş. Gece Memuru defteri sana çeviriyor. Son sütun hep boştu; başlığı ""ulaştı"". Kalemi uzatıyor. İlk kez susuyor.","Twenty-four letters. Every one late, and every one read. The Night Clerk turns the register round to face you. The last column has always been empty. It is headed: Arrived. The Clerk holds out the pen, and for once has nothing to add."
+LETTERS_CLOSE_DO,Defteri imzala,Sign the register
+UI_LETTERS_DONE,24 / 24 · Hepsi ulaştı,24 / 24 · All arrived
+LETTER_01_FATE,Atkının öbür ucu hâlâ bekliyor.,The other end of the scarf is still waiting.
+LETTER_02_FATE,İki kez okundu. Önce arkası.,Read twice. The back first.
+LETTER_03_FATE,Mustafa'ya okundu. İtirazı yok.,Read aloud to Mustafa. No objection.
+LETTER_04_FATE,Çukur geniş kazılmış. Köpek de orada.,The grave was dug wide. The dog came.
+LETTER_05_FATE,Köy bulundu. Biraz küçülmüş.,The village has been found. It is a little smaller.
+LETTER_06_FATE,Kapı açıktı. Zarf masaya bırakıldı.,The door was open. Left on the table.
+LETTER_07_FATE,Mantar kurutulup deftere kondu.,The mushroom has been pressed in the register.
+LETTER_08_FATE,Seni soran oldu. İyi dedik.,Someone did ask. We said well.
+LETTER_09_FATE,İlk ikisi de okundu. Sırayla.,The first two were read as well. In order.
+LETTER_10_FATE,Ağaç ölçüldü. Bir parmak uzamış.,The tree has been measured. One finger taller.
+LETTER_11_FATE,Ses cevap yazdı. Mührü yosun.,The voice has written back. The seal is moss.
+LETTER_12_FATE,"Yirmi üç isim. Hepsi yoklamada ""burada"" dedi.","Twenty-three names. At roll call, all of them said here."
+LETTER_13_FATE,Şarkı ayrı bir zarfta bulundu.,The song turned up in a separate envelope.
+LETTER_14_FATE,Çay hâlâ ılık.,The tea is still warm.
+LETTER_15_FATE,Yukarı ulaştı. Daha açılmadı.,It reached the top. It has not been opened yet.
+LETTER_16_FATE,"Cemal: ""Dokuzla idare ediyorum, dursun.""",Cemal says to keep it. He manages with nine.
+LETTER_17_FATE,"Çocuklar kıyıda bulundu. Hepsi ıslak, hepsi keyifli.",The children were found on the shore. All wet. All pleased.
+LETTER_18_FATE,Sokak yok. Kapı var. Oraya bırakıldı.,There is no street. There is a door. Left there.
+LETTER_19_FATE,Balık okudu. Yüzünden belli olmuyor.,The fish has read it. One cannot tell from its face.
+LETTER_20_FATE,Emir geri alındı. İmza okunamıyor.,The order has been withdrawn. The signature cannot be read.
+LETTER_21_FATE,Komşular tıkırtıyı özlemiş.,The neighbours say they miss it.
+LETTER_22_FATE,Babanın masasında. Açık duruyor.,On his desk. It is open.
+LETTER_23_FATE,Götüren bulundu.,Someone took it.
+LETTER_24_FATE,On üçüncü imza seninki.,The thirteenth signature is yours.
+TALE_CORAP_DO,Çorabı al,Pick up the sock
+TALE_CORAP,Tek çorap. Üstünde deniz duran bir şehirde kupkuru. Eşi ipte değil.,"One sock. Bone dry, in a city with the sea hung over it. Its pair is not on the line."
+TALE_DOLAP_DO,Çekmecenin etiketini oku,Read the label on the drawer
+TALE_DOLAP,"KAYIP EŞYA. Altında elle: ""Yalnız eşini getiren açabilir."" İçeride bir şey kıpırdadı.","LOST PROPERTY. Under it, by hand: opens only for the other half of a pair. Something inside shifts its weight."
+TALE_DOLAP_AC_DO,"Çorabı göster, çekmeceyi aç","Show it the sock, and open the drawer"
+UI_LOST_1,Birinin Dayısı,Somebody's Uncle
+UI_LOST_2,Öbür Eldiven,The Other Glove
+UI_LOST_3,Geçen Salı,Last Tuesday
+UI_LOST_4,Bankta Unutulan,Left on the Bench
+TALE_K_ES_DO,Çorabı eşinin yanına koy,Put the sock beside its pair
+TALE_K_ES,Boyları aynı değil. Hiç olmamış. İkisi de fark etmemiş gibi yapıyor.,They are not the same length. They never were. Both are pretending not to notice.
+TALE_K_ES_SON,"Yan yana duruyorlar. Biri öbürünün üstüne düşmüş, uyuyor.","Side by side. One has slumped over on to the other, asleep."
+TALE_K_KOY_DO,Küçük köye eğil,Lean over the little village
+TALE_K_KOY,"Masa örtüsü kadar bir köy. Işıkları yanıyor. Fişte: ""Son görülme, geçen salı.""","A whole village, the size of a tablecloth, with its lamps lit. The ticket says: last seen on a Tuesday."
+TALE_K_CORAPLAR_DO,Çorapları karıştır,Go through the socks
+TALE_K_CORAPLAR,Bekleme süresine göre dizilmişler. En alttaki hâlâ ayak biçiminde.,Sorted by how long they have waited. The one at the bottom still keeps the shape of a foot.
+TALE_K_SEMSIYE_DO,Şemsiyelere bak,Look at the umbrellas
+TALE_K_SEMSIYE,"Dört şemsiye. Hepsi ""bir dakikalığına"" bırakılmış. Yağmur da burada bir yerde olmalı.","Four umbrellas, each put down for just a moment. The rain must be on another shelf."
+TALE_K_KUPE_DO,Küpe kartlarını oku,Read the earring cards
+TALE_K_KUPE,"Tek küpeler, her biri kendi kartında. Her kartta iki delik var.","Single earrings, each pinned to its own card. Every card has two holes."
+TALE_K_ANAHTAR_DO,Anahtarlara dokun,Touch the keys
+TALE_K_ANAHTAR,"Beş anahtar. Kapılarını sormuşlar. ""Hiç kilitlemedik"" demişler.",Five keys. The Office wrote to ask which doors. The answer was: we never locked them.
+TALE_K_CAY_DO,Çaya bak,Look at the tea
+TALE_K_CAY,"Bir bardak çay, ılık. Fişte sahibinin yazısı: ""Geliyorum."" Kimse kaldırmaya kıyamamış.","A glass of tea, still warm. The ticket is in its owner's hand: back in a moment. Nobody has had the heart to clear it."
+TALE_K_ATKI_DO,Atkının ucunu tut,Take the end of the scarf
+TALE_K_ATKI,"Çok uzun bir atkının bir ucu. Çekince, uzakta biri nazikçe geri çekiyor.","One end of a very long scarf. You give it a tug. A long way off, somebody tugs back, politely."
+TALE_K_KEDI_DO,Kaptaki ismi oku,Read the name on the dish
+TALE_K_KEDI,"Kapta ""Mustafa"" yazıyor. Kayıp değilmiş; yemekler burada daha iyiymiş.",The dish says Mustafa. He was never lost. He finds the food better here.
+TALE_K_KUS_DO,Boş tüneğe yaklaş,Come up to the empty perch
+TALE_K_KUS,"Kuş yok, şarkısı duruyor. Üç nota. Bozulmasın diye serin tutuyorlar.","No bird, but the song is here: three notes. They keep it cool so that it lasts."
+TALE_K_PARMAK_DO,Sepetteki zarfı oku,Read the envelope in the basket
+TALE_K_PARMAK,"Bir eldiven parmağı. İki kez postalanmış, iki kez dönmüş. Alıcı: ""Dursun, el sallamaya dokuz yeter.""","One finger of a glove. Posted twice, returned twice. The addressee writes: keep it, nine are enough to wave with."
+TALE_K_AT_DO,Tahta atı kaldır,Lift the toy horse
+TALE_K_AT,"Üç bacaklı tahta at. Dördüncüsü başka rafta: M harfi, ""masa parçası"".","A toy horse with three legs. The fourth is on another shelf, filed under T, for table."
+TALE_K_DAKIKA_DO,Sandığın fişini oku,Read the ticket on the chest
+TALE_K_DAKIKA,"Boş görünüyor. Fişte: ""Bir dakika. Sahibi biliyor, almaya gelmiyor."" Diyarın en ağır eşyası.","It looks empty. The ticket says: one minute. The owner has been told, and will not come for it. It is the heaviest thing here."
+TALE_K_FOTO_DO,Resimlere bak,Look at the portraits
+TALE_K_FOTO,Üç aile resmi. Hepsinde aynı kişi eksik: resmi çeken.,Three family portraits. The same person is missing from each: the one who made it.

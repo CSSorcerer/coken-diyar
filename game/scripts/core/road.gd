@@ -21,6 +21,7 @@ var act_screen := ActScreen.new()
 var letters := LettersScreen.new()
 var soup := Soup.new()
 var last_post := LastPost.new() ## Son teslimat (MAP_021).
+var office := preload("res://game/scripts/endgame/dead_office.gd").new() ## Oyun sonu (MAP_020, MAP_022).
 var _cues: Array = [] ## Sıradaki perde ekranları: [bekleme sn, anahtar].
 var _open_at := -1.0 ## İleri yolun açılmasına kalan süre; < 0: beklenmiyor.
 var _spoke := {} ## Kişi -> son konuştuğu an.
@@ -44,6 +45,8 @@ func setup(main_node: Node3D) -> void:
 	soup.setup(main)
 	add_child(last_post)
 	last_post.setup(main)
+	add_child(office)
+	office.setup(main)
 	_post = Db.read_json("res://data/mektuplar.json")
 	var journey: RefCounted = main.hero.journey
 	for quest: String in OLD_BOSS:

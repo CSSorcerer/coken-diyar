@@ -8,7 +8,7 @@ const Acts := preload("res://game/scripts/core/acts.gd")
 const SHEET := Rect2(120, 96, 1040, 590)
 const PLACES := {"MAP_011": "yer_konak", "MAP_012": "yer_patika", "MAP_002": "yer_orman", "MAP_013": "yer_kovuk", "MAP_014": "yer_halka",
 	"MAP_015": "yer_kuyu", "MAP_016": "yer_ayaz", "MAP_003": "yer_maden", "MAP_017": "yer_damar", "MAP_018": "yer_gol", "MAP_019": "yer_iskele",
-	"MAP_004": "yer_sehir", "MAP_006": "yer_ocak", "MAP_005": "yer_kule", "MAP_021": "yer_kadran"} ## road_ink.gd'deki resmi; öbürleri ui_kit.gd: MARKS.
+	"MAP_004": "yer_sehir", "MAP_006": "yer_ocak", "MAP_005": "yer_kule", "MAP_021": "yer_kadran", "MAP_020": "zarf_kapali"} ## road_ink.gd'deki resmi; öbürleri ui_kit.gd: MARKS.
 
 var main: Node
 var db: Node ## Boşsa oyunun Db'si (sınamada elle verilir).
@@ -40,7 +40,11 @@ func pages() -> Array:
 	return range(1, Acts.all().size() + 1).filter(func(n: int) -> bool: return Acts.is_open(db, n))
 
 func reached(n: int) -> bool:
-	return Acts.stops(db, n).any(known)
+	return stops(n).any(known)
+
+## Perdenin durakları; Ölü Mektuplar Dairesi yalnız taşı uyanınca görünür (QST_026).
+func stops(n: int) -> Array:
+	return Acts.stops(db, n) + (["MAP_020"] if n == Acts.all().size() and main.hero.waypoints.has("MAP_020") else [])
 
 ## Gidilecek tek yer varsa sormadan gider.
 func open() -> void:
@@ -92,7 +96,7 @@ func _build() -> void:
 func _plan() -> void:
 	_stops.clear()
 	var lost := _lost()
-	var all: Array = Acts.stops(db, act)
+	var all: Array = stops(act)
 	if lost != "" and Acts.of_map(db, lost) == act:
 		all.insert(1 if Acts.act(act)["ilk"] == lost else all.size(), lost)
 	for n in all.size():
@@ -103,7 +107,7 @@ func _plan() -> void:
 ## Geçidi olmayan yerde (arena, konağın yanı) düştüyse oraya dönüş yolu; yoksa "".
 func _lost() -> String:
 	var fallen: String = main.town.fallen
-	if not main.town.inside or fallen == "" or Acts.stops(db, Acts.of_map(db, fallen)).has(fallen):
+	if not main.town.inside or fallen == "" or stops(Acts.of_map(db, fallen)).has(fallen):
 		return ""
 	return fallen
 

@@ -53,7 +53,7 @@ func _build() -> void:
 	var read: Array = main.hero.journey.letters
 	Kit.layer(stage, _paint)
 	Kit.label(stage, tr("UI_LETTERS"), Vector2(108, 36), 40, "Baslik")
-	Kit.label(stage, "%d / %d" % [read.size(), total()], Vector2(980, 46), 26, "", Kit.CREAM)
+	Kit.label(stage, tr("UI_LETTERS_DONE") if read.size() >= total() else "%d / %d" % [read.size(), total()], Vector2(980, 46), 26, "", Kit.CREAM)
 	Kit.closer(stage, close)
 	var y := BOARD.position.y + 18
 	for act: String in _rows():
@@ -68,7 +68,8 @@ func _build() -> void:
 		return
 	var words := Kit.label(stage, tr(picked), Vector2(748, 232), 29, "Murekkep", Color.TRANSPARENT, 448.0)
 	words.add_theme_constant_override("line_spacing", 9)
-	var from := Kit.label(stage, tr("UI_LETTER_FATE"), Vector2(748, 560), 18, "Murekkep", Color(Kit.INK, 0.62), 330.0)
+	var fate := picked + "_FATE" # Mektuba ne oldu: Gece Memuru'nun kenar notu.
+	var from := Kit.label(stage, tr(fate) if tr(fate) != fate else tr("UI_LETTER_FATE"), Vector2(748, 548), 18, "Murekkep", Color(Kit.INK, 0.66), 330.0)
 	from.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 
 func _cell(y: float, n: int) -> Vector2:

@@ -51,7 +51,7 @@ func offer_of(npc: String) -> String:
 		if status(id) == "hazir" and receiver(id) == npc:
 			return id
 	for id: String in defs:
-		if status(id) == "yok" and defs[id]["veren"] == npc:
+		if status(id) == "yok" and defs[id]["veren"] == npc and (not defs[id].has("sonra_boss") or beaten.has(defs[id]["sonra_boss"])):
 			return id
 	return ""
 
@@ -187,5 +187,7 @@ func turn_in(id: String, hero: RefCounted, inventory: RefCounted, loot: RefCount
 	hero.skill_points += int(reward.get("yetenek_puani", 0))
 	hero.points += int(reward.get("nitelik_puani", 0))
 	state[id]["durum"] = "bitti"
+	if defs[id].has("tekrar"): # Yeniden alınabilir.
+		state.erase(id)
 	inventory.changed.emit()
 	return true

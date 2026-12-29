@@ -52,14 +52,18 @@ static func item_level(plain: int) -> int:
 static func allows(gift: String) -> bool:
 	return int(rules()["nitelikler"].get(gift, 1)) <= order().find(now) + 1
 
-## Boss'un hamle araları kısalır; verisi olduğu gibi durur, sahneye kopyası gider.
+## Boss'un hamle araları kısalır, canı `boss_can` ile süreye, darbesi `boss_hasar` ile düz zırha uydurulur (bölgenin `dayanim`ı Normal içindir); verisi olduğu gibi durur, sahneye kopyası gider.
 static func quicken(bosses: Dictionary) -> Dictionary:
 	var wait := value("boss_bekleme", 1.0)
-	if wait == 1.0:
+	var life := value("boss_can", 1.0)
+	var force := value("boss_hasar", 1.0)
+	if wait == 1.0 and life == 1.0 and force == 1.0:
 		return bosses
 	var out := {}
 	for id: String in bosses:
 		out[id] = bosses[id].duplicate()
+		out[id]["can"] = float(out[id]["can"]) * life
+		out[id]["hasar"] = float(out[id].get("hasar", 0.0)) * force
 		for key: String in ["darbe_bekleme", "hamle_ara"]:
 			if out[id].has(key):
 				out[id][key] = (out[id][key] as Array).map(func(v: float) -> float: return v * wait)

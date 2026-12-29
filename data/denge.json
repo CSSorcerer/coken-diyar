@@ -448,7 +448,7 @@
     28,
     46
    ],
-   "boss_bekleme": 0.9,
+   "boss_bekleme": 0.9, "boss_can": 0.45,
    "boss_tekrar": 0.35
   },
   "cehennem": {
@@ -471,7 +471,7 @@
     46,
     62
    ],
-   "boss_bekleme": 0.8,
+   "boss_bekleme": 0.8, "boss_hasar": 0.75,
    "siradan_ozel": 0.12,
    "boss_tekrar": 0.35
   },

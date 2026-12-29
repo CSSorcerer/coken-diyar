@@ -189,7 +189,7 @@ func effects() -> Dictionary:
 	return out
 
 static func _weight(effect: Dictionary) -> float:
-	return float(effect.get("sans", 1.0)) * float(effect.get("oran", effect.get("hasar", effect.get("can", effect.get("kat", effect.get("yavas", 1.0))))))
+	return float(effect.get("sans", 1.0)) / float(effect.get("her", 1.0)) * float(effect.get("oran", effect.get("hasar", effect.get("can", effect.get("kat", effect.get("yavas", 1.0))))))
 
 func worn_pieces(set_id: String) -> int:
 	return equipped.values().filter(func(item: Dictionary) -> bool:

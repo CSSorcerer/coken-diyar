@@ -7,6 +7,7 @@ const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const Loot := preload("res://game/scripts/items/loot.gd")
 
 var t: SceneTree ## tests/run.gd
+var _keep: RefCounted ## Callable nesneyi yaşatmaz: kahraman burada durur.
 
 class World: ## Yanan tek ışık `lit` ise yakındadır.
 	var lit := false
@@ -19,6 +20,7 @@ func _data(id: String) -> Dictionary:
 func _worn(effects: Array) -> RefCounted:
 	var hero: RefCounted = t._hero()
 	hero.refresh()
+	_keep = hero
 	var p := Powers.new()
 	p.rng.seed = 5
 	p.stats = hero.stats
@@ -170,3 +172,8 @@ func test_esya15_kara_zarf() -> void:
 	t.check(p.late.steps == 8 and is_equal_approx(p.stats.total("hasar"), 0.4) and p.vitals.max_hp < full * 0.85, "zarf: %d, %.2f, can %.0f / %.0f" % [p.late.steps, p.stats.total("hasar"), p.vitals.max_hp, full])
 	p.clear()
 	t.check(is_zero_approx(p.stats.total("hasar")) and is_equal_approx(p.vitals.max_hp, full), "yeni bölgede baştan")
+
+## Yüzük ile Ayarcı Çırağı birlikte: daha sık çalan saat geçerlidir.
+func test_esya15_iki_saat() -> void:
+	var inv := _bag(["ITM_191", "ITM_212", "ITM_213", "ITM_214", "ITM_215"], 34, "CHR_005")
+	t.check(inv.worn_pieces("SET_010") == 4 and int(inv.effects()["ceyrek_kala"]["her"]) == 9, "sık olan saat: %s" % inv.effects())

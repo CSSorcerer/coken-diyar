@@ -14,6 +14,7 @@ const HEALTH := 0.5 ## Kara zarf canı en çok bu kadar kısar.
 var p: RefCounted ## powers.gd
 var wake_health := Callable() ## Azami can değişti (hero.refresh).
 var ready_skill := false
+var _clock := false ## Çeyrek kala takılı mı; takılınca sayım baştan başlar.
 var steps := 0 ## Kara zarfın satırları.
 var _lent := {}
 var _kills := 0
@@ -51,7 +52,8 @@ func refresh() -> void:
 		steps = 0
 		_kills = 0
 	_letter()
-	if not p.has("ceyrek_kala"):
+	if p.has("ceyrek_kala") != _clock:
+		_clock = not _clock
 		ready_skill = false
 		_skill_wait = _num("ceyrek_kala", "her")
 

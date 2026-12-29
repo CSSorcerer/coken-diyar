@@ -85,10 +85,6 @@ func _part() -> void:
 			PoseBank.drop(model)
 			Remains.drop(model)
 
-## Açılışta gölgelendiricisi önceden derlenecek katmanlar (boot.gd).
-func warm_layers() -> Array:
-	return _layers.values()
-
 ## Ekranın dışındakiler çizilmez. Kenarda birden belirmesin diye nokta oyuncuya doğru çekilip sınanır.
 func _seen(at: Vector3) -> bool:
 	var camera := get_viewport().get_camera_3d()

@@ -12,11 +12,21 @@ var last := 0
 var stage := ""
 var spent := 0.0
 var road: Array = []
-var slow: Array = [] ## [ms, bölümün kaçıncı saniyesi]
+var slow: Array = [] ## [ms, betik ms, bölümün kaçıncı saniyesi]
 var folder := OS.get_environment("PAKET")
 var main: Node
 var minute := 0.0
 var bad := 0
+var script_ms := 0.0 ## Son karede betiklerin payı; kalanı çizimdir (ilk çizimde gölgelendirici derlenir).
+
+class Edge extends Node: ## Karenin başında ve sonunda çalışan iki düğüm betiklerin süresini ölçer.
+	var tree: SceneTree
+	static var from := 0
+	func _process(_delta: float) -> void:
+		if process_priority < 0:
+			from = Time.get_ticks_usec()
+		else:
+			tree.script_ms = (Time.get_ticks_usec() - from) / 1000.0
 
 func _initialize() -> void:
 	began = Time.get_ticks_usec()
@@ -25,12 +35,18 @@ func _initialize() -> void:
 	(load("res://game/scripts/core/settings.gd") as GDScript).values["kalite"] = float(level[0]) if not level.is_empty() else 0.0
 	(load("res://game/scripts/ui/menu.gd") as GDScript).skip = true
 	stage = "acilis"
+	for order: int in [-100000, 100000]:
+		var edge := Edge.new()
+		edge.tree = self
+		edge.process_priority = order
+		edge.process_mode = Node.PROCESS_MODE_ALWAYS
+		root.add_child.call_deferred(edge)
 	change_scene_to_file.call_deferred(ProjectSettings.get_setting("application/run/main_scene"))
 	road = Array(OS.get_environment("YOL").split(",", false)) if OS.has_environment("YOL") else ROAD.duplicate()
 
 func _say(what: String) -> void:
 	slow.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0])
-	print("TAKILMA %-10s %s" % [what, " ".join(slow.slice(0, 5).map(func(e: Array) -> String: return "%d ms (%.1f. sn)" % e))])
+	print("TAKILMA %-10s %s" % [what, " ".join(slow.slice(0, 5).map(func(e: Array) -> String: return "%d ms (betik %d, %.1f. sn)" % e))])
 	slow.clear()
 	spent = 0.0
 
@@ -39,10 +55,10 @@ func _process(delta: float) -> bool:
 	var ms := (now - last) / 1000.0
 	last = now
 	spent += ms / 1000.0
-	slow.append([roundi(ms), spent])
+	slow.append([roundi(ms), roundi(script_ms), spent])
 	if stage == "acilis":
 		main = current_scene
-		if main == null or not main.get("map_id") or root.get_node_or_null("Boot") != null:
+		if main == null or not main.get("map_id") or root.get_children().any(func(c: Node) -> bool: return c.get_script() and (c.get_script() as Script).resource_path.ends_with("boot.gd")):
 			return false
 		print("TAKILMA oynanan ilk kare %d ms (motor açılışı dahil %d ms)" % [(now - began) / 1000, Time.get_ticks_msec()])
 		_say("acilis")

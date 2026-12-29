@@ -117,3 +117,30 @@ func test_boss_perde_carpani() -> void:
 			t.check(is_equal_approx(out[id]["can"], float(plain[id]["can"]) * own["can"]) and is_equal_approx(out[id]["hasar"], float(plain[id]["hasar"]) * own["hasar"]), "%s %s çarpanı" % [tier, id])
 	rule.now = was
 	db.free()
+
+class Field:
+	extends Node
+	var room: Node3D
+
+class Mute:
+	extends Node
+	func event(_a: String, _b := Vector3.INF, _c := 0.0, _d := 1.0) -> void: pass
+
+## Karo inerken küçük bir bölgeye geçmek ses gözcüsünü durdurmaz.
+func test_karo_inerken_bolge_degisimi() -> void:
+	var watch: RefCounted = load("res://game/scripts/fx/sound_watch.gd").new()
+	var main := Field.new()
+	var quiet := Mute.new()
+	watch.audio = quiet
+	watch.main = main
+	main.room = _room()
+	watch._grid = main.room.grid
+	watch._landing = {80: true, 9000: true} # 9000: önceki büyük haritanın karosu.
+	var other := _room()
+	main.room.free()
+	main.room = other
+	watch._tiles()
+	t.check(watch._landing.is_empty(), "eski bölgenin karoları kaldı")
+	other.free()
+	quiet.free()
+	main.free()

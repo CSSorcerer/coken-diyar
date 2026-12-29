@@ -38,7 +38,7 @@ Bot 1. seviyeden başlar, kendi düşürdüğü eşyayı kuşanır, iksirini ken
 | 2. perde | 1,4-4,2 dk | 0-1 | 1,0-2,4 dk | 0-2 | 14-15 |
 | 3. perde | 1,3-5,4 dk | 0-2 | 0,7-2,4 dk | 0-3 | 18-19 |
 | 4. perde | 2,0-5,1 dk | 0-1 | 1,0-2,0 dk | 0-3 | 23-24 |
-Zor denemeler (beklenen kuşamla; Kurye, Şövalye, Saatçi): Kâbus boss 1,6-2,7 dk ve 1-6 ölüm; Cehennem boss 1,6-3,5 dk ve 0-4 ölüm. Cehennem'in 3. ve 4. perde bölgeleri bot için serttir (4-13 ölüm, `hasar_kat` 0,82 iken): bot direnç toplamaz.
+Zor denemeler (beklenen kuşamla; Kurye, Şövalye, Saatçi): Kâbus boss 1,6-2,7 dk ve 1-6 ölüm; Cehennem boss 1,6-3,5 dk ve 0-4 ölüm. Cehennem'in 3. ve 4. perde bölgeleri bot için hâlâ serttir (1-18 ölüm; en kötüsü Kurye, MAP_004): bot direnç toplamaz.
 
 ## Dünyada ne değişir (sayı değil görüntü)
 | | Nightmare | Hell |

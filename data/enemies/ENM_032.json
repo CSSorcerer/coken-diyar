@@ -1,7 +1,7 @@
 {
  "id": "ENM_032",
  "ad": "Midyeli Hamal",
- "can": 99,
+ "can": 86,
  "hiz": 1.7,
  "hasar": 21,
  "tecrube": 4,
@@ -11,7 +11,7 @@
   "aci": 130,
   "azalt": 0.8,
   "kirilma": 0.35,
-  "dayanim": 1.3,
+  "dayanim": 1.0,
   "donus": 1.5,
   "ciplak_hasar": 0.5,
   "ciplak_hiz": 1.7
@@ -54,7 +54,7 @@
  "yavru": "ENM_030",
  "obek_boyut": [
   1,
-  3
+  2
  ],
  "yasak_ozellik": [
   "zirhli",

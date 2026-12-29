@@ -92,6 +92,7 @@ static func parts(s: RefCounted, i: int) -> bool:
 	if m.has("bolunur"):
 		return true
 	s.fx[i].clear()
+	s.awake[i] = 1 # Uykusunda yanan da ayrılır.
 	s.hp[i] = 1.0
 	m.merge({"bolunur": float(rule["sure"]), "gizli": true, "dokunulmaz": true}, true)
 	s.Moves.play(m, "split", 99.0)

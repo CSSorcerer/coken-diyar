@@ -31,7 +31,7 @@ static func dealt(s: RefCounted, i: int, amount: float, type: String) -> float:
 	return amount * (1.0 - resist(s, i, type)) * Status.weakness(s.fx[i])
 
 static func afflict(s: RefCounted, i: int, kind: String, power: float, time: float) -> bool:
-	if s.mind[i].has("heykel") or (s.mind[i].has("sicrar") and kind in Status.HOLDS): # Heykel zaten buz; havadaki asılı kalmaz.
+	if s.mind[i].has("heykel") or s.mind[i].has("bolunur") or (s.mind[i].has("sicrar") and kind in Status.HOLDS): # Heykel zaten buz; ayrılan cüruf yanarsa ayrılması bitmez; havadaki asılı kalmaz.
 		return false
 	var guard := float((s.defs[s.kind[i]].get("etki_direnc", {}) as Dictionary).get(kind, 0.0))
 	if s.champion[i] == 2 and kind in ["sersem", "korku", "donma"]:

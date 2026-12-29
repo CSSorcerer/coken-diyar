@@ -147,7 +147,7 @@ func test_curuf_koz_ve_bolunme() -> void:
 	s.wake(0)
 	_run(s, 170, Vector3.ZERO)
 	var list: Array = s.packs[-7]["koz"]
-	t.check(list.size() >= 2 and list.size() <= 4, "0,8 saniyede bir köz: %d" % list.size())
+	t.check(list.size() >= 2 and list.size() <= 4, "saniyede bir köz: %d" % list.size())
 	s.tick(STEP, list[-1]["pos"], 0.0)
 	t.check(s.breath.size() == 1 and s.breath[0].has("yanik"), "közde duran yanmalı")
 	s.breath.clear()
@@ -166,6 +166,15 @@ func test_curuf_koz_ve_bolunme() -> void:
 	for k in 2:
 		s.hit(0, 1e5)
 	t.check(s.count() == 0, "yarılar yeniden bölünmemeli")
+	# Yanarak ölen de, ayrılırken ateşe değen de takılıp kalmaz.
+	_put(s, "ENM_034", Vector3(2, 0, 0))
+	s.Harm.afflict(s, 0, "zehir", 1e6, 5.0)
+	for k in 150:
+		_run(s, 1, Vector3(-9, 0, 0))
+		if s.count() == 1:
+			s.Harm.afflict(s, 0, "zehir", 10.0, 5.0)
+	t.check(s.count() == 2, "zehirlenirken de ikiye ayrılmalı: %d" % s.count())
+	s.clear()
 	# Yarıkta ayrılırken karosu düşen, düşer.
 	_put(s, "ENM_034", Vector3(2, 0, 0))
 	s.hit(0, 1e5)

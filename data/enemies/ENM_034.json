@@ -1,19 +1,19 @@
 {
  "id": "ENM_034",
  "ad": "Cüruf",
- "can": 82,
+ "can": 60,
  "hiz": 1.8,
  "hasar": 20,
  "tecrube": 2,
  "model": "MDL_098",
  "davranis": "yuru",
  "iz_birak": {
-  "ara": 0.8,
+  "ara": 1.0,
   "yaricap": 0.75,
   "sure": 3.0,
   "etki": {
    "yanik": [
-    2.4,
+    1.9,
     1.5
    ]
   }

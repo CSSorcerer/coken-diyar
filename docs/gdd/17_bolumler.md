@@ -163,9 +163,9 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 |---|---|---|---|---|---|---|---|---|---|
 | ENM_030 | Drowned Clerk (Boğulmuş Memur) | 20 | 2.7 | 12 | 1 | yakın, damgalar | cübbesinden su akan memur, elinde defter | dalga inerken masasındaydı; damgası işaretler | içindeki su boşalır, giysi kalır |
 | ENM_031 | False Lantern (Sahte Fener) | 48 | 3.0 | 22 | 3 | pusu | sokak feneri; altında ağız | balığın feneri. Bazen sahte altın parıltısı gösterir (%25). Gerçek fenerden farkı: böcek konmaz, alevi rüzgâra ters eğilir | ışık son bir kez davet eder, söner |
-| ENM_032 | Barnacle Porter (Midyeli Hamal) | 99 | 1.7 | 21 | 4 | kalkanlı ağır | kapı kadar geniş, önü midye kaplı | limandan sandık taşıyan hamal. Önden %80 az hasar; ağır yetenek kabuğu kırar | kabuk saçılır, altından sıradan bir adam çıkar, kül olur |
+| ENM_032 | Barnacle Porter (Midyeli Hamal) | 86 | 1.7 | 21 | 4 | kalkanlı ağır | kapı kadar geniş, önü midye kaplı | limandan sandık taşıyan hamal. Önden %80 az hasar; ağır yetenek kabuğu kırar | kabuk saçılır, altından sıradan bir adam çıkar, kül olur |
 | ENM_033 | Ash Scribe (Kül Kâtibi) | 37 | 2.1 | 14 | 3 | yelpaze, yakar | yanık kâğıt cübbe, yüzü yanan bir mektup | yakılanların hepsini ezbere bilen kâtip | satır satır yanar |
-| ENM_034 | Slag (Cüruf) | 82 | 1.8 | 20 | 4 | bölünen, ateş izi | erimiş cam ve kömür yığını, içinde okunmayan yazı | yanmayan mürekkep. Ölünce ikiye bölünür | çekirdek soğur, cam olur |
+| ENM_034 | Slag (Cüruf) | 60 | 1.8 | 20 | 4 | bölünen, ateş izi | erimiş cam ve kömür yığını, içinde okunmayan yazı | yanmayan mürekkep. Ölünce ikiye bölünür | çekirdek soğur, cam olur |
 | ENM_035 | Ticker (Tıkırdak) | 34 | 5.2 | 17 | 2 | tık-tık yürüyen | pirinç tazı, yay kuyruk | kulenin bekçi köpeği; hepsi aynı anda yürür, aynı anda durur (0,7 sn) | yayı boşalır, kendi çevresinde döner |
 | ENM_036 | Second Hand (Saniye Kolu) | 68 | 2.6 | 23 | 5 | düellocu | saat ibresinden bacaklar, tek kılıç | kaybolan saniyelerin kolu. Durduğu an vurursan savuşturur; sersemletme savuşturmayı bozar | ibre yere saplanır, titrer |
 | ENM_037 | The Unsigned (İmzasız) | 31 | 3.6 | 16 | 1.5 | çağrılan, atılır | içi boş gri ulak üniforması | henüz işe alınmamış ulaklar | üniforma çöker, düğmeler yuvarlanır |
@@ -173,9 +173,9 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 **Oyundaki kuralları** (`enemies/act4.gd`: Memur, Fener, Hamal · `act4_ash.gd`: Kâtip, Cüruf · `act4_brass.gd`: Tıkırdak, Saniye Kolu, İmzasız; verideki `akil` seçer, görüntü `act4_view.gd` + `act4_show.gd`, ölümler `fx/deaths_act4.gd` + `deaths_clock.gd`):
 - Memur `damga`: yolu 0,5 sn yanar, ıslak yaprak uçar, işaretler (+%20 hasar alırsın). Sersemleyen damgasını düşürür.
 - Fener: öbeği uyansa da dibine (2,8 m) gelinmeden ya da vurulmadan kıpırdamaz; kalkarken 0,5 sn uyarıyla ağzını kapar. Yemi kalkınca kaybolur.
-- Hamal `kalkan`: önden 130° içinde %80 tutar, saniyede 1,5 radyan döner (yanından dolan). Tek darbede canının %35'i ya da birikip 1,3 katı kabuğu kırar; altındaki adam hızlıdır ama yarım vurur.
+- Hamal `kalkan`: önden 130° içinde %80 tutar, saniyede 1,5 radyan döner (yanından dolan). Tek darbede canının %35'i ya da birikip canı kadarı kabuğu kırar; altındaki adam hızlıdır ama yarım vurur.
 - Kâtip: beş yol 0,5 sn yanar, yanan beş mektup birden uçar. Kül yağarken Kâtip ve Cüruf külün içinden parlar.
-- Cüruf: 0,8 sn'de bir turuncu halkalı köz bırakır (3 sn). Ölünce 0,7 sn ayrılır (dokunulmaz, zararsız), iki yarısı %35 canla kalkar; yarılar bir daha bölünmez.
+- Cüruf: saniyede bir turuncu halkalı köz bırakır (3 sn). Ölünce 0,7 sn ayrılır (dokunulmaz, zararsız), iki yarısı %35 canla kalkar; yarılar bir daha bölünmez.
 - Tıkırdak: tek saat bütün sürü içindir (`tik` / `tak`). Adımın yönü baştan kilitlidir; dururken ısırmaz: vurma zamanıdır.
 - Saniye Kolu: beyaz halkalı kılıç duruşunda vurulan savuşturulur (turuncu değil: tehlike yaklaşmak değil vurmaktır), sersem ya da donma duruşu bozar. Kırpılır, yanında belirir, 0,6 sn sonra saplar, 0,9 sn açık kalır.
 - İmzasız: atılıp sarılır, yarım saniye tutar; atılma kurtarır.

@@ -6,7 +6,7 @@ const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const Banner := preload("res://game/scripts/ui/banner.gd")
 const WIDE := 172.0 ## Bir damganın eni.
 const SLIP_TIME := 8.0
-const SLIP_WAIT := 2.6 ## Bölge adı okunsun, sonra fiş gelsin.
+const SLIP_WAIT := 3.1 ## Bölge adı okunsun, sonra fiş gelsin.
 
 var office: Node
 var _slip := 0.0
@@ -28,6 +28,8 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 func _draw() -> void:
+	if office.main == null or office.n == 0:
+		return
 	var mid := size.x * 0.5
 	Kit.draw(self, "serit", Rect2(mid - 200, -4, 400, 58))
 	for k in office.active.size():

@@ -44,6 +44,19 @@ func _stand(at: Vector3, town: bool) -> void:
 		for k in 3:
 			swarm.Clouds.add(swarm, at + Vector3(k * 3 - 3, 0, -2), 2.6, 9.0)
 		return
+	if main.map_id == "MAP_021": # Son boss: iki kol dönerken dört İmzasız ve havada mektuplar.
+		if not swarm.defs.has("ENM_037"):
+			swarm.defs["ENM_037"] = JSON.parse_string(FileAccess.get_file_as_string("res://data_taslak/enemies/ENM_037.json"))
+		swarm.spawn("BOS_004", main.room.nearest_safe(at + Vector3(0, 0, -4)), 0.0, 0)
+		swarm.wake(0)
+		for k in 15: # Beşi yürür, onu sayaçtaki toplu ölümde ölür.
+			swarm.spawn("ENM_037", main.room.nearest_safe(at + Vector3.RIGHT.rotated(Vector3.UP, k) * 3.0), 0.0)
+		swarm.tick(0.02, at, 0.0) # Aklı kurulsun.
+		var moves: Array = swarm.defs["BOS_004"]["hamleler"]
+		swarm.phase[0] = 4
+		swarm.hp[0] *= 0.2
+		swarm.Moves.begin(swarm, 0, moves.filter(func(m: Dictionary) -> bool: return m["tur"] == "ibre_supur" and int(m["evre"]) == 4)[0], at)
+		return
 	var kinds: Array = ["ENM_002", "ENM_003", "ENM_004", "ENM_005", "ENM_006", "ENM_001"] # 1. perdede hepsi; sonra bölgenin kendi canavarları.
 	if int(map_of(main.map_id).get("perde", 1)) > 1:
 		kinds = main.Acts.living(root.get_node("Db"), map_of(main.map_id), "dusmanlar")

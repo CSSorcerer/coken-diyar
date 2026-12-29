@@ -1586,3 +1586,44 @@ TALE_ZIL_2,Aynı kapı. Bu kez biraz daha uzun açık kaldı.,The same door. It 
 TALE_ZIL_3,Parmağının izi de parladı. Artık sen de çalmışlardansın.,Your fingerprint has begun to shine as well. You are one of the people who rang.
 TALE_IZ,"Küçük, ıslak ayak izleri. Hepsi yukarı çıkıyor. İnen yok.",Small wet footprints on the steps. They all go up. None of them come down.
 CHR_001_CHIME,Geç kaldım mı? Hayır. Daha vurmadı.,Am I late? No. It hasn't struck yet.
+MAP_021_NAME,Bir Dakika Kala,The Minute Before
+BOS_004_NAME,Son Posta Müdürü,The Last Postmaster
+ACT_4_CLOSE,Saat bir kez vurdu.,The clock struck once.
+ACT_4_CLOSE_2,Saat iki kez vurdu. Doğudaki pencerelerden biri açıldı.,"The clock struck twice. To the east, somebody opened a window."
+ACT_4_CLOSE_3,"Saat vurdu, sonra çalışmaya devam etti. Bir dakika, sonra bir dakika daha.","The clock struck, and then went on running. One minute, and then one more."
+ACT_4_CLOSE_4,Saat üç kez vurdu. Masada yarının mektupları seni bekliyordu.,"The clock struck three times. On the desk, tomorrow's letters were waiting for you."
+END_NORMAL_1,"Müdür dizinin üstüne çöktü. Koliye baktı, adını okudu, eli uzandı. Sonra yelkovana uzandı.","The Postmaster went down on one knee. He looked at the parcel, and read his own name, and reached out. Then he reached past it, for the minute hand."
+END_NORMAL_2,Kapıda bir kâğıt vardı: BİRİNCİ DENEME. EVDE YOKTUNUZ.,There was a slip on the door. FIRST ATTEMPT. SORRY WE MISSED YOU.
+END_NORMAL_3,"Ama saat bir kez vurmuştu, ve o gece hiçbir köy düşmedi. Koliyi sırtına aldın. Yol, yeniden, en baştan.","But the clock had struck once, and no village fell that night. You put the parcel on your back. The road again, from the beginning."
+END_NIGHTMARE_1,Bu kez kapıyı açtı. İmzaladı. Koliyi iki eliyle tuttu ve sıcaklığını duydu.,This time he opened the door. He signed. He held the parcel in both hands and felt that it was warm.
+END_NIGHTMARE_2,"Bu adreste böyle biri yok, dedi. Uzun zamandır yok.","No one by that name at this address, he said. Not for a long time."
+END_NIGHTMARE_3,"İKİNCİ DENEME. Saat iki vurdu. Doğuda, çok uzakta, gök bir ton açıldı.","SECOND ATTEMPT. The clock struck twice. Far to the east, the sky went one shade lighter."
+END_HELL_1,SON BİLDİRİM.,FINAL NOTICE.
+END_CHOICE_DELIVER,Koliyi ver,Deliver the parcel
+END_CHOICE_RETURN,Koliyi Elif'e götür,Return it to Elif
+END_DELIVER_1,"İpi çözdü. İçinde küçük bir fener vardı, hâlâ yanıyordu, ve bir çocuğun el yazısı: Geç çalışınca yolunu bul diye.","He untied the string. Inside was a small lantern, still lit, and a card in a child's hand: So you can find your way home when you work late."
+END_DELIVER_2,"Saat üçüncü kez vurdu ve durmadı. Haber geldi. Dalga indi. Vardiya bitti. Güneş, biraz mahcup, doğdu.","The clock struck a third time and did not stop. The news arrived. The wave fell. The shift ended. The sun came up, a little embarrassed."
+END_DELIVER_3,"Düşen yerler geri gelmedi. Ama bir daha hiçbir yer düşmedi. Kızın durduğu basamakta bir pul kaldı, daha ıslaktı.","What had fallen did not come back. But nothing fell again. On the step where the girl used to stand there was one stamp, still wet."
+END_RETURN_1,"Koliyi açmadın. Basamakta bekleyen kıza götürdün. Aldı, güldü, ve feneri tanıdı.","You did not open it. You took it back down the stairs, to the girl who had been waiting on every step. She took it, and laughed, because she knew the lantern."
+END_RETURN_2,Yolu artık görüyordu. Eve gitti.,She could see the way now. She went home.
+END_RETURN_3,Yukarıda bir sandalye boş kaldı. Birinin diyarın mektuplarını taşıması gerekir. Kapıya senin adını yazdılar.,Upstairs there was an empty chair. Someone has to carry the realm's letters. They have painted your name on the door.
+BOS_004_SAY_1,Mesai bitti. Daha doğrusu bitmeyecek. Yarın gelin.,"We are closed. Or rather, we will never close. Come back tomorrow."
+BOS_004_SAY_2,O kolinin ağırlığını biliyorum. Bir çocuk kadar. Taşıma onu buraya.,I know what that parcel weighs. About as much as a child. Do not bring it up here.
+BOS_004_SAY_3,Bir dakika. Yalnız bir dakika istedim.,One minute. All I asked for was one minute.
+BOS_004_SAY_4,"Haber gelmezse, olmamıştır.","If the news never comes, it never happened."
+BOS_004_DIE,Kapıyı... çalabilirdin.,You could have... knocked.
+BOS_004_CHR_005,Usta. Bana durdurmayı öğrettin. Başlatmayı neden öğretmedin?,Master. You taught me how to stop it. Why did you never teach me how to start?
+BOS_004_CHR_001,On üçüncü. Ötekiler kapıyı çalıp beklerdi. Sen de öyle yap.,"The thirteenth. The others knocked, and waited. Do as they did."
+BOS_004_CHR_002,"Magister. Onu bir daha çağırmayın. Güneş gelirse, sabah olur. Sabah olursa, haber.","Magister. Do not call it again. If the sun comes, it is morning. If it is morning, there is news."
+BOS_004_CHR_003,"Tarikat yemeği ılık saklar, bilirim. Ben de bir dakikayı sakladım. Aynı şey.","Your order keeps a supper warm, I know. I have kept a minute. It is the same thing."
+BOS_004_CHR_004,Hanımefendi. Kocanıza da söyledim: kimseyi gömmeyin. Kimse varmadı.,Madam. I told your husband too: bury no one. No one has arrived.
+LETTER_DELIVER,Koli,The parcel
+LETTER_DELIVER_DO,Koliyi teslim et,Deliver the parcel
+END_SLIP_1,BİRİNCİ DENEME,FIRST ATTEMPT
+END_SLIP_SORRY,Evde yoktunuz.,Sorry we missed you.
+END_DOOR_TITLE,POSTA MÜDÜRÜ,POSTMASTER
+END_HERO_CHR_001,"Kolinin sırtındaki yeri hâlâ sıcaktı. Kurye çantasını düzeltti ve yolun geri kalanını, bu kez boş elle, yürüdü.","The place on your back where it had been was still warm. The Courier straightened the strap, and walked the rest of the road with nothing to carry."
+END_HERO_CHR_002,"Tavuk Büyücüsü boğazını temizledi. O sabah çağırması gerekmedi. Yine de öttü, ayıp olmasın diye.","The Chicken Mage cleared her throat. That morning it did not need calling. She crowed anyway, so as not to seem rude."
+END_HERO_CHR_003,"Buzdolabı Şövalyesi kapağını araladı. İçeride bir tabak daha vardı. Akşama döneceğini söyleyen biri, sonunda dönebilirdi.",The Fridge Knight opened the door a crack. There was one plate left inside. Someone who had said they would be home by evening could now be on their way.
+END_HERO_CHR_004,"Mezarcı Nine küreğini omzuna aldı. Eve gidelim, dedi yanındaki boşluğa. Boşluk kapıyı ona tuttu.","Granny Gravedigger put the spade on her shoulder. Home, then, she said to the empty air beside her. The empty air held the door."
+END_HERO_CHR_005,Saatçi borcunu ödedi: tam bir dakika. Sonra oturup ilk kez saatin çalışmasını dinledi.,"The Clockmaker had paid it back: one minute, exactly. Then they sat down and, for the first time, listened to it run."

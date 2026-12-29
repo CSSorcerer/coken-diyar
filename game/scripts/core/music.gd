@@ -4,7 +4,7 @@ extends Node
 
 const RISE := 1.4 ## Katmanın yükselme süresi (sn).
 const FALL := 2.6
-const BOSS := "arena" ## Boss müziği bu bölgede yazılıdır.
+const BOSS := "arena" ## Kendi boss müziği olmayan bölgede bununki çalar.
 
 var audio: Node ## core/audio.gd
 var stage := 1 ## Boss evresi: her evre bir katman ekler.
@@ -34,11 +34,14 @@ func change(wanted: String) -> void:
 func layers_of(what: String) -> Array:
 	var plan: Dictionary = audio.region["muzik"]
 	if what == "boss":
-		return audio.config["bolgeler"][BOSS]["muzik"]["boss%d" % stage]
+		return _boss_plan().get("boss%d" % stage, _boss_plan()["boss1"])
 	return plan.get(what, plan["sakin"])
 
+func _boss_plan() -> Dictionary:
+	return audio.region["muzik"] if audio.region["muzik"].has("boss1") else audio.config["bolgeler"][BOSS]["muzik"]
+
 func _set_of(what: String) -> Array:
-	var plan: Dictionary = audio.config["bolgeler"][BOSS]["muzik"] if what == "boss" else audio.region["muzik"]
+	var plan: Dictionary = _boss_plan() if what == "boss" else audio.region["muzik"]
 	var out: Array = []
 	for key: String in plan:
 		if key.begins_with("boss") == (what == "boss"):

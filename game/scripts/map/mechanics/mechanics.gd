@@ -8,7 +8,7 @@ signal did(what: String, at: Vector3, data: Dictionary) ## Oyun olayı: görev v
 const KINDS := {"spor_bulutu": "spores", "ziplatan_sapka": "caps", "parlak_mantar": "glowcaps", "kaygan_buz": "ice", "buz_cokmesi": "cracking", "ray": "rails",
 	"karanlik": "dark", "ruzgar": "wind", "durgun_balon": "still", "soguk": "chill", "buz_ada": "floes",
 	"asili_dalga": "hanging", "su_perdesi": "curtain",
-	"bant": "belt", "kul_yagmuru": "ash", "durus": "halt", "cark": "cogs", "hikaye": "tales"}
+	"bant": "belt", "kul_yagmuru": "ash", "durus": "halt", "cark": "cogs", "hikaye": "tales", "kadran": "dial_fall"}
 const FIRST := ["ray", "bant", "cark"]
 const Floes := preload("res://game/scripts/map/mechanics/floes.gd")
 
@@ -120,6 +120,8 @@ func _sprout(data: Dictionary) -> void:
 			Floes.darken(self, data)
 		"buz_kir":
 			Floes.shatter(self, data)
+		"kadran_isigi", "saat_cok", "kadran_kir": # Son arena.
+			open("kadran").turn(data["tur"])
 	var kind: String = data.get("yerine", data.get("birakir", ""))
 	if not KINDS.has(kind):
 		return

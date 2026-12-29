@@ -103,7 +103,7 @@ func _boss() -> int:
 	if swarm == null or main == null or main.town.inside:
 		return -1
 	var boss: int = swarm.boss_index()
-	return boss if boss >= 0 and swarm.awake[boss] else -1
+	return boss if boss >= 0 and swarm.awake[boss] and not swarm.mind[boss].has("diz") else -1
 
 ## Merdivenin yönünü gösteren tabela oku.
 func _draw_exit_arrow() -> void:

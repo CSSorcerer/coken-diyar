@@ -86,6 +86,7 @@ static func strike_hero(player: Node3D, s: RefCounted, amount: float, invuln: fl
 	s.breath.clear()
 	if amount <= 0.0 or player.is_dashing() or h.invulnerable > 0.0:
 		return
+	amount *= 1.0 + float((player.fx.get("isaret", {}) as Dictionary).get("guc", 0.0)) # "Teslim edilemedi" damgası: o sürerken her darbe daha ağır.
 	if player.guard.is_valid() and player.guard.call(amount, s.blow):
 		h.invulnerable = maxf(h.invulnerable, invuln)
 		return

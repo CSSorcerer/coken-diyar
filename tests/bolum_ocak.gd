@@ -45,8 +45,10 @@ func test_ocak_ve_kule_dosemesi() -> void:
 					t.check(absf(wrapf(entry[3], -180.0, 180.0)) <= 25.01, "%s: %s arkasını dönmüş" % [id, part])
 				t.check(tile != a["start"] and tile != a["exit"], "%s: girişte ya da çıkışta %s" % [id, part])
 				t.check((a["rows"][y] as String)[x] != "T", "%s: tuzakta %s" % [id, part])
+				if id == "MAP_021" and y <= 2: # Müdür'ün odası: karosunu map/mechanics/dial_fall.gd doldurur.
+					continue
 				t.check((grid.state[tile] == TileGrid.SUTUN) == Furnisher.SOLID.has(part), "%s: %s yanlış karoda" % [id, part])
-			t.check(clocks == (3 if id == "MAP_005" else 0), "%s tohum %d: %d hizmet saati" % [id, s, clocks])
+			t.check(clocks == {"MAP_005": 3, "MAP_021": 1}.get(id, 0), "%s tohum %d: %d hizmet saati" % [id, s, clocks])
 			t.check(grid.is_connected_without([] as Array[int]), "%s: yol koptu" % id)
 			a["room"].free()
 		for part: String in WANT[id]:

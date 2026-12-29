@@ -253,7 +253,7 @@
  },
  "BOS_004": {
   "ad": "Son Posta Müdürü",
-  "status": "planned"
+  "status": "active"
  },
  "BOS_005": {
   "ad": "Boss 5",
@@ -1157,7 +1157,7 @@
  },
  "MAP_021": {
   "ad": "Bir Dakika Kala",
-  "status": "planned"
+  "status": "active"
  },
  "MAP_022": {
   "ad": "Kayıp Eşya",
@@ -3624,6 +3624,82 @@
  },
  "SFX_256": {
   "ad": "kedi yer ve mırlar: küçük lokmalar, boğazda titreşim",
+  "status": "active"
+ },
+ "MUS_013": {
+  "ad": "son boss: tik tak üstünde hep yarım kalan ezgi",
+  "status": "active"
+ },
+ "MUS_014": {
+  "ad": "son boss 3. evre katmanı: geriye çalan çanlar",
+  "status": "active"
+ },
+ "MUS_015": {
+  "ad": "son boss 4. evre katmanı: iki kol birden",
+  "status": "active"
+ },
+ "MUS_016": {
+  "ad": "bekleyiş: ezginin son cümlesi, son notası yok",
+  "status": "active"
+ },
+ "MUS_017": {
+  "ad": "son: ezgi ilk kez tamamlanır",
+  "status": "active"
+ },
+ "SFX_237": {
+  "ad": "Müdür konuşur: kısık, kâğıt hışırtılı",
+  "status": "active"
+ },
+ "SFX_238": {
+  "ad": "Müdür yaralanır: soluğunu tutar",
+  "status": "active"
+ },
+ "SFX_239": {
+  "ad": "deste açılır, dokuz zarf fırlar",
+  "status": "active"
+ },
+ "SFX_240": {
+  "ad": "damga iner: ıslak mürekkep, tahta sap, çatlayan cam",
+  "status": "active"
+ },
+ "SFX_241": {
+  "ad": "Müdür katlanır: mektup gibi, bir anda",
+  "status": "active"
+ },
+ "SFX_242": {
+  "ad": "kadranın kolu yatağından kopar",
+  "status": "active"
+ },
+ "SFX_243": {
+  "ad": "kol döner: demir uğultu, geçen rüzgâr",
+  "status": "active"
+ },
+ "SFX_244": {
+  "ad": "zaman durur: bütün sesler çekilir, tik geriye işler",
+  "status": "active"
+ },
+ "SFX_245": {
+  "ad": "zaman akar: asılı mektuplar birden iner",
+  "status": "active"
+ },
+ "SFX_246": {
+  "ad": "geri sarar: kurulan yay, tersinden adımlar",
+  "status": "active"
+ },
+ "SFX_247": {
+  "ad": "bir saat dilimi düşer: mine kırılır, pirinç kopar",
+  "status": "active"
+ },
+ "SFX_248": {
+  "ad": "kadran kırılır: cam göbekten kıyıya yarılır",
+  "status": "active"
+ },
+ "SFX_249": {
+  "ad": "diz çöker: düşen yelkovan, eteğin hışırtısı, uzun soluk",
+  "status": "active"
+ },
+ "SFX_250": {
+  "ad": "Büyük Saat vurur: yıllar sonra ilk kez",
   "status": "active"
  }
 }

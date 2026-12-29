@@ -1,9 +1,9 @@
 {
  "id": "BOS_004",
  "ad": "Son Posta Müdürü",
- "can": 3800,
+ "can": 1130,
  "hiz": 2.2,
- "hasar": 30,
+ "hasar": 25,
  "evre_esikleri": [
   0.75,
   0.5,
@@ -24,12 +24,15 @@
   1.5
  ],
  "direnc": {
-  "zehir": 0.5
+  "zehir": 0.5,
+  "ates": 0.62
  },
  "etki_direnc": {
-  "kanama": 0.5
+  "kanama": 0.5,
+  "donma": 1.0,
+  "sersem": 0.5
  },
- "cagri_sinir": 16,
+ "cagri_sinir": 5,
  "hamleler": [
   {
    "tur": "yelpaze",
@@ -40,36 +43,45 @@
    "klip": "throw",
    "adet": 9,
    "aci": 100,
-   "mermi_hizi": 7.5
+   "mermi_hizi": 7.5,
+   "cizim": "muhurlu"
   },
   {
    "tur": "alan",
    "evre": 1,
+   "son_evre": 3,
    "uyari": 0.9,
    "bekleme": 3.4,
    "hasar": 1.0,
    "klip": "stamp",
    "yaricap": 2.5,
    "adet": 1,
-   "etki": {
-    "isaret": [
-     0.25,
-     6.0
-    ]
+   "olay": "damga",
+   "vurus": {
+    "tur": "fiziksel",
+    "etki": {
+     "isaret": [
+      0.25,
+      6.0
+     ]
+    }
    }
   },
   {
    "tur": "isinlan_vur",
    "evre": 1,
-   "uyari": 0.7,
+   "son_evre": 3,
+   "uyari": 0.8,
    "bekleme": 6.0,
    "hasar": 1.0,
    "klip": "lunge",
-   "menzil": 12.0
+   "yaricap": 2.0,
+   "klip_sn": 1.1
   },
   {
    "tur": "cagir",
    "evre": 2,
+   "son_evre": 3,
    "uyari": 1.0,
    "bekleme": 14.0,
    "hasar": 0.0,
@@ -80,13 +92,17 @@
   {
    "tur": "ibre_supur",
    "evre": 2,
+   "son_evre": 3,
    "uyari": 1.1,
-   "bekleme": 9.0,
+   "bekleme": 11.0,
    "hasar": 1.1,
    "klip": "sweep",
    "kol": 1,
    "tur_sn": 6.0,
-   "sure": 5.0
+   "boy": [
+    9.3
+   ],
+   "savurma": 7.0
   },
   {
    "tur": "zaman_dur",
@@ -94,65 +110,80 @@
    "uyari": 1.4,
    "bekleme": 16.0,
    "hasar": 0.0,
+   "mermi_hasar": 0.9,
    "klip": "stop",
    "sure": 1.6,
    "muaf_alan": 3.0,
-   "mermi": 16
+   "mermi": 16,
+   "yaricap": 2.1
   },
   {
    "tur": "geri_sar",
    "evre": 3,
    "uyari": 0.0,
-   "bekleme": 25.0,
+   "bekleme": 5.0,
    "hasar": 0.0,
    "klip": "rewind",
+   "klip_sn": 1.2,
    "can": 0.05,
-   "sn": 4.0
+   "sn": 4.0,
+   "kez": 1
   },
   {
    "tur": "ibre_supur",
    "evre": 4,
    "uyari": 1.0,
-   "bekleme": 8.0,
+   "bekleme": 12.0,
    "hasar": 1.1,
    "klip": "sweep",
    "kol": 2,
    "tur_sn": 7.0,
-   "sure": 6.0
+   "boy": [
+    9.3,
+    9.3
+   ],
+   "savurma": 6.0
   },
   {
    "tur": "alan",
    "evre": 4,
-   "uyari": 0.8,
-   "bekleme": 2.6,
+   "uyari": 0.9,
+   "bekleme": 3.0,
    "hasar": 1.0,
    "klip": "stamp",
    "yaricap": 2.2,
    "adet": 3,
-   "desen": "kovala"
+   "ara_sn": 0.12,
+   "olay": "damga",
+   "vurus": {
+    "tur": "fiziksel",
+    "etki": {
+     "isaret": [
+      0.25,
+      6.0
+     ]
+    }
+   }
   }
  ],
  "arena": [
   {
    "evre": 2,
-   "tur": "kadran_isigi",
-   "rakam": 12
+   "tur": "kadran_isigi"
   },
   {
    "evre": 3,
-   "tur": "kenar_cok",
-   "halka": 2,
-   "desen": "saat_yonu"
+   "tur": "saat_cok"
   },
   {
    "evre": 4,
-   "tur": "kadran_kir",
-   "kalan": "ibre_ve_gobek",
-   "capraz": true
+   "tur": "kadran_kir"
   }
  ],
  "son": {
   "tur": "teslim",
   "sure": 6.0
- }
+ },
+ "gecis_sn": 2.0,
+ "uyanma_m": 16
 }

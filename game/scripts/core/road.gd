@@ -9,6 +9,7 @@ const SayLines := preload("res://game/scripts/town/say_lines.gd")
 const Speech := preload("res://game/scripts/town/speech.gd")
 const Save := preload("res://game/scripts/core/save.gd")
 const Soup := preload("res://game/scripts/quests/soup.gd")
+const LastPost := preload("res://game/scripts/core/last_post.gd")
 const HUSH := 3.0 ## Boss öldükten sonraki sessizlik (sn).
 const CHAT_EVERY := 14.0 ## Aynı kişi bu süre geçmeden kendiliğinden yeniden konuşmaz.
 const OLD_BOSS := {"QST_004": "BOS_001", "QST_014": "BOS_002", "QST_019": "BOS_003", "QST_024": "BOS_004"} ## Bosslar kayda girmeden önceki kayıtlar görevden anlaşılır.
@@ -19,6 +20,7 @@ var speech := Speech.new()
 var act_screen := ActScreen.new()
 var letters := LettersScreen.new()
 var soup := Soup.new()
+var last_post := LastPost.new() ## Son teslimat (MAP_021).
 var _cues: Array = [] ## Sıradaki perde ekranları: [bekleme sn, anahtar].
 var _open_at := -1.0 ## İleri yolun açılmasına kalan süre; < 0: beklenmiyor.
 var _spoke := {} ## Kişi -> son konuştuğu an.
@@ -40,6 +42,8 @@ func setup(main_node: Node3D) -> void:
 	ui.add_child(letters)
 	add_child(soup)
 	soup.setup(main)
+	add_child(last_post)
+	last_post.setup(main)
 	_post = Db.read_json("res://data/mektuplar.json")
 	var journey: RefCounted = main.hero.journey
 	for quest: String in OLD_BOSS:
@@ -100,13 +104,15 @@ func _boss_fell() -> void:
 	journey.mark(journey.bosses, boss)
 	main.quests.on_boss(boss)
 	var hush := float(Acts.act(act).get("sessizlik_sn", HUSH)) # Uzun ölüm sahnesi bitmeden söz açılmaz.
-	_cue(hush, "ACT_%d_CLOSE" % act)
+	_cue(hush, last_post.close_key("ACT_%d_CLOSE" % act))
 	if way_on() != "":
 		_open_at = hush
 
 ## Arenadan ileriye giden yol; sıradaki perde açık değilse "".
 func way_on() -> String:
 	var act := Acts.arena_of(main.map_id)
+	if act == Acts.all().size() and main.hero.journey.bosses.has(Acts.act(act)["boss"]) and Db.has_id(Acts.act(act)["konak"]):
+		return Acts.act(act)["konak"] # Son perde: yol eve döner.
 	if act == 0 or not Acts.is_open(Db, act + 1) or not main.hero.journey.bosses.has(Acts.act(act)["boss"]):
 		return ""
 	return Acts.door(Db, act + 1)
@@ -141,6 +147,9 @@ func _leave_letter(at: Vector3) -> void:
 		main.get_node("Emanetler").drop_letter(id, main.room.nearest_safe(at))
 
 func read_letter(id: String) -> void:
+	if id == LastPost.OFFER: # Okunan mektup değil: kolinin kendisi veriliyor.
+		last_post.deliver()
+		return
 	var journey: RefCounted = main.hero.journey
 	journey.mark(journey.letters, id)
 

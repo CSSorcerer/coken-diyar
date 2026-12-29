@@ -181,6 +181,14 @@ static func _dial(f: RefCounted) -> void:
 		var at := Vector2i((half + way * (half.x - 0.95)).floor())
 		if f.open_tiles.has(at):
 			f.lamp(at, -way)
+	# On ikinin üstü Müdür'ün odasıdır (map/mechanics/dial_fall.gd): saatli kemerin gözünde kapı, solda hiç vurmayan çan, sağda kendi saati ve numara makinesi.
+	f.put("kemer", Vector2i(half) + Vector2i(0, -6), 0.0, -0.2, 0.0, 0.98)
+	f.put("can_buyuk", Vector2i(half) + Vector2i(-2, -5), -0.35, 0.1, 14.0, 0.85)
+	f.put("regulator", Vector2i(half) + Vector2i(2, -5), 0.2, -0.35, -14.0, 0.95)
+	f.put("numara_makinesi", Vector2i(half) + Vector2i(2, -5), -0.75, 0.5, -20.0, 0.9)
+	for x in range(-2, 3):
+		for y in range(-6, -3):
+			f.open_tiles.erase(Vector2i(half) + Vector2i(x, y))
 	var left := ["disli_kucuk", "moloz_4", "mektup_yigini_0", "moloz_2", "sarkac_agirlik", "moloz_4", "disli_kucuk", "mumlar"]
 	for at: Vector2i in f.shuffled(f.open_tiles.keys()):
 		var far := (Vector2(at) + Vector2(0.5, 0.5) - half).length()

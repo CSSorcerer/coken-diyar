@@ -4,6 +4,6 @@
   {"perde": 1, "konak": "", "ilk": "MAP_009", "gecitler": ["MAP_009", "MAP_001", "MAP_007"], "arena": "MAP_008", "boss": "BOS_001"},
   {"perde": 2, "konak": "MAP_011", "ilk": "MAP_012", "gecitler": ["MAP_002", "MAP_013"], "arena": "MAP_014", "boss": "BOS_002", "sessizlik_sn": 9.6},
   {"perde": 3, "konak": "MAP_015", "ilk": "MAP_016", "gecitler": ["MAP_003", "MAP_017"], "arena": "MAP_018", "boss": "BOS_003", "sessizlik_sn": 10.4},
-  {"perde": 4, "konak": "MAP_019", "ilk": "MAP_004", "gecitler": ["MAP_004", "MAP_006", "MAP_005"], "arena": "MAP_021", "boss": "BOS_004"}
+  {"perde": 4, "konak": "MAP_019", "ilk": "MAP_004", "gecitler": ["MAP_004", "MAP_006", "MAP_005"], "arena": "MAP_021", "boss": "BOS_004", "sessizlik_sn": 9.0}
  ]
 }

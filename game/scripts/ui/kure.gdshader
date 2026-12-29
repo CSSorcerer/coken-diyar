@@ -1,5 +1,5 @@
 shader_type canvas_item;
-// Can ve mana küresi: tek çizimde iki küre. Köşe rengi: r doluluk, g tür (0 can, 1 mana), b çalkantı, a çatlak.
+// Can ve mana küresi: tek çizimde iki küre. Köşe rengi: r doluluk, g tür (0 can, 1 mana), b çalkantı, a: canda çatlak, kaynakta borç (Saatçi'nin dakikası).
 // TEXTURE: R akan leke, G cam çatlağı, B kabarcık lekesi (tools/arayuz/atlas.py: glass).
 // Sağ kürenin üç tonu sınıfın kaynağına göredir (CHR `kaynak.renk`); verilmezse mananın mavisi.
 uniform vec3 kaynak_derin = vec3(0.01, 0.03, 0.16);
@@ -55,10 +55,20 @@ void fragment() {
 	col += vec3(0.95, 0.92, 1.0) * shine * 0.55;
 	col += vec3(1.0, 0.72, 0.38) * smoothstep(0.17, 0.0, abs(r - 0.86)) * smoothstep(0.35, 1.0, dot(normalize(p + 1e-4), normalize(vec2(0.55, 0.8)))) * 0.42;
 	// Çatlak: can azaldıkça merkezden kenara yürür.
+	float owed = orb.a * orb.g;
+	float broken = orb.a * (1.0 - orb.g);
 	float line = texture(TEXTURE, UV).g;
-	float reach = sqrt(orb.a) * 0.85;
-	float crack = (1.0 - smoothstep(0.02, 0.07, line)) * step(length(UV - vec2(0.62, 0.36)), reach) * step(0.01, orb.a);
+	float reach = sqrt(broken) * 0.85;
+	float crack = (1.0 - smoothstep(0.02, 0.07, line)) * step(length(UV - vec2(0.62, 0.36)), reach) * step(0.01, broken);
 	col = mix(col, vec3(0.93, 0.90, 0.98), crack * 0.75);
-	col *= 1.0 - 0.6 * (1.0 - smoothstep(0.07, 0.16, line)) * step(length(UV - vec2(0.62, 0.36)), reach) * step(0.01, orb.a) * (1.0 - crack);
+	col *= 1.0 - 0.6 * (1.0 - smoothstep(0.07, 0.16, line)) * step(length(UV - vec2(0.62, 0.36)), reach) * step(0.01, broken) * (1.0 - crack);
+	// Borç: camın içinde kırmızı kenar. On ikiden saat yönünde dolar, tam tur en büyük borçtur; dakika çentikleri sönük kalır.
+	float turn = fract(atan(p.x, -p.y) / 6.2831853);
+	float edge = smoothstep(0.74, 0.80, r) * (1.0 - smoothstep(0.93, 0.97, r));
+	float notch = 0.55 + 0.45 * smoothstep(0.10, 0.22, abs(fract(turn * 30.0) - 0.5) * 2.0);
+	float due = step(turn, owed) * step(0.001, owed);
+	float pulse = 0.75 + 0.25 * sin(TIME * 6.2831853); // Saniyede bir.
+	col = mix(col, vec3(0.95, 0.10, 0.07) * pulse * notch, edge * due);
+	col += vec3(0.55, 0.03, 0.03) * smoothstep(0.35, 0.80, r) * (1.0 - edge) * min(owed * 3.0, 1.0) * 0.45 * pulse;
 	COLOR = vec4(col, inside);
 }

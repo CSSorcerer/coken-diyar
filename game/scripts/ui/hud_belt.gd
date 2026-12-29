@@ -100,7 +100,7 @@ func _draw_slots() -> void:
 			if id == "":
 				continue
 			wait = clampf(book.cooldowns.get(id, 0.0) / book.wait_of(id), 0.0, 1.0)
-			Kit.draw(self, Kit.skill_icon(id), box, Color.WHITE if book.vitals.mana >= book.mana_of(id) else Color(0.35, 0.4, 0.75))
+			Kit.draw(self, Kit.skill_icon(id), box, Color.WHITE if book.vitals.mana + book.vitals.debt >= book.mana_of(id) else Color(0.35, 0.4, 0.75))
 		waits.append(Rect2(box.position, Vector2(box.size.x, box.size.y * wait)))
 	var belt: Array = main.inventory.belt
 	for k in int(main.inventory.belt_size):

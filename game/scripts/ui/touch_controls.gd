@@ -145,7 +145,7 @@ func _draw() -> void:
 			continue
 		var id: String = book.slots[slot]
 		var left: float = book.cooldowns.get(id, 0.0)
-		var usable: bool = left <= 0.0 and book.vitals.mana >= book.mana_of(id)
+		var usable: bool = left <= 0.0 and book.vitals.mana + book.vitals.debt >= book.mana_of(id)
 		_disc(Kit.skill_icon(id), a + SKILL_OFFSETS[slot], SKILL_RADIUS * 0.76, Color.WHITE if usable else Color(0.4, 0.42, 0.6))
 		if left > 0.0:
 			arcs.append([a + SKILL_OFFSETS[slot], SKILL_RADIUS, 1.0 - left / book.wait_of(id)])

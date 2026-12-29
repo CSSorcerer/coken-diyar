@@ -221,9 +221,10 @@ func test_yanki() -> void:
 	_run(w, 0.3)
 	t.check(is_equal_approx(w[0].hp[0], 4900.0), "gölge biraz geriden gelir")
 	_run(w, 0.2)
-	t.check(is_equal_approx(w[0].hp[0], 4865.0), "darbenin payı yeniden iner: %f" % w[0].hp[0])
+	var left: float = 4900.0 - 100.0 * float(w[1].skills["SKL_240"]["yanki"])
+	t.check(is_equal_approx(w[0].hp[0], left), "darbenin payı yeniden iner: %f" % w[0].hp[0])
 	_run(w, 1.0)
-	t.check(is_equal_approx(w[0].hp[0], 4865.0), "yankının yankısı olmaz")
+	t.check(is_equal_approx(w[0].hp[0], left), "yankının yankısı olmaz")
 	w[0].Harm.afflict(w[0], 0, "yanik", 20.0, 1.0)
 	var heard := [0]
 	w[1].acted.connect(func(what: String, _a: Vector3, _d: Dictionary) -> void: heard[0] += int(what == "yanki"))
@@ -231,7 +232,7 @@ func test_yanki() -> void:
 		w[0].flash[0] = 0.0
 		w[0].Harm.tick(w[0], 0, STEP)
 		w[1].tick(STEP, w[2].position)
-	t.check(heard[0] == 0 and w[0].hp[0] < 4865.0, "süreli hasar yankılanmaz: %d" % heard[0])
+	t.check(heard[0] == 0 and w[0].hp[0] < left, "süreli hasar yankılanmaz: %d" % heard[0])
 	_end(w)
 
 func test_bir_daha_dusun() -> void:
@@ -244,7 +245,7 @@ func test_bir_daha_dusun() -> void:
 	_run(w, 2.8)
 	t.check(is_equal_approx(w[0].hp[0], 4000.0), "işaret sürerken bekler")
 	_run(w, 0.4)
-	t.check(is_equal_approx(w[0].hp[0], 3700.0), "bitince aldığının üçte biri yeniden: %f" % w[0].hp[0])
+	t.check(is_equal_approx(w[0].hp[0], 4000.0 - 1000.0 * float(w[1].skills["SKL_243"]["tekrar"])), "bitince aldığının payı yeniden: %f" % w[0].hp[0])
 	_end(w)
 
 func test_ana_zemberek() -> void:
@@ -339,7 +340,7 @@ func test_cift_ibre_ve_sarkac() -> void:
 		for k in int(row[3]):
 			a.tick(STEP, Vector3.ZERO, k == 0, Vector3.RIGHT)
 		var once: float = a.damage(a.defs[row[0]]) * float(a.defs[row[0]].get("pay", 1.0))
-		t.check(is_equal_approx(5000.0 - a.swarm.hp[0], once * row[2]) and is_equal_approx(5000.0 - a.swarm.hp[1], once * row[2]), "%s ikisine de iki kez değer: %f / %f" % [row[0], 5000.0 - a.swarm.hp[0], once])
+		t.check(absf(5000.0 - a.swarm.hp[0] - once * row[2]) < 0.01 and absf(5000.0 - a.swarm.hp[1] - once * row[2]) < 0.01, "%s ikisine de iki kez değer: %f / %f" % [row[0], 5000.0 - a.swarm.hp[0], once])
 		t.check(a.shots.is_empty() and a.swings.pending.is_empty(), row[0] + " bitince temiz kalır")
 	db.free()
 

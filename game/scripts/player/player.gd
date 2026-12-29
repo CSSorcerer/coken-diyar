@@ -30,6 +30,7 @@ var solids: RefCounted ## Süslere çarpma (map/solids.gd); atılırken üstünd
 var fx := {} ## Durum etkileri (skills/status.gd).
 var guard := Callable() ## (hasar, darbe) -> bool: darbeyi yetenek karşıladıysa true.
 var haste := 0.0 ## Yeteneklerden gelen geçici hız artışı.
+var timeless := false ## Saatçi: durgun balon onu yavaşlatamaz (CHR `zamansiz`).
 var carried := false ## Yetenek kahramanı taşırken yürünmez.
 var steer := Vector2.ZERO ## Farenin yürütme yönü; klavye ve çubuk önceliklidir.
 var facing := Vector2.DOWN
@@ -42,6 +43,7 @@ func setup(data: Dictionary, floor_half: float) -> void:
 	dash_distance = data["atilma"]["mesafe"]
 	dash_time = data["atilma"]["sure"]
 	dash_cooldown = data["atilma"]["bekleme"]
+	timeless = data.has("zamansiz")
 	half_extent = floor_half
 	half_depth = floor_half
 	health.setup(data["can"])
@@ -104,6 +106,8 @@ func step(delta: float, input: Vector2, dash: bool) -> void:
 	move += input.limit_length(1.0) * current_speed * walk_time
 	if terrain and not carried:
 		move = terrain.stride(move, delta, _dash_left > 0.0)
+		if timeless:
+			move /= maxf(terrain.drag(position), 0.05)
 
 	move += Vector2(push.x, push.z) * delta
 	push = push.move_toward(Vector3.ZERO, delta * 18.0)

@@ -3,92 +3,14 @@ BOS_001_SAY_1,Yer hazır. Yat.,Your place is ready. Lie down.
 BOS_001_SAY_2,Yarım bırakmam. Hiç bırakmadım.,I don't leave work half done. Never have.
 BOS_001_SAY_3,Herkese yer var. Herkese... yer var.,There's room for everyone. There's room... for everyone.
 BOS_001_DIE,Benimkini... biraz geniş kazdım.,I dug mine... a little wide.
-BOS_004_NAME,Son Posta Müdürü,The Last Postmaster
-MAP_021_NAME,Bir Dakika Kala,The Minute Before
 MAP_020_NAME,Ölü Mektuplar Dairesi,Dead Letter Office
 MAP_022_NAME,Kayıp Eşya,Lost Property
 QST_026_NAME,Ölü Mektuplar,Dead Letters
 QST_026_DESC,Ölü Mektuplar Dairesi'nde bir katı temizle.,Clear one floor of the Dead Letter Office.
-WPN_016_NAME,Akrep ve Yelkovan,Hour and Minute
-WPN_017_NAME,Sarkaç Asa,Pendulum Staff
 WPN_018_NAME,Damga Çekici,Postmaster's Stamp
-SKL_220_NAME,Tik,Tick
-SKL_220_DESC,Delip geri dönen bir saniye ibresi atar.,"Throw a second. It passes through, and comes back."
-SKL_221_NAME,Yavaş Dakika,Slow Minute
-SKL_221_DESC,İçinde her şey ağır akar.,A pocket where every second drags its feet.
-SKL_222_NAME,Sakin El,Steady Hands
-SKL_222_DESC,Daha hızlı vurursun.,You have set finer things than this.
-SKL_223_NAME,Kronometre,Stopwatch
-SKL_223_DESC,Çevrendekileri bir an durdurur.,Click. Everything near you waits.
-SKL_224_NAME,Atla,Skip
-SKL_224_DESC,"Bir saniyeyi atlar, ileride belirirsin.",Leave out one second. Arrive on the far side of it.
-SKL_225_NAME,Fazladan Saniye,Extra Second
-SKL_225_DESC,Yavaşlatma ve durdurma uzar.,Your slows and stops last longer.
-SKL_226_NAME,Ödünç Zaman,Borrowed Time
-SKL_226_DESC,Çok hızlanırsın; sonunda bedelini ödersin.,Move fast now. Pay it back in a moment.
-SKL_227_NAME,Duran Saat,The Stopped Hour
-SKL_227_DESC,Her şey bir an durur.,"You did it once before, and it broke the world. This time, only a breath."
-SKL_230_NAME,Kurma Oyuncak,Wind-up Turret
-SKL_230_DESC,Dişli atan kurmalı bir kule kurar.,A small brass fellow who throws cogs until he runs down.
-SKL_231_NAME,Yaylı Kapan,Spring Trap
-SKL_231_DESC,Basanı fırlatan yaylı plaka.,Step on it and find out where you land.
-SKL_232_NAME,Yağlı Dişliler,Oiled Gears
-SKL_232_DESC,Kurduğun her şey daha sert vurur.,Everything you build strikes harder.
-SKL_233_NAME,Dişli Saçması,Cog Scatter
-SKL_233_DESC,Geri dönen dişliler saçar.,"A handful of cogs, thrown hard. They know the way back."
-SKL_234_NAME,Teneke Serçe,Tin Sparrow
-SKL_234_DESC,İşaretleyen iki teneke serçe.,Two tin sparrows. They point out who is next.
-SKL_235_NAME,Yedek Parça,Spare Parts
-SKL_235_DESC,Bir kule ve bir kapan daha.,Room for one more of everything.
-SKL_236_NAME,Ana Zemberek,Mainspring
-SKL_236_DESC,"Kurdukça güçlenen, bırakınca boşalan yay.",Wind it as far as you dare. Then let go.
-SKL_237_NAME,Büyük Maşa,The Great Escapement
-SKL_237_DESC,Dev bir çark kurar; her salınımda biçer.,A great wheel swings from nowhere. Tock.
-SKL_240_NAME,Yankı,Echo
-SKL_240_DESC,Bir gölgen vuruşlarını tekrar eder.,The one you were a moment ago repeats your blows.
-SKL_241_NAME,Geri Al,Take It Back
-SKL_241_DESC,"Üç saniye önceki yerine döner, canının bir kısmını geri alır.","Return to where you stood three seconds ago, and to some of the health you had."
-SKL_242_NAME,Eski Mektuplar,Old Letters
-SKL_242_DESC,Azami dakikan artar.,You kept all of them. They keep you going.
-SKL_243_NAME,Bir Daha Düşün,Second Thoughts
-SKL_243_DESC,İşaret bitince aldığı hasarın bir kısmı yeniden iner.,"Mark a foe. When the mark ends, part of what it suffered happens again."
-SKL_244_NAME,Ya Öyle Olsaydı,What If
-SKL_244_DESC,Aynı atışın üç olasılığı.,"One shot, three ways it could have gone."
-SKL_245_NAME,Sonradan Akıl,Hindsight
-SKL_245_DESC,Darbeden kaçınma şansı.,A growing chance that a blow simply did not happen.
-SKL_246_NAME,Çınlama,Chime
-SKL_246_DESC,Ses düşmandan düşmana sıçrar.,"One clear note, passed from foe to foe."
-SKL_247_NAME,Bir Dakika Önce,One Minute Earlier
-SKL_247_DESC,"Can dolar, bekleyen yetenekler hazırlanır.",The minute you would give anything to have back. Here it is.
-UI_TREE_SANIYE,Saniye,Seconds
-UI_TREE_ZEMBEREK,Zemberek,Springs
-UI_TREE_KESKE,Keşke,Regret
-ACT_4_CLOSE,Saat bir kez vurdu.,The clock struck once.
-END_NORMAL_1,"Müdür dizinin üstüne çöktü. Koliye baktı, adını okudu, eli uzandı. Sonra yelkovana uzandı.","The Postmaster went down on one knee. He looked at the parcel, and read his own name, and reached out. Then he reached past it, for the minute hand."
-END_NORMAL_2,Kapıda bir kâğıt vardı: BİRİNCİ DENEME. EVDE YOKTUNUZ.,There was a slip on the door. FIRST ATTEMPT. SORRY WE MISSED YOU.
-END_NORMAL_3,"Ama saat bir kez vurmuştu, ve o gece hiçbir köy düşmedi. Koliyi sırtına aldın. Yol, yeniden, en baştan.","But the clock had struck once, and no village fell that night. You put the parcel on your back. The road again, from the beginning."
-END_NIGHTMARE_1,Bu kez kapıyı açtı. İmzaladı. Koliyi iki eliyle tuttu ve sıcaklığını duydu.,This time he opened the door. He signed. He held the parcel in both hands and felt that it was warm.
-END_NIGHTMARE_2,"Bu adreste böyle biri yok, dedi. Uzun zamandır yok.","No one by that name at this address, he said. Not for a long time."
-END_NIGHTMARE_3,"İKİNCİ DENEME. Saat iki vurdu. Doğuda, çok uzakta, gök bir ton açıldı.","SECOND ATTEMPT. The clock struck twice. Far to the east, the sky went one shade lighter."
-END_HELL_1,SON BİLDİRİM.,FINAL NOTICE.
-END_CHOICE_DELIVER,Koliyi ver,Deliver the parcel
-END_CHOICE_RETURN,Koliyi Elif'e götür,Return it to Elif
-END_DELIVER_1,"İpi çözdü. İçinde küçük bir fener vardı, hâlâ yanıyordu, ve bir çocuğun el yazısı: Geç çalışınca yolunu bul diye.","He untied the string. Inside was a small lantern, still lit, and a card in a child's hand: So you can find your way home when you work late."
-END_DELIVER_2,"Saat üçüncü kez vurdu ve durmadı. Haber geldi. Dalga indi. Vardiya bitti. Güneş, biraz mahcup, doğdu.","The clock struck a third time and did not stop. The news arrived. The wave fell. The shift ended. The sun came up, a little embarrassed."
-END_DELIVER_3,"Düşen yerler geri gelmedi. Ama bir daha hiçbir yer düşmedi. Kızın durduğu basamakta bir pul kaldı, daha ıslaktı.","What had fallen did not come back. But nothing fell again. On the step where the girl used to stand there was one stamp, still wet."
-END_RETURN_1,"Koliyi açmadın. Basamakta bekleyen kıza götürdün. Aldı, güldü, ve feneri tanıdı.","You did not open it. You took it back down the stairs, to the girl who had been waiting on every step. She took it, and laughed, because she knew the lantern."
-END_RETURN_2,Yolu artık görüyordu. Eve gitti.,She could see the way now. She went home.
-END_RETURN_3,Yukarıda bir sandalye boş kaldı. Birinin diyarın mektuplarını taşıması gerekir. Kapıya senin adını yazdılar.,Upstairs there was an empty chair. Someone has to carry the realm's letters. They have painted your name on the door.
 QST_026_TALK,Dairede yerine ulaşmamış bir gönderi tespit edilmiştir. Hepsi öyledir. Birinden başlayınız.,"The Office has identified one undelivered item. In fact, all of them. Kindly begin with one."
 QST_026_BACK,"Teslim edildi. Makbuzunuz. Bir sonraki, mümkünse, biraz daha derindedir.","Delivered. Your receipt. The next one is, if convenient, slightly further down."
-BOS_004_SAY_1,Mesai bitti. Daha doğrusu bitmeyecek. Yarın gelin.,"We are closed. Or rather, we will never close. Come back tomorrow."
-BOS_004_SAY_2,O kolinin ağırlığını biliyorum. Bir çocuk kadar. Taşıma onu buraya.,I know what that parcel weighs. About as much as a child. Do not bring it up here.
-BOS_004_SAY_3,Bir dakika. Yalnız bir dakika istedim.,One minute. All I asked for was one minute.
-BOS_004_SAY_4,"Haber gelmezse, olmamıştır.","If the news never comes, it never happened."
-BOS_004_DIE,Kapıyı... çalabilirdin.,You could have... knocked.
-BOS_004_CHR_005,Usta. Bana durdurmayı öğrettin. Başlatmayı neden öğretmedin?,Master. You taught me how to stop it. Why did you never teach me how to start?
 UI_UNIQUE_SOCK,Son Çorap,The Last Sock
-UI_RES_MINUTES,Dakika,Minutes
 UI_RES_DEBT,Borç,Owed
 UI_ST_YANIK,Yanıyor,Burning
 UI_ST_DONMA,Dondu,Frozen
@@ -118,9 +40,5 @@ UI_TRAIT_GOLGELI,Karartılmış,Redacted
 UI_TRAIT_ZAMANSIZ,Tarihsiz,Undated
 UI_TRAIT_IKIZ,İki nüsha,In duplicate
 CHR_001_INTRO,"On üçüncü ulak. Koliyi kapıda buldu ve kimin olduğunu sormadı, yalnız nerede olduğunu.","The thirteenth courier. Found the parcel on the step, and did not ask whose it was, only where."
-CHR_005_INTRO,Büyük Saat'i yaptı ve bir dosta onu nasıl durduracağını öğretti. Diyara bir dakika borçlu.,"Built the Great Clock, and once showed a friend how to stop it. Owes the realm one minute."
 CHR_001_HURT,Koli sağlam.,The parcel's fine.
-CHR_005_HURT,Bunu bir daha yaşamayacağım.,I shan't be doing that again.
 CHR_001_LOW,Bir kapı daha. Bir kapı daha.,One more door. One more door.
-CHR_005_LOW,"Bir dakika. Rica ederim, bir dakika.",One minute. Please. One minute.
-CHR_005_CHIME,O sesi ben yapmıştım.,I made that sound.

@@ -1,6 +1,6 @@
 extends SceneTree
 ## Arayüz ekranlarının oyun içi resimleri: `bash tools/vitrin_arayuz.sh <ekran,ekran|hepsi> <klasör> [dokun] [tr] [MAP_xxx]`.
-## Ekranlar: baslik ayar hud canta canta2 karakter yetenek yetenek2 gorev gorev2 satici sandik gecit tus ipucu kol yok (arayüzsüz: çizim farkı için) harita harita2 acilis kapanis gecit2 mektup (4. perde: acilis4 gecit4 konakgorev4 konak4 soz4 memur4 yusuf4 elif4 satici4 defter4) (3. perde: acilis3 kapanis3 gecit3 konakgorev3 soz3 mektup3 corba) konakgorev soz olum seviye bolge boss. Her resimde o andaki çizim çağrısını da yazar.
+## Ekranlar: baslik ayar hud borc (KAHRAMAN=CHR_005) canta canta2 karakter yetenek yetenek2 gorev gorev2 satici sandik gecit tus ipucu kol yok (arayüzsüz: çizim farkı için) harita harita2 acilis kapanis gecit2 mektup (4. perde: acilis4 gecit4 konakgorev4 konak4 soz4 memur4 yusuf4 elif4 satici4 defter4) (3. perde: acilis3 kapanis3 gecit3 konakgorev3 soz3 mektup3 corba) konakgorev soz olum seviye bolge boss. Her resimde o andaki çizim çağrısını da yazar.
 
 const ALL := ["hud", "bolge", "seviye", "canta", "canta2", "karakter", "yetenek", "yetenek2", "gorev", "gorev2", "satici", "sandik", "gecit", "dustu", "tus", "ayar", "harita", "harita2", "tezgah", "kumar", "kahraman", "yeni", "yetenek3", "boss", "ipucu", "kol", "acilis", "kapanis", "gecit2", "mektup", "konakgorev", "soz", "olum"]
 
@@ -46,6 +46,11 @@ func _fill() -> void:
 		book.slots.assign(["SKL_180", "SKL_190", "SKL_191", "SKL_200"])
 		bag.equipped["silah"] = {"item": "ITM_165", "nadirlik": "nadir", "ekler": [["AFX_002", 0.05]], "tanimli": true}
 		bag.changed.emit()
+	if main.class_id == "CHR_005":
+		book.ranks = {"SKL_220": 3, "SKL_221": 2, "SKL_222": 1, "SKL_224": 1, "SKL_230": 2, "SKL_231": 1, "SKL_240": 1, "SKL_241": 1}
+		book.slots.assign(["SKL_220", "SKL_221", "SKL_230", "SKL_241"])
+		bag.equipped["silah"] = {"item": "ITM_175", "nadirlik": "nadir", "ekler": [["AFX_002", 0.05]], "tanimli": true}
+		bag.changed.emit()
 	main.quests.state = {"QST_001": {"durum": "aktif", "sayi": 9}, "QST_002": {"durum": "bitti", "sayi": 3}, "QST_003": {"durum": "hazir", "sayi": 10}}
 	main.hero.waypoints = ["MAP_009", "MAP_001"]
 
@@ -60,9 +65,9 @@ func _open(what: String) -> void:
 		"yetenek", "yetenek2", "yetenek3":
 			ui.get_node("Agac").toggle()
 			if what == "yetenek2":
-				ui.get_node("Agac").select({"CHR_001": "SKL_001", "CHR_002": "SKL_110", "CHR_004": "SKL_190"}.get(main.class_id, "SKL_141"))
+				ui.get_node("Agac").select({"CHR_001": "SKL_001", "CHR_002": "SKL_110", "CHR_004": "SKL_190", "CHR_005": "SKL_221"}.get(main.class_id, "SKL_141"))
 			elif what == "yetenek3":
-				ui.get_node("Agac").select({"CHR_001": "SKL_036", "CHR_002": "SKL_117", "CHR_004": "SKL_196"}.get(main.class_id, "SKL_157"))
+				ui.get_node("Agac").select({"CHR_001": "SKL_036", "CHR_002": "SKL_117", "CHR_004": "SKL_196", "CHR_005": "SKL_237"}.get(main.class_id, "SKL_157"))
 		"gorev": main.town.journal.open("")
 		"gorev2": main.town.journal.open("QST_004")
 		"satici", "sandik": main.town.screen.open(what)
@@ -94,6 +99,7 @@ func _open(what: String) -> void:
 			main.menu._toggle_letter()
 		"baslik": pass
 		"yok": ui.visible = false
+		"borc": main.player.health.mana = -26.0 # Saatçi'nin borcu kürede kırmızı kenardır.
 		"ipucu":
 			ui.get_node("Envanter").toggle()
 			ui.get_node("Envanter")._tip.point = Vector2(560, 180)

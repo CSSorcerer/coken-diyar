@@ -4,6 +4,7 @@ render_mode unshaded, blend_premul_alpha, depth_draw_never, cull_disabled, shado
 // 0 halka · 1 ışın · 2 zincir · 3 sersem yıldızları · 4 ödeme damgası · 5 yumuşak ışık · 6 hale · 7 yanan mektup · 8 buz · 9 kesik · 10 yelpaze · 11 can halkası · 12 bağ
 // Buzdolabı Şövalyesi: 21 kapalı ocak arması · 22 soğuk nefes (x boyunca genişler) · 23 emaye siper · 24 kar
 // Mezarcı Nine: 40 kazılmış çukur (yaş = açılma; yaw 0 çizilir) · 41 tuz çemberi (yaş = ne kadarı döküldü)
+// Saatçi: 50 kadran (yaş = ibrenin yeri) · 51 dönen dişli halka (yaş = dönüş) · 52 ağır akan an · 53 ibrenin süpürdüğü dilim (yaş = ön kenarın açısı) · 54 iç içe geri sarılan halkalar
 // Tavuk Büyücüsü: 13 küçük güneş · 14 yanan sarı · 15 telek · 16 şafak (açılan gök) · 17 kanat · 18 göçen kuş (yaş = kanat çırpışı) · 19 pençe damgası · 20 gölge
 uniform sampler2D gurultu : repeat_enable, filter_linear_mipmap;
 varying flat vec4 d;
@@ -241,6 +242,50 @@ void fragment() {
 		float grain = clamp(line + loose, 0.0, 1.0) * drawn;
 		light = vec3(0.80, 0.84, 0.92) * grain * 0.85 + ton * shine * drawn * 0.9 + ton * smoothstep(0.6, 0.93, r) * step(r, wob) * 0.05;
 		dark = grain * 0.85;
+	} else if (k == 50) { // Kadran: on iki çizgi, on ikisi kırmızı; iki ibre, silik iç çember
+		float h = fract(a / 6.2832 + 0.25);
+		float tick12 = band(fract(h * 12.0 + 0.5) - 0.5, 0.09) * smoothstep(0.70, 0.73, r) * smoothstep(0.90, 0.87, r);
+		float tick60 = band(fract(h * 60.0 + 0.5) - 0.5, 0.22) * smoothstep(0.82, 0.84, r) * smoothstep(0.90, 0.88, r);
+		float rim = band(r - 0.95, 0.035) + band(r - 0.62, 0.012) * 0.5;
+		float g = t * 6.2832;
+		vec2 w = vec2(sin(g), -cos(g));
+		float along = dot(p, w);
+		float hand = band(dot(p, vec2(-w.y, w.x)), 0.035 * smoothstep(0.86, 0.2, along) + 0.012) * step(-0.12, along) * step(along, 0.86);
+		vec2 v = vec2(sin(g / 12.0 - 0.02), -cos(g / 12.0 - 0.02));
+		float al2 = dot(p, v);
+		float hour = band(dot(p, vec2(-v.y, v.x)), 0.06 * smoothstep(0.55, 0.3, al2) + 0.015) * step(-0.08, al2) * step(al2, 0.55);
+		float worn = 0.55 + 0.6 * m;
+		float marks = clamp(tick12 + tick60 * 0.5 + rim, 0.0, 1.0) * worn;
+		vec3 noon = mix(ton, vec3(1.0, 0.25, 0.18), step(abs(h - 0.5) , 0.0) + smoothstep(0.03, 0.02, min(h, 1.0 - h)) * tick12);
+		light = noon * marks + mix(ton, vec3(1.0), 0.6) * (hand + hour) + ton * smoothstep(0.95, 0.2, r) * 0.07;
+		dark = clamp(marks * 0.55 + (hand + hour) * 0.8 + smoothstep(0.96, 0.9, r) * 0.22, 0.0, 1.0);
+	} else if (k == 51) { // Işıktan dişli
+		float tooth = smoothstep(0.35, 0.55, abs(fract((a / 6.2832 + t) * 16.0) - 0.5) * 2.0);
+		float edge = mix(0.94, 0.83, tooth);
+		float body = band(r - edge, 0.035) + band(r - 0.70, 0.02) * 0.6;
+		float spoke = band(abs(sin((a + t * 6.2832) * 3.0)) * r, 0.035) * step(r, 0.68) * step(0.2, r) * 0.5;
+		light = ton * (body + spoke) * (0.5 + 0.7 * n) + ton * smoothstep(edge, 0.3, r) * 0.05;
+		dark = clamp(body + spoke, 0.0, 1.0) * 0.35;
+	} else if (k == 52) { // Ağır akan an: merkeze doğru zor ilerleyen halkalar, asılı duran zerreler
+		float in_ = smoothstep(1.0, 0.94, r);
+		float flow = texture(gurultu, p * 0.35 + d.z + vec2(TIME * 0.012, 0.0)).r;
+		float wave = band(fract(r * 3.0 + TIME * 0.10 + flow * 0.35) - 0.5, 0.10) * smoothstep(0.1, 0.6, r);
+		vec2 c = p * 6.0; vec2 cell = floor(c); float hash = fract(sin(dot(cell, vec2(12.99, 78.23)) + d.z * 40.0) * 43758.5);
+		vec2 o = fract(c) - vec2(0.3 + 0.4 * hash, 0.3 + 0.4 * fract(hash * 7.3));
+		float mote = smoothstep(0.10, 0.02, length(o)) * step(0.55, hash) * (0.6 + 0.4 * sin(TIME * 0.7 + hash * 30.0));
+		light = (ton * (wave * 0.34 + band(r - 0.965, 0.03) * 0.9 * (0.5 + n) + 0.05) + mix(ton, vec3(1.0), 0.6) * mote) * in_;
+		dark = in_ * 0.20;
+	} else if (k == 53) { // İki uçlu ibrenin ardındaki dilim
+		float g = a - t * 6.2832;
+		float back = min(fract(g / 6.2832), fract(g / 6.2832 + 0.5));
+		float body = smoothstep(0.20, 0.0, back) * smoothstep(1.0, 0.95, r) * smoothstep(0.22, 0.4, r);
+		float hair = texture(gurultu, vec2(r * 1.6, back * 1.3 + d.z)).r;
+		light = ton * body * (0.18 + 0.75 * smoothstep(0.4, 0.75, hair)) + vec3(1.0) * smoothstep(0.018, 0.0, back) * body * 0.7;
+		dark = body * 0.35;
+	} else if (k == 54) { // Geri sarılan halkalar: dıştan içe, dönerek
+		float turn = band(fract(r * 2.2 + a / 6.2832 + t * 2.6) - 0.5, 0.13) * smoothstep(1.0, 0.7, r) * smoothstep(0.05, 0.3, r);
+		light = ton * turn * (0.5 + 0.8 * n) * sin(clamp(t, 0.0, 1.0) * 3.1416) * 1.3 + ton * smoothstep(0.35, 0.0, r) * (1.0 - t) * 0.5;
+		dark = turn * 0.3 * (1.0 - t);
 	} else { // Sicim / pranga
 		float loop = band(r - 0.72 - 0.05 * sin(a * 9.0), 0.09);
 		dark = loop;

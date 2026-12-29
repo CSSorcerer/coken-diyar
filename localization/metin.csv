@@ -1363,7 +1363,7 @@ BOS_001_CHR_004,Geç kaldın hanım. Çay soğudu.,"You're late, my dear. The te
 WPN_014_NAME,Mezarcı Küreği,Gravedigger's Spade
 WPN_015_NAME,Kapı Demiri,Cemetery Pike
 SKL_180_NAME,Küreğin Düzü,Flat of the Spade
-SKL_180_DESC,"Küreğin düzüyle vurur, sersemletir.",The polite side of the spade. Stuns.
+SKL_180_DESC,"Küreğin düzüyle vurur, sersemletir. Üç saniye küreğin ardında durursun: darbeler hafif gelir.","The polite side of the spade: it stuns. For three seconds you stand behind it, and blows land lighter."
 SKL_181_NAME,Toprağı Yar,Break Ground
 SKL_181_DESC,Önünde bir çizgi boyunca yeri yarar.,Split the earth in a line. Weak floor gives way.
 SKL_182_NAME,Sağlam Bel,Strong Back
@@ -1627,3 +1627,105 @@ END_HERO_CHR_002,"Tavuk Büyücüsü boğazını temizledi. O sabah çağırmas�
 END_HERO_CHR_003,"Buzdolabı Şövalyesi kapağını araladı. İçeride bir tabak daha vardı. Akşama döneceğini söyleyen biri, sonunda dönebilirdi.",The Fridge Knight opened the door a crack. There was one plate left inside. Someone who had said they would be home by evening could now be on their way.
 END_HERO_CHR_004,"Mezarcı Nine küreğini omzuna aldı. Eve gidelim, dedi yanındaki boşluğa. Boşluk kapıyı ona tuttu.","Granny Gravedigger put the spade on her shoulder. Home, then, she said to the empty air beside her. The empty air held the door."
 END_HERO_CHR_005,Saatçi borcunu ödedi: tam bir dakika. Sonra oturup ilk kez saatin çalışmasını dinledi.,"The Clockmaker had paid it back: one minute, exactly. Then they sat down and, for the first time, listened to it run."
+WPN_016_NAME,Akrep ve Yelkovan,Hour and Minute
+WPN_017_NAME,Sarkaç Asa,Pendulum Staff
+SKL_220_NAME,Tik,Tick
+SKL_220_DESC,"Delip geri dönen bir saniye ibresi atar. O dönene dek sana gelen darbeler biraz geç kalır, hafif iner.","Throw a second. It passes through, and comes back. Until it does, blows against you land a little late, and lighter."
+SKL_221_NAME,Yavaş Dakika,Slow Minute
+SKL_221_DESC,"İçinde her şey ağır akar: canavar, mermi, çöken karo. İçinde durursan darbeler de hafif gelir.","A pocket where every second drags its feet: foes, shots, even falling ground. Stand in it and blows land softer."
+SKL_222_NAME,Sakin El,Steady Hands
+SKL_222_DESC,Daha hızlı vurursun.,You have set finer things than this.
+SKL_223_NAME,Kronometre,Stopwatch
+SKL_223_DESC,Çevrendekileri bir an durdurur.,Click. Everything near you waits.
+SKL_224_NAME,Atla,Skip
+SKL_224_DESC,"Bir saniyeyi atlar, ileride belirirsin.",Leave out one second. Arrive on the far side of it.
+SKL_225_NAME,Fazladan Saniye,Extra Second
+SKL_225_DESC,Yavaşlatma ve durdurma uzar.,Your slows and stops last longer.
+SKL_226_NAME,Ödünç Zaman,Borrowed Time
+SKL_226_DESC,Çok hızlanırsın; sonunda bedelini ödersin.,Move fast now. Pay it back in a moment.
+SKL_227_NAME,Duran Saat,The Stopped Hour
+SKL_227_DESC,"Her şey bir an durur: canavarlar, havadaki mermiler, çöken yer. Bosslar daha kısa durur.","You did it once before, and it broke the world. This time, only a breath. Bosses are held for less."
+SKL_230_NAME,Kurma Oyuncak,Wind-up Turret
+SKL_230_DESC,Dişli atan kurmalı bir kule kurar.,A small brass fellow who throws cogs until he runs down.
+SKL_231_NAME,Yaylı Kapan,Spring Trap
+SKL_231_DESC,Basanı fırlatan yaylı plaka.,Step on it and find out where you land.
+SKL_232_NAME,Yağlı Dişliler,Oiled Gears
+SKL_232_DESC,Kurduğun her şey daha sert vurur.,Everything you build strikes harder.
+SKL_233_NAME,Dişli Saçması,Cog Scatter
+SKL_233_DESC,Geri dönen dişliler saçar.,"A handful of cogs, thrown hard. They know the way back."
+SKL_234_NAME,Teneke Serçe,Tin Sparrow
+SKL_234_DESC,İşaretleyen iki teneke serçe.,Two tin sparrows. They point out who is next.
+SKL_235_NAME,Yedek Parça,Spare Parts
+SKL_235_DESC,Bir kule ve bir kapan daha.,Room for one more of everything.
+SKL_236_NAME,Ana Zemberek,Mainspring
+SKL_236_DESC,"Basılı tuttukça kurulur, bırakınca bir çizgi boyunca boşalır. Dolarsa kendi boşalır.","Hold to wind it as far as you dare. Let go, and it empties itself along a line."
+SKL_237_NAME,Büyük Maşa,The Great Escapement
+SKL_237_DESC,Dev bir çark kurar; her salınımda biçer.,A great wheel swings from nowhere. Tock.
+SKL_240_NAME,Yankı,Echo
+SKL_240_DESC,Bir gölgen vuruşlarını tekrar eder.,The one you were a moment ago repeats your blows.
+SKL_241_NAME,Geri Al,Take It Back
+SKL_241_DESC,"Üç saniye önceki yerine döner, canının bir kısmını geri alır.","Return to where you stood three seconds ago, and to some of the health you had."
+SKL_242_NAME,Eski Mektuplar,Old Letters
+SKL_242_DESC,Azami dakikan artar.,You kept all of them. They keep you going.
+SKL_243_NAME,Bir Daha Düşün,Second Thoughts
+SKL_243_DESC,İşaret bitince aldığı hasarın bir kısmı yeniden iner.,"Mark a foe. When the mark ends, part of what it suffered happens again."
+SKL_244_NAME,Ya Öyle Olsaydı,What If
+SKL_244_DESC,Aynı atışın üç olasılığı.,"One shot, three ways it could have gone."
+SKL_245_NAME,Sonradan Akıl,Hindsight
+SKL_245_DESC,Darbeden kaçınma şansı.,A growing chance that a blow simply did not happen.
+SKL_246_NAME,Çınlama,Chime
+SKL_246_DESC,Ses düşmandan düşmana sıçrar.,"One clear note, passed from foe to foe."
+SKL_247_NAME,Bir Dakika Önce,One Minute Earlier
+SKL_247_DESC,"Can dolar, bekleyen yetenekler hazırlanır.",The minute you would give anything to have back. Here it is.
+CHR_005_INTRO,Büyük Saat'i yaptı ve bir dosta onu nasıl durduracağını öğretti. Diyara bir dakika borçlu.,"Built the Great Clock, and once showed a friend how to stop it. Owes the realm one minute."
+CHR_005_HURT,Bunu bir daha yaşamayacağım.,I shan't be doing that again.
+CHR_005_LOW,"Bir dakika. Rica ederim, bir dakika.",One minute. Please. One minute.
+CHR_005_CHIME,O sesi ben yapmıştım.,I made that sound.
+UI_TREE_SANIYE,Saniye,Seconds
+UI_TREE_ZEMBEREK,Zemberek,Springs
+UI_TREE_KESKE,Keşke,Regret
+UI_RES_MINUTES,Dakika,Minutes
+UI_RES_MINUTES_HUY,"Dakikası bitince borçlanır: yetenek yine çalışır, borcu beş saniyede canıyla öder.","When the minutes run out, skills still work on credit; the debt is paid back in health over five seconds."
+UI_SK_GERI_DONER,"Geri döner, dönüşte yeniden vurur","Comes back, and strikes again on the way"
+UI_SK_MERMI_YAVAS,İçinde merminin hızı,Speed of shots inside
+UI_SK_MERMI_DONDUR,Havadaki mermiler düşer,"Shots in the air stop, then drop"
+UI_SK_YANKI,Yankının gücü,Strength of the echo
+UI_SK_TEKRAR,Yeniden inen pay,Suffered again
+UI_SK_GERI_SAR,Geri dönüş,Goes back
+UI_SK_CAN_GERI,Geri alınan can,Lost health regained
+UI_SK_BEKLEME_SIFIRLA,"Bekleyen yetenekler hazır olur, borç silinir","Other skills are ready at once, and any debt is forgiven"
+UI_SK_KUR_SN,Kurma süresi,Winding time
+UI_SK_BEDEL,Bedeli: yavaşlama,The price: slowed
+UI_SK_BOSLUGA_ITER,Boşluğa savurabilir,Can throw foes off the edge
+CHR_005_BOS_001_1,Bekçi. Toprağa saymayı bıraktıran benim saatimdi. Kabahat küreğinizde değil.,Warden. It was my clock that told the ground to stop counting. The fault is not in your spade.
+CHR_005_BOS_001_2,Bir dakikadır çalışıyorsunuz. Bu kadar uzun sürdüğü için özür dilerim.,You have been working for one minute. I am sorry it has been such a long one.
+CHR_005_BOS_001_3,İşte. Bu vardı. Duydum.,There. That one arrived. I heard it.
+CHR_005_BOS_002_1,Hanımefendi. Benimkileri de kimse okumadı. Göndermedim çünkü.,Madam. No one has read mine either. I never sent them.
+CHR_005_BOS_002_2,"Yavaş okuyun, rica ederim. Bende vakit var, az çok.","Read slowly, please. I have time. More or less."
+CHR_005_BOS_002_3,Size bir satır borcum olsun. Bu kez postalarım.,I owe you one line. This time I shall post it.
+CHR_005_BOS_003_1,Düdüğünüz benim saatime bağlıydı ustabaşı. Çalmadıysa sizin suçunuz değil.,"Your whistle ran off my clock, foreman. If it never blew, that was not your doing."
+CHR_005_BOS_003_2,Yirmi üç kişi. Ben de saydım. Her gece sayıyorum.,Twenty-three. I have counted them too. I do it most nights.
+CHR_005_BOS_003_3,"Paydos. Geç kaldı, ama doğru çaldı.","Shift's over. It was late, but it rang true."
+CHR_005_BOS_004_1,Çünkü sormadın Halim. Ben de sana söylemedim.,"Because you never asked, Halim. And I never told you."
+CHR_005_BOS_004_2,"Dakikan bende. Bırak yerine koyayım, eski dostum.","I have your minute here, old friend. Let me put it back."
+CHR_005_BOS_004_3,Vurdu. Artık açabilirsin.,There. It has struck. You can open it now.
+ITM_171_NAME,Çırak İbreleri,Apprentice Hands
+ITM_171_LORE,Bir kasaba saatinden sökülmüş. Kasaba geç kaldığını hiç fark etmemiş.,Taken from a town clock. The town never noticed it was late.
+ITM_172_NAME,Duvar Saati Sarkacı,Hall-clock Pendulum
+ITM_172_LORE,Bir koridorda kırk yıl gidip gelmiş. Şimdi ilk kez bir yere gidiyor.,It went back and forth in a hallway for forty years. This is the first time it has gone anywhere.
+ITM_173_NAME,Yağlı İbreler,Oiled Hands
+ITM_173_LORE,Her akşam bir damla yağ. Elleri titremeyen tek saat onunki.,One drop of oil every evening. It is the only clock whose hands never shake.
+ITM_174_NAME,Metronom Asa,Metronome Staff
+ITM_174_LORE,Bir piyano öğretmenine aitmiş. Hâlâ çocuklardan biri yavaş çalıyor sanıyor.,It belonged to a piano teacher. It still believes one of the children is playing too slowly.
+ITM_175_NAME,Tavlanmış Mavi,Tempered Blue
+ITM_175_LORE,Çelik tam mavileştiği anda ateşten alınır. Bir saniye sonra siyahtır. O bir saniyeyi hep yakaladı.,Steel is lifted from the fire the moment it turns blue. One second later it is black. That second was never once missed.
+ITM_176_NAME,Kule Ağırlığı,Tower Weight
+ITM_176_LORE,Büyük Saat'in yedek ağırlığı. Takılsaydı saat bir gün ileri giderdi.,"The Great Clock's spare weight. Had it been fitted, the clock would have run a day ahead."
+ITM_177_NAME,Çeyrek Kala,Quarter To
+ITM_177_LORE,İki ibre hiç üst üste gelmez. Birinin öbürünü hep beklediği söylenir.,The two hands never meet. They say one of them is always waiting for the other.
+ITM_178_NAME,Bölünmeyen Dakika,The Undivided Minute
+ITM_178_LORE,Altmışa bölünmeyi reddeden bir dakikadan yapılmış. Ustası ısrar etmemiş.,Made from a minute that refused to be cut into sixty. Its maker did not insist.
+ITM_179_NAME,"Halim'e, Teşekkürle","To Halim, With Thanks"
+ITM_179_LORE,"Kutusunda bir kart var: ""Durdurmak için sağdaki kola bas."" Yazan pişman, el yazısı düzgün.","There is a card in the case: ""To stop it, press the lever on the right."" The writer is sorry. The handwriting is perfect."
+ITM_180_NAME,On İkiyi Vuran,The One That Strikes Twelve
+ITM_180_LORE,"Hiç vurmadı. Ustası her gece başında bekliyor, belki bu gece diye.","It never has. Its maker sits up with it every night, in case it is tonight."

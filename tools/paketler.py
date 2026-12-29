@@ -22,7 +22,7 @@ PERDELER = (2, 3, 4)
 # Yalnız ileri perdenin mekaniği ve canavarı çalan sesler (data/ses_olaylari.json olayla bağlar, haritadan ulaşılmaz).
 SES_PERDE = {n: 2 for n in (*range(121, 127), *range(136, 148),)} | {n: 3 for n in (*range(127, 136), *range(171, 183),)} | {n: 4 for n in (*range(195, 211), *range(223, 237), *range(251, 257), *range(237, 251),)}
 # Yalnız bir kahramanın olaylarında çalan sesler (tests/bolum_paket.gd denetler).
-SES_KAHRAMAN = {2: range(156, 171), 3: range(183, 195), 4: range(211, 223)}
+SES_KAHRAMAN = {2: range(156, 171), 3: range(183, 195), 4: range(211, 223), 5: range(257, 269)}
 KAHRAMAN = 100  # Paket numarası: bu + sınıfın sırası
 KIMLIK = re.compile(r"(?:CHR|ENM|BOS|WPN|SKL|ITM|AFX|TRP|MDL|SFX|MUS|NPC|QST|SET)_\d{3}")
 

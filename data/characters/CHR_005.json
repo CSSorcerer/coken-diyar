@@ -1,0 +1,88 @@
+{
+ "id": "CHR_005",
+ "ad": "Saatçi",
+ "can": 88,
+ "mana": 65,
+ "mana_dolum": 2.2,
+ "hiz": 6.1,
+ "silah": "WPN_016",
+ "model": "MDL_113",
+ "atilma": {
+  "mesafe": 5.0,
+  "sure": 0.06,
+  "bekleme": 2.2,
+  "tur": "atla",
+  "iz": "gorunti"
+ },
+ "kaynak": {
+  "tur": "dakika",
+  "ad": "UI_RES_MINUTES",
+  "huy": "UI_RES_MINUTES_HUY",
+  "borc": {
+   "en_cok": 30,
+   "can_orani": 0.5,
+   "odeme_sn": 5.0
+  },
+  "renk": [
+   "120a1e",
+   "3a62b8",
+   "d8f0ff"
+  ]
+ },
+ "yetenekler": [
+  "SKL_220"
+ ],
+ "agaclar": [
+  "saniye",
+  "zemberek",
+  "keske"
+ ],
+ "toplama_yaricap": 2.0,
+ "baslangic": {
+  "esya": [
+   "ITM_001"
+  ],
+  "iksir": {
+   "can": 2,
+   "mana": 2
+  }
+ },
+ "zamansiz": [
+  "durus",
+  "durgun_balon"
+ ],
+ "govde": {
+  "isik_kemik": "saat",
+  "isik_yer": [
+   0.02,
+   1.17,
+   0.24
+  ],
+  "namlu_kemik": "agirlik",
+  "namlu_yer": [
+   -0.37,
+   1.21,
+   0.38
+  ],
+  "silah_basi": {
+   "WPN_016": [
+    "akrep",
+    "yelkovan"
+   ],
+   "WPN_017": "sarkac"
+  },
+  "silah_klibi": {
+   "WPN_017": "sweep"
+  },
+  "atilma": "blink",
+  "dongu": [
+   "blink",
+   "wind"
+  ],
+  "iz": "cizme",
+  "ses": "saatci",
+  "portre_boy": 1.86,
+  "hayal": "6fa4ff"
+ },
+ "savunma": 10
+}

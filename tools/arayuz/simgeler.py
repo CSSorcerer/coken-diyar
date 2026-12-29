@@ -3,7 +3,7 @@ Kullanım: python3 tools/arayuz/simgeler.py [ad ...]  -> build/arayuz/<ad>.png (
 import hashlib, inspect, json, math, pathlib, random, sys
 import parca3b as p
 from parca3b import *
-import simge_ek, simge_tavuk, simge_sovalye, simge_nine
+import simge_ek, simge_tavuk, simge_sovalye, simge_nine, simge_saatci
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "build/arayuz"
@@ -161,6 +161,7 @@ SKILLS = {
 SKILLS.update(simge_ek.skills(sys.modules[__name__])); SKILLS.update(simge_tavuk.skills(sys.modules[__name__])); ITEMS.update(simge_tavuk.items(sys.modules[__name__]))
 SKILLS.update(simge_sovalye.skills(sys.modules[__name__])); ITEMS.update(simge_sovalye.items(sys.modules[__name__]))
 SKILLS.update(simge_nine.skills(sys.modules[__name__])); ITEMS.update(simge_nine.items(sys.modules[__name__]))
+SKILLS.update(simge_saatci.skills(sys.modules[__name__])); ITEMS.update(simge_saatci.items(sys.modules[__name__]))
 STAT_ART = {"hasar": lambda: [put(q, (0, 0, -.1), (0, .7, 0), .8) for q in blade()], "can": lambda: SIGNS["canlilik"][2](), "mana": lambda: SIGNS["enerji"][2](), "hiz": lambda: one_boot() + wing((-.3, -.32, .3), 1.2, "beyaz", -1), "savunma": lambda: shield("agac"), "sans": lambda: finger_ring("altin", lambda: eye()), "alan": lambda: lantern((0, 0, -.4), 1.4) + rays(10, .7, 1.4), "bekleme": lambda: pocket_watch((0, 0, 0), 2.6), "yansitma": lambda: shield("demir", "celik")}
 def auto_skill(data, seed):
     """Tarifi yazılmamış yetenek: ağacın arka ışığı + stat ya da davranışa göre nesne."""
@@ -205,6 +206,7 @@ for slot, make_ in {"silah": lambda: staff(hook_lantern()), "yan_el": lambda: sh
 SIGNS["saldiri_CHR_002"] = (112, 112, lambda: swing(simge_tavuk.crook("ffb347", "pirinc"))) # Sınıfın kendi vuruş düğmesi (sınıf atlasına girer).
 SIGNS["saldiri_CHR_003"] = (112, 112, lambda: [put(q, (0, -.1, 0), (0, .75, 0), .62) for q in simge_sovalye.tongs("celik", "kizil")] + [put(ring(R, r, glow(c, 1.4), arc=.3, start=.35), (-.3, .25, -.3)) for R, r, c in ((1.5, .05, "9fdcff"), (1.7, .03, "6cb8ff"), (1.32, .025, "ffffff"))])
 SIGNS["saldiri_CHR_004"] = (112, 112, lambda: [put(q, (.1, -.1, 0), (0, .75, 0), .6) for q in simge_nine.spade()] + [put(ring(R, r, glow(c, 1.4), arc=.3, start=.35), (-.3, .25, -.3)) for R, r, c in ((1.5, .05, "ffe0a8"), (1.7, .03, "e8a860"), (1.32, .025, "ffffff"))])
+SIGNS["saldiri_CHR_005"] = (112, 112, lambda: [put(q, (.1, -.1, 0), (0, .75, 0), .6) for q in simge_saatci.hands_pair()] + [put(ring(R, r, glow(c, 1.4), arc=.3, start=.35), (-.3, .25, -.3)) for R, r, c in ((1.5, .05, "a8e4ff"), (1.7, .03, "6cb0ff"), (1.32, .025, "ffffff"))])
 # ---------- Küre tutucuları: çelik el canı, kökler manayı taşır. Küre yarıçapı 1, merkezi (0,0,0).
 def on_ball(phi, theta, R): return Vector((math.sin(theta) * math.sin(phi), -math.sin(theta) * math.cos(phi), math.cos(theta))) * R
 def iron_hand():

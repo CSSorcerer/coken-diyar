@@ -1,0 +1,14 @@
+{
+ "id": "WPN_017",
+ "ad": "Sarkaç Asa",
+ "sinif": "CHR_005",
+ "hasar": 11,
+ "bekleme": 0.85,
+ "menzil": 7.5,
+ "tur": "mermi",
+ "mermi_hizi": 12,
+ "adet": 1,
+ "geri_doner": true,
+ "deler": true,
+ "pay": 0.6
+}

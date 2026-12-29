@@ -1,0 +1,26 @@
+{
+ "id": "ITM_179",
+ "ad": "Halim'e, Teşekkürle",
+ "yuva": "silah",
+ "sinif": "CHR_005",
+ "silah": "WPN_016",
+ "seviye": 20,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 16
+ },
+ "boyut": [
+  1,
+  3
+ ],
+ "simge": {
+  "tur": "hands",
+  "renk": "e0b060",
+  "malzeme": "bluesteel,brass"
+ },
+ "sabit": {
+  "yetenek_hasar": 0.15,
+  "mana": 0.15,
+  "etki_sure": 0.15
+ }
+}

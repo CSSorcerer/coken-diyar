@@ -46,15 +46,22 @@ const BUILDS := {
 	"kurek": ["SKL_180", "SKL_182", "SKL_181", "SKL_185", "SKL_183", "SKL_186", "SKL_184", "SKL_187"],
 	"gomu": ["SKL_190", "SKL_192", "SKL_191", "SKL_193", "SKL_194", "SKL_195", "SKL_196", "SKL_197"],
 	"eski": ["SKL_200", "SKL_201", "SKL_202", "SKL_204", "SKL_203", "SKL_205", "SKL_206", "SKL_207"],
+	"yalnız ibre": [],
+	"saniye": ["SKL_220", "SKL_222", "SKL_221", "SKL_223", "SKL_225", "SKL_224", "SKL_226", "SKL_227"],
+	"zemberek": ["SKL_230", "SKL_232", "SKL_235", "SKL_231", "SKL_234", "SKL_233", "SKL_236", "SKL_237"],
+	"keske": ["SKL_240", "SKL_242", "SKL_244", "SKL_245", "SKL_243", "SKL_246", "SKL_241", "SKL_247"],
 }
 const HEN := ["yalnız gaga asası", "safak", "kulucka", "tuy"] ## Tavuk Büyücü'nün ağaçları.
 const KNIGHT := ["yalnız maşa", "soguk", "kapak", "kiler"] ## Şövalye'nin: dibine girer, çekilmez, iyileşmesi kayıptan düşer.
 const GRANNY := ["yalnız kürek", "kurek", "gomu", "eski"] ## Nine'nin: Şövalye gibi dibine girer; toprağı yetenekle harcar.
+const CLOCK := ["yalnız ibre", "saniye", "zemberek", "keske"] ## Saatçi'nin; borcu canından öder.
+const CLOCK_NEAR := ["yalnız ibre", "saniye"] ## İbreyle dibine girer; ötekiler sarkaç asayla uzaktan kurar.
 const SLOTS := { ## 20. seviyeden sonra dört yuvada duranlar (önce büyük olan denenir).
 	"fener": ["SKL_033", "SKL_032", "SKL_030", "SKL_019"], "teslimat": ["SKL_043", "SKL_041", "SKL_001", "SKL_042"], "yol": ["SKL_052", "SKL_051", "SKL_002", "SKL_053"],
 	"safak": ["SKL_107", "SKL_106", "SKL_104", "SKL_100"], "kulucka": ["SKL_116", "SKL_110", "SKL_113", "SKL_111"], "tuy": ["SKL_126", "SKL_123", "SKL_124", "SKL_120"],
 	"soguk": ["SKL_147", "SKL_146", "SKL_141", "SKL_140"], "kapak": ["SKL_151", "SKL_154", "SKL_150", "SKL_156"], "kiler": ["SKL_160", "SKL_166", "SKL_164", "SKL_161"],
 	"kurek": ["SKL_187", "SKL_186", "SKL_181", "SKL_180"], "gomu": ["SKL_196", "SKL_194", "SKL_191", "SKL_190"], "eski": ["SKL_206", "SKL_204", "SKL_203", "SKL_200"],
+	"saniye": ["SKL_227", "SKL_223", "SKL_221", "SKL_220"], "zemberek": ["SKL_237", "SKL_236", "SKL_230", "SKL_234"], "keske": ["SKL_246", "SKL_243", "SKL_240", "SKL_244"],
 }
 
 var db: Node
@@ -133,7 +140,7 @@ func _hero(level: int, build: String) -> Dictionary:
 	s.power = STAGES[level][2] if STAGES[level].size() > 2 else map["guc"]
 	s.damage_power = load("res://game/scripts/core/acts.gd").damage_power(map) if STAGES[level].size() < 3 else pow(s.power, 0.66)
 	s.tough = map["dayanim"]
-	var who := "CHR_002" if build in HEN else ("CHR_003" if build in KNIGHT else ("CHR_004" if build in GRANNY else "CHR_001"))
+	var who := "CHR_002" if build in HEN else ("CHR_003" if build in KNIGHT else ("CHR_004" if build in GRANNY else ("CHR_005" if build in CLOCK else "CHR_001")))
 	var p: Node3D = load("res://game/scripts/player/player.gd").new()
 	p.setup(db.get_data(who), 400.0)
 	var h: RefCounted = load("res://game/scripts/core/hero.gd").new()
@@ -142,7 +149,7 @@ func _hero(level: int, build: String) -> Dictionary:
 	p.stats = arsenal.stats
 	arsenal.defs = db.all("WPN_")
 	arsenal.swarm = s
-	arsenal.give({"CHR_001": "WPN_001", "CHR_002": "WPN_010", "CHR_003": "WPN_012", "CHR_004": "WPN_014"}[who])
+	arsenal.give({"CHR_001": "WPN_001", "CHR_002": "WPN_010", "CHR_003": "WPN_012", "CHR_004": "WPN_014", "CHR_005": "WPN_016" if build in CLOCK_NEAR else "WPN_017"}[who])
 	arsenal.stats.gear = STAGES[level][1]
 	var blows: RefCounted = load("res://game/scripts/combat/blows.gd").new()
 	blows.cfg = rules["savas"]
@@ -205,11 +212,11 @@ func _fight(build: String, level: int, pack: Array, seed_: int, rank: int) -> Ar
 		for k in 4:
 			s.spawn("ENM_001", Vector3(9, 0, k - 2.0), 0.0, 0)
 	s.wake(0)
-	var knight: bool = build in KNIGHT or build in GRANNY
+	var knight: bool = build in KNIGHT or build in GRANNY or build in CLOCK_NEAR
 	var cold: RefCounted = null
-	if knight:
+	if knight or build in CLOCK:
 		cold = load("res://game/scripts/player/resource.gd").new()
-		cold.setup(p, db.get_data("CHR_004" if build in GRANNY else "CHR_003"), s)
+		cold.setup(p, db.get_data("CHR_004" if build in GRANNY else ("CHR_005" if build in CLOCK else "CHR_003")), s)
 		b.engine.set_meta("kaynak", cold)
 	var full: float = p.health.max_hp * (0.7 if knight else 1.0) # Şövalye iyileşir: ölçülsün diye tam canla durmaz.
 	p.health.hp = full
@@ -254,8 +261,9 @@ func _fight(build: String, level: int, pack: Array, seed_: int, rank: int) -> Ar
 		p.step(STEP, way, false)
 		w["arsenal"].tick(STEP, p.position, not near.is_empty() and way == Vector2.ZERO or fmod(time, 1.0) < 0.5)
 		b.tick(STEP, p.position)
-		if knight:
+		if cold:
 			cold.tick(STEP)
+		if knight:
 			lost = maxf(lost - (p.health.hp - full), 0.0) # Yetenekle gelen can.
 		var before: float = p.health.hp
 		s.Harm.strike_hero(p, s, s.tick(STEP, p.position, 0.0), 0.5)

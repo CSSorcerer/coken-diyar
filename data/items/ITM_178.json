@@ -1,0 +1,27 @@
+{
+ "id": "ITM_178",
+ "ad": "Bölünmeyen Dakika",
+ "yuva": "silah",
+ "sinif": "CHR_005",
+ "silah": "WPN_017",
+ "kalite": "seckin",
+ "seviye": 26,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 21
+ },
+ "boyut": [
+  1,
+  3
+ ],
+ "yuva_sayisi": 3,
+ "simge": {
+  "tur": "pendulum",
+  "renk": "ffd878",
+  "malzeme": "brass,ash"
+ },
+ "ozellik": {
+  "mana_dolum": 0.12
+ },
+ "gerekli_seviye": 20
+}

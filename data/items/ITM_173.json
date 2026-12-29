@@ -1,0 +1,27 @@
+{
+ "id": "ITM_173",
+ "ad": "Yağlı İbreler",
+ "yuva": "silah",
+ "sinif": "CHR_005",
+ "silah": "WPN_016",
+ "kalite": "normal",
+ "seviye": 7,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 6
+ },
+ "boyut": [
+  1,
+  3
+ ],
+ "yuva_sayisi": 2,
+ "simge": {
+  "tur": "hands",
+  "renk": "c8963c",
+  "malzeme": "bluesteel,brass"
+ },
+ "ozellik": {
+  "etki_sure": 0.06
+ },
+ "gerekli_seviye": 5
+}

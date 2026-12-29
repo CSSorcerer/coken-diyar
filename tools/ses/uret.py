@@ -5,6 +5,7 @@ from concurrent.futures import ProcessPoolExecutor
 import sentez as s
 import sesler_dunya, sesler_varlik, sesler_esya, sesler_bolge, sesler_orman, sesler_tavuk, sesler_maden, sesler_sovalye, sesler_nine, sesler_sehir
 import sesler_perde4
+import sesler_saatci
 import sesler_ocak
 import sesler_gelgit
 import sesler_ocak, sesler_son

@@ -10,7 +10,8 @@ const Breath := preload("res://game/scripts/skills/kinds/nefes.gd")
 const Rattle := preload("res://game/scripts/skills/kinds/kiskirt.gd")
 const Larder := preload("res://game/scripts/skills/kinds/kiler.gd") ## Ek alanlar: azalt, olmez, bitince, seker, donmusa_carpan...
 const Nine := preload("res://game/scripts/skills/kinds/nine.gd") ## `tunel` ve toprak, gömme, engel, diriltme alanları.
-const LIST := {"tunel": Nine, "alan": Field, "yoldas": Mates, "aura": Ring, "nefes": Breath, "kiskirt": Rattle}
+const Clock := preload("res://game/scripts/skills/kinds/saatci.gd") ## Geri dönen ibre, kurulan yay, dev çark, duran an, yankı, geri sarma.
+const LIST := {"tunel": Nine, "ibre": Clock, "kur": Clock, "cark": Clock, "durus": Clock, "geri": Clock, "alan": Field, "yoldas": Mates, "aura": Ring, "nefes": Breath, "kiskirt": Rattle}
 const SUMMONS := ["yoldas", "cagir"] ## `cagri_hasar` bunları büyütür.
 const TRAPS := ["kapan", "mayin", "taret"] ## `tuzak_hasar` bunları büyütür.
 
@@ -35,7 +36,7 @@ static func stays(e: Dictionary) -> bool:
 ## Yeteneğin türünden gelen hasar artışı: öğe yüzdesi, çağrı ve tuzak hasarı.
 static func boost(stats: RefCounted, s: Dictionary) -> float:
 	var out: float = 1.0 + stats.total(s.get("hasar_turu", "fiziksel") + "_yuzde")
-	if s.get("davranis", "") in SUMMONS:
+	if s.get("davranis", "") in SUMMONS or s.has("kurma"):
 		out *= 1.0 + stats.total("cagri_hasar")
 	elif s.get("davranis", "") in TRAPS:
 		out *= 1.0 + stats.total("tuzak_hasar")
@@ -65,6 +66,7 @@ static func after_nova(w: RefCounted, id: String, from: Vector3) -> void:
 				Mates.mend(w, e)
 	hatch(w, id, from)
 	Nine.heave(w, id, from, w.book.reach(id))
+	Clock.after_nova(w, id, from)
 	if s.has("donmusa_carpan"):
 		Larder.shatter(w, id)
 	if s.has("kiskirt"):
@@ -82,6 +84,7 @@ static func trail(w: RefCounted, id: String, at: Vector3) -> void:
 ## Güçlenmeyle gelen perde: hasarı canın önünde karşılar.
 static func veil(w: RefCounted, id: String, entry: Dictionary) -> void:
 	Larder.arm(w, id, entry)
+	Clock.arm(w, id)
 	var share: float = w.n(id, "kalkan_oran")
 	if share <= 0.0:
 		return

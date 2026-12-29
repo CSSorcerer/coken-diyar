@@ -51,6 +51,9 @@ static func _mirror(w: RefCounted, id: String) -> void:
 static func after(w: RefCounted, e: Dictionary, why: String) -> void:
 	if e["tur"] != "guclen" or why != "bit" or not w.book.skills[e["id"]].has("bitince"):
 		return
+	if w.book.skills[e["id"]]["bitince"] is Dictionary:
+		w.Kinds.Clock.pay(w, e["id"])
+		return
 	var at: Vector3 = w.book.player.position if w.book.player else Vector3.ZERO
 	w.strike(e["id"], at, w.book.reach(e["id"]), w.damage(e["id"]))
 	w.book.acted.emit("bitince", at, {"id": e["id"], "yari": w.book.reach(e["id"])})

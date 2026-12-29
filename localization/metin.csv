@@ -1943,3 +1943,9 @@ SLIP_TITLE_3,SON BİLDİRİM,FINAL NOTICE
 SLIP_BODY_2,İmzalayacak biri bulunana dek geri dönülecek.,To be brought back until there is someone to sign for it.
 SLIP_BODY_3,Bundan sonra başka kâğıt gelmeyecek.,There will be no further slips.
 SLIP_LINE,Kime: Posta Müdürü,To: the Postmaster
+TRACE_LAKE,Buzun üstünde küçük bir fenerin yuvarlak izi. Üstünde durunca sırtındaki koli ısınıyor.,"The round print of a small lantern, melted into the ice. Stand on it, and the parcel warms against your back."
+TRACE_GRAVE,Mezarın içine bir ışık iniyor ve orada kalıyor. İki kişilik yer var.,"A light goes down into the grave, and stays. There is room in it for two."
+TRACE_GRAVE_CHR_004,"Işık mezarın içine iniyor. Nine küreğini kenara dayıyor, bir süre kimse konuşmuyor.","The light goes down into the grave. Granny leans her spade on the edge, and for a while nobody says anything."
+SIGN_PLATE,On üçüncü tabak. Buharı sana doğru dönüyor.,The thirteenth plate. The steam leans towards you.
+SIGN_GLOVE,"Cemal’in tezgâhında eski bir eldiven. Bir parmağı boş. Birisi onu kurutmuş, dikişini yenilemiş.",An old glove on Cemal's counter. One finger of it is empty. Somebody has dried it and mended the seam.
+SIGN_LAMPS,"Yirmi üç lamba, hepsi sönük. Raftaki isimlerin altında yeni bir satır var: çıktı.","Twenty-three lamps, all of them out. Under each name on the shelf there is a new word: up."

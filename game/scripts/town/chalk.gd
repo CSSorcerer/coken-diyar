@@ -4,7 +4,7 @@ extends RefCounted
 
 const SHEET := "res://assets/arayuz/koy_yazi.webp"
 const CELL := {"bes": Rect2(0, 64, 64, 48), "bir": Rect2(64, 64, 16, 48), "kagit_1": Rect2(88, 64, 64, 88), "kagit_2": Rect2(156, 64, 64, 88),
-	"kagit_3": Rect2(224, 64, 64, 88), "tahta": Rect2(300, 64, 128, 92), "pul": Rect2(432, 64, 48, 48), "levha": Rect2(0, 160, 176, 52)}
+	"kagit_3": Rect2(224, 64, 64, 88), "tahta": Rect2(300, 64, 128, 92), "pul": Rect2(432, 64, 48, 48), "levha": Rect2(0, 160, 176, 52), "eldiven": Rect2(180, 156, 56, 72)}
 
 static var _paint: StandardMaterial3D
 

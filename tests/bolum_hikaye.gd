@@ -99,7 +99,7 @@ func test_yer_yeniden_kurulur() -> void:
 	World.learn("normal", _road())
 
 func test_sozler_ve_sayfalar() -> void:
-	var keys: Array = ["SIGN_01_UP", "SIGN_01_END", "SIGN_SLIP_1", "SIGN_SLIP_2", "SIGN_SLIP_3", "SIGN_DOOR", "SIGN_STAMP", "SIGN_HOOK", "SLIP_TITLE_2", "SLIP_TITLE_3", "SLIP_BODY_2", "SLIP_BODY_3", "SLIP_LINE", "NPC_011_T2", "NPC_011_T3"]
+	var keys: Array = ["SIGN_01_UP", "SIGN_01_END", "SIGN_SLIP_1", "SIGN_SLIP_2", "SIGN_SLIP_3", "SIGN_DOOR", "SIGN_STAMP", "SIGN_HOOK", "SLIP_TITLE_2", "SLIP_TITLE_3", "SLIP_BODY_2", "SLIP_BODY_3", "SLIP_LINE", "NPC_011_T2", "NPC_011_T3", "TRACE_LAKE", "TRACE_GRAVE", "TRACE_GRAVE_CHR_004", "SIGN_PLATE", "SIGN_GLOVE", "SIGN_LAMPS"]
 	for voice: String in ["T2", "T3", "TESLIM", "IADE"]:
 		keys.append("SIGN_DIARY_" + voice)
 		keys += TALKERS.map(func(id: String) -> String: return "%s_%s" % [id, voice])

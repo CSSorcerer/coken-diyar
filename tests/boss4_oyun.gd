@@ -222,7 +222,7 @@ func _after(hero: Node3D, _swarm: RefCounted) -> bool:
 	check(closed > over + 60 * 5, "kapanış ekranı sahneyi kesti: %.1f sn" % ((closed - over) / 60.0))
 	check(journey.bosses.has("BOS_004") and journey.deneme == attempt + 1, "kayda geçmedi")
 	check(journey.son == (ending if attempt == 2 else ""), "son yanlış: " + journey.son)
-	check(pages == (4 if attempt == 2 and ending == "teslim" else 3), "okunan sayfa: %d" % pages)
+	check(pages == 4, "okunan sayfa: %d" % pages)
 	check(main.room.is_walkable(hero.position), "kahraman boşlukta")
 	check(main.ground_loot.drops.size() > 0, "ganimet düşmedi")
 	check(main.road.last_post._open >= 1.0, "kapı açılmadı")

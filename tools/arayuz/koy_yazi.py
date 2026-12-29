@@ -156,5 +156,31 @@ for x in (9, 167):
         d.ellipse([(x - 2.6) * B, (y - 2.6) * B, (x + 2.6) * B, (y + 2.6) * B], fill=(244, 208, 128, 255))
 koy(im, 0, 160)
 
+# Cemal'in eldiveni (GDD 16 satır 25): üstten, dört parmağı dolu, biri boş ve yana yatık.
+im = Image.new("RGBA", (56 * B, 72 * B), (0, 0, 0, 0))
+d = ImageDraw.Draw(im)
+
+
+def parmak(x0, y0, x1, y1, r, renk):
+    d.line([(x0 * B, y0 * B), (x1 * B, y1 * B)], fill=renk, width=int(r * 2 * B))
+    for x, y in ((x0, y0), (x1, y1)):
+        d.ellipse([(x - r) * B, (y - r) * B, (x + r) * B, (y + r) * B], fill=renk)
+
+
+for kay, deri in ((1.6, (22, 13, 9, 255)), (0, (124, 80, 44, 255))):
+    q = 1.4 if kay else 0
+    parmak(17, 36, 13, 14, 4.6 + q, deri)
+    parmak(26, 34, 25, 8, 4.8 + q, deri)
+    parmak(35, 36, 37, 13, 4.6 + q, deri)
+    parmak(12, 46, 4 + q, 36, 4.4 + q, deri)
+    parmak(42, 40, 51 - q, 33, 2.3 + q, deri if kay else (96, 60, 34, 255))  # Boş olanı.
+    d.rounded_rectangle([(11 - q) * B, (32 - q) * B, (43 + q) * B, (56 + q) * B], 7 * B, fill=deri)
+    d.rounded_rectangle([(9 - q) * B, (56 - q) * B, (45 + q) * B, (69 + q) * B], 3 * B, fill=deri if kay else (150, 34, 26, 255))
+for k in range(9):  # Işık alan dikişler.
+    d.line([((13 + k * 3.4) * B, 58 * B), ((14.6 + k * 3.4) * B, 58 * B)], fill=(236, 206, 150, 220), width=B)
+for x, y0, y1 in ((12.4, 16, 30), (24, 11, 30), (35.4, 16, 31)):
+    d.line([(x * B, y0 * B), ((x + 1) * B, y1 * B)], fill=(178, 126, 78, 210), width=int(1.6 * B))
+koy(im, 180, 156)
+
 S.resize((512, 256), Image.LANCZOS).save(K / "assets/arayuz/koy_yazi.webp", quality=88, method=6)
 print("koy_yazi.webp", (K / "assets/arayuz/koy_yazi.webp").stat().st_size)

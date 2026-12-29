@@ -105,7 +105,7 @@ func _slip(ci: Control, a: float) -> void:
 	for n in tier + 1: # Her deneme bir damga: sonuncusu gözünün önünde iner.
 		var land := clampf((_t - 1.0 - n * 0.32) / 0.16, 0.0, 1.0)
 		if land > 0.0:
-			Kit.draw_turned(ci, "damga", pin + Vector2(-80 + n * 78, 74 - (n % 2) * 10 - n * 5), Vector2.ONE * lerpf(150.0, 88.0, land), -0.3 + n * 0.42, Color(Kit.WAX, land * 0.85 * a))
+			Kit.draw_turned(ci, "damga", pin + Vector2(-80 + n * 78, 80 - (n % 2) * 8 - n * 5), Vector2.ONE * lerpf(140.0, 76.0, land), -0.3 + n * 0.42, Color(Kit.WAX, land * 0.85 * a))
 	if _act != 1:
 		return
 	var box := Vector2(lerpf(1500.0, 1074.0, slide), 172.0)

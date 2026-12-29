@@ -115,6 +115,11 @@ func _open(what: String) -> void:
 		"sayfa1", "sayfa4": # Denemenin sayfası: DUNYA=1 ya da 2 ile.
 			main.road.act_screen.open(main.Hero.World.page("ACT_%s_OPEN" % what.right(1)))
 			main.road.act_screen._t = 9.0
+		"iz2", "iz3": # Konakların görevle değişen köşeleri (town/life_konak.gd).
+			main.quests.state["QST_016"] = {"durum": "bitti", "sayi": 3}
+			main.hero.journey.bosses = ["BOS_001", "BOS_002", "BOS_003"]
+			main.town.enter(Vector3.INF, "MAP_011" if what == "iz2" else "MAP_015")
+			main.town._place(Vector3(3.4, 0, -3.8) if what == "iz2" else Vector3(-4.6, 0, -3.2))
 		"acilis", "kapanis":
 			main.road.act_screen.open("ACT_2_OPEN" if what == "acilis" else "ACT_1_CLOSE")
 			main.road.act_screen._t = 9.0
@@ -255,10 +260,10 @@ func _process(_delta: float) -> bool:
 		main.road._cues.clear()
 		main.road.act_screen.visible = false
 		paused = false
-	RenderingServer.render_loop_enabled = n - wait > (40 if at < 0 or list[at] not in ["soz", "soz4", "memur4", "yusuf4", "elif4"] else 230)
+	RenderingServer.render_loop_enabled = n - wait > (40 if at < 0 or list[at] not in ["soz", "iz2", "iz3", "soz4", "memur4", "yusuf4", "elif4"] else 230)
 	if n < 12:
 		return false
-	if at < 0 or n - wait >= (46 if at < 0 or list[at] not in ["soz", "soz4", "memur4", "yusuf4", "elif4"] else 236):
+	if at < 0 or n - wait >= (46 if at < 0 or list[at] not in ["soz", "iz2", "iz3", "soz4", "memur4", "yusuf4", "elif4"] else 236):
 		if at >= 0:
 			var path := "%s/%s.png" % [args[1], list[at]]
 			root.get_texture().get_image().save_png(path)

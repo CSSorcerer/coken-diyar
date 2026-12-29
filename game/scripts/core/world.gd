@@ -79,6 +79,7 @@ static func dress(look: String, theme: Dictionary) -> Dictionary:
 		spot[0][spot[1]] = _blend(spot[0][spot[1]], dawn, warm * (1.0 if spot[1] != "alt" else 0.7))
 	out["ortam"]["guc"] = float(out["ortam"]["guc"]) * float(now["isik"])
 	out["ay"]["guc"] = float(out["ay"]["guc"]) * float(now["isik"])
+	out["fener"]["guc"] = float(out["fener"]["guc"]) * float(now.get("fener", 1.0)) # Gün ışığında fener sönük kalır.
 	return out
 
 ## Işık şiddeti eski renginde kalır, tonu tana döner.

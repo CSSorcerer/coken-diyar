@@ -177,7 +177,7 @@ func _process(_delta: float) -> bool:
 func _finish() -> bool:
 	var told_end := ending if attempt == 2 else ""
 	check(main.player.position.distance_to(from) > 0.8, "kahraman yürümüyor")
-	check(pages == (4 if attempt == 2 and ending == "teslim" else 3), "okunan sayfa: %d" % pages)
+	check(pages == 4, "okunan sayfa: %d" % pages)
 	check(told == [[attempt, told_end]], "game_finished: %s" % str(told))
 	check(closed - over > 60 * 8, "kapanış sahneyi kesti: %.1f sn" % ((closed - over) / 60.0))
 	check(shut == ["ACT_4_CLOSE" + ["", "_2", "_3" if ending == "teslim" else "_4"][attempt]], "kapanış sözü: %s" % str(shut))

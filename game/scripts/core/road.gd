@@ -10,6 +10,7 @@ const Speech := preload("res://game/scripts/town/speech.gd")
 const Save := preload("res://game/scripts/core/save.gd")
 const Soup := preload("res://game/scripts/quests/soup.gd")
 const LastPost := preload("res://game/scripts/core/last_post.gd")
+const Traces := preload("res://game/scripts/map/traces.gd")
 const HUSH := 3.0 ## Boss öldükten sonraki sessizlik (sn).
 const CHAT_EVERY := 14.0 ## Aynı kişi bu süre geçmeden kendiliğinden yeniden konuşmaz.
 const OLD_BOSS := {"QST_004": "BOS_001", "QST_014": "BOS_002", "QST_019": "BOS_003", "QST_024": "BOS_004"} ## Bosslar kayda girmeden önceki kayıtlar görevden anlaşılır.
@@ -43,6 +44,7 @@ func setup(main_node: Node3D) -> void:
 	add_child(soup)
 	soup.setup(main)
 	add_child(last_post)
+	add_child(Traces.new())
 	last_post.setup(main)
 	_post = Db.read_json("res://data/mektuplar.json")
 	var journey: RefCounted = main.hero.journey

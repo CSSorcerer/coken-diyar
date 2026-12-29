@@ -4,7 +4,7 @@
   "1": {"tan": 0.34, "tan_renk": "c07a6a", "gunes": 0.0, "acik": 0.0, "ay_boy": 1.0, "ay_alcak": 0.11, "isik": 1.0, "isin": 0.0, "goz": 0.34, "kor": 1.15},
   "1b": {"tan": 0.46, "tan_renk": "d08a6c", "gunes": 0.0, "acik": 0.04, "ay_boy": 1.0, "ay_alcak": 0.13, "isik": 1.02, "isin": 0.04, "goz": 0.4, "kor": 1.2},
   "2": {"tan": 0.8, "tan_renk": "f09a5c", "gunes": 0.0, "acik": 0.05, "ay_boy": 0.0, "ay_alcak": 0.0, "isik": 1.08, "isin": 0.16, "goz": 0.68, "kor": 1.6},
-  "teslim": {"tan": 1.0, "tan_renk": "ffb468", "gunes": 1.0, "acik": 0.2, "ay_boy": 0.0, "ay_alcak": 0.0, "isik": 1.7, "isin": 0.6, "goz": 0.9, "kor": 1.8},
+  "teslim": {"tan": 1.0, "tan_renk": "ffb468", "gunes": 1.0, "acik": 0.2, "ay_boy": 0.0, "ay_alcak": 0.0, "isik": 1.7, "isin": 0.6, "goz": 0.9, "kor": 1.8, "fener": 0.62},
   "iade": {"tan": 0.62, "tan_renk": "ffc478", "gunes": 0.0, "acik": 0.08, "ay_boy": 0.8, "ay_alcak": 0.06, "isik": 1.1, "isin": 0.12, "goz": 0.8, "kor": 1.7}
  },
  "nufus": 37,

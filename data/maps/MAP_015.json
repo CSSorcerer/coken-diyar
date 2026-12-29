@@ -3,6 +3,7 @@
  "ad": "Kuyubaşı Konağı",
  "perde": 3,
  "guvenli": true,
+ "canli": "konak",
  "gorunum": "konak_maden",
  "coken": false,
  "cokme_aralik": 0,

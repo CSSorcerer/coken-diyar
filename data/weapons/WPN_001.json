@@ -1,8 +1,8 @@
 {
  "id": "WPN_001",
  "ad": "Fener Asası",
- "hasar": 10,
- "bekleme": 0.8,
+ "hasar": 12,
+ "bekleme": 0.72,
  "menzil": 8,
  "tur": "mermi",
  "mermi_hizi": 14,

@@ -18,7 +18,7 @@ const LATE_PACKS3 := {"Vardiyacı": ["ENM_020", 5], "Yutan": ["ENM_021", 3], "Ka
 const HARD := { ## Zorluk -> seviye -> [harita, eşya seviyesi]. İlk satır önceki denemenin sonundan getirilenle girer.
 	"kabus": {26: ["MAP_009", 27], 28: ["MAP_001", 29], 30: ["MAP_007", 31]}, "cehennem": {46: ["MAP_009", 45], 48: ["MAP_001", 47], 50: ["MAP_007", 49]},
 }
-const WORTH := {"silah_hasari": 0.1, "ates_hasar": 0.06, "buz_hasar": 0.06, "isik_hasar": 0.06, "zehir_hasar": 0.06, "savunma": 0.05, "can": 4.0, "hasar": 5.0, "yetenek_hasar": 4.0, "kritik": 5.0, "kritik_hasar": 1.0, "bekleme": -5.0, "direnc_hepsi": 6.0, "direnc_ates": 1.5, "direnc_buz": 1.5, "direnc_isik": 1.5, "direnc_zehir": 1.5}
+const Outfit := preload("res://tools/kusam.gd")
 const Difficulty := preload("res://game/scripts/core/difficulty.gd")
 var hard := false
 var STAGES := { ## Seviye -> bölge ve ortalama eşya.
@@ -122,33 +122,6 @@ func _late(third: bool) -> void:
 	PACKS = LATE_PACKS3 if third else LATE_PACKS
 	BOSS = ["BOS_003", 19, "MAP_018"] if third else ["BOS_002", 15, "MAP_014"]
 
-## Beklenen kuşam: her yuvaya beş düşüş (üçü nadir, ikisi büyülü), en değerlisi takılır. Özel güçler sayılmaz.
-func _loadout(who: String, ilvl: int) -> Dictionary:
-	var l: RefCounted = load("res://game/scripts/items/loot.gd").new()
-	var bag: RefCounted = load("res://game/scripts/items/inventory.gd").new()
-	l.items = db.all("ITM_")
-	l.affixes = db.all("AFX_")
-	l.rules = JSON.parse_string(FileAccess.get_file_as_string("res://data/denge.json"))["ganimet"]
-	l.class_id = who
-	l.rng.seed = 11 + randi() % 1000
-	bag.items = l.items
-	bag.affixes = l.affixes
-	for slot: String in ["silah", "yan_el", "baslik", "zirh", "eldiven", "kemer", "ayakkabi", "muska", "yuzuk", "yuzuk"]:
-		var best := {}
-		var top := -INF
-		for k in 5:
-			var item: Dictionary = l.make_item("nadir" if k < 3 else "buyulu", ilvl, slot)
-			var worth := 0.0
-			var gives: Dictionary = bag.stats_of(item)
-			for stat: String in gives:
-				worth += float(WORTH.get(stat, 0.0)) * float(gives[stat])
-			if worth > top:
-				top = worth
-				best = item
-		best["tanimli"] = true
-		bag.equipped[bag.slot_for(best)] = best
-	return bag.totals()
-
 func _cell(build: String, level: int, pack: Array, tries: int, rank: int) -> String:
 	var time := 0.0
 	var loss := 0.0
@@ -178,7 +151,7 @@ func _hero(level: int, build: String) -> Dictionary:
 	arsenal.defs = db.all("WPN_")
 	arsenal.swarm = s
 	arsenal.give({"CHR_001": "WPN_001", "CHR_002": "WPN_010", "CHR_003": "WPN_012", "CHR_004": "WPN_014"}[who])
-	arsenal.stats.gear = _loadout(who, STAGES[level][1]) if hard else STAGES[level][1]
+	arsenal.stats.gear = Outfit.sums(db, who, STAGES[level][1]) if hard else STAGES[level][1]
 	var blows: RefCounted = load("res://game/scripts/combat/blows.gd").new()
 	blows.cfg = rules["savas"]
 	blows.stats = arsenal.stats

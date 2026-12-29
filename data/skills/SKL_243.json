@@ -15,8 +15,8 @@
    "sure": 4
   }
  },
- "tekrar": 0.3,
- "tekrar_seviye": 0.03,
+ "tekrar": 0.25,
+ "tekrar_seviye": 0.02,
  "gerekli_seviye": 12,
  "on_kosul": "SKL_240",
  "satir": 2,

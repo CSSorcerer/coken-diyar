@@ -45,7 +45,7 @@ func begin(id: String, at: Vector3, data: Dictionary) -> void:
 			h.fx.ground(Fx.RING, spot, 3.0, 0.5, h.SORRY)
 			h.stamp(spot, 2.6, 0.8, h.SORRY, 0.0)
 		"SKL_247": # Bir Dakika Önce: saat 11:59'dan 11:58'e döner. Bütün oyunun istediği budur.
-			h.kit.watch(Vector3(0, 3.0, 0), 1.35, 1.7, 12.0, 0.0, true)
+			h.kit.watch(Vector3(0, 3.1, 0), 0.9, 1.7, 12.0, 0.0, true)
 			h.ghost.road(h.SORRY)
 			for k in 3:
 				h.stage.later(0.16 * k, func() -> void: h.fx.ground(Fx.REWIND, at, 9.0 - 2.0 * k, 0.8, h.SORRY))
@@ -69,7 +69,7 @@ func nova(id: String, at: Vector3, data: Dictionary) -> void:
 		h.stage.flash(at + Vector3(0, 1.0, 0), h.COLD, 2.6, 0.5, wide)
 		h.main.camera.shake(0.14)
 	elif id == "SKL_227": # Duran Saat: bir kere yapmıştı.
-		h.kit.watch(Vector3(0, 3.4, 0), 1.7, 2.3, 0.9, 0.983, true)
+		h.kit.watch(Vector3(0, 3.3, 0), 1.05, 2.3, 0.9, 0.983, true)
 		for k in 4:
 			h.stage.later(0.06 * k, func() -> void: h.fx.ground(Fx.TOLL, at, wide * (0.5 + 0.2 * k), 1.0, h.COLD, 0.8))
 		h.fx.ground(Fx.RING, at, wide * 1.05, 0.7, h.COLD)

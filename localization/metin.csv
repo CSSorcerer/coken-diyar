@@ -1363,7 +1363,7 @@ BOS_001_CHR_004,Geç kaldın hanım. Çay soğudu.,"You're late, my dear. The te
 WPN_014_NAME,Mezarcı Küreği,Gravedigger's Spade
 WPN_015_NAME,Kapı Demiri,Cemetery Pike
 SKL_180_NAME,Küreğin Düzü,Flat of the Spade
-SKL_180_DESC,"Küreğin düzüyle vurur, sersemletir.",The polite side of the spade. Stuns.
+SKL_180_DESC,"Küreğin düzüyle vurur, sersemletir. Üç saniye küreğin ardında durursun: darbeler hafif gelir.","The polite side of the spade: it stuns. For three seconds you stand behind it, and blows land lighter."
 SKL_181_NAME,Toprağı Yar,Break Ground
 SKL_181_DESC,Önünde bir çizgi boyunca yeri yarar.,Split the earth in a line. Weak floor gives way.
 SKL_182_NAME,Sağlam Bel,Strong Back
@@ -1460,9 +1460,9 @@ TRP_017_NAME,Sarkaç,Pendulum
 WPN_016_NAME,Akrep ve Yelkovan,Hour and Minute
 WPN_017_NAME,Sarkaç Asa,Pendulum Staff
 SKL_220_NAME,Tik,Tick
-SKL_220_DESC,Delip geri dönen bir saniye ibresi atar.,"Throw a second. It passes through, and comes back."
+SKL_220_DESC,"Delip geri dönen bir saniye ibresi atar. O dönene dek sana gelen darbeler biraz geç kalır, hafif iner.","Throw a second. It passes through, and comes back. Until it does, blows against you land a little late, and lighter."
 SKL_221_NAME,Yavaş Dakika,Slow Minute
-SKL_221_DESC,İçinde her şey ağır akar.,A pocket where every second drags its feet.
+SKL_221_DESC,"İçinde her şey ağır akar: canavar, mermi, çöken karo. İçinde durursan darbeler de hafif gelir.","A pocket where every second drags its feet: foes, shots, even falling ground. Stand in it and blows land softer."
 SKL_222_NAME,Sakin El,Steady Hands
 SKL_222_DESC,Daha hızlı vurursun.,You have set finer things than this.
 SKL_223_NAME,Kronometre,Stopwatch
@@ -1474,7 +1474,7 @@ SKL_225_DESC,Yavaşlatma ve durdurma uzar.,Your slows and stops last longer.
 SKL_226_NAME,Ödünç Zaman,Borrowed Time
 SKL_226_DESC,Çok hızlanırsın; sonunda bedelini ödersin.,Move fast now. Pay it back in a moment.
 SKL_227_NAME,Duran Saat,The Stopped Hour
-SKL_227_DESC,Her şey bir an durur.,"You did it once before, and it broke the world. This time, only a breath."
+SKL_227_DESC,"Her şey bir an durur: canavarlar, havadaki mermiler, çöken yer. Bosslar daha kısa durur.","You did it once before, and it broke the world. This time, only a breath. Bosses are held for less."
 SKL_230_NAME,Kurma Oyuncak,Wind-up Turret
 SKL_230_DESC,Dişli atan kurmalı bir kule kurar.,A small brass fellow who throws cogs until he runs down.
 SKL_231_NAME,Yaylı Kapan,Spring Trap
@@ -1488,7 +1488,7 @@ SKL_234_DESC,İşaretleyen iki teneke serçe.,Two tin sparrows. They point out w
 SKL_235_NAME,Yedek Parça,Spare Parts
 SKL_235_DESC,Bir kule ve bir kapan daha.,Room for one more of everything.
 SKL_236_NAME,Ana Zemberek,Mainspring
-SKL_236_DESC,"Kurdukça güçlenen, bırakınca boşalan yay.",Wind it as far as you dare. Then let go.
+SKL_236_DESC,"Basılı tuttukça kurulur, bırakınca bir çizgi boyunca boşalır. Dolarsa kendi boşalır.","Hold to wind it as far as you dare. Let go, and it empties itself along a line."
 SKL_237_NAME,Büyük Maşa,The Great Escapement
 SKL_237_DESC,Dev bir çark kurar; her salınımda biçer.,A great wheel swings from nowhere. Tock.
 SKL_240_NAME,Yankı,Echo

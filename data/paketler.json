@@ -341,5 +341,47 @@
    "assets/audio/SFX_221.ogg",
    "assets/audio/SFX_222.ogg"
   ]
+ },
+ "105": {
+  "gerek": [
+   105
+  ],
+  "dosya": [
+   "assets/models/MDL_113.glb",
+   "assets/textures/saatci_renk.jpg",
+   "assets/textures/saatci_kabartma.png",
+   "assets/models/MDL_116.glb",
+   "assets/textures/zemberek_renk.jpg",
+   "assets/textures/zemberek_kabartma.png",
+   "assets/audio/SFX_257.ogg",
+   "assets/audio/SFX_257_2.ogg",
+   "assets/audio/SFX_257_3.ogg",
+   "assets/audio/SFX_258.ogg",
+   "assets/audio/SFX_258_2.ogg",
+   "assets/audio/SFX_258_3.ogg",
+   "assets/audio/SFX_259.ogg",
+   "assets/audio/SFX_259_2.ogg",
+   "assets/audio/SFX_260.ogg",
+   "assets/audio/SFX_260_2.ogg",
+   "assets/audio/SFX_260_3.ogg",
+   "assets/audio/SFX_261.ogg",
+   "assets/audio/SFX_261_2.ogg",
+   "assets/audio/SFX_262.ogg",
+   "assets/audio/SFX_263.ogg",
+   "assets/audio/SFX_263_2.ogg",
+   "assets/audio/SFX_264.ogg",
+   "assets/audio/SFX_264_2.ogg",
+   "assets/audio/SFX_264_3.ogg",
+   "assets/audio/SFX_265.ogg",
+   "assets/audio/SFX_265_2.ogg",
+   "assets/audio/SFX_266.ogg",
+   "assets/audio/SFX_266_2.ogg",
+   "assets/audio/SFX_266_3.ogg",
+   "assets/audio/SFX_267.ogg",
+   "assets/audio/SFX_267_2.ogg",
+   "assets/audio/SFX_267_3.ogg",
+   "assets/audio/SFX_268.ogg",
+   "assets/audio/SFX_268_2.ogg"
+  ]
  }
 }

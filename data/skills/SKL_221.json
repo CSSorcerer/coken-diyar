@@ -26,5 +26,8 @@
  "sutun": 0,
  "hasar_turu": "buz",
  "ara": 1,
- "klip": "cast"
+ "klip": "cast",
+ "azalt": 0.35,
+ "azalt_seviye": 0.02,
+ "azalt_tavan": 0.5
 }

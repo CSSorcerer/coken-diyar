@@ -6,10 +6,10 @@
  "en_cok": 10,
  "tur": "aktif",
  "davranis": "nova",
- "mana": 8,
+ "mana": 6,
  "bekleme": 1.4,
- "hasar": 28,
- "hasar_seviye": 13,
+ "hasar": 32,
+ "hasar_seviye": 15,
  "yaricap": 2.5,
  "etki": {
   "sersem": {
@@ -23,5 +23,11 @@
  "hasar_turu": "fiziksel",
  "koni": 0.96,
  "klip": "attack",
- "savur": 0.5
+ "savur": 0.5,
+ "azalt": 0.34,
+ "azalt_seviye": 0.02,
+ "azalt_tavan": 0.5,
+ "kendine": {
+  "sure": 3
+ }
 }

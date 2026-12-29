@@ -71,7 +71,7 @@ func draw(delta: float) -> void:
 		var then: Dictionary = past[past.size() - 1 - int(LAG / RATE)]
 		var where: Transform3D = then["yer"]
 		where.origin += where.basis.x.normalized() * 0.75 - where.basis.z.normalized() * 0.3 # Bir adım yanında durur: üst üste binmez.
-		n = _put(n, where, then["poz"], Color(0.72, 0.50, 1.0), echo * (0.62 + 0.38 * beat))
+		n = _put(n, where, then["poz"], Color(0.72, 0.50, 1.0), echo * (0.36 + 0.5 * beat))
 	for k in range(stills.size() - 1, -1, -1):
 		var g := stills[k]
 		g["bekle"] -= delta

@@ -77,7 +77,7 @@ static func _hand(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> 
 		w.book.acted.emit("yakalar", e["pos"], {"id": e["id"]})
 		return false
 	e["vel"] = gap.normalized() * pace
-	var free: RefCounted = w.book.room
+	var free: Object = w.book.room
 	w.book.room = null # Dönüş yolunda duvar aranmaz: ibre sahibini bilir.
 	w.Live._bolt(w, e, delta)
 	w.book.room = free

@@ -8,8 +8,8 @@
  "davranis": "cark",
  "mana": 48,
  "bekleme": 60,
- "hasar": 90,
- "hasar_seviye": 28,
+ "hasar": 60,
+ "hasar_seviye": 18,
  "yaricap": 5,
  "etki": {
   "kanama": {

@@ -183,7 +183,7 @@ func _mark(at: Vector3, high: float, bag: Dictionary, wide: float, seed_: float)
 			if main.class_id == "CHR_004": # Nine damga basmaz; papatyayı view_nine_live.gd çizer.
 				fx.now(Fx.GLOW, fx.facing(over, 0.9), Color(1.0, 0.8, 0.42), 0.1)
 			elif main.class_id == "CHR_005": # Saatçi'ninki küçük bir kadrandır: ibresi kalan süreyi sayar.
-				fx.now(Fx.DIAL, fx.facing(over, 0.95), Color(0.86, 0.72, 1.0), 1.0 - fmod(float(bag["isaret"]["left"]), 4.0) / 4.0)
+				fx.now(Fx.DIAL, fx.facing(over, 0.75), Color(0.86, 0.72, 1.0), 1.0 - fmod(float(bag["isaret"]["left"]), 4.0) / 4.0)
 			else:
 				fx.now(Fx.STAMP, fx.facing(over, 0.62), Color(0.9, 0.22, 0.15), 0.0, 1.0, 0.2)
 		"korku":

@@ -31,7 +31,7 @@ def pose(arm, clip, t):
 def hide(arm):
     """Kuşanılmayan silah başları (CHR `govde.silah_basi`) resimde görünmez."""
     heads = HERO.get("govde", {}).get("silah_basi", {})
-    for w, bone in heads.items():
+    for w, bone in [(w, b) for w, bs in heads.items() for b in ([bs] if isinstance(bs, str) else bs)]:
         if w != HERO["silah"] and bone in arm.pose.bones:
             pb = arm.pose.bones[bone]
             if not pb.constraints: c = pb.constraints.new("LIMIT_SCALE"); [setattr(c, k, v) for ax in "xyz" for k, v in ((f"use_max_{ax}", True), (f"max_{ax}", .001), (f"use_min_{ax}", False))]

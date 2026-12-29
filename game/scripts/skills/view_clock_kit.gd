@@ -40,7 +40,7 @@ func draw(delta: float, ground: Object, hero: Vector3, face: Basis) -> void:
 ## Kadranı kameraya bakan saat; ibreler saniye saniye sıçrar. Modelde kadran +Y, on ikisi -Z'dir.
 func dial(at: Vector3, size: float, face: Basis, turns: float) -> void:
 	var stand := (face * Basis(Vector3.RIGHT, PI / 2.0)).scaled_local(Vector3.ONE * size)
-	put("saat", Transform3D(stand, at))
+	put("saat", Transform3D(stand, at), Color(1.5, 1.4, 1.2))
 	var stepped := floorf(turns * 60.0) / 60.0
 	put("yelkovan", Transform3D(stand * Basis(Vector3.UP, -TAU * stepped), at))
 	put("akrep", Transform3D(stand * Basis(Vector3.UP, -TAU * stepped / 12.0), at))

@@ -53,7 +53,7 @@ func tick(delta: float, a: RefCounted, from: Vector3) -> void:
 		if swarm.falling[i] > 0.0 or gap.length() > reach + swarm.girth(i) or (gap.length() > 0.5 and gap.angle_to(p["yon"]) > cone):
 			continue
 		hits += 1
-		var blow := {"pos": from, "vel": p["yon"], "damage": a.damage(w) * (1.0 + HARDER * more), "sira": p["sira"], "etki": w.get("etki", {})}
+		var blow := {"pos": from, "vel": p["yon"], "damage": a.damage(w) * float(w.get("pay", 1.0)) * (1.0 + HARDER * more), "sira": p["sira"], "etki": w.get("etki", {})}
 		if a.strike.is_valid():
 			a.strike.call(i, blow)
 		else:

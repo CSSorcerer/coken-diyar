@@ -338,7 +338,7 @@ func test_cift_ibre_ve_sarkac() -> void:
 		_dummy(a.swarm, row[1] + Vector3(0.3, 0, 0))
 		for k in int(row[3]):
 			a.tick(STEP, Vector3.ZERO, k == 0, Vector3.RIGHT)
-		var once: float = a.damage(a.defs[row[0]])
+		var once: float = a.damage(a.defs[row[0]]) * float(a.defs[row[0]].get("pay", 1.0))
 		t.check(is_equal_approx(5000.0 - a.swarm.hp[0], once * row[2]) and is_equal_approx(5000.0 - a.swarm.hp[1], once * row[2]), "%s ikisine de iki kez değer: %f / %f" % [row[0], 5000.0 - a.swarm.hp[0], once])
 		t.check(a.shots.is_empty() and a.swings.pending.is_empty(), row[0] + " bitince temiz kalır")
 	db.free()

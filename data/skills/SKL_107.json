@@ -8,16 +8,16 @@
  "davranis": "alan",
  "mana": 45,
  "bekleme": 40,
- "hasar": 120,
- "hasar_seviye": 35,
+ "hasar": 64,
+ "hasar_seviye": 18,
  "yaricap": 6,
  "sure": 5,
  "uyari": 1.0,
  "etki": {
   "yanik": {
-   "guc": 36.0,
+   "guc": 18.0,
    "sure": 4,
-   "guc_seviye": 10.5,
+   "guc_seviye": 5.2,
    "hasarla": true
   }
  },

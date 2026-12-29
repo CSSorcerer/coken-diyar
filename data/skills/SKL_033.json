@@ -24,7 +24,7 @@
  "en_cok_kurulu_tavan": 3,
  "hasar_turu": "isik",
  "sinerji": {
-  "SKL_032": 0.05,
-  "SKL_035": 0.05
+  "SKL_032": 0.035,
+  "SKL_035": 0.035
  }
 }

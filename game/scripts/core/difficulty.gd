@@ -59,11 +59,12 @@ static func quicken(bosses: Dictionary) -> Dictionary:
 	var force := value("boss_hasar", 1.0)
 	if wait == 1.0 and life == 1.0 and force == 1.0:
 		return bosses
+	var own: Dictionary = rules()[now].get("boss_perde", {}) # Sonraki perdelerde yetenekler çok güçlenir, darbe zırhı geçer: boss'un kendi çarpanı.
 	var out := {}
 	for id: String in bosses:
 		out[id] = bosses[id].duplicate()
-		out[id]["can"] = float(out[id]["can"]) * life
-		out[id]["hasar"] = float(out[id].get("hasar", 0.0)) * force
+		out[id]["can"] = float(out[id]["can"]) * float(own.get(id, {}).get("can", life))
+		out[id]["hasar"] = float(out[id].get("hasar", 0.0)) * float(own.get(id, {}).get("hasar", force))
 		for key: String in ["darbe_bekleme", "hamle_ara"]:
 			if out[id].has(key):
 				out[id][key] = (out[id][key] as Array).map(func(v: float) -> float: return v * wait)

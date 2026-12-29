@@ -25,7 +25,8 @@
  ],
  "direnc": {
   "zehir": 0.5,
-  "ates": 0.4
+  "ates": 0.25,
+  "buz": 0.15
  },
  "etki_direnc": {
   "kanama": 0.5,

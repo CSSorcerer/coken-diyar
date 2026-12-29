@@ -17,7 +17,7 @@
  "menzil_seviye": 0.2,
  "menzil_tavan": 8,
  "yaricap": 2.2,
- "hasar": 8,
+ "hasar": 12,
  "hasar_seviye": 2.8,
  "hasar_turu": "fiziksel",
  "etki": {

@@ -3,7 +3,7 @@ extends SceneTree
 ## `godot --headless --script tools/denge_dovus.gd -- [ağaç] [tekrar]`. Her basamakta her ağaç birkaç öbekle ve arenada boss'la dövüşür:
 ## süre, kaybedilen can oranı, sıradan canavara gereken asa vuruşu. Eşya: ganimet_sim.py'nin bölge sonu ortalaması.
 ## 2. ve 3. perde: ilk değişken `perde2`, `perde3` ya da `perde4` olur (`-- perde2 [ağaç] [tekrar]`); açılmamış harita taslaktan okunur.
-## Kâbus ve Cehennem'in 1. perdesi: `-- kabus` ya da `-- cehennem [ağaç] [tekrar]`; eşya loot.gd'den atılır, her yuvada birkaç düşüşün iyisi kuşanılır.
+## Kâbus ve Cehennem'in 1. perdesi: `-- [perde2-4] kabus` ya da `-- [perde2-4] cehennem [ağaç] [tekrar]`; eşya loot.gd'den atılır, her yuvada birkaç düşüşün iyisi kuşanılır.
 ## Oyuncu yerine kaba bir akıl oynar (vurur, dibine gelen olunca çekilir, boss gölgesinden kaçar); karşılaştırma içindir.
 
 const STEP := 1.0 / 30.0
@@ -84,7 +84,7 @@ func _init() -> void:
 	if args.size() > 0 and HARD.has(args[0]):
 		Difficulty.now = args.pop_front()
 		hard = true
-		STAGES = HARD[Difficulty.now]
+		STAGES = HARD[Difficulty.now] if BOSS[0] == "BOS_001" else _later_hard()
 		BOSS[1] = STAGES.keys()[-1]
 	var tries := int(args[1]) if args.size() > 1 else 3
 	if OS.has_environment("BOSS"): # Yalnız boss satırları: BOSS=1.
@@ -121,6 +121,14 @@ func _init() -> void:
 		w["p"].free()
 		print("asa vuruşu, seviye %d (%s): %s" % [level, STAGES[level][0], ", ".join(rows)])
 	quit()
+
+## Zor denemede 2.-4. perde: `-- perde3 kabus [ağaç] [tekrar]`. Seviye GDD 19'daki aralıktan, eşya bölgenin kendi eşya seviyesinden.
+func _later_hard() -> Dictionary:
+	var from: int = {"kabus": 32, "cehennem": 51}[Difficulty.now] + {"BOS_002": 0, "BOS_003": 5, "BOS_004": 9 if Difficulty.now == "kabus" else 8}[BOSS[0]]
+	var out := {}
+	for level: int in STAGES:
+		out[from + out.size()] = [STAGES[level][0], preload("res://game/scripts/items/loot.gd").level_of(db.get_data(STAGES[level][0]))]
+	return out
 
 func _late(act: int) -> void:
 	var worn: Dictionary = STAGES[13][1]

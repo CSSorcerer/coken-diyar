@@ -13,7 +13,7 @@
  "nesne": {
   "yer": "issiz",
   "parca": ["MDL_105", "gemi_cani"],
-  "olcek": 1.0,
+  "olcek": 1.25,
   "renk": "ffd27a",
   "ses": "gemi_cani"
  }

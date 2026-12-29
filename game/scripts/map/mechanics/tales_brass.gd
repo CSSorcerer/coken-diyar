@@ -39,7 +39,7 @@ func struck() -> void:
 func _orders() -> void:
 	for prop: Dictionary in t.props("mektup_yigini_1").slice(0, PILES):
 		var size: float = (prop["durus"] as Basis).get_scale().x
-		var pose := Transform3D(Basis(Vector3.UP, t.rng.randf_range(-0.5, 0.5)) * Basis(Vector3.RIGHT, 0.42) * Basis.from_scale(Vector3.ONE * 1.25), prop["at"] + Vector3(0.0, 0.92 * size, 0.42 * size))
+		var pose := Transform3D(Basis(Vector3.UP, t.rng.randf_range(-0.5, 0.5)) * Basis(Vector3.RIGHT, 0.42) * Basis.from_scale(Vector3.ONE * 1.05), prop["at"] + Vector3(0.0, 0.92 * size, 0.42 * size))
 		orders.append({"sus": prop, "poz": pose, "parca": t.lay("MDL_105:emir", pose, prop["at"]), "t": 0.0})
 
 ## Yaklaşınca en üstteki kâğıt ters döner; arkası boştur. Yığın yanar ya da dağılırsa kâğıt gider, emir okunur kalır (LETTER_20).
@@ -226,16 +226,16 @@ func draw(s: Node3D, delta: float) -> void:
 			continue
 		budget -= 1
 		var wet: float = step["nem"]
-		var spot: Vector3 = step["at"] + Vector3(0, 0.03, 0)
+		var spot: Vector3 = step["at"] + Vector3(0, 0.115, 0)
 		if wet > 0.0:
-			s.sprites.now(Sprites.SOLE, Sprites.FLAT, spot, 0.24, 0.0, Color(0.10, 0.34, 0.42, 0.75 * wet), 0.35, step["yon"])
+			s.sprites.now(Sprites.SOLE, Sprites.FLAT, spot, 0.35, 0.0, Color(0.5, 0.92, 1.0, 0.95 * wet), 0.6, step["yon"])
 			if wet < 1.0 and s.rng.randf() < delta * 2.0:
 				s.sprites.fly(Sprites.MIST, Sprites.FACE, spot, Vector3(0, 0.4, 0), 0.8, 0.08, 0.3, Color(0.8, 0.95, 1.0, 0.2))
 		else: # İki çift: küçüğün soluk tuzu ve yanına düşen büyük adım.
-			s.sprites.now(Sprites.SOLE, Sprites.FLAT, spot, 0.22, 0.0, Color(0.75, 0.82, 0.8, 0.16), 0.0, step["yon"])
+			s.sprites.now(Sprites.SOLE, Sprites.FLAT, spot, 0.33, 0.0, Color(0.85, 0.92, 0.9, 0.26), 0.15, step["yon"])
 			if step["yan"] > 0.0 and budget > 0:
 				budget -= 1
-				s.sprites.now(Sprites.SOLE, Sprites.FLAT, spot + Vector3(-0.42, 0, 0), 0.36, 0.0, Color(0.06, 0.05, 0.06, 0.32), 0.0, step["yon"])
+				s.sprites.now(Sprites.SOLE, Sprites.FLAT, spot + Vector3(-0.46, 0, 0), 0.5, 0.0, Color(0.03, 0.02, 0.03, 0.55), 0.0, step["yon"])
 	if bell.is_empty():
 		return
 	bell["parla"] = move_toward(bell["parla"], 0.0, delta * 0.5)

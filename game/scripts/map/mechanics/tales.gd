@@ -103,13 +103,24 @@ func corner(way: Array, share: float, wide: float) -> Vector3:
 	var aim: Vector3 = way[int((way.size() - 1) * share)]
 	for tile: int in land.room.grid.state.size():
 		var at: Vector3 = land.room.tile_center(tile)
-		if not land.free_tile(tile) or way.has(at) or land.flat(at, land.main.start_at) < 8.0 or land.flat(at, land.main.exit_at) < 6.0 or not land.room.solids.hit(at, wide).is_empty():
+		if not land.free_tile(tile) or way.has(at) or land.flat(at, land.main.start_at) < 8.0 or land.flat(at, land.main.exit_at) < 6.0 or not land.room.solids.hit(at, wide).is_empty() or not _open_front(tile):
 			continue
 		var gap: float = land.flat(at, aim)
 		if gap < cost:
 			cost = gap
 			best = at
 	return best
+
+## Kamera tarafı açık mı: önündeki sütun hikâyeyi örtmesin.
+func _open_front(tile: int) -> bool:
+	var grid: RefCounted = land.room.grid
+	var x: int = tile % grid.width
+	var y: int = tile / grid.width
+	for way: Vector2i in [Vector2i(0, 1), Vector2i(0, 2), Vector2i(-1, 1), Vector2i(1, 1), Vector2i(-1, 0), Vector2i(1, 0)]:
+		var at := Vector2i(x, y) + way
+		if at.x >= 0 and at.y >= 0 and at.x < grid.width and at.y < grid.height and grid.state[at.y * grid.width + at.x] == land.TileGrid.SUTUN:
+			return false
+	return true
 
 func road() -> Array:
 	return land.main.get_node("Emanetler").spots.road()

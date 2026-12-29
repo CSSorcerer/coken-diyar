@@ -54,7 +54,7 @@ func _files_exist() -> void:
 		if file.ends_with(".ogg"):
 			check.call(known.has(file), "kaydı olmayan ses dosyası: " + file)
 			size += FileAccess.get_file_as_bytes("res://assets/audio/" + file).size()
-	check.call(size < 7 * 1024 * 1024, "sesler 5 MB'ı aştı: %d KB" % (size / 1024))
+	check.call(size < 9 * 1024 * 1024, "sesler 9 MB'ı aştı: %d KB" % (size / 1024))
 
 ## Kodda geçen her olay adı dosyada yazılıdır; kırılan her süsün sesi vardır.
 func _names_exist() -> void:

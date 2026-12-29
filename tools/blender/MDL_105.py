@@ -148,11 +148,11 @@ ekle("kayik", o)
 # Sürüklenmiş kum: iskelenin taşını örten alçak yayla; üstünde dalganın çekilirken bıraktığı kıvrımlar, kabuk ve bir çift çıplak ayak izi.
 def yayla(ad, rx, ry, n):
     bm = bmesh.new(); hal = []; s_ = RR(0, 50)
-    for t, z in ((1, -.01), (.8, .03), (.5, .05)): hal.append([bm.verts.new((math.cos(a) * rx * t * (1 + .55 * noise.noise(V(math.cos(a) * 1.5, math.sin(a) * 1.5, s_)) + .28 * noise.noise(V(math.cos(a) * 4, math.sin(a) * 4, s_))), math.sin(a) * ry * t * (1 + .55 * noise.noise(V(math.cos(a) * 1.5, math.sin(a) * 1.5, s_)) + .28 * noise.noise(V(math.cos(a) * 4, math.sin(a) * 4, s_))), z + .012 * math.sin(a * 5 + t * 9))) for a in [math.tau * k / 26 for k in range(26)]])
+    for t, z in ((1, -.01), (.8, .03), (.5, .05)): hal.append([bm.verts.new((math.cos(a) * rx * t * (1 + .42 * noise.noise(V(math.cos(a) * 1.5, math.sin(a) * 1.5, s_)) + .14 * noise.noise(V(math.cos(a) * 4, math.sin(a) * 4, s_))), math.sin(a) * ry * t * (1 + .42 * noise.noise(V(math.cos(a) * 1.5, math.sin(a) * 1.5, s_)) + .14 * noise.noise(V(math.cos(a) * 4, math.sin(a) * 4, s_))), z + .012 * math.sin(a * 5 + t * 9))) for a in [math.tau * k / 26 for k in range(26)]])
     for a, b_ in zip(hal, hal[1:]):
         for k in range(26): bm.faces.new((a[k], a[(k + 1) % 26], b_[(k + 1) % 26], b_[k]))
     bm.faces.new(hal[-1]); g = [make(bm, KUM, .012, 2, sharp=80)]
-    for k in range(5): y = -ry * .6 + k * ry * .3; w = rx * .7 * math.sqrt(max(.05, 1 - (y / ry) ** 2)); g.append(boru([(V(-w + 2 * w * j / 6, y + .08 * math.sin(j * 1.3 + k), .034 if abs(y) < ry * .5 else .02), .03) for j in range(7)], KUM, 4, .5))
+    for k in range(5): y = -ry * .6 + k * ry * .3; w = rx * .7 * math.sqrt(max(.05, 1 - (y / ry) ** 2)); g.append(boru([(V(-w + 2 * w * j / 6, y + .08 * math.sin(j * 1.3 + k), .034 if abs(y) < ry * .5 else .02), .017) for j in range(7)], KUM, 4, .5))
     g += [midye((RR(-rx, rx) * .6, RR(-ry, ry) * .6, .03), RR(.05, .08), (RR(-1, 1), RR(-1, 1), .5)) for k in range(n)] + [put(orb(.09, SEDEF, 1, .02, scale=(1.2, .8, .3)), (rx * .3, -ry * .35, .07))]
     return g
 # Altı mektup, sobanın üstünde ipte kurur (QST_022 bitince): Yusuf ilk kez bir şeyi ateşin yanında yakmadan tutuyor.

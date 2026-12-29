@@ -24,3 +24,13 @@ func test_harita_kenari_duvardir() -> void:
 		s.walk(0, 1.0 / 60.0, Vector3(20, 0, 0), 1.0)
 	t.check(s.pos[0].x < 9.0, "canavar haritadan çıktı: %s" % s.pos[0])
 	room.free()
+
+## Fareyle yürüyen kahraman mezarların arasında takılmaz (eskiden her yedi yoldan biri takılıyordu).
+func test_fareyle_yuruyus_takilmaz() -> void:
+	var db: Node = t._db()
+	var walker: GDScript = load("res://tools/yuru_dene.gd")
+	for id: String in ["MAP_009", "MAP_001"]:
+		for s: int in [1]:
+			var stuck: Array = walker.walk(db, t.root, id, s)
+			t.check(stuck.is_empty(), "takıldı: " + "\n".join(stuck.slice(0, 3)))
+	db.free()

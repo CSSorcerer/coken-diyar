@@ -63,6 +63,7 @@ func _start() -> void:
 	main.road.last_post.forced = attempt
 	main.road.last_post.game_finished.connect(func(a: int, e: String) -> void: told.append([a, e]))
 	check(swarm.boss_index() >= 0, "boss yok")
+	main.traps.land.by["kadran"].turn("kadran_kir") # Son darbe cam kırılırken iner.
 	main.town._place(swarm.pos[swarm.boss_index()] + Vector3(0, 0, 4.0))
 
 func _process(_delta: float) -> bool:
@@ -93,7 +94,7 @@ func _process(_delta: float) -> bool:
 	var swarm: RefCounted = main.swarm_view.swarm
 	var boss: int = swarm.boss_index()
 	match step:
-		0: # Son darbe. Duruş (kulenin sessizliği) sahneyi donduramaz: Müdür'ün sayacı işlemeli.
+		0: # Son darbe. Altındaki karo sonradan düşerse koliye yürünemez: kırılma diz çökünce durmalı. Duruş (kulenin sessizliği) sahneyi donduramaz: Müdür'ün sayacı işlemeli.
 			swarm.hit(boss, 1e9)
 			check(swarm.boss_index() >= 0 and swarm.mind[boss].has("diz"), "ölmemeli, diz çökmeli")
 			swarm.hit(boss, 1e9)
@@ -103,6 +104,8 @@ func _process(_delta: float) -> bool:
 			if post.state == post.OFFERED:
 				var to: Vector3 = swarm.pos[boss] + Vector3(0, 0, 1.2)
 				main.town._place(to if main.room.is_walkable(to) else main.room.nearest_safe(to))
+				var floor_: RefCounted = main.room.grid
+				check(floor_.active.is_empty() and main.room.is_walkable(swarm.pos[boss]), "diz çökünce kadran kırılmayı bırakmalı: %d karo oynuyor" % floor_.active.size())
 				step = 2
 				wait = 12
 		2:

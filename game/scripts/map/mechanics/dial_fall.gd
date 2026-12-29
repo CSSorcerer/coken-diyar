@@ -60,6 +60,20 @@ func turn(what: String) -> void:
 			for n in order.size(): # Kıyıdan göbeğe.
 				_queue.append({"t": n * float(cfg["halka_sn"]), "karo": rings[order[n]], "saat": 0})
 
+## Müdür diz çöktü: saat de kırılmayı bırakır. Sırası gelmemiş dilimler kalır, çatlamış ama düşmemiş karo tutunur, düşen geri gelir;
+## yoksa altındaki karo sonradan düşer ve koliye bir daha yürünemezdi. Bundan sonra bu bölgede hiçbir karo çökmez.
+func rest() -> void:
+	_queue.clear()
+	var grid: RefCounted = land.room.grid
+	for tile: int in grid.active.keys():
+		grid.gone.erase(tile)
+		if grid.state[tile] == land.TileGrid.UYARI:
+			grid.state[tile] = land.TileGrid.SAGLAM
+			grid.active.erase(tile)
+	for tile: int in grid.state.size():
+		if grid.state[tile] != land.TileGrid.BOSLUK:
+			grid.protected[tile] = true
+
 func far(tile: int) -> float:
 	return land.flat(land.room.tile_center(tile), Vector3.ZERO)
 

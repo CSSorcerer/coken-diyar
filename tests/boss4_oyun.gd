@@ -103,6 +103,12 @@ func _process(_delta: float) -> bool:
 		_deliver(hero, swarm, boss)
 	else:
 		return _after(hero, swarm)
+	if n == 60 * 420:
+		var grid: RefCounted = main.room.grid
+		var things: Array = main.get_node("Emanetler").things.map(func(thing: Dictionary) -> String: return "%s %s" % [thing["id"], thing["at"]])
+		print("KİLİT kahraman %s boss %s yakın '%s' nesneler %s" % [hero.position, swarm.pos[boss] if boss >= 0 else "-", main.town.near, things])
+		for y in 15:
+			print("".join(range(15).map(func(x: int) -> String: return str(grid.state[y * 15 + x]))))
 	if n > 60 * 420:
 		check(false, "%d sn'de bitmedi (can %.0f, durum %d)" % [n / 60, swarm.hp[boss] if boss >= 0 else 0.0, main.road.last_post.state])
 		return _end()

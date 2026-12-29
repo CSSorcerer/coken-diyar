@@ -1,6 +1,6 @@
 extends RefCounted
 ## Son Posta Müdürü iş başında (vitrin.gd): `bash tools/vitrin.sh MAP_021 son:<sahne> resim.png 60,120`.
-## Sahneler: bos | hamle:<tür>:<evre> | evre:<2|3|4> | diz | ver | bitti | ekran:<0|1|teslim|iade|secim>:<sayfa>. HUD=1: arayüz görünür; GENIS=1: uzaktan.
+## Sahneler: bos | hamle:<tür>:<evre> | evre:<2|3|4> | diz | yan | ver | bitti | ekran:<0|1|teslim|iade|secim>:<sayfa>. HUD=1: arayüz görünür; GENIS=1: uzaktan.
 
 static func start(main: Node, scene: String) -> void:
 	var swarm: RefCounted = main.swarm_view.swarm
@@ -67,10 +67,12 @@ static func step(main: Node, scene: String, n: int) -> void:
 				_stage(main, int(scene.get_slice(":", 1)) - 1)
 				swarm.phase[0] = int(scene.get_slice(":", 1)) - 1
 				swarm.hp[0] = float(m["tam"]) * [0.74, 0.49, 0.24][int(scene.get_slice(":", 1)) - 2]
-			"diz", "ver", "bitti":
+			"diz", "yan", "ver", "bitti":
 				_stage(main, 4)
 				swarm.phase[0] = 4
 				swarm.hit(0, 1e9)
+	if n == 215 and what == "yan": # Teslim düğmesi.
+		main.town._place(swarm.pos[0] + Vector3(0.4, 0, 1.5))
 	if n == 230 and what in ["ver", "bitti"]:
 		main.road.last_post.deliver()
 	if what == "bitti" and main.road.last_post.screen._panel:

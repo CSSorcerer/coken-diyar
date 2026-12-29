@@ -71,6 +71,8 @@ func _process(delta: float) -> void:
 	match state:
 		FIGHT:
 			state = KNEEL
+			if main.traps.land.by.has("kadran"):
+				main.traps.land.by["kadran"].rest()
 			Audio.music_box.stage = 5 # Tik ve hep bir nota eksik kalan ezgi.
 		KNEEL:
 			if float(swarm.mind[boss]["diz"]) >= 3.0:

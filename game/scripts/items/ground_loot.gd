@@ -80,7 +80,7 @@ func collect_near() -> void:
 	var i := drops.size() - 1
 	while i >= 0:
 		var kind: String = drops[i]["veri"]["tur"]
-		var room_for: bool = kind != "iksir" or inventory.belt.size() < inventory.belt_size
+		var room_for: bool = kind != "iksir" or inventory.belt.size() < inventory.belt_size and (drops[i]["veri"]["cins"] != "mana" or inventory.potions("mana") * 2 < inventory.belt_size) # Kemerin yarısı can iksirine kalır.
 		if kind != "esya" and room_for and _flat_distance(i) <= radius:
 			if kind == "altin":
 				inventory.gold += int(drops[i]["veri"]["miktar"])

@@ -77,12 +77,7 @@ func _begin() -> void:
 		if main.skill_view.book.skills[id]["tur"] == "aktif":
 			ids.append(id)
 	main.hero.refresh()
-	main.player.health.died.connect(func() -> void:
-		dead += 1
-		(func() -> void:
-			get_first_node_in_group("olum").revive()
-			main.get_node("Ui/Son").visible = false
-			main.town.leave()).call_deferred())
+	_mortal()
 
 ## Çıkışa ve bütün canavarlara yol var mı?
 func _exits() -> void:
@@ -122,8 +117,8 @@ func _wreak() -> void:
 		main.town._place(main.room.nearest_safe(s.pos[rng.randi() % s.count()] + Vector3(2.5, 0, 1.5)))
 	if rng.randf() < 0.002:
 		p.health.hp = p.health.max_hp
-	if rng.randf() < 0.004:
-		_odd(rng.randi() % 8, p, s)
+	if rng.randf() < 0.015:
+		_odd(rng.randi() % 12, p, s)
 
 func _odd(what: int, p: Node3D, s: RefCounted) -> void:
 	match what:
@@ -140,6 +135,42 @@ func _odd(what: int, p: Node3D, s: RefCounted) -> void:
 			for k in mini(s.count(), 12): # Toplu ölüm.
 				if s.count() > 0:
 					s.hit(rng.randi() % s.count(), 1e7)
+
+		8: main.town.travel(maps[rng.randi() % maps.size()]) # Etki sürerken başka bölge.
+		9: _restart()
+		10:
+			var kinds: Array = main.loot.base_items()
+			var item: Dictionary = main.loot.make_item(["siradan", "buyulu", "nadir", "set", "benzersiz"][rng.randi() % 5], rng.randi_range(1, 60))
+			item["tanimli"] = true
+			if not kinds.is_empty() and main.inventory.add(item):
+				main.inventory.equip(main.inventory.bag.size() - 1)
+			elif not main.inventory.bag.is_empty():
+				main.inventory.take(0)
+		11:
+			var worn: Array = main.inventory.equipped.keys()
+			if not worn.is_empty():
+				main.inventory.unequip(worn[rng.randi() % worn.size()])
+
+## Oyun kapanıp açılır: sahne kayıttan yeniden kurulur; seviye, altın ve kuşam aynı kalmalı.
+func _restart() -> void:
+	main.save_game()
+	var before := [main.hero.level, main.inventory.gold, main.inventory.equipped.size(), main.inventory.bag.size(), main.hero.difficulty, main.skill_view.book.ranks.size()]
+	main.free()
+	main = (load("res://game/scenes/main.tscn") as PackedScene).instantiate()
+	root.add_child(main)
+	saves += 1
+	var after := [main.hero.level, main.inventory.gold, main.inventory.equipped.size(), main.inventory.bag.size(), main.hero.difficulty, main.skill_view.book.ranks.size()]
+	if before != after:
+		_bad("açılışta fark: %s -> %s" % [before, after])
+	_mortal()
+
+func _mortal() -> void:
+	main.player.health.died.connect(func() -> void:
+		dead += 1
+		(func() -> void:
+			get_first_node_in_group("olum").revive()
+			main.get_node("Ui/Son").visible = false
+			main.town.leave()).call_deferred())
 
 ## Kaydeder, okur; seviye, altın, eşya, yetenek aynı kalmalı.
 func _reload() -> void:

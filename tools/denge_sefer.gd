@@ -186,6 +186,8 @@ func _prices() -> Dictionary:
 func _shop() -> void:
 	Trade.identify_all(main.inventory)
 	_wear(true)
+	while main.inventory.potions("mana") > 1:
+		main.inventory.belt.erase("mana")
 	for k in 8:
 		if main.inventory.belt.size() >= main.inventory.belt_size:
 			break

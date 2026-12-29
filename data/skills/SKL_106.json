@@ -8,15 +8,15 @@
  "davranis": "kanal",
  "mana": 28,
  "bekleme": 3,
- "hasar": 30,
- "hasar_seviye": 10,
+ "hasar": 26,
+ "hasar_seviye": 8.5,
  "menzil": 9,
  "genislik": 0.8,
  "etki": {
   "yanik": {
-   "guc": 7.5,
+   "guc": 6.5,
    "sure": 2,
-   "guc_seviye": 2.5,
+   "guc_seviye": 2.1,
    "hasarla": true
   }
  },

@@ -64,3 +64,22 @@ func test_yumurta_kabugu_sinirinda_hata_yok() -> void:
 	bits.h = hen
 	bits.draw(0.02)
 	t.check(bits._time > 0.0 and hen.bits.all(func(b: Dictionary) -> bool: return b["tur"] == "kabuk"), "kırılan yumurta kaldı")
+
+## Yerden kendiliğinden toplanan mana iksiri kemeri doldurup can iksirine yer bırakmamazlık etmez.
+func test_mana_iksiri_kemeri_doldurmaz() -> void:
+	var loot: Node3D = (load("res://game/scripts/items/ground_loot.gd") as GDScript).new()
+	var bag: RefCounted = load("res://game/scripts/items/inventory.gd").new()
+	bag.belt_size = 4
+	loot.inventory = bag
+	loot.player = Node3D.new()
+	t.root.add_child(loot)
+	for k in 5:
+		loot.drop({"tur": "iksir", "cins": "mana"}, Vector3.ZERO)
+	loot.collect_near()
+	t.check(bag.potions("mana") == 2 and loot.drops.size() == 3, "mana iksiri: %d" % bag.potions("mana"))
+	for k in 3:
+		loot.drop({"tur": "iksir", "cins": "can"}, Vector3.ZERO)
+	loot.collect_near()
+	t.check(bag.potions("can") == 2, "can iksirine yer kalmadı")
+	loot.player.free()
+	loot.free()

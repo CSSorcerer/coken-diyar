@@ -112,6 +112,9 @@ func _open(what: String) -> void:
 				if map.get("seen") != null:
 					map.visible = true
 					map.big = what == "harita2"
+		"sayfa1", "sayfa4": # Denemenin sayfası: DUNYA=1 ya da 2 ile.
+			main.road.act_screen.open(main.Hero.World.page("ACT_%s_OPEN" % what.right(1)))
+			main.road.act_screen._t = 9.0
 		"acilis", "kapanis":
 			main.road.act_screen.open("ACT_2_OPEN" if what == "acilis" else "ACT_1_CLOSE")
 			main.road.act_screen._t = 9.0

@@ -50,7 +50,7 @@ func done() -> MeshInstance3D:
 		_paint.vertex_color_use_as_albedo = true
 		_paint.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		_paint.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED # Gece de okunsun: ışığı köşe renginden gelir.
-		_paint.cull_mode = BaseMaterial3D.CULL_DISABLED
+		_paint.cull_mode = BaseMaterial3D.CULL_BACK
 	if _any:
 		node.mesh = _st.commit()
 		node.material_override = _paint

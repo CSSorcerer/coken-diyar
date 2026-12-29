@@ -14,11 +14,17 @@ var _halo: MeshInstance3D
 var _clock := 0.0
 
 ## İlk denemede hiçbir şey kurulmaz.
-static func dress(bones: Skeleton3D) -> Node3D:
+## `known`: CHR `govde.koli_kutu` [orta x, y, z, boy x, y, z]; koli kemiğinde başka yük de varsa ölçü yerine bu kullanılır.
+static func dress(bones: Skeleton3D, known: Array = []) -> Node3D:
 	var bone := bones.find_bone("koli")
 	if World.tier == 0 or bone < 0:
 		return null
-	var box := measure(bones, bone)
+	var box := AABB()
+	if known.is_empty():
+		box = measure(bones, bone)
+	else:
+		box.size = Vector3(known[3], known[4], known[5])
+		box.position = Vector3(known[0], known[1], known[2]) - box.size * 0.5
 	if box.size == Vector3.ZERO:
 		return null
 	var held := BoneAttachment3D.new()

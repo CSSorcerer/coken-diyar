@@ -50,7 +50,7 @@ func _ready() -> void:
 	_lantern = _bones.find_bone(_body.get("isik_kemik", "fener"))
 	_parcel = _bones.find_bone("koli")
 	ParcelMarks.World.wake(Save) # Kahraman sahnenin kendisinden önce hazır olur.
-	marks = ParcelMarks.dress(_bones)
+	marks = ParcelMarks.dress(_bones, _body.get("koli_kutu", []))
 	for bone: String in _body.get("alev", []):
 		_flames.append(_bones.find_bone(bone))
 	for id: String in _body.get("silah_basi", {}):

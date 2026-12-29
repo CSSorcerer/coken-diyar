@@ -101,11 +101,11 @@ func _slip(ci: Control, a: float) -> void:
 	Kit.draw(ci, "murekkep_1", Rect2(-124, -48, 248, 6), Color(Kit.INK, 0.45 * a))
 	Kit.write(ci, Vector2(-126, -20), tr("SLIP_LINE"), 252, 18, Color(Kit.INK, a), HORIZONTAL_ALIGNMENT_LEFT, false, false)
 	ci.draw_multiline_string(Kit.font(), Vector2(-126, 8), tr("SLIP_BODY_%d" % (tier + 1)), HORIZONTAL_ALIGNMENT_LEFT, 252, 17, 2, Color(Kit.INK, 0.85 * a))
+	ci.draw_set_transform(Vector2.ZERO)
 	for n in tier + 1: # Her deneme bir damga: sonuncusu gözünün önünde iner.
 		var land := clampf((_t - 1.0 - n * 0.32) / 0.16, 0.0, 1.0)
 		if land > 0.0:
-			Kit.draw_turned(ci, "damga", Vector2(-86 + n * 78, 72 - (n % 2) * 10), Vector2.ONE * lerpf(130.0, 78.0, land), -0.3 + n * 0.42, Color(Kit.WAX, land * 0.85 * a))
-	ci.draw_set_transform(Vector2.ZERO)
+			Kit.draw_turned(ci, "damga", pin + Vector2(-80 + n * 78, 74 - (n % 2) * 10 - n * 5), Vector2.ONE * lerpf(150.0, 88.0, land), -0.3 + n * 0.42, Color(Kit.WAX, land * 0.85 * a))
 	if _act != 1:
 		return
 	var box := Vector2(lerpf(1500.0, 1074.0, slide), 172.0)
@@ -113,6 +113,6 @@ func _slip(ci: Control, a: float) -> void:
 	ci.draw_set_transform(box, [0.0, -0.09, 0.16][tier], [Vector2.ONE, Vector2(1.03, 0.97), Vector2(1.1, 0.88)][tier])
 	Kit.draw(ci, "koli", Rect2(-94, -94, 188, 188), Color(1, 1, 1, a))
 	Kit.draw(ci, "fiyonk", Rect2(-48, -106, 96, 64), Color(CORD[tier], a))
-	for n in tier + 1:
-		Kit.draw_turned(ci, "damga", Vector2(-40 + n * 40, 30 - (n % 2) * 26), Vector2(52, 52), 0.4 - n * 0.5, Color(Kit.WAX, 0.9 * a))
 	ci.draw_set_transform(Vector2.ZERO)
+	for n in tier + 1:
+		Kit.draw_turned(ci, "damga", box + Vector2(-44 + n * 34, 40 - (n % 2) * 22), Vector2(56, 56), 0.4 - n * 0.5, Color(Kit.WAX.darkened(0.15), 0.95 * a))

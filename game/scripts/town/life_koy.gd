@@ -6,8 +6,8 @@ extends Node3D
 const World := preload("res://game/scripts/core/world.gd")
 const Chalk := preload("res://game/scripts/town/chalk.gd")
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
-const BOARD := Transform3D(Basis(Vector3(0.966, 0, -0.259), Vector3(-0.09, 0.94, -0.335), Vector3(0.243, 0.34, 0.908)), Vector3(3.1, 0.62, 5.0)) ## Kara tahta: geçit taşının yanında, posta direğinin önünde; köye her dönen önce bunu görür.
-const DIARY := Transform3D(Basis(Vector3(0.966, 0, 0.259), Vector3(0.09, 0.94, -0.335), Vector3(-0.243, 0.34, 0.908)), Vector3(-4.3, 0.46, 3.9)) ## Rıfat'ın takvimi, kürsünün önünde.
+const BOARD := Transform3D(Basis(Vector3(0.978, 0, 0.208), Vector3(0.07, 0.94, -0.334), Vector3(-0.196, 0.341, 0.919)), Vector3(-2.3, 0.62, 3.1)) ## Kara tahta: geçit taşıyla meydan arasında; köye her dönen önce bunu görür, dokunmatik düğmeler örtmez.
+const DIARY := Transform3D(Basis(Vector3(0.966, 0, 0.259), Vector3(0.09, 0.94, -0.335), Vector3(-0.243, 0.34, 0.908)), Vector3(-5.0, 0.46, 4.5)) ## Rıfat'ın takvimi, kürsünün önünde.
 const NOTICE := Transform3D(Basis(Vector3(0.99, 0, 0.139), Vector3.UP, Vector3(-0.139, 0, 0.99)), Vector3(3.0, 1.35, -6.72)) ## İlan tahtasının yüzü.
 const DOOR := Vector3(0.05, 2.05, -7.86) ## Ortadaki evin kapı üstü.
 const NIGHTS := [0, 4, 23] ## Takvimdeki gece sayısı, denemeye göre; üçüncüsü vardiyanın sayısıdır.
@@ -24,6 +24,7 @@ func _ready() -> void:
 	var art := Chalk.new()
 	art.put("tahta", BOARD, 1.5)
 	art.number(World.population(), BOARD.translated_local(Vector3(0, -0.02, 0.012)), 0.5)
+	home.floor_room.solids.add(BOARD.origin * Vector3(1, 0, 1), 0.5)
 	home.signs.append({"anahtar": "SIGN_01" if World.people_saved() == 0 else ("SIGN_01_END" if World.son != "" else "SIGN_01_UP"), "yer": BOARD.origin})
 	var papers := mini(maxi(World.done, World.tier), 3)
 	for n in papers: # Yenisi eskisinin üstüne, biraz yana.

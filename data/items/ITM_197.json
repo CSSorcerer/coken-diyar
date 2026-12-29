@@ -1,0 +1,26 @@
+{
+ "id": "ITM_197",
+ "ad": "Mesai Yeleği",
+ "yuva": "zirh",
+ "seviye": 27,
+ "gerekli_seviye": 20,
+ "temel": {
+  "stat": "can",
+  "artis": 0.18
+ },
+ "boyut": [
+  2,
+  3
+ ],
+ "simge": {
+  "tur": "vest",
+  "renk": "9c7ab0",
+  "malzeme": "wool"
+ },
+ "sabit": {
+  "savunma": 10,
+  "direnc_hepsi": 0.06
+ },
+ "resim": "ESYA",
+ "set": "SET_006"
+}

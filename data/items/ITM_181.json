@@ -1,0 +1,30 @@
+{
+ "id": "ITM_181",
+ "ad": "Gönderilmemiş",
+ "yuva": "muska",
+ "seviye": 18,
+ "gerekli_seviye": 13,
+ "temel": {
+  "stat": "yetenek_hasar",
+  "artis": 0.2
+ },
+ "boyut": [
+  1,
+  1
+ ],
+ "simge": {
+  "tur": "amulet",
+  "renk": "6fb8ff",
+  "malzeme": "paper"
+ },
+ "sabit": {
+  "mana": 0.12,
+  "direnc_isik": 0.1
+ },
+ "resim": "ESYA",
+ "etki": {
+  "tur": "fisilti",
+  "sans": 0.25,
+  "mana": 6
+ }
+}

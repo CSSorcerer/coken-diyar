@@ -1721,7 +1721,7 @@ ITM_175_NAME,Tavlanmış Mavi,Tempered Blue
 ITM_175_LORE,Çelik tam mavileştiği anda ateşten alınır. Bir saniye sonra siyahtır. O bir saniyeyi hep yakaladı.,Steel is lifted from the fire the moment it turns blue. One second later it is black. That second was never once missed.
 ITM_176_NAME,Kule Ağırlığı,Tower Weight
 ITM_176_LORE,Büyük Saat'in yedek ağırlığı. Takılsaydı saat bir gün ileri giderdi.,"The Great Clock's spare weight. Had it been fitted, the clock would have run a day ahead."
-ITM_177_NAME,Çeyrek Kala,Quarter To
+ITM_177_NAME,Akrep ile Yelkovan,Hour and Minute
 ITM_177_LORE,İki ibre hiç üst üste gelmez. Birinin öbürünü hep beklediği söylenir.,The two hands never meet. They say one of them is always waiting for the other.
 ITM_178_NAME,Bölünmeyen Dakika,The Undivided Minute
 ITM_178_LORE,Altmışa bölünmeyi reddeden bir dakikadan yapılmış. Ustası ısrar etmemiş.,Made from a minute that refused to be cut into sixty. Its maker did not insist.
@@ -1729,3 +1729,129 @@ ITM_179_NAME,"Halim'e, Teşekkürle","To Halim, With Thanks"
 ITM_179_LORE,"Kutusunda bir kart var: ""Durdurmak için sağdaki kola bas."" Yazan pişman, el yazısı düzgün.","There is a card in the case: ""To stop it, press the lever on the right."" The writer is sorry. The handwriting is perfect."
 ITM_180_NAME,On İkiyi Vuran,The One That Strikes Twelve
 ITM_180_LORE,"Hiç vurmadı. Ustası her gece başında bekliyor, belki bu gece diye.","It never has. Its maker sits up with it every night, in case it is tonight."
+UI_DIFF,Zorluk,Difficulty
+UI_DIFF_NORMAL,Normal,Normal
+UI_DIFF_NORMAL_SUB,Birinci deneme,First attempt
+UI_DIFF_NIGHTMARE,Kâbus,Nightmare
+UI_DIFF_NIGHTMARE_SUB,İkinci deneme,Second attempt
+UI_DIFF_HELL,Cehennem,Hell
+UI_DIFF_HELL_SUB,Son bildirim,Final notice
+UI_DIFF_RESIST,Dirençlerin düştü,Your resistances are lowered
+UI_TRAIT_BUZLU,Buz tutmuş,Frostbound
+UI_TRAIT_ZEHIRLI,Küflenmiş,Mouldered
+UI_TRAIT_YANSITAN,Göndericiye iade,Return to sender
+UI_TRAIT_KALKANLI,Taahhütlü,Registered
+UI_TRAIT_GOLGELI,Karartılmış,Redacted
+UI_TRAIT_ZAMANSIZ,Tarihsiz,Undated
+UI_TRAIT_IKIZ,İki nüsha,In duplicate
+UI_DIFF_HERE,Şu anki deneme,Current attempt
+UI_DIFF_GO,Yeniden yola çık,Set out again
+UI_DIFF_CLOSED,Önce bir öncekini bitir,Finish the one before
+UI_DIFF_NONE,yok,none
+UI_DIFF_NOTE,"Seviyen, eşyan, altının ve sandığın seninle gelir. Yol, görevler ve boss’lar her denemede baştan başlar.","Your level, gear, gold and stash come with you. The road, the quests and the bosses start over in each attempt."
+UI_DIFF_ROW_LEVEL,Kahraman seviyesi,Hero level
+UI_DIFF_ROW_RESIST,Dirençlerine ceza,Your resistances
+UI_DIFF_ROW_MONSTER,Canavar direnci,Monster resistances
+UI_DIFF_ROW_DEATH,Ölünce altın kaybı,Gold lost on death
+UI_DIFF_ROW_LOOT,Altın / benzersiz eşya,Gold / unique items
+UI_DIFF_ROW_TRAITS,Yeni canavarlar: %s.,New monster marks: %s.
+UI_DIFF_FIRST,"Koli köyden ilk kez çıkıyor. İpi yeni, köşeleri sağlam.","The parcel leaves the village for the first time. New string, sound corners."
+UI_STAT_YETENEK_GUCU,Yetenek kuvveti,Skill Strength
+UI_DIFF_OPENED,Yeni bir teslim denemesi açıldı: %s (%s). Geçit haritasından ya da kahraman seçiminden başlatabilirsin.,A new delivery attempt is open: %s (%s). Start it from the road map or from the hero list.
+WPN_018_NAME,Damga Çekici,Postmaster's Stamp
+ITM_181_NAME,Gönderilmemiş,Unsent
+ITM_181_LORE,"İçinde katlanmış bir mektup var. Mühürlü, adresli. Yalnız cesaret eksik.","A letter folded very small. Sealed, addressed, stamped. Only the nerve was missing."
+ITM_182_NAME,Yosunkapı Terlikleri,Mossgate Slippers
+ITM_182_LORE,Kapının içinde bırakılmışlardı. Orman onları giymeyi denemiş.,Left just inside the gate. The forest had been trying them on.
+ITM_183_NAME,Okur Lambası,Reader's Lamp
+ITM_183_LORE,Mavi mantarlar ondan saklanmaz: onları okuyan son kişinin elindeydi.,The blue caps do not hide from it. It belonged to the last person who read them.
+ITM_184_NAME,On İkincinin Heybesi,The Twelfth's Satchel
+ITM_184_LORE,"On ikinci ulak geri dönmedi. Heybesi döndü, bir göz fazlasıyla.","The twelfth courier never came back. The satchel did, with one pocket more than it left with."
+ITM_185_NAME,Yirmi Dört,Twenty-Four
+ITM_185_LORE,Vardiya defterinde yirmi üç lamba yazar. Bu yirmi dördüncüsü.,The shift book lists twenty-three lamps. This is the twenty-fourth.
+ITM_186_NAME,Cemal'in Onuncusu,Cemal's Tenth
+ITM_186_LORE,Bir parmağı boş. Cemal onu madende bıraktı; eldiven hâlâ sayıyor.,One finger is empty. Cemal left it in the mine. The glove still counts to ten.
+ITM_187_NAME,Sıcak Çorba,Hot Soup
+ITM_187_LORE,"Kapağı sıkı. Yolda içilmez, yalnız taşınır; ikisi de ısıtır.",The lid is tight. You do not drink it on the road. Carrying it is warm enough.
+ITM_188_NAME,Düdük,The Whistle
+ITM_188_LORE,Bir kere çalınır: vardiya biter. Kimse iki kere çalındığını duymadı.,"Blown once, the shift is over. Nobody was left to hear it blown twice."
+ITM_189_NAME,On Üçüncü Emir,Order Thirteen
+ITM_189_LORE,On ikisi yazılıydı. On üçüncüsü yalnız damgalandı.,Twelve orders were written down. The thirteenth was only stamped.
+ITM_190_NAME,Kabaran Su,High Water
+ITM_190_LORE,Kumaşta suyun çıktığı yer çizilidir. Her giyende biraz daha yukarıda.,There is a line on the cloth where the water stopped. It is a little higher on everyone who wears it.
+ITM_191_NAME,Çeyrek Kala,Quarter To
+ITM_191_LORE,Hep çeyrek kala. Neye olduğunu kimse söylemedi.,It is always a quarter to. Nobody ever said to what.
+ITM_192_NAME,Kara Kenarlı Zarf,The Black-Edged Letter
+ITM_192_LORE,Açılamaz. Kime yazıldığını biliyorsun. Taşıdıkça ağırlaşıyor.,It cannot be opened. You know who it is for. It gets heavier the longer you carry it.
+ITM_193_NAME,Geç Vardiya Kasketi,Late Shift Hood
+ITM_193_LORE,Lambası içeriden yanar.,The lamp on it burns from the inside.
+ITM_194_NAME,Geç Vardiya Ceketi,Late Shift Jacket
+ITM_194_LORE,"Sırtında numarası var. Üstü çizilmiş, altına aynısı yazılmış.","The number on the back was crossed out, and the same number written under it."
+ITM_195_NAME,Geç Vardiya Postalı,Late Shift Boots
+ITM_195_LORE,Çıkış yönünü bilirler. Kimse onlara sormadı.,They know the way out. Nobody asked them.
+SET_005_NAME,Geç Vardiya,Late Shift
+ITM_196_NAME,Kâtip Siperliği,Clerk's Visor
+ITM_196_LORE,Yeşil camın ardından herkes biraz borçlu görünür.,"Seen through the green shade, everyone looks a little in arrears."
+ITM_197_NAME,Mesai Yeleği,Office Waistcoat
+ITM_197_LORE,"Düğmeleri dokuzda iliklenir, beşte çözülür. Kendi kendine.",It buttons itself at nine and unbuttons itself at five.
+ITM_198_NAME,Gelen Evrak,The In-Tray
+ITM_198_LORE,Üst sıra dün geldi. Alt sıra sensin.,The top sheet came yesterday. The bottom sheet is you.
+ITM_199_NAME,Onay Mührü,Seal of Approval
+ITM_199_LORE,Bastığı yerde yalnız bir sözcük çıkar: BEKLEYİN.,Wherever it is pressed it leaves one word: WAIT.
+SET_006_NAME,Mesai Saatleri,Office Hours
+ITM_200_NAME,Başhocanın Değneği,The Head's Crook
+ITM_200_LORE,"Bir kere yere vurur, sınıf susar. Güneş de.",One tap on the floor and the class goes quiet. So does the sun.
+ITM_201_NAME,Mezuniyet Kepi,The Graduation Cap
+ITM_201_LORE,Havaya atılmadı. O sabah olmadı.,It was never thrown in the air. That morning did not come.
+ITM_202_NAME,Kürsü Cübbesi,The Lectern Gown
+ITM_202_LORE,"Yıldız haritası astarda. Bazı yıldızlar sökülmüş, yerleri işaretli.","The star chart is on the lining. Some stars were unpicked, and their places marked."
+ITM_203_NAME,Son Zil,The Last Bell
+ITM_203_LORE,Ders bitmedi. Yalnız zil bitti.,The lesson did not end. Only the bell did.
+SET_007_NAME,Şafak Medresesi,Dawn College
+ITM_204_NAME,Ocakbaşı Satırı,The Hearthside Cleaver
+ITM_204_LORE,Ekmeği on kişiye böldü. Sonra dokuza.,It cut the bread for ten. Then for nine.
+ITM_205_NAME,Kapak Miğfer,The Lid
+ITM_205_LORE,Tencerenin kapağıydı. Altında hâlâ bir şey bekliyor.,It was the lid of a pot. Something under it is still being kept.
+ITM_206_NAME,Fırın Eldiveni,The Oven Mitts
+ITM_206_LORE,Sıcağa dayanıklı. Artık gerekmiyor.,Proof against heat. It has not come up lately.
+ITM_207_NAME,Mutfak Kapısı,The Kitchen Door
+ITM_207_LORE,İçeriden hep ışık sızardı. Kolu hâlâ ılık.,There was always light under it. The handle is still warm.
+SET_008_NAME,Sönük Ocak,Cold Hearth
+ITM_208_NAME,Bayramlık Kürek,The Good Spade
+ITM_208_LORE,Yalnız tanıdıklar için kullanılırdı. Hiç paslanmadı.,Kept for people she knew. It never got the chance to rust.
+ITM_209_NAME,Cenaze Şapkası,The Funeral Hat
+ITM_209_LORE,Çıkarılacağı yeri bilir.,It knows when to come off.
+ITM_210_NAME,Ütülü Ceket,The Pressed Coat
+ITM_210_LORE,Cebinde katlı bir konuşma var. Kimin için olduğu boş bırakılmış.,"There is a speech folded in the pocket, with a gap where the name goes."
+ITM_211_NAME,Parlak Ayakkabılar,The Polished Shoes
+ITM_211_LORE,Çamur onlara değmez. Çamur da saygılıdır.,Mud does not touch them. Even mud has manners.
+SET_009_NAME,Zangoçun Bayramlığı,Sexton's Sunday Best
+ITM_212_NAME,Çırağın İbreleri,The Apprentice's Hands
+ITM_212_LORE,Ustası ona iki ibre verdi. Üçüncüsünü sormadı.,The master gave him two hands. He was told not to ask about the third.
+ITM_213_NAME,Büyüteçli Gözlük,The Loupe
+ITM_213_LORE,Saniyenin içini görür. Orada da biri bekliyor.,It sees inside a second. Somebody is waiting in there too.
+ITM_214_NAME,Alet Kemeri,The Tool Roll
+ITM_214_LORE,Her aletin yeri çizili. Biri hep boş.,Every tool has its outline. One outline is always empty.
+ITM_215_NAME,Yedek Zemberek,The Spare Mainspring
+ITM_215_LORE,Biri durursa diye.,In case one of us stops.
+SET_010_NAME,Ayarcı Çırağı,Regulator's Apprentice
+UI_POWER_FISILTI,Öldürdüklerin {sans} şansla gönderilmemiş bir satır fısıldar ve {mana} mana verir,{sans} chance for the slain to whisper an unsent line and give {mana} mana
+UI_POWER_SPOR_ADIMI,Spor bulutunun içinde hız +{hiz},Speed +{hiz} inside a spore cloud
+UI_POWER_OKUR_LAMBA,Mavi mantarlar yanında kısılmaz; yanan bir ışığın 5 m yakınında hasar +{hasar},Blue letter-caps never dim beside you. Damage +{hasar} within 5 m of a burning light
+UI_POWER_ON_IKINCI,İksir kemerine {adet} yuva ekler,Adds {adet} more potion slot to your belt
+UI_POWER_YIRMI_DORT,Fenerin {oran} daha uzağı aydınlatır; yakınında yanan ışık yokken hasar +{hasar},Your lantern reaches {oran} farther. Damage +{hasar} while no other light burns near you
+UI_POWER_ONUNCU,Her {her}. atış {kat} kat vurur,Every {her}th strike lands for {kat} times the damage
+UI_POWER_SICAK_CORBA,Ayaz göstergesi hiç dolmaz,The frost never builds up on you
+UI_POWER_DUDUK,"Nara, dalga ve auraların yarıçapı +{oran}","Shouts, bursts and auras reach {oran} farther"
+UI_POWER_EMIR,İşaretli canavarlara silah hasarı +{hasar}; damga her vuruşta işaretler,Weapon damage +{hasar} against marked monsters. Every blow of the stamp leaves a mark
+UI_POWER_SU_PERDESI,Su perdesi {yaricap} m yakına gelen bir mermiyi yana iter ({bekleme} sn'de bir),"A curtain of water turns aside one shot that comes within {yaricap} m, every {bekleme} s"
+UI_POWER_CEYREK_KALA,Her {her} sn'de bir sıradaki yeteneğin beklemesi olmaz,Every {her} s your next skill has no cooldown
+UI_POWER_KARA_ZARF,"Bölgede her {her} ölümde hasar +{basamak}, azami can -{can}; en çok {en_cok} kez","Every {her} kills in a region: damage +{basamak}, maximum life -{can}, up to {en_cok} times"
+UI_WHISPER_1,Yarın yazarım.,I will write tomorrow.
+UI_WHISPER_2,Bunu yüz yüze söylemek isterdim.,I wanted to say this in person.
+UI_WHISPER_3,Atkıyı hâlâ takıyorum.,I still wear the scarf.
+UI_WHISPER_4,Kapıyı kilitlemedim.,I did not lock the door.
+UI_WHISPER_5,"Adresini kaybettim, seni değil.","I lost your address, not you."
+UI_WHISPER_6,Cevap gelmezse anlarım.,"If you do not answer, I will understand."
+UI_WHISPER_7,Affettim. Söylemeyi unuttum.,I forgave you. I forgot to mention it.
+UI_WHISPER_8,İyiyim. Bu satır doğru değil.,I am well. That line is not true.

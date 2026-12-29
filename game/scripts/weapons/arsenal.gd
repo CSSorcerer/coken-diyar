@@ -116,6 +116,9 @@ func _move_shots(delta: float, hand: Vector3) -> void:
 		# Delen mermi aynı canavara iki kez vurmaz.
 		if target >= 0 and (s.get("delinen", []) as Array).any(func(d: Dictionary) -> bool: return is_same(d, swarm.look[target])):
 			target = -1
+		if target >= 0 and swarm.Late.returns(swarm, target, s["vel"]): # Ayna açık: mermi göndericisine döner.
+			s["left"] = 0.0
+			target = -1
 		if target >= 0:
 			if s.get("delme", 0) > 0:
 				s["delme"] -= 1

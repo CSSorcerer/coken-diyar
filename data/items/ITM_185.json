@@ -1,0 +1,31 @@
+{
+ "id": "ITM_185",
+ "ad": "Yirmi Dört",
+ "yuva": "baslik",
+ "seviye": 24,
+ "gerekli_seviye": 18,
+ "temel": {
+  "stat": "savunma",
+  "artis": 12
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "simge": {
+  "tur": "helm",
+  "renk": "e0a040",
+  "malzeme": "brass"
+ },
+ "sabit": {
+  "isik_hasar": 6,
+  "kritik": 0.05,
+  "can": 0.08
+ },
+ "resim": "ESYA",
+ "etki": {
+  "tur": "yirmi_dort",
+  "oran": 0.6,
+  "hasar": 0.18
+ }
+}

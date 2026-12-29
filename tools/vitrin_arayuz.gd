@@ -177,6 +177,32 @@ func _open(what: String) -> void:
 			main.hero.journey.letters = ["LETTER_01", "LETTER_02", "LETTER_03", "LETTER_05", "LETTER_07", "LETTER_08", "LETTER_10"]
 			main.road.letters.open()
 			main.road.letters.pick("LETTER_10")
+		"zorluk", "zorluk1", "zorluk3": # Üç teslim denemesi: ikisi açık, yalnız ilki, hepsi.
+			main.menu.tiers.open({"zorluk": "kabus" if what == "zorluk3" else "normal", "denemeler": ["normal"] if what == "zorluk1" else (["normal", "kabus"] if what == "zorluk" else ["normal", "kabus", "cehennem"])}, func(_id: String) -> void: pass)
+			main.menu.tiers._look(2 if what == "zorluk3" else 1)
+		"gecit_z", "kahraman_z", "karakter_z":
+			main.hero.attempts = ["normal", "kabus"]
+			main.hero.difficulty = "kabus"
+			match what:
+				"gecit_z": main.town.travel_screen.open()
+				"karakter_z": ui.get_node("Karakter").toggle()
+				"kahraman_z": main.menu._heroes.open()
+		"esya15a", "esya15b", "esya15c", "esya15d": # T-F15 eşyaları: çantada simgeler, yanında bir bilgi kutusu.
+			var ids := range(181, 216).map(func(k: int) -> String: return "ITM_%d" % k)
+			var fresh := func(id: String) -> Dictionary: return {"item": id, "nadirlik": "set" if main.inventory.items[id].has("set") else "benzersiz", "ekler": [], "tanimli": true, "seviye": 30}
+			var page: int = ["esya15a", "esya15b", "esya15c", "esya15d"].find(what)
+			main.inventory.bag.clear()
+			main.inventory.equipped.clear()
+			main.hero.level = 45
+			main.hero.spent["guc"] = 60
+			var worn: Array = [["ITM_185", "ITM_190", "ITM_186", "ITM_187", "ITM_182", "ITM_183", "ITM_181", "ITM_191"], ["ITM_193", "ITM_194", "ITM_195", "ITM_189"], ["ITM_196", "ITM_197", "ITM_198", "ITM_199"], ["ITM_188", "ITM_192", "ITM_184"]][page]
+			for id: String in worn:
+				main.inventory.equipped[main.inventory.slot_for(fresh.call(id))] = fresh.call(id)
+			for id: String in ids.filter(func(i: String) -> bool: return not worn.has(i)).slice([0, 0, 12, 22][page]):
+				main.inventory.add(fresh.call(id))
+			main.inventory.changed.emit()
+			ui.get_node("Envanter").toggle()
+			ui.get_node("Envanter").select({"yuva": main.inventory.slot_for(fresh.call(worn[0]))} if page % 2 == 0 else {"sira": 0})
 		"olum": ui.get_node("Son").open()
 		"seviye": main.hero.leveled.emit()
 		"boss":

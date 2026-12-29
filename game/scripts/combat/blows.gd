@@ -36,7 +36,7 @@ func brand(i: int, element: String, raw: float) -> void:
 ## Öğe hasarı düz sayıdır, nitelikle çarpılmaz. Her tür kendi direncinden geçer (harm.gd), sonra tek darbe olur.
 func strike(i: int, shot: Dictionary) -> void:
 	var at: Vector3 = swarm.pos[i]
-	var amount: float = float(shot["damage"]) * (powers.scale(shot) if powers else 1.0)
+	var amount: float = float(shot["damage"]) * (powers.scale(shot, i) if powers else 1.0)
 	var crit := rng.randf() < crit_chance()
 	if crit:
 		amount *= crit_scale()

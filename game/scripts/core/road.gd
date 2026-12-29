@@ -103,6 +103,7 @@ func _boss_fell() -> void:
 	var boss: String = Acts.act(act)["boss"]
 	journey.mark(journey.bosses, boss)
 	main.quests.on_boss(boss)
+	main.Hero.Difficulty.boss_fell(main, boss)
 	var hush := float(Acts.act(act).get("sessizlik_sn", HUSH)) # Uzun ölüm sahnesi bitmeden söz açılmaz.
 	_cue(hush, last_post.close_key("ACT_%d_CLOSE" % act))
 	if way_on() != "":

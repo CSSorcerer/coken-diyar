@@ -1,0 +1,30 @@
+{
+ "id": "ITM_190",
+ "ad": "Kabaran Su",
+ "yuva": "zirh",
+ "seviye": 27,
+ "gerekli_seviye": 20,
+ "temel": {
+  "stat": "can",
+  "artis": 0.28
+ },
+ "boyut": [
+  2,
+  3
+ ],
+ "simge": {
+  "tur": "coat",
+  "renk": "3f7f98",
+  "malzeme": "oilcloth"
+ },
+ "sabit": {
+  "direnc_ates": 0.35,
+  "savunma": 15
+ },
+ "resim": "ESYA",
+ "etki": {
+  "tur": "su_perdesi",
+  "yaricap": 2.2,
+  "bekleme": 2.5
+ }
+}

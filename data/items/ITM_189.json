@@ -1,0 +1,31 @@
+{
+ "id": "ITM_189",
+ "ad": "On Üçüncü Emir",
+ "yuva": "silah",
+ "seviye": 27,
+ "gerekli_seviye": 20,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 26
+ },
+ "boyut": [
+  2,
+  3
+ ],
+ "simge": {
+  "tur": "hammer",
+  "renk": "8e1f1c",
+  "malzeme": "iron,brass"
+ },
+ "sabit": {
+  "kritik_hasar": 0.3,
+  "can": 0.08
+ },
+ "resim": "ESYA",
+ "sinif": "",
+ "silah": "WPN_018",
+ "etki": {
+  "tur": "emir",
+  "hasar": 0.5
+ }
+}

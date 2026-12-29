@@ -1,0 +1,27 @@
+{
+ "id": "ITM_214",
+ "ad": "Alet Kemeri",
+ "yuva": "kemer",
+ "seviye": 34,
+ "gerekli_seviye": 25,
+ "temel": {
+  "stat": "yetenek_bekleme",
+  "artis": -0.08
+ },
+ "boyut": [
+  2,
+  1
+ ],
+ "simge": {
+  "tur": "strap",
+  "renk": "d8a850",
+  "malzeme": "leather,brass"
+ },
+ "sabit": {
+  "savunma": 8,
+  "can": 0.1
+ },
+ "resim": "ESYA",
+ "set": "SET_010",
+ "kahraman": "CHR_005"
+}

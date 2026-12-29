@@ -3,7 +3,7 @@ Kullanım: python3 tools/arayuz/simgeler.py [ad ...]  -> build/arayuz/<ad>.png (
 import hashlib, inspect, json, math, pathlib, random, sys
 import parca3b as p
 from parca3b import *
-import simge_ek, simge_tavuk, simge_sovalye, simge_nine, simge_saatci
+import simge_ek, simge_tavuk, simge_sovalye, simge_nine, simge_saatci, simge_zorluk
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "build/arayuz"
@@ -162,6 +162,7 @@ SKILLS.update(simge_ek.skills(sys.modules[__name__])); SKILLS.update(simge_tavuk
 SKILLS.update(simge_sovalye.skills(sys.modules[__name__])); ITEMS.update(simge_sovalye.items(sys.modules[__name__]))
 SKILLS.update(simge_nine.skills(sys.modules[__name__])); ITEMS.update(simge_nine.items(sys.modules[__name__]))
 SKILLS.update(simge_saatci.skills(sys.modules[__name__])); ITEMS.update(simge_saatci.items(sys.modules[__name__]))
+ITEMS.update(simge_zorluk.items(sys.modules[__name__]))
 STAT_ART = {"hasar": lambda: [put(q, (0, 0, -.1), (0, .7, 0), .8) for q in blade()], "can": lambda: SIGNS["canlilik"][2](), "mana": lambda: SIGNS["enerji"][2](), "hiz": lambda: one_boot() + wing((-.3, -.32, .3), 1.2, "beyaz", -1), "savunma": lambda: shield("agac"), "sans": lambda: finger_ring("altin", lambda: eye()), "alan": lambda: lantern((0, 0, -.4), 1.4) + rays(10, .7, 1.4), "bekleme": lambda: pocket_watch((0, 0, 0), 2.6), "yansitma": lambda: shield("demir", "celik")}
 def auto_skill(data, seed):
     """Tarifi yazılmamış yetenek: ağacın arka ışığı + stat ya da davranışa göre nesne."""
@@ -255,5 +256,5 @@ def main(names):
 
 if __name__ == "__main__":
     if "--kahraman" in sys.argv: # Yalnız bir sınıfın simgeleri (atlas.py --kahraman).
-        who = sys.argv[sys.argv.index("--kahraman") + 1]; main([n for n, j in jobs().items() if (j[5] or {}).get("sinif") == who or n.endswith("_" + who)])
+        who = sys.argv[sys.argv.index("--kahraman") + 1]; main([n for n, j in jobs().items() if (j[5] or {}).get("resim", (j[5] or {}).get("sinif")) == who or n.endswith("_" + who)])
     else: main(sys.argv[1:])

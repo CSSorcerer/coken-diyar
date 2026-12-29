@@ -9,9 +9,11 @@ signal saved ## Son Nefes ölümü geri çevirdi.
 signal frozen(at: Vector3)
 
 const Harm := preload("res://game/scripts/enemies/harm.gd")
+const Late := preload("res://game/scripts/combat/powers_late.gd")
 const AURA_EVERY := 0.25
 
 var active := {}
+var late := Late.new() ## Sonraki perdelerin güçleri.
 var stats: RefCounted
 var vitals: RefCounted
 var swarm: RefCounted
@@ -25,6 +27,9 @@ var _kills := 0
 var _queue: Array[Dictionary] = []
 var _aura := 0.0
 
+func _init() -> void:
+	late.p = self
+
 func has(kind: String) -> bool:
 	return active.has(kind)
 
@@ -32,14 +37,14 @@ func _num(kind: String, key: String) -> float:
 	return float(active.get(kind, {}).get(key, 0.0))
 
 ## Silah darbesinin özel çarpanı: artışlar toplanır, üçüncü vuruş en son çarpar.
-func scale(shot: Dictionary) -> float:
+func scale(shot: Dictionary, i := -1) -> float:
 	var more := harvest * _num("hasat", "basamak")
 	if has("durgun") and still >= _num("durgun", "sure"):
 		more += _num("durgun", "hasar")
 	if has("son_gayret") and vitals.hp <= vitals.max_hp * _num("son_gayret", "esik"):
 		more += _num("son_gayret", "hasar")
 	more += _num("kan_bedeli", "hasar")
-	var out := 1.0 + more
+	var out := (1.0 + more + late.more(i)) * late.times(shot)
 	if has("her_ucuncu") and int(shot.get("sira", 0)) % 3 == 2:
 		out *= _num("her_ucuncu", "kat")
 	return out
@@ -74,6 +79,7 @@ func on_volley() -> void:
 func on_kill(at: Vector3, data: Dictionary, fell: bool) -> void:
 	if vitals.hp > 0.0 and stats.total("oldurme_can") > 0.0:
 		vitals.heal(stats.total("oldurme_can"))
+	late.on_kill(at)
 	if has("hasat"):
 		harvest = mini(harvest + 1, int(_num("hasat", "en_cok")))
 		_harvest_left = _num("hasat", "sure")
@@ -132,10 +138,12 @@ func _later(wait: float, action: Callable) -> void:
 
 func clear() -> void:
 	_queue.clear()
+	late.clear()
 	harvest = 0
 	still = 0.0
 
 func tick(delta: float, at: Vector3, moving: bool) -> void:
+	late.tick(delta, at)
 	still = 0.0 if moving else still + delta
 	breath_wait = maxf(breath_wait - delta, 0.0)
 	_harvest_left -= delta

@@ -1,0 +1,26 @@
+{
+ "id": "ITM_198",
+ "ad": "Gelen Evrak",
+ "yuva": "yan_el",
+ "seviye": 27,
+ "gerekli_seviye": 20,
+ "temel": {
+  "stat": "yetenek_hasar",
+  "artis": 0.24
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "simge": {
+  "tur": "ledger",
+  "renk": "9c7ab0",
+  "malzeme": "paper,brass"
+ },
+ "sabit": {
+  "mana": 0.1,
+  "kritik": 0.03
+ },
+ "resim": "ESYA",
+ "set": "SET_006"
+}

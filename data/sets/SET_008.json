@@ -1,0 +1,32 @@
+{
+ "id": "SET_008",
+ "ad": "Sönük Ocak",
+ "kahraman": "CHR_003",
+ "parcalar": [
+  "ITM_204",
+  "ITM_205",
+  "ITM_206",
+  "ITM_207"
+ ],
+ "bonus": {
+  "2": {
+   "savunma": 14,
+   "direnc_buz": 0.15
+  },
+  "3": {
+   "buz_yuzde": 0.3,
+   "can": 0.15
+  },
+  "4": {
+   "hasar": 0.25,
+   "blok": 0.08
+  }
+ },
+ "etki": {
+  "4": {
+   "tur": "donduran",
+   "sans": 0.25,
+   "sure": 1.6
+  }
+ }
+}

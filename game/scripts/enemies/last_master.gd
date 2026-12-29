@@ -3,7 +3,7 @@ extends RefCounted
 ## mektup gibi katlanıp yer değiştirmesi ve sonunda ölmeyip diz çökmesi. Kolların hafızası `s.packs[KEY]`te durur: bölge silinince gider.
 ## Çizen: last_master_view.gd. Teslim: core/last_post.gd. `s`: sürü, `i`: boss'un sırası.
 
-const KEY := -7
+const KEY := -11
 const REST := {"akrep": -0.0087, "yelkovan": -0.1047} ## On ikiye bir var (map/dial.gd START).
 const HUB := 1.7 ## Göbeğe kol çarpmaz: saatin tek dingin yeri ortasıdır.
 const WIDE := 0.75 ## Kolun ve kahramanın yarı eni.

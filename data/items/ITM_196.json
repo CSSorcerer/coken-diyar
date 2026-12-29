@@ -1,0 +1,26 @@
+{
+ "id": "ITM_196",
+ "ad": "Kâtip Siperliği",
+ "yuva": "baslik",
+ "seviye": 27,
+ "gerekli_seviye": 20,
+ "temel": {
+  "stat": "savunma",
+  "artis": 10
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "simge": {
+  "tur": "cap",
+  "renk": "9c7ab0",
+  "malzeme": "felt"
+ },
+ "sabit": {
+  "mana": 0.14,
+  "yetenek_bekleme": -0.04
+ },
+ "resim": "ESYA",
+ "set": "SET_006"
+}

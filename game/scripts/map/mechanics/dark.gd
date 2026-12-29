@@ -121,13 +121,17 @@ func _dim() -> void:
 	(land.main.get_node("Isik") as DirectionalLight3D).light_energy = share * float(theme["ay"]["guc"]) * lerpf(1.0, float(cfg["ortam_kat"]) * 0.6, gloom)
 	var s: Node3D = land.stage()
 	if s and s.lamp:
-		s.lamp.omni_range = lerpf(8.5, float(cfg["gorus"]) + 1.0, gloom)
+		s.lamp.omni_range = lerpf(8.5, float(cfg["gorus"]) + 1.0, gloom) * _sight()
 
 func left() -> void:
 	gloom = 0.0
 	var s: Node3D = land.stage()
 	if s and s.lamp:
-		s.lamp.omni_range = 8.5
+		s.lamp.omni_range = 8.5 * _sight()
+
+## Yirmi dördüncü lamba görüşü açar.
+func _sight() -> float:
+	return 1.0 + (land.player.stats.total("gorus") if land.player.stats else 0.0)
 
 func draw(s: Node3D, delta: float) -> void:
 	for one in lamps:

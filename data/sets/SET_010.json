@@ -1,0 +1,31 @@
+{
+ "id": "SET_010",
+ "ad": "Ayarcı Çırağı",
+ "kahraman": "CHR_005",
+ "parcalar": [
+  "ITM_212",
+  "ITM_213",
+  "ITM_214",
+  "ITM_215"
+ ],
+ "bonus": {
+  "2": {
+   "yetenek_bekleme": -0.08,
+   "kacinma": 0.06
+  },
+  "3": {
+   "kritik": 0.08,
+   "kritik_hasar": 0.3
+  },
+  "4": {
+   "bekleme": -0.12,
+   "yetenek_hasar": 0.25
+  }
+ },
+ "etki": {
+  "4": {
+   "tur": "ceyrek_kala",
+   "her": 9
+  }
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "id": "ITM_195",
+ "ad": "Geç Vardiya Postalı",
+ "yuva": "ayakkabi",
+ "seviye": 24,
+ "gerekli_seviye": 18,
+ "temel": {
+  "stat": "hiz",
+  "artis": 0.13
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "simge": {
+  "tur": "treads",
+  "renk": "c09a58",
+  "malzeme": "leather,iron"
+ },
+ "sabit": {
+  "savunma": 5,
+  "can": 0.06
+ },
+ "resim": "ESYA",
+ "set": "SET_005"
+}

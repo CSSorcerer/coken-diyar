@@ -55,7 +55,9 @@ func tick(delta: float) -> void:
 		var gap: float = land.flat(one["at"], land.player.position)
 		var far: float = cfg["kisilma_yaricap"]
 		var goal := lerpf(float(cfg["en_kisik"]), 1.0, smoothstep(0.7, far, gap))
-		if gap > far and gap < far + 1.2:
+		if land.player.stats and land.player.stats.total("mektup_sonmez") > 0.0: # Okur Lambası yanında mantar kısılmaz.
+			goal = 1.0
+		elif gap > far and gap < far + 1.2:
 			goal = 0.75 + 0.25 * sin(one["t"] * 19.0) # Hazırlık: ayak sesini duyunca titrer.
 		if one["guc"] > 0.6 and goal < 0.45 and one["yazilan"] >= 0.0:
 			land.say("mantar_kisilir", one["at"])

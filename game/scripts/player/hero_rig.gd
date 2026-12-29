@@ -4,6 +4,7 @@ extends Node3D
 ## `govde.atilma` atılırken, `govde.dongu` dönen yetenek klipleridir (Şövalye: shoulder, guard, breath). Yakın dövüşte vuruş klibi `phase`e uyar.
 ## CHR verisindeki `govde` ışığın ve merminin doğduğu yeri, kaynağa göre kısılan alevi, silahın görünen başını söyler (fx/, atmosphere.gd).
 
+const Stamp := preload("res://game/scripts/player/stamp_head.gd")
 const Models := preload("res://game/scripts/map/models.gd")
 const Save := preload("res://game/scripts/core/save.gd")
 const LOOPS := ["idle", "run", "attack", "run_attack", "glide", "channel"]
@@ -29,6 +30,7 @@ var _dash := "glide"
 var _flames: Array[int] = []
 var _heads := {} ## WPN kimliği -> silah başının kemiği.
 var _weapon := ""
+var _stamp := Stamp.new() ## Her sınıfın taşıyabildiği damga çekicinin başı.
 var _warm := 1.0
 var _still := 0.0 ## Ne kadardır boşta.
 var _empty := 0.0 ## Koli fırlatıldı: sırtına yenisi binene kadar yok.
@@ -88,6 +90,8 @@ func body_word(key: String) -> String:
 	return _body.get(key, "")
 
 func arm(weapon: String) -> void:
+	if weapon != _weapon and Stamp.ID in [weapon, _weapon]:
+		_stamp.show(_bones, _heads.values()[0][0] if not _heads.is_empty() else _lantern, weapon == Stamp.ID)
 	_weapon = weapon
 
 func _once(id: String, speed := 1.0) -> void:

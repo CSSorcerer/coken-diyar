@@ -1,0 +1,27 @@
+{
+ "id": "ITM_205",
+ "ad": "Kapak Miğfer",
+ "yuva": "baslik",
+ "seviye": 34,
+ "gerekli_seviye": 25,
+ "temel": {
+  "stat": "savunma",
+  "artis": 15
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "simge": {
+  "tur": "helm",
+  "renk": "8cc4e0",
+  "malzeme": "steel"
+ },
+ "sabit": {
+  "can": 0.08,
+  "direnc_buz": 0.12
+ },
+ "resim": "ESYA",
+ "set": "SET_008",
+ "kahraman": "CHR_003"
+}

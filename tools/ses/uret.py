@@ -9,6 +9,7 @@ import sesler_saatci
 import sesler_ocak
 import sesler_gelgit
 import sesler_ocak, sesler_son
+import sesler_zorluk
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT, DATA = ROOT / "assets/audio", ROOT / "data/audio"

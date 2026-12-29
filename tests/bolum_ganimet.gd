@@ -161,7 +161,7 @@ func test_eski_tek_kahraman_yeni_bicime_gecer() -> void:
 	old["kahraman"]["sandik"] = [{"esya": _item("ITM_003"), "x": 0, "y": 0}]
 	FileAccess.open(PATH, FileAccess.WRITE).store_string(JSON.stringify(old))
 	var data: Dictionary = save.read(PATH)
-	t.check(int(data["save_version"]) == 2 and data["kahraman"]["ad"] == "Courier" and int(data["kahraman"]["seviye"]) == 4, "geçiş: %s" % str(data).left(200))
+	t.check(int(data["save_version"]) == 3 and data["kahraman"]["ad"] == "Courier" and int(data["kahraman"]["seviye"]) == 4, "geçiş: %s" % str(data).left(200))
 	t.check(data["kahraman"]["sandik"].size() == 1, "sandık kayboldu")
 	t.check(FileAccess.file_exists("user://test_kadro_v1.json"), "eski dosyanın kopyası durmalı")
 	var b: RefCounted = t._book()
@@ -646,7 +646,9 @@ func test_koruyan_gucler() -> void:
 func test_her_guc_bilinir_ve_set_gucu() -> void:
 	var l: RefCounted = t._loot()
 	var inv: RefCounted = _bag(l)
-	var source := FileAccess.get_file_as_string("res://game/scripts/combat/powers.gd")
+	var source := ""
+	for file: String in ["powers", "powers_late", "war"]:
+		source += FileAccess.get_file_as_string("res://game/scripts/combat/%s.gd" % file)
 	for id: String in l.items:
 		var effect: Dictionary = l.items[id].get("etki", {})
 		t.check(effect.is_empty() or source.contains("\"%s\"" % effect["tur"]), "%s gücü yazılmamış" % id)

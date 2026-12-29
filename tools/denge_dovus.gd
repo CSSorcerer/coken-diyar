@@ -3,6 +3,7 @@ extends SceneTree
 ## `godot --headless --script tools/denge_dovus.gd -- [ağaç] [tekrar]`. Her basamakta her ağaç birkaç öbekle ve arenada boss'la dövüşür:
 ## süre, kaybedilen can oranı, sıradan canavara gereken asa vuruşu. Eşya: ganimet_sim.py'nin bölge sonu ortalaması.
 ## 2. ve 3. perde: ilk değişken `perde2`, `perde3` ya da `perde4` olur (`-- perde2 [ağaç] [tekrar]`); açılmamış harita taslaktan okunur.
+## Kâbus ve Cehennem'in 1. perdesi: `-- kabus` ya da `-- cehennem [ağaç] [tekrar]`; eşya loot.gd'den atılır, her yuvada birkaç düşüşün iyisi kuşanılır.
 ## Oyuncu yerine kaba bir akıl oynar (vurur, dibine gelen olunca çekilir, boss gölgesinden kaçar); karşılaştırma içindir.
 
 const STEP := 1.0 / 30.0
@@ -18,6 +19,12 @@ const LATE4 := { ## 4. perde.
 	20: ["MAP_004", 1.9], 22: ["MAP_006", 2.0], 23: ["MAP_005", 2.1],
 }
 const LATE_PACKS4 := {"Memur": ["ENM_030", 5], "Fener": ["ENM_031", 3], "Hamal": ["ENM_032", 2], "Kâtip": ["ENM_033", 3], "Cüruf": ["ENM_034", 2], "Tıkırdak": ["ENM_035", 4], "Saniye": ["ENM_036", 2]}
+const HARD := { ## Zorluk -> seviye -> [harita, eşya seviyesi]. İlk satır önceki denemenin sonundan getirilenle girer.
+	"kabus": {26: ["MAP_009", 27], 28: ["MAP_001", 29], 30: ["MAP_007", 31]}, "cehennem": {46: ["MAP_009", 45], 48: ["MAP_001", 47], 50: ["MAP_007", 49]},
+}
+const Outfit := preload("res://tools/kusam.gd")
+const Difficulty := preload("res://game/scripts/core/difficulty.gd")
+var hard := false
 var STAGES := { ## Seviye -> bölge ve ortalama eşya.
 	2: ["MAP_009", {"savunma": 2.0, "silah_hasari": 1.0}],
 	4: ["MAP_009", {"savunma": 4.6, "silah_hasari": 2.5, "zehir_hasar": 1.6, "isik_hasar": 1.2, "hasar": 0.09, "can": 0.14}],
@@ -74,6 +81,11 @@ func _init() -> void:
 	var args := Array(OS.get_cmdline_user_args())
 	if args.size() > 0 and args[0] in ["perde2", "perde3", "perde4"]:
 		_late(int((args.pop_front() as String).right(1)))
+	if args.size() > 0 and HARD.has(args[0]):
+		Difficulty.now = args.pop_front()
+		hard = true
+		STAGES = HARD[Difficulty.now]
+		BOSS[1] = STAGES.keys()[-1]
 	var tries := int(args[1]) if args.size() > 1 else 3
 	print("%-17s %3s  %s" % ["ağaç", "sv", "  ".join((PACKS.keys() + ["Şampiyon", "Boss"]).map(func(k: String) -> String: return "%-12s" % k))])
 	for build: String in BUILDS:
@@ -87,7 +99,7 @@ func _init() -> void:
 			if level >= 10 and (BOSS[0] == "BOS_001" or level == BOSS[1]):
 				cells.append(_cell(build, BOSS[1], [BOSS[0], 1], 1 if BOSS[0] == "BOS_001" else tries, 0))
 			print("%-17s %3d  %s" % [build, level, "  ".join(cells)])
-	for level: int in STAGES:
+	for level: int in STAGES if not hard else {}:
 		var w := _hero(level, "yalnız asa")
 		var rows := PackedStringArray()
 		for pack: String in PACKS:
@@ -133,12 +145,12 @@ func _cell(build: String, level: int, pack: Array, tries: int, rank: int) -> Str
 func _hero(level: int, build: String) -> Dictionary:
 	var s: RefCounted = load("res://game/scripts/enemies/swarm.gd").new()
 	s.defs = db.all("ENM_")
-	s.defs.merge(db.all("BOS_"))
+	s.defs.merge(Difficulty.quicken(db.all("BOS_")))
 	s.ground = kit.Yard.new()
 	var rules: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/denge.json"))
 	var map: Dictionary = db.get_data(STAGES[level][0])
-	s.power = STAGES[level][2] if STAGES[level].size() > 2 else map["guc"]
-	s.damage_power = load("res://game/scripts/core/acts.gd").damage_power(map) if STAGES[level].size() < 3 else pow(s.power, 0.66)
+	s.power = STAGES[level][2] if STAGES[level].size() > 2 else Difficulty.power(map)
+	s.damage_power = Difficulty.damage_power(map) if STAGES[level].size() < 3 else pow(s.power, 0.66)
 	s.tough = map["dayanim"]
 	var who := "CHR_002" if build in HEN else ("CHR_003" if build in KNIGHT else ("CHR_004" if build in GRANNY else ("CHR_005" if build in CLOCK else "CHR_001")))
 	var p: Node3D = load("res://game/scripts/player/player.gd").new()
@@ -150,7 +162,7 @@ func _hero(level: int, build: String) -> Dictionary:
 	arsenal.defs = db.all("WPN_")
 	arsenal.swarm = s
 	arsenal.give({"CHR_001": "WPN_001", "CHR_002": "WPN_010", "CHR_003": "WPN_012", "CHR_004": "WPN_014", "CHR_005": "WPN_016" if build in CLOCK_NEAR else "WPN_017"}[who])
-	arsenal.stats.gear = STAGES[level][1]
+	arsenal.stats.gear = Outfit.sums(db, who, STAGES[level][1]) if hard else STAGES[level][1]
 	var blows: RefCounted = load("res://game/scripts/combat/blows.gd").new()
 	blows.cfg = rules["savas"]
 	blows.stats = arsenal.stats
@@ -200,9 +212,9 @@ func _fight(build: String, level: int, pack: Array, seed_: int, rank: int) -> Ar
 	s.rng.seed = seed_ * 31 + 5
 	var boss: bool = pack[0] == BOSS[0]
 	if boss:
-		s.power = db.get_data(BOSS[2])["guc"]
+		s.power = Difficulty.power(db.get_data(BOSS[2]))
 		s.tough = db.get_data(BOSS[2])["dayanim"]
-		s.damage_power = (load("res://game/scripts/core/acts.gd") as GDScript).damage_power(db.get_data(BOSS[2]))
+		s.damage_power = Difficulty.damage_power(db.get_data(BOSS[2]))
 	for k in int(pack[1]):
 		s.spawn(pack[0], Vector3(8, 0, 0) + Vector3(s.rng.randf_range(-1.5, 1.5), 0, s.rng.randf_range(-1.5, 1.5)), 0.0, 0, rank)
 		s.Act2.settle(s, s.count() - 1)

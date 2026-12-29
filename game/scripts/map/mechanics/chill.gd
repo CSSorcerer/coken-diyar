@@ -64,7 +64,7 @@ func tick(delta: float) -> void:
 	_warm = warm(land.player.position)
 	if _warm:
 		_thaw(delta / float(cfg["isinma"]))
-	elif not soup:
+	elif not soup and not (land.player.stats and land.player.stats.total("ayaz_yok") > 0.0): # Sıcak Çorba kemeri.
 		cold = minf(cold + delta / float(cfg["dolum"]), 1.0)
 	if cold >= 1.0:
 		land.player.afflict("solgun", float(cfg["yavas"]), 0.4)

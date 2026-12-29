@@ -28,6 +28,8 @@ Hikâyesi 16: üç zorluk koliyi teslim etmenin üç denemesidir. Sayılar `data
 | en ağır canavar kaç vuruşta öldürür | 6-20 | 3,4-6,5 (ilk bölge 24) | 2,3-4,6 (ilk bölge 15) |
 İlk bölge (MAP_009) her zorlukta ısınmadır.
 
+**Oyunda ölçülünce eklenen iki ayar (T-F15):** bölgenin `dayanim`ı Normal'in eşyasına göredir; Kâbus'ta boss canı `boss_can` 0,45 ile, Cehennem'de boss darbesi düz zırh yetmediği için `boss_hasar` 0,75 ile çarpılır. Ölçüm: `tools/denge_dovus.gd -- kabus|cehennem`, oyunun içinde `tools/bot_zorluk.gd`.
+
 ## Dünyada ne değişir (sayı değil görüntü)
 | | Nightmare | Hell |
 |---|---|---|

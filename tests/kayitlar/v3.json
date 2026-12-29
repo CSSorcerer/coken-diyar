@@ -1,0 +1,4 @@
+{"save_version":3,"game_version":"0.19.0","secili":1,"sonraki":2,"sandik":[],"kahramanlar":[
+{"no":1,"ad":"Maren","sinif":"CHR_001","seviye":27,"tecrube":12,"puan":0,"yetenek_puani":1,"nitelik":{"guc":40,"ceviklik":50,"canlilik":40,"enerji":0},"yetenekler":{"SKL_019":2},"yuvalar":["SKL_019","","",""],"canta":[],"kusanilan":{},"altin":640,"tomar":2,"kemer":["can"],"donus":1,"zorluk":"kabus","denemeler":["normal","kabus"],
+"gorevler":{"normal":{"QST_004":{"durum":"bitti","sayi":1}},"kabus":{"QST_005":{"durum":"aktif","sayi":0}}},"gecitler":{"normal":["MAP_009","MAP_001","MAP_007"],"kabus":["MAP_009","MAP_001"]},"sifirlandi":{"normal":true,"kabus":false},
+"yolculuk":{"mektup":["LETTER_01"],"soz":["NPC_001_HI"],"boss":{"normal":["BOS_001","BOS_002","BOS_003","BOS_004"],"kabus":[]},"ekran":{"normal":["ACT_1_OPEN","ACT_1_CLOSE"],"kabus":[]},"konak":{"normal":"MAP_019","kabus":""}}}]}

@@ -1,0 +1,27 @@
+{
+ "id": "ITM_215",
+ "ad": "Yedek Zemberek",
+ "yuva": "yuzuk",
+ "seviye": 34,
+ "gerekli_seviye": 25,
+ "temel": {
+  "stat": "bekleme",
+  "artis": -0.07
+ },
+ "boyut": [
+  1,
+  1
+ ],
+ "simge": {
+  "tur": "ring",
+  "renk": "d8a850",
+  "malzeme": "brass"
+ },
+ "sabit": {
+  "kacinma": 0.05,
+  "hiz": 0.04
+ },
+ "resim": "ESYA",
+ "set": "SET_010",
+ "kahraman": "CHR_005"
+}

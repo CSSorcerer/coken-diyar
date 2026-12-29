@@ -7,7 +7,6 @@ MAP_020_NAME,Ölü Mektuplar Dairesi,Dead Letter Office
 MAP_022_NAME,Kayıp Eşya,Lost Property
 QST_026_NAME,Ölü Mektuplar,Dead Letters
 QST_026_DESC,Ölü Mektuplar Dairesi'nde bir katı temizle.,Clear one floor of the Dead Letter Office.
-WPN_018_NAME,Damga Çekici,Postmaster's Stamp
 QST_026_TALK,Dairede yerine ulaşmamış bir gönderi tespit edilmiştir. Hepsi öyledir. Birinden başlayınız.,"The Office has identified one undelivered item. In fact, all of them. Kindly begin with one."
 QST_026_BACK,"Teslim edildi. Makbuzunuz. Bir sonraki, mümkünse, biraz daha derindedir.","Delivered. Your receipt. The next one is, if convenient, slightly further down."
 UI_UNIQUE_SOCK,Son Çorap,The Last Sock
@@ -21,24 +20,8 @@ UI_ST_KANAMA,Kanıyor,Bleeding
 UI_ST_ISARET,İşaretli,Marked
 UI_ST_BAGLI,Bağlı,Rooted
 UI_ST_YAVAS,Yavaş,Slowed
-UI_DIFF,Zorluk,Difficulty
-UI_DIFF_NORMAL,Normal,Normal
-UI_DIFF_NORMAL_SUB,Birinci deneme,First attempt
-UI_DIFF_NIGHTMARE,Kâbus,Nightmare
-UI_DIFF_NIGHTMARE_SUB,İkinci deneme,Second attempt
-UI_DIFF_HELL,Cehennem,Hell
-UI_DIFF_HELL_SUB,Son bildirim,Final notice
-UI_DIFF_LOCKED,Önce koliyi teslim etmeyi dene.,Attempt the delivery first.
-UI_DIFF_RESIST,Dirençlerin düştü,Your resistances are lowered
 UI_FLOOR,Kat,Floor
 UI_ST_WARM_SELF,Isın,Warm yourself
-UI_TRAIT_BUZLU,Buz tutmuş,Frostbound
-UI_TRAIT_ZEHIRLI,Küflenmiş,Mouldered
-UI_TRAIT_YANSITAN,Göndericiye iade,Return to sender
-UI_TRAIT_KALKANLI,Taahhütlü,Registered
-UI_TRAIT_GOLGELI,Karartılmış,Redacted
-UI_TRAIT_ZAMANSIZ,Tarihsiz,Undated
-UI_TRAIT_IKIZ,İki nüsha,In duplicate
 CHR_001_INTRO,"On üçüncü ulak. Koliyi kapıda buldu ve kimin olduğunu sormadı, yalnız nerede olduğunu.","The thirteenth courier. Found the parcel on the step, and did not ask whose it was, only where."
 CHR_001_HURT,Koli sağlam.,The parcel's fine.
 CHR_001_LOW,Bir kapı daha. Bir kapı daha.,One more door. One more door.

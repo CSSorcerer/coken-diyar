@@ -1,0 +1,29 @@
+{
+ "id": "ITM_191",
+ "ad": "Çeyrek Kala",
+ "yuva": "yuzuk",
+ "seviye": 26,
+ "gerekli_seviye": 19,
+ "temel": {
+  "stat": "yetenek_bekleme",
+  "artis": -0.12
+ },
+ "boyut": [
+  1,
+  1
+ ],
+ "simge": {
+  "tur": "ring",
+  "renk": "e8b860",
+  "malzeme": "brass"
+ },
+ "sabit": {
+  "mana": 0.12,
+  "kritik": 0.03
+ },
+ "resim": "ESYA",
+ "etki": {
+  "tur": "ceyrek_kala",
+  "her": 15
+ }
+}

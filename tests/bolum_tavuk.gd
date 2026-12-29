@@ -350,7 +350,7 @@ func test_kahraman_verisi_ve_modeli() -> void:
 		for clip: String in ["idle", "run", "attack", "run_attack", "cast", "hit", "die"]:
 			t.check(anim.has_animation(clip), "%s: klip yok %s" % [id, clip])
 		var body: Dictionary = c.get("govde", {})
-		for bone: String in [body.get("isik_kemik", "fener"), body.get("namlu_kemik", "fener")] + body.get("alev", []) + body.get("silah_basi", {}).values():
+		for bone: String in [body.get("isik_kemik", "fener"), body.get("namlu_kemik", "fener")] + body.get("alev", []) + body.get("silah_basi", {}).values().reduce(func(all: Array, one: Variant) -> Array: return all + (one if one is Array else [one]), []):
 			t.check(bones.find_bone(bone) >= 0, "%s: kemik yok %s" % [id, bone])
 		t.check(bones.get_bone_count() <= 32, id + ": hayali için en çok 32 kemik")
 		scene.free()

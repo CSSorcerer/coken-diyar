@@ -1,0 +1,27 @@
+{
+ "id": "ITM_211",
+ "ad": "Parlak Ayakkabılar",
+ "yuva": "ayakkabi",
+ "seviye": 34,
+ "gerekli_seviye": 25,
+ "temel": {
+  "stat": "hiz",
+  "artis": 0.14
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "simge": {
+  "tur": "boots",
+  "renk": "a8b890",
+  "malzeme": "leather"
+ },
+ "sabit": {
+  "savunma": 7,
+  "etki_sure": 0.08
+ },
+ "resim": "ESYA",
+ "set": "SET_009",
+ "kahraman": "CHR_004"
+}

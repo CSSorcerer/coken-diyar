@@ -43,7 +43,8 @@ def owner(stem):
     """Simgenin sınıfı; ortak simgede ""."""
     if "_CHR_" in stem: return stem[stem.index("CHR_"):][:7]
     f = next((ROOT / "data").glob("*/%s.json" % stem), None)
-    return json.loads(f.read_text()).get("sinif", "") if f else ""
+    d = json.loads(f.read_text()) if f else {}
+    return d.get("resim", d.get("sinif", "")) # `resim`: ortak atlasa sığmayan eşyaların kendi atlası (ESYA).
 
 def pieces(who=""):
     out, margin = {}, {}
@@ -123,7 +124,7 @@ def theme(spots, margin):
 def hero_sheet(who):
     """Sınıfın kendi küçük atlası: ortak atlas dolmaz, başka sınıf oynanırken belleğe girmez."""
     subprocess.run([sys.executable, str(HERE / "simgeler.py"), "--kahraman", who], check=True, stdout=subprocess.DEVNULL)
-    if not (ART / f"portre_{who}.png").exists(): subprocess.run([sys.executable, str(HERE / "figur.py"), who], check=True, stdout=subprocess.DEVNULL)
+    if who.startswith("CHR_") and not (ART / f"portre_{who}.png").exists(): subprocess.run([sys.executable, str(HERE / "figur.py"), who], check=True, stdout=subprocess.DEVNULL)
     parts, _ = pieces(who); parts = {n: a for n, a in parts.items() if not n.startswith(("portre_", "boy_"))}; sheet, spots, used = pack(parts, 1024)
     to_image(sheet).save(OUT / f"kahraman_{who}.webp", lossless=True, method=4)
     path = ROOT / "data/arayuz.json"; data = json.loads(path.read_text()); data.setdefault("kahraman", {})[who] = dict(sorted(spots.items())); write(data); print("ATLAS %s: %d parça, %d px" % (who, len(spots), used))

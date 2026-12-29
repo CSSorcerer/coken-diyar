@@ -71,7 +71,11 @@ func _process(_delta: float) -> void:
 		if swarm.title[i] != "" and named < _names.size():
 			_names[named].visible = true
 			_names[named].position = swarm.pos[i] + Vector3(0, 2.6, 0)
-			_names[named].text = swarm.title[i]
+			var covered: bool = swarm.Late.hidden(swarm, i) # Karartılmış: adının yerinde siyah şerit.
+			_names[named].text = "_".repeat(swarm.title[i].length()) if covered else swarm.title[i]
+			_names[named].outline_modulate = Color.BLACK
+			_names[named].outline_size = 60 if covered else 18
+			_names[named].modulate = Color(0.05, 0.04, 0.06) if covered else Color(1.0, 0.82, 0.35)
 			named += 1
 	_signs.visible_instance_count = used
 	for n in range(named, _names.size()):

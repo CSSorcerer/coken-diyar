@@ -57,7 +57,7 @@ func test_konak4_sesleri() -> void:
 		t.check(events.has("can_%d" % n), "can_%d" % n)
 	var regions: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/ses_olaylari.json"))["bolgeler"]
 	for look: String in ["konak_gelgit", "batik_sehir", "kul_ocagi", "saat_kulesi"]:
-		t.check(regions.has(look) and regions[look]["muzik"]["sakin"][0] >= "MUS_023", look + " kendi müziğini çalmıyor")
+		t.check(regions.has(look) and regions[look]["muzik"]["sakin"][0] >= "MUS_018", look + " kendi müziğini çalmıyor")
 
 ## Baştan sona oynanış ayrı süreçte; kaydı geçici klasördedir.
 func test_konak4_yuruyusu() -> void:

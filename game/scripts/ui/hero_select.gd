@@ -11,6 +11,7 @@ const SHEET := Rect2(428, 88, 824, 604) ## Seçilenin lonca kaydı; sol yanda ka
 
 var on_close := Callable() ## Seçmeden dönünce (menüye).
 var on_lost := Callable() ## Sahnedeki kahraman silindiyse: oyun menüden yeniden açılır.
+var tiers: Control ## Zorluk seçimi (difficulty_screen.gd); menu.gd verir.
 var _panel: Control
 var _stage: Control
 var _shown := 0 ## Listede seçilen kahraman.
@@ -103,9 +104,11 @@ func _build_hero() -> void:
 		_label(hero["ad"], Vector2(744, 126), 40, Kit.WAX, "MurekkepBaslik")
 		_label("%s · %s %d" % [tr(id + "_NAME"), tr("UI_LEVEL"), int(hero.get("seviye", 1))], Vector2(746, 180), 22, DIM)
 		var minutes := int(float(hero.get("oynama_sn", 0.0)) / 60.0)
-		var places: Array = hero.get("gecitler", ["MAP_009"])
+		var places: Array = Save.Attempts.unfold(hero)["gecitler"]
 		var worn := (hero.get("kusanilan", {}) as Dictionary).size()
 		_label("%s: %d\n%s: %d:%02d\n%s: %s\n%s: %d / 10" % [tr("UI_GOLD"), int(hero.get("altin", 0)), tr("UI_TIME_PLAYED"), minutes / 60, minutes % 60, tr("UI_FARTHEST"), tr(String(places[-1]) + "_NAME"), tr("UI_WORN"), worn], Vector2(746, 230), 22)
+		if (hero.get("denemeler", []) as Array).size() > 1: # Teslim denemesi: açıldıysa seçilir.
+			_button("%s: %s" % [tr("UI_DIFF"), tr(tiers.rules_name(hero.get("zorluk", "normal")))], Rect2(744, 384, 440, 68), _open_tiers.bind(hero), "Satir")
 		_button(tr("UI_PLAY"), Rect2(744, 460, 440, 100), _play.bind(_shown)).add_theme_font_size_override("font_size", 32)
 		_button(tr("UI_DELETE_SURE" if _sure else "UI_DELETE"), Rect2(744, 576, 440, 72), _delete, "Satir")
 		return
@@ -116,6 +119,15 @@ func _play(no: int) -> void:
 		Save.hold = false
 		Roster.select(no, Save.PATH)
 		_reload())
+
+## Seçilen denemeyi kahramanın kaydına yazar ve onunla yola çıkar.
+func _open_tiers(hero: Dictionary) -> void:
+	Kit.leave(_panel)
+	_panel = null
+	tiers.on_close = open
+	tiers.open(hero, func(id: String) -> void:
+		hero["zorluk"] = id
+		_play(int(hero["no"])))
 
 ## Son kayıt başka kahramanın üstüne yazılmasın diye sahne kayıtsız yeniden kurulur.
 func _reload() -> void:

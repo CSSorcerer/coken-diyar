@@ -1,6 +1,6 @@
 extends SceneTree
 ## Arayüz ekranlarının oyun içi resimleri: `bash tools/vitrin_arayuz.sh <ekran,ekran|hepsi> <klasör> [dokun] [tr] [MAP_xxx]`.
-## Ekranlar: baslik ayar hud canta canta2 karakter yetenek yetenek2 gorev gorev2 satici sandik gecit tus ipucu kol yok (arayüzsüz: çizim farkı için) harita harita2 acilis kapanis gecit2 mektup (3. perde: acilis3 kapanis3 gecit3 konakgorev3 soz3 mektup3 corba) konakgorev soz olum seviye bolge boss. Her resimde o andaki çizim çağrısını da yazar.
+## Ekranlar: baslik ayar hud canta canta2 karakter yetenek yetenek2 gorev gorev2 satici sandik gecit tus ipucu kol yok (arayüzsüz: çizim farkı için) harita harita2 acilis kapanis gecit2 mektup (4. perde: acilis4 gecit4 konakgorev4 konak4 soz4 memur4 yusuf4 elif4 satici4 defter4) (3. perde: acilis3 kapanis3 gecit3 konakgorev3 soz3 mektup3 corba) konakgorev soz olum seviye bolge boss. Her resimde o andaki çizim çağrısını da yazar.
 
 const ALL := ["hud", "bolge", "seviye", "canta", "canta2", "karakter", "yetenek", "yetenek2", "gorev", "gorev2", "satici", "sandik", "gecit", "dustu", "tus", "ayar", "harita", "harita2", "tezgah", "kumar", "kahraman", "yeni", "yetenek3", "boss", "ipucu", "kol", "acilis", "kapanis", "gecit2", "mektup", "konakgorev", "soz", "olum"]
 
@@ -129,6 +129,32 @@ func _open(what: String) -> void:
 				"corba":
 					main.quests.accept("QST_018")
 					main.town.travel("MAP_017")
+		"acilis4":
+			main.road.act_screen.open("ACT_4_OPEN")
+			main.road.act_screen._t = 9.0
+		"gecit4", "konakgorev4", "konak4", "soz4", "memur4", "yusuf4", "elif4", "satici4", "defter4": # 4. perde
+			if what == "gecit4": # Haritalar kapalıyken de yolun bütünü görünsün.
+				for id: String in ["MAP_004", "MAP_006", "MAP_005"]:
+					if not root.get_node("Db").has_id(id):
+						(load("res://tools/vitrin_mekanik.gd") as GDScript).draft(id, root.get_node("Db"))
+			main.hero.journey.bosses = ["BOS_001", "BOS_002", "BOS_003"]
+			main.hero.journey.seen = ["ACT_2_OPEN", "ACT_3_OPEN", "ACT_4_OPEN"]
+			main.hero.waypoints = ["MAP_009", "MAP_011", "MAP_002", "MAP_015", "MAP_003", "MAP_017", "MAP_019", "MAP_004", "MAP_006"]
+			main.town.enter(Vector3.INF, "MAP_019")
+			match what:
+				"gecit4": main.town.travel_screen.open()
+				"konakgorev4": main.town.journal.open("QST_020")
+				"soz4": main.town._place(Vector3(-4.0, 0, -2.4))
+				"memur4": main.town._place(Vector3(6.0, 0, 3.0))
+				"yusuf4": main.town._place(Vector3(6.4, 0, -1.2))
+				"elif4": main.town._place(Vector3(2.0, 0, 8.4))
+				"satici4":
+					main.town.screen.keeper = "NPC_009"
+					main.town.screen.open("satici")
+				"defter4":
+					main.town._place(Vector3(6.0, 0, 3.0))
+					main.town._process(0.0)
+					main.town.interact()
 		"gecit2", "konakgorev", "soz":
 			main.hero.journey.bosses = ["BOS_001"]
 			main.hero.journey.seen = ["ACT_2_OPEN"]
@@ -194,10 +220,10 @@ func _process(_delta: float) -> bool:
 		main.road._cues.clear()
 		main.road.act_screen.visible = false
 		paused = false
-	RenderingServer.render_loop_enabled = n - wait > (40 if at < 0 or list[at] != "soz" else 150)
+	RenderingServer.render_loop_enabled = n - wait > (40 if at < 0 or list[at] not in ["soz", "soz4", "memur4", "yusuf4", "elif4"] else 230)
 	if n < 12:
 		return false
-	if at < 0 or n - wait >= (46 if at < 0 or list[at] != "soz" else 156):
+	if at < 0 or n - wait >= (46 if at < 0 or list[at] not in ["soz", "soz4", "memur4", "yusuf4", "elif4"] else 236):
 		if at >= 0:
 			var path := "%s/%s.png" % [args[1], list[at]]
 			root.get_texture().get_image().save_png(path)

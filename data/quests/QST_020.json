@@ -9,5 +9,12 @@
   "altin": 1500,
   "nitelik_puani": 5
  },
- "harita": "MAP_004"
+ "harita": "MAP_004",
+ "nesne": {
+  "yer": "issiz",
+  "parca": ["MDL_105", "gemi_cani"],
+  "olcek": 1.25,
+  "renk": "ffd27a",
+  "ses": "gemi_cani"
+ }
 }

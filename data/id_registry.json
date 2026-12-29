@@ -1149,7 +1149,7 @@
  },
  "MAP_019": {
   "ad": "Gelgit Konağı",
-  "status": "planned"
+  "status": "active"
  },
  "MAP_020": {
   "ad": "Ölü Mektuplar Dairesi",
@@ -1612,11 +1612,11 @@
  },
  "NPC_009": {
   "ad": "Kayıkçı Nazlı",
-  "status": "planned"
+  "status": "active"
  },
  "NPC_010": {
   "ad": "Ateşçi Yusuf",
-  "status": "planned"
+  "status": "active"
  },
  "NPC_011": {
   "ad": "Elif",
@@ -1624,7 +1624,7 @@
  },
  "NPC_012": {
   "ad": "Gece Memuru",
-  "status": "planned"
+  "status": "active"
  },
  "QST_001": {
   "ad": "Mezarlık temizliği",
@@ -1700,23 +1700,23 @@
  },
  "QST_020": {
   "ad": "Gelgitin Sakladığı",
-  "status": "planned"
+  "status": "active"
  },
  "QST_021": {
   "ad": "Sahte Fenerler",
-  "status": "planned"
+  "status": "active"
  },
  "QST_022": {
   "ad": "Gönderen Adresi",
-  "status": "planned"
+  "status": "active"
  },
  "QST_023": {
   "ad": "Hiçbir Şeyi Kurma",
-  "status": "planned"
+  "status": "active"
  },
  "QST_024": {
   "ad": "Son Teslimat",
-  "status": "planned"
+  "status": "active"
  },
  "QST_025": {
   "ad": "Damgalı Kız",
@@ -3573,5 +3573,57 @@
  "WPN_018": {
   "ad": "Damga Çekici",
   "status": "planned"
+ },
+ "MDL_105": {
+  "ad": "Gelgit Konağı ve 4. perde eşyaları",
+  "status": "active"
+ },
+ "MUS_023": {
+  "ad": "Gelgit Konağı: ezgi kayık gibi sallanır, son notası eksik",
+  "status": "active"
+ },
+ "MUS_018": {
+  "ad": "çevre: tepedeki deniz, kuru iskele, gemi gövdesi",
+  "status": "active"
+ },
+ "MUS_019": {
+  "ad": "Batık Şehir: ezgi suyun altından; koro ve cam",
+  "status": "active"
+ },
+ "MUS_020": {
+  "ad": "Kül Ocağı: ezgi kürek vuruşunda, kalın tellerde",
+  "status": "active"
+ },
+ "MUS_021": {
+  "ad": "Saat Kulesi: ezgi tıkırtıyla yürür, dördüncü vuruş hep eksik",
+  "status": "active"
+ },
+ "MUS_022": {
+  "ad": "çevre: ocağın ve kulenin makinesi; kor uğultusu, uzak dişli",
+  "status": "active"
+ },
+ "SFX_251": {
+  "ad": "gemi çanı: tuzlanmış pirinç, ipli tokmak iki kez değer",
+  "status": "active"
+ },
+ "SFX_252": {
+  "ad": "ocak kapağı kapanır: menteşe, demir, ateşin son nefesi",
+  "status": "active"
+ },
+ "SFX_253": {
+  "ad": "regülatör durur: iki tık, sıkışan zarf, boşalan zemberek, kulenin nefesi",
+  "status": "active"
+ },
+ "SFX_254": {
+  "ad": "kâğıt ters döner: kenarı kalkar, havada açılır, yatar",
+  "status": "active"
+ },
+ "SFX_255": {
+  "ad": "uzakta bir zil, sonra açılan kapı; kimse çıkmaz",
+  "status": "active"
+ },
+ "SFX_256": {
+  "ad": "kedi yer ve mırlar: küçük lokmalar, boğazda titreşim",
+  "status": "active"
  }
 }

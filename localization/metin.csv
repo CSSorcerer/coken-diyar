@@ -1479,3 +1479,110 @@ ENM_035_TITLE_1,Çeyrek Kala,Quarter To
 ENM_036_TITLE_2,Sabırlı,The Patient One
 ENM_036_TITLE_3,Numara Bir,Now Serving One
 ENM_035_TITLE_2,Teyzenin Saati,Auntie's Clock
+MAP_019_NAME,Gelgit Konağı,Low Tide Relay
+QST_020_NAME,Gelgitin Sakladığı,What the Tide Kept
+QST_020_DESC,Batık Şehir'de 5 gemi çanı topla.,Recover five ship's bells from the Sunken City.
+QST_021_NAME,Sahte Fenerler,False Lanterns
+QST_021_DESC,8 Sahte Fener söndür.,Put out eight False Lanterns before they lure anyone else.
+QST_022_NAME,Gönderen Adresi,Return Address
+QST_022_DESC,Kül Ocağı'ndaki 6 ağızdan yanmamış mektupları kurtar.,Pull the unburnt letters from six furnace mouths.
+QST_023_NAME,Hiçbir Şeyi Kurma,Wind Nothing
+QST_023_DESC,Saat Kulesi'ndeki 3 regülatörü durdur.,Jam the three governors inside the Clock Tower.
+QST_024_NAME,Son Teslimat,The Last Delivery
+QST_024_DESC,Koliyi sahibine ver.,Deliver the parcel.
+NPC_009_NAME,Kayıkçı Nazlı,Nazli the Ferrywoman
+NPC_010_NAME,Ateşçi Yusuf,Yusuf the Stoker
+NPC_012_NAME,Gece Memuru,The Night Clerk
+ACT_4_OPEN,Dalga şehrin üstünde duruyor. İneceği anda durdurdular. Balıklar bekliyor. Kulenin tepesinde biri de bekliyor.,"The wave stands over the city. They stopped it on the moment it would fall. The fish are waiting. At the top of the tower, so is someone else."
+NPC_009_IDLE_1,Kayığım hazır. Deniz değil.,My boat's ready. It's the sea that isn't.
+NPC_009_IDLE_2,Yukarı bakma. Bakarsan ıslanmış gibi yürürsün.,Don't look up. You'll walk as if you're already wet.
+NPC_009_IDLE_3,O balığı doğduğumdan beri tanırım. Aynı balık. Aynı yer.,I've known that fish since I was a girl. Same fish. Same spot.
+NPC_010_IDLE_1,Emir şuydu: okunmayanı yak. Okumadım. Yaktım. En kötüsü de bu.,The order was: burn what can't be delivered. I didn't read them. I burned them. That's the worst of it.
+NPC_010_IDLE_2,"Yanığa kül iyi gelmez. Bana söylediler, dinlemedim.",Ash is no good on a burn. They told me. I didn't listen.
+NPC_010_IDLE_3,"Ocağa bir kere daha uğrarsan, kapağı kapat. Çocuklar için.","If you pass the furnace again, shut the door. For the children's letters."
+NPC_012_IDLE_1,Lütfen sıra numaranızı alınız. Bugün 1 numarayı kabul ediyoruz. Uzun süredir.,Kindly take a number. We are now serving number one. We have been for some time.
+NPC_012_IDLE_2,Şikâyetler üst kattadır. Üst kat düşmüştür.,Complaints are handled on the upper floor. The upper floor has fallen.
+NPC_012_IDLE_3,Ben bir palto askısı değilim efendim. Askı benim makamımdır.,I am not a coat stand. The stand is my office.
+NPC_009_HI_CHR_001,"Bilet yok, pul olur. Pulun da yoksa hikâye olur.",No ticket? A stamp will do. No stamp? Then a story.
+NPC_009_HI_CHR_002,"Martılar senden çekinir. Haklılar, sen onların profesörüsün.",The gulls are shy of you. Quite right. You're practically faculty.
+NPC_009_HI_CHR_003,"Seni karşıya geçiremem, batarız. Yanında yürürüm.","I can't ferry you, we'd sink. I'll walk beside you instead."
+NPC_009_HI_CHR_004,Denizde mezar kazılmaz Nine. Bizimkiler o yüzden dolaşır.,"You can't dig a grave in the sea, Granny. That's why ours wander."
+NPC_009_HI_CHR_005,O dalgayı sen astın. Güzel asmışsın. Şimdi indir.,You hung that wave up there. Neat work. Now take it down.
+NPC_010_HI_CHR_001,"Sana ait on dört mektup yaktım. Say, bir gün hesabını sorarsın.",I burned fourteen of yours. Keep the count. You'll want to ask me about it one day.
+NPC_010_HI_CHR_002,Ateş senden utanıyor Hocam. Seninki bir şeyi başlatıyor. Benimki hep bitirdi.,"The fire's ashamed in front of you, Magister. Yours starts things. Mine only ever finished them."
+NPC_010_HI_CHR_003,Kapağın kapalı kalsın. Burada her şey yanar.,Keep that door shut. Everything burns in here.
+NPC_010_HI_CHR_004,"Külü gömer misin? Hangisi kimindi, bilmiyorum.",Would you bury ash? I couldn't tell you whose it was.
+NPC_010_HI_CHR_005,Ocak kuleyi döndürsün diye kuruldu. Yani ikimiz aynı makineyiz.,The furnace was built to turn your tower. So you and I are one machine.
+NPC_012_HI_CHR_001,"Personel girişi arkadadır. Arka, düşmüştür.",Staff entrance is at the rear. The rear has fallen.
+NPC_012_HI_CHR_002,Kümes hayvanları yönetmeliği... burada. Siz muafsınız Hocam.,"Regulations concerning poultry... here. You are exempt, Magister."
+NPC_012_HI_CHR_003,"Bozulabilir gönderi. Dik tutunuz. Anladım efendim, tutuyoruz.",Perishable. Keep upright. Understood. We shall.
+NPC_012_HI_CHR_004,Alıcısı vefat etmiş gönderiler sizin masanıza hanımefendi.,"Items for the deceased go to your desk, madam."
+NPC_012_HI_CHR_005,Mesai saatinin bitmesini siz mi önlediniz efendim? Bir dilekçem var.,"Was it you, sir or madam, who prevented the end of office hours? I have a letter."
+QST_020_TALK,"Beş gemi, beş çan. Deniz durunca çanlar yere düştü. Getir, adlarıyla anayım.","Five ships, five bells. When the sea stopped they simply fell. Bring them, and I'll say each one's name."
+QST_020_BACK,Umut. Kısmet. Ana Hatun. Dönüş. Bir de adı silinen. En çok onu çalacağım.,Hope. Fortune. Lady Mother. The Return. And one worn blank. I'll ring that one most.
+QST_021_TALK,Her ışığa güvenme. Bazıları ağız.,Don't trust every lamp. Some of them are mouths.
+QST_021_BACK,"Bu sabah kıyıda üç kişi buldum. Yürüyorlardı. Aç, ıslak, sağ.","Found three people on the shore this morning. Walking. Hungry, wet, alive."
+QST_022_TALK,"Ocağın altı ağzı var. Dibinde yanmamış olanlar kalır. Ben elimi sokamıyorum artık. Bak, neden.","The furnace has six mouths. Some letters fall to the bottom and don't burn. I can't put my hands in any more. Look, and you'll see why."
+QST_022_BACK,"Altı mektup. Altı. Kaç bin yaktım, sen altı getirdin. Yine de altı.","Six letters. Six. I burned them in thousands, and you've brought me six. Still. Six."
+QST_023_TALK,"Üç regülatör kuleyi durduruyor. Durdurmayı durdur. Kulağa saçma geliyor, saatçiler böyle konuşur.",Three governors hold the tower still. Stop them from stopping it. Sounds daft. That's how clock people talk.
+QST_023_BACK,Kule nefes aldı. Duydun mu? Tik. Tak yok daha.,The tower took a breath. Hear it? Tick. No tock yet.
+QST_024_TALK,"Yukarıda bir adam var. Koli onun. Kavga eder, sen yine de ver.",There's a man at the top. It's his parcel. He'll fight you. Give it to him anyway.
+QST_024_BACK,Denize bir damla düştü. Bir damla. Saydım.,A drop fell from the sea. One drop. I counted.
+NPC_009_ACT_4,"Şehir denizin altında, deniz şehrin üstünde. İkisine de günaydın de. Alınırlar.","The city's under the sea, and the sea's over the city. Say good morning to both. They take offence."
+NPC_009_BOS_004,"Su bir karış indi. Kayığım kıpırdadı. Ağlamadım, tuz kaçtı.",The water's down a hand's width. My boat moved. I'm not crying. It's the salt.
+NPC_010_ACT_4,"Ocak hâlâ yanıyor. Ben çıktım, o çıkmadı.",The furnace is still lit. I walked out. It didn't.
+NPC_010_BOS_004,Bu sabah bacadan duman çıkmadı. Bir saat baktım. Çıkmadı.,No smoke from the chimney this morning. I watched it for an hour. None.
+NPC_012_ACT_4,"Kule kapalıdır. Açılış saati, saat vurunca. Saat vurmamaktadır.",The tower is closed. It opens when the clock strikes. The clock does not strike.
+NPC_012_BOS_004,Sayın Müdür makamında değildir. Bir numara yanmıştır efendim. İki numara.,"The Postmaster is not at his desk. A number has come up. Number two, if you please."
+NPC_011_ACT_4,"Bu merdivende kaç basamak var, biliyorum. Her gün çıkıyorum. Kapıyı çalmaya gelince uykum geliyor.","I know how many stairs there are in the tower. I go up every day. When it's time to knock, I get sleepy."
+NPC_011_BOS_004,Saat vurdu! Bir kere. Saydım. Babam bir kere sonra eve gelirdi... az kaldı.,The clock struck! Once. I counted. Papa used to come home after it struck. It's nearly time.
+NPC_005_ACT_4,"Kıyı uzak yol. Ekmeği sar, iki kişilik sar.",It's a long road to the shore. Wrap the bread. Wrap enough for two.
+NPC_006_ACT_4,"Deniz mantar yemez, mantar yemez. Ama dinler. Yavaş konuş.","The sea won't touch mushrooms, won't touch them. But it listens. Speak slowly."
+NPC_007_ACT_4,"Kulede yüz kırk dört basamak var. Işıksız olanı say, bana söyle.","There are a hundred and forty-four steps in that tower. Count the ones without a light, and tell me."
+NPC_008_ACT_4,Saat de makas gibidir. Biri çevirdi. Biri geri çevirir.,A clock's only a switch. Somebody threw it one way. Somebody can throw it back.
+QST_020_WAIT,Çanı bulunca hemen çalma. Önce kumunu dök. Sonra adını dinle.,"When you find one, don't ring it straight off. Tip the sand out. Then listen for its name."
+QST_020_FOUND_1,Birinci çan. İçinde kurumuş bir deniz ve bir düğme var.,"The first bell. Inside it, a dried-up inch of sea, and a button."
+QST_020_FOUND_2,İkinci çan. İpi hâlâ ıslak. Biri az önce çalmış gibi.,"The second. Its rope is still wet, as if somebody had just let go."
+QST_020_FOUND_3,Üçüncü çan. Kenarında bir diş izi: fırtınada ipi ağzıyla tutmuşlar.,The third. Tooth marks on the rim. In that weather you hold on with whatever you have.
+QST_020_FOUND_4,Dördüncü çan. Üstünde sefer çentikleri. Sonuncusu yarım.,The fourth. Voyages are notched along its shoulder. The last notch is only half cut.
+QST_020_FOUND_5,"Beşinci çan. Adı elle silinmiş, yıllarca, okşaya okşaya.","The fifth. The name has been worn away by a hand, over years, kindly."
+QST_021_WAIT,Gerçek fenere böcek konar. Ötekine konmaz. Böceğe güven.,Moths will sit on a real lamp. They won't go near the other kind. Trust the moth.
+QST_022_DO,"Mektupları al, kapağı kapat","Take the letters, shut the door"
+QST_022_WAIT,"Altı ağız. Elini değil, kancayı sok. Kapağını da kapat.","Six mouths. Use the hook, not your hand. And shut each door after."
+QST_022_FOUND_1,Kenarı kavrulmuş bir zarf. İçinde bir tarif: kaynanam gelmeden pişir.,"An envelope, brown at the edge. Inside, a recipe: cook this before my mother-in-law arrives."
+QST_022_FOUND_2,Yalnız gönderenin adı kalmış. O kadarı yeter.,Only the sender's name has survived. That will do.
+QST_022_FOUND_3,"Bir çocuğun yazısı. Mürekkep değil, kömür. Zaten ateşten gelmiş gibi.",A child's hand. Not ink but charcoal. It was half fire to begin with.
+QST_022_FOUND_4,"Boş kâğıt. Katlayan biri çok düşünmüş, dört kez katlamış.","A blank sheet. Whoever folded it thought hard about it, and folded it four times."
+QST_022_FOUND_5,"""Cevap yazmana gerek yok"" diyor. Altında üç satır boşluk.","It says: no need to reply. Beneath that, three empty lines."
+QST_022_FOUND_6,Altıncı. Alıcı: ocakçı Yusuf. Hiç açılmamış.,"The sixth. Addressed to one Yusuf, stoker. Never opened."
+QST_023_DO,Zarfı sarkaca sıkıştır,Wedge an envelope in the pendulum
+QST_023_WAIT,Kuleye çıkınca çarklara kulak ver. Hepsi aynı anda susarsa sen de dur.,"When you're up there, mind the wheels. If they all stop at once, stop with them."
+QST_023_FOUND_1,Sarkaç zarfa dayandı. Yukarıda bir çark hapşırdı.,"The pendulum leans on the envelope. Somewhere above, a wheel sneezes."
+QST_023_FOUND_2,İkincisi de sustu. Kule omuzlarını indirdi.,The second falls quiet. The tower lets its shoulders down.
+QST_023_FOUND_3,Üçüncüsü. Duvarların içinden uzun bir nefes geçti. Burada zaman artık durmayacak.,The third. A long breath goes through the walls. Time will not stop here again.
+QST_024_WAIT,"Kapıyı çal. Kimse çalmadı, belki hepsi bundan.",Knock first. Nobody ever has. Perhaps that's all it was.
+TALE_KEDI_DO,Kediye balık ver,Give the cat a fish
+TALE_KEDI,Kedi yer. Sana bakmaz. Öbür balığa bakar.,The cat eats. It does not look at you. It is looking at the other fish.
+TALE_KEDI_SON,Kılçığı kabın kenarına koydu. Yarın da gelecek.,"It sets the bones on the edge of the dish. It will be here tomorrow, too."
+TALE_KEDI_TOK,"Kedi tok. Balık için değil, arkadaşlık için oturuyor.",The cat is full. It isn't here for the fish now. It's here for the company.
+TALE_HEYKEL_DO,Ulağın burnunu okşa,Rub the courier's nose
+TALE_HEYKEL_1,"Bir pul düştü. Uğur, dediler. Belki yalnızca gevşekti.","A stamp drops out. For luck, they say. Or it was only loose."
+TALE_HEYKEL_2,Bir pul daha. Heykelin yüzünde gururlu bir sıkıntı var.,Another one. The statue wears a look of dignified discomfort.
+TALE_HEYKEL_3,Sonuncusu. Burnu artık yüzünden parlak.,That was the last. The nose is now brighter than the face.
+TALE_HEYKEL_BOS,Pul kalmadı. Burun kaldı. O da uğurdur.,No stamps left. There's still the nose. That's luck enough.
+TALE_EMIR,Üstteki kâğıt kendi kendine döndü. Arkası boş. Emrin gerekçesi hiç yazılmamış.,The top sheet turned itself over. The back is blank. Nobody ever wrote down why.
+TALE_RESIM_DO,Resmi yerine as,Pin the drawing back up
+TALE_RESIM_1,"Bir ev, bir güneş. Güneş sarı kalemle iki kez boyanmış, tutsun diye.","A house and a sun. The sun has been coloured in twice, to make it stay."
+TALE_RESIM_2,Bir kayık. Deniz kayığın altında. Çizen o zamanlar öyle biliyormuş.,A boat. The sea is underneath it. That is how it used to be done.
+TALE_RESIM_3,"Büyük biri ve küçük biri, el ele. Küçüğünde fener var.","Somebody big and somebody small, holding hands. The small one has the lantern."
+TALE_NUMARA_DO,Numara al,Take a number
+TALE_NUMARA_1,İki numara. Tabelada bir yazıyor.,Number two. The board says one.
+TALE_NUMARA_2,Yine iki.,"Two, again."
+TALE_NUMARA_3,"İki. Rulo bitti. Sıra sende, ama bir numaradan sonra.","Two. The roll is finished. You are next, directly after number one."
+TALE_NUMARA_BOS,"Kol dönüyor, kâğıt gelmiyor. Makine özür diler gibi tıkladı.","The handle turns and nothing comes. The machine clicks, as if to apologise."
+TALE_ZIL_DO,Zilin yerine bas,Press where the bell was
+TALE_ZIL_1,Zil yok. Yine de uzakta bir yerde çaldı. Bir kapı açıldı. Kimse çıkmadı.,"There is no bell. It rings all the same, a long way off. A door opens. Nobody comes out."
+TALE_ZIL_2,Aynı kapı. Bu kez biraz daha uzun açık kaldı.,The same door. It stays open a little longer this time.
+TALE_ZIL_3,Parmağının izi de parladı. Artık sen de çalmışlardansın.,Your fingerprint has begun to shine as well. You are one of the people who rang.
+TALE_IZ,"Küçük, ıslak ayak izleri. Hepsi yukarı çıkıyor. İnen yok.",Small wet footprints on the steps. They all go up. None of them come down.
+CHR_001_CHIME,Geç kaldım mı? Hayır. Daha vurmadı.,Am I late? No. It hasn't struck yet.

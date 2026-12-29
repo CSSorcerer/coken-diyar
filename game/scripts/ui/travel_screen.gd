@@ -7,7 +7,8 @@ const Ink := preload("res://game/scripts/ui/road_ink.gd")
 const Acts := preload("res://game/scripts/core/acts.gd")
 const SHEET := Rect2(120, 96, 1040, 590)
 const PLACES := {"MAP_011": "yer_konak", "MAP_012": "yer_patika", "MAP_002": "yer_orman", "MAP_013": "yer_kovuk", "MAP_014": "yer_halka",
-	"MAP_015": "yer_kuyu", "MAP_016": "yer_ayaz", "MAP_003": "yer_maden", "MAP_017": "yer_damar", "MAP_018": "yer_gol", "MAP_019": "yer_konak"} ## road_ink.gd'deki resmi; öbürleri ui_kit.gd: MARKS.
+	"MAP_015": "yer_kuyu", "MAP_016": "yer_ayaz", "MAP_003": "yer_maden", "MAP_017": "yer_damar", "MAP_018": "yer_gol", "MAP_019": "yer_iskele",
+	"MAP_004": "yer_sehir", "MAP_006": "yer_ocak", "MAP_005": "yer_kule", "MAP_021": "yer_kadran"} ## road_ink.gd'deki resmi; öbürleri ui_kit.gd: MARKS.
 
 var main: Node
 var db: Node ## Boşsa oyunun Db'si (sınamada elle verilir).

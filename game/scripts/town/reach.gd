@@ -14,6 +14,8 @@ func find() -> String:
 		return "cikis"
 	if not town.inside and main.has_node("Emanetler") and not main.get_node("Emanetler").close.is_empty():
 		return "nesne"
+	if not tale().is_empty():
+		return "hikaye"
 	if at.distance_to(town.waypoint_at if town.inside else main.start_at) <= 1.6 and (town.inside or town._has_waypoint()):
 		return "gecit"
 	if town.inside:
@@ -26,6 +28,10 @@ func find() -> String:
 		return found
 	return ""
 
+## 4. perdenin yanında durulan küçük hikâyesi (map/mechanics/tales.gd); yoksa {}.
+func tale() -> Dictionary:
+	return main.traps.land.by["hikaye"].close if not town.inside and main.traps.land.by.has("hikaye") else {}
+
 ## Tıklanabilen yerler (player/mouse_control.gd).
 func spots() -> Array[Vector3]:
 	var out: Array[Vector3] = [town.settlement.gate_at if town.inside else main.exit_at]
@@ -37,6 +43,9 @@ func spots() -> Array[Vector3]:
 	else:
 		for thing: Dictionary in main.get_node("Emanetler").things:
 			out.append(thing["at"])
+		if main.traps.land.by.has("hikaye"):
+			for spot: Dictionary in main.traps.land.by["hikaye"].spots:
+				out.append(spot["at"])
 	return out
 
 ## Yanındaki şeyin düğmesinde ne yazar?
@@ -52,4 +61,6 @@ func text() -> String:
 			return "%s: %s" % [town.tr("UI_TRAVEL_ACT" if town.inside or Acts.is_hub(next) else "UI_DESCEND"), town.tr(next + "_NAME")]
 		"nesne":
 			return main.get_node("Emanetler").offer()
+		"hikaye":
+			return main.traps.land.by["hikaye"].offer()
 	return town.tr(town.near + "_NAME")

@@ -9,6 +9,7 @@ const Land := preload("res://tools/vitrin_mekanik.gd")
 const Act2 := preload("res://tools/vitrin_perde2.gd")
 const Act3 := preload("res://tools/vitrin_perde3.gd")
 const Act4 := preload("res://tools/vitrin_canavar4.gd")
+const Hub4 := preload("res://tools/vitrin_konak4.gd")
 const Beasts := preload("res://tools/vitrin_canavar.gd")
 
 var main: Node
@@ -96,6 +97,8 @@ func _process(_delta: float) -> bool:
 			Act3.start(main, args[1].trim_prefix("perde3:"))
 		if args[1].begins_with("perde4:"):
 			Act4.start(main, args[1].trim_prefix("perde4:"))
+		if args[1].begins_with("konak4:"):
+			Hub4.start(main, args[1].trim_prefix("konak4:"))
 		if args[1].begins_with("canavar:"):
 			Beasts.show(main, args[1])
 		if args[1] == "ganimet":
@@ -133,6 +136,8 @@ func _process(_delta: float) -> bool:
 	if args[1].begins_with("perde4:"):
 		Act4.step(main, args[1].trim_prefix("perde4:"), n)
 		Act3.look(main, "")
+	if args[1].begins_with("konak4:"):
+		Hub4.step(main, args[1].trim_prefix("konak4:"), n)
 	if args[1] == "olum" and n == 30:
 		swarm.damage_area(hero.position, 30.0, 99999.0)
 	if args[1] == "sira":
@@ -153,6 +158,8 @@ func _process(_delta: float) -> bool:
 		cam.set_process(false)
 		cam.global_position = hero.position + Vector3(0, 0.62, 0.78).normalized() * back + Vector3(0, 0.7, -0.6)
 		cam.look_at(hero.position + Vector3(0, 1.0 if args[1] != "boss" else 1.6, -0.6 if args[1] != "boss" else -2.0))
+	if args[1].begins_with("konak4:"):
+		Hub4.look(main)
 	if n < next:
 		return false
 	done += 1

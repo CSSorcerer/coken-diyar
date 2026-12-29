@@ -11,7 +11,7 @@ const Save := preload("res://game/scripts/core/save.gd")
 const Soup := preload("res://game/scripts/quests/soup.gd")
 const HUSH := 3.0 ## Boss öldükten sonraki sessizlik (sn).
 const CHAT_EVERY := 14.0 ## Aynı kişi bu süre geçmeden kendiliğinden yeniden konuşmaz.
-const OLD_BOSS := {"QST_004": "BOS_001", "QST_014": "BOS_002", "QST_019": "BOS_003"} ## Bosslar kayda girmeden önceki kayıtlar görevden anlaşılır.
+const OLD_BOSS := {"QST_004": "BOS_001", "QST_014": "BOS_002", "QST_019": "BOS_003", "QST_024": "BOS_004"} ## Bosslar kayda girmeden önceki kayıtlar görevden anlaşılır.
 
 var main: Node3D
 var lines := SayLines.new()

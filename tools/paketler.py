@@ -20,7 +20,7 @@ K = pathlib.Path(__file__).resolve().parent.parent
 LISTE = K / "data/paketler.json"
 PERDELER = (2, 3, 4)
 # Yalnız ileri perdenin mekaniği ve canavarı çalan sesler (data/ses_olaylari.json olayla bağlar, haritadan ulaşılmaz).
-SES_PERDE = {n: 2 for n in (*range(121, 127), *range(136, 148))} | {n: 3 for n in (*range(127, 136), *range(171, 183))} | {n: 4 for n in (*range(195, 211), *range(223, 237))}
+SES_PERDE = {n: 2 for n in (*range(121, 127), *range(136, 148),)} | {n: 3 for n in (*range(127, 136), *range(171, 183),)} | {n: 4 for n in (*range(195, 211), *range(223, 237), *range(251, 257),)}
 # Yalnız bir kahramanın olaylarında çalan sesler (tests/bolum_paket.gd denetler).
 SES_KAHRAMAN = {2: range(156, 171), 3: range(183, 195), 4: range(211, 223)}
 KAHRAMAN = 100  # Paket numarası: bu + sınıfın sırası
@@ -62,7 +62,7 @@ def cikar() -> dict:
     kok = KIMLIK.findall(json.dumps([oku(K / "data/kasaba.json"), gorunum["kasaba"], sesler.get("kasaba", {}), sesler.get("varsayilan", {}), sesler.get("arena", {})]))
     kok += [i for i, d in veri.items() if i[:3] in ("CHR", "WPN", "SKL", "ITM", "SET") or (i[:3] == "NPC" and not d.get("harita"))]
     for p in (K / "game/scripts").rglob("*.gd"):
-        if p.name != "models.gd":
+        if p.name != "models.gd" and not p.name.startswith(("tales_", "life_")):  # Bu ikisi yalnız kendi perdesinin haritasında kurulur; paket o zaman inmiştir.
             kok += re.findall(r'"(MDL_\d{3})', p.read_text(encoding="utf-8"))
     haritalar = {i: int(d.get("perde", 1)) for i, d in veri.items() if i.startswith("MAP")}
     for i, n in haritalar.items():

@@ -18,7 +18,7 @@ _mat = {}
 
 def temiz():
     bpy.ops.wm.read_factory_settings(use_empty=True); _mat.clear(); R.seed(7)
-    sc = bpy.context.scene; sc.render.engine = "CYCLES"; sc.cycles.samples = 28; sc.cycles.use_denoising = True; sc.render.resolution_x, sc.render.resolution_y = W, H
+    sc = bpy.context.scene; sc.render.engine = "CYCLES"; sc.cycles.samples = int(__import__("os").environ.get("ORNEK", 28)); sc.cycles.use_denoising = True; sc.render.resolution_x, sc.render.resolution_y = W, H
     sc.view_settings.view_transform = "Standard"; sc.cycles.max_bounces = 4; sc.cycles.sample_clamp_indirect = 3
 
 

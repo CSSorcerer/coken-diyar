@@ -1,6 +1,7 @@
 {
  "id": "MAP_009",
  "ad": "Mezarlık Yolu",
+ "paket": 0,
  "gorunum": "mezarlik_yolu",
  "odalar": [
   "ROM_001",

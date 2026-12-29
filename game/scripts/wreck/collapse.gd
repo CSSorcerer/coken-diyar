@@ -58,7 +58,7 @@ static func run(w: Node3D, prop: Dictionary, kind: String, way: Vector3) -> void
 			_burst(w, prop["at"] + Vector3(0, 0.9 if big else 0.4, 0), way, 9 if big else 4, 3.0, 0.7 if big else 0.4)
 			w.heard.emit("mektup_sacilir", prop["at"])
 		"vazo":
-			_swap(w, prop, "MDL_030:vazo_kirik", Basis.IDENTITY)
+			_swap(w, prop, "vazo_kirik", Basis.IDENTITY)
 			_burst(w, prop["at"] + Vector3(0, 0.4, 0), way, 6, 3.0, 0.55)
 		"mumlar":
 			w.breakables.snuff(prop)

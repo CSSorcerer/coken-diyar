@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Perde ve kahraman paketleri (GDD 11 "Perde paketleri"): 2, 3 ve 4. perdenin yalnız kendisinin kullandığı dosyalar ana web paketinden ayrılır.
+"""Perde ve kahraman paketleri (GDD 11 "Perde paketleri"): 1. perdenin ikinci yarısının (paket 1), 2, 3 ve 4. perdenin yalnız kendisinin
+kullandığı dosyalar ana web paketinden ayrılır; ana pakette (0) kasaba ve ilk bölge (MAP_009) kalır.
 Kurye'den başka her kahramanın modeli, atlası, arayüz atlası ve sesleri de kendi paketindedir (paket 102 = CHR_002, 103 = CHR_003...).
 
   python3 tools/paketler.py             data/paketler.json'u veriden yeniden yazar (yeni takım, canavar ya da müzik ekleyince çalıştır)
   python3 tools/paketler.py --denetle   değiştirmez; liste eskiyse hata verir (testler ve Actions)
-  python3 tools/paketler.py --ayir index.pck   paketi böler: ana paket yerinde küçülür, yanına paket_2.pck, paket_3.pck... yazılır
+  python3 tools/paketler.py --ayir index.pck   paketi böler: ana paket yerinde küçülür, yanına paket_1.pck, paket_2.pck... yazılır
 
 Liste nasıl çıkar: her haritadan başlanır, verideki kimlikler izlenir (canavar -> model -> atlas, görünüm -> takım, bölge -> müzik).
-1. perdenin, kasabanın, kahramanların ve betiklerin kullandığı her şey ana pakette kalır. İki ileri perdede geçen dosya öncekinin
+İlk bölgenin, kasabanın, kahramanların ve betiklerin kullandığı her şey ana pakette kalır. İki ileri perdede geçen dosya öncekinin
 paketindedir; `gerek` o perde için hangi paketlerin inmiş olması gerektiğini söyler."""
 import hashlib
 import json
@@ -18,9 +19,9 @@ import sys
 
 K = pathlib.Path(__file__).resolve().parent.parent
 LISTE = K / "data/paketler.json"
-PERDELER = (2, 3, 4, 5)  # 5: 4. perdenin ikinci yarısı (ocak, kule, son arena); haritanın `paket` alanı perdesinden ayırır
+PERDELER = (1, 2, 3, 4, 5)  # 1: 1. perdenin ikinci yarısı (mezarlık, zindan, ilk arena). Ana paket 0: kasaba ve Mezarlık Yolu (MAP_009 `paket`: 0). 5: 4. perdenin ikinci yarısı (ocak, kule, son arena); haritanın `paket` alanı perdesinden ayırır
 # Yalnız ileri perdenin mekaniği ve canavarı çalan sesler (data/ses_olaylari.json olayla bağlar, haritadan ulaşılmaz).
-SES_PERDE = {n: 2 for n in (*range(121, 127), *range(136, 148),)} | {n: 3 for n in (*range(127, 136), *range(171, 183),)} | {n: 4 for n in (*range(195, 203), *range(223, 237), *range(251, 257),)} | {n: 5 for n in (*range(203, 211), *range(237, 251))}
+SES_PERDE = {n: 1 for n in (11, *range(42, 46), 47, 48, *range(52, 56))} | {n: 2 for n in (*range(121, 127), *range(136, 148),)} | {n: 3 for n in (*range(127, 136), *range(171, 183),)} | {n: 4 for n in (*range(195, 203), *range(223, 237), *range(251, 257),)} | {n: 5 for n in (*range(203, 211), *range(237, 251))}
 # Yalnız bir kahramanın olaylarında çalan sesler (tests/bolum_paket.gd denetler).
 SES_KAHRAMAN = {2: range(156, 171), 3: range(183, 195), 4: range(211, 223), 5: range(257, 269)}
 KAHRAMAN = 100  # Paket numarası: bu + sınıfın sırası
@@ -58,30 +59,30 @@ def cikar() -> dict:
         look = d.get("gorunum", "")
         return KIMLIK.findall(json.dumps([d, gorunum.get(look, {}), sesler.get(look, {})]))
 
-    # Ana paket: 1. perde, kasaba, kahraman ve herkesin kullandığı.
-    kok = KIMLIK.findall(json.dumps([oku(K / "data/kasaba.json"), gorunum["kasaba"], sesler.get("kasaba", {}), sesler.get("varsayilan", {}), sesler.get("arena", {})]))
+    # Ana paket: ilk bölge, kasaba, kahraman ve herkesin kullandığı.
+    kok = KIMLIK.findall(json.dumps([oku(K / "data/kasaba.json"), gorunum["kasaba"], sesler.get("kasaba", {}), sesler.get("varsayilan", {})]))
     kok += [i for i, d in veri.items() if i[:3] in ("CHR", "WPN", "SKL", "ITM", "SET") or (i[:3] == "NPC" and not d.get("harita"))]
     for p in (K / "game/scripts").rglob("*.gd"):
-        if p.name != "models.gd" and not p.name.startswith(("tales_", "life_")):  # Bu ikisi yalnız kendi perdesinin haritasında kurulur; paket o zaman inmiştir.
+        if p.name not in ("models.gd", "remains.gd") and not p.name.startswith(("tales_", "life_")):  # remains.gd kopan parçanın adlarıdır, model istemez. tales_ ve life_ yalnız kendi perdesinin haritasında kurulur; paket o zaman inmiştir.
             kok += re.findall(r'"(MDL_\d{3})', p.read_text(encoding="utf-8"))
     haritalar = {i: int(d.get("paket", d.get("perde", 1))) for i, d in veri.items() if i.startswith("MAP")}
     for i, n in haritalar.items():
-        if n < 2:
+        if n < 1:
             kok += haritanin(i)
     ana = yuru(kok)
     perde = {}
     for n in PERDELER:
         ilk = [x for i, m in haritalar.items() if m == n for x in haritanin(i)]
-        ilk += [i for i, d in veri.items() if i[:3] == "NPC" and haritalar.get(d.get("harita"), 1) == n]
+        ilk += [i for i, d in veri.items() if i[:3] == "NPC" and haritalar.get(d.get("harita"), 0) == n]
         perde[n] = {i for i in yuru(ilk) if i[:3] in ("MDL", "MUS")} - ana
     # Hiçbir haritadan ulaşılmayan boyalı takım, sahibinin perdesinindir.
     for i in atlas:
-        n = haritalar.get(veri.get(i, {}).get("sahip"), 1)
-        if n > 1 and i not in ana and not any(i in s for s in perde.values()):
+        n = haritalar.get(veri.get(i, {}).get("sahip"), 0)
+        if n > 0 and i not in ana and not any(i in s for s in perde.values()):
             perde[n].add(i)
 
     for n, p in SES_PERDE.items():
-        perde[p].add(f"SFX_{n}")
+        perde[p].add(f"SFX_{n:03d}")
 
     def dosyalar(i: str) -> list:
         if i[:3] == "SFX":  # Çeşitleriyle: SFX_121.ogg, SFX_121_2.ogg...

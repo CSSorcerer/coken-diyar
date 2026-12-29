@@ -182,7 +182,7 @@ async function akit(ad, p, ver, say = (n) => { inen[ad] = n; indirmeYaz(); }) {
  if (!saglam && p.sonra) throw Object.assign(new Error('eski'), { eski: true }); // Oyun ortasında sayfa kendiliğinden yenilenmez.
  if (!saglam) return tazele();
  if (d) {
-  for (const k of await d.keys()) if (new URL(k.url).pathname.endsWith('/' + url.split('?')[0]) && !k.url.endsWith(p.h)) await d.delete(k);
+  for (const k of await d.keys()) if (new URL(k.url).pathname.replace(/\.bin$/, '').endsWith('/' + ad) && !k.url.endsWith(p.h)) await d.delete(k);
   await d.put(url, new Response(blob)).catch(() => {}); // Yer yoksa saklanmaz, oyun yine açılır.
  }
 }
@@ -213,7 +213,7 @@ if (PAKET && window.ReadableStream) {
  };
 }
 
-// --- Perde ve kahraman paketleri (102, 103): oyuncu önceki perdedeyken ya da kahramanı seçince arkada iner (game/scripts/core/packs.gd). Aynı depo, aynı özet, aynı kaldığı yerden sürme.
+// --- Perde (1-5) ve kahraman (102, 103) paketleri: oyuncu önceki perdedeyken ya da kahramanı seçince arkada iner (game/scripts/core/packs.gd). Aynı depo, aynı özet, aynı kaldığı yerden sürme.
 // Durum: 0-1 iniyor, 3-4 aynısı ama bağlantı kopuk, 2 oyunun dosya sisteminde, -1 olmadı (oyun yeniden ister), -2 yayın yenilendi.
 const perde = {};
 window.diyarPaket = (no) => {

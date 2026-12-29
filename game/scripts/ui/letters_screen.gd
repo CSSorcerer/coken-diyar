@@ -4,7 +4,8 @@ extends Control
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const Ink := preload("res://game/scripts/ui/road_ink.gd")
 const Acts := preload("res://game/scripts/core/acts.gd")
-const CELL := Vector2(104, 82) ## Gözün boyu: parmakla basılır.
+const ROW := 6 ## Bir sıradaki göz: dört perde ve yirmi dört mektup panoya sığar.
+const CELL := Vector2(86, 70) ## Gözün boyu: parmakla basılır.
 const BOARD := Rect2(26, 104, 640, 594)
 const SHEET := Rect2(690, 104, 564, 594)
 
@@ -62,18 +63,18 @@ func _build() -> void:
 			var id: String = _plan[act][n]
 			if read.has(id):
 				Kit.button(stage, "", Rect2(_cell(y, n), CELL), pick.bind(id), "Duz")
-		y += 42 + CELL.y * ceilf((_plan[act] as Array).size() / 5.0) + 16
+		y += 38 + CELL.y * ceilf((_plan[act] as Array).size() / float(ROW)) + 14
 	if picked == "":
 		Kit.label(stage, tr("UI_NO_LETTERS"), Vector2(740, 300), 23, "Murekkep", Color.TRANSPARENT, 464.0).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		return
 	var words := Kit.label(stage, tr(picked), Vector2(748, 232), 29, "Murekkep", Color.TRANSPARENT, 448.0)
 	words.add_theme_constant_override("line_spacing", 9)
 	var fate := picked + "_FATE" # Mektuba ne oldu: Gece Memuru'nun kenar notu.
-	var from := Kit.label(stage, tr(fate) if tr(fate) != fate else tr("UI_LETTER_FATE"), Vector2(748, 548), 18, "Murekkep", Color(Kit.INK, 0.66), 330.0)
+	var from := Kit.label(stage, tr(fate) if tr(fate) != fate else tr("UI_LETTER_FATE"), Vector2(748, 526), 21, "Murekkep", Color(Kit.INK, 0.8), 330.0)
 	from.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 
 func _cell(y: float, n: int) -> Vector2:
-	return Vector2(BOARD.position.x + 34 + (n % 5) * (CELL.x + 12), y + 36 + (n / 5) * CELL.y)
+	return Vector2(BOARD.position.x + 34 + (n % ROW) * (CELL.x + 12), y + 34 + (n / ROW) * CELL.y)
 
 func _paint(ci: Control) -> void:
 	Kit.nine(ci, "panel", Rect2(8, 20, 1264, 692))
@@ -83,6 +84,7 @@ func _paint(ci: Control) -> void:
 		Kit.draw_turned(ci, "damga", Vector2(1156, 622), Vector2(150, 150), -0.22, Color(Kit.WAX, 0.75))
 		for k in 3:
 			Kit.draw(ci, "murekkep_%d" % k, Rect2(748, 188 + k * 0.0, 448, 6), Color(Kit.INK, 0.3))
+		Kit.draw(ci, "murekkep_1", Rect2(748, 510, 210, 6), Color(Kit.INK, 0.45)) # Altı: mektuba ne olduğu.
 	Ink.fit(ci, "zarf_acik", Rect2(34, 28, 70, 66), Kit.CREAM)
 	var read: Array = main.hero.journey.letters
 	var y := BOARD.position.y + 18
@@ -99,6 +101,6 @@ func _paint(ci: Control) -> void:
 				ci.draw_set_transform(Vector2.ZERO)
 			else:
 				Ink.fit(ci, "zarf_bos", box, Color(Kit.CREAM, 0.28))
-		y += 42 + CELL.y * ceilf((_plan[act] as Array).size() / 5.0) + 16
+		y += 38 + CELL.y * ceilf((_plan[act] as Array).size() / float(ROW)) + 14
 	if picked != "": # Mektubun başı: hangi perdede, yeşil gözün altına dönen son zerresiyle mühürlü.
 		Ink.fit(ci, "muhur", Rect2(936, 122, 72, 72))

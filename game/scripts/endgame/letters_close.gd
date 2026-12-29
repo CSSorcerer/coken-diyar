@@ -98,3 +98,6 @@ func _paint(ci: Control) -> void:
 			var press := 1.0 + pow(maxf(1.0 - since / 0.16, 0.0), 2.0) * 1.8
 			var mid := Vector2(232 + (k % 8) * 103 + 46, 134 + (k / 8) * 82 + 42)
 			Ink.fit(ci, "muhur", Rect2(mid - Vector2(17, 17) * press, Vector2(34, 34) * press), Color(1.0, 0.86, 0.55, minf(since * 8.0, 1.0)))
+	if _button.visible: # Memurun uzattığı.
+		var gift: Dictionary = office.main.road._post["son"]
+		Kit.write(ci, Vector2(0, 586), "%s +%d   ·   %d %s" % [tr("UI_SKILL_POINTS"), int(gift["yetenek_puani"]), int(gift["altin"]), tr("UI_GOLD")], 1280, 24, Kit.GOLD)

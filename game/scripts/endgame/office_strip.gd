@@ -31,7 +31,7 @@ func _draw() -> void:
 	if office.main == null or office.n == 0:
 		return
 	var mid := size.x * 0.5
-	Kit.draw(self, "serit", Rect2(mid - 200, -4, 400, 58))
+	Kit.draw(self, "serit", Rect2(mid - 230, -12, 460, 52))
 	for k in office.active.size():
 		var box := _stamp_box(k)
 		Kit.draw(self, "damga_kare", box, Color(Kit.WAX.lightened(0.25 if office.active[k] == _fresh and _slip > 0.0 and fmod(_slip, 0.8) > 0.4 else 0.08), 0.95))
@@ -42,8 +42,7 @@ func _draw() -> void:
 		Kit.draw(self, "fiyonk", Rect2(slip.position + Vector2(slip.size.x * 0.5 - 32, -20), Vector2(64, 42)), Color(1, 1, 1, a))
 	# Yazılar en son: hepsi tek çizim.
 	var text := tr("UI_OFFICE_LEFT") % office.left() if not office.cleared else tr("UI_OFFICE_STAIRS")
-	Kit.write(self, Vector2(mid - 200, 24), "%s %d" % [tr("UI_FLOOR"), office.n], 400, 26, Kit.GOLD, HORIZONTAL_ALIGNMENT_CENTER, true)
-	Kit.write(self, Vector2(mid - 200, 43), text, 400, 16, Kit.CREAM)
+	Kit.write(self, Vector2(mid - 200, 25), "%s %d   ·   %s" % [tr("UI_FLOOR"), office.n, text], 400, 22, Kit.GOLD, HORIZONTAL_ALIGNMENT_CENTER, true)
 	for k in office.active.size():
 		var box := _stamp_box(k)
 		Kit.write(self, box.position + Vector2(4, 20), tr(office.active[k]), box.size.x - 8, 16, Color("ffd9c8"), HORIZONTAL_ALIGNMENT_CENTER, true)
@@ -57,7 +56,7 @@ func _draw() -> void:
 
 func _stamp_box(k: int) -> Rect2:
 	var all: int = office.active.size()
-	return Rect2(size.x * 0.5 + (k - all * 0.5) * (WIDE + 8.0) + 4.0, 53, WIDE, 28)
+	return Rect2(size.x * 0.5 + (k - all * 0.5) * (WIDE + 8.0) + 4.0, 37, WIDE, 28)
 
 func _slip_box() -> Rect2:
 	return Rect2(size.x * 0.5 - 300, 148, 600, 34 + office.active.size() * 54)

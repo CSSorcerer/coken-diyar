@@ -32,6 +32,9 @@ func _process(_d: float) -> bool:
 		main.hero.waypoints = ["MAP_009", "MAP_001", "MAP_007", "MAP_011", "MAP_002", "MAP_013", "MAP_015", "MAP_003", "MAP_017", "MAP_019", "MAP_004", "MAP_006", "MAP_005", "MAP_020"]
 		main.player.health.setup(1e7)
 	main.town._message_left = 0.0
+	for banner: Node in main.get_node("Ui").get_children():
+		if banner.get("_place_left") != null and not list[maxi(at, 0)].begins_with("kat"):
+			banner._place_left = 0.0 # Yer adı sahneyi örtmesin.
 	if wait > 0:
 		wait -= 1
 		return false
@@ -116,6 +119,9 @@ func _open(what: String) -> void:
 		else:
 			main.road.office.closing.open()
 			main.road.office.closing._t = 30.0
+	elif what == "sehir":
+		_go("MAP_004")
+		main.traps.land.tick(0.01)
 	elif what in ["ip", "dolap", "dolap2"]:
 		if main.map_id != "MAP_004":
 			_go("MAP_004")
@@ -123,12 +129,12 @@ func _open(what: String) -> void:
 		var tale: RefCounted = main.traps.land.by["hikaye"]
 		if what == "ip":
 			tale.strike()
-			main.town._place(main.room.nearest_safe(tale.tale.lines[0]["at"] + Vector3(0.4, 0, 2.6)))
+			main.town._place(main.room.nearest_safe(tale.tale.lines[0]["at"] + Vector3(-1.2, 0, 1.6)))
 			wait = 130
 		else:
 			if what == "dolap2":
 				main.hero.journey.mark(main.hero.journey.heard, "TALE_CORAP")
-			main.town._place(main.room.nearest_safe(tale.tale.drawer.at + Vector3(0.3, 0, 1.6)))
+			main.town._place(main.room.nearest_safe(tale.tale.drawer.at + Vector3(-1.4, 0, 1.0)))
 	elif what == "kayip" or what.begins_with("raf:"):
 		if main.map_id != "MAP_022":
 			main.town.pass_to("MAP_022")
@@ -138,5 +144,5 @@ func _open(what: String) -> void:
 		if what != "kayip":
 			for shelf: Dictionary in main.traps.land.by["hikaye"].tale.shelves:
 				if shelf["ad"] == what.get_slice(":", 1):
-					main.town._place(main.room.nearest_safe(shelf["at"] + Vector3(0.3, 0, 1.7)))
+					main.town._place(main.room.nearest_safe(shelf["at"] + Vector3(-1.9, 0, 0.9)))
 					main.traps.land.by["hikaye"].tale._read({}, shelf)

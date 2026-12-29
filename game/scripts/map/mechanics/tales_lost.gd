@@ -15,7 +15,8 @@ func begin(host: RefCounted) -> void:
 	t = host
 	var land: Node3D = t.land
 	var taken: Array[Vector3] = []
-	for shelf: Dictionary in JSON.parse_string(FileAccess.get_file_as_string("res://data/kayip.json"))["raflar"]:
+	var plan: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/kayip.json"))
+	for shelf: Dictionary in plan["raflar"]:
 		var at := _spot(taken, float(shelf.get("en", 1.1)), shelf["ad"] == PAIR)
 		if at == Vector3.INF:
 			continue
@@ -27,6 +28,26 @@ func begin(host: RefCounted) -> void:
 			land.room.solids.add(at, float(shelf["engel"]))
 		shelves.append({"ad": shelf["ad"], "at": at, "resim": shelf.get("resim", []), "okundu": false, "parla": 0.0, "ses": shelf.get("ses", "kagit_doner")})
 		t.add("K_" + String(shelf["ad"]), at + Vector3(0, 0, float(shelf.get("on", 0.6))), _read.bind(shelves[-1]))
+	_stacks(plan["yigin"], taken)
+
+## Rafların arasını dolduran yığınlar: ayrılmamış dolaplar, kasalar, çuvallar, kapalı şemsiyeler. Yolu kesmez: çevresi boş karo ister.
+func _stacks(plan: Dictionary, taken: Array[Vector3]) -> void:
+	var land: Node3D = t.land
+	var tiles: Array = range(land.room.grid.state.size())
+	var left := int(plan["sayi"])
+	for turn in tiles.size():
+		var tile: int = tiles.pop_at(t.rng.randi_range(0, tiles.size() - 1))
+		var at: Vector3 = land.room.tile_center(tile)
+		if left <= 0:
+			return
+		if not land.free_tile(tile) or t.road().has(at) or land.flat(at, land.main.start_at) < 4.0 or not land.room.solids.hit(at, 0.7).is_empty() or taken.any(func(o: Vector3) -> bool: return land.flat(o, at) < 2.6):
+			continue
+		left -= 1
+		taken.append(at)
+		var pile: Array = plan["obek"][left % (plan["obek"] as Array).size()]
+		for part: Array in pile:
+			_lay(part, at)
+		land.room.solids.add(at, float(plan["engel"]))
 
 ## Raflar birbirinden uzak; çift girişe en uzak yerde bekler.
 func _spot(taken: Array[Vector3], wide: float, far: bool) -> Vector3:
@@ -54,6 +75,8 @@ func _lay(part: Array, at: Vector3) -> void:
 	if part[0] == UMBRELLA:
 		pose.basis = pose.basis * Basis(Vector3.RIGHT, float(part[6]) if part.size() > 6 else 0.0)
 	t.lay(part[0], pose, at)
+	if float(part[5]) < 0.4: # Küçültülmüş ev en yalın ağa düşmesin: maket gibi dursun.
+		t.land.room.painted.layers._known(part[0])["dugum"].lod_bias = 5.0
 
 func _cloth() -> Material:
 	var mat := StandardMaterial3D.new()

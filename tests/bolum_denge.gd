@@ -34,3 +34,33 @@ func test_fareyle_yuruyus_takilmaz() -> void:
 			var stuck: Array = walker.walk(db, t.root, id, s)
 			t.check(stuck.is_empty(), "takıldı: " + "\n".join(stuck.slice(0, 3)))
 	db.free()
+
+class Brood:
+	func put(_what: String, _at: Transform3D) -> void: pass
+
+class Paint:
+	func sprite(_a: Variant, _b: Variant, _c: Variant, _d: Variant, _e: Variant) -> void: pass
+	func ground(_a: Variant, _b: Variant, _c: Variant, _d: Variant, _e: Variant) -> void: pass
+
+class Hen:
+	extends RefCounted
+	const DOWNY := Color.WHITE
+	const DAWN := Color.WHITE
+	var bits: Array[Dictionary] = []
+	var brood := Brood.new()
+	var fx := Paint.new()
+	func shells(at: Vector3, _n: int, _p: float, _s: float) -> void: # view_hen.gd gibi: sınır aşılınca eskiler atılır.
+		bits.append({"tur": "kabuk", "at": at, "vel": Vector3.ZERO, "left": 3.0, "yas": 0.0, "spin": 0.0, "axis": Vector3.UP, "size": 1.0})
+		while bits.size() > 20:
+			bits.pop_front()
+	func feathers(_a: Vector3, _b: int, _c: float, _d: Vector3, _e: float) -> void: pass
+
+## Yumurtalar çatlarken kabuk sınırı aşılır ve liste kısalır: çizim listenin dışına bakmamalı.
+func test_yumurta_kabugu_sinirinda_hata_yok() -> void:
+	var hen := Hen.new()
+	for k in 60:
+		hen.bits.append({"tur": "yumurta", "at": Vector3.ZERO, "left": 0.01, "yas": 0.0, "yaw": 0.0})
+	var bits: RefCounted = load("res://game/scripts/skills/view_hen_bits.gd").new()
+	bits.h = hen
+	bits.draw(0.02)
+	t.check(bits._time > 0.0 and hen.bits.all(func(b: Dictionary) -> bool: return b["tur"] == "kabuk"), "kırılan yumurta kaldı")

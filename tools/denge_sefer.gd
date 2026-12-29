@@ -36,6 +36,8 @@ var _still := 0
 var _from := Vector3.ZERO
 var _by := {}
 var _entry := []
+var _loot: Variant = null ## Gidilen ganimet; `_left`: bir kez denenenler.
+var _left := {}
 
 func _process(_delta: float) -> bool:
 	if main == null:
@@ -123,6 +125,8 @@ func _begin() -> void:
 	lost = 0.0
 	spent = 0
 	_by = {}
+	_loot = null
+	_left.clear()
 	wit.drunk = 0
 	first = main.swarm_view.swarm.count()
 	_least = first
@@ -233,12 +237,17 @@ func _play() -> void:
 		main.inventory.portals -= int(randf() < 0.5)
 		_shop()
 		main.player.health.hp = main.player.health.max_hp
-	if gap > 11.0 and t % 10 == 0: # Yakında kalan ganimete uğrar.
+	if gap > 11.0 and t % 10 == 0 and _loot == null: # Yakında kalan ganimete uğrar; dört saniyede varamazsa bırakır.
 		for d: Dictionary in main.ground_loot.drops:
-			if Wit.flat(d["node"].position, main.player.position) < 7.0 and wit.reachable(d["node"].position) and (d["veri"]["tur"] != "iksir" or main.inventory.belt.size() < main.inventory.belt_size):
-				main.player.steer = wit.go(d["node"].position)
-				_from = Vector3.INF
-				return
+			if not _left.has(d["node"]) and Wit.flat(d["node"].position, main.player.position) < 7.0 and wit.reachable(d["node"].position) and (d["veri"]["tur"] != "iksir" or main.inventory.belt.size() < main.inventory.belt_size):
+				_loot = d["node"]
+				_left[_loot] = t
+				break
+	if _loot != null:
+		if is_instance_valid(_loot) and gap > 9.0 and t - int(_left[_loot]) < 240:
+			main.player.steer = wit.go(_loot.position) if t % 10 == 0 or main.player.steer == Vector2.ZERO else main.player.steer
+			return
+		_loot = null
 	if wit.play(i):
 		fight += 1
 	if t % 120 == 0: # Kıpırdayamıyor mu?

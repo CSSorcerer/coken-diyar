@@ -519,7 +519,7 @@ func test_kahramanin_direnci_blogu_ve_dolumu() -> void:
 		hit = maxf(hit, s.tick(1.0 / 60.0, Vector3.ZERO, 0.0))
 		if hit > 0.0:
 			break
-	t.check(is_equal_approx(hit, 10.0) and s.blow["tur"] == "isik", "Gözcü ışıkla vurur: %f %s" % [hit, str(s.blow)])
+	t.check(is_equal_approx(hit, float(s.defs["ENM_002"]["hasar"])) and s.blow["tur"] == "isik", "Gözcü ışıkla vurur: %f %s" % [hit, str(s.blow)])
 	h.block = 1.0
 	var held := [0]
 	h.blocked.connect(func(_a: float) -> void: held[0] += 1)

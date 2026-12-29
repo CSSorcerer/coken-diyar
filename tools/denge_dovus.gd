@@ -87,6 +87,9 @@ func _init() -> void:
 		STAGES = HARD[Difficulty.now]
 		BOSS[1] = STAGES.keys()[-1]
 	var tries := int(args[1]) if args.size() > 1 else 3
+	if OS.has_environment("BOSS"): # Yalnız boss satırları: BOSS=1.
+		PACKS = {}
+		STAGES = {BOSS[1]: STAGES.get(BOSS[1], STAGES.values()[-1])}
 	print("%-17s %3s  %s" % ["ağaç", "sv", "  ".join((PACKS.keys() + ["Şampiyon", "Boss"]).map(func(k: String) -> String: return "%-12s" % k))])
 	for build: String in BUILDS:
 		if args.size() > 0 and args[0] != "hepsi" and args[0] != build:
@@ -95,11 +98,12 @@ func _init() -> void:
 			var cells := PackedStringArray()
 			for pack: String in PACKS:
 				cells.append(_cell(build, level, PACKS[pack], tries, 0))
-			cells.append(_cell(build, level, [PACKS.values()[-1][0], 1], tries, 1))
+			if not PACKS.is_empty():
+				cells.append(_cell(build, level, [PACKS.values()[-1][0], 1], tries, 1))
 			if level >= 10 and (BOSS[0] == "BOS_001" or level == BOSS[1]):
-				cells.append(_cell(build, BOSS[1], [BOSS[0], 1], 1 if BOSS[0] == "BOS_001" else tries, 0))
+				cells.append(_cell(build, BOSS[1], [BOSS[0], 1], tries, 0))
 			print("%-17s %3d  %s" % [build, level, "  ".join(cells)])
-	for level: int in STAGES if not hard else {}:
+	for level: int in STAGES if not hard and not PACKS.is_empty() else {}:
 		var w := _hero(level, "yalnız asa")
 		var rows := PackedStringArray()
 		for pack: String in PACKS:
@@ -131,7 +135,7 @@ func _late(act: int) -> void:
 			gear[key] = worn[key] * plan[level][1]
 		STAGES[level] = [id, gear]
 	PACKS = {2: LATE_PACKS, 3: LATE_PACKS3, 4: LATE_PACKS4}[act]
-	BOSS = {2: ["BOS_002", 15, "MAP_014"], 3: ["BOS_003", 19, "MAP_018"], 4: ["BOS_004", 0, "MAP_021"]}[act] # 4: boss işçisi seviyesini yazar (24).
+	BOSS = {2: ["BOS_002", 15, "MAP_014"], 3: ["BOS_003", 19, "MAP_018"], 4: ["BOS_004", 23, "MAP_021"]}[act]
 
 func _cell(build: String, level: int, pack: Array, tries: int, rank: int) -> String:
 	var time := 0.0
@@ -235,7 +239,7 @@ func _fight(build: String, level: int, pack: Array, seed_: int, rank: int) -> Ar
 	p.health.block = minf(p.stats.total("blok"), 0.5) if knight else 0.0
 	var lost := 0.0
 	var time := 0.0
-	while time < (300.0 if boss else 60.0) and s.count() > 0:
+	while time < (300.0 if boss else 60.0) and s.count() > 0 and not (boss and s.boss_index() >= 0 and s.mind[s.boss_index()].has("diz")): # 4. boss ölmez, diz çöker.
 		time += STEP
 		var near: Array[Vector3] = s.nearest(p.position, 7.0, 1)
 		var way := Vector2.ZERO

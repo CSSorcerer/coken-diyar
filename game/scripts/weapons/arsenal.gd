@@ -90,7 +90,7 @@ func _shoot(w: Dictionary, from: Vector3, facing: Vector3) -> Vector3:
 		shots.append({
 			"pos": from + Vector3(0, HEIGHT, 0),
 			"vel": dir * float(w["mermi_hizi"]),
-			"damage": damage(w), "sira": fired, "delme": int(stats.total("delme")) + (99 if w.get("deler", false) else 0),
+			"damage": damage(w) * float(w.get("pay", 1.0)), "sira": fired, "delme": int(stats.total("delme")) + (99 if w.get("deler", false) else 0),
 			"left": stats.value("alan", w["menzil"]) * 1.3 / float(w["mermi_hizi"]), "etki": w.get("etki", {}), "geri": w.get("geri_doner", false),
 		})
 	return first.normalized()

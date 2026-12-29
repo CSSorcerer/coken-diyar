@@ -8,8 +8,8 @@
  "davranis": "zincir",
  "mana": 20,
  "bekleme": 4,
- "hasar": 42,
- "hasar_seviye": 14,
+ "hasar": 33,
+ "hasar_seviye": 10,
  "menzil": 8,
  "azalma": 0.9,
  "etki": {

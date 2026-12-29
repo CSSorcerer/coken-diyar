@@ -24,9 +24,9 @@
  "koni": 0.96,
  "klip": "attack",
  "savur": 0.5,
- "azalt": 0.34,
+ "azalt": 0.38,
  "azalt_seviye": 0.02,
- "azalt_tavan": 0.5,
+ "azalt_tavan": 0.54,
  "kendine": {
   "sure": 3
  }

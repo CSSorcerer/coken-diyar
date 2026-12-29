@@ -66,7 +66,7 @@ def _():
 
 @song("MUS_016", "bekleyiş: ezginin son cümlesi, son notası yok")
 def _():
-    tr = Track(60, 32)
+    tr = Track(56, 32)  # 112nin yarısı: öbür katmanlarla aynı uzunluk.
     clock(tr, .07, 32)
     for bar, chord in enumerate([(50, 53, 57), (43, 46, 50), (45, 49, 52), (45, 49, 52)] * 2):
         for k, note in enumerate(chord):

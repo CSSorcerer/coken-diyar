@@ -68,7 +68,7 @@ static func _node(st: SurfaceTool, name: String) -> MeshInstance3D:
 	var node := MeshInstance3D.new()
 	node.name = name
 	node.mesh = st.commit()
-	node.material_override = Models.paint("pirinc") if ResourceLoader.exists("res://assets/textures/pirinc_renk.jpg") else null
+	node.material_override = Models.paint("pirinc") if ResourceLoader.exists("res://assets/textures/%s_renk.jpg" % "pirinc") else null
 	return node
 
 static func _tool() -> SurfaceTool:
@@ -126,7 +126,7 @@ static func leaf(side: float) -> MeshInstance3D:
 		box(st, Vector3(-side * wide * (n + 0.5) / 4.0, 1.42, 0), Vector3(wide / 4.0 - 0.015, 2.84, 0.09), WOOD if n % 2 else PLANK)
 	for y: float in [0.45, 2.35]:
 		box(st, Vector3(-side * wide * 0.5, y, 0.055), Vector3(wide, 0.13, 0.035), BAR)
-	if side < 0.0: # Mektup ağzı: içeriden çivilenmiş; altında "yarın gelin" kâğıdı.
+	if side < 0.0: # Mektup ağzı: içeriden çivilenmiş; altında yarın gelinmesini söyleyen kâğıt.
 		box(st, Vector3(wide * 0.52, 1.36, 0.065), Vector3(0.52, 0.15, 0.04), BRASS)
 		box(st, Vector3(wide * 0.52, 1.36, 0.088), Vector3(0.38, 0.045, 0.01), DARK)
 		box(st, Vector3(wide * 0.50, 1.86, 0.058), Vector3(0.34, 0.42, 0.012), IVORY, Basis(Vector3.BACK, 0.06))

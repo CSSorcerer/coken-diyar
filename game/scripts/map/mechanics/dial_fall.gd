@@ -21,13 +21,15 @@ func place() -> void:
 		_hold(Vector3(x, 0, DESK.z))
 
 func _hold(at: Vector3) -> void:
-	_office[land.room.tile_at(at)] = true
-	land.keep(land.room.tile_at(at), true)
+	var tile: int = land.room.tile_at(at)
+	if tile >= 0 and land.free_tile(tile): # Bu arenada hepsi boştur; başka bölgede tuzağın üstüne yazmaz.
+		_office[tile] = true
+		land.keep(tile, true)
 
-## Masanın ve kapının karosuna basılmaz. Döşeyici dolu karoya duvar dikmesin diye süslerden sonra yazılır.
+## Masanın, kapının ve çanın karosuna basılmaz. Döşeyici dolu karoya duvar dikmesin diye süslerden sonra yazılır.
 func settle() -> void:
 	var grid: RefCounted = land.room.grid
-	for at: Vector3 in [DESK, DOOR, DOOR + Vector3(-2, 0, 0), DOOR + Vector3(2, 0, 0)]:
+	for at: Vector3 in [DESK, DESK + Vector3(-4, 0, 0), DOOR, DOOR + Vector3(-2, 0, 0), DOOR + Vector3(2, 0, 0)]:
 		grid.state[land.room.tile_at(at)] = land.TileGrid.SUTUN
 
 func clear() -> void:

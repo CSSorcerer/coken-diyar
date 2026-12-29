@@ -84,7 +84,7 @@ func _process(delta: float) -> void:
 			_left -= delta
 			if _left <= 0.0:
 				state = STORY
-				Audio.music_box.sting("MUS_017")
+				Audio.music_box.sting(Audio.config["son"])
 				screen.tell(attempt(), ending, main.class_id)
 
 # --- Teslim ---
@@ -96,7 +96,7 @@ func deliver() -> void:
 	main.get_node("Emanetler").set_deferred("_told", 0.0) # "Mektup buldun" satırı görünmesin.
 	if attempt() == 2:
 		state = STORY
-		Audio.music_box.sting("MUS_017")
+		Audio.music_box.sting(Audio.config["son"])
 		screen.choose()
 	else:
 		_take()

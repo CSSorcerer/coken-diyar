@@ -173,10 +173,14 @@ func _done_floor() -> void:
 		bag = main.inventory.bag.size()
 		_press(office.screen, main.tr("UI_OFFICE_TAKE"))
 		check(main.town.inside and main.town.settlement.place == "MAP_019", "çıkınca konakta olunmalı")
-		check(main.inventory.bag.size() > bag + 3 and main.inventory.gold > gold and main.hero.journey.emanet.is_empty(), "dört katın kolisi verilmedi: %d -> %d" % [bag, main.inventory.bag.size()])
+		var held: int = main.hero.journey.emanet.size() # Büyük parçalar çantayı doldurabilir: artanı memur saklar.
+		check(main.inventory.bag.size() + held > bag + 3 and main.inventory.gold > gold, "dört katın kolisi verilmedi: %d -> %d + %d" % [bag, main.inventory.bag.size(), held])
 		check(main.hero.journey.letters.size() >= 4, "mektuplar deftere girmedi")
 		check(main.quests.status("QST_026") == "hazir", "görev hazır değil")
-		main.inventory.bag.clear() # Dört kat ganimet çantayı doldurmuş olabilir.
+		main.inventory.bag.clear()
+		_office().hand_over()
+		check(main.hero.journey.emanet.is_empty() and main.inventory.bag.size() == held, "memurun sakladığı verilmedi")
+		main.inventory.bag.clear()
 		check(main.quests.turn_in("QST_026", main.hero, main.inventory, main.loot) and main.quests.offer_of("NPC_012") == "QST_026", "görev yinelenmiyor")
 		step = 2
 

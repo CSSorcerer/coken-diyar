@@ -141,6 +141,11 @@ func _process(_delta: float) -> bool:
 			swarm.timer[i] = 5.0
 			swarm.phase[i] = 0
 		hero.rotation.y = 0.35
+	if OS.has_environment("ESYA") and n == 5: # ESYA=ITM_189: silahı elinde göster.
+		main.inventory.equipped["silah"] = {"item": OS.get_environment("ESYA"), "nadirlik": "benzersiz", "ekler": [], "tanimli": true}
+		main.hero.level = 40
+		main.hero.spent["guc"] = 60
+		main.inventory.changed.emit()
 	if args[1].begins_with("kurye:"):
 		var rig: Node3D = hero.get_node("Model")
 		rig._hold = INF

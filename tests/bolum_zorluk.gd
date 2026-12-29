@@ -21,6 +21,18 @@ func test_zorluk_normal_degismez() -> void:
 	var bosses := {"BOS_X": {"hamle_ara": [2.0]}}
 	t.check(is_same(Difficulty.quicken(bosses), bosses), "Normal'de boss hızlandı")
 
+## Boss: Kâbus'ta canı süreye, Cehennem'de darbesi zırha uydurulur; asıl veri değişmez.
+func test_zorluk_boss_ayari() -> void:
+	var plain := {"BOS_X": {"can": 1000.0, "hasar": 40.0, "hamle_ara": [2.0]}}
+	Difficulty.now = "kabus"
+	var night: Dictionary = Difficulty.quicken(plain)["BOS_X"]
+	Difficulty.now = "cehennem"
+	var hell: Dictionary = Difficulty.quicken(plain)["BOS_X"]
+	Difficulty.now = "normal"
+	t.check(is_equal_approx(night["can"], 450.0) and is_equal_approx(night["hasar"], 40.0) and is_equal_approx(night["hamle_ara"][0], 1.8), "Kâbus: %s" % night)
+	t.check(is_equal_approx(hell["can"], 1000.0) and is_equal_approx(hell["hasar"], 30.0), "Cehennem: %s" % hell)
+	t.check(plain["BOS_X"]["can"] == 1000.0 and plain["BOS_X"]["hasar"] == 40.0, "asıl veri bozuldu")
+
 func test_zorluk_egri_yokus() -> void:
 	var db: Node = t._db()
 	var road := ["MAP_009", "MAP_001", "MAP_007", "MAP_012", "MAP_002", "MAP_013", "MAP_016", "MAP_003", "MAP_017"]

@@ -177,3 +177,19 @@ func test_esya15_kara_zarf() -> void:
 func test_esya15_iki_saat() -> void:
 	var inv := _bag(["ITM_191", "ITM_212", "ITM_213", "ITM_214", "ITM_215"], 34, "CHR_005")
 	t.check(inv.worn_pieces("SET_010") == 4 and int(inv.effects()["ceyrek_kala"]["her"]) == 9, "sık olan saat: %s" % inv.effects())
+
+## Damga çekicinin başı: tek yüzey (tek çizim), kuşanınca kurulur, çıkarınca gizlenir.
+func test_esya15_damga_basi() -> void:
+	var stamp: RefCounted = load("res://game/scripts/player/stamp_head.gd").new()
+	var bones := Skeleton3D.new()
+	bones.add_bone("el")
+	bones.add_bone("bas")
+	bones.set_bone_parent(1, 0)
+	stamp.show(bones, 1, false)
+	t.check(bones.get_child_count() == 0, "kuşanmadan kuruldu")
+	stamp.show(bones, 1, true)
+	var held: Node3D = bones.get_child(0)
+	t.check(held.visible and (held.get_child(0) as MeshInstance3D).mesh.get_surface_count() == 1, "damga başı tek yüzey olmalı")
+	stamp.show(bones, 1, false)
+	t.check(not held.visible, "çıkarınca gizlenmeli")
+	bones.free()

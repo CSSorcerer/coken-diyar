@@ -11,12 +11,16 @@ static func run(main: Node, tell := Callable()) -> void:
 	var tree := main.get_tree()
 	var hero: Node3D = main.get("player")
 	var kinds := {} ## Anahtar -> [kaynak, ağ].
+	var known := {} ## Yüzey yüzey: parçaları zaten ısınan model yeniden çizilmez.
 	for source: Node in main.find_children("*", "GeometryInstance3D", true, false):
 		var mesh := _mesh_of(source)
 		if mesh and mesh.get_surface_count() > 0 and source.layers & 1:
 			var key := _key(source, mesh)
-			if key != "" and not kinds.has(key):
+			var parts := Array(key.split("|")).slice(1).map(func(part: String) -> String: return key.get_slice("|", 0) + part)
+			if not known.has_all(parts):
 				kinds[key] = [source, mesh]
+				for part: String in parts:
+					known[part] = true
 	# Kamera bu sırada yalnız ısınanları görür: sahnenin kendisi derlemeyi tek kareye yığmaz.
 	var camera := main.get_viewport().get_camera_3d()
 	var lamps := main.find_children("*", "OmniLight3D", true, false) + main.find_children("*", "SpotLight3D", true, false)
@@ -32,7 +36,6 @@ static func run(main: Node, tell := Callable()) -> void:
 			node.layers = LAYER
 			main.add_child(node)
 			pair.append(node)
-		await tree.process_frame
 		await tree.process_frame
 		for node in pair:
 			node.queue_free()

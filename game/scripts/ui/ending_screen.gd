@@ -75,7 +75,7 @@ func _open() -> void:
 		var stage := Kit.stage(_panel)
 		stage.clip_contents = false
 		_art = Kit.layer(stage, _paint)
-		_text = Kit.label(stage, "", Vector2(170, 560), 29, "", Color("f2e6c8"), 940.0)
+		_text = Kit.label(stage, "", Vector2(130, 560), 33, "", Color("f2e6c8"), 1020.0)
 		_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_text.add_theme_constant_override("outline_size", 7)
 		_text.add_theme_color_override("font_outline_color", Color(0.02, 0.015, 0.03, 0.92))
@@ -101,7 +101,7 @@ func _next() -> void:
 		b.queue_free()
 	_buttons.clear()
 	if _choosing:
-		_text.position.y = 536
+		_text.position.y = 530
 		for n in 2:
 			var what: String = ["teslim", "iade"][n]
 			var b := Kit.button(Kit.stage(_panel), tr(["END_CHOICE_DELIVER", "END_CHOICE_RETURN"][n]), Rect2(210 + n * 450, 604, 410, 84), pick.bind(what), "", 27)
@@ -150,6 +150,9 @@ func _process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if _panel == null or not event.is_pressed() or event.is_echo():
 		return
+	if event.device == InputEvent.DEVICE_ID_EMULATION and not _choosing: # Parmağın yankısı fare: tek dokunuş iki kez sayılıp sayfayı okutmadan çevirmesin.
+		get_viewport().set_input_as_handled()
+		return
 	if _choosing:
 		if event is InputEventKey or event is InputEventJoypadButton:
 			var left: bool = event.is_action("ui_left") or (event is InputEventKey and event.keycode in [KEY_1, KEY_KP_1])
@@ -171,11 +174,12 @@ func _paint(ci: Control) -> void:
 	# Yazının altı koyulur; üst ve alt kenar kâğıt gibi yanıktır.
 	for n in 16:
 		ci.draw_rect(Rect2(-400, 500 + n * 14, 2080, 260), Color(0.027, 0.023, 0.047, 0.115))
-	Kit.draw(ci, "ip", Rect2(430, 538, 190, 12), Color(1, 1, 1, 0.75))
-	Kit.draw(ci, "ip", Rect2(660, 538, 190, 12), Color(1, 1, 1, 0.75))
-	Kit.draw(ci, "fiyonk", Rect2(612, 524, 56, 38), Color.WHITE)
+	var cord := 510.0 if _choosing else 538.0
+	Kit.draw(ci, "ip", Rect2(430, cord, 190, 12), Color(1, 1, 1, 0.75))
+	Kit.draw(ci, "ip", Rect2(660, cord, 190, 12), Color(1, 1, 1, 0.75))
+	Kit.draw(ci, "fiyonk", Rect2(612, cord - 14, 56, 38), Color.WHITE)
 	if not _choosing and done():
-		Kit.write(ci, Vector2(0, 706), tr("UI_GO_ON"), 1280, 19, Color(Kit.CREAM, 0.55 + 0.25 * sin(_t * 3.0)))
+		Kit.write(ci, Vector2(0, 704), tr("UI_GO_ON"), 1280, 22, Color(Kit.CREAM, 0.7 + 0.2 * sin(_t * 3.0)))
 
 ## Bir sayfanın resmi: ağır ağır yaklaşır; alevi titrer, üstünde ince toz uçar, basılı yazısı resimle birlikte yürür.
 func _plate(ci: Control, picture: Texture2D, name: String, alpha: float, time: float) -> void:

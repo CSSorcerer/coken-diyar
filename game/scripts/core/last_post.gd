@@ -3,6 +3,9 @@ extends Node3D
 ## Dövüş kuralı enemies/last_master.gd'de, görüntüsü fx/last_scene.gd'de, resimli sayfalar ui/ending_screen.gd'dedir.
 ## Akış: diz çöker -> teslim et (F, tık, dokunuş) -> [Cehennem: seçim] -> koliyi alır -> hikâye -> gider, kapı açılır, saat vurur -> perde kapanışı.
 
+## Oyun bitti: teslim edildi, kayıt yazıldı. Yeni zorluğu açacak olan buna bağlanır. `attempt` 0-2; `ending` "teslim", "iade" ya da "".
+signal game_finished(attempt: int, ending: String)
+
 const Office := preload("res://game/scripts/map/last_office.gd")
 const EndingScreen := preload("res://game/scripts/ui/ending_screen.gd")
 const Glow := preload("res://game/scripts/fx/glow.gd")
@@ -12,6 +15,7 @@ const OFFER := "LETTER_DELIVER" ## Emanetler (quests/keepsakes.gd) mektup sanır
 const DESK := Vector3(0, 0, -10.1)
 const DOOR := Vector3(0, 0, -12.35)
 const TAKE := [1.5, 1.7, 3.5] ## Koliyi alışın hikâyeden önce görünen kısmı (sn), denemeye göre.
+const TIERS := ["normal", "kabus", "cehennem"] ## Kahramanın zorluğu (denge.json zorluk.siralama) -> kaçıncı deneme.
 const STRIKE := 2.2 ## İki vuruş arası (sn).
 
 enum { FIGHT, KNEEL, OFFERED, TAKING, STORY, OVER }
@@ -21,6 +25,7 @@ var screen := EndingScreen.new()
 var state := FIGHT
 var ending := "" ## "teslim" ya da "iade"; ilk iki denemede "".
 var forced := -1 ## Sınama ve resim araçları denemeyi buradan verir.
+var _attempt := 0 ## Teslim edilen deneme: kapanış sözü ve vuruş sayısı.
 var _place := ""
 var _left := 0.0
 var _parts := {} ## Masa, zarf, kanatlar, ışık.
@@ -34,11 +39,17 @@ func setup(main_node: Node3D) -> void:
 	screen.finished.connect(_told)
 	screen.chosen.connect(_choose)
 
-## Kaçıncı deneme (0-2): kahramanın zorluğu. Zorluk seçimi (T-F15 D1) gelene dek hep ilk denemedir.
+## Kaçıncı deneme (0-2): kahramanın zorluğu; zorluğu olmayan kayıtta ilk deneme.
 func attempt() -> int:
 	if forced >= 0:
 		return forced
-	return clampi(int(main.hero.get("zorluk")), 0, 2) if "zorluk" in main.hero else 0
+	return maxi(TIERS.find(main.hero.get("difficulty")), 0)
+
+## Perdenin kapanış sözü saatin vuruşuna uyar: bir, iki, üç; iadede ayrı (road.gd).
+func close_key(key: String) -> String:
+	if main.map_id != MAP or _attempt == 0:
+		return key
+	return "%s_%d" % [key, 2 if _attempt == 1 else (3 if ending == "teslim" else 4)]
 
 func _process(delta: float) -> void:
 	if main == null:
@@ -66,6 +77,9 @@ func _process(delta: float) -> void:
 				state = OFFERED
 				var at: Vector3 = swarm.pos[boss] + Vector3(0, 0, 0.9)
 				main.get_node("Emanetler")._put(OFFER, {"renk": "ffd070"}, at if main.room.is_walkable(at) else swarm.pos[boss], true)
+		OFFERED:
+			if main.town.near == "nesne": # Müdür'ün son sözü düğmeyi örtmesin.
+				main.town._message_left = 0.0
 		TAKING:
 			_left -= delta
 			if _left <= 0.0:
@@ -108,10 +122,11 @@ func _take() -> void:
 func _told() -> void:
 	state = OVER
 	var journey: RefCounted = main.hero.journey
-	journey.deneme = maxi(journey.deneme, attempt() + 1)
+	_attempt = attempt()
+	journey.deneme = maxi(journey.deneme, _attempt + 1)
 	if ending != "":
 		journey.son = ending
-	_strikes = attempt() + 1
+	_strikes = _attempt + 1
 	_strike = 0.8
 	var swarm: RefCounted = main.swarm_view.swarm
 	var boss: int = swarm.boss_index()
@@ -126,6 +141,7 @@ func _told() -> void:
 		swarm.mind[boss]["teslim"] = true
 		swarm._remove(boss, false)
 	main.save_game()
+	game_finished.emit(_attempt, ending)
 
 # --- Masa, zarf, kapı ---
 

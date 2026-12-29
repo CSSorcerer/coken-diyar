@@ -48,7 +48,7 @@ func _input(event: InputEvent) -> void:
 	var press: bool = event.is_pressed() and not event.is_echo() and (event is InputEventKey or event is InputEventMouseButton or event is InputEventScreenTouch or event is InputEventJoypadButton)
 	if press or event is InputEventAction:
 		get_viewport().set_input_as_handled()
-		if _t < GUARD:
+		if _t < GUARD or event.device == InputEvent.DEVICE_ID_EMULATION: # Parmağın yankısı fare ikinci basış sayılmaz.
 			return
 		if _done():
 			close()

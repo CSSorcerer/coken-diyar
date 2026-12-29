@@ -1459,6 +1459,9 @@ TRP_016_NAME,Buhar Izgarası,Steam Grate
 TRP_017_NAME,Sarkaç,Pendulum
 BOS_004_NAME,Son Posta Müdürü,The Last Postmaster
 ACT_4_CLOSE,Saat bir kez vurdu.,The clock struck once.
+ACT_4_CLOSE_2,Saat iki kez vurdu. Doğudaki pencerelerden biri açıldı.,"The clock struck twice. To the east, somebody opened a window."
+ACT_4_CLOSE_3,"Saat vurdu, sonra çalışmaya devam etti. Bir dakika, sonra bir dakika daha.","The clock struck, and then went on running. One minute, and then one more."
+ACT_4_CLOSE_4,Saat üç kez vurdu. Masada yarının mektupları seni bekliyordu.,"The clock struck three times. On the desk, tomorrow's letters were waiting for you."
 END_NORMAL_1,"Müdür dizinin üstüne çöktü. Koliye baktı, adını okudu, eli uzandı. Sonra yelkovana uzandı.","The Postmaster went down on one knee. He looked at the parcel, and read his own name, and reached out. Then he reached past it, for the minute hand."
 END_NORMAL_2,Kapıda bir kâğıt vardı: BİRİNCİ DENEME. EVDE YOKTUNUZ.,There was a slip on the door. FIRST ATTEMPT. SORRY WE MISSED YOU.
 END_NORMAL_3,"Ama saat bir kez vurmuştu, ve o gece hiçbir köy düşmedi. Koliyi sırtına aldın. Yol, yeniden, en baştan.","But the clock had struck once, and no village fell that night. You put the parcel on your back. The road again, from the beginning."

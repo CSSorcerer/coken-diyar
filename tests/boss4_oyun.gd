@@ -186,9 +186,26 @@ func _deliver(hero: Node3D, swarm: RefCounted, boss: int) -> void:
 		return
 	var to: Vector3 = swarm.pos[boss] + Vector3(0, 0, 0.9) - hero.position
 	hero.steer = Vector2(to.x, to.z).normalized() if to.length() > 0.8 else Vector2.ZERO
+	var next := _step_to(swarm.pos[boss] + Vector3(0, 0, 0.9))
+	if to.length() > 2.0 and next != Vector3.INF: # Kırık camın çevresinden dolaşır.
+		hero.steer = Vector2(next.x - hero.position.x, next.z - hero.position.z).normalized()
 	if post.state == post.OFFERED and main.town.near == "nesne":
 		main.town.interact()
 		check(main.town.talk_button.text != "", "teslim düğmesi boş")
+
+## Hedefe giden karo yolunun ilk adımı; yol yoksa INF.
+func _step_to(goal: Vector3) -> Vector3:
+	var room: Node3D = main.room
+	var end: int = room.tile_at(main.player.position)
+	var from := {room.tile_at(goal): -1}
+	var open: Array[int] = [room.tile_at(goal)]
+	while not open.is_empty() and not from.has(end):
+		var tile: int = open.pop_front()
+		for near: int in room.grid.neighbors(tile):
+			if not from.has(near) and room.is_walkable(room.tile_center(near)):
+				from[near] = tile
+				open.append(near)
+	return room.tile_center(from[end]) if from.get(end, -1) >= 0 else Vector3.INF
 
 func _after(hero: Node3D, _swarm: RefCounted) -> bool:
 	hero.steer = Vector2.ZERO

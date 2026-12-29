@@ -110,7 +110,10 @@ def fener(yer, boy=1.0, guc=40):
     kutu((x, y, z + .42 * boy), (.12 * boy, .12 * boy, .10 * boy), b, (0, 0, .785), .03)
     for p in (-1, 1):
         for q in (-1, 1): kutu((x + p * .085 * boy, y + q * .085 * boy, z + .19 * boy), (.016 * boy, .016 * boy, .34 * boy), t)
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=.055 * boy, location=(x, y, z + .17 * boy)); o = bpy.context.object; o.scale.z = 1.7; o.data.materials.append(renk("ffd070", 22))
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=.055 * boy, location=(x, y, z + .17 * boy)); o = bpy.context.object; o.scale = (.8, .8, 1.0); o.data.materials.append(renk("ffb040", 2.6))
+    for v in o.data.vertices: # Alev: altı yuvarlak, ucu ince.
+        if v.co.z > 0: k = v.co.z / (.055 * boy); v.co.x *= 1 - .75 * k; v.co.y *= 1 - .75 * k; v.co.z *= 2.4
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=.024 * boy, location=(x, y - .035 * boy, z + .16 * boy)); o = bpy.context.object; o.scale.z = 1.8; o.data.materials.append(renk("fff0b0", 5))
     bpy.ops.mesh.primitive_torus_add(major_radius=.09 * boy, minor_radius=.012 * boy, location=(x, y, z + .55 * boy), rotation=(1.57, 0, 0)); bpy.context.object.data.materials.append(b)
     isik((x, y - .22 * boy, z + .22 * boy), "ffb040", guc, .08)
 
@@ -146,7 +149,7 @@ def oda(acik=0, dis="ffb860"):
     """Müdür'ün odası: kapı, masa, çan, kendi saati; kadranın üstünde."""
     zemin("saat", -4, 5, -3, 3, ad="zemin"); kapi((0, 3.2, 0), acik); koy("saat", "regulator", (3.3, 2.6, 0), -14); koy("saat", "can_buyuk", (-3.9, 2.4, 0), 14, .95)
     koy("saat", "kule_0", (-24, 34, -9), 10); koy("saat", "kule_1", (4, 44, -10)); koy("saat", "kule_2", (26, 36, -9), -8)
-    if acik: isik((0, 5.0, 1.8), dis, 700, .8); kutu((0, 6.2, 1.8), (6, .1, 6), renk(dis, 2.2))
+    if acik: isik((0, 5.0, 1.8), dis, 700, .8); kutu((0, 6.2, 1.8), (6, .1, 6), renk(dis, .95))
 
 
 def son_teklif():
@@ -171,15 +174,15 @@ def yol(dogu=False):
     koy("koy", "agac", (-4.6, 7.5, -.4), 30, 1.1); koy("koy", "cit", (3.6, 4.4, 0), 70)
 
 def son_yol():
-    gok("20264c", .7); yol(); koli((-1.75, -2.1, .12), 24, 1.1, .7); koy("koy", "zemin_3", (-1.6, -2.2, 0)); koy("koy", "zemin_6", (.6, -2.3, -.05))
+    gok("20264c", .7); yol(); koli((1.25, 1.2, .12), 24, 1.6, .9); koy("koy", "zemin_3", (-1.6, -2.2, .30)); koy("koy", "zemin_6", (.6, -2.3, -.05))
     for k, x in enumerate((-34, -14, 13, 36)): koy("koy", f"kule_{k % 3}", (x, 70 + k * 5, -16), 0, 1.6)
     gunes((58, 0, 25), "9ab0f0", 1.5); isik((-2.6, -3.6, 1.6), "ffb050", 55, .2); bak((-.9, -7.6, 2.5), (-.1, 6, 2.05), 32)
 
 def son_imza():
-    gok("2c2a52", .55); oda(62); kisi("mudur", "canavar", "receive", .32, (.05, .0, 0), 0); fener((-1.5, -.6, 0), 1.25, 60); gunes((50, 0, -30), "8aa0e0", 1.0); isik((.1, -1.5, 1.35), "ffc060", 34, .2); isik((1.8, -2.0, 2.4), "ffc890", 40, .3); bak((-.9, -4.0, 1.7), (.05, .2, 1.02), 42)
+    gok("2c2a52", .55); oda(62, "b88a68"); kisi("mudur", "canavar", "receive", .32, (.05, .0, 0), 0); fener((-1.5, -.6, 0), 1.25, 60); gunes((50, 0, -30), "8aa0e0", 1.0); isik((.1, -1.5, 1.35), "ffc060", 34, .2); isik((1.8, -2.0, 2.4), "ffc890", 40, .3); bak((-.9, -4.0, 1.7), (.05, .2, 1.02), 42)
 
 def son_geri():
-    gok("2c2a52", .5); oda(75, "c8a878"); kisi("mudur", "canavar", "idle", .3, (.95, 1.0, 0), 174); masa((-.55, -1.7, 0)); koli((-1.0, -1.75, .96), 14, .95, .9); zarf((-.05, -1.7, .98), -16, 1.0)
+    gok("2c2a52", .5); oda(75, "b89a80"); kisi("mudur", "canavar", "idle", .3, (.95, 1.0, 0), 174); masa((-.55, -1.7, 0)); koli((-1.0, -1.75, .96), 14, .95, .9); zarf((-.05, -1.7, .98), -16, 1.0)
     gunes((50, 0, -25), "8aa0e0", 1.1); isik((-1.9, -3.0, 2.2), "ffb860", 60, .2); isik((1.6, -.9, 2.6), "b0c0ff", 40, .3); bak((-.55, -5.2, 2.15), (.15, .4, 1.38), 37)
 
 def sehir(z=0.0):
@@ -190,22 +193,22 @@ def son_dogu():
     gok("3a3a66", .8); zemin("saat", -3, 3, -1, 2, ad="zemin", eksik=.1); koli((-1.2, -.6, .05), 20, 1.0, .8); koy("saat", "fener", (-2.7, 1.1, 0), 20); isik((-2.4, .5, 2.5), "ffb050", 60)
     for k, (x, y, s) in enumerate(((-30, 60, 1.3), (-12, 74, 1.5), (9, 62, 1.1), (30, 80, 1.4), (52, 70, 1.2))): koy("sehir", f"kule_{k % 3}", (x, y, -20), 0, s)
     for k in range(9): koy("koy", f"zemin_{k}", (R.uniform(-16, 18), R.uniform(9, 40), R.uniform(-5, -1.5)), R.randint(0, 90), R.uniform(1, 2.4))
-    kutu((60, 190, 6), (190, 1, 46), renk("f0b088", .75)); gunes((72, 0, 112), "ffc8a0", 1.6); isik((-1.9, -2.4, 1.6), "ffb860", 30, .2); bak((-.6, -5.4, 2.1), (1.6, 8, 1.75), 30)
+    gunes((72, 0, 112), "ffc8a0", 1.6); isik((-1.9, -2.4, 1.6), "ffb860", 30, .2); bak((-.6, -5.4, 2.1), (1.6, 8, 1.75), 30)
 
 def son_secim():
     gok("241f40", .45); oda(); masa((0, -.2, 0)); koli((0, -.25, .965), 0, 1.25, 1.5); zarf((-.62, -.42, .98), 14, .9); fener((.72, -.05, .965), .8, 22)
-    kisi("kisi", "elif", "idle", .3, (2.75, 1.6, 0), -30, 1.02); isik((2.5, .4, 1.5), "ffd890", 14, .2); kutu((-1.75, 1.35, .5), (.62, .56, .08), renk("5a3420")); kutu((-1.75, 1.62, 1.1), (.62, .07, 1.15), renk("4a2616"))
+    kisi("kisi", "elif", "idle", .3, (1.72, .95, 0), -30, 1.0); isik((1.5, -.4, 1.6), "ffd890", 16, .2); kutu((-1.75, 1.35, .5), (.62, .56, .08), renk("5a3420")); kutu((-1.75, 1.62, 1.1), (.62, .07, 1.15), renk("4a2616"))
     gunes((50, 0, -30), "8aa0e0", .8); isik((0, -1.6, 2.1), "ffc868", 30, .3); bak((0, -3.9, 1.85), (0, .3, 1.13), 38)
 
 def son_fener():
     gok("2a2040", .45); oda(); kisi("mudur", "canavar", "stay", .5, (0, .3, 0), 0); isik((.0, -.75, 1.15), "ffb848", 60, .1); isik((-.6, -1.6, .9), "ffc060", 26, .3); gunes((50, 0, -30), "8aa0e0", .7)
-    koli((-1.15, -.35, 0), 30, 1.1); kutu((.95, -.75, .03), (.44, .30, .012), renk("f4ead0", .05), (0, 0, -.3)); bak((-.12, -3.0, 1.5), (.02, .2, .98), 41)
+    koli((-1.15, -.35, 0), 30, 1.1); kutu((.95, -.75, .03), (.44, .30, .012), renk("f4ead0", .05), (0, 0, -.3)); bak((-.12, -3.75, 1.72), (.02, .2, 1.20), 38)
 
 def son_safak():
     gok("e8a878", .75); sehir()
     for k, (x, y, s) in enumerate(((-34, 62, 1.2), (34, 66, 1.3), (-13, 82, 1.5), (52, 80, 1.3))): koy("sehir", f"kule_{k % 3}", (x, y, -13), 0, s)
     for k in range(7): koy("sehir", f"dalga_duvari_{k % 2}", (-15 + k * 4.0, 19 + abs(k - 3) * 1.1, -1.5 - .3 * (k % 2)), 0, 1.35)
-    bpy.ops.mesh.primitive_uv_sphere_add(radius=16, location=(38, 160, 17)); bpy.context.object.data.materials.append(renk("fff0c0", 5)); kutu((0, 220, 10), (500, 1, 120), renk("f8b880", .9))
+    kutu((0, 220, 10), (500, 1, 120), renk("f8b880", .9))
     koy("sehir", "heykel_ulak", (-2.5, 6.4, 0), 24, .95); koy("sehir", "fener", (3.7, 4.6, 0), 0); koy("sehir", "birikinti", (.8, 2.8, .03)); koy("sehir", "balik", (1.3, 2.6, .10), 40, 1, (1.4, 0))
     gunes((66, 0, 168), "ffd8a0", 3.4, .06); gunes((40, 0, -20), "a0a8e0", .8); bak((-.4, -3.6, 2.3), (.9, 12, 3.1), 27)
 
@@ -254,10 +257,21 @@ def kuwahara(a, r):
     return best
 
 
+def ufuk(ad):
+    """Yalnız göğe boyanan ışık: doğu sayfasında ufkun bir ton açılışı, şafakta yarısı çatıların ardında kalan mahcup güneş."""
+    y, x = np.mgrid[0:H, 0:W].astype(np.float64)
+    if ad == "son_dogu":
+        k = np.exp(-((y - 300) / 74) ** 2) * np.exp(-((x - 800) / 360) ** 2); return k[..., None] * np.array([.56, .34, .12])
+    if ad == "son_safak":
+        r = np.hypot(x - 600, y - 238); return (step(66, 58, r) * .75 + np.exp(-r / 130) * .42)[..., None] * np.array([1.0, .80, .46])
+    return np.zeros((1, 1, 3))
+
+
 def firca(img, sis, ad, seed):
     a = img.astype(np.float64); d = sis[..., None]
     ton = {"son_safak": (1.0, .78, .52), "son_dogu": (.62, .52, .70), "son_pul": (.95, .82, .68)}.get(ad, (.24, .21, .40))
-    bulut = noise(W, H, 260, seed + 5, 5, (.5, 1.6))[..., None]; a = a * (1 - d * .72) + np.array(ton) * (.55 + .75 * bulut) * d * .72
+    bulut = noise(W, H, 260, seed + 5, 5, (1.7, .5))[..., None]; a = a * (1 - d * .72) + np.array(ton) * (.55 + .75 * bulut) * d * .72
+    a = a + ufuk(ad) * np.clip((d - .80) / .18, 0, 1)
     a = kuwahara(a, 4) * .55 + kuwahara(a, 2) * .45
     g = a.mean(-1); gx, gy = np.gradient(blur(g, 2)); iz = noise(W, H, 9, seed, 2, (.25, 3.2)) - .5; iz2 = noise(W, H, 9, seed + 1, 2, (3.2, .25)) - .5
     a = a * (1 + (np.where(np.abs(gx) > np.abs(gy), iz, iz2) * .34)[..., None]) # Fırça izi biçimin yönüne uyar.
@@ -270,6 +284,9 @@ def firca(img, sis, ad, seed):
     return (np.clip(a, 0, 1) * 255).astype(np.uint8)
 
 def ciz(ad):
+    if "YALNIZ_BOYA" in __import__("os").environ: # Çizim /tmp'de duruyor: yalnız fırça yeniden geçer.
+        img = np.asarray(Image.open(f"/tmp/{ad}_r.png").convert("RGB")) / 255.0; z = blur(np.asarray(Image.open(f"/tmp/{ad}_z.png").convert("L")) / 255.0, 1.5)
+        Image.fromarray(firca(img, z, ad, sum(map(ord, ad)))).save(K / f"assets/arayuz/{ad}.webp", quality=84, method=6); return
     temiz(); _kit.clear(); globals()[ad](); sc = bpy.context.scene; sc.view_layers[0].use_pass_mist = True; sc.world.mist_settings.start = 14 if ad != "son_yol" else 20; sc.world.mist_settings.depth = 90
     # Sis geçişi: ikinci hızlı resimde derinlik okunur.
     p = f"/tmp/{ad}_{'r'}.png"; sc.render.filepath = p; bpy.ops.render.render(write_still=True); img = np.asarray(Image.open(p).convert("RGB")) / 255.0

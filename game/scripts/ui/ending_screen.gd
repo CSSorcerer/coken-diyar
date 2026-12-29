@@ -22,10 +22,11 @@ const TALES := {
 const CHOICE := ["son_secim", "END_HELL_1"]
 ## Resimdeki alevler: [x, y, çap, renk], 1280x720 üstünde.
 const LAMPS := {
-	"son_teklif": [[640, 330, 330, "ffb860"]], "son_kagit": [[318, 300, 380, "ffb050"]], "son_yol": [[700, 300, 200, "ffc070"]],
-	"son_imza": [[640, 390, 380, "ffc070"]], "son_geri": [[640, 420, 330, "ffb860"]], "son_dogu": [[1010, 330, 420, "ffd0a0"]],
-	"son_secim": [[640, 380, 460, "ffc468"]], "son_fener": [[640, 330, 560, "ffd080"]], "son_safak": [[860, 300, 640, "ffd890"]],
-	"son_pul": [[640, 300, 420, "ffe0a8"]], "son_kiz": [[600, 360, 460, "ffd080"]], "son_ev": [[560, 330, 420, "ffd080"]], "son_kapi": [[330, 300, 360, "ffc070"]],
+	"son_teklif": [[300, 600, 330, "ffb860"]], "son_kagit": [[115, 480, 520, "ffb050"]],
+	"son_yol": [[750, 340, 220, "ffc070"], [424, 324, 170, "ffc070"], [850, 575, 240, "ffb860"]],
+	"son_imza": [[700, 415, 380, "ffc070"]], "son_geri": [[310, 560, 330, "ffb860"]], "son_dogu": [[206, 330, 260, "ffb060"], [860, 370, 620, "ffc0a0"]],
+	"son_secim": [[640, 380, 460, "ffc468"], [890, 390, 230, "ffc468"]], "son_fener": [[646, 415, 520, "ffd080"]], "son_safak": [[750, 296, 640, "ffe0a0"]],
+	"son_pul": [[700, 380, 420, "ffe0a8"]], "son_kiz": [[876, 575, 400, "ffd080"]], "son_ev": [[770, 548, 300, "ffd080"], [530, 360, 260, "ffc060"]], "son_kapi": [[206, 460, 480, "ffc070"]],
 }
 ## Kâğıda ya da kapıya basılan yazı: [metin, x, y, genişlik, boy, eğim, renk, başlık mı].
 const PRINTS := {
@@ -92,7 +93,6 @@ func _next() -> void:
 		_t = 0.0
 	else: # Aynı resim: yalnız söz değişir.
 		_old = _now
-		_t = maxf(_t, TURN)
 		_t = TURN
 	_text.text = tr(pages[page][1])
 	_text.visible_characters = 0

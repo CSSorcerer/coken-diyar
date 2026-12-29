@@ -51,6 +51,8 @@ func setup(main_node: Node3D) -> void:
 			journey.mark(journey.bosses, OLD_BOSS[quest])
 	if Save.Roster.current(Save.Roster.open(Save.PATH)).has("yeni"): # Yeni açılan kahraman: koli kapıda.
 		_cue(0.4, "ACT_1_OPEN")
+	elif main.Hero.World.tier > 0 and journey.bosses.is_empty(): # Yeni deneme: koli yine kapıda (GDD 19).
+		_cue(0.4, main.Hero.World.page("ACT_1_OPEN"))
 	main.swarm_view.swarm.removed.connect(_fell)
 	main.town.entered.connect(_arrived)
 	_dodge.call_deferred()
@@ -102,6 +104,7 @@ func _boss_fell() -> void:
 	var journey: RefCounted = main.hero.journey
 	var boss: String = Acts.act(act)["boss"]
 	journey.mark(journey.bosses, boss)
+	main.Hero.World.learn(main.hero.difficulty, journey)
 	main.quests.on_boss(boss)
 	main.Hero.Difficulty.boss_fell(main, boss)
 	var hush := float(Acts.act(act).get("sessizlik_sn", HUSH)) # Uzun ölüm sahnesi bitmeden söz açılmaz.
@@ -131,7 +134,7 @@ func _arrived() -> void:
 	_by = ""
 	_sign = ""
 	if here != "":
-		_cue(0.7, "ACT_%d_OPEN" % Acts.of_map(Db, here))
+		_cue(0.7, main.Hero.World.page("ACT_%d_OPEN" % Acts.of_map(Db, here)))
 
 # --- Mektup ---
 

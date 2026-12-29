@@ -23,7 +23,7 @@ var _lamp_at := {} ## Hücre -> o karodaki fenerler.
 func setup(owner_room: Node3D, look_id: String) -> void:
 	room = owner_room
 	look = look_id
-	theme = Theme_.of(look)
+	theme = Theme_.dressed(look)
 	rng.seed = 11
 	add_child(layers)
 	layers.kit = theme["takim"]

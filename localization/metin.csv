@@ -1855,3 +1855,91 @@ UI_WHISPER_5,"Adresini kaybettim, seni değil.","I lost your address, not you."
 UI_WHISPER_6,Cevap gelmezse anlarım.,"If you do not answer, I will understand."
 UI_WHISPER_7,Affettim. Söylemeyi unuttum.,I forgave you. I forgot to mention it.
 UI_WHISPER_8,İyiyim. Bu satır doğru değil.,I am well. That line is not true.
+SIGN_01_UP,"FENERLİ KÖY. Sayı tebeşirle yazılı, kolay silinsin diye. Ama artmış.","LANTERN VILLAGE. The number is in chalk, so it can be wiped easily. It has gone up."
+SIGN_01_END,FENERLİ KÖY. Bu kez sayıyı kimse silmeyecek gibi yazmış.,LANTERN VILLAGE. This time the number is written as if nobody means to wipe it.
+SIGN_SLIP_1,"İlan tahtasına çivili bir lonca kâğıdı: BİRİNCİ DENEME. EVDE YOKTUNUZ. Altında, aynı yazıyla: yine geleceğiz.","A guild slip, nailed to the notice board: FIRST ATTEMPT. SORRY WE MISSED YOU. Below, in the same hand: we will try again."
+SIGN_SLIP_2,"İki kâğıt oldu. İKİNCİ DENEME: İMZALANDI, GERİ VERİLDİ. İmza titrek, ama okunuyor.","Two slips now. SECOND ATTEMPT: SIGNED FOR, THEN HANDED BACK. The signature shakes, but it can be read."
+SIGN_SLIP_3,Üçüncü kâğıt ötekilerin üstünde. SON BİLDİRİM: TESLİM EDİLDİ. Biri köşesini eliyle düzeltmiş.,The third slip covers the others. FINAL NOTICE: DELIVERED. Somebody has smoothed the corner flat by hand.
+SIGN_DIARY_T2,Rıfat’ın takvimi. Dört çentik. Yanında yer bırakmış.,Rifat's calendar. Four strokes. He has left room for more.
+SIGN_DIARY_T3,Rıfat’ın takvimi. Yirmi üç çentik. Bir gece daha sığar.,Rifat's calendar. Twenty-three strokes. There is room for one more night.
+SIGN_DIARY_TESLIM,"Rıfat’ın takvimi. Son çentiğin yanına küçük bir güneş çizmiş, sonra emin olamayıp soru işareti koymuş.","Rifat's calendar. Beside the last stroke he has drawn a small sun, and then, not quite sure, a question mark."
+SIGN_DIARY_IADE,Rıfat’ın takvimi. Son çentiğin altında tek kelime: posta.,Rifat's calendar. Under the last stroke there is a single word: post.
+SIGN_DOOR,Kapıda senin adın yazılı. Boya kurumuş. Kapının altından bir mektup itilmiş.,Your name is on the door. The paint is dry. Somebody has already pushed a letter under it.
+SIGN_STAMP,"Elif’in durduğu yerde bir pul kalmış. Üstünde küçük bir ev, penceresi sarı. Hâlâ ıslak.","Where Elif used to stand there is one stamp. A small house, its window yellow. It is still wet."
+SIGN_HOOK,Memurun yeri boş. Tabelada şunlar yazılı: ÜNİFORMA GÖREVDE.,The clerk's place is empty. A card on the counter reads: THE UNIFORM IS ON DUTY.
+NPC_001_T2,"Aynı koli mi bu? İpini değiştirmişsin. Bağlaması kolay, çözmesi zordur o ipin.","Is that the same parcel? New string, though. That kind ties easily. It's the undoing."
+NPC_002_T2,"Yine geldin. Otur. Bu sefer önce sen anlat, sonra yaralarına bakarım.","Back again. Sit. This time you talk first, and I'll see to the cuts after."
+NPC_003_T2,Takvim tutmaya başladım. Dört gece oldu. Eskiden saymaya değecek gece yoktu.,I've started a calendar. Four nights so far. There didn't use to be nights worth counting.
+NPC_005_T2,"Tabağını kaldırmadım. Biliyordum demiyorum. Kaldırmadım, o kadar.","I didn't clear your plate. I'm not saying I knew. I didn't clear it, that's all."
+NPC_006_T2,"Mantarlar seni tanıdı, tanıdı. İkinci okuyuşta anlıyorlarmış.","The mushrooms know you now, they know you. They say it makes sense on a second reading."
+NPC_007_T2,Adını bir kere yazmıştım. Yanına bir çizgi attım. İkinci sütun ilk kez doldu.,I had your name down once. I've put a mark beside it. First time anything's gone in the second column.
+NPC_008_T2,Yukarı çıkıp geri mi geldin? Makas işi bu. Bazı trenler iki kere geçer.,"Went all the way up and came back, did you? That's points for you. Some trains go through twice."
+NPC_009_T2,"Su bir karış indi, sonra durdu. Kararsız. Ben de öyleyim.",The water went down a hand and stopped. Can't make up its mind. That makes two of us.
+NPC_010_T2,"Bacadan duman çıkmadığı gün, avuçlarım ilk kez soğudu. İyi geldi.","The day the chimney stopped, my hands went cold for the first time. It was a relief."
+NPC_011_T2,"Yine sen! Bu sefer daha yakında bekledim. Kolin biraz mırıldanıyor, duydun mu?",It's you again! I waited closer this time. Your parcel's humming a little. Can you hear it?
+NPC_012_T2,İki numara. Buyurun. Bu numarayı daha önce kimse için söylememiştik.,"Number two, if you please. We have never had occasion to say that number before."
+NPC_001_T3,"Doğuya bakıyorum, evet. Müşteri gelir diye. Güneş de müşteridir.","Yes, I'm looking east. For customers. The sun's a customer, if it's buying."
+NPC_002_T3,"Köşesi ezilmiş. Senin değil, kolinin. Seninkine alıştım.","There's a corner crushed. On the parcel, not on you. I'm used to yours."
+NPC_003_T3,Kimse uyumadı. Doğuda bir çizgi var. Bilmediğim bir şey olursa size en son ben söylerim.,"Nobody slept. There's a line in the east. If it's something I don't know, I'll be the last to tell you."
+NPC_005_T3,Bu akşam on dört tabak koydum. Elim öyle gitti.,I laid fourteen tonight. My hand did it by itself.
+NPC_006_T3,"Orman dün gece kendi sesiyle bir şey söyledi, kendi sesiyle. ""Az kaldı"" dedi.","The forest said something in its own voice last night, in its own voice. It said: nearly."
+NPC_007_T3,Lambaları şafaktan önce söndürmek uğursuzluktur derler. Bu gece ilk kez acaba dedim.,"They say it's bad luck to put the lamps out before dawn. Tonight, for once, I had to ask myself when that is."
+NPC_008_T3,Rayın ucunda ışık var. Tren değil. Baktım.,There's a light at the end of the line. It isn't a train. I checked.
+NPC_009_T3,"Kayığın ipi gevşedi. Yirmi yıldır ilk kez düğümü ben tutuyorum, deniz değil.","The rope's gone slack. First time in years it's me holding the knot, and not the sea."
+NPC_010_T3,Altı yüz on iki. Yaktığım mektuplardan hatırlayabildiklerim. Her gece bir tane daha geliyor.,Six hundred and twelve. That's how many of the burned ones I can remember. Another comes back every night.
+NPC_011_T3,"Dur, elimi koyayım. Sıcak! Ben bunu biliyorum. Nereden biliyorum?","Stand still, let me put my hand on it. It's warm! I know this one. How do I know it?"
+NPC_012_T3,Kürsünün arkasında duramadık. Resmî görevle dışarıdayız. Lütfen bizi de sayın.,We could not remain behind the counter. We are out on official business. Kindly include us in the count.
+NPC_001_TESLIM,"Güneşte malın her çiziği görünüyor. Yarı fiyatına. Bak, yine zarar.","Daylight shows up every scratch on the stock. Half price, then. There, see, ruined already."
+NPC_002_TESLIM,Dün gece kapımı çalan olmadı. Uyuyakalmışım. Unutmuşum nasıl olduğunu.,Nobody knocked last night. I fell asleep. I'd forgotten how it's done.
+NPC_003_TESLIM,"Sabah oldu. Bunu söylemek için çok beklemiştim, şimdi ne eklesem fazla.",It is morning. I've waited so long to say it that I have nothing to add.
+NPC_005_TESLIM,"On iki tabağın sahibi yok. Biliyorum. Yine de koyuyorum, ama artık yemekten sonra yıkıyorum.",Twelve of those plates have nobody coming. I know that now. I still lay them. But I wash them after.
+NPC_006_TESLIM,"Kocamın mektubu geldi. Mantardan değil, postadan. Postadan.",A letter came from my husband. Not from a mushroom. By post. By post.
+NPC_007_TESLIM,"Yirmi üç raf, yirmi üç sönük lamba. Camlarını sildim. Güneşte güzel duruyorlar.","Twenty-three shelves, twenty-three lamps, all out. I've polished the glass. They look well in the sun."
+NPC_008_TESLIM,Eldiveni taktım. Bir parmağı boş. Selam verirken belli olmuyor.,I've got the glove on. One finger's empty. You can't tell when I wave.
+NPC_009_TESLIM,"Deniz aşağıda, gök yukarıda. Bir hafta başım döndü. Bilet kesmeye başladım.","Sea at the bottom, sky at the top. I was dizzy for a week. I've started selling tickets."
+NPC_010_TESLIM,Ocağın kapağını kaynattım. Çocuk resimlerini içine astım. Soğukken güzel bir oda oluyor.,"I've welded the furnace open and hung the children's drawings inside. Cold, it makes a nice enough room."
+NPC_012_TESLIM,Mesai saati bitti. Bunu söyleyeceğimizi sanmıyorduk. İzninizle: iyi akşamlar. Yani günaydın.,"Office hours are over. We did not expect to say so. With your permission: good evening. That is, good morning."
+NPC_001_IADE,"Demek yeni Müdür sensin. Sana indirim yok. Tamam, biraz var.",So you're the new Postmaster. No discount for officials. All right. A small one.
+NPC_002_IADE,Kapına adını yazdım. Elim titremedi.,I painted your name on that door. My hand didn't shake.
+NPC_003_IADE,"Bir köy, mektup geldiği sürece nerede olduğunu bilir. Bugün üç tane geldi. Kımıldamadık.",A village knows where it is as long as the post comes. Three letters today. We haven't moved an inch.
+NPC_005_IADE,On üç kişilik sofra. Sen gelince tamam oluyor. Gelmeyince de yerin duruyor.,"A table for thirteen. It's full when you're here. When you're not, your place keeps."
+NPC_006_IADE,"Mantarlara söyledim, söyledim: artık okuma işine başkası bakıyor.","I've told the mushrooms, I've told them: somebody else sees to the reading now."
+NPC_007_IADE,"Kız geçti buradan. Elinde fener vardı. Yirmi dördüncü lambayı da yazdım, gelen sütununa.","The girl came by. She had a lantern with her. I wrote down a twenty-fourth lamp, in the column for those who came back."
+NPC_008_IADE,Müdürlük demek. Raylara mektup vagonu koyayım mı? Bu sefer dururlar.,"Postmaster, is it? Shall I put a mail cart on the rails? They stop these days."
+NPC_009_IADE,Küçük yolcu bilet sormadan geçti. Ben de sormadım. İlk kez kuru ayak izi gördüm.,The little one went by without a ticket. I didn't ask. First dry footprints I've seen her leave.
+NPC_010_IADE,"Ocağı yalnız çay için yakıyorum. Kâğıt atmaya gelenin elinden alıyorum, sana veriyorum.","I only light it for tea now. If anybody comes to burn paper, I take it off them. It goes to you."
+NPC_012_IADE,"Müdür Hanım, Müdür Bey ya da Müdür. Masanız hazır. Sandalyenin bir ayağı kısadır, bunu geleneğe sayınız.",Postmaster. Your desk is ready. One leg of the chair is short. Kindly regard it as a tradition.
+ACT_1_OPEN_2,"Kapının önünde yine aynı koli vardı. İp değişmişti, ıslak değildi artık. İkinci damga biraz yana kaymış, vuranın eli titremiş gibi.","The same parcel was on the step again. The string was new, and dry this time. The second stamp sat a little crooked, as if the hand had shaken."
+ACT_1_OPEN_3,"Üç damga, bir ezik köşe. Koliyi kaldırınca sokaktaki kar eridi. Bu sefer kimse kapıya kâğıt bırakmadı; söylenecek ne varsa kolinin içindeydi.","Three stamps and one crushed corner. When you lifted it, the frost went off the step. Nobody left a slip this time. Whatever there was to say was inside the parcel."
+ACT_2_OPEN_2,Orman seni bir kere okumuştu. Sayfanın ucunu kıvırıp bırakmış. Şimdi oradan devam ediyor.,The forest has read you once already. It turned down the corner of the page. Now it goes on from there.
+ACT_2_OPEN_3,"Mantarların ışığı sarıya dönüyor. Gömülü mektuplar içlerinden kendi sonlarını okuyor, ve sonlar ilk kez birbirine benzemiyor.","The caps are turning from blue to yellow. Down in the moss the letters are reading out their own endings, and for once no two are the same."
+ACT_3_OPEN_2,Vardiya defterinde yeni bir satır açılmış: ikinci iniş. Mürekkep donmamış. Aşağıda biri lambasını kapıya doğru çevirmiş.,"There is a new line in the shift book: second descent. The ink has not frozen. Somewhere below, a man has turned his lamp to face the way out."
+ACT_3_OPEN_3,"Buz ötmeye başladı. Damarın dibinde, şafak kalmış blokta, bir damla yürüyor. Yirmi üç kişi ona bakıyor.","The ice has begun to sing. At the bottom of the vein, in the block with tomorrow in it, a single drop is on the move. Twenty-three men are watching it."
+ACT_4_OPEN_2,Dalga bir karış indi ve yeniden durdu. Balıklardan biri bunu fırsat bilip yerini değiştirmiş. Yukarıdaki adam pencereyi kapatmayı unutmuş.,The wave came down by a hand's width and stopped again. One of the fish has used the chance to change places. The man upstairs has left a window open.
+ACT_4_OPEN_3,"Şehrin doğuya bakan pencerelerinde ışık var. Kimse yakmadı. Kulede saat hâlâ duruyor, ama artık nefesini tutan biri gibi duruyor.","There is light in every window that faces east. Nobody lit it. In the tower the clock is still stopped, but it is stopped the way a person is who holds their breath."
+ACT_1_CLOSE_2,"Bekçi küreğini bu kez yere bırakmadı, duvara dayadı. İşini bitiren biri gibi. Bir mum kendi kendine yandı.","This time the Warden did not drop his shovel. He leaned it on the wall, the way you do when the job is done. A candle lit by itself."
+ACT_1_CLOSE_3,"Çukurun kenarında iki bardak duruyordu, ikisi de boş. Toprak ilk kez biri için kapandı.","Two glasses stood at the edge of the hole, both of them empty. For the first time the earth closed over somebody, and kept them."
+ACT_2_CLOSE_2,"Kitap kapanmadan önce bir sayfası boş kaldı. Köşesinde, küçük harflerle: buraya sen yaz.","One page was still blank when the book closed. In the corner, in small letters: you write this one."
+ACT_2_CLOSE_3,"Son sayfada bir cevap yazılıydı. Kısaydı. Orman onu bir kere okudu, içinden.","There was a reply on the last page. It was a short one. The forest read it once, and not aloud."
+ACT_3_CLOSE_2,"Düdük iki kere çaldı. Birincisi vardiya içindi. İkincisi, geç kalan ustabaşı için.","The whistle blew twice. The first was for the shift. The second was for the foreman, who was late."
+ACT_3_CLOSE_3,"Yirmi üç lamba söndü. Yirmi dördüncüyü kendisi söndürdü, sonra kapağı kapattı ve merdivenin başında şapkasını çıkardı.",Twenty-three lamps went out. The twenty-fourth he put out himself. Then he shut the glass and took off his hat at the foot of the ladder.
+END_ONE_CHR_001,"Kurye kepini düzeltti. Bir kâğıt daha doldurulacaktı, o kadar. Geç kalmak başka, vazgeçmek başkaydı.","The Courier set the cap straight. It was one more slip to fill in, that was all. Late is one thing. Not going is another."
+END_ONE_CHR_002,"Tavuk Büyücüsü bir kere öttü, denemek için. Hiçbir şey olmadı. Yine de doğuda bir şey kulak kabartmıştı.","The Chicken Mage crowed once, just to try it. Nothing happened. All the same, something in the east had pricked up its ears."
+END_ONE_CHR_003,Buzdolabı Şövalyesi kapağını yokladı. Tabak hâlâ ılıktı. Bir akşam daha beklenebilirdi.,The Fridge Knight tested the door. The plate was still warm. It could be kept for one more evening.
+END_ONE_CHR_004,"Mezarcı Nine dizlerini ovdu. Bir merdiven daha, dedi. Ne merdivenler gömdüm ben.","Granny Gravedigger rubbed her knees. More stairs, she said. I have buried better stairs than these."
+END_ONE_CHR_005,Saatçi vuruşu saydı: bir. Eksik olanları da saydı. Onları da borç defterine yazdı.,"The Clockmaker counted the stroke: one. Then they counted the ones that were missing, and wrote those down as well, under what was owed."
+END_TWO_CHR_001,"İmzalı bir kâğıt, geri verilmiş bir koli. Kurye ikisini de çantasına koydu. İmza, imzaydı.",A signed slip and a parcel handed back. The Courier put both in the bag. A signature is a signature.
+END_TWO_CHR_002,Tavuk Büyücüsü doğuya döndü ve bekledi. Öğrencisi uyuklayan bir hoca kadar sabırlıydı.,"The Chicken Mage turned to the east and waited, with the patience of a teacher whose only pupil has dozed off."
+END_TWO_CHR_003,Kapağın aralığından sızan ışık bir ton sarardı. İçeride biri sofraya ikinci bir kaşık koymuş gibiydi.,"The light at the edge of the Fridge Knight's door went a shade more yellow, as if somebody inside had laid a second spoon."
+END_TWO_CHR_004,"Bu adreste biri yokmuş, dedi Mezarcı Nine. Ben de kocama öyle dedim, kırk gün. Sonra gidip getirdim.","No one at this address, said Granny Gravedigger. I said that about my husband too, for forty days. Then I went and fetched him."
+END_TWO_CHR_005,"İki vuruş. Saatçi elini duvara koydu ve mekanizmanın utandığını duydu. Az kaldı, dedi ikisine de.","Two strokes. The Clockmaker laid a hand on the wall and felt the works hesitate. Nearly, they said, to it and to him."
+END_HOME_CHR_001,"Kurye levhayı kolunun yeniyle sildi. Sonra çantasını sandalyenin arkasına astı, çünkü masada on dört mektup vardı ve hepsi yakındı.","The Courier rubbed the plate with a sleeve. Then the bag went over the back of the chair, because there were fourteen letters on the desk and all of them were local."
+END_HOME_CHR_002,Tavuk Büyücüsü sandalyeyi bir yana çekti ve arkalığına kondu. Oradan doğu görünüyordu.,The Chicken Mage moved the chair aside and took the back of it for a perch. You could see the east from there.
+END_HOME_CHR_003,"Buzdolabı Şövalyesi masanın yanında dik durdu. İlk gün üç kişi dilekçe, bir kişi de tereyağı bıraktı.","The Fridge Knight stood upright beside the desk. On the first day three people left petitions, and one left butter."
+END_HOME_CHR_004,"Mezarcı Nine çekmeceleri tek tek açtı. Bunların hepsi bana kaldı desene, dedi, ve kollarını sıvadı.","Granny Gravedigger opened the drawers one after another. So I'm to see to all of you as well, she said, and rolled up her sleeves."
+END_HOME_CHR_005,Saatçi durdurma kolunu yerinden söktü ve çekmecenin en dibine koydu. Anahtarı postaya verdi.,The Clockmaker unscrewed the lever that stops the clock and put it at the very back of a drawer. The key they sent off by post.
+SLIP_TITLE_2,İKİNCİ DENEME,SECOND ATTEMPT
+SLIP_TITLE_3,SON BİLDİRİM,FINAL NOTICE
+SLIP_BODY_2,İmzalayacak biri bulunana dek geri dönülecek.,To be brought back until there is someone to sign for it.
+SLIP_BODY_3,Bundan sonra başka kâğıt gelmeyecek.,There will be no further slips.
+SLIP_LINE,Kime: Posta Müdürü,To: the Postmaster

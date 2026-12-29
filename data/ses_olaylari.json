@@ -11219,6 +11219,27 @@
     3.0
    ]
   },
+  "tebesir": {
+   "ses": [
+    "SFX_066"
+   ],
+   "ton": 1.7,
+   "perde": 0.05,
+   "en_cok": 1,
+   "bekleme": 1.0,
+   "onem": 3
+  },
+  "koli_isinir": {
+   "ses": [
+    "SFX_111"
+   ],
+   "ton": 1.6,
+   "db": -7,
+   "perde": 0.02,
+   "en_cok": 1,
+   "bekleme": 2.0,
+   "onem": 5
+  },
   "sayfa_cevrilir": {
    "ses": [
     "SFX_239"

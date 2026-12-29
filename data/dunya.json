@@ -1,0 +1,29 @@
+{
+ "not": "Dünyanın hâli (GDD 19 'Dünyada ne değişir', 16 'Sonlar'); okuyan: core/world.gd. haller: kaçıncı deneme (1b: ikincisi teslim edildi) ya da seçilen son. tan: doğu ufkunun açıklığı, gunes: ufuktan çıkan güneş, acik: göğün aydınlanması, ay_boy / ay_alcak: ay, isik: ortam ışığının çarpanı, isin: ortam renginin tana karışması, goz: canavar gözündeki altının payı, kor: ölünce gözün parlama süresi. Yeraltında gök değişmez.",
+ "haller": {
+  "1": {"tan": 0.34, "tan_renk": "c07a6a", "gunes": 0.0, "acik": 0.0, "ay_boy": 1.0, "ay_alcak": 0.11, "isik": 1.0, "isin": 0.0, "goz": 0.34, "kor": 1.15},
+  "1b": {"tan": 0.46, "tan_renk": "d08a6c", "gunes": 0.0, "acik": 0.04, "ay_boy": 1.0, "ay_alcak": 0.13, "isik": 1.02, "isin": 0.04, "goz": 0.4, "kor": 1.2},
+  "2": {"tan": 0.8, "tan_renk": "f09a5c", "gunes": 0.0, "acik": 0.05, "ay_boy": 0.0, "ay_alcak": 0.0, "isik": 1.08, "isin": 0.16, "goz": 0.68, "kor": 1.6},
+  "teslim": {"tan": 1.0, "tan_renk": "ffb468", "gunes": 1.0, "acik": 0.2, "ay_boy": 0.0, "ay_alcak": 0.0, "isik": 1.7, "isin": 0.6, "goz": 0.9, "kor": 1.8},
+  "iade": {"tan": 0.62, "tan_renk": "ffc478", "gunes": 0.0, "acik": 0.08, "ay_boy": 0.8, "ay_alcak": 0.06, "isik": 1.1, "isin": 0.12, "goz": 0.8, "kor": 1.7}
+ },
+ "nufus": 37,
+ "koy_isik": 0.05,
+ "koy_sus": [
+  [["fener", 1.1, 8.9, 200, 0.95], ["kasalar", -10.2, -5.0, 60, 0.85]],
+  [["fici", -5.0, -6.3, 30, 0.9], ["cuval", -5.7, -6.0, 110, 0.85]],
+  [["fener", 10.2, -8.6, 160, 0.95], ["odun", 9.6, -6.9, 60, 0.9]],
+  [["cuval", -9.9, -2.0, 20, 1.0], ["kasalar", -5.2, -7.2, 170, 0.8]]
+ ],
+ "menu": {
+  "not": "Açılış menüsünün bakışı: varılan perdenin havası köye kadar gelir. goz, bak: kamera; renk: havanın tonu ve payı; toz: [adet, boy, renk, inme hızı, savrulma].",
+  "1": {"goz": [-1.0, 2.3, 8.4], "bak": [-3.4, 1.55, 0.0]},
+  "2": {"goz": [1.6, 2.0, 7.6], "bak": [-2.6, 1.7, -1.0], "renk": ["2f9a90", 0.8], "toz": [220, 0.3, "6ce4ffff", -0.16, 0.5]},
+  "3": {"goz": [-2.6, 2.7, 7.4], "bak": [-3.8, 1.5, -1.0], "renk": ["86aee6", 0.8], "toz": [600, 0.17, "dcecffff", 1.3, 0.6]},
+  "4": {"goz": [0.4, 1.5, 8.8], "bak": [-3.2, 2.3, 0.0], "renk": ["1f8f86", 0.9], "toz": [180, 0.2, "8cffe8ff", -1.5, 0.15]},
+  "teslim": {"goz": [-3.4, 2.0, 7.8], "bak": [-5.0, 2.35, 0.0], "gunes_yer": [0.33, 0.12], "toz": [46, 0.045, "ffe2a0c0", 0.05, 0.4]},
+  "iade": {"goz": [1.7, 1.75, -3.5], "bak": [-1.0, 1.9, -8.0], "toz": [30, 0.035, "ffd890b0", 0.04, 0.2]}
+ },
+ "memur_iste": [2.4, 9.4],
+ "elif_adim": 1.1
+}

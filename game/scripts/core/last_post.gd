@@ -48,7 +48,7 @@ func attempt() -> int:
 ## Perdenin kapanış sözü saatin vuruşuna uyar: bir, iki, üç; iadede ayrı (road.gd).
 func close_key(key: String) -> String:
 	if main.map_id != MAP or _attempt == 0:
-		return key
+		return main.Hero.World.page(key)
 	return "%s_%d" % [key, 2 if _attempt == 1 else (3 if ending == "teslim" else 4)]
 
 func _process(delta: float) -> void:
@@ -128,6 +128,7 @@ func _told() -> void:
 	journey.deneme = maxi(journey.deneme, _attempt + 1)
 	if ending != "":
 		journey.son = ending
+	main.Hero.World.learn(main.hero.difficulty, journey) # Dünya bir adım daha gerçek (core/world.gd).
 	_strikes = _attempt + 1
 	_strike = 0.8
 	var swarm: RefCounted = main.swarm_view.swarm

@@ -13,6 +13,9 @@ global uniform vec4 bolge_derin : source_color;
 global uniform vec3 kahraman_yer;
 const mat4 NOKTA = mat4(vec4(0.03, 0.53, 0.16, 0.66), vec4(0.78, 0.28, 0.91, 0.41), vec4(0.22, 0.72, 0.09, 0.59), vec4(0.97, 0.47, 0.84, 0.34));
 #endif
+#ifdef POZLU
+global uniform float goz_altin; // Yeşil gözdeki altının payı (core/world.gd): varmaya yakınlık.
+#endif
 #ifdef ISIKLI
 varying flat vec4 isik; // Parlayan köşe: rengi ve 1.
 #endif
@@ -126,6 +129,14 @@ void fragment() {
 	if (isik.a > 0.5) {
 		ALBEDO = vec3(0.0);
 		EMISSION = isik.rgb;
+#ifdef POZLU
+		if (goz_altin > 0.0) { // Altın benekler gözde ağır ağır yer değiştirir; payı arttıkça yeşili örter.
+			float yesil = smoothstep(0.04, 0.28, isik.g - max(isik.r, isik.b * 0.9));
+			vec3 q = govde * 34.0;
+			float benek = 0.5 + 0.25 * (sin(q.x + 1.7 * sin(q.y * 0.8 + TIME * 0.7)) + sin(q.z + 1.3 * sin(q.x * 0.9 - TIME * 0.5) + q.y));
+			EMISSION = mix(EMISSION, vec3(1.0, 0.56, 0.10) * isik.g * 1.15, smoothstep(1.02 - goz_altin, 0.86 - goz_altin, benek) * yesil);
+		}
+#endif
 	}
 #endif
 }

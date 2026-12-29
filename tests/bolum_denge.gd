@@ -83,3 +83,20 @@ func test_mana_iksiri_kemeri_doldurmaz() -> void:
 	t.check(bag.potions("can") == 2, "can iksirine yer kalmadı")
 	loot.player.free()
 	loot.free()
+
+class Stage:
+	extends Node
+	var player := Node3D.new()
+
+## Görünüm hafızası daha ilk çizimden önce yazılmış canavar (4. perde yönünü yazar) sesi durdurmaz.
+func test_cizilmeden_yazilan_gorunum_sesi_bozmaz() -> void:
+	var s: RefCounted = t._swarm()
+	s.spawn("ENM_001", Vector3(1, 0, 0), 0.0)
+	s.look[0]["face"] = 1.0
+	var sounds: RefCounted = load("res://game/scripts/fx/creature_sounds.gd").new()
+	sounds.main = Stage.new()
+	sounds.swarm = s
+	sounds.tick(1.0)
+	t.check(not s.look[0].has("ses_at"), "çizilmemiş canavar dinlendi")
+	sounds.main.player.free()
+	sounds.main.free()

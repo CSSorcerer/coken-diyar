@@ -155,6 +155,9 @@ func _process(_delta: float) -> bool:
 		if safe and args[0] != "kasaba": # Konak
 			main.town.enter(Vector3.INF, args[0])
 		elif not safe:
+			if OS.has_environment("KAT"): # Oyun sonunun derin katı: KAT=18 bash tools/olcum.sh MAP_020 0
+				main.road.office.next = int(OS.get_environment("KAT"))
+				main.road.office.order = (root.get_node("Db").get_data("MAP_020")["kademe"]["serhler"] as Dictionary).keys()
 			main.load_map(args[0])
 			main.town.return_at = Vector3.INF
 			main.town._set_zone(false)

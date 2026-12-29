@@ -118,7 +118,8 @@ func damage_of(id: String) -> float:
 
 ## Yarıçap ya da menzil: seviye ve "alan" artışıyla.
 func reach(id: String, key := "yaricap") -> float:
-	return stats.value("alan", Engine_.num(skills[id], key, maxi(rank(id), 1), 1.0))
+	var loud: float = stats.total("nara") if key == "yaricap" and skills[id].get("davranis", "") in ["nova", "aura", "patlama"] else 0.0
+	return stats.value("alan", Engine_.num(skills[id], key, maxi(rank(id), 1), 1.0)) * (1.0 + loud)
 
 func mana_of(id: String) -> float:
 	return Engine_.num(skills[id], "mana", maxi(rank(id), 1))

@@ -1,0 +1,29 @@
+{
+ "id": "ITM_188",
+ "ad": "Düdük",
+ "yuva": "muska",
+ "seviye": 26,
+ "gerekli_seviye": 19,
+ "temel": {
+  "stat": "yetenek_hasar",
+  "artis": 0.15
+ },
+ "boyut": [
+  1,
+  1
+ ],
+ "simge": {
+  "tur": "amulet",
+  "renk": "c0c8d0",
+  "malzeme": "tin"
+ },
+ "sabit": {
+  "can": 0.1,
+  "direnc_hepsi": 0.08
+ },
+ "resim": "ESYA",
+ "etki": {
+  "tur": "duduk",
+  "oran": 0.35
+ }
+}

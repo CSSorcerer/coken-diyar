@@ -646,7 +646,9 @@ func test_koruyan_gucler() -> void:
 func test_her_guc_bilinir_ve_set_gucu() -> void:
 	var l: RefCounted = t._loot()
 	var inv: RefCounted = _bag(l)
-	var source := FileAccess.get_file_as_string("res://game/scripts/combat/powers.gd")
+	var source := ""
+	for file: String in ["powers", "powers_late", "war"]:
+		source += FileAccess.get_file_as_string("res://game/scripts/combat/%s.gd" % file)
 	for id: String in l.items:
 		var effect: Dictionary = l.items[id].get("etki", {})
 		t.check(effect.is_empty() or source.contains("\"%s\"" % effect["tur"]), "%s gücü yazılmamış" % id)

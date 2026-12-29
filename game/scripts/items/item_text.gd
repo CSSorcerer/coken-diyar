@@ -129,7 +129,7 @@ static func effect_line(effect: Dictionary) -> String:
 		if key == "tur":
 			continue
 		var v := float(effect[key])
-		values[key] = "%d%%" % roundi(v * 100.0) if key in ["sans", "oran", "basamak", "esik", "yavas"] or (key == "hasar" and v < 1.0) or (key == "can" and v < 1.0) else String.num(v, 1).trim_suffix(".0")
+		values[key] = "%d%%" % roundi(v * 100.0) if key in ["sans", "oran", "basamak", "esik", "yavas", "hiz"] or (key == "hasar" and v < 1.0) or (key == "can" and v < 1.0) else String.num(v, 1).trim_suffix(".0")
 	return _t("UI_POWER_" + String(effect["tur"]).to_upper()).format(values)
 
 static func value_text(stat: String, value: float) -> String:

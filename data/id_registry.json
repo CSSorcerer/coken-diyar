@@ -2472,7 +2472,7 @@
  },
  "WPN_018": {
   "ad": "Damga Çekici",
-  "status": "planned"
+  "status": "active"
  },
  "SKL_100": {
   "ad": "İlk Işık",
@@ -3548,6 +3548,170 @@
  },
  "SFX_276": {
   "ad": "yeni deneme damgası: tok basış, ip gerilir, zil uzakta",
+  "status": "active"
+ },
+ "ITM_181": {
+  "ad": "Gönderilmemiş",
+  "status": "active"
+ },
+ "ITM_182": {
+  "ad": "Yosunkapı Terlikleri",
+  "status": "active"
+ },
+ "ITM_183": {
+  "ad": "Okur Lambası",
+  "status": "active"
+ },
+ "ITM_184": {
+  "ad": "On İkincinin Heybesi",
+  "status": "active"
+ },
+ "ITM_185": {
+  "ad": "Yirmi Dört",
+  "status": "active"
+ },
+ "ITM_186": {
+  "ad": "Cemal'in Onuncusu",
+  "status": "active"
+ },
+ "ITM_187": {
+  "ad": "Sıcak Çorba",
+  "status": "active"
+ },
+ "ITM_188": {
+  "ad": "Düdük",
+  "status": "active"
+ },
+ "ITM_189": {
+  "ad": "On Üçüncü Emir",
+  "status": "active"
+ },
+ "ITM_190": {
+  "ad": "Kabaran Su",
+  "status": "active"
+ },
+ "ITM_191": {
+  "ad": "Çeyrek Kala",
+  "status": "active"
+ },
+ "ITM_192": {
+  "ad": "Kara Kenarlı Zarf",
+  "status": "active"
+ },
+ "ITM_193": {
+  "ad": "Geç Vardiya Kasketi",
+  "status": "active"
+ },
+ "ITM_194": {
+  "ad": "Geç Vardiya Ceketi",
+  "status": "active"
+ },
+ "ITM_195": {
+  "ad": "Geç Vardiya Postalı",
+  "status": "active"
+ },
+ "ITM_196": {
+  "ad": "Kâtip Siperliği",
+  "status": "active"
+ },
+ "ITM_197": {
+  "ad": "Mesai Yeleği",
+  "status": "active"
+ },
+ "ITM_198": {
+  "ad": "Gelen Evrak",
+  "status": "active"
+ },
+ "ITM_199": {
+  "ad": "Onay Mührü",
+  "status": "active"
+ },
+ "ITM_200": {
+  "ad": "Başhocanın Değneği",
+  "status": "active"
+ },
+ "ITM_201": {
+  "ad": "Mezuniyet Kepi",
+  "status": "active"
+ },
+ "ITM_202": {
+  "ad": "Kürsü Cübbesi",
+  "status": "active"
+ },
+ "ITM_203": {
+  "ad": "Son Zil",
+  "status": "active"
+ },
+ "ITM_204": {
+  "ad": "Ocakbaşı Satırı",
+  "status": "active"
+ },
+ "ITM_205": {
+  "ad": "Kapak Miğfer",
+  "status": "active"
+ },
+ "ITM_206": {
+  "ad": "Fırın Eldiveni",
+  "status": "active"
+ },
+ "ITM_207": {
+  "ad": "Mutfak Kapısı",
+  "status": "active"
+ },
+ "ITM_208": {
+  "ad": "Bayramlık Kürek",
+  "status": "active"
+ },
+ "ITM_209": {
+  "ad": "Cenaze Şapkası",
+  "status": "active"
+ },
+ "ITM_210": {
+  "ad": "Ütülü Ceket",
+  "status": "active"
+ },
+ "ITM_211": {
+  "ad": "Parlak Ayakkabılar",
+  "status": "active"
+ },
+ "ITM_212": {
+  "ad": "Çırağın İbreleri",
+  "status": "active"
+ },
+ "ITM_213": {
+  "ad": "Büyüteçli Gözlük",
+  "status": "active"
+ },
+ "ITM_214": {
+  "ad": "Alet Kemeri",
+  "status": "active"
+ },
+ "ITM_215": {
+  "ad": "Yedek Zemberek",
+  "status": "active"
+ },
+ "SET_005": {
+  "ad": "Geç Vardiya",
+  "status": "active"
+ },
+ "SET_006": {
+  "ad": "Mesai Saatleri",
+  "status": "active"
+ },
+ "SET_007": {
+  "ad": "Şafak Medresesi",
+  "status": "active"
+ },
+ "SET_008": {
+  "ad": "Sönük Ocak",
+  "status": "active"
+ },
+ "SET_009": {
+  "ad": "Zangoçun Bayramlığı",
+  "status": "active"
+ },
+ "SET_010": {
+  "ad": "Ayarcı Çırağı",
   "status": "active"
  }
 }

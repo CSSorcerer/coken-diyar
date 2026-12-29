@@ -52,6 +52,8 @@ func base_items(slot := "") -> Array:
 
 ## Başka sınıfın silahı düşmez.
 func _ours(id: String) -> bool:
+	if class_id != "" and items[id].get("kahraman", class_id) != class_id: # Kahraman setinin ortak parçası da yalnız sahibine düşer.
+		return false
 	return ClassGear.fits(items[id], class_id if class_id != "" else "CHR_001")
 
 ## Seviyesi yeten eşyalardan; bölgeye yakın olan daha sık. Hiçbiri yetmezse en düşüğü.

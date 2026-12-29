@@ -1,0 +1,26 @@
+{
+ "id": "ITM_194",
+ "ad": "Geç Vardiya Ceketi",
+ "yuva": "zirh",
+ "seviye": 24,
+ "gerekli_seviye": 18,
+ "temel": {
+  "stat": "can",
+  "artis": 0.2
+ },
+ "boyut": [
+  2,
+  3
+ ],
+ "simge": {
+  "tur": "vest",
+  "renk": "c09a58",
+  "malzeme": "quilted wool"
+ },
+ "sabit": {
+  "savunma": 8,
+  "direnc_ates": 0.12
+ },
+ "resim": "ESYA",
+ "set": "SET_005"
+}

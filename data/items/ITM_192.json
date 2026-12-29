@@ -1,0 +1,32 @@
+{
+ "id": "ITM_192",
+ "ad": "Kara Kenarlı Zarf",
+ "yuva": "yan_el",
+ "seviye": 28,
+ "gerekli_seviye": 21,
+ "temel": {
+  "stat": "yetenek_hasar",
+  "artis": 0.2
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "simge": {
+  "tur": "ledger",
+  "renk": "2a2632",
+  "malzeme": "black paper"
+ },
+ "sabit": {
+  "hasar": 0.12,
+  "kritik": 0.04
+ },
+ "resim": "ESYA",
+ "etki": {
+  "tur": "kara_zarf",
+  "her": 8,
+  "basamak": 0.05,
+  "can": 0.025,
+  "en_cok": 8
+ }
+}

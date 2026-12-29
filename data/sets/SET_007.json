@@ -1,0 +1,33 @@
+{
+ "id": "SET_007",
+ "ad": "Şafak Medresesi",
+ "kahraman": "CHR_002",
+ "parcalar": [
+  "ITM_200",
+  "ITM_201",
+  "ITM_202",
+  "ITM_203"
+ ],
+ "bonus": {
+  "2": {
+   "ates_yuzde": 0.2,
+   "mana": 0.12
+  },
+  "3": {
+   "cagri_hasar": 0.3,
+   "etki_sure": 0.2
+  },
+  "4": {
+   "yetenek_hasar": 0.3,
+   "cagri_adet": 1
+  }
+ },
+ "etki": {
+  "4": {
+   "tur": "patlayan_olu",
+   "sans": 0.4,
+   "oran": 0.35,
+   "yaricap": 2.6
+  }
+ }
+}

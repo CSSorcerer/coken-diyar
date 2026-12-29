@@ -1,0 +1,29 @@
+{
+ "id": "ITM_184",
+ "ad": "On İkincinin Heybesi",
+ "yuva": "kemer",
+ "seviye": 15,
+ "gerekli_seviye": 11,
+ "temel": {
+  "stat": "can",
+  "artis": 0.1
+ },
+ "boyut": [
+  2,
+  1
+ ],
+ "simge": {
+  "tur": "strap",
+  "renk": "a0683c",
+  "malzeme": "leather"
+ },
+ "sabit": {
+  "savunma": 5,
+  "can_dolum": 0.8
+ },
+ "resim": "ESYA",
+ "etki": {
+  "tur": "on_ikinci",
+  "adet": 1
+ }
+}

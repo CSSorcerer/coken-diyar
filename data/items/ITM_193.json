@@ -1,0 +1,26 @@
+{
+ "id": "ITM_193",
+ "ad": "Geç Vardiya Kasketi",
+ "yuva": "baslik",
+ "seviye": 24,
+ "gerekli_seviye": 18,
+ "temel": {
+  "stat": "savunma",
+  "artis": 11
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "simge": {
+  "tur": "helm",
+  "renk": "c09a58",
+  "malzeme": "iron,brass"
+ },
+ "sabit": {
+  "isik_hasar": 5,
+  "direnc_buz": 0.1
+ },
+ "resim": "ESYA",
+ "set": "SET_005"
+}

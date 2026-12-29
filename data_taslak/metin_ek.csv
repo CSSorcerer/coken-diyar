@@ -36,7 +36,6 @@ NPC_010_NAME,Ateşçi Yusuf,Yusuf the Stoker
 NPC_012_NAME,Gece Memuru,The Night Clerk
 WPN_016_NAME,Akrep ve Yelkovan,Hour and Minute
 WPN_017_NAME,Sarkaç Asa,Pendulum Staff
-WPN_018_NAME,Damga Çekici,Postmaster's Stamp
 SKL_220_NAME,Tik,Tick
 SKL_220_DESC,Delip geri dönen bir saniye ibresi atar.,"Throw a second. It passes through, and comes back."
 SKL_221_NAME,Yavaş Dakika,Slow Minute

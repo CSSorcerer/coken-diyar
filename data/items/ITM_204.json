@@ -1,0 +1,29 @@
+{
+ "id": "ITM_204",
+ "ad": "Ocakbaşı Satırı",
+ "yuva": "silah",
+ "seviye": 34,
+ "gerekli_seviye": 25,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 22
+ },
+ "boyut": [
+  2,
+  3
+ ],
+ "simge": {
+  "tur": "cleaver",
+  "renk": "8cc4e0",
+  "malzeme": "steel,frost"
+ },
+ "sabit": {
+  "buz_yuzde": 0.12,
+  "can": 0.1
+ },
+ "resim": "ESYA",
+ "set": "SET_008",
+ "kahraman": "CHR_003",
+ "sinif": "CHR_003",
+ "silah": "WPN_013"
+}

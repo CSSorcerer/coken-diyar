@@ -1,0 +1,26 @@
+{
+ "id": "ITM_199",
+ "ad": "Onay Mührü",
+ "yuva": "yuzuk",
+ "seviye": 27,
+ "gerekli_seviye": 20,
+ "temel": {
+  "stat": "yetenek_bekleme",
+  "artis": -0.08
+ },
+ "boyut": [
+  1,
+  1
+ ],
+ "simge": {
+  "tur": "ring",
+  "renk": "9c7ab0",
+  "malzeme": "brass"
+ },
+ "sabit": {
+  "yetenek_hasar": 0.1,
+  "sans": 0.12
+ },
+ "resim": "ESYA",
+ "set": "SET_006"
+}

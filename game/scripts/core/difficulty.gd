@@ -26,7 +26,7 @@ static func power(map: Dictionary) -> float:
 	return value("carpan", 1.0) * pow(float(map["guc"]), value("us", 1.0)) if now != "normal" else float(map["guc"])
 
 static func damage_power(map: Dictionary) -> float:
-	return Acts.damage_power(map) if now == "normal" else pow(power(map), float(rules()["hasar_us"]))
+	return Acts.damage_power(map) if now == "normal" else pow(power(map), float(rules()["hasar_us"])) * value("hasar_kat", 1.0)
 
 ## Bölge kurulurken: sürünün ve ganimetin gücü. `again`: bu boss bu denemede daha önce kesildi mi.
 static func enter(main: Node3D, map: Dictionary) -> void:

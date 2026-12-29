@@ -230,7 +230,7 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 - **Bölge hasar gücü ayrı:** hasar = taban x `guc^0.66` (can ve tecrübe `guc` ile). Yoksa ileri bölgede iki darbede ölünür. Harita `guc` alanı aynı kalır; `swarm.gd: damage_of` üs alır.
 - Seviye sınırı Normal'de 30 olmalı (şimdi `en_cok_seviye` 15; T-F12'de değişir).
 - Silah taban hasarı hedefi: eşya seviyesi s için `10 x 1.048^s` (s12: 17,5 · s24: 31 · s45: 82 · s60: 166).
-- BOS_001 bugünkü sayıyla ~44 sn sürüyor görünüyor (hedef 90-150, 14); değiştirilmedi, T-F16'da oyunda ölçülür.
+- Bu tablo kaba hesaptır. Oyunda ölçülen süreler, ölümler ve boss'lar: 19. Boss canı (T-F16): 1900 / 3500 / 2600 / 1450. Mahzenin (MAP_007) hasar gücü de güç^0,66'dır.
 
 ## Ganimet (perdeye özgü benzersizler; ITM kimliğini T-F15 verir)
 | Perde | Benzersiz (ad · yuva · özellik) |

@@ -128,8 +128,7 @@ func open_drawer() -> void:
 	if Packs.open_road(LOST, open_drawer):
 		main.town.pass_to(LOST)
 
-func door_text() -> String:
-	return tr("UI_OFFICE_DOOR")
+func door_text() -> String: return tr("UI_OFFICE_DOOR")
 
 func suffix() -> String:
 	return " · %s %d" % [tr("UI_FLOOR"), n] if n > 0 and main.map_id == MAP else ""

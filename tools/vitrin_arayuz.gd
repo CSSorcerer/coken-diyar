@@ -118,6 +118,7 @@ func _open(what: String) -> void:
 		"iz2", "iz3": # Konakların görevle değişen köşeleri (town/life_konak.gd).
 			main.quests.state["QST_016"] = {"durum": "bitti", "sayi": 3}
 			main.hero.journey.bosses = ["BOS_001", "BOS_002", "BOS_003"]
+			main.hero.journey.seen = ["ACT_2_OPEN", "ACT_3_OPEN"]
 			main.town.enter(Vector3.INF, "MAP_011" if what == "iz2" else "MAP_015")
 			main.town._place(Vector3(3.4, 0, -3.8) if what == "iz2" else Vector3(-4.6, 0, -3.2))
 		"acilis", "kapanis":
@@ -152,6 +153,7 @@ func _open(what: String) -> void:
 					if not root.get_node("Db").has_id(id):
 						(load("res://tools/vitrin_mekanik.gd") as GDScript).draft(id, root.get_node("Db"))
 			main.hero.journey.bosses = ["BOS_001", "BOS_002", "BOS_003"]
+			main.hero.journey.seen = ["ACT_2_OPEN", "ACT_3_OPEN"]
 			main.hero.journey.seen = ["ACT_2_OPEN", "ACT_3_OPEN", "ACT_4_OPEN"]
 			main.hero.waypoints = ["MAP_009", "MAP_011", "MAP_002", "MAP_015", "MAP_003", "MAP_017", "MAP_019", "MAP_004", "MAP_006"]
 			main.town.enter(Vector3.INF, "MAP_019")

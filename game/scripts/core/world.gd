@@ -118,6 +118,11 @@ static func extras(place: String) -> Array:
 			out += row
 	return out
 
+## Yerin süsleri, dünyanın bu hâliyle: eklenenler ve sönen lambalar (Kuyubaşı'nın rafı, vardiya bitince).
+static func furniture(place: String, props: Array) -> Array:
+	var gone: Array = data()["sonen"].get(place, []) if bosses >= 3 or son != "" else []
+	return props.filter(func(row: Array) -> bool: return not (row[0] == "isik" and gone.has([float(row[1]), float(row[2])]))) + extras(place)
+
 ## Kahraman bu denemede başka bir sayfa okuyorsa onun anahtarı: ACT_2_OPEN -> ACT_2_OPEN_3.
 static func page(key: String) -> String:
 	var own := "%s_%d" % [key, tier + 1]

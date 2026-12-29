@@ -51,7 +51,7 @@ func build(id: String, field: Dictionary) -> void:
 	people.clear()
 	signs.clear()
 	floor_room.build(plan["izgara"], _karo, 0.0, 1, plan["gorunum"])
-	floor_room.painted.furnish(Furnisher.surround(floor_room.grid, floor_room.tile_size, plan.get("kenar", plan["gorunum"]), 7) + plan["sus"] + World.extras(id))
+	floor_room.painted.furnish(Furnisher.surround(floor_room.grid, floor_room.tile_size, plan.get("kenar", plan["gorunum"]), 7) + World.furniture(id, plan["sus"]))
 	Models.kept = own
 	for row: Array in plan.get("tabela", []):
 		signs.append({"anahtar": row[0], "yer": Vector3(row[1], 0, row[2])})

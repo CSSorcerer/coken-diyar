@@ -88,6 +88,10 @@ func test_nufus() -> void:
 	World.learn("normal", _road(3, "iade"))
 	t.check(World.population() == 49, "eski denemeye dönünce de azalmaz")
 	t.check(World.extras("").size() == 8 and World.extras("MAP_011").is_empty(), "süs yalnız köye gelir")
+	var hub: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/maps/MAP_015.json"))["sus"]
+	t.check(World.furniture("MAP_015", hub).size() == hub.size() - 2, "vardiya bitince raftaki lambalar söner")
+	World.learn("normal", _road(0, "", ["BOS_001"]))
+	t.check(World.furniture("MAP_015", hub).size() == hub.size(), "vardiya sürerken lambalar yanar")
 	World.learn("normal", _road())
 
 func test_yer_yeniden_kurulur() -> void:

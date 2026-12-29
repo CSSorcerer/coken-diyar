@@ -14,7 +14,7 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 
 | | Kurye | Chicken Mage | Fridge Knight | Granny | Clockmaker |
 |---|---|---|---|---|---|
-| Can / kaynak | 100 / 50 | 82 / 80 | 160 / 60 | 125 / 50 | 88 / 65 |
+| Can / kaynak | 100 / 50 | 82 / 80 | 160 / 60 | 125 / 50 | 100 / 65 |
 | Hız | 6,0 | 5,9 | 5,2 | 5,5 | 6,1 |
 | Uzaklık | uzak | uzak | dibinde | dibinde, tuzakla orta | dibinde ya da kurulumla uzak |
 | Atılma | düz atılış, yanan iz | süzülme, boşluk aşar | omuz, vurur | yerin altından | anında atlar |

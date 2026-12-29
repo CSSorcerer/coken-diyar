@@ -5,7 +5,7 @@ extends SceneTree
 ## `PAKET=klasör`: ana paketten açılır; önce paketsiz kasaba ve MAP_009 sınanır, sonra paketler klasörden "iner".
 
 const ROAD := ["MAP_009", "MAP_001", "MAP_007", "MAP_008", "MAP_012", "MAP_013", "MAP_016", "MAP_004", "MAP_005"]
-const STAY := 6.0 ## Her bölgede geçen süre (sn).
+const STAY := 10.0 ## Her bölgede geçen süre (sn).
 
 var began := 0
 var last := 0

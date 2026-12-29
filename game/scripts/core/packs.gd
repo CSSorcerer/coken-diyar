@@ -1,5 +1,5 @@
 extends Node
-## Perde paketleri (GDD 11): web sürümünde 2, 3 ve 4. perdenin takımı, canavarı ve müziği ayrı iner (data/paketler.json,
+## Perde paketleri (GDD 11): web sürümünde ilk bölgeden (MAP_009) sonrasının takımı, canavarı ve müziği ayrı iner (data/paketler.json,
 ## tools/paketler.py yazar). Oyuncu önceki perdedeyken arkada indirilir; yola yetişmezse geçişte bekleme ekranı çıkar.
 ## Kurye'den başka kahramanın modeli, atlası ve sesi de böyledir (paket 102, 103): kahraman ekranında seçilince iner, kayıttaki
 ## kahramanınki açılışta (boot.gd). Portreler ana pakettedir.
@@ -9,6 +9,7 @@ signal arrived(act: int)
 
 const List := preload("res://game/scripts/core/pack_list.gd")
 const WaitScreen := preload("res://game/scripts/ui/road_screen.gd")
+const Ahead := preload("res://game/scripts/core/ahead.gd")
 const LOOK_EVERY := 2.0 ## Oyuncunun hangi perdede olduğuna bu aralıkla bakılır (sn).
 const REST := [3.0, 8.0, 20.0, 60.0] ## Başarısız indirmeden sonra bekleme (sn).
 
@@ -163,6 +164,7 @@ func _foresee() -> void:
 	for act in acts:
 		if is_open(act):
 			fetch(act)
+	Ahead.step(main, self)
 
 ## Perdenin oynanabilen bölgesi var mı?
 func is_open(act: int) -> bool:

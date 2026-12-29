@@ -4,6 +4,9 @@
    1
   ],
   "dosya": [
+   "assets/models/MDL_028.glb",
+   "assets/textures/toslayan_renk.jpg",
+   "assets/textures/toslayan_kabartma.png",
    "assets/models/MDL_029.glb",
    "assets/textures/bekci_renk.jpg",
    "assets/textures/bekci_kabartma.png",
@@ -17,6 +20,9 @@
    "assets/models/MDL_061.glb",
    "assets/textures/yasci_renk.jpg",
    "assets/textures/yasci_kabartma.png",
+   "assets/models/MDL_062.glb",
+   "assets/textures/guve_renk.jpg",
+   "assets/textures/guve_kabartma.png",
    "assets/audio/MUS_003.ogg",
    "assets/audio/MUS_005.ogg",
    "assets/audio/MUS_008.ogg",

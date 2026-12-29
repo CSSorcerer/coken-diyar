@@ -8,8 +8,11 @@ const PoseBank := preload("res://game/scripts/enemies/pose_bank.gd")
 const Theme_ := preload("res://game/scripts/map/theme.gd")
 const Town := preload("res://game/scripts/town/town.gd")
 const Save := preload("res://game/scripts/core/save.gd")
+const AutoQuality := preload("res://game/scripts/fx/auto_quality.gd")
 const Warm := preload("res://game/scripts/core/warm.gd")
 const MAIN := "res://game/scenes/main.tscn"
+## Sahnenin betikleri ağaç ağaç derlenir: toplam süre aynı, tek karede donma yok.
+const SCRIPTS := ["enemies/swarm", "enemies/swarm_view", "skills/skill_view", "fx/stage", "fx/atmosphere", "ui/hud", "ui/menu", "map/furnisher", "map/traps", "core/main"]
 const GOLD := Color("ffd894")
 
 var _kept: Array[Resource] = [] ## Oyun sahnesi kurulana dek bellekten düşmesinler.
@@ -19,6 +22,7 @@ var _line: Label
 
 func _ready() -> void:
 	_draw_screen()
+	AutoQuality.begin()
 	await _step(0.0, "UI_BOOT_PAINT")
 	await _hero_here()
 	var ids: Array = Models.at_start(Theme_.of(Db.get_data(Town.FIRST_MAP)["gorunum"]), Save.active_class())
@@ -48,7 +52,10 @@ func _hero_here() -> void:
 
 func _open() -> void:
 	var tree := get_tree()
-	var scene: PackedScene = load(MAIN) # Bütün betikler burada derlenir; kuruluş ve ısınma sonraki karelere kalır.
+	for i in SCRIPTS.size():
+		_kept.append(load("res://game/scripts/%s.gd" % SCRIPTS[i]))
+		await _step(0.7 + 0.07 * (i + 1) / SCRIPTS.size(), "UI_BOOT_TOWN")
+	var scene: PackedScene = load(MAIN)
 	await _step(0.78, "UI_BOOT_TOWN")
 	var main: Node = scene.instantiate()
 	await _step(0.8, "UI_BOOT_TOWN")

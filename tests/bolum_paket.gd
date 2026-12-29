@@ -22,10 +22,10 @@ func test_paket_listesi_tam() -> void:
 			t.check(FileAccess.file_exists("res://" + path), path + " yok")
 			t.check(not seen.has(path), path + " iki pakette")
 			seen[path] = true
-	# Listeyi ayrı yoldan sına: ileri perdenin haritalarının takımı ve canavarı ya pakettedir ya 1. perdede de geçer.
+	# Listeyi ayrı yoldan sına: ileri perdenin haritalarının takımı ve canavarı ya pakettedir ya ilk bölgede (paket 0) de geçer.
 	var db: Node = t._db()
 	var looks: Dictionary = (load("res://game/scripts/map/theme.gd") as GDScript).all()
-	var used := {1: {}, 2: {}, 3: {}, 4: {}, 5: {}}
+	var used := {0: {}, 1: {}, 2: {}, 3: {}, 4: {}, 5: {}}
 	for id: String in db.registry:
 		if not id.begins_with("MAP_") or not db.has_id(id):
 			continue
@@ -36,12 +36,12 @@ func test_paket_listesi_tam() -> void:
 		for beast: String in map.get("dusmanlar", []) + ([map["boss"]] if map.has("boss") else []):
 			if db.has_id(beast): # Verisi henüz gelmeyen canavar: core/acts.gd living.
 				used[act][db.get_data(beast)["model"]] = true
-	for act in [2, 3, 4, 5]:
+	for act in [1, 2, 3, 4, 5]:
 		for model: String in used[act]:
-			if model != "" and not used[1].has(model):
-				t.check(PackList.is_late(model), "%s yalnız %d. perdede ama ana pakette" % [model, act])
-	for model: String in used[1]:
-		t.check(not PackList.is_late(model), model + " 1. perdede de geçiyor ama ayrı pakette")
+			if model != "" and not used[0].has(model):
+				t.check(PackList.is_late(model), "%s yalnız %d. pakette geçiyor ama ana pakette" % [model, act])
+	for model: String in used[0]:
+		t.check(not PackList.is_late(model), model + " ilk bölgede de geçiyor ama ayrı pakette")
 	t.check(Models.SETS.has("MDL_070") and PackList.is_late("MDL_070") and PackList.is_late("MDL_081"), "orman ve maden takımı ayrı pakette olmalı")
 	db.free()
 
@@ -79,13 +79,13 @@ func test_bolgeden_cikinca_atlas_duser() -> void:
 func _bare() -> Node:
 	var p: Node = Packs_.new()
 	p.folder = "/tmp/yok_boyle_klasor"
-	p._here = {2: false, 3: true}
+	p._here = {1: true, 2: false, 3: true}
 	return p
 
 func test_indirme_dener_ve_bekler() -> void:
 	var p := _bare()
 	var got: Array = []
-	t.check(not p.has_act(2) and not p.has_act(3) and p.has_act(1), "hazır sayımı")
+	t.check(not p.has_act(2) and not p.has_act(3) and p.has_act(1) and p.has_act(0), "hazır sayımı")
 	p.fetch(2, func(at: float) -> void: got.append(at))
 	p.fetch(3)
 	t.check(p._queue == ([2] as Array[int]) and got == [0.0], "eksik paket bir kez sıraya girer")
@@ -146,7 +146,7 @@ func test_kahraman_paketi() -> void:
 ## Paketi inmemiş kahraman seçilirse beklenir; hazırsa hemen geçilir.
 func test_kahraman_beklenir() -> void:
 	var p := _bare()
-	p._here = {2: true, 3: true, 102: false, 103: true}
+	p._here = {1: true, 2: true, 3: true, 102: false, 103: true}
 	t.check(p.has_hero("CHR_001") and not p.has_hero("CHR_002") and p.has_hero("CHR_003"), "eldeki kahramanlar")
 	var gone := [0]
 	p.open_hero("CHR_003", func() -> void: gone[0] += 1)

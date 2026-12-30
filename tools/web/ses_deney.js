@@ -44,6 +44,18 @@ window.sesDeneyi = (AYAR) => {
   setTimeout(() => yaz(`1 s later: ${durum()}`), 1000);
   window.sesBasildi = true;
  });
+ // Kare saati: görünmeyen sekmede requestAnimationFrame hiç gelmez, setTimeout seyrekleşir; işçinin saati şaşmaz. Yalnız bu deneyde.
+ const asil = window.requestAnimationFrame.bind(window), sira = new Map(); let no = 0, vuran = 0, dondu = 0, hata = 0;
+ (function say() { asil(() => { vuran++; say(); }); })();
+ window.requestAnimationFrame = (f) => { sira.set(++no, f); return no; };
+ window.cancelAnimationFrame = (n) => sira.delete(n);
+ const isci = new Worker(URL.createObjectURL(new Blob(['setInterval(() => postMessage(0), 16)'], { type: 'text/javascript' })));
+ isci.onmessage = () => {
+  const simdi = [...sira.values()]; sira.clear(); dondu += simdi.length;
+  for (const f of simdi) { try { f(performance.now()); } catch (e) { if (!hata++) yaz('FRAME ERROR: ' + (e && e.stack || e)); } }
+ };
+ let nabiz = 0;
+ const atis = setInterval(() => { yaz(`pulse ${++nabiz}: own frames ${dondu}, browser frames ${vuran}, engine frames ${window.sesKare || 0}, page ${document.visibilityState}`); if (nabiz >= 4) clearInterval(atis); }, 5000);
  const motor = new Engine(Object.assign({}, AYAR, {
   canvas: tuval, canvasResizePolicy: 0, focusCanvas: false,
   args: ['--display-driver', 'headless', '--', '--ses-deney'],

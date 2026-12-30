@@ -90,7 +90,7 @@ func add(part: String, at: Vector3, basis: Basis, color := Color.WHITE, cell := 
 	if color != Color.WHITE:
 		entry["ak"] = false
 	if entry["boy"] * basis.get_scale().x > BULKY or at.y < DEEP: # Aşağıdaki ada ekranda daha geniş yer tarar: sıra hesabı onu kıyıda geç gösteriyordu.
-		item["iri"] = entry["boy"] * basis.get_scale().x
+		item["iri"] = entry["boy"] * basis.get_scale().x + (STEP * 0.5 if at.y < DEEP else 0.0)
 		_bulky.append(item)
 	if _cells.has(place):
 		(_cells[place] as Array).append(item)
@@ -212,8 +212,8 @@ func fill(planes: Array[Plane]) -> void:
 				if not item.has("iri") and not (edge and item.has("yatik")):
 					_show(item)
 	for item in _bulky:
-		var at: Vector3 = center(item["hucre"]) + item["kayma"] + Vector3(0, item["iri"] * 0.7, 0)
-		if planes.all(func(p: Plane) -> bool: return p.distance_to(at) < item["iri"] + STEP):
+		var at: Vector3 = center(item["hucre"]) + item["kayma"] + Vector3(0, item["iri"] * 0.7 if item["kayma"].y >= DEEP else 0.0, 0)
+		if planes.all(func(p: Plane) -> bool: return p.distance_to(at) < item["iri"]):
 			_show(item)
 	for id: String in _sets:
 		(_sets[id]["mm"] as MultiMesh).visible_instance_count = _sets[id]["dolu"]

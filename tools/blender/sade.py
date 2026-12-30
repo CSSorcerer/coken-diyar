@@ -4,9 +4,11 @@ taşı ve karı yutuyordu; burada her taş ayrı ayrı azaltılır, boyanın yer
 import bpy, bmesh, math, pathlib, sys
 K = pathlib.Path(__file__).resolve().parents[2]
 HEDEF = {"zemin": 105, "saat": 120, "duvar": 260, "kule": 210, "mantar": 110, "fener": 380, "agac": 620} # parça başına üçgen (dev mantar dışında)
-AYRI = {"MDL_030": HEDEF | {"zemin": 150, "kemikler": 170, "moloz": 130, "kitabe": 330, "lahit": 620, "lahit_kirik": 520, "mumlar": 330, "kule": 170, "vazo": 230, "vazo_kirik": 150, "sutun": 560, "sutun_kirik": 380}, "MDL_070": {"zemin": 116, "duvar": 325, "mantar": 120}, "MDL_091": HEDEF | {"duvar_1": 520, "duvar_3": 480, "duvar_0": 330, "saat_10": 420, "zemin_2": 180, "zemin_13": 180, "zemin_8": 250, "zemin_5": 300, "saat_2": 190, "saat_13": 190},
+AYRI = {"MDL_030": HEDEF | {"zemin": 132, "kemikler": 170, "moloz": 130, "kitabe": 330, "lahit": 620, "lahit_kirik": 520, "mumlar": 330, "kule": 170, "vazo": 230, "vazo_kirik": 150, "sutun": 560, "sutun_kirik": 380}, "MDL_070": {"zemin": 116, "duvar": 325, "mantar": 120}, "MDL_091": HEDEF | {"duvar_1": 520, "duvar_3": 480, "duvar_0": 330, "saat_10": 420, "zemin_2": 180, "zemin_13": 180, "zemin_8": 250, "zemin_5": 300, "saat_2": 190, "saat_13": 190},
     "MDL_090": HEDEF | {"zemin_13": 190, "zemin_7": 135, "zemin_14": 150}, "MDL_080": HEDEF | {"zemin_2": 135}} # Ormanın karosu dört beş ayrı taş ve kök taşır
 
+KABA = {"MDL_030"} # Yassı ve levha kuralı uygulanmayan takım: karosu düz taştır, bütçesi en dar bölgededir.
+yalin = False
 YASSI = 44 # Yassı parçanın en az üçgeni: çember çember kalsın.
 
 def azalt(o, hedef):
@@ -30,7 +32,7 @@ def azalt(o, hedef):
         kose = [x.co for y in f for x in y.verts]; genis = sorted(max(c[a] for c in kose) - min(c[a] for c in kose) for a in range(3))[1]
         kume.append((len(f), sum(x.calc_area() for x in f), genis)); say += 1
     b.to_mesh(o.data); b.free()
-    tam = lambda n, genis: n <= 8 or n <= 40 and genis > 1.25 # Geniş levha zaten az üçgenlidir; azalınca altındaki kara yüz çıkıyordu.
+    tam = lambda n, genis: n <= 8 or not yalin and n <= 40 and genis > 1.25 # Geniş levha zaten az üçgenlidir; azalınca altındaki kara yüz çıkıyordu.
     ufak = sum(n for n, _, g in kume if tam(n, g)); buyuk = [(k, n, a) for k, (n, a, g) in enumerate(kume) if not tam(n, g)]
     kalan = max(hedef - ufak, len(buyuk) * 6); top = sum(math.sqrt(a) for _, _, a in buyuk) or 1
     oran = {k: min(1, max(6, kalan * math.sqrt(a) / top) / n) for k, n, a in buyuk}
@@ -64,7 +66,7 @@ def uygula(o, oran):
     sec = {k for k, _ in parcalar}; bmesh.ops.delete(out, geom=[v for v in out.verts if v[go] in sec], context="VERTS")
     for k, r in parcalar:
         t = ana.copy(); gt = t.verts.layers.int["g"]; bmesh.ops.delete(t, geom=[v for v in t.verts if v[gt] != k], context="VERTS")
-        once = len(t.faces); y = t.copy(); n = yassi(y, orta, o.name)
+        once = len(t.faces); y = t.copy(); n = None if yalin else yassi(y, orta, o.name)
         if n: t.free(); t = y; r = min(1, max(YASSI, r * once) / n)
         else: y.free()
         m = bpy.data.meshes.new("t"); t.to_mesh(m); t.free()
@@ -78,6 +80,7 @@ def uygula(o, oran):
     out.to_mesh(me); out.free(); me.attributes.remove(me.attributes["g"]); return len(me.polygons)
 
 for kimlik in sys.argv[1:]:
+    yalin = kimlik in KABA
     bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=str(K / f"assets/models/{kimlik}.glb")); eski = yeni = 0
     for o in list(bpy.data.objects):
         tur = o.name.split("_")[0]

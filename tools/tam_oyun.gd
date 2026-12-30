@@ -2,7 +2,7 @@ extends "res://tools/denge_sefer.gd"
 ## Baştan sona yürüyen oyun denemesi: bot ışınlanmaz. Kasabada kişilere yürür, görev alır ve verir, geçit taşına ya da kapıya yürür, bölgede görevini yapar,
 ## merdiveni arar, boss keser, koliyi teslim eder; rastgele anlarda oyunu kapatıp açar ve kaydın aynı kaldığına bakar.
 ## `XDG_DATA_HOME=<kalıcı klasör> KAHRAMAN=CHR_002 TOHUM=3 KAT=4 godot --headless --fixed-fps 30 --script tools/tam_oyun.gd -- <ağaç> [son bölge sırası] [en çok kare]`
-## KAT: hasar ve can katı (hız için; yalnız akış sınanır, denge değil). Aynı klasörle yeniden çalıştırınca kaldığı yerden sürer; bitince "TAM", sorunlar "SORUN" satırıdır.
+## TERS=1: görev almadan ilk boss'u keser, sonra köye dönüp hepsini alır (boss iki kez kesilir). KAT: hasar ve can katı (hız için; yalnız akış sınanır, denge değil). Aynı klasörle yeniden çalıştırınca kaldığı yerden sürer; bitince "TAM", sorunlar "SORUN" satırıdır.
 
 const SKIP := 260 ## Bu kadar karede kıpırdamayan takılmıştır.
 
@@ -88,6 +88,10 @@ func _ready_hero() -> void:
 ## Boss'lara göre sıradaki bölge.
 func _reached() -> int:
 	var best := 0
+	if OS.has_environment("TERS") and main.hero.journey.bosses.has("BOS_001"): # Görevleri boss'tan sonra alır; ilk perde baştan yürünür.
+		for k in 4:
+			if not QUESTS[ROUTE[k]].all(func(id: String) -> bool: return main.quests.status(id) == "bitti"):
+				return k
 	for k in ROUTE.size():
 		if main.hero.waypoints.has(ROUTE[k]):
 			best = maxi(best, k)
@@ -291,7 +295,14 @@ func _in_town() -> void:
 		_bad("kasabada kaldı: hedef %s yakın %s" % [ROUTE[mini(goal_at, 15)], main.town.near])
 		_done_text = "kasabada kaldı"
 	var q: RefCounted = main.quests
-	for person: Dictionary in main.town.people:
+	if OS.has_environment("TERS") and main.hero.journey.bosses.has("BOS_001") and _reached() < 4:
+		goal_at = _reached()
+		if main.town.settlement.place != "": # Köye dön: işler orada.
+			_walk(main.town.waypoint_at)
+			if main.town.near == "gecit":
+				main.town.travel_screen.go("")
+			return
+	for person: Dictionary in main.town.people if not OS.has_environment("TERS") or main.hero.journey.bosses.has("BOS_001") else []:
 		var npc: String = person["veri"]["id"]
 		var offer: String = q.offer_of(npc)
 		if offer == "":

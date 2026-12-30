@@ -96,6 +96,9 @@ func _process(_delta: float) -> bool:
 		if todo.is_empty():
 			return false
 		main.town._place(todo[0][1])
+		if OS.has_environment("KALITE2"): # Oyun içinde kalite değişimi: ikinci duraktan sonra bu kaliteye geçilir.
+			(load("res://game/scripts/core/settings.gd") as GDScript).values["kalite"] = float(OS.get_environment("KALITE2" if lines.size() % 2 else "KALITE"))
+			call_group("goruntu", "apply_quality")
 		main.camera.follow(main.player)
 		main.camera.set_process(not OS.has_environment("YAKIN"))
 		if OS.has_environment("YAKIN"): # Oyun kamerasının bu kadarı uzaklıkta; süsün kendisi ortada.

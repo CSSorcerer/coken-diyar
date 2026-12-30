@@ -4,7 +4,7 @@ taşı ve karı yutuyordu; burada her taş ayrı ayrı azaltılır, boyanın yer
 import bpy, bmesh, math, pathlib, sys
 K = pathlib.Path(__file__).resolve().parents[2]
 HEDEF = {"zemin": 105, "saat": 120, "duvar": 260, "kule": 210, "mantar": 110, "fener": 380, "agac": 620} # parça başına üçgen (dev mantar dışında)
-AYRI = {"MDL_030": HEDEF | {"zemin": 150, "kemikler": 170, "moloz": 130, "kitabe": 330, "lahit": 620, "lahit_kirik": 520, "mumlar": 330, "kule": 170, "vazo": 230, "vazo_kirik": 150, "sutun": 560, "sutun_kirik": 380}, "MDL_070": {"zemin": 116, "duvar": 325, "mantar": 120}, "MDL_091": HEDEF | {"saat_10": 420, "zemin_2": 180, "zemin_13": 180, "zemin_8": 250, "zemin_5": 300, "saat_2": 190, "saat_13": 190},
+AYRI = {"MDL_030": HEDEF | {"zemin": 150, "kemikler": 170, "moloz": 130, "kitabe": 330, "lahit": 620, "lahit_kirik": 520, "mumlar": 330, "kule": 170, "vazo": 230, "vazo_kirik": 150, "sutun": 560, "sutun_kirik": 380}, "MDL_070": {"zemin": 116, "duvar": 325, "mantar": 120}, "MDL_091": HEDEF | {"duvar_1": 520, "duvar_3": 480, "duvar_0": 330, "saat_10": 420, "zemin_2": 180, "zemin_13": 180, "zemin_8": 250, "zemin_5": 300, "saat_2": 190, "saat_13": 190},
     "MDL_090": HEDEF | {"zemin_13": 190, "zemin_7": 135, "zemin_14": 150}, "MDL_080": HEDEF | {"zemin_2": 135}} # Ormanın karosu dört beş ayrı taş ve kök taşır
 
 YASSI = 44 # Yassı parçanın en az üçgeni: çember çember kalsın.

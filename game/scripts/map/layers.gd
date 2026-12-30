@@ -47,7 +47,6 @@ func define(part: String, mesh: Mesh, mat: Material = null, shadow := false) -> 
 	mm.mesh = mesh
 	node.multimesh = mm
 	node.material_override = mat
-	# Kendi seçimimizi yapıyoruz; motorun kutu hesabı gerekmez.
 	node.custom_aabb = AABB(Vector3(-400, -60, -400), Vector3(800, 120, 800))
 	if not shadow:
 		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -58,10 +57,22 @@ func define(part: String, mesh: Mesh, mat: Material = null, shadow := false) -> 
 func _known(part: String) -> Dictionary:
 	if not _sets.has(part):
 		var id := part if part.contains(":") else kit + ":" + part
-		var thin := Settings.quality() == 0
-		define(part, Models.lean(id) if thin else Models.mesh(id), null, true)
-		_sets[part]["sade"] = thin and Models.lean(id) != Models.mesh(id)
+		define(part, Models.lean(id) if Settings.quality() == 0 else Models.mesh(id), null, true)
+		_sets[part]["sade"] = Settings.quality() == 0 and Models.lean(id) != Models.mesh(id)
+		_sets[part]["model"] = id
 	return _sets[part]
+
+func _ready() -> void:
+	add_to_group("goruntu")
+
+## Kalite oyunda değişti: sade takım ile aslı yer değiştirir, eskinin ağı kalmaz.
+func apply_quality() -> void:
+	for entry: Dictionary in _sets.values():
+		if entry.has("model"):
+			var mesh: Mesh = Models.lean(entry["model"]) if Settings.quality() == 0 else Models.mesh(entry["model"])
+			entry["sade"] = mesh != Models.mesh(entry["model"])
+			(entry["mm"] as MultiMesh).mesh = mesh
+	_seen.origin = Vector3.INF
 
 ## Sonradan eklenecekler için boş yer: ekleme anında takılma olmasın.
 func reserve(part: String, count: int) -> void:
@@ -147,10 +158,9 @@ func refresh(camera: Camera3D) -> void:
 		return
 	_seen = eye
 	# Kutu yalnız görünen yeri sarar: motor uzaklığı bilir ve gözün ayırmayacağı kadar yalın ağı (LOD) kendisi seçer.
-	var box := _frame(eye.origin)
 	var level := Settings.quality()
 	var spare := level == 0 and Models.has_lean(kit)
-	var pixel := _pixel(camera, box)
+	var pixel := _pixel(camera, _frame(eye.origin))
 	for id: String in _sets:
 		var node: MultiMeshInstance3D = _sets[id]["dugum"]
 		if spare:

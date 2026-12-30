@@ -21,7 +21,7 @@ Oyunun kodunun bugün nasıl kurulu olduğunu anlatır.
 | `game/shaders` | 25 gölgelendirici |
 | `data` | Her içerik için bir JSON, ayrıca `denge.json`, `paketler.json`, `id_registry.json` |
 | `assets` | Üretilmiş model, doku, ses, yazı tipi |
-| `localization/metin.csv` | Ekrandaki yazılar (tr, en) |
+| `localization/metin.csv` | Ekrandaki yazılar (`keys,en`; tek dil, K-22) |
 | `tests` | Birim sınamaları ve `*_oyun.gd` tam yürüyüşleri |
 | `tools` | Blender, ses, doku, web ve ölçüm araçları |
 | `docs/gdd` | Ayrıntılı tasarım |
@@ -53,7 +53,7 @@ data/ (JSON)  ->  Db (autoload)
 
 **Sıra önemlidir.** `SoundEvents.hook`, `Feedback.connect_all`dan önce gelmelidir. `load_map`, `road.office`i `road.setup`tan önce kullanır.
 
-Kahraman, zorluk ya da dil değişince `reload_current_scene()` çağrılır: `main` yeniden kurulur, `boot` çalışmaz.
+Kahraman ya da zorluk değişince `reload_current_scene()` çağrılır: `main` yeniden kurulur, `boot` çalışmaz.
 
 ## 4. Bölge, kasaba ve hareket
 

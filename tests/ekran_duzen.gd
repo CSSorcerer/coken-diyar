@@ -1,5 +1,5 @@
 extends "res://tools/vitrin_arayuz.gd"
-## Ekranların düzen sınaması: XDG_DATA_HOME=$(mktemp -d) godot --headless --fixed-fps 60 --script tests/ekran_duzen.gd -- <hepsi|ekran,ekran> <dokun|fare> [1560x720,960x720] [tr] (KAHRAMAN=CHR_005 olur)
+## Ekranların düzen sınaması: XDG_DATA_HOME=$(mktemp -d) godot --headless --fixed-fps 60 --script tests/ekran_duzen.gd -- <hepsi|ekran,ekran> <dokun|fare> [1560x720,960x720] (KAHRAMAN=CHR_005 olur)
 ## Her ekranı her en-boyda açar: düğme ve yazı ekranın içinde mi, birbirine biniyor mu, telefonda basılacak ve okunacak kadar büyük mü, yazı kesiliyor mu, ham kimlik ya da Türkçe kalmış mı?
 
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
@@ -163,11 +163,10 @@ func _letters(text: String, px: int, drawn := false) -> void:
 		_note("yazı küçük (%d): \"%s\"" % [px, text.left(50)])
 	if raw.search(text):
 		_note("ham kimlik: \"%s\"" % text.left(60))
-	if TranslationServer.get_locale() == "en":
-		for c in "ğşıİĞŞçÇöÖüÜ":
-			if text.contains(c):
-				_note("İngilizcede Türkçe harf: \"%s\"" % text.left(60))
-				break
+	for c in "ğşıİĞŞçÇöÖüÜ":
+		if text.contains(c):
+			_note("Türkçe harf: \"%s\"" % text.left(60))
+			break
 
 func _open(what: String) -> void:
 	if what.begins_with("bekle"):
@@ -217,8 +216,7 @@ func _process(_delta: float) -> bool:
 			sizes = [Vector2i(1280, 720), Vector2i(1560, 720), Vector2i(1600, 720), Vector2i(960, 720)]
 		var settings: GDScript = load("res://game/scripts/core/settings.gd")
 		settings.as_phone = touching
-		settings.values["language"] = "tr" if args.has("tr") else "en"
-		TranslationServer.set_locale(settings.values["language"])
+		TranslationServer.set_locale(settings.LANGUAGE)
 		list = ALL + MORE if args[0] == "hepsi" else Array(args[0].split(","))
 		list = list.filter(func(w: String) -> bool: return not (touching and w in ["tus", "ipucu", "kol"]))
 		(load("res://game/scripts/ui/menu.gd") as GDScript).skip = true

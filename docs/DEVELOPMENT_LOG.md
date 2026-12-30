@@ -24,6 +24,13 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
+### 2026-12-30, 0.22.0: Yalnız İngilizce
+- Yapılan: 21 Türkçe kişi adı konuşma, görev, mektup, eşya, canavar ve web açılış yazılarında İngilizce oldu (liste: DECISIONS K-22). Dil düğmesi, `tr` sütunu ve `baslik_tr.webp` kaldırıldı. GDD'deki kişi adları da yenilendi.
+- Neden: kullanıcı istedi.
+- Dokunulan sistemler: arayüz ve ayarlar, yazılar, hikâye verisinin iç adları, web açılışı. Oyun kaydının biçimi değişmedi; ayar dosyasından `language` çıktı.
+- Sınama ve sonucu: `hizli.sh` 376 sınama, 0 hata; yenisi Türkçe ayarlı oyuncunun İngilizce açıldığını ve öteki ayarlarının kaldığını denetler. `ekran_duzen.gd` fare ve dokun, dört en-boyda 0 kusur. eski, son, sonrasi, durus ve dunya (1, 2, teslim, iade) yürüyüşleri temiz. Resimle bakılanlar: ayarlar, satıcı, görevler, köy, son konak.
+- Açık kalan: gerçek telefonda ve Windows'ta denenmedi. `dunya_oyun.gd` `DUNYA` değişkeni verilmeden koşarsa düşer (eski kodda da).
+
 ### 2026-12-30, 0.21.3 (PR 51): Bilinen altı hata (H1-H6)
 - Yapılan: H1 uyanmış söz yeni yuvayı engeller, eskiden bozulmuş eşyanın sözü geri gelir. H2, H3 kaçınılan ya da bloklanan darbe etki bırakmaz, vampiri beslemez; tuzaklar da öyle. H4 dokunulmaz canavar süreli hasardan can kaybetmez, ondan can ve mana emilmez. H5 Ana Zemberek sağ tık bırakılınca boşalır. H6 web açılışı eski pakette beklemez, yenileme düğmesi çıkar; yeni dosya eskisinden kısaysa da hemen anlaşılır.
 - Neden: kullanıcı istedi.

@@ -50,11 +50,9 @@ func test_butun_yetenekleri_calisir() -> void:
 		var b: RefCounted = w[1]
 		var d: Dictionary = b.skills[id]
 		trees[d["agac"]] = trees.get(d["agac"], 0) + 1
-		for locale: String in ["en", "tr"]:
-			TranslationServer.set_locale(locale)
-			t.check(TranslationServer.translate(id + "_DESC") != id + "_DESC", id + ": metin yok")
-			for line in Text.lines(b, id, 2) + Text.synergies(b, id):
-				t.check(not "UI_" in line, "%s: çevirisiz satır %s" % [id, line])
+		t.check(TranslationServer.translate(id + "_DESC") != id + "_DESC", id + ": metin yok")
+		for line in Text.lines(b, id, 2) + Text.synergies(b, id):
+			t.check(not "UI_" in line, "%s: çevirisiz satır %s" % [id, line])
 		t.check(not Text.lines(b, id, 2).is_empty(), id + ": sayılar yazılmalı")
 		for k in 6:
 			_dummy(s, Vector3(1.5 + k * 0.7, 0, 0.3 * (k % 3)))

@@ -98,7 +98,7 @@ Etiket: Kodda doğrulandı (`core/difficulty.gd`, `data/denge.json: zorluk`). Ay
 ## 7. Dünya
 Etiket: Kodda doğrulandı (`data/perdeler.json`, `data/maps/`, `localization/metin.csv`). Ayrıntı: [06](gdd/06_haritalar.md), [17](gdd/17_bolumler.md).  
 Ana ev **Lantern Village**'dır: satıcı, şifacı, bilge, sandık, geçit taşı. Eşyayı ücretsiz tanıyan bilge yalnız buradadır.
-Öteki perdelerin **konağında** satıcı, şifacı, sandık, geçit taşı ve Elif vardır. İyileşmek ücretsizdir.
+Öteki perdelerin **konağında** satıcı, şifacı, sandık, geçit taşı ve Wren vardır. İyileşmek ücretsizdir.
 
 | Perde | Güvenli yer | Bölgeler (sırayla) | Arena ve boss |
 |---|---|---|---|
@@ -148,15 +148,15 @@ Etiket: Kodda doğrulandı (`data/items/`, `items/loot.gd`, `items/sockets.gd`, 
 
 ## 10. Hikâye, görevler ve sonlar
 Etiket: Kodda doğrulandı (`data/quests/`, `core/last_post.gd`, `ui/ending_screen.gd`). Hikâyenin nedeni: [16](gdd/16_hikaye.md).  
-Saat, varmasından korkulan bir haber yüzünden durdurulmuştur. Hiçbir şey varmayınca diyar çöker. Canavarlar yolda kalmış olanlardır. Koli, Postmaster'ın kızı Elif'in hâlâ yanan feneridir. Elif her konakta senden önce belirir.
+Saat, varmasından korkulan bir haber yüzünden durdurulmuştur. Hiçbir şey varmayınca diyar çöker. Canavarlar yolda kalmış olanlardır. Koli, Postmaster'ın kızı Wren'in hâlâ yanan feneridir. Wren her konakta senden önce belirir.
 
-- **25 görev:** 1. perdede 8, 2. perdede 5, 3. perdede 5, 4. perdede 5. Ayrıca Elif'in görevi QST_025 ve oyun sonu görevi QST_026.
+- **25 görev:** 1. perdede 8, 2. perdede 5, 3. perdede 5, 4. perdede 5. Ayrıca Wren'in görevi QST_025 ve oyun sonu görevi QST_026.
 - Görev türleri: kes, topla, kullan, süreyle taşı, katı bitir. Her perdenin açılış ve kapanış yazısı vardır.
 - **24 mektup:** kesilen canavarın yanında ya da oyun sonunda bulunur. Hepsi okununca 2 yetenek puanı ve 2400 altın verir.
 
 **Sonlar:** Normal'de Postmaster koliyi almaz. Nightmare'de imzalar ama geri verir. Hell'de seçim senindir:
 - **Deliver the parcel:** haber varır, güneş doğar.
-- **Return it to Elif:** kız eve gider, kapıya senin adın yazılır.
+- **Return it to Wren:** kız eve gider, kapıya senin adın yazılır.
 
 Her kahramanın kendi son cümlesi vardır. Gökyüzü, köy ve ana menü ilerlemene ve seçtiğin sona göre değişir (`core/world.gd`).
 
@@ -175,7 +175,7 @@ Etiket: yön GDD'den ([08](gdd/08_sanat.md), [09](gdd/09_ses.md), [15](gdd/15_de
 
 - Elle boyanmış görünüm; modeller Blender'da kodla üretilir. 64 model kaydı etkindir.
 - Renk dili: kırmızı oyuncu, yeşil canavar gözü, turuncu tehlike, sıcak sarı fener.
-- Bütün sesler kodla sentezlenir: 268 ses, 23 müzik kaydı. Ekrandaki asıl dil İngilizcedir; Türkçe ayardan seçilir.
+- Bütün sesler kodla sentezlenir: 268 ses, 23 müzik kaydı. Oyun yalnız İngilizcedir (K-22).
 
 **Beş katman kuralı:** her olay hazırlık, an, çevrenin tepkisi, iz ve sesle yaşanır. Biri eksikse iş bitmiş sayılmaz. Yeni her detay dört soruya cevap verir: neden burada, neye tepki verir, ne iz bırakır, zamanla ne olur?
 

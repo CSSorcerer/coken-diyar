@@ -76,7 +76,7 @@ func test_sayfalar() -> void:
 	var file := FileAccess.open("res://localization/metin.csv", FileAccess.READ)
 	while not file.eof_reached():
 		var row := file.get_csv_line()
-		if row.size() >= 3:
+		if row.size() >= 2:
 			rows[row[0]] = row
 	var keys: Array = ["END_CHOICE_DELIVER", "END_CHOICE_RETURN", "END_SLIP_1", "END_SLIP_SORRY", "END_DOOR_TITLE", "ACT_4_CLOSE", "ACT_4_CLOSE_2", "ACT_4_CLOSE_3", "ACT_4_CLOSE_4", "MAP_021_NAME", "LETTER_DELIVER", "LETTER_DELIVER_DO"]
 	for hero: String in ["CHR_001", "CHR_002", "CHR_003", "CHR_004", "CHR_005"]:
@@ -89,7 +89,7 @@ func test_sayfalar() -> void:
 		t.check(ResourceLoader.exists("res://assets/arayuz/%s.webp" % sheet.get_string(1)), "resim yok: " + sheet.get_string(1))
 		t.check(code.contains("\"%s\": [[" % sheet.get_string(1)), "alevi yok: " + sheet.get_string(1))
 	for key: String in keys:
-		t.check(rows.has(key) and rows[key][1] != "" and rows[key][2] != "", "metni eksik: " + key)
+		t.check(rows.has(key) and rows[key][1] != "", "metni eksik: " + key)
 
 func test_kapanis_teslimi_kesmez() -> void:
 	var act: Dictionary = Acts.act(4)

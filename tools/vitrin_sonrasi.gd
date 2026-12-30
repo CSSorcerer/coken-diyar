@@ -1,5 +1,5 @@
 extends SceneTree
-## Oyun sonunun resimleri (arayüzle birlikte): bash tools/vitrin_sonrasi.sh <sahne,sahne> <klasör> [dokun] [tr]
+## Oyun sonunun resimleri (arayüzle birlikte): bash tools/vitrin_sonrasi.sh <sahne,sahne> <klasör> [dokun]
 ## Sahneler: kat<n> (o katın girişi ve şerh fişi) · dovus<n> · patlama · karar<n> · secim · gecit · defter · kapanis · karakter · ip · dolap · dolap2 · kayip · raf:<ad>. Çizim çağrısını da yazar.
 
 var main: Node
@@ -14,7 +14,7 @@ func _process(_d: float) -> bool:
 		args = OS.get_cmdline_user_args()
 		list = args[0].split(",")
 		seed(int(OS.get_environment("TOHUM")) if OS.has_environment("TOHUM") else 3)
-		TranslationServer.set_locale("tr" if args.has("tr") else "en")
+		TranslationServer.set_locale("en")
 		(load("res://game/scripts/core/settings.gd") as GDScript).values["kalite"] = float(OS.get_environment("KALITE")) if OS.has_environment("KALITE") else 2.0
 		(load("res://game/scripts/ui/menu.gd") as GDScript).skip = true
 		main = (load("res://game/scenes/main.tscn") as PackedScene).instantiate()

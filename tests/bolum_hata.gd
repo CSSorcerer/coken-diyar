@@ -168,7 +168,6 @@ func test_bos_tas_gorevi_bitirmez() -> void:
 
 ## Kuşanılan bekleme, koli sayısı ve etki süresi yeteneğe işliyor ama yazısında görünmüyordu.
 func test_yetenek_yazisi_kusami_sayar() -> void:
-	TranslationServer.set_locale("en")
 	var Text: GDScript = load("res://game/scripts/skills/skill_text.gd")
 	var b: RefCounted = t._book("CHR_001")
 	b.raise("SKL_001", 1)
@@ -182,7 +181,6 @@ func test_yetenek_yazisi_kusami_sayar() -> void:
 	b.stats.gear = {"yetenek_bekleme": -0.25, "koli_adet": 1.0}
 	t.check(absf(number.call("UI_SK_BEKLEME") - b.wait_of("SKL_001")) < 0.06 and b.wait_of("SKL_001") < wait, "bekleme yazısı %s, gerçek %s" % [number.call("UI_SK_BEKLEME"), b.wait_of("SKL_001")])
 	t.check(number.call("UI_SK_ADET") == count + 1.0, "koli sayısı yazısı %s" % number.call("UI_SK_ADET"))
-	TranslationServer.set_locale("tr")
 
 ## Fren İzi iri canavarın gövdesine değil, listedeki son canavarın gövdesine bakıyordu.
 func test_iz_iri_canavari_yakar() -> void:

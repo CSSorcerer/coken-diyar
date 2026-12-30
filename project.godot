@@ -39,7 +39,7 @@ theme/custom="res://assets/arayuz/tema.tres"
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://localization/metin.tr.translation", "res://localization/metin.en.translation")
+locale/translations=PackedStringArray("res://localization/metin.en.translation")
 locale/fallback="en"
 locale/test="en"
 

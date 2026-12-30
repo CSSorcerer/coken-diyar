@@ -139,15 +139,15 @@ func test_gorev_yinelenir() -> void:
 	t.check(q.status("QST_026") == "hazir", "bir kat yeter")
 	db.free()
 
-## Yirmi dört mektubun kendisi, akıbeti, rafların ve şerhlerin sözü iki dilde; planlanan boss'un sözü hiçbir yerde yok.
+## Yirmi dört mektubun kendisi, akıbeti, rafların ve şerhlerin sözü tam; planlanan boss'un sözü hiçbir yerde yok.
 func test_metinler() -> void:
 	var text := {}
 	var file := FileAccess.open("res://localization/metin.csv", FileAccess.READ)
 	while not file.eof_reached():
 		var row := file.get_csv_line()
-		if row.size() >= 3:
-			text[row[0]] = [row[1], row[2]]
-			t.check(not row[2].contains("Addressee Unknown"), row[0] + ": tutulmayacak söz")
+		if row.size() >= 2:
+			text[row[0]] = row[1]
+			t.check(not row[1].contains("Addressee Unknown"), row[0] + ": tutulmayacak söz")
 	var keys: Array = ["LETTERS_CLOSE", "LETTERS_CLOSE_TITLE", "TALE_CORAP", "TALE_DOLAP", "MAP_020_NAME", "MAP_022_NAME", "QST_026_WAIT", "TALE_K_ES_SON"]
 	var letters := 0
 	for list: Array in JSON.parse_string(FileAccess.get_file_as_string("res://data/mektuplar.json"))["perde"].values():
@@ -160,4 +160,4 @@ func test_metinler() -> void:
 	for shelf: Dictionary in JSON.parse_string(FileAccess.get_file_as_string("res://data/kayip.json"))["raflar"]:
 		keys += ["TALE_K_" + String(shelf["ad"]), "TALE_K_%s_DO" % shelf["ad"]]
 	for key: String in keys:
-		t.check(text.has(key) and text[key][0] != "" and text[key][1] != "", key + " yazısı eksik")
+		t.check(text.has(key) and text[key] != "", key + " yazısı eksik")

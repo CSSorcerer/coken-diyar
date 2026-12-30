@@ -21,7 +21,7 @@ Perde 2-4: 17 (MAP_002..006, MAP_011..022; odalar ROM_015..060, konaklar, bölge
 ## Yan görevler (1. bölüm)
 | Görev | Yer | Hikâye |
 |---|---|---|
-| QST_005 Undelivered Letter | Mezarlık Yolu | önceki kuryenin mektubu; satıcı verir, Nermin alır |
+| QST_005 Undelivered Letter | Mezarlık Yolu | önceki kuryenin mektubu; satıcı verir, Nell alır |
 | QST_006 Gravedigger's Lamp | Çöken Mezarlık | boş mezarın başında yanan lamba; alınınca çevresindekiler uyanır; ödül lambanın kendisi |
 | QST_007 Names on the Stones | Mezarlık Yolu | adı silinmiş üç taşa mum; mumlar yanık kalır |
 | QST_008 Knock No More | Çöken Mezarlık | kapıyı döven 8 Toslayan |

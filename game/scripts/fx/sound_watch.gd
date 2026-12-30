@@ -25,7 +25,7 @@ var _screens := {} ## Ekran -> açıkken bilinen adı.
 var _ready_skills := {}
 var _trail := false
 var _landing := {} ## Yerine inen karolar.
-var _grid: RefCounted ## `_landing`in ait olduğu bölge.
+var _grid := -1 ## `_landing`in ait olduğu bölge (tohumu): karo nesnesi her bölgede aynıdır, ona bakılmaz.
 
 func setup(main_node: Node, player_of_sound: Node) -> void:
 	main = main_node
@@ -125,8 +125,8 @@ func _traps() -> void:
 ## Düşüp geri gelen karo yerine oturur.
 func _tiles() -> void:
 	var grid: RefCounted = main.room.grid
-	if grid != _grid: # Bölge değişti: eskisinin inen karoları burada yoktur (küçük haritada liste taşar, sesler susardı).
-		_grid = grid
+	if _grid != main.map_seed: # Bölge değişti: eskisinin inen karoları burada yoktur (küçük haritada liste taşar, sesler susardı).
+		_grid = main.map_seed
 		_landing.clear()
 	for tile: int in _landing.keys():
 		if not grid.active.has(tile):

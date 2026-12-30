@@ -44,6 +44,20 @@ func _open() -> bool:
 	if not FileAccess.file_exists("user://save.json"):
 		(load("res://tools/kahraman.gd") as GDScript).pick()
 	_boot()
+	if OS.has_environment("BASLA") and main.hero.level == 1: # Ortadan başla: geçitler, bosslar, seviye, kuşam.
+		stage = int(OS.get_environment("BASLA"))
+		_make_up()
+		for k in stage + 1:
+			if not root.get_node("Db").get_data(ROUTE[k]).has("gecitsiz") and not main.hero.waypoints.has(ROUTE[k]):
+				main.hero.waypoints.append(ROUTE[k])
+		for k: int in {3: 0, 7: 0, 11: 0, 15: 0}:
+			if k < stage:
+				main.hero.journey.mark(main.hero.journey.bosses, {3: "BOS_001", 7: "BOS_002", 11: "BOS_003", 15: "BOS_004"}[k])
+		for k: int in {4: 0, 8: 0, 12: 0}:
+			if k <= stage:
+				main.hero.waypoints.append({4: "MAP_011", 8: "MAP_015", 12: "MAP_019"}[k])
+		_grow()
+		goal_at = _reached()
 	next_quit = randi_range(200, 5000)
 	return false
 
@@ -410,6 +424,7 @@ func _in_field() -> void:
 			_done_text = "çıkış yok"
 		else:
 			main.player.steer = Vector2.ZERO
+			_stuck = 0
 		return
 	if at == goal_at:
 		goal_at += 1
@@ -424,13 +439,15 @@ func _fight(i: int) -> void:
 	if s.count() < _least:
 		_least = s.count()
 		_hunt = n
+	if _flat(s.pos[i]) <= 6.0:
+		_stuck = 0
 	if _flat(s.pos[i]) > 9.0 and wit.reachable(s.pos[i]):
 		main.arsenal_view.mouse_attack = false
 		_walk(s.pos[i])
 		return
 	wit.play(i)
 	if _stuck >= SKIP and _flat(s.pos[i]) > 6.0:
-		_bad("canavara yürürken takıldı: %s -> %s %s" % [main.player.position, s.kind[i], s.pos[i]])
+		_bad("canavara yürürken takıldı: %s -> %s %s · etki %s yön %s taşınıyor %s basılır %s hız %s akıl %s" % [main.player.position, s.kind[i], s.pos[i], main.player.fx.keys(), main.player.steer, main.player.carried, main.room.is_walkable(main.player.position), main.player.haste, str(s.mind[i]).left(200)])
 		_stuck = 0
 		main.town._place(main.room.nearest_safe(s.pos[i]))
 	if n - _hunt == 3600 and s.boss_index() < 0:

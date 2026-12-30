@@ -22,6 +22,7 @@ static func data() -> Dictionary:
 static func wake(save: GDScript) -> String:
 	var hero: Dictionary = save.read().get("kahraman", {})
 	var id: String = save.active_tier()
+	save.bind()
 	learn(id, hero.get("yolculuk", {}))
 	return id
 

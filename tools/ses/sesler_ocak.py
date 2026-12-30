@@ -38,12 +38,12 @@ def _():
     return mix(1.5, *out, (0, creak(1.1, 210, 74, "demir", (30, 9)), .3), (0, band(white(1.2), 60, 260, 1.4) * env(1.2, (0, .2), (.8, 1), (1, 0)), .6))
 
 
-@ses("SFX_208", "zaman durur: tek tik, sonra sağırlık", 1, -15)
+@ses("SFX_208", "zaman durur: tek tik, sonra sağırlık", 1, -15, telefon=6)
 def _():
     s = 2.2
     t = T(s)
-    deaf = np.sin(TAU * 58 * t) * env(s, (0, 0), (.06, 1), (.55, .5), (1, 0), bend=1.2) + .10 * np.sin(TAU * 3120 * t + .4 * np.sin(TAU * 5 * t)) * env(s, (0, 0), (.1, 1), (1, 0))
-    return mix(s + .2, (0, hit("demir", 1.5, 1.8, .10, .2), 1.0), (.012, hit("tahta", .7, 1.6, .16, .3), .9), (.02, thud(92, 34, .10, .5, 2.6, .8), .7), (.03, deaf, .16), (.05, band(white(1.9), 90, 420, 1.3) * env(1.9, (0, .2), (.08, 1), (.4, .5), (1, 0)), .5))
+    deaf = np.sin(TAU * 58 * t) * env(s, (0, 0), (.06, 1), (.55, .5), (1, 0), bend=1.2) + .05 * np.sin(TAU * 3120 * t + .4 * np.sin(TAU * 5 * t)) * env(s, (0, 0), (.1, 1), (1, 0))
+    return mix(s + .2, (0, hit("demir", 1.5, 1.8, .10, .2), 1.0), (.012, hit("tahta", .7, 1.6, .16, .3), .9), (.02, thud(92, 34, .10, .5, 2.6, .8), .7), (.03, deaf, .10), (.05, band(white(1.9), 90, 420, 1.3) * env(1.9, (0, .2), (.08, 1), (.4, .5), (1, 0)), .5))
 
 
 @ses("SFX_209", "çark takırdar: diş dişe geçer", 3, -23)

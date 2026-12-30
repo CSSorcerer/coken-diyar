@@ -100,7 +100,7 @@ func _slip(ci: Control, a: float) -> void:
 	Kit.write(ci, Vector2(-140, -62), tr("SLIP_TITLE_%d" % (tier + 1)), 280, 30, Color(Kit.WAX, a), HORIZONTAL_ALIGNMENT_CENTER, true, false)
 	Kit.draw(ci, "murekkep_1", Rect2(-124, -48, 248, 6), Color(Kit.INK, 0.45 * a))
 	Kit.write(ci, Vector2(-126, -20), tr("SLIP_LINE"), 252, 18, Color(Kit.INK, a), HORIZONTAL_ALIGNMENT_LEFT, false, false)
-	ci.draw_multiline_string(Kit.font(), Vector2(-126, 8), tr("SLIP_BODY_%d" % (tier + 1)), HORIZONTAL_ALIGNMENT_LEFT, 252, 17, 2, Color(Kit.INK, 0.85 * a))
+	Kit.write_lines(ci, Vector2(-126, 8), tr("SLIP_BODY_%d" % (tier + 1)), 252, 17, 2, Color(Kit.INK, 0.85 * a))
 	ci.draw_set_transform(Vector2.ZERO)
 	for n in tier + 1: # Her deneme bir damga: sonuncusu gözünün önünde iner.
 		var land := clampf((_t - 1.0 - n * 0.32) / 0.16, 0.0, 1.0)

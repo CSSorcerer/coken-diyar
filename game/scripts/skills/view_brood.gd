@@ -4,6 +4,7 @@ extends Node3D
 
 const Models := preload("res://game/scripts/map/models.gd")
 const PoseBank := preload("res://game/scripts/enemies/pose_bank.gd")
+const Settings := preload("res://game/scripts/core/settings.gd")
 const ID := "MDL_114"
 const UNITS := {"civciv": 16, "horoz": 2}
 const PARTS := {"yumurta": 24, "kabuk": 32, "tuy": 16, "kazik": 4}
@@ -38,7 +39,7 @@ func build(id: String, units: Dictionary, parts: Dictionary, glow: Dictionary) -
 	for body: MeshInstance3D in scene.find_children("*", "MeshInstance3D", true, false):
 		var part := String(body.name)
 		if part in units:
-			var mesh := PoseBank._mesh(body.mesh, poses)
+			var mesh := PoseBank._mesh(body.mesh, poses, PoseBank.KEEP[Settings.quality()])
 			(mesh.surface_get_material(0) as ShaderMaterial).set_shader_parameter("nur", glow.get(part, 0.0))
 			_add(part, mesh, units[part], true)
 		elif part in parts:

@@ -5,6 +5,7 @@
 - index.html içine dosyaların gerçek boyunu ve içerik özetini yazar: ilerleme çubuğu doğru sayar,
   tarayıcı deposu yeni sürümü özetinden tanır (bayat dosya kalmaz).
 - Perde paketlerini (paket_1.pck...) aynı listeye `sonra` işaretiyle ekler.
+- Ses deneyini (ses_deney.js) sayfanın yanına koyar; yalnız ?ses=1 ile açılınca iner.
 - Açılış resmini sayfanın içine gömer.
 """
 import base64
@@ -42,6 +43,7 @@ def main() -> None:
             sys.exit(f"index.html içinde '{eski}' bir kez olmalı ({html.count(eski)} bulundu)")
         html = html.replace(eski, yeni)
     (yer / "index.html").write_text(html)
+    (yer / "ses_deney.js").write_bytes(pathlib.Path(__file__).with_name("ses_deney.js").read_bytes())
     print(f"WEB: pck {paket['index.pck']['b'] / 1e6:.1f} MB (ham {len(pck) / 1e6:.1f}) + motor {paket['index.wasm']['b'] / 1e6:.1f} MB (ham {len(wasm) / 1e6:.1f}) + sayfa {len(html) / 1e3:.0f} KB" + "".join(f" · {ad} {p['b'] / 1e6:.1f} MB (sonra)" for ad, p in paket.items() if p.get("sonra")))
 
 

@@ -22,6 +22,7 @@ jobs:
         run: |
           godot --headless --script tests/run.gd 2>&1 | tee test.log
           ! grep -q "SCRIPT ERROR" test.log
+          godot --headless --script tests/derle.gd
       - uses: actions/cache@v4
         with:
           path: ~/.local/share/godot/export_templates
@@ -30,6 +31,7 @@ jobs:
       - name: Web indirme boyu sınırı
         run: bash tools/boyut.sh
       - run: node tools/web/dene.mjs build/web
+      - run: node tools/web/telefon.mjs
       - run: bash tools/build_apk.sh
       - uses: actions/upload-artifact@v4
         with:

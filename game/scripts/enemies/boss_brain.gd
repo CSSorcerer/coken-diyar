@@ -42,8 +42,8 @@ static func _summon(s: RefCounted, i: int, data: Dictionary) -> void:
 		if s.count() > int(data["cagri_sinir"]):
 			return
 		var at: Vector3 = s.pos[i] + Vector3(2.2, 0, 0).rotated(Vector3.UP, TAU * n / float(data["cagri"]))
-		if s.ground.is_walkable(at):
-			s.spawn("ENM_001", at, 0.0)
+		if s.ground.is_walkable(at) and s.spawn("ENM_001", at, 0.0):
+			s.Traits.summoned(s, s.count() - 1)
 
 ## Süresi dolan darbeler iner. Oyuncuya vuranların en yüksek hasarını döndürür.
 static func move_slams(s: RefCounted, delta: float, player_pos: Vector3) -> float:

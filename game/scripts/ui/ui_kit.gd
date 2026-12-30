@@ -1,15 +1,12 @@
-extends RefCounted
+extends "res://game/scripts/ui/ui_text.gd"
 ## Arayüz derisi: tek atlas, tema, ortak parçalar ve açılış hareketi. Kullanımı: docs/gdd/10_arayuz.md "Deri".
 ## Atlas parçaları tools/arayuz/ ile üretilir; adları data/arayuz.json'dadır.
 
 const ATLAS: Texture2D = preload("res://assets/arayuz/atlas.webp")
 const FRAMES: Texture2D = preload("res://assets/arayuz/cerceve.webp") ## Uzayan çerçeveler (kenarlı parçalar).
-const THEME: Theme = preload("res://assets/arayuz/tema.tres")
 const STAGE := Vector2(1280, 720) ## Ekranlar bu ölçüde kurulur, geniş ekranda ortalanır.
 const GOLD := Color("f2c878")
-const CREAM := Color("eadfc4")
 const FADED := Color(0.86, 0.8, 0.68, 0.62)
-const INK := Color("2b1a12")
 const WAX := Color("8e1f1c")
 const MARKS := {"MAP_009": "yer_yol", "MAP_001": "yer_mezar", "MAP_007": "yer_zindan", "MAP_008": "yer_arena", "": "yer_koy"} ## Bölge -> haritadaki çizimi.
 
@@ -78,9 +75,6 @@ static func item_icon(id: String, slot: String) -> String:
 static func skill_icon(id: String) -> String:
 	return id if has(id) else "yetenek"
 
-static func font(title := false) -> Font:
-	return THEME.get_font("font", "Baslik") if title else THEME.default_font
-
 # ---------- Çizim (aynı türdekileri art arda çağır: hepsi tek çizim olur)
 static func draw(ci: CanvasItem, name: String, rect: Rect2, tint := Color.WHITE) -> void:
 	if hero != "CHR_001" and (name == "portre" or name.begins_with("yuruyen_")):
@@ -108,12 +102,6 @@ static func nine(ci: CanvasItem, name: String, rect: Rect2, tint := Color.WHITE)
 	var from_sheet := sheet(name)
 	RenderingServer.canvas_item_add_nine_patch(ci.get_canvas_item(), rect, from, from_sheet.get_rid(), Vector2(m[0], m[1]), Vector2(m[2], m[3]),
 		RenderingServer.NINE_PATCH_TILE_FIT, RenderingServer.NINE_PATCH_TILE_FIT, true, tint)
-
-static func write(ci: CanvasItem, at: Vector2, text: String, width: float, px: int, tint := CREAM, align := HORIZONTAL_ALIGNMENT_CENTER, title := false, shadow := true) -> void:
-	var f := font(title)
-	if shadow:
-		ci.draw_string(f, at + Vector2(1, 2), text, align, width, px, Color(0.02, 0.01, 0.03, tint.a * 0.85))
-	ci.draw_string(f, at, text, align, width, px, tint)
 
 # ---------- Ekran kurma
 ## Karartma + ortalanmış 1280x720 sahne. `host._panel` olarak saklanacak kök döner; parçalar `stage(kök)` içine konur.
@@ -171,7 +159,7 @@ static func layer(parent: Control, paint: Callable) -> Control:
 	return c
 
 ## kind: "" deri, "Satir" kâğıt, "Muhur" mum mühür, "Duz" görünmez. icon: atlas parçası.
-static func button(parent: Node, text: String, rect: Rect2, action: Callable, kind := "", px := 22, icon := "") -> Button:
+static func button(parent: Node, text: String, rect: Rect2, action: Callable, kind := "", size := 22, icon := "") -> Button:
 	var b := Button.new()
 	b.text = text
 	b.position = rect.position
@@ -180,33 +168,43 @@ static func button(parent: Node, text: String, rect: Rect2, action: Callable, ki
 	b.focus_mode = Control.FOCUS_NONE
 	b.clip_text = true
 	b.theme_type_variation = kind
-	b.add_theme_font_size_override("font_size", px)
 	if icon != "":
 		b.icon = tex(icon)
 		b.expand_icon = true
 		b.add_theme_constant_override("icon_max_width", int(rect.size.y * 0.72))
+	parent.add_child(b)
+	letter(b, size)
 	b.pressed.connect(func() -> void:
 		b.get_node("/root/Audio").play("SFX_012", randf_range(0.95, 1.08))
 		action.call())
-	parent.add_child(b)
 	return b
+
+## Düğmenin yazısı: telefonda okunacak kadar büyük, uzunsa kutuya sığacak kadar küçük.
+static func letter(b: Button, size: int) -> void:
+	size = px(size)
+	var skin := b.get_theme_stylebox("normal")
+	var room := b.size.x - skin.get_margin(SIDE_LEFT) - skin.get_margin(SIDE_RIGHT) - (b.size.y * 0.72 + 8.0 if b.icon else 0.0)
+	for line in b.text.split("\n"):
+		size = mini(size, fit(line, room, size))
+	b.add_theme_font_size_override("font_size", size)
 
 ## Sağ üstteki kapat mührü: iki çapraz sandık çivisi.
 static func closer(parent: Control, action: Callable, at := Vector2(1196, 8)) -> Button:
-	var b := button(parent, "", Rect2(at, Vector2(76, 76)), action, "Muhur")
+	var edge := tall(76.0)
+	var b := button(parent, "", Rect2((at - Vector2.ONE * (edge - 76.0) * 0.5).max(Vector2(0, 2)), Vector2(edge, edge)), action, "Muhur")
 	b.tooltip_text = parent.tr("UI_CLOSE")
 	b.set_meta("kapat", true)
-	layer(b, func(ci: CanvasItem) -> void: draw_fit(ci, "kapat", Rect2(18, 16, 40, 40)))
+	layer(b, func(ci: CanvasItem) -> void: draw_fit(ci, "kapat", Rect2(edge * 0.5 - 20, edge * 0.5 - 22, 40, 40)))
 	return b
 
 ## kind: "" açık yazı, "Baslik", "Murekkep" (kâğıt üstü), "MurekkepBaslik", "Soluk".
-static func label(parent: Node, text: String, at: Vector2, px := 0, kind := "", tint := Color.TRANSPARENT, width := 0.0) -> Label:
+static func label(parent: Node, text: String, at: Vector2, size := 0, kind := "", tint := Color.TRANSPARENT, width := 0.0) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.position = at
 	l.theme_type_variation = kind
-	if px > 0:
-		l.add_theme_font_size_override("font_size", px)
+	if size > 0:
+		l.add_theme_font_size_override("font_size", px(size))
 	if tint.a > 0.0:
 		l.add_theme_color_override("font_color", tint)
 	if width > 0.0:

@@ -19,6 +19,7 @@ static func strike(s: RefCounted, i: int, now: Dictionary, _hero: Vector3) -> vo
 			var j: int = s.count() - 1
 			s.awake[j] = 1
 			s.mind[j]["cesur"] = true
+			s.Traits.summoned(s, j)
 			if s.defs[s.kind[j]].has("dogus_klip"):
 				s.Moves.play(s.mind[j], s.defs[s.kind[j]]["dogus_klip"], 0.8)
 			s.did.emit("kalk", at, {"id": s.kind[j]})

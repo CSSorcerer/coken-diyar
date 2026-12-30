@@ -25,7 +25,12 @@ def make(kimlik):
     size, loud = 0, []
     for n in range(count):
         s.seed(int(kimlik[4:]) * 100 + n + int(extra.get("tohum", 0)))
-        wave = s.finish(recipe(), hp=extra.get("hp", 38))
+        raw = recipe()
+        if "telefon" in extra:  # Yalnız bas olan ses telefonda da duyulsun.
+            raw = s.lift(raw, extra["telefon"])
+        wave = s.finish(raw, hp=extra.get("hp", 38))
+        if "bas" in extra:  # Baştaki cılız gürültü vuruşu geciktirmesin.
+            wave = s.lead(wave, extra["bas"])
         loud.append(s.loudness(wave))
         path = OUT / name(kimlik, n)
         s.save(path, wave)
@@ -45,8 +50,11 @@ if __name__ == "__main__":
         rows = list(pool.map(make, wanted))
     path = ROOT / "data/id_registry.json"
     reg = json.loads(path.read_text(encoding="utf-8"))
-    for kimlik, ad, *_ in rows:
+    order = list(reg)
+    for kimlik, ad, *_ in rows:  # Sıra bozulmaz: yeni kimlik kendi türünün son küçüğünün ardına girer.
+        if kimlik not in reg:
+            order.insert(max([k for k, v in enumerate(order) if v[:4] == kimlik[:4] and v < kimlik], default=len(order) - 1) + 1, kimlik)
         reg[kimlik] = {"ad": ad, "status": "active"}
-    path.write_text(json.dumps(dict(sorted(reg.items())), ensure_ascii=False, indent=1), encoding="utf-8")
+    path.write_text(json.dumps({k: reg[k] for k in order}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(rows)} ses, {sum(r[2] for r in rows)} dosya, {sum(r[3] for r in rows) / 1024:.0f} KB")
     print("en büyük:", sorted(((r[3] // r[2], r[0], r[1]) for r in rows), reverse=True)[:8])

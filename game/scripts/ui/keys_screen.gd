@@ -54,7 +54,7 @@ func _build() -> void:
 	var n := 0
 	for action: String in InputSetup.REBINDABLE:
 		var key := "…" if _waiting == action else InputSetup.key_name(action)
-		var b := Kit.button(stage, "", Rect2(62 + (n % 2) * 584, 112 + (n / 2) * 62, 572, 58), _wait_for.bind(action), "Satir")
+		var b := Kit.button(stage, "", Rect2(62 + (n % 2) * 584, 108 + (n / 2) * 58, 572, 56), _wait_for.bind(action), "Satir")
 		rows.append([b, tr("UI_ACT_" + action.to_upper()), key])
 		n += 1
 	Kit.layer(stage, func(ci: Control) -> void:
@@ -63,7 +63,7 @@ func _build() -> void:
 		for row: Array in rows:
 			Kit.write(ci, row[0].position + Vector2(26, 36), row[1], 360, 20, Kit.INK, HORIZONTAL_ALIGNMENT_LEFT, false, false)
 			Kit.write(ci, row[0].position + Vector2(400, 36), row[2], 150, 20, Kit.WAX, HORIZONTAL_ALIGNMENT_CENTER, false, false))
-	Kit.button(stage, tr("UI_KEYS_DEFAULT"), Rect2(646, 112 + (n / 2) * 62, 572, 58), _reset, "", 20)
+	Kit.button(stage, tr("UI_KEYS_DEFAULT"), Rect2(646, 108 + (n / 2) * 58, 572, 56), _reset, "", 20)
 
 func _wait_for(action: String) -> void:
 	_waiting = action

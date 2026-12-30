@@ -50,10 +50,18 @@ func _open(id: String) -> void:
 	var p := AudioStreamPlayer.new()
 	p.stream = stream
 	p.bus = "Efekt"
+	p.playback_type = audio.playback
 	p.volume_db = -80.0
 	add_child(p)
 	p.play(rng.randf() * stream.get_length() * 0.9)
 	_beds[id] = {"calar": p, "guc": 0.0}
+
+## Çalma yolu değişti (web_sound.gd): yatak yeniden açılır.
+func again() -> void:
+	for bed: Dictionary in _beds.values():
+		bed["calar"].queue_free()
+	_beds.clear()
+	_name = ""
 
 func call_out(item: Array) -> void:
 	var hero: Vector3 = audio.listener.position

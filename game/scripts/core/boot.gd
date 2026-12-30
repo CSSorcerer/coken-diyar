@@ -11,6 +11,7 @@ const Save := preload("res://game/scripts/core/save.gd")
 const Settings := preload("res://game/scripts/core/settings.gd")
 const AutoQuality := preload("res://game/scripts/fx/auto_quality.gd")
 const Warm := preload("res://game/scripts/core/warm.gd")
+const SoundCheck := preload("res://game/scripts/core/sound_check.gd")
 const MAIN := "res://game/scenes/main.tscn"
 ## Sahnenin betikleri ağaç ağaç derlenir: toplam süre aynı, tek karede donma yok.
 const SCRIPTS := ["enemies/swarm", "enemies/swarm_view", "skills/skill_view", "fx/stage", "fx/atmosphere", "ui/hud", "ui/menu", "map/furnisher", "map/traps", "core/main"]
@@ -22,6 +23,9 @@ var _bar: ColorRect
 var _line: Label
 
 func _ready() -> void:
+	if SoundCheck.wanted(): # Sayfa ?ses=1 ile açıldı: oyun değil, ses deneyi (tools/web/ses_deney.js).
+		add_child(SoundCheck.new())
+		return
 	_draw_screen()
 	AutoQuality.begin()
 	await _step(0.0, "UI_BOOT_PAINT")

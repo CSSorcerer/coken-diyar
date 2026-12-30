@@ -68,11 +68,12 @@ func _choose() -> void:
 		if stream == null:
 			continue
 		stream.set("loop", true)
-		if audio.web and not AudioServer.is_stream_registered_as_sample(stream):
+		if audio.web and audio.playback != AudioServer.PLAYBACK_TYPE_STREAM and not AudioServer.is_stream_registered_as_sample(stream):
 			AudioServer.register_stream_as_sample(stream)
 			await get_tree().process_frame
 		var p := AudioStreamPlayer.new()
 		p.stream = stream
+		p.playback_type = audio.playback
 		p.bus = "Muzik"
 		p.volume_db = -80.0
 		add_child(p)
@@ -80,6 +81,10 @@ func _choose() -> void:
 	for id: String in _layers:
 		_layers[id]["calar"].play()
 	_busy = false
+
+## Çalma yolu değişti (web_sound.gd): takım baştan kurulur.
+func again() -> void:
+	_set = []
 
 ## Büyük ses duyulsun diye müziği kısar.
 func duck(db: float, time: float) -> void:
@@ -93,6 +98,7 @@ func sting(id: String) -> void:
 	if stream == null:
 		return
 	_sting.stream = stream
+	_sting.playback_type = audio.playback
 	_sting.volume_db = 0.0
 	_sting.play()
 	_sting_left = stream.get_length()

@@ -163,7 +163,7 @@ func tick(delta: float) -> void:
 			_letter(shot)
 	var b: Dictionary = swarm.packs.get(Last.KEY, {})
 	for omen: Dictionary in swarm.omens:
-		if omen["ad"] == "asili_iner":
+		if omen["ad"] == "asili_iner" and s.standing(omen["pos"]):
 			_hanging(omen)
 	if not (b.get("guvenli", {}) as Dictionary).is_empty():
 		_shelter(b["guvenli"])

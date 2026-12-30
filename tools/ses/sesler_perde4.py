@@ -46,7 +46,7 @@ def _():
     return mix(.9, (0, whoosh(.5, 220, 2400, .9, .25), 1), *[(k * .035, cloth(.12, 1.6, 9), .4) for k in range(5)], (.05, fire(.7, 34, 1.0) * env(.7, (0, 0), (.1, 1), (1, 0)), .8), (0, thud(150, 62, .05, .2, 2.2, .5), .4))
 
 
-@ses("SFX_231", "cüruf: koyu fokurtu, altında kor", 2, -18)
+@ses("SFX_231", "cüruf: koyu fokurtu, altında kor", 2, -18, telefon=6.5)
 def _():
     s = u(.85, 1.05)
     return mix(s + .1, *[(u(0, s - .25), thud(u(70, 110), u(150, 220), .06, .2, 1.8, .4), u(.4, .9)) for _ in range(6)], (0, fire(s, 12, 1.0) * env(s, (0, 0), (.2, 1), (1, 0)), .5), (0, band(white(s), 60, 260, 1.4) * slow(s, 5, .3, 1) * env(s, (0, 0), (.2, 1), (1, 0)), .6))

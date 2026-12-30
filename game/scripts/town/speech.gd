@@ -30,7 +30,7 @@ func say(id: String, title: String, text: String, head: Vector3) -> void:
 	_at = head
 	_t = 0.0
 	_life = 2.6 + text.length() * 0.06
-	_tall = Kit.font().get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, WIDE - PAD.x * 2.0, 20).y
+	_tall = Kit.font().get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, WIDE - PAD.x * 2.0, Kit.px(20)).y
 	visible = true
 
 func hush() -> void:
@@ -60,4 +60,4 @@ func _draw() -> void:
 	Kit.draw(self, "ip", Rect2(from + Vector2(PAD.x, 42), Vector2(120, 8)), Color(1, 1, 1, a * 0.8))
 	Kit.write(self, from + Vector2(PAD.x, 34), _name, WIDE - PAD.x * 2.0, 23, Color(Kit.WAX, a), HORIZONTAL_ALIGNMENT_LEFT, true, false)
 	var shown := int(_t / PER_LETTER)
-	draw_multiline_string(Kit.font(), from + Vector2(PAD.x, 68), _text.left(shown), HORIZONTAL_ALIGNMENT_LEFT, WIDE - PAD.x * 2.0, 20, -1, Color(Kit.INK, a))
+	Kit.write_lines(self, from + Vector2(PAD.x, 70), _text, WIDE - PAD.x * 2.0, 20, -1, Color(Kit.INK, a), _text.left(shown))

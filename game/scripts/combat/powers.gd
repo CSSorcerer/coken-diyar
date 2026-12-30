@@ -124,7 +124,7 @@ func cheat_death() -> bool:
 func absorb(amount: float) -> float:
 	if not has("mana_kalkani"):
 		return 0.0
-	var part := minf(amount * _num("mana_kalkani", "oran"), vitals.mana * _num("mana_kalkani", "verim"))
+	var part := minf(amount * _num("mana_kalkani", "oran"), maxf(vitals.mana, 0.0) * _num("mana_kalkani", "verim")) # Borçtaki mana (Saatçi) kalkan olmaz.
 	vitals.mana -= part / _num("mana_kalkani", "verim")
 	return part
 

@@ -6,6 +6,8 @@ const LANGUAGES := ["en", "tr"] ## Asıl dil İngilizce; aygıtın diline bakıl
 
 static var values := {"muzik": 0.7, "efekt": 0.8, "language": "en", "sarsinti": true, "tam_ekran": true, "kalite": -1.0, "oto_kalite": -1.0, "cozunurluk": 1.0, "tuslar": {}}
 
+static var as_phone := false ## Sınama: telefon tarayıcısı gibi davran.
+
 static func restore() -> void:
 	if FileAccess.file_exists(PATH):
 		var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(PATH))
@@ -14,7 +16,7 @@ static func restore() -> void:
 				if saved.has(key) and typeof(saved[key]) == typeof(values[key]):
 					values[key] = saved[key]
 	# Tarayıcı tam ekranı yalnız bir dokunuşla açar.
-	if OS.has_feature("web"):
+	if OS.has_feature("web") and not on_phone():
 		values["tam_ekran"] = false
 	apply()
 
@@ -27,13 +29,28 @@ static func quality() -> int:
 
 ## Penceresi olan aygıt (bilgisayar, bilgisayar tarayıcısı).
 static func has_window() -> bool:
-	return OS.has_feature("pc") or (OS.has_feature("web") and not OS.has_feature("web_android") and not OS.has_feature("web_ios"))
+	return not as_phone and (OS.has_feature("pc") or OS.has_feature("web") and not OS.has_feature("web_android") and not OS.has_feature("web_ios"))
+
+## Telefon tarayıcısı: adres çubuğu ekranın yedide birini yer. Tam ekranı sayfa açar (tools/web/kabuk.html: diyarTam), yalnız dokunuşla.
+static func on_phone() -> bool:
+	return as_phone or OS.has_feature("web_android")
+
+static func is_full() -> bool:
+	if OS.has_feature("web_android"):
+		return bool(JavaScriptBridge.eval("!!document.fullscreenElement", true))
+	return values["tam_ekran"]
+
+static func fill_screen() -> void:
+	if OS.has_feature("web_android") and is_full() != values["tam_ekran"]:
+		JavaScriptBridge.eval("window.diyarTam && window.diyarTam(%s)" % str(values["tam_ekran"]), true)
 
 static func change(key: String, value: Variant) -> void:
 	values[key] = value
 	var file := FileAccess.open(PATH, FileAccess.WRITE)
 	if file:
 		file.store_string(JSON.stringify(values))
+	if key == "tam_ekran":
+		fill_screen()
 	apply()
 
 static func apply() -> void:

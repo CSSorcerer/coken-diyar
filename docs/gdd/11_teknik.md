@@ -22,7 +22,8 @@ Kare bütçesi (Düşük kalite, en kalabalık an): çizim çağrısı ≤ 150 �
 - Her görsel kartta bütçe otomatik ölçülür; aşan kart bitmiş sayılmaz. Gerçek zayıf bilgisayarda deneme yapılmadan "hızlı" denmez.
 - Ölçüm: `bash tools/olcum.sh <MAP_xxx|kasaba> <kalite 0-2> [resim.png]`. Boyanmış modeller: `tools/blender/sanat.py`, tek atlas; `--hizli` taslak pişirir.
 - Godot üçgen sayacı, uzak hali (LOD) olan çoklu ağı kaç kopya olursa olsun bir kez sayar. Bütçe sayaca göredir; `olcum` gerçek toplamı da "gerçek" diye yazar. `AYRINTI=30 bash tools/olcum.sh MAP_013 0` onu parça parça döker.
-- **Sade takım** (düşük kalite, hedef gerçek üçgen <= 200 bin): ekranı dolduran karo, duvar, kule, fener ve küçük mantarın az üçgenli hâli `MDL_nnn_sade.glb`dedir; `python3 tools/blender/sade.py MDL_070` asılından üretir (takım değişince yeniden çalıştır, `.import` [params] asılınınkiyle aynı olmalı). Aynı atlası kullanır, `Models.lean` seçer; sadesi olmayan takım eskisi gibi çizilir. 1. perdeninkiler MDL_024 ve MDL_030; karosu dar taşlı zindanın payı daha yüksektir (betikte `AYRI`). Canavarın yalını `pose_bank.gd: KEEP, THIN`. MDL_024 ya da MDL_030 yeniden pişerse önce `alet_tasi.py`, sonra `sade.py`. Godot'nun kendi sade ağı karonun üstündeki taşı ve karı yuttuğu için karoda kullanılmaz.
+- **Sade takım** (düşük kalite, hedef gerçek üçgen <= 200 bin): ekranı dolduran karo, duvar, kule, fener ve küçük mantarın az üçgenli hâli `MDL_nnn_sade.glb`dedir; `python3 tools/blender/sade.py MDL_070` asılından üretir (takım değişince yeniden çalıştır, `.import` [params] asılınınkiyle aynı olmalı). Aynı atlası kullanır, `Models.lean` seçer; sadesi olmayan takım eskisi gibi çizilir. 1. perdeninkiler MDL_024 ve MDL_030; karosu dar taşlı zindanın payı daha yüksektir (betikte `AYRI`). Canavarın yalını `pose_bank.gd: KEEP, THIN`. MDL_024 ya da MDL_030 yeniden pişerse önce `alet_tasi.py`, sonra `sade.py`. Godot'nun kendi sade ağı karonun üstündeki taşı ve karı yuttuğu için karoda kullanılmaz. Yassı parça (kadran, çark, kum) ayrı kuralla azalır (`yassi`), aslıyla yan yana bakış: `tools/sade_bak.gd`.
+- **Görüntü taraması:** `tools/gezinti.sh` (haritaları gezer, resim çeker; `CANAVAR=1`, `YAKIN=0.5`, `KALITE2=2`), `tools/gezinti_tabaka.py` (tek tabaka), `tools/titreme.sh` (üst üste binen yüzey, ekran kenarında belirme).
 - Yakınlık için uzaysal ızgara (hücre 2 m). Çarpışma = daire mesafesi.
 
 ## Web açılışı (telefon, yavaş bağlantı)
@@ -49,7 +50,16 @@ Sınır: ana paket inerken ≤ 18 MB (`index.pck.bin`, gzip), her perde paketi �
 
 ## Test ve derleme (hazır ve denendi)
 - `tests/run.gd`: `test_` ile başlayan her fonksiyon çalışır. Autoload adlarına değil, script'i `load()` ederek eriş.
+- `tests/derle.gd`: oyunun her betiği derleniyor mu? `tests/hizli.sh` ve Actions koşar; run.gd ses düğümü isteyen betikleri göremez.
 - `.github/workflows/derle.yml`: her push'ta doğrulama + test + derleme. Asıl ürün Windows sürümü ("Artifacts"ta `CokenDiyar-Windows`); web sürümü kullanıcının denemesi içindir ve yalnız ana daldan GitHub Pages'e gider.
 - İlk `--import`ta metin.*.translation bulunamadı hatası normaldir, ikinci çalıştırmada kaybolur.
 - Actions hatasında yalnız kırılan adımın son 30 satırına bak.
 - APK (yalnız deneme): `tools/build_apk.sh`, telefondan indirme: https://cssorcerer.github.io/coken-diyar/CokenDiyar.apk. İmza `tools/android/debug.keystore` (herkese açık deneme anahtarı; Play mağazası için gizli anahtar gerekir). Anahtar değişirse güncelleme eskisinin üstüne kurulmaz.
+
+## Web sesi
+- **0.20.0'a dek telefonda hiç ses yoktu.** Sebep Godot'nun açık hatası (github.com/godotengine/godot/issues/119026, 4.3-4.7.2): webde `AudioServer.add_bus()` varsayılan `-1` ile çağrılınca sayfadaki veri yolu dizisi karışır; ardından `set_bus_send(Dunya, Efekt)` Master'ı hoparlörden koparıp kapalı döngü kurar. Bilgisayarda karıştırıcı başka olduğu için duyulmaz.
+- **Kural:** veri yolları yalnız `default_bus_layout.tres`'te kurulur (Master, Muzik, Efekt, Dunya; her yol kendinden öncekine gider). Oyun içinde `add_bus`, `move_bus`, `remove_bus` yasak (tests/bolum_websesi.gd).
+- Webde çalma yolu "örnek" (Sample): zayıf telefonda kare düşse de ses kesilmez. Veri yolu etkileri orada çalışmaz.
+- Kilit: `tools/web/kabuk.html` `diyarSes` pencereye gelen her dokunuşta sesi uyandırır, sekme arkadayken durdurur. Açılamazsa günlüğe yazar.
+- Bekçi: sesler başladığı halde hoparlöre 8 sn hiçbir şey gitmiyorsa oyun "akış" yoluna geçer (`core/web_sound.gd`). Karar çıkınca ölçer sökülür.
+- **Ses deneyi:** oyunun adresi + `?ses=1`. WebGL istemez; düğmeye basılınca olay, müzik ve çevreyi iki yoldan çalar, hoparlöre gideni ölçüp yazar. Son satır `RESULT: 22 right, 0 wrong` olmalı.

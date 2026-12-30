@@ -177,7 +177,7 @@ def _():
     return mix(s + .3, (0, snort(.35), .6), (.18, brute(s, u(58, 68), u(48, 56), [(0, "m"), (.5, "o"), (1, "m")], None, .6, .5), 1))
 
 
-@ses("SFX_043", "Toslayan fark eder", 3, -17)
+@ses("SFX_043", "Toslayan fark eder", 3, -17, telefon=6.5)
 def _():
     s = u(.6, .75)
     a = u(80, 95)
@@ -251,7 +251,7 @@ def _():
     return mix(.8, (0, thud(98, 40, .10, .6, 3, .6), 1.1), (0, hit("tas", 2.8, .8, ring=1.4), .6), (.02, grains(.5, 12, burstlike(.25), "tas", (.2, .6)), .3), (.06, chain(.5, 6), .20), (.1, cloth(.4, .8), .25))
 
 
-@ses("SFX_051", "Bekçi küreği kaldırır", 3, -17)
+@ses("SFX_051", "Bekçi küreği kaldırır", 3, -17, telefon=6)
 def _():
     s = u(.8, .92)
     v = warden(s, [(0, 52), (.7, 84), (1, 88)], [(0, "m"), (.5, "u"), (1, "o")], env(s, (0, 0), (.75, 1), (1, 0)), .5, .5)
@@ -289,8 +289,9 @@ def _():
 
 @ses("SFX_056", "Bekçi ölüleri çağırır", 2, -15)
 def _():
-    s = 1.5
-    chant = sum(warden(s, [(0, f), (.5, f * 1.06), (1, f * .94)], [(0, "u"), (.4, "o"), (.7, "a"), (1, "u")], env(s, (0, 0), (.3, 1), (.8, .8), (1, 0)), .3, .4) * g for f, g in ((58, 1), (87, .5)))
+    s = u(1.35, 1.75)
+    rise = u(1.0, 1.16)
+    chant = sum(warden(s, [(0, f), (.5, f * rise), (1, f * .94)], [(0, "u"), (u(.3, .5), "o"), (u(.6, .8), "a"), (1, "u")], env(s, (0, 0), (.3, 1), (.8, .8), (1, 0)), .3, .4) * g for f, g in ((58, 1), (87, .5)))
     return conv(mix(s + .4, (0, chant, .8), (.4, soil(1.3, 60, (.4, 1.3)), .7), (.2, band(white(1.4), 45, 200, 1.3) * env(1.4, (0, 0), (.6, 1), (1, 0)), .9)), HALL(), .4)
 
 
@@ -325,8 +326,9 @@ def _():
 @ses("SFX_080", "Işık Patlaması salınır", 3, -13)
 def _():
     s = 1.2
-    ring = [(.0, bell(f * u(.995, 1.005), .9, 2.0, .1), g) for f, g in ((440, .16), (659, .10), (880, .07))]
-    boom = tv(white(s), lambda t, f: bp(f, 50, 200 + 6500 * np.exp(-t / .07), 1.1), 512) * decay(s, .18, .002)
+    ring = [(.0, bell(f * u(.995, 1.005), .9, 2.0, .1), g * u(.5, 1.7)) for f, g in ((440, .16), (659, .10), (880, .07))]
+    fall, wide = u(.05, .10), u(4800, 8200)
+    boom = tv(white(s), lambda t, f: bp(f, 50, 200 + wide * np.exp(-t / fall), 1.1), 512) * decay(s, u(.14, .23), .002)
     return mix(s, (0, boom, 1.5), (0, thud(150, 42, .13, .9, 3, .4), 1.0), *ring, (.05, fire(.9, 50) * env(.9, (0, 1), (1, 0), bend=2), .6), (.04, grains(.9, 20, burstlike(.25), "tas", (.15, .7)), .3))
 
 

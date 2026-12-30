@@ -5,7 +5,8 @@ extends Control
 
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const Difficulty := preload("res://game/scripts/core/difficulty.gd")
-const SLIP := Vector2(384, 520)
+static var SLIP: Vector2:
+	get: return Vector2(384, 612) if Kit.phone else Vector2(384, 520)
 const GLOW := [Color(1.0, 0.62, 0.22, 0.85), Color(0.5, 0.42, 1.0, 0.95), Color(1.0, 0.26, 0.12, 0.95)] ## Fişin arkasındaki ışık: fener, ay, tan.
 const PALE := [Color(1, 1, 1), Color(0.93, 0.9, 0.97), Color(1.0, 0.9, 0.84)] ## Kâğıdın tonu.
 const TAKES := ["UI_DIFF_ROW_LEVEL", "UI_DIFF_ROW_RESIST", "UI_DIFF_ROW_MONSTER", "UI_DIFF_ROW_DEATH", "UI_DIFF_ROW_LOOT"]
@@ -57,11 +58,11 @@ func _build() -> void:
 		var id: String = Difficulty.order()[n]
 		var box := _slip(n)
 		var here: bool = id == _hero.get("zorluk", "normal")
-		var b := Kit.button(stage, tr("UI_DIFF_HERE" if here else ("UI_DIFF_GO" if is_open(n) else "UI_DIFF_CLOSED")), Rect2(box.position + Vector2(36, 428), Vector2(312, 74)), _go.bind(n), "", 24)
+		var b := Kit.button(stage, tr("UI_DIFF_HERE" if here else ("UI_DIFF_GO" if is_open(n) else "UI_DIFF_CLOSED")), Rect2(box.position + Vector2(36, SLIP.y - 92.0 - (14.0 if Kit.phone else 0.0)), Vector2(312, Kit.tall(74))), _go.bind(n), "", 24)
 		b.disabled = here or not is_open(n)
 		b.mouse_entered.connect(func() -> void: _look(n))
-	var note := Kit.label(stage, tr("UI_DIFF_NOTE"), Vector2(140, 634), 20, "", Color(Kit.CREAM, 0.85), 1000.0)
-	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var note := Kit.label(stage, tr("UI_DIFF_NOTE"), Vector2(470, 14) if Kit.phone else Vector2(140, 634), 20, "", Color(Kit.CREAM, 0.85), 700.0 if Kit.phone else 1000.0)
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if Kit.phone else HORIZONTAL_ALIGNMENT_CENTER
 
 func _look(n: int) -> void:
 	if n != _at:
@@ -145,7 +146,7 @@ func _paint(ci: Control) -> void:
 			Kit.draw(ci, "murekkep_%d" % (k % 4), Rect2(box.position + Vector2(30, 206 + k * 33), Vector2(324, 6)), Color(Kit.INK, 0.28 * live))
 		if not is_open(n): # Kilitli fiş ipe bağlıdır.
 			for k in 4:
-				Kit.draw(ci, "ip", Rect2(box.position + Vector2(8 + k * 92, 419), Vector2(94, 16)))
+				Kit.draw(ci, "ip", Rect2(box.position + Vector2(8 + k * 92, SLIP.y - (118 if Kit.phone else 101)), Vector2(94, 16)))
 	for pass_ in 4: # Aynı boydaki yazılar art arda: her boy tek çizim.
 		for n in count:
 			_write(ci, n, pass_)
@@ -164,7 +165,7 @@ func _write(ci: Control, n: int, pass_: int) -> void:
 				Kit.write(ci, at + Vector2(230, y), _value(TAKES[k], id), 122, 18, Kit.WAX if n > 0 and is_open(n) else ink, HORIZONTAL_ALIGNMENT_RIGHT, false, false)
 		3:
 			var told := _new_traits(n)
-			ci.draw_multiline_string(Kit.font(), at + Vector2(32, 397), (tr("UI_DIFF_ROW_TRAITS") % told) if told != "" else tr("UI_DIFF_FIRST"), HORIZONTAL_ALIGNMENT_LEFT, 322, 15, 2, Color(ink, 0.85))
+			Kit.write_lines(ci, at + Vector2(32, 406 if Kit.phone else 397), (tr("UI_DIFF_ROW_TRAITS") % told) if told != "" else tr("UI_DIFF_FIRST"), 322, 15, 4 if Kit.phone else 2, Color(ink, 0.85))
 
 static func rules_name(id: String) -> String:
 	return Difficulty.rules()[id]["ad"]

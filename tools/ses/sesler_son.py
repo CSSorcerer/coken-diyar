@@ -45,9 +45,10 @@ def _():
 
 @ses("SFX_243", "kol döner: demir uğultu, geçen rüzgâr", 2, -18)
 def _():
-    s = 1.3
-    hum = sum(np.sin(TAU * f * T(s) + 2 * np.sin(TAU * 1.5 * T(s))) * g for f, g in ((72, .5), (108, .35), (217, .15)))
-    return mix(s, (0, whoosh(s, 180, 700, .8, .5), .9), (0, hum * env(s, (0, 0), (.45, 1), (1, 0)), .35), (.3, grains(.7, 10, even, "demir", (.2, .5)), .15))
+    s = u(1.15, 1.5)
+    k = u(.86, 1.16)
+    hum = sum(np.sin(TAU * f * k * T(s) + 2 * np.sin(TAU * u(1.1, 2.1) * T(s))) * g for f, g in ((72, .5), (108, .35), (217, .15)))
+    return mix(s, (0, whoosh(s, u(150, 230), u(560, 1000), .8, u(.38, .6)), .9), (0, hum * env(s, (0, 0), (.45, 1), (1, 0)), .35), (.3, grains(.7, 10, even, "demir", (.2, .5)), .15))
 
 
 @ses("SFX_244", "zaman durur: bütün sesler çekilir, tik geriye işler", 1, -13)
@@ -59,13 +60,13 @@ def _():
     return mix(s, (0, suck, .5), (.2, bell(196, .85, 1.0, .6)[::-1], .5), (1.0, thud(70, 30, .15, .8, 2.4, .2), .8), *parts)
 
 
-@ses("SFX_245", "zaman akar: asılı mektuplar birden iner", 1, -12)
+@ses("SFX_245", "zaman akar: asılı mektuplar birden iner", 1, -12, bas=-34)
 def _():
     parts = [(.05 + u(0, .35), mix(.3, (0, thud(u(120, 180), 60, .03, .16, 2.2, .4), .7), (0, cracks(.2, 10, 1500, 9000, burstlike(.2), 1.2), .4)), u(.4, .8)) for _ in range(16)]
     return mix(1.4, (0, whoosh(.4, 400, 2600, .8, .7), .6), *parts, (.2, band(white(1.0), 120, 900) * decay(1.0, .25, .01), .3))
 
 
-@ses("SFX_246", "geri sarar: kurulan yay, tersinden adımlar", 1, -15)
+@ses("SFX_246", "geri sarar: kurulan yay, tersinden adımlar", 1, -15, bas=-34)
 def _():
     s = 1.4
     winds = [(.04 + 1.15 * (n / 22) ** .8, hit("demir", .5, 1.1, .06, .4)[::-1], .4) for n in range(22)]
@@ -90,7 +91,7 @@ def _():
     return mix(s, (0, cloth(.7, 1.1, 5), .5), (.35, thud(120, 60, .06, .35, 2.2, .4), .7), (1.0, bounce(1.1, "demir", 1.6, .22, .62, .6), .6), (.9, sigh, .5))
 
 
-@ses("SFX_250", "Büyük Saat vurur: yıllar sonra ilk kez", 1, -9)
+@ses("SFX_250", "Büyük Saat vurur: yıllar sonra ilk kez", 1, -9, telefon=6)
 def _():
     s = 5.5
     return far(mix(s, (0, bell(65.4, 5.4, 1.4, 1.0), 1.0), (0, bell(130.8, 4.0, 1.0, .5), .4), (0, thud(70, 30, .2, 1.2, 2.6, .3), .7), (.05, modes(4.5, [98, 155, 233, 392], [.4, .3, .2, .1], [2.0, 1.5, 1.0, .6]), .4)), 3000, 3.0, .45)

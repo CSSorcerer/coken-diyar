@@ -37,6 +37,7 @@ func setup(value: float) -> void:
 func damage(amount: float, invuln: float, pierce := false, kind := "fiziksel") -> void:
 	if hp <= 0.0 or invulnerable > 0.0:
 		return
+	raw = 0.0 # Düşmek darbe değildir: eski darbenin dikeni yeniden vurmaz.
 	if not pierce:
 		if invuln > 0.0 and dodge > 0.0 and rng.randf() < dodge:
 			invulnerable = invuln * 0.6

@@ -121,6 +121,7 @@ func test_boss_perde_carpani() -> void:
 class Field:
 	extends Node
 	var room: Node3D
+	var map_seed := 1
 
 class Mute:
 	extends Node
@@ -134,13 +135,11 @@ func test_karo_inerken_bolge_degisimi() -> void:
 	watch.audio = quiet
 	watch.main = main
 	main.room = _room()
-	watch._grid = main.room.grid
+	watch._grid = main.map_seed
 	watch._landing = {80: true, 9000: true} # 9000: önceki büyük haritanın karosu.
-	var other := _room()
-	main.room.free()
-	main.room = other
+	main.map_seed = 2 # Oyunda karo nesnesi aynı kalır, içi yeniden kurulur; bölge tohumundan tanınır.
 	watch._tiles()
 	t.check(watch._landing.is_empty(), "eski bölgenin karoları kaldı")
-	other.free()
+	main.room.free()
 	quiet.free()
 	main.free()

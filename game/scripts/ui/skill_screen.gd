@@ -4,6 +4,7 @@ extends Control
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const Routes := preload("res://game/scripts/ui/skill_routes.gd")
 const SkillText := preload("res://game/scripts/skills/skill_text.gd")
+const List := preload("res://game/scripts/ui/ui_list.gd")
 const HudBelt := preload("res://game/scripts/ui/hud_belt.gd")
 const Save := preload("res://game/scripts/core/save.gd")
 const CARD := Vector2(922, 0) ## Sağdaki bilgi kâğıdının sol kenarı.
@@ -54,7 +55,7 @@ func _build() -> void:
 	Kit.layer(stage, _paint_ground)
 	var map := Kit.layer(stage, _paint_nodes)
 	for id: String in _routes.spots:
-		var edge := Vector2.ONE * maxf(_routes.node_size, 72.0)
+		var edge := Vector2.ONE * maxf(_routes.node_size, Kit.tall(72.0))
 		var b := Kit.button(stage, "", Rect2(_routes.spots[id] - edge * 0.5, edge), select.bind(id), "Duz")
 		b.mouse_entered.connect(map.queue_redraw)
 		b.mouse_exited.connect(map.queue_redraw)
@@ -69,12 +70,12 @@ func _build() -> void:
 		_build_detail(stage)
 	else:
 		Kit.label(stage, tr("UI_SKILL_HINT"), CARD + Vector2(26, 250), 20, "Murekkep", Color(Kit.INK, 0.85), 280.0)
-	if not book.hero.reset_used:
-		var reset := Kit.button(stage, tr("UI_RESET_SURE" if _sure else "UI_RESET"), Rect2(CARD.x - 8, 634, 340, 68), _reset, "", 19)
+	if not book.hero.reset_used and (not Kit.phone or _selected == ""):
+		var reset := Kit.button(stage, tr("UI_RESET_SURE" if _sure else "UI_RESET"), Rect2(CARD.x - 8, 622 if Kit.phone else 634, 340, Kit.tall(68)), _reset, "", 19)
 		reset.disabled = not in_town.call()
 		if reset.disabled:
 			reset.text = tr("UI_RESET_TOWN")
-			reset.add_theme_font_size_override("font_size", 18)
+			Kit.letter(reset, 18)
 
 func _paint_ground(ci: Control) -> void:
 	Kit.nine(ci, "panel", Rect2(10, 16, 1262, 696))
@@ -112,16 +113,16 @@ func _paint_nodes(ci: Control) -> void:
 		var inner := s * (0.80 if active else 0.76)
 		icons.append([Kit.skill_icon(id), Rect2(at - Vector2.ONE * inner * 0.5, Vector2.ONE * inner), tint])
 		rims.append(["durak_aktif" if active else "durak_pasif", Rect2(at - Vector2.ONE * s * 0.5, Vector2.ONE * s), tint])
-		tags.append([Rect2(at + Vector2(-27, s * 0.5 - 13), Vector2(54, 22)), "%d/%d" % [book.rank(id), int(book.skills[id]["en_cok"])], Kit.INK])
+		tags.append([Rect2(at + Vector2(-32, s * 0.5 - 17), Vector2(64, 30)) if Kit.phone else Rect2(at + Vector2(-27, s * 0.5 - 13), Vector2(54, 22)), "%d/%d" % [book.rank(id), int(book.skills[id]["en_cok"])], Kit.INK])
 		var slot: int = book.slots.find(id)
 		if slot >= 0:
-			tags.append([Rect2(at + Vector2(s * 0.5 - 22, -s * 0.5 - 6), Vector2(44, 24)), HudBelt.key_name("skill_%d" % (slot + 1)) if not _touch() else str(slot + 1), Kit.WAX])
+			tags.append([Rect2(at + Vector2(s * 0.5 - 22, -s * 0.5 - 6), Vector2(44, 30 if Kit.phone else 24)), HudBelt.key_name("skill_%d" % (slot + 1)) if not _touch() else str(slot + 1), Kit.WAX])
 	for row: Array in icons + rims:
 		Kit.draw(ci, row[0], row[1], row[2])
 	for row: Array in tags:
 		Kit.draw(ci, "tus", row[0])
 	for row: Array in tags:
-		Kit.write(ci, row[0].position + Vector2(0, 17), row[1], row[0].size.x, 18 if row[2] == Kit.INK else 13, row[2], HORIZONTAL_ALIGNMENT_CENTER, false, false)
+		Kit.write(ci, row[0].position + Vector2(0, 24 if Kit.phone else 17), row[1], row[0].size.x, 18 if row[2] == Kit.INK else 13, row[2], HORIZONTAL_ALIGNMENT_CENTER, false, false)
 
 ## Sağdaki kâğıt: üstte pul ve ad, ortada kayan metin, altta öğren ve dört yuva.
 func _build_detail(stage: Control) -> void:
@@ -136,11 +137,8 @@ func _build_detail(stage: Control) -> void:
 	var head := _column(stage, Rect2(x + 92, 98, 212, 88), -2)
 	_row(head, tr(_selected + "_NAME"), 25, "MurekkepBaslik")
 	_row(head, tr("UI_ACTIVE" if active else "UI_PASSIVE"), 17, "Murekkep", Color(Kit.INK, 0.75))
-	var scroll := ScrollContainer.new()
-	scroll.position = Vector2(x, 192)
-	scroll.size = Vector2(306, (484 if ready else 538) - 192)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	stage.add_child(scroll)
+	var learn_at := (440.0 if ready else 534.0) if Kit.phone else (488.0 if ready else 544.0)
+	var scroll := List.scroll(stage, Rect2(x, 192, 306, learn_at - 6.0 - 192.0))
 	var body := _column(scroll, Rect2(0, 0, 290, 0), 3)
 	var reason: String = book.blocked(_selected)
 	if reason == "seviye":
@@ -153,22 +151,22 @@ func _build_detail(stage: Control) -> void:
 	if not mates.is_empty():
 		_row(body, tr("UI_SK_SINERJI"), 20, "MurekkepBaslik")
 		_row(body, "\n".join(mates), 16, "Murekkep", Color(Kit.INK, 0.85))
-	var learn := Kit.button(stage, tr("UI_LEARN"), Rect2(x, 488 if ready else 544, 306, 66), _learn, "", 24)
+	var learn := Kit.button(stage, tr("UI_LEARN"), Rect2(x, learn_at, 306, Kit.tall(66)), _learn, "", 24)
 	learn.disabled = reason != ""
 	if not ready:
 		return
 	for slot: int in book.slots.size():
 		var held: String = book.slots[slot]
-		var b := Kit.button(stage, "", Rect2(x + slot * 77, 556, 75, 64), _assign.bind(slot), "Satir")
+		var b := Kit.button(stage, "", Rect2(x - 14 + slot * 84, 532, 82, 88) if Kit.phone else Rect2(x + slot * 77, 556, 75, 64), _assign.bind(slot), "Satir")
 		b.tooltip_text = "%s %d" % [tr("UI_SLOT"), slot + 1]
 		b.disabled = held == _selected
 		Kit.layer(b, func(ci: Control) -> void:
 			if held != "":
-				Kit.draw(ci, Kit.skill_icon(held), Rect2(9, 13, 36, 36))
-			Kit.write(ci, Vector2(42, 39), HudBelt.key_name("skill_%d" % (slot + 1)) if not _touch() else str(slot + 1), 30, 14 if slot == 0 and not _touch() else 18, Kit.WAX if held == _selected else Kit.INK, HORIZONTAL_ALIGNMENT_CENTER, false, false))
+				Kit.draw(ci, Kit.skill_icon(held), Rect2(9, b.size.y * 0.5 - 19, 38, 38))
+			Kit.write(ci, Vector2(46 if Kit.phone else 42, b.size.y * 0.5 + (9 if Kit.phone else 7)), HudBelt.key_name("skill_%d" % (slot + 1)) if not _touch() else str(slot + 1), 30, 14 if slot == 0 and not _touch() else 18, Kit.WAX if held == _selected else Kit.INK, HORIZONTAL_ALIGNMENT_CENTER, false, false))
 
 func _touch() -> bool:
-	return DisplayServer.is_touchscreen_available()
+	return Kit.phone
 
 func _column(parent: Control, rect: Rect2, gap: int) -> VBoxContainer:
 	var box := VBoxContainer.new()

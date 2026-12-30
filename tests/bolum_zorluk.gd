@@ -62,6 +62,7 @@ func test_zorluk_direnc_cezasi() -> void:
 		var s: RefCounted = t._swarm()
 		s.defs["X"] = {"can": 100, "hasar": 5, "hiz": 1, "tecrube": 1, "direnc": {"ates": -0.5, "buz": 0.5}}
 		s.spawn("X", Vector3.ZERO, 0.0)
+		s.traits[0] = [] # Cehennem'de sıradan canavar da arada ateşli doğar: sınama rastgele düşmesin.
 		t.check(is_equal_approx(s.Harm.resist(s, 0, "zehir"), row[2]) and is_equal_approx(s.Harm.resist(s, 0, "ates"), -0.5) and is_equal_approx(s.Harm.resist(s, 0, "buz"), 0.5 + row[2]) and s.Harm.resist(s, 0, "fiziksel") == 0.0, "%s: canavar direnci" % row[0])
 	Difficulty.now = "normal"
 

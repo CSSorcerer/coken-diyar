@@ -191,6 +191,33 @@ func _credits() -> void:
 		check(at > 200, "%s: sağ çubuk kaydırmadı %d" % [name_, at])
 		await wait(10)
 		check(s.scroll_vertical == at, name_ + ": bırakılan çubuk durmadı")
+	# Tekerlek ve parmak da kaydırır.
+	var paper := Map.scroller(screen._panel, null)
+	var mid := root.get_final_transform() * paper.get_global_rect().get_center()
+	var at := paper.scroll_vertical
+	await mouse(paper.get_global_rect().get_center())
+	for k in 6:
+		var turn := InputEventMouseButton.new()
+		turn.button_index = MOUSE_BUTTON_WHEEL_DOWN
+		turn.position = mid
+		turn.pressed = k % 2 == 0
+		Input.parse_input_event(turn)
+		await wait()
+	check(paper.scroll_vertical > at, "tekerlek kaydırmadı")
+	at = paper.scroll_vertical
+	Input.emulate_touch_from_mouse = true # Kutu parmağı yalnız dokunmatik aygıtta dinler; başsız sürümde bu ayar öyle gösterir.
+	for k in 10:
+		var finger: InputEvent = InputEventScreenDrag.new() if k in range(1, 9) else InputEventScreenTouch.new()
+		finger.position = mid - Vector2(0, 20 * k)
+		if finger is InputEventScreenDrag:
+			finger.relative = Vector2(0, -20)
+		else:
+			finger.pressed = k == 0
+		Input.parse_input_event(finger)
+		await wait()
+	check(paper.scroll_vertical > at + 60, "parmak kaydırmadı: %d" % (paper.scroll_vertical - at))
+	Input.emulate_touch_from_mouse = false
+	await wait(60)
 	await key(KEY_TAB)
 	await tour("lisans")
 	await press(">")

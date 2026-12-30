@@ -165,3 +165,40 @@ func test_bos_tas_gorevi_bitirmez() -> void:
 	q.on_found("QST_018")
 	t.check(q.status("QST_018") == "hazir", "dolu tas görevi bitirmeli")
 	db.free()
+
+## Kuşanılan bekleme, koli sayısı ve etki süresi yeteneğe işliyor ama yazısında görünmüyordu.
+func test_yetenek_yazisi_kusami_sayar() -> void:
+	TranslationServer.set_locale("en")
+	var Text: GDScript = load("res://game/scripts/skills/skill_text.gd")
+	var b: RefCounted = t._book("CHR_001")
+	b.raise("SKL_001", 1)
+	var number := func(key: String) -> float:
+		for line: String in Text.lines(b, "SKL_001", 1):
+			if line.begins_with(TranslationServer.translate(key) + ": "):
+				return line.get_slice(": ", 1).to_float()
+		return -1.0
+	var wait: float = number.call("UI_SK_BEKLEME")
+	var count: float = number.call("UI_SK_ADET")
+	b.stats.gear = {"yetenek_bekleme": -0.25, "koli_adet": 1.0}
+	t.check(absf(number.call("UI_SK_BEKLEME") - b.wait_of("SKL_001")) < 0.06 and b.wait_of("SKL_001") < wait, "bekleme yazısı %s, gerçek %s" % [number.call("UI_SK_BEKLEME"), b.wait_of("SKL_001")])
+	t.check(number.call("UI_SK_ADET") == count + 1.0, "koli sayısı yazısı %s" % number.call("UI_SK_ADET"))
+	TranslationServer.set_locale("tr")
+
+## Fren İzi iri canavarın gövdesine değil, listedeki son canavarın gövdesine bakıyordu.
+func test_iz_iri_canavari_yakar() -> void:
+	var kit := Kit.new()
+	kit.t = t
+	kit.db = t._db()
+	var s: RefCounted = kit._swarm()
+	var b: RefCounted = t._book("CHR_001")
+	b.swarm = s
+	b.room = s.ground
+	b.raise("SKL_002", 1)
+	s.spawn("BOS_002", Vector3(0.9 + s.defs["BOS_002"]["yaricap"] - 0.6, 0, 0), 0.0)
+	s.spawn("ENM_001", Vector3(8, 0, 8), 0.0)
+	b.trail.append({"pos": Vector3.ZERO, "left": 5.0})
+	var full: float = s.hp[0]
+	b.tick(STEP, Vector3(0, 0, 3))
+	t.check(s.hp[0] < full, "iz boss'un gövdesine değdi ama yakmadı")
+	b.engine.clear()
+	kit.db.free()

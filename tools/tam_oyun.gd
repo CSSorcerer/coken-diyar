@@ -133,8 +133,8 @@ func _process(delta: float) -> bool:
 
 func _finish(why: String) -> bool:
 	main.save_game()
-	print("TAM %s %s: %s · %s sv%d altın %d · %d ölüm, %d açılış, görev %s · düğüm %d · sorun %s" % [main.class_id, tree, why, main.map_id, main.hero.level, main.inventory.gold, count_deaths, restarts,
-		", ".join(main.quests.state.keys().map(func(q: String) -> String: return q.right(2) + ":" + String(main.quests.status(q)).left(1))), Performance.get_monitor(Performance.OBJECT_NODE_COUNT), str(said)])
+	print("TAM %s %s: %s · %s sv%d altın %d · %d ölüm, %d açılış, görev %s · düğüm %d nesne %d bellek %.0f MB · sorun %s" % [main.class_id, tree, why, main.map_id, main.hero.level, main.inventory.gold, count_deaths, restarts,
+		", ".join(main.quests.state.keys().map(func(q: String) -> String: return q.right(2) + ":" + String(main.quests.status(q)).left(1))), Performance.get_monitor(Performance.OBJECT_NODE_COUNT), Performance.get_monitor(Performance.OBJECT_COUNT), OS.get_static_memory_usage() / 1048576.0, str(said)])
 	quit()
 	return true
 

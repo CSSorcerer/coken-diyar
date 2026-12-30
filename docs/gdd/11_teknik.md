@@ -50,7 +50,7 @@ Sınır: ana paket inerken ≤ 18 MB (`index.pck.bin`, gzip), her perde paketi �
 
 ## Test ve derleme (hazır ve denendi)
 - `tests/run.gd`: `test_` ile başlayan her fonksiyon çalışır. Autoload adlarına değil, script'i `load()` ederek eriş.
-- `tests/derlenir.gd`: oyunun her betiği derleniyor mu? `tests/hizli.sh` ve Actions koşar; run.gd ses düğümü isteyen betikleri göremez.
+- `tests/derle.gd`: oyunun her betiği derleniyor mu? `tests/hizli.sh` ve Actions koşar; run.gd ses düğümü isteyen betikleri göremez.
 - `.github/workflows/derle.yml`: her push'ta doğrulama + test + derleme. Asıl ürün Windows sürümü ("Artifacts"ta `CokenDiyar-Windows`); web sürümü kullanıcının denemesi içindir ve yalnız ana daldan GitHub Pages'e gider.
 - İlk `--import`ta metin.*.translation bulunamadı hatası normaldir, ikinci çalıştırmada kaybolur.
 - Actions hatasında yalnız kırılan adımın son 30 satırına bak.

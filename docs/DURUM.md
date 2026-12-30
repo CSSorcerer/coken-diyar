@@ -1,7 +1,7 @@
 # DURUM
 Aşama: TAM SÜRÜM, Aşama 1 (Diablo 2 tarzı ARPG; 2026-12-27'de GDD çevrildi)
 Sıradaki kart: yok, GDD tamam. Kullanıcı telefonda oynar; bulduğu hatalar ve istekleri sıradaki iştir.
-Son yapılan: T-F15 ve T-F16 (0.20.0): oyun sonu, hikâye ekranları, denge, hafiflik.
+Son yapılan: ses, görüntü, dokunmatik ve oynanış taraması (0.21.0).
 Yarım kalan: yok
 Açık hatalar: yok
 Kararlar: Godot 4.7.2 + Blender. Hedef Windows (en zayıfında da akıcı), kontrol fare + klavye (kullanıcı, 2026-12-27). Kullanıcı telefondan web linkiyle dener; dokunmatik deneme için kalır.
@@ -16,3 +16,5 @@ Notlar:
 - `s.packs` anahtarları: act4 -7 ve -9, son boss -11; yeni kural başka sayı alsın.
 - Denge botla ölçüldü, insan denemedi. Gerçek telefonda ve zayıf bilgisayarda ölçüm yok. BOS_005 yalnız planlıdır.
 - MAP_001'e girişten 3 sn sonra bir kez 1,4 sn'lik takılma görüldü, sebebi bulunmadı (tools/takilma.sh).
+- Web sesi: yollar `default_bus_layout.tres`te durur, kodda `add_bus` çağrılmaz (motor hatası sesi keser). Ölçüm: yayın adresi + `?ses=1`.
+- Karar bekliyor: Ölü Mektuplar'da katı bitirip koliyi almadan kapatan o koliyi kaybeder.

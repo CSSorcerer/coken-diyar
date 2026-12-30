@@ -9,7 +9,7 @@ func run(tree: SceneTree) -> void:
 	check = tree.check
 	_layout()
 	_no_run_time_buses("res://game")
-	_fallback(tree)
+	_fallback()
 
 func _layout() -> void:
 	var names: Array[String] = []
@@ -32,12 +32,14 @@ func _no_run_time_buses(folder: String) -> void:
 		_no_run_time_buses(folder.path_join(sub))
 
 ## Bekçi "sessiz" derse sonraki her çalar akış yoluyla açılır.
-func _fallback(tree: SceneTree) -> void:
-	var audio: Node = tree.root.get_node("Audio")
+func _fallback() -> void:
+	var audio: Node = load("res://game/scripts/core/audio.gd").new()
 	check.call(audio._page == null, "ses bekçisi yalnız webde kurulmalı")
 	var page := WebSound.new()
 	page.audio = audio
 	page.to_stream()
 	check.call(audio.playback == AudioServer.PLAYBACK_TYPE_STREAM and audio.music_box._set.is_empty() and audio.ambience._beds.is_empty(), "yedek yola geçiş müziği ve yatağı baştan kurmalı")
-	audio.playback = AudioServer.PLAYBACK_TYPE_DEFAULT
 	page.free()
+	audio.music_box.free()
+	audio.ambience.free()
+	audio.free()

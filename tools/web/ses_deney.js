@@ -1,6 +1,6 @@
 // Ses deneyi: oyunun adresine ?ses=1 eklenince iner. Motoru resimsiz (--display-driver headless) ama GERÇEK ses sürücüsüyle açar,
 // game/scripts/core/sound_check.gd sırayla olay, müzik ve çevre çalar; burada hoparlöre giden sinyal ölçülür ve yazıyla dökülür.
-// Okuma: her satır "DUYULUR / SESSİZ | adım | rms | tepe | başlayan düğüm | ses durumu | veri yolları". Son satır SONUC.
+// Okuma: her satır "AUDIBLE / SILENT | adım | rms | peak | başlayan düğüm | ses durumu | veri yolları"; beklenmeyen satırda (WRONG) yazar. Son satır RESULT.
 'use strict';
 window.sesDeneyi = (AYAR) => {
  const s = window.diyarSes;
@@ -16,8 +16,8 @@ window.sesDeneyi = (AYAR) => {
  kutu.style.cssText = 'font:13px/1.5 monospace;white-space:pre-wrap;padding:12px;color:#e9dcc0;-webkit-user-select:text;user-select:text';
  document.body.append(dugme, kutu, tuval);
  const yaz = (m) => { kutu.textContent += m + '\n'; };
- const durum = () => s.ctx ? `${s.ctx.state} t=${s.ctx.currentTime.toFixed(2)}` : 'ses yok';
- const db = (v) => v > 0 ? (20 * Math.log10(v)).toFixed(1) + ' dB' : '-sonsuz';
+ const durum = () => s.ctx ? `${s.ctx.state} t=${s.ctx.currentTime.toFixed(2)}` : 'no context';
+ const db = (v) => v > 0 ? (20 * Math.log10(v)).toFixed(1) + ' dB' : '-inf';
  let kare = 0, adet = 0, top = 0, tepe = 0, ilk = 0, saat = 0, duyulan = 0, sessiz = [];
  const tampon = new Float32Array(2048);
  const ornek = () => {
@@ -32,26 +32,26 @@ window.sesDeneyi = (AYAR) => {
   clearInterval(saat); ornek();
   const rms = adet ? Math.sqrt(kare / adet) : 0, var_ = rms > 1e-5;
   if (var_ === beklenen) duyulan++; else sessiz.push(ad);
-  yaz(`${var_ ? 'DUYULUR' : 'SESSİZ '}${var_ === beklenen ? '' : ' (HATA)'} | ${ad} | rms ${rms.toExponential(2)} (${db(rms)}) | tepe ${tepe.toFixed(4)} | düğüm +${s.baslayan - ilk} | ${durum()} | ${yollar}`);
+  yaz(`${var_ ? 'AUDIBLE' : 'SILENT '}${var_ === beklenen ? '' : ' (WRONG)'} | ${ad} | rms ${rms.toExponential(2)} (${db(rms)}) | peak ${tepe.toFixed(4)} | nodes +${s.baslayan - ilk} | ${durum()} | ${yollar}`);
  };
  window.sesYaz = yaz;
- window.sesBitti = () => { yaz(`SONUC: ${duyulan} doğru, ${sessiz.length} hatalı${sessiz.length ? ': ' + sessiz.join(', ') : ''} | bekçinin kararı: ${s.karar()} | günlük: ${s.gunluk.join(' ; ') || 'boş'}`); };
- yaz(`tarayıcı: ${navigator.userAgent}`);
- yaz('Düğmeye bas. (Basmadan önce ses durumu "suspended" olmalı: kilit kodu bu basışla sınanır.)');
- let once = 'motor daha açılmadı';
+ window.sesBitti = () => { yaz(`RESULT: ${duyulan} right, ${sessiz.length} wrong${sessiz.length ? ': ' + sessiz.join(', ') : ''} | watchdog: ${s.karar()} | log: ${s.gunluk.join(' ; ') || 'empty'}`); };
+ yaz(`browser: ${navigator.userAgent}`);
+ yaz('Press the button. (Before it the context should be "suspended": the press also tests the unlock code.)');
+ let once = 'engine not up yet';
  dugme.addEventListener('click', () => {
-  dugme.remove(); yaz(`basıldı; basıştan önce: ${once}, basınca: ${durum()}`);
-  setTimeout(() => yaz(`1 sn sonra: ${durum()}`), 1000);
+  dugme.remove(); yaz(`pressed; before: ${once}, at press: ${durum()}`);
+  setTimeout(() => yaz(`1 s later: ${durum()}`), 1000);
   window.sesBasildi = true;
  });
  const motor = new Engine(Object.assign({}, AYAR, {
   canvas: tuval, canvasResizePolicy: 0, focusCanvas: false,
   args: ['--display-driver', 'headless', '--', '--ses-deney'],
-  onPrint: (...a) => yaz('motor: ' + a.join(' ')),
-  onPrintError: (...a) => { yaz('motor HATA: ' + a.join(' ')); console.error(...a); }
+  onPrint: (...a) => yaz('engine: ' + a.join(' ')),
+  onPrintError: (...a) => { yaz('engine ERROR: ' + a.join(' ')); console.error(...a); }
  }));
  window.diyarYaz = (yol, bayt) => motor.copyToFS(yol, bayt);
- window.addEventListener('error', (e) => yaz('SAYFA HATASI: ' + e.message));
- window.addEventListener('unhandledrejection', (e) => yaz('SAYFA HATASI: ' + ((e.reason && e.reason.message) || e.reason)));
- motor.startGame({}).then(() => { once = durum(); yaz(`motor açıldı, ses: ${once}`); }, (e) => yaz('MOTOR AÇILMADI: ' + (e && e.message ? e.message : e)));
+ window.addEventListener('error', (e) => yaz('PAGE ERROR: ' + e.message));
+ window.addEventListener('unhandledrejection', (e) => yaz('PAGE ERROR: ' + ((e.reason && e.reason.message) || e.reason)));
+ motor.startGame({}).then(() => { once = durum(); yaz(`engine up, context: ${once}`); }, (e) => yaz('ENGINE FAILED: ' + (e && e.message ? e.message : e)));
 };

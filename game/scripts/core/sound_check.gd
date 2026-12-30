@@ -13,32 +13,32 @@ func _ready() -> void:
 		Audio._page.set_process(false) # Bekçi araya girip yolu değiştirmesin: iki yol da ayrı ayrı ölçülür.
 	Audio.ambience.set_process(false)
 	_quiet_ambience()
-	_js("sesYaz('oyun hazır; veri yolları: ' + %s)" % JSON.stringify(_buses()))
+	_js("sesYaz('game ready; buses: ' + %s)" % JSON.stringify(_buses()))
 	while OS.has_feature("web") and _js("!!window.sesBasildi && diyarSes.ctx.state === 'running'") != true:
 		await get_tree().create_timer(0.2).timeout
 	await _wait(1.5) # Kilit açılırken birikenler dağılsın.
-	await _step("sessizlik (hiçbir şey çalmaz)", false, 1.0, Callable())
-	await _round("örnek")
+	await _step("nothing plays", false, 1.0, Callable())
+	await _round("SAMPLE")
 	AudioServer.set_bus_mute(AudioServer.get_bus_index("Efekt"), true)
-	await _step("Efekt kapalıyken Dunya sesi", false, 1.2, _event.bind("patlama_carpar"))
+	await _step("Efekt muted, Dunya event", false, 1.2, _event.bind("patlama_carpar"))
 	AudioServer.set_bus_mute(AudioServer.get_bus_index("Efekt"), false)
 	Audio.playback = AudioServer.PLAYBACK_TYPE_STREAM # Yedek yol da duyulmalı.
 	await _wait(1.5)
-	await _round("akış")
+	await _round("STREAM")
 	_js("sesBitti()")
-	print("SES DENEYİ BİTTİ")
+	print("SOUND CHECK DONE")
 	if not OS.has_feature("web"):
 		get_tree().quit()
 
 func _round(way: String) -> void:
 	for what: String in EVENTS:
-		await _step("%s: olay %s (%s)" % [way, what, "Efekt" if Audio.rules[what].has("arayuz") else "Dunya>Efekt"], true, 1.2, _event.bind(what))
-	await _step("%s: kimlikle SFX_005 (Efekt)" % way, true, 1.2, func() -> void: Audio.play("SFX_005"))
-	await _step("%s: müzik sakin (Muzik)" % way, true, 4.0, func() -> void: Audio.music("sakin"))
-	await _step("%s: müzik savaş (Muzik)" % way, true, 3.0, func() -> void: Audio.music("savas"))
+		await _step("%s: event %s (%s)" % [way, what, "Efekt" if Audio.rules[what].has("arayuz") else "Dunya>Efekt"], true, 1.2, _event.bind(what))
+	await _step("%s: by id SFX_005 (Efekt)" % way, true, 1.2, func() -> void: Audio.play("SFX_005"))
+	await _step("%s: music calm (Muzik)" % way, true, 4.0, func() -> void: Audio.music("sakin"))
+	await _step("%s: music fight (Muzik)" % way, true, 3.0, func() -> void: Audio.music("savas"))
 	_quiet_music()
 	await _wait(1.0)
-	await _step("%s: çevre yatağı (Efekt)" % way, true, 3.5, func() -> void:
+	await _step("%s: ambience (Efekt)" % way, true, 3.5, func() -> void:
 		Audio.ambience.again()
 		Audio.ambience.set_process(true))
 	Audio.ambience.set_process(false)
@@ -47,7 +47,7 @@ func _round(way: String) -> void:
 
 func _event(what: String) -> void:
 	if not Audio.event(what):
-		_js("sesYaz('OLAY REDDEDİLDİ: %s')" % what)
+		_js("sesYaz('EVENT REFUSED: %s')" % what)
 
 func _step(title: String, loud: bool, time: float, act: Callable) -> void:
 	_js("sesAdim()")
@@ -78,7 +78,7 @@ func _quiet_ambience() -> void:
 func _buses() -> String:
 	var out: Array[String] = []
 	for n in AudioServer.bus_count:
-		out.append("%s %.1f dB%s>%s" % [AudioServer.get_bus_name(n), AudioServer.get_bus_volume_db(n), " KAPALI" if AudioServer.is_bus_mute(n) else "", AudioServer.get_bus_send(n) if n > 0 else "hoparlör"])
+		out.append("%s %.1f dB%s>%s" % [AudioServer.get_bus_name(n), AudioServer.get_bus_volume_db(n), " MUTED" if AudioServer.is_bus_mute(n) else "", AudioServer.get_bus_send(n) if n > 0 else "speaker"])
 	return ", ".join(out)
 
 func _js(code: String) -> Variant:

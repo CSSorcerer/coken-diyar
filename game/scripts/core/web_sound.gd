@@ -41,7 +41,7 @@ func _silent_by_choice() -> bool:
 
 ## Örnek yolu susuyorsa: ses motorun içinde karışır, tek düğümden çıkar.
 func to_stream() -> void:
-	print("Ses: çıkış sessiz, akış yoluna geçildi.")
+	print("Sound: output silent, switched to stream playback.")
 	audio.playback = AudioServer.PLAYBACK_TYPE_STREAM
 	audio.music_box.again()
 	audio.ambience.again()

@@ -60,4 +60,4 @@ Sınır: ana paket inerken ≤ 18 MB (`index.pck.bin`, gzip), her perde paketi �
 - Webde çalma yolu "örnek" (Sample): zayıf telefonda kare düşse de ses kesilmez. Veri yolu etkileri orada çalışmaz.
 - Kilit: `tools/web/kabuk.html` `diyarSes` pencereye gelen her dokunuşta sesi uyandırır, sekme arkadayken durdurur. Açılamazsa günlüğe yazar.
 - Bekçi: sesler başladığı halde hoparlöre 8 sn hiçbir şey gitmiyorsa oyun "akış" yoluna geçer (`core/web_sound.gd`). Karar çıkınca ölçer sökülür.
-- **Ses deneyi:** oyunun adresi + `?ses=1`. WebGL istemez; düğmeye basılınca olay, müzik ve çevreyi iki yoldan çalar, hoparlöre gideni ölçüp yazar. Son satır `SONUC: N doğru, 0 hatalı` olmalı.
+- **Ses deneyi:** oyunun adresi + `?ses=1`. WebGL istemez; düğmeye basılınca olay, müzik ve çevreyi iki yoldan çalar, hoparlöre gideni ölçüp yazar. Son satır `RESULT: 22 right, 0 wrong` olmalı.

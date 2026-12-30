@@ -20,6 +20,7 @@ global uniform float goz_altin; // Yeşil gözdeki altının payı (core/world.g
 varying flat vec4 isik; // Parlayan köşe: rengi ve 1.
 #endif
 varying float world_y;
+varying float boy_y; // Parçanın kendi tabanına göre: düşen karonun yalnız kesiti kor olur, üstü değil.
 varying vec3 world_n;
 #ifdef POZLU
 varying vec3 govde; // Pozdan önceki yer: yara gövdede sabit kalır.
@@ -50,6 +51,7 @@ void vertex() {
 	TANGENT = t;
 #endif
 	world_y = (MODEL_MATRIX * vec4(VERTEX, 1.0)).y;
+	boy_y = world_y - MODEL_MATRIX[3].y;
 	world_at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
 	world_n = normalize(mat3(MODEL_MATRIX) * NORMAL);
 }
@@ -88,7 +90,7 @@ void fragment() {
 #else
 	float heat = 1.0 - COLOR.a;
 #endif
-	float gap = smoothstep(0.0, -0.12, world_y) * smoothstep(-6.0, -0.3, world_y);
+	float gap = smoothstep(-0.02, -0.17, boy_y) * smoothstep(-6.0, -0.3, boy_y);
 	EMISSION = bolge_derin.rgb * down + bolge_kenar.rgb * fres * back * kenar * (1.0 - down);
 	if (nur > 0.0) {
 		float cold = smoothstep(0.16, 0.55, min(base.g, base.b) - base.r);
@@ -113,7 +115,7 @@ void fragment() {
 	}
 #endif
 	EMISSION += COLOR.rgb / top * event * (0.25 + fres) + vec3(0.9) * step(0.95, event);
-	EMISSION += vec3(1.0, 0.36, 0.06) * heat * (gap * 2.4 + 0.10);
+	EMISSION += vec3(1.0, 0.36, 0.06) * heat * (gap * 2.0 + 0.24);
 #ifdef POZLU
 	if (yara.z > 0.0) { // Fenerin ışığı yarada kalır: vurulan yanda parlayan çatlaklar, darbeyle derinleşir, zamanla kora döner.
 		vec3 q = govde * 5.2;

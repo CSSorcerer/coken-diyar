@@ -23,6 +23,7 @@ var _lights: Array[OmniLight3D] = []
 var _later: Array[Dictionary] = []
 var _wave := {"at": Vector3.ZERO, "t": 1.0, "life": 1.0, "wide": 1.0, "power": 0.0}
 var _floor: Node3D
+var _falling := {} ## Düşmekte olan karolar: izi silinenler.
 
 func setup(main_node: Node3D, ruin: Node3D) -> void:
 	main = main_node
@@ -63,6 +64,7 @@ func _enter() -> void:
 	_floor = ground().painted
 	sprites.clear()
 	_later.clear()
+	_falling.clear()
 	_wave["t"] = _wave["life"]
 	for light in _lights:
 		light.visible = false
@@ -94,9 +96,21 @@ func tick(delta: float) -> void:
 		if light.visible:
 			light.light_energy = move_toward(light.light_energy, 0.0, delta * float(light.get_meta("sonme")))
 			light.visible = light.light_energy > 0.01
+	_drop_marks()
 	_blow(delta)
 	if lamp_out > 0.0:
 		lamp.light_energy = move_toward(lamp.light_energy, 0.5, delta * 0.9)
+
+## Düşen karonun izleri onunla gider.
+func _drop_marks() -> void:
+	var tiles := ground()
+	for i: int in _falling.keys():
+		if tiles.grid.state[i] != tiles.TileGrid.DUSUYOR:
+			_falling.erase(i)
+	for i: int in tiles.grid.active:
+		if tiles.grid.state[i] == tiles.TileGrid.DUSUYOR and not _falling.has(i):
+			_falling[i] = true
+			sprites.lose(tiles.tile_center(i), tiles.tile_size * 0.5)
 
 # --- Ortak araçlar ---
 

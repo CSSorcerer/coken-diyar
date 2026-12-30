@@ -44,6 +44,10 @@ func _sign(n: int, type: float, at: Vector3, area: Vector2, yaw: float, done: fl
 	_signs.set_instance_color(n, tone)
 	_signs.set_instance_custom_data(n, Color(type, clampf(done, 0.0, 1.0), seed_value, 1.0))
 
+## Dairenin altında basılacak yer var mı? Boşluğa düşecek vuruşun işareti havada asılı görünmesin.
+func _over_ground(at: Vector3, radius: float) -> bool:
+	return swarm.ground == null or swarm.ground.is_walkable(at) or [Vector3.LEFT, Vector3.RIGHT, Vector3.FORWARD, Vector3.BACK].any(func(way: Vector3) -> bool: return swarm.ground.is_walkable(at + way * radius * 0.8))
+
 func _process(_delta: float) -> void:
 	if swarm == null:
 		return
@@ -53,11 +57,15 @@ func _process(_delta: float) -> void:
 			break
 		if not slam.has("tam"):
 			slam["tam"] = maxf(slam["left"], 0.05) # Dolma oranı için uyarının bütün süresi.
+		if not _over_ground(slam["pos"], float(slam["radius"])):
+			continue
 		_sign(used, SLAM, slam["pos"], Vector2.ONE * float(slam["radius"]) * 2.0, 0.0, 1.0 - float(slam["left"]) / float(slam["tam"]), fmod(absf(slam["pos"].x + slam["pos"].z), 1.0))
 		used += 1
 	for sign: Dictionary in swarm.signs: # Hamle motorunun ve kütüğün uyarıları.
 		if used >= MOST:
 			break
+		if sign["tur"] == SLAM and not _over_ground(sign["pos"], float(sign["alan"].x) * 0.5):
+			continue
 		_sign(used, sign["tur"], sign["pos"], sign["alan"], sign["yon"], 1.0 - float(sign["left"]) / float(sign["tam"]), sign["tohum"], sign["ton"])
 		used += 1
 	var named := 0

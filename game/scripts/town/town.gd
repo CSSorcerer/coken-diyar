@@ -140,7 +140,7 @@ func travel(map: String) -> void:
 		enter(Vector3.INF, map)
 		return
 	return_at = Vector3.INF
-	if map != main.map_id or main.road.office.waiting and map == main.road.office.MAP:
+	if map != main.map_id or main.road.office.waiting and map == main.road.office.MAP or main.quests.starved(map, Db.get_data(map).get("dusmanlar", []), main.swarm_view.swarm):
 		main.load_map(map)
 	leave()
 

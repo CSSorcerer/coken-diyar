@@ -114,3 +114,39 @@ func test_ibre_yavas_karede_de_doner() -> void:
 		lost += int(back[0] == 0)
 		_end(w)
 	t.check(lost == 0, "40 kare süresinin %d tanesinde ibre dönmedi" % lost)
+
+## Efendisini sağ bırakıp yavrularını biçmek sonsuz altın ve tecrübe veriyordu.
+func test_cagrilan_yavru_sonsuz_kazanc_degil() -> void:
+	var kit := Kit.new()
+	kit.t = t
+	kit.db = t._db()
+	var s: RefCounted = kit._swarm()
+	s.spawn("ENM_001", Vector3.ZERO, 0.0, 0, 2)
+	s.traits[0] = ["cagiran"]
+	var gain := [0, 0]
+	s.removed.connect(func(_at: Vector3, data: Dictionary, _fell: bool) -> void:
+		gain[1] += 1
+		gain[0] += int(float(data["tecrube"]) > 0.0 and not data.has("ganimetsiz")))
+	for k in 60:
+		s.Traits._summon(s, 0)
+		while s.count() > 1:
+			s.hit(s.count() - 1, 1e6)
+	t.check(gain[1] > 60 and gain[0] <= 12, "%d yavrudan %d tanesi kazanç verdi" % [gain[1], gain[0]])
+	kit.db.free()
+
+## Bölgeyi temizledikten sonra görevi alan, aynı bölgeye dönünce kesecek canavar bulamıyordu.
+func test_bosalmis_bolge_gorev_icin_dolar() -> void:
+	var kit := Kit.new()
+	kit.t = t
+	kit.db = t._db()
+	var s: RefCounted = kit._swarm()
+	var q: RefCounted = load("res://game/scripts/quests/quests.gd").new()
+	q.defs = q.ready(kit.db.all("QST_"), kit.db.has_id)
+	var types: Array = kit.db.get_data("MAP_001")["dusmanlar"]
+	t.check(not q.starved("MAP_001", types, s), "görevsiz bölge dolmamalı")
+	q.accept("QST_008")
+	t.check(q.starved("MAP_001", types, s) and not q.starved("MAP_007", types, s), "hedefi kalmayan bölge dolmalı, başka bölge dolmamalı")
+	s.spawn("ENM_003", Vector3.ZERO, 0.0)
+	t.check(not q.starved("MAP_001", types, s), "hedef duruyorsa bölge bırakıldığı gibi kalmalı")
+	q.on_kill("x", false)
+	kit.db.free()

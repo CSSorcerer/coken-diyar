@@ -218,7 +218,7 @@ func _remove(i: int, fell: bool) -> void:
 	var at := pos[i]
 	var data: Dictionary = defs[kind[i]].merged({"look": look[i], "etkiler": fx[i].keys(), "boy": mind[i].get("boy", 1.0)})
 	data["tecrube"] *= RANKS[champion[i]]["tecrube"] * power
-	if mind[i].has("kopya") or mind[i].has("gitti"):
+	if mind[i].has("kopya") or mind[i].has("gitti") or mind[i].has("bos"):
 		data.merge({"ganimetsiz": true, "tecrube": 0.0}, true)
 	if champion[i]: data.merge({"sampiyon": true, "benzersiz": champion[i] == 2}, true)
 	Moves.forget(self, i)

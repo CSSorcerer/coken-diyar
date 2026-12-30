@@ -91,6 +91,18 @@ func on_boss(boss: String) -> void:
 		if defs[id]["hedef"] == boss:
 			_count(id)
 
+## Kesilecek hedef bu bölgede yaşar ama hepsi ölmüş mü? Görevi bölgeyi temizledikten sonra alan geri gelince boş yer bulmasın: town.travel bölgeyi yeniden kurar.
+func starved(map: String, types: Array, swarm: RefCounted) -> bool:
+	for id: String in state:
+		var goal: String = defs[id].get("dusurur", defs[id]["hedef"])
+		if status(id) != "aktif" or not (kind(id) == "oldur" or defs[id].has("dusurur")) or not (goal in ["", "sampiyon"] and not types.is_empty() or types.has(goal)):
+			continue
+		if not maps_of(id).is_empty() and not maps_of(id).has(map):
+			continue
+		if not range(swarm.count()).any(func(i: int) -> bool: return goal == "" or swarm.kind[i] == goal or goal == "sampiyon" and swarm.champion[i] > 0):
+			return true
+	return false
+
 func _count(id: String) -> void:
 	state[id]["sayi"] = progress(id) + 1
 	if progress(id) >= int(defs[id]["sayi"]):

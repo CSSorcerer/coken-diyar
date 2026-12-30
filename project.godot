@@ -19,6 +19,12 @@ Db="*res://game/scripts/core/db.gd"
 Audio="*res://game/scripts/core/audio.gd"
 Packs="*res://game/scripts/core/packs.gd"
 
+[audio]
+
+; Veri yolları dosyadan gelir (default_bus_layout.tres). Oyun içinde add_bus çağırma: webde bütün sesi susturur (GDD 11 "Web sesi").
+buses/default_bus_layout="res://default_bus_layout.tres"
+general/default_playback_type.web=1
+
 [display]
 
 window/size/viewport_width=1280

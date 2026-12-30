@@ -6,6 +6,7 @@ const Settings := preload("res://game/scripts/core/settings.gd")
 const Music := preload("res://game/scripts/core/music.gd")
 const Ambience := preload("res://game/scripts/core/ambience.gd")
 const Data := preload("res://game/scripts/core/db.gd")
+const WebSound := preload("res://game/scripts/core/web_sound.gd")
 
 const RULES := "res://data/ses_olaylari.json"
 const GAP_MS := 60 ## Aynı ses en sık bu aralıkla.
@@ -22,6 +23,7 @@ var listener: Node3D ## Kahraman: uzaklık ve yön ona göredir.
 var music_box := Music.new()
 var ambience := Ambience.new()
 var web := OS.has_feature("web")
+var playback := AudioServer.PLAYBACK_TYPE_DEFAULT ## Webde örnek; ölçüm sessiz çıkarsa akış (web_sound.gd).
 var heard := {} ## Olay adı -> kaç kez çaldı (sınama ve ölçüm).
 
 var _voices: Array[AudioStreamPlayer2D] = []
@@ -33,14 +35,12 @@ var _turn := {} ## Ses kimliği -> son çalınan çeşit.
 var _last := {} ## Kimlik ya da olay -> son an (ms).
 var _later: Array[Dictionary] = [] ## Bekleyen katmanlar ve yankılar.
 var _reverb: AudioEffectReverb
+var _page: WebSound ## Yalnız webde: sayfanın ses kilidi ve sessizlik bekçisi.
 var _cold: Array = [] ## Henüz diskten okunmamış sesler: menüdeyken kare kare ısınır, dövüşte takılma olmaz.
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	for bus: String in ["Muzik", "Efekt", "Dunya"]:
-		AudioServer.add_bus()
-		AudioServer.set_bus_name(AudioServer.bus_count - 1, bus)
-	AudioServer.set_bus_send(AudioServer.get_bus_index("Dunya"), "Efekt")
+	# Yollar default_bus_layout.tres'ten gelir. add_bus() webde hepsini kapalı döngüye sokar, hiçbir ses çıkmaz (GDD 11).
 	if not web: # Tarayıcıda veri yolu etkisi çalışmaz; orada yankı ayrı ses olarak çalınır.
 		_reverb = AudioEffectReverb.new()
 		AudioServer.add_bus_effect(AudioServer.get_bus_index("Dunya"), _reverb)
@@ -53,9 +53,14 @@ func _ready() -> void:
 	for i in VOICES:
 		var p := AudioStreamPlayer2D.new()
 		p.max_distance = 1000000.0
+		p.area_mask = 0 # Alanlar yol değiştirmez; her seste fizik sorgusu olmasın.
 		add_child(p)
 		_voices.append(p)
 		_tags.append({"ad": "", "onem": 0, "son": 0})
+	if web:
+		_page = WebSound.new()
+		_page.audio = self
+		add_child(_page)
 	for part: Node in [music_box, ambience]:
 		part.set("audio", self)
 		add_child(part)
@@ -149,12 +154,13 @@ func _start(job: Dictionary) -> void:
 	var stream := load_file(job["dosya"])
 	var now := Time.get_ticks_msec()
 	var i := _voice(job["onem"], now)
-	if stream == null or i < 0:
+	if stream == null or i < 0 or (_page and _page.asleep()):
 		return
 	var p := _voices[i]
 	var wide := get_viewport().get_visible_rect().size
 	p.stop()
 	p.stream = stream
+	p.playback_type = playback
 	p.bus = job["yol"]
 	p.volume_db = float(job["db"]) + float(_gain.get(job["dosya"], 0.0)) + CENTER_DB
 	p.pitch_scale = job["perde"]

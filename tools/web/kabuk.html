@@ -191,7 +191,7 @@ function tazele() {
  let once = true;
  try { once = sessionStorage.getItem('taze') === '1'; sessionStorage.setItem('taze', '1'); } catch (e) { /* gizli pencere */ }
  if (once) return; // İkinci kez de uymadı: saklamadan devam et, oyun yine açılabilir.
- location.replace(location.pathname + '?t=' + Date.now());
+ location.replace(location.pathname + '?t=' + Date.now() + (diyarSes.deney ? '&ses=1' : ''));
  return new Promise(() => {});
 }
 
@@ -234,6 +234,71 @@ function coktu(e) {
  hata('The road is blocked', /yok|HTTP|eksik|sustu|fetch|network/i.test(yazi) ? 'The download could not be finished. Check your connection; what has arrived is not lost if you try again soon.' : yazi, 'Try again');
 }
 
+// --- Ses kilidi ve bekçisi (GDD 11 "Web sesi"). Tarayıcı, oyuncu dokunmadan ses çıkarmaz; motor yalnız kendi tuvaline gelen dokunuşta uyandırmayı dener.
+// Burada pencerenin tamamı, herkesten önce (capture) dinlenir; sekme arkaya gidince ses durur, dönünce sürer.
+// Bekçi: hoparlöre giden her şey bir ölçere de gider. Sesler başladığı halde çıkış boşsa oyun öbür çalma yoluna geçer (game/scripts/core/web_sound.gd).
+const diyarSes = window.diyarSes = (() => {
+ const s = { ctx: null, olcer: null, baslayan: 0, tepe: 0, dokundu: false, gunluk: [] };
+ const yaz = (m) => { s.gunluk.push(m); console.warn('ses:', m); };
+ const calisiyor = () => !!s.ctx && s.ctx.state === 'running';
+ let karar = 'bekle', sure = 0, saat = 0, tampon = null, bakilan = false;
+ const kaynak = new Set();
+ const uyandir = () => { if (s.ctx && s.ctx.state !== 'running' && s.ctx.state !== 'closed') { try { const p = s.ctx.resume(); if (p && p.catch) p.catch((e) => yaz('uyanmadı: ' + e)); } catch (e) { yaz('uyanmadı: ' + e); } } };
+ const dokunus = (e) => {
+  if (calisiyor()) { s.dokundu = true; return; }
+  uyandir();
+  // Basış tek başına izin sayılmayabilir (kaydırma da olabilir); bırakış, tık ve tuş sayılır.
+  if (/^(pointerup|touchend|click|keydown|mousedown)$/.test(e.type)) {
+   s.dokundu = true;
+   if (s.ctx && !bakilan) { bakilan = true; setTimeout(() => { bakilan = false; if (!calisiyor() && !document.hidden) yaz(`dokunuştan (${e.type}) 1,5 sn sonra ses hâlâ ${s.ctx.state}`); }, 1500); }
+  }
+ };
+ for (const ad of ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'click', 'keydown']) window.addEventListener(ad, dokunus, { capture: true, passive: true });
+ document.addEventListener('visibilitychange', () => {
+  if (!s.ctx) return;
+  if (document.hidden) { if (calisiyor()) s.ctx.suspend().catch(() => {}); } else uyandir();
+ });
+ window.addEventListener('pageshow', uyandir);
+ window.addEventListener('focus', uyandir);
+
+ const Asil = window.AudioContext || window.webkitAudioContext;
+ if (!Asil) { s.gunluk.push('bu tarayıcıda AudioContext yok'); return s; }
+ const bagla = AudioNode.prototype.connect, cal = AudioBufferSourceNode.prototype.start;
+ const olc = () => { // Son ~40 ms'nin tepe değeri.
+  if (!tampon) tampon = new Float32Array(s.olcer.fftSize);
+  s.olcer.getFloatTimeDomainData(tampon);
+  let t = 0; for (const v of tampon) t = Math.max(t, Math.abs(v));
+  s.tepe = Math.max(s.tepe, t);
+  return t;
+ };
+ const bitir = (k) => {
+  karar = k; clearInterval(saat);
+  if (k === 'sessiz') yaz(`${s.baslayan} ses başladı, çıkış boş`);
+  if (s.deney) return; // Deney sayfası ölçmeye sürer.
+  for (const d of kaynak) try { d.disconnect(s.olcer); } catch (e) { /* zaten kopmuş */ }
+  kaynak.clear(); AudioNode.prototype.connect = bagla; AudioBufferSourceNode.prototype.start = cal;
+ };
+ window.AudioContext = window.webkitAudioContext = class extends Asil {
+  constructor(...a) {
+   super(...a);
+   s.ctx = this; s.olcer = this.createAnalyser(); s.olcer.fftSize = 2048;
+   if (s.dokundu) uyandir(); // Yükleme ekranına çoktan dokunulmuşsa izin var.
+   saat = setInterval(() => { if (!calisiyor() || document.hidden || !s.baslayan) return; if (olc() > 1e-5) bitir('var'); else if ((sure += 0.1) > 8) bitir('sessiz'); }, 100);
+  }
+ };
+ AudioNode.prototype.connect = function (hedef, ...a) {
+  if (s.ctx && hedef === s.ctx.destination) { kaynak.add(this); bagla.call(this, s.olcer); }
+  return bagla.call(this, hedef, ...a);
+ };
+ AudioBufferSourceNode.prototype.start = function (...a) { s.baslayan++; return cal.apply(this, a); };
+ s.olc = olc;
+ s.kapali = () => !calisiyor() && !s.dokundu;
+ s.karar = () => karar;
+ s.sayma = () => { sure = 0; };
+ return s;
+})();
+diyarSes.deney = /[?&]ses=1\b/.test(location.search || ''); // Ses deneyi: tools/web/ses_deney.js, yalnız ?ses=1 ile iner.
+
 // --- Oyunun kendisi bu ikisini çağırır (boot.gd). ---
 let bekci = 0;
 window.diyarAdim = (oran, yazi) => { if (!el('acilis')) return; cubuk(0.85 + 0.15 * oran, yazi, ''); clearTimeout(bekci); bekci = setTimeout(window.diyarHazir, 30000); };
@@ -252,6 +317,10 @@ window.diyarHazir = () => {
 (() => {
  const AYAR = $GODOT_CONFIG;
  if (typeof Engine === 'undefined') { coktu(new Error('network')); return; }
+ if (diyarSes.deney) { // Resimsiz motor + gerçek ses: WebGL istemez.
+  document.head.append(Object.assign(document.createElement('script'), { src: 'ses_deney.js?' + Date.now(), onload: () => window.sesDeneyi(AYAR), onerror: () => coktu(new Error('network')) }));
+  return;
+ }
  if (!Engine.isWebGLAvailable(2)) {
   hata('This lantern needs a newer browser', 'Crumbling Realm draws with WebGL 2, and this browser has it missing or switched off. Update Chrome, Firefox or Safari, turn on hardware acceleration in its settings, or try another device.', 'Try again');
   return;

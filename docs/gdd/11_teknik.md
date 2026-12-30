@@ -53,3 +53,11 @@ Sınır: ana paket inerken ≤ 18 MB (`index.pck.bin`, gzip), her perde paketi �
 - İlk `--import`ta metin.*.translation bulunamadı hatası normaldir, ikinci çalıştırmada kaybolur.
 - Actions hatasında yalnız kırılan adımın son 30 satırına bak.
 - APK (yalnız deneme): `tools/build_apk.sh`, telefondan indirme: https://cssorcerer.github.io/coken-diyar/CokenDiyar.apk. İmza `tools/android/debug.keystore` (herkese açık deneme anahtarı; Play mağazası için gizli anahtar gerekir). Anahtar değişirse güncelleme eskisinin üstüne kurulmaz.
+
+## Web sesi
+- **0.20.0'a dek telefonda hiç ses yoktu.** Sebep Godot'nun açık hatası (github.com/godotengine/godot/issues/119026, 4.3-4.7.2): webde `AudioServer.add_bus()` varsayılan `-1` ile çağrılınca sayfadaki veri yolu dizisi karışır; ardından `set_bus_send(Dunya, Efekt)` Master'ı hoparlörden koparıp kapalı döngü kurar. Bilgisayarda karıştırıcı başka olduğu için duyulmaz.
+- **Kural:** veri yolları yalnız `default_bus_layout.tres`'te kurulur (Master, Muzik, Efekt, Dunya; her yol kendinden öncekine gider). Oyun içinde `add_bus`, `move_bus`, `remove_bus` yasak (tests/bolum_websesi.gd).
+- Webde çalma yolu "örnek" (Sample): zayıf telefonda kare düşse de ses kesilmez. Veri yolu etkileri orada çalışmaz.
+- Kilit: `tools/web/kabuk.html` `diyarSes` pencereye gelen her dokunuşta sesi uyandırır, sekme arkadayken durdurur. Açılamazsa günlüğe yazar.
+- Bekçi: sesler başladığı halde hoparlöre 8 sn hiçbir şey gitmiyorsa oyun "akış" yoluna geçer (`core/web_sound.gd`). Karar çıkınca ölçer sökülür.
+- **Ses deneyi:** oyunun adresi + `?ses=1`. WebGL istemez; düğmeye basılınca olay, müzik ve çevreyi iki yoldan çalar, hoparlöre gideni ölçüp yazar. Son satır `SONUC: N doğru, 0 hatalı` olmalı.

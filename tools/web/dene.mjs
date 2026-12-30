@@ -32,7 +32,7 @@ const caches = { open: async () => ({ match: async (u) => kasa.has(u) ? new Resp
 function sayfa(ek = {}, metin = kod) {
  const ogeler = {};
  const oge = () => ({ style: {}, classList: { add() {} }, setAttribute() {}, addEventListener() {}, append(...c) { this.alt = (this.alt || []).concat(c); }, remove() {}, focus() {} });
- const s = { document: { getElementById: (i) => ogeler[i] ||= oge(), createElement: oge, querySelector: oge }, console, performance, setTimeout: (f, ms) => setTimeout(f, Math.min(ms, 300000)), clearTimeout, setInterval: () => 0, clearInterval() {}, Response, ReadableStream, DecompressionStream, Blob, Uint8Array, URL, crypto: crypto.webcrypto, caches, location: { pathname: '/', replace(u) { s.yenilendi = u; } }, sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} }, fetch: (u, a) => fetch(kok + u, a), ogeler, ...ek };
+ const s = { addEventListener() {}, belgeOlay: {}, document: { addEventListener(ad, f) { (s.belgeOlay[ad] ||= []).push(f); }, getElementById: (i) => ogeler[i] ||= oge(), createElement: oge, querySelector: oge }, console, performance, setTimeout: (f, ms) => setTimeout(f, Math.min(ms, 300000)), clearTimeout, setInterval: () => 0, clearInterval() {}, Response, ReadableStream, DecompressionStream, Blob, Uint8Array, URL, crypto: crypto.webcrypto, caches, location: { pathname: '/', replace(u) { s.yenilendi = u; } }, sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} }, fetch: (u, a) => fetch(kok + u, a), ogeler, ...ek };
  s.window = s;
  vm.createContext(s);
  vm.runInContext(metin, s);
@@ -114,5 +114,50 @@ bak('kahraman paketleri yayında (102, 103)', KAHRAMAN.includes(102) && KAHRAMAN
  bak('iki kahraman birlikte istenince ikisi de birebir iner', son.every((d) => d === 2) && KAHRAMAN.every((no) => fs3[`/paket_${no}.pck`]?.equals(dosya[`/paket_${no}.pck`])));
 }
 bak('listede olmayan perde -1', (s.window.diyarPaket(9), s.window.diyarPaketDurum(9)) === -1);
+// --- Ses kilidi ve bekçi (kabuk.html: diyarSes), sahte Web Audio ile. ---
+function sesSayfa(izin = true, ek = {}) {
+ const olay = {}, sayac = [];
+ const dinle = (ad, f, a) => { (olay[ad] ||= []).push(f); if (a?.capture) olay[ad].once = true; };
+ class Dugum { constructor(c) { this.c = c; this.cikis = new Set(); } connect(n) { this.cikis.add(n); return n; } disconnect(n) { n ? this.cikis.delete(n) : this.cikis.clear(); } }
+ class Kaynak extends Dugum { start() { this.basladi = true; } }
+ class Olcer extends Dugum { getFloatTimeDomainData(b) { b.fill(this.c.guc); } }
+ class Baglam {
+  constructor() { this.state = 'suspended'; this.guc = 0; this.uyanma = 0; this.destination = new Dugum(this); }
+  createAnalyser() { return new Olcer(this); } createBufferSource() { return new Kaynak(this); } createGain() { return new Dugum(this); }
+  async resume() { this.uyanma++; if (this.izin) this.state = 'running'; } async suspend() { this.state = 'suspended'; }
+ }
+ const asil0 = Dugum.prototype.connect;
+ const s = sayfa({ AudioContext: Baglam, AudioNode: Dugum, AudioBufferSourceNode: Kaynak, addEventListener: dinle, console: { ...console, warn() {} },
+  setTimeout: (f, ms) => ms === 1500 ? sayac.push({ f }) : setTimeout(f, ms), setInterval: (f, ms) => { if (ms === 100) s0.vurus = f; return ms; }, clearInterval: (n) => { if (n === 100) s0.vurus = null; }, ...ek });
+ return Object.assign(s0, { s, olay, sayac, ses: s.window.diyarSes, asil0, Dugum, gizle: () => (s.belgeOlay.visibilitychange || []).forEach((f) => f({})),
+  ac() { const c = new s.window.AudioContext({}); c.izin = izin; return c; }, dokun(ad) { for (const f of olay[ad] || []) f({ type: ad }); } });
+}
+let s0 = {};
+{
+ const K = ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'click', 'keydown'];
+ let d = sesSayfa();
+ bak('ses kilidi bütün dokunuşları pencerede, herkesten önce dinler', K.every((k) => d.olay[k]?.once));
+ for (const k of K) { s0 = {}; d = sesSayfa(); const c = d.ac(); bak(`${k}: uyuyan ses uyanır`, c.state === 'suspended' && (d.dokun(k), c.state === 'running') && c.uyanma === 1); d.dokun(k); if (c.uyanma !== 1) bak(`${k}: uyanıkken yeniden uyandırmaz`, false); }
+ s0 = {}; d = sesSayfa(); d.dokun('click');
+ bak('yüklerken dokunulmuşsa motor sesi açınca kilit kendiliğinden açılır', d.ac().uyanma === 1);
+ bak('dokunuştan sonra sesler kapalı sayılmaz', d.ses.kapali() === false);
+ s0 = {}; d = sesSayfa(false); let c = d.ac();
+ bak('dokunuştan önce kapalı', d.ses.kapali() === true);
+ d.dokun('touchend'); for (const z of d.sayac) z.f();
+ bak('dokunuşa rağmen açılmayan ses günlüğe yazılır', d.ses.gunluk.some((m) => m.includes('hâlâ suspended')));
+ s0 = {}; d = sesSayfa(); c = d.ac(); d.dokun('click');
+ d.s.document.hidden = true; d.gizle(); const uyudu = c.state; d.s.document.hidden = false; d.gizle();
+ bak('sekme arkaya gidince ses durur, dönünce sürer', uyudu === 'suspended' && c.state === 'running');
+ // Bekçi: sesler başladı, çıkış boş -> 'sessiz'; çıkış dolu -> 'var' ve ölçer sökülür.
+ const calan = (d, c) => { const g = c.createGain(); g.connect(c.destination); c.createBufferSource().start(); return g; };
+ const g1 = calan(d, c); bak('hoparlöre giden ölçere de gider', g1.cikis.size === 2 && g1.cikis.has(c.destination));
+ for (let i = 0; i < 70; i++) d.vurus(); bak('bekçi 7 sn sabreder', d.ses.karar() === 'bekle');
+ for (let i = 0; i < 15 && d.vurus; i++) d.vurus(); bak('ses başladığı halde çıkış boşsa "sessiz"', d.ses.karar() === 'sessiz' && d.ses.gunluk.length === 1);
+ s0 = {}; d = sesSayfa(); c = d.ac(); d.dokun('click'); const g2 = calan(d, c); c.guc = 0.05; d.vurus();
+ bak('çıkış doluysa "var"; ölçer sökülür, tarayıcı işlevleri eski haline döner', d.ses.karar() === 'var' && g2.cikis.size === 1 && !d.vurus && d.Dugum.prototype.connect === d.asil0);
+ s0 = {}; d = sesSayfa(); c = d.ac(); d.dokun('click'); for (let i = 0; i < 200; i++) d.vurus(); bak('hiç ses başlamadıysa karar verilmez', d.ses.karar() === 'bekle');
+ bak('sıradan oyuncuda ses deneyi kapalı, ?ses=1 ile açık', d.ses.deney === false && sesSayfa(true, { location: { pathname: '/', search: '?ses=1' } }).ses.deney === true);
+ bak('ses_deney.js yayında', fs.existsSync(`${yer}/ses_deney.js`));
+}
 sunucu.close(); sunucu.closeAllConnections();
 process.exit(bozuk ? 1 : 0);

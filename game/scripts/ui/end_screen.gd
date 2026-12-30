@@ -11,6 +11,8 @@ func _ready() -> void:
 	visible = false
 
 func open() -> void:
+	if visible:
+		return
 	get_tree().paused = true
 	visible = true
 	_root = Kit.screen(self, 0.72)
@@ -45,6 +47,10 @@ func _paint(ci: Control) -> void:
 	Kit.write(ci, Vector2(384, 502), tr("UI_DEATH_NOTE"), 512, 20, Kit.INK, HORIZONTAL_ALIGNMENT_CENTER, false, false)
 
 func _retry() -> void:
+	if not visible:
+		return
+	visible = false # Ekran uyanınca kalkar; yoksa köyün üstünde durup her dokunuşu yutar.
+	_root.queue_free()
 	get_tree().paused = false
 	# Bölge silinmez: kasabada uyanılır (core/fall.gd).
 	get_tree().call_group("olum", "revive")

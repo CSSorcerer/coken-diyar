@@ -19,18 +19,25 @@ func _init(owner_bag: RefCounted) -> void:
 
 ## Telefonda eşyanın hemen yanına değen parmak onu seçer: küçük eşya parmak ucundan dardır.
 func _gui_input(event: InputEvent) -> void:
-	if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed):
-		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		var b := _beside(event.position)
+		if b:
+			b.pressed.emit()
+
+## Eşyadan uzakta dokunuş tahtaya değil altındaki satırlara gider.
+func _has_point(at: Vector2) -> bool:
+	return _beside(at) != null
+
+func _beside(at: Vector2) -> Button:
 	var best: Button = null
 	var gap := SLOP
 	for row in _items:
 		var r: Rect2 = (row["dugme"] as Button).get_rect()
-		var far: float = event.position.distance_to((event.position as Vector2).clamp(r.position, r.end))
+		var far := at.distance_to(at.clamp(r.position, r.end))
 		if far < gap:
 			gap = far
 			best = row["dugme"]
-	if best:
-		best.pressed.emit()
+	return best
 
 func grid(at: Vector2, columns: int, rows: int, cell: float) -> void:
 	for y in rows:

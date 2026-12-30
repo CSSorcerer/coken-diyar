@@ -5,9 +5,9 @@ const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const Ink := preload("res://game/scripts/ui/road_ink.gd")
 const Acts := preload("res://game/scripts/core/acts.gd")
 static var ROW: int: ## Bir sıradaki göz: dört perde ve yirmi dört mektup panoya sığar.
-	get: return 7 if Kit.phone else 6
+	get: return 8 if Kit.phone else 6
 static var CELL: Vector2: ## Gözün boyu: parmakla basılır.
-	get: return Vector2(80, 86) if Kit.phone else Vector2(86, 70)
+	get: return Vector2(74, 86) if Kit.phone else Vector2(86, 70)
 const BOARD := Rect2(26, 104, 640, 594)
 const SHEET := Rect2(690, 104, 564, 594)
 
@@ -76,7 +76,7 @@ func _build() -> void:
 	from.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 
 func _cell(y: float, n: int) -> Vector2:
-	return Vector2(BOARD.position.x + 34 + (n % ROW) * (CELL.x + (4 if Kit.phone else 12)), y + 34 + (n / ROW) * CELL.y)
+	return Vector2(BOARD.position.x + 34 + (n % ROW) * (CELL.x + (2 if Kit.phone else 12)), y + 34 + (n / ROW) * CELL.y)
 
 func _paint(ci: Control) -> void:
 	Kit.nine(ci, "panel", Rect2(8, 20, 1264, 692))

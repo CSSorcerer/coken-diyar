@@ -114,7 +114,7 @@ func _build() -> void:
 	art.scale = Vector2.ONE * (0.86 if _title else 0.62)
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	stage.add_child(art)
-	var saved := not Save.read().is_empty()
+	var saved := not (Save.Roster.open(Save.PATH)["kahramanlar"] as Array).is_empty() # Yeni kurulan kahraman ilk kayıttan önce de sayılır.
 	var y := 322.0 if _title else 262.0
 	if _title:
 		Kit.label(stage, tr("UI_TAGLINE"), Vector2(92, y - 6), 21, "", Kit.CREAM)

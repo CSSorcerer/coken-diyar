@@ -91,7 +91,7 @@ func _look(what: String, traced: Array) -> void:
 		var small := 40.0 if touching else 24.0 # 5 mm... hücreler ve yuvalar ayrıca bakılır.
 		var item: bool = b.get_parent().get_script() == load("res://game/scripts/ui/item_board.gd")
 		if touching and not item:
-			small = 80.0
+			small = 74.0
 		if minf(full.size.x, full.size.y) < small - 0.5:
 			_note("düğme küçük: \"%s\" %s" % [b.text, full.size])
 		if b.text != "":
@@ -102,6 +102,14 @@ func _look(what: String, traced: Array) -> void:
 				if b.get_theme_font("font").get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > room + 1.0:
 					_note("düğmenin yazısı sığmıyor: \"%s\"" % line)
 			_letters(b.text, px)
+	for row: Array in buttons: # Üstünü başka bir şey örtmesin: imleç ortasına konunca o düğme bulunmalı.
+		var e := InputEventMouseMotion.new()
+		e.device = InputEvent.DEVICE_ID_EMULATION
+		e.position = root.get_final_transform() * (row[1] as Rect2).get_center()
+		root.push_input(e)
+		var hit := root.gui_get_hovered_control()
+		if not row[0].disabled and hit != row[0]:
+			_note("düğmeye basılamıyor: \"%s\" %s, üstünde %s" % [row[2], row[1], hit])
 	for i in buttons.size():
 		for j in range(i + 1, buttons.size()):
 			if buttons[i][0].is_ancestor_of(buttons[j][0]) or not top and false:

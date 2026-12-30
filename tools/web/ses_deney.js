@@ -55,7 +55,7 @@ window.sesDeneyi = (AYAR) => {
   for (const f of simdi) { try { f(performance.now()); } catch (e) { if (!hata++) yaz('FRAME ERROR: ' + (e && e.stack || e)); } }
  };
  let nabiz = 0;
- const atis = setInterval(() => { yaz(`pulse ${++nabiz}: own frames ${dondu}, browser frames ${vuran}, engine frames ${window.sesKare || 0}, page ${document.visibilityState}`); if (nabiz >= 4) clearInterval(atis); }, 5000);
+ const atis = setInterval(() => { yaz(`pulse ${++nabiz}: own frames ${dondu}, browser frames ${vuran}, engine frames ${window.sesKare || 0}, page ${document.visibilityState}`); if (nabiz >= 3) clearInterval(atis); }, 5000);
  const motor = new Engine(Object.assign({}, AYAR, {
   canvas: tuval, canvasResizePolicy: 0, focusCanvas: false,
   args: ['--display-driver', 'headless', '--', '--ses-deney'],

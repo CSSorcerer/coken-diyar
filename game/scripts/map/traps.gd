@@ -233,7 +233,8 @@ func _out(pos: Vector3, at: Vector3) -> Vector3:
 func hurt_hero(data: Dictionary) -> void:
 	if not _can_hurt() or player.health.invulnerable > 0.0:
 		return
-	player.health.damage(float(data["hasar"]) * swarm.damage_power, INVULN, false, data.get("tur", "fiziksel"))
+	if not player.health.damage(float(data["hasar"]) * swarm.damage_power, INVULN, false, data.get("tur", "fiziksel")):
+		return
 	for kind: String in data.get("etki", {}):
 		player.afflict(kind, float(data["etki"][kind][0]) * (swarm.damage_power if Harm.Status.rules()[kind].has("tur") else 1.0), float(data["etki"][kind][1]))
 

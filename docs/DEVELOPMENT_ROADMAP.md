@@ -1,6 +1,6 @@
 # GELİŞTİRME YOL HARİTASI
 
-**Bu belge öneridir. Aşağıdakilerin hiçbiri yapılmadı.** Son güncelleme: 2026-12-30, sürüm 0.21.2.
+**Bu belge öneridir. Aşama 1 dışında hiçbiri yapılmadı.** Son güncelleme: 2026-12-30, sürüm 0.21.3.
 
 - Bir iş, kullanıcı onu isteyince başlar.
 - Biten işler [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md)ye taşınır, buradan silinir.
@@ -27,17 +27,7 @@ Oynanışı değiştirmez, sonraki bütün işleri güvenli yapar.
 
 ## Aşama 1: doğrulanmış hatalar
 
-**Kullanıcı 2026-12-30'da "Şimdilik dokunma" dedi. İstemeden başlanmaz.**
-
-| Hata | Öneri | Bağlı sistem |
-|---|---|---|
-| H1 rün sözü | Söz etkinken yuva açmayı engelle | Eşya, tezgâh |
-| H2, H3 kaçınma ve vampir | Darbe sonucunu döndür, etkileri ona bağla | Savaş, tuzaklar |
-| H4 dokunulmaz boss | Süreli hasarı ve can emmeyi dokunulmazlıkta durdur | Savaş, bosslar; denge değişebilir |
-| H5 Saatçi sağ tık | Sağ tuşun bırakılmasını da izle | Kontrol, yetenek |
-| H6 web açılışı | Sayfayı yenileme düğmesi göster | Açılış, paketler |
-
-Her düzeltmede önce hatayı gösteren sınama yazılır.
+H1-H6 0.21.3'te düzeltildi ([DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md)).
 
 ## Aşama 2: kayıt güvenliği
 

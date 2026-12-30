@@ -6,12 +6,17 @@ Kalıcı kararlar ve sebepleri. En yeni üstte. Bir karar değişirse eskisi sil
 
 **Yeni kayıt biçimi:** numara ve başlık, tarih, kim, karar, sebep, etkilediği sistemler.
 
+## K-21 Altı hata düzeltilir
+- **Tarih:** 2026-12-30, 0.21.3. **Kim:** Kullanıcı ("Evet, bilinen 6 hatayı düzelt").
+- **Karar:** H1-H6 düzeltildi; K-19'un yerini alır. Uyanmış rün sözü eşyayı mühürler: yeni yuva açılmaz.
+- **Etkiler:** eşya, savaş, tuzaklar, Saatçi, web açılışı.
+
 ## K-20 Kalıcı belgeler
 - **Tarih:** 2026-12-30. **Kim:** Kullanıcı.
 - **Karar:** Her oturumda önce `CLAUDE.md` ve ilgili sistem belgesi okunur. Var olan belgelerin üzerine yazılmaz.
 - **Sebep:** Var olan sistemler anlaşılmadan değiştirilmesin.
 
-## K-19 Altı hataya şimdilik dokunulmaz
+## K-19 Altı hataya şimdilik dokunulmaz (değişti: K-21)
 - **Tarih:** 2026-12-30. **Kim:** Kullanıcı ("Şimdilik dokunma").
 - **Karar:** Analizde bulunan H1-H6 kullanıcı istemeden düzeltilmez.
 - **Sebep:** Belirtilmedi.

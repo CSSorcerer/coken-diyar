@@ -13,23 +13,25 @@ Her sistemin dosyaları, durumu, bağlantıları ve bilinen hataları.
 
 ## Bilinen hatalar
 
-Altısı da kodda doğrulandı. **Kullanıcı 2026-12-30'da "Şimdilik dokunma" dedi; kendisi istemeden düzeltme.**
+H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tests/bolum_hata.gd`, H6 `tests/bayat_oyun.gd` ve `tools/web/dene.mjs`. Bugün bilinen açık oyun hatası yok.
 
-| No | Hata | Yer |
-|---|---|---|
-| H1 | Tamamlanmış rün sözlü eşyaya yeni yuva açılınca söz kalıcı bozulur, adı ekranda kalır | `S/items/sockets.gd open`, `S/ui/bench_screen.gd` |
-| H2 | Kaçınılan ya da bloklanan darbe zehir, donma gibi etkisini yine bırakır | `S/enemies/harm.gd strike_hero` |
-| H3 | Vampir canavar, kaçınılan darbeden de iyileşir | `S/enemies/harm.gd strike_hero` |
-| H4 | Dokunulmaz boss süreli hasardan can kaybeder; ondan can emilebilir | `S/enemies/harm.gd tick`, `S/combat/blows.gd` |
-| H5 | Saatçi'nin "basılı tut" yeteneği (SKL_236) sağ tıkla erken bırakılamaz | `S/player/mouse_control.gd`, `S/skills/kinds/saatci.gd` |
-| H6 | Web: sayfa açıkken yeni sürüm yayınlanır ve kahraman paketi inmemişse açılış beklemede kalır | `S/core/boot.gd _hero_here`, `S/core/packs.gd` |
+| No | Eski hata | Yer | Şimdi |
+|---|---|---|---|
+| H1 | Tamamlanmış rün sözlü eşyaya yeni yuva açılınca söz kalıcı bozulur, adı ekranda kalır | `S/items/sockets.gd open`, `S/ui/bench_screen.gd` | Uyanmış söz yeni yuvayı engeller; fazladan yuvası olan eski eşyanın sözü geri gelir |
+| H2 | Kaçınılan ya da bloklanan darbe zehir, donma gibi etkisini yine bırakır | `S/enemies/harm.gd strike_hero` | `health.damage` darbe değdi mi söyler; değmediyse etki yok (tuzakta da) |
+| H3 | Vampir canavar, kaçınılan darbeden de iyileşir | `S/enemies/harm.gd strike_hero` | H2 ile aynı |
+| H4 | Dokunulmaz boss süreli hasardan can kaybeder; ondan can emilebilir | `S/enemies/harm.gd tick`, `S/combat/blows.gd` | Dokunulmazken etkinin süresi akar, can gitmez, can ve mana emilmez |
+| H5 | Saatçi'nin "basılı tut" yeteneği (SKL_236) sağ tıkla erken bırakılamaz | `S/player/mouse_control.gd`, `S/skills/kinds/saatci.gd` | Sağ tuş da izlenir; kısa tık zayıf vurur |
+| H6 | Web: sayfa açıkken yeni sürüm yayınlanır ve kahraman paketi inmemişse açılış beklemede kalır | `S/core/boot.gd _hero_here`, `S/core/packs.gd` | Yenileme düğmesi çıkar; yeni dosya daha kısaysa da (416) hemen anlaşılır |
+
+**Sınama notu:** `yol4_oyun.gd` (hızlı sınamada `test_konak4_yuruyusu`) ara sıra rastlantıyla düşer: 0.21.2 kodunda 14 koşuda 3, 0.21.3'te 14 koşuda 1. Sebebi bulunmadı, düzeltilmedi.
 
 ## 1. Açılış ve sahneler: çalışıyor
 - **Dosyalar:** `S/core/boot.gd`, `main.gd`, `warm.gd`, `packs.gd`, `tools/web/kabuk.html`.
 - **Bağlı olduğu:** paketler, kayıt, modeller, bütün sistemler.
 - **Koru:** kare kare açılış, yarım indirmenin sürmesi, kahraman kaydı koruması.
-- **Borç:** `_ready` sırası elle dizili. Ön ısıtma yalnız ilk açılışta çalışır. H6.
-- **Sınama:** `eski_oyun.gd`, `degis_oyun.gd`, `tools/web/dene.mjs`.
+- **Borç:** `_ready` sırası elle dizili. Ön ısıtma yalnız ilk açılışta çalışır.
+- **Sınama:** `eski_oyun.gd`, `degis_oyun.gd`, `bayat_oyun.gd`, `tools/web/dene.mjs`.
 
 ## 2. Hareket ve kontrol: çalışıyor
 - **Dosyalar:** `S/player/player.gd`, `mouse_control.gd`, `S/core/input_setup.gd`, `S/ui/touch_controls.gd`, `pad.gd`.
@@ -55,7 +57,7 @@ Altısı da kodda doğrulandı. **Kullanıcı 2026-12-30'da "Şimdilik dokunma" 
 - **Dosyalar:** `S/weapons/`, `S/combat/`, `S/enemies/harm.gd`, `S/player/health.gd`, `S/skills/status.gd`, `data/denge.json`.
 - **Bağlı olduğu:** eşya, nitelik, zorluk. Ganimet, efekt, ses ve görev ona bağlı.
 - **Koru:** karede tek ağır darbe, üst sınırlar, zincir güçlerin sıraya alınması.
-- **Borç:** H2, H3, H4. `S/combat/ailments.gd` hiçbir yerde kullanılmıyor. Direnç sınırı üç yerde yazılı.
+- **Borç:** `S/combat/ailments.gd` hiçbir yerde kullanılmıyor. Direnç sınırı üç yerde yazılı.
 
 ## 6. Canavarlar ve bosslar: çalışıyor
 - **Dosyalar:** `S/enemies/`, `S/enemies/moves/`, `data/enemies`, `data/bosses`.
@@ -68,7 +70,7 @@ Altısı da kodda doğrulandı. **Kullanıcı 2026-12-30'da "Şimdilik dokunma" 
 - **Dosyalar:** `S/items/`, `S/ui/inventory_screen.gd`, `town_screen.gd`, `bench_screen.gd`, `data/items`, `data/run_sozleri.json`.
 - **Bağlı olduğu:** kahraman, denge. Nitelik, savaş, kayıt, görev ve arayüz ona bağlı.
 - **Koru:** kuşanma geri alması, sınıf sınırı, çanta doluyken ödülün kalması.
-- **Borç:** H1. Bilgisayarda tek tıkla satış var, kilit ve geri alma yok. Eşya sözlüğü birkaç yerde elle kuruluyor.
+- **Borç:** Bilgisayarda tek tıkla satış var, kilit ve geri alma yok. Eşya sözlüğü birkaç yerde elle kuruluyor.
 
 ## 8. Ganimet: çalışıyor
 - **Dosyalar:** `S/items/loot.gd`, `ground_loot.gd`, `S/fx/loot_fx.gd`, `denge.json: ganimet`.
@@ -86,7 +88,7 @@ Altısı da kodda doğrulandı. **Kullanıcı 2026-12-30'da "Şimdilik dokunma" 
 - **Dosyalar:** `S/skills/`, `S/skills/kinds/`, `S/ui/skill_screen.gd`, `data/skills` (126 etkin, 9 kaldırılmış).
 - **Bağlı olduğu:** kahraman, nitelik, canavar, zemin. Alt çubuk, dokunma, kayıt ve eşya güçleri ona bağlı.
 - **Koru:** sayıların veride olması, biten yeteneğin etkisini geri alması, açıklamadaki gerçek sayılar.
-- **Borç:** H5. 3. ve 4. yuvanın tuşu görüntü betiğinde. Bilinmeyen davranış manayı harcar, bir şey yapmaz. Kahraman verisindeki `yetenekler` alanı okunmuyor.
+- **Borç:** 3. ve 4. yuvanın tuşu görüntü betiğinde. Bilinmeyen davranış manayı harcar, bir şey yapmaz. Kahraman verisindeki `yetenekler` alanı okunmuyor.
 - **Sınama:** `yetenek_oyun.gd`, `tests/bolum_yetenek*.gd`.
 
 ## 11. Kayıt: çalışıyor

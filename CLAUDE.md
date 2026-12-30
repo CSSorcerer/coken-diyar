@@ -50,7 +50,7 @@ Sıradaki kartları sormadan, art arda yap ve ana dala birleştir (bir oturumda 
 - Var olan sistemi okuyup anlamadan yeniden tasarlama. Çalışan prototip korunur.
 - Önce bağlı sistemleri bul (`grep`), sistemin "Koru" satırındakileri bozma.
 - Kullanıcı "analiz et" ya da "dokunma" dediyse hiçbir dosyayı değiştirme.
-- Bilinen hatalar H1-H6, kullanıcı istemeden düzeltilmez (K-19).
+- Bilinen hatalar H1-H6 0.21.3'te düzeldi (K-21); yeni bulunan hata önce `docs/SYSTEM_INVENTORY.md`e yazılır.
 - Dosya silme, taşıma, yeniden adlandırma ve kayıt biçimi değişikliği için önce sor. Var olan belgenin üzerine yazma, ekle ya da ilgili satırı düzelt.
 
 **Küçük görevler**

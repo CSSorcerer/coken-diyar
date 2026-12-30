@@ -3,7 +3,6 @@ extends Node3D
 ## dönünce canavarlar ve ganimet bıraktığın gibidir. Yerin kendisi: settlement.gd.
 
 signal entered
-
 const Trade := preload("res://game/scripts/items/trade.gd")
 const QuestScreen := preload("res://game/scripts/ui/quest_screen.gd")
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
@@ -15,6 +14,7 @@ const Reach := preload("res://game/scripts/town/reach.gd")
 const Acts := preload("res://game/scripts/core/acts.gd")
 const Theme_ := preload("res://game/scripts/map/theme.gd")
 const FIRST_MAP := "MAP_009"
+const EDGE := 0.15 ## Haritanın kenarına kalan pay; 0,2'den az olmalı: süslerin arasından geçit karonun kenar noktasından sayılır (solids.gd SUB).
 const HOME := "?" ## Sahadaki bölgenin perdesine ait güvenli yer.
 
 var main: Node3D
@@ -102,8 +102,8 @@ func _set_zone(town: bool) -> void:
 	player.ground = ground
 	player.is_blocked = ground.is_blocked
 	player.solids = ground.solids
-	player.half_extent = ground.grid.width * ground.tile_size * 0.5 - 0.4
-	player.half_depth = ground.grid.height * ground.tile_size * 0.5 - 0.4
+	player.half_extent = ground.grid.width * ground.tile_size * 0.5 - EDGE
+	player.half_depth = ground.grid.height * ground.tile_size * 0.5 - EDGE
 	player.push = Vector3.ZERO
 	main.skill_view.book.clear()
 	var v := FileAccess.get_file_as_string("res://version.txt").strip_edges()

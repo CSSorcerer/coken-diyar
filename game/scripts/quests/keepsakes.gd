@@ -45,6 +45,10 @@ func setup(main_node: Node3D) -> void:
 
 ## Ekranın altında, okunacak kadar duran hikâye satırı.
 func tell(text: String) -> void:
+	var phone: bool = main.touch.visible # Telefonda büyük yazı, başparmak düğmelerinin arasında.
+	caption.add_theme_font_size_override("font_size", 24 if phone else 21)
+	caption.custom_minimum_size.x = main.touch.size.x - 660.0 if phone else 760.0
+	caption.offset_bottom = -236.0 if phone else -190.0
 	caption.text = text
 	_told = 2.5 + text.length() * 0.055
 

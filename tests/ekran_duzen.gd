@@ -91,7 +91,7 @@ func _look(what: String, traced: Array) -> void:
 		var small := 40.0 if touching else 24.0 # 5 mm... hücreler ve yuvalar ayrıca bakılır.
 		var item: bool = b.get_parent().get_script() == load("res://game/scripts/ui/item_board.gd")
 		if touching and not item:
-			small = 72.0
+			small = 80.0
 		if minf(full.size.x, full.size.y) < small - 0.5:
 			_note("düğme küçük: \"%s\" %s" % [b.text, full.size])
 		if b.text != "":
@@ -176,6 +176,11 @@ func _open(what: String) -> void:
 		screen._say()
 		return
 	super(what)
+	if what.begins_with("harita"):
+		for screen in main.get_node("Ui").get_children():
+			if screen.get("_level_left") != null: # Geçici duyuru haritanın üstüne düşmesin.
+				screen._level_left = 0.0
+				screen._place_left = 0.0
 
 func _close(what: String) -> void:
 	if root.has_node("Packs/Yol"):
@@ -185,6 +190,7 @@ func _close(what: String) -> void:
 	for k in 3:
 		if paused:
 			main.menu.back()
+	main.menu._title = false
 	if main.get_node("Ui/Son").visible:
 		main.get_node("Ui/Son").visible = false
 		main.get_node("Ui/Son")._root.queue_free()
@@ -202,6 +208,7 @@ func _process(_delta: float) -> bool:
 		if sizes.is_empty():
 			sizes = [Vector2i(1280, 720), Vector2i(1560, 720), Vector2i(1600, 720), Vector2i(960, 720)]
 		var settings: GDScript = load("res://game/scripts/core/settings.gd")
+		settings.as_phone = touching
 		settings.values["language"] = "tr" if args.has("tr") else "en"
 		TranslationServer.set_locale(settings.values["language"])
 		list = ALL + MORE if args[0] == "hepsi" else Array(args[0].split(","))

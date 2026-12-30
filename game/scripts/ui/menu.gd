@@ -8,7 +8,8 @@ const DifficultyScreen := preload("res://game/scripts/ui/difficulty_screen.gd")
 const Save := preload("res://game/scripts/core/save.gd")
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const MenuScene := preload("res://game/scripts/ui/menu_scene.gd")
-const LETTER := Rect2(700, 96, 548, 604)
+static var LETTER: Rect2: ## Telefonda bütün boy: satırlar parmak yüksekliğinde.
+	get: return Rect2(680, 8, 572, 706) if Kit.phone else Rect2(700, 96, 548, 604)
 
 static var skip := false ## Oyun bir kez açıldıysa (ölüm, yeni kahraman) menü çıkmaz.
 
@@ -64,9 +65,13 @@ func back() -> void:
 		return
 	for screen in get_parent().get_children():
 		if screen.get("_panel") != null:
-			screen.call("close" if screen.has_method("close") else "toggle")
+			if screen.has_method("close") or screen.has_method("toggle"): # Son ekranı kapanmaz, okunur.
+				screen.call("close" if screen.has_method("close") else "toggle")
 			return
 	open(false)
+
+func on_title() -> bool:
+	return _panel != null and _title and not _letter
 
 func _quit() -> void:
 	get_tree().call_group("kayit", "save_game")
@@ -84,6 +89,7 @@ func open(title: bool) -> void:
 		_scene.start(get_tree().root)
 
 func close() -> void:
+	Settings.fill_screen()
 	_scene.stop()
 	Kit.leave(_panel)
 	_panel = null
@@ -113,15 +119,17 @@ func _build() -> void:
 	if _title:
 		Kit.label(stage, tr("UI_TAGLINE"), Vector2(92, y - 6), 21, "", Kit.CREAM)
 		y += 38.0
+	var quits := OS.has_feature("pc") and not Settings.as_phone
+	var pitch := 74.0 if quits else Kit.tall(74.0)
 	Save.hold = _title and not saved # Kahraman seçilmeden kayıt açılmasın.
 	var rows := [[tr("UI_CONTINUE" if saved or not _title else "UI_PLAY"), close if saved or not _title else _open_heroes, "kapi"]]
 	if saved:
 		rows.append([tr("UI_HEROES"), _open_heroes, "karakter"])
 	rows.append([tr("UI_SETTINGS"), _toggle_letter, "gorev"])
-	if OS.has_feature("pc"):
+	if quits:
 		rows.append([tr("UI_QUIT"), _quit, "kapat"])
 	for n in rows.size():
-		var high := 86.0 if n == 0 else 74.0
+		var high := maxf(86.0, pitch) if n == 0 else pitch
 		Kit.button(stage, rows[n][0], Rect2(88, y, 380, high), rows[n][1], "", 30 if n == 0 else 23, rows[n][2])
 		y += high + 10.0
 	Kit.label(stage, "v" + FileAccess.get_file_as_string("res://version.txt").strip_edges(), Vector2(24, 688), 15, "Soluk")
@@ -142,7 +150,7 @@ func _paint(ci: Control) -> void:
 ## Ayarlar: açılmış mektup. Satırlar mürekkep, düğmeler kâğıt şerit.
 func _build_letter(stage: Control) -> void:
 	Kit.label(stage, tr("UI_SETTINGS"), LETTER.position + Vector2(36, 26), 38, "MurekkepBaslik")
-	Kit.closer(stage, _toggle_letter, Vector2(LETTER.end.x - 88, LETTER.position.y + 6))
+	Kit.closer(stage, _toggle_letter, Vector2(LETTER.end.x - 88, LETTER.position.y + (0.0 if Kit.phone else 6.0)))
 	_row = 0
 	_volume(stage, "muzik", tr("UI_MUSIC"))
 	_volume(stage, "efekt", tr("UI_SFX"))
@@ -152,9 +160,10 @@ func _build_letter(stage: Control) -> void:
 		Settings.change("cozunurluk", 1.0 if Settings.values["cozunurluk"] <= 0.5 else Settings.values["cozunurluk"] - 0.25))
 	_option(stage, "UI_SHAKE", tr("UI_ON" if Settings.values["sarsinti"] else "UI_OFF"), func() -> void:
 		Settings.change("sarsinti", not Settings.values["sarsinti"]))
+	if Settings.has_window() or Settings.on_phone():
+		_option(stage, "UI_FULLSCREEN", tr("UI_ON" if Settings.is_full() else "UI_OFF"), func() -> void:
+			Settings.change("tam_ekran", not Settings.is_full()))
 	if Settings.has_window():
-		_option(stage, "UI_FULLSCREEN", tr("UI_ON" if Settings.values["tam_ekran"] else "UI_OFF"), func() -> void:
-			Settings.change("tam_ekran", not Settings.values["tam_ekran"]))
 		Kit.button(stage, tr("UI_KEYS"), _next_row(), _open_keys, "Satir", 22)
 	if _title:
 		Kit.button(stage, tr("UI_LANGUAGE"), _next_row(), _switch_language, "Satir", 22)
@@ -166,9 +175,9 @@ func _open_keys() -> void:
 
 ## Ayar satırının yeri; dokunmatikte satırlar daha yüksek.
 func _next_row() -> Rect2:
-	var pitch := 60.0 if Settings.has_window() else 80.0
+	var pitch := (68.0 if Settings.has_window() else 87.0) if Kit.phone else (60.0 if Settings.has_window() else 80.0)
 	_row += 1
-	return Rect2(LETTER.position.x + 34, LETTER.position.y + 34.0 + _row * pitch, 480, pitch - 4.0)
+	return Rect2(LETTER.position.x + 34, LETTER.position.y + (0.0 if Kit.phone else 34.0) + _row * pitch, LETTER.size.x - 68.0, pitch - 3.0)
 
 func _option(stage: Control, title: String, value: String, change: Callable) -> void:
 	Kit.button(stage, "%s:  %s" % [tr(title), value], _next_row(), func() -> void:
@@ -183,9 +192,9 @@ func _volume(stage: Control, key: String, title: String) -> void:
 	Kit.label(stage, title, rect.position + Vector2(18, rect.size.y * 0.5 - 14), 22, "Murekkep")
 	Kit.layer(stage, func(ci: Control) -> void:
 		for k in 10:
-			Kit.draw_turned(ci, "adim", rect.position + Vector2(158 + k * 17, rect.size.y * 0.5), Vector2(19, 19), 0.0, Kit.WAX if k < steps else Color(Kit.INK, 0.25)))
+			Kit.draw_turned(ci, "adim", rect.position + Vector2(rect.size.x - (346 if Kit.phone else 322) + k * 17, rect.size.y * 0.5), Vector2(19, 19), 0.0, Kit.WAX if k < steps else Color(Kit.INK, 0.25)))
 	for side in 2:
-		Kit.button(stage, ["−", "+"][side], Rect2(rect.end.x - 144 + side * 74, rect.position.y, 70, rect.size.y), func() -> void:
+		Kit.button(stage, ["−", "+"][side], Rect2(rect.end.x - (172 if Kit.phone else 144) + side * (88 if Kit.phone else 74), rect.position.y, 84 if Kit.phone else 70, rect.size.y), func() -> void:
 			Settings.change(key, snappedf(clampf(Settings.values[key] + (0.1 if side == 1 else -0.1), 0.0, 1.0), 0.1))
 			_rebuild(), "", 26)
 

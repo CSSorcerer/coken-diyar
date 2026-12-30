@@ -6,6 +6,7 @@ const Trade := preload("res://game/scripts/items/trade.gd")
 const ItemText := preload("res://game/scripts/items/item_text.gd")
 const GAMBLE := ["silah", "yan_el", "baslik", "zirh", "eldiven", "kemer", "ayakkabi", "yuzuk", "muska"]
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
+const List := preload("res://game/scripts/ui/ui_list.gd")
 const DIM := Color(Kit.INK, 0.72)
 const LEFT := Rect2(28, 104, 412, 576) ## Üç kâğıt: üstünde çalışılabilen eşya, seçilen eşya, birleştirme ve sözler.
 const MIDDLE := Rect2(440, 104, 420, 576)
@@ -17,6 +18,7 @@ var _panel: Control
 var _stage: Control
 var _page := "yuva" ## yuva | kumar
 var _picked := {} ## Seçilen eşya (örneğin kendisi).
+var _goods_on := {} ## Yaprak -> üstündeki eşya satırları: hepsi tek katmanda çizilir.
 var _said := "" ## Son işin sonucu.
 var _said_tint := Kit.GOLD
 
@@ -28,6 +30,8 @@ func _ready() -> void:
 func open() -> void:
 	get_tree().paused = true
 	_picked = {}
+	for list: String in ["esya", "tas", "ucluk", "soz"]:
+		set_meta(list, 0.0)
 	_say("")
 	_build()
 	Kit.enter(_panel)
@@ -55,10 +59,11 @@ func _rebuild() -> void:
 func _build() -> void:
 	_panel = Kit.screen(self)
 	_stage = Kit.stage(_panel)
+	_goods_on.clear()
 	Kit.layer(_stage, _paint)
 	_label(str(main.inventory.gold), Vector2(88, 34), 32, Kit.GOLD, "Baslik")
-	_button(tr("UI_BENCH"), Rect2(210, 24, 250, 72), _show.bind("yuva"), "").disabled = _page == "yuva"
-	_button(tr("UI_GAMBLE"), Rect2(470, 24, 250, 72), _show.bind("kumar"), "").disabled = _page == "kumar"
+	_button(tr("UI_BENCH"), Rect2(210, 24 - (Kit.tall(72) - 72) * 0.8, 250, Kit.tall(72)), _show.bind("yuva"), "").disabled = _page == "yuva"
+	_button(tr("UI_GAMBLE"), Rect2(470, 24 - (Kit.tall(72) - 72) * 0.8, 250, Kit.tall(72)), _show.bind("kumar"), "").disabled = _page == "kumar"
 	_label(_said, Vector2(738, 32), 20, _said_tint, "", 440.0)
 	Kit.closer(_stage, close)
 	if _page == "yuva":
@@ -93,10 +98,12 @@ func _build_bench() -> void:
 	_label(tr("UI_BENCH_HINT"), LEFT.position + Vector2(28, 22), 17, DIM)
 	if items.is_empty():
 		_label(tr("UI_BENCH_EMPTY"), LEFT.position + Vector2(28, 60), 20, Kit.INK, "Murekkep", 350.0)
-	for n in mini(items.size(), 8):
+	var high := Kit.tall(60.0) + 2.0
+	var leaf := List.page(_stage, Rect2(LEFT.position.x + 14, LEFT.position.y + 50, 386, 510), high * items.size() + 4.0, self, "esya")
+	for n in items.size():
 		var item: Dictionary = items[n]
 		var holes: Array = item.get("yuvalar", [])
-		var b := _button("", Rect2(LEFT.position.x + 18, LEFT.position.y + 52 + n * 62, 376, 60), _pick.bind(item))
+		var b := _row(leaf, Rect2(4, 3 + n * high, 366, high - 2.0), _pick.bind(item))
 		if is_same(item, _picked):
 			Kit.layer(b, func(ci: Control) -> void: Kit.nine(ci, "odak", Rect2(-3, -3, b.size.x + 6, b.size.y + 6)))
 		_goods(b, item, ItemText.title(item), "◆".repeat(holes.size() - holes.count("")) + "◇".repeat(holes.count("")))
@@ -104,38 +111,45 @@ func _build_bench() -> void:
 		_build_item(_picked)
 	_build_combine()
 
-## Kâğıt şerit üstünde eşya: simge, ad (nadirlik mürekkebi), altta küçük satır.
+func _row(leaf: Control, rect: Rect2, action: Callable) -> Button:
+	return List.pass_(Kit.button(leaf, "", rect, action, "Satir", 21))
+
+## Kâğıt şerit üstünde eşya: simge, ad (nadirlik mürekkebi), altta küçük satır. Çizimi yaprağın tek katmanındadır.
 func _goods(b: Button, item: Dictionary, title: String, note: String, extra := "") -> void:
-	var icon := Kit.item_icon(item["item"], main.inventory.items[item["item"]]["yuva"])
-	var tint := ItemText.ink(item)
-	var wide := b.size.x - 66.0
-	Kit.layer(b, func(ci: Control) -> void:
-		Kit.draw_fit(ci, icon, Rect2(10, 6, 44, b.size.y - 12))
-		if extra != "":
-			Kit.draw_fit(ci, "altin", Rect2(b.size.x - 40, b.size.y * 0.5 - 13, 26, 26))
-			Kit.write(ci, Vector2(b.size.x - 104, b.size.y * 0.5 + 6), extra, 60, 18, Kit.INK, HORIZONTAL_ALIGNMENT_RIGHT, false, false)
-		Kit.write(ci, Vector2(60, b.size.y * 0.5 + (6 if note == "" else -2)), title, wide - (56 if extra != "" else 0), 18, tint, HORIZONTAL_ALIGNMENT_LEFT, false, false)
-		if note != "":
-			Kit.write(ci, Vector2(60, b.size.y * 0.5 + 17), note, wide - (56 if extra != "" else 0), 14, DIM, HORIZONTAL_ALIGNMENT_LEFT, false, false))
+	var leaf := b.get_parent()
+	if not _goods_on.has(leaf):
+		_goods_on[leaf] = []
+		Kit.layer(leaf, _paint_goods.bind(leaf)).z_index = 1 # Sonradan eklenen satırların da üstünde.
+	_goods_on[leaf].append([b, Kit.item_icon(item["item"], main.inventory.items[item["item"]]["yuva"]), ItemText.ink(item), title, note, extra])
+
+func _paint_goods(ci: Control, leaf: Node) -> void:
+	List.goods(ci, _goods_on.get(leaf, []))
 
 func _build_item(item: Dictionary) -> void:
 	var inventory: RefCounted = main.inventory
 	_label(ItemText.title(item), Vector2(552, 126), 24, ItemText.ink(item), "MurekkepBaslik", 284.0)
-	_label(ItemText.lines(item, inventory), Vector2(466, 226), 16, Kit.INK, "Murekkep", 370.0)
+	var body := List.column(List.scroll(_stage, Rect2(466, 224, 374, 152)), Vector2.ZERO, 356.0, 0)
+	List.row(body, ItemText.lines(item, inventory), 16)
+	var y := 382.0
 	if Sockets.room_for(item, inventory.items) > 0:
 		var price := Sockets.open_price(item, prices)
-		_button("%s · %d" % [tr("UI_OPEN_SOCKET"), price], Rect2(462, 388, 376, 60), _open_socket, "").disabled = inventory.gold < price
+		_button("%s · %d" % [tr("UI_OPEN_SOCKET"), price], Rect2(462, y, 376, Kit.tall(60)), _open_socket, "").disabled = inventory.gold < price
+		y += Kit.tall(60) + 4.0
 	if (item.get("yuvalar", []) as Array).has(""):
-		_label(tr("UI_SET_GEM_HINT"), Vector2(466, 450), 17, DIM)
-		var shown := {}
+		_label(tr("UI_SET_GEM_HINT"), Vector2(466, y), 17, DIM)
+		y += 34.0 if Kit.phone else 26.0
+		var shown := {} # Her cinsten bir taş.
 		for i: int in inventory.bag.size():
-			var gem: Dictionary = inventory.bag[i]["esya"]
-			if not Sockets.is_gem(inventory.items[gem["item"]]) or shown.has(gem["item"]) or shown.size() >= 6:
-				continue
-			var at := Vector2(456 + shown.size() % 2 * 194, 476 + shown.size() / 2 * 62)
-			shown[gem["item"]] = true
+			var id: String = inventory.bag[i]["esya"]["item"]
+			if Sockets.is_gem(inventory.items[id]) and not shown.has(id):
+				shown[id] = i
+		var across := 1 if Kit.phone else 2
+		var high := Kit.tall(60.0) + 2.0
+		var leaf := List.page(_stage, Rect2(452, y, 396, 666.0 - y), high * ceilf(shown.size() / float(across)) + 2.0, self, "tas")
+		for n in shown.size():
+			var gem: Dictionary = inventory.bag[shown.values()[n]]["esya"]
 			var gift := ", ".join(ItemText.rows(Sockets.gift(inventory.items[gem["item"]], inventory.items[item["item"]]["yuva"])))
-			_goods(_button("", Rect2(at, Vector2(192, 60)), _insert.bind(i)), gem, ItemText.title(gem), gift)
+			_goods(_row(leaf, Rect2(2 + n % across * 191, n / across * high, 380.0 / across - 2.0, high - 2.0), _insert.bind(shown.values()[n])), gem, ItemText.title(gem), gift)
 
 ## Sağda: üçü bir araya gelen taşlar, altında eldeki rünlerin sezdirdiği sözler.
 func _build_combine() -> void:
@@ -145,19 +159,21 @@ func _build_combine() -> void:
 	var ready := Sockets.combinable(inventory)
 	if ready.is_empty():
 		_label(tr("UI_COMBINE_HINT"), Vector2(x, 160), 17, DIM, "Murekkep", 336.0)
-	for n in mini(ready.size(), 3):
+	var high := Kit.tall(60.0) + 2.0
+	var leaf := List.page(_stage, Rect2(RIGHT.position.x + 14, 158, 370, 190), high * ready.size() + 2.0, self, "ucluk")
+	for n in ready.size():
 		var data: Dictionary = inventory.items[ready[n]]
 		var price := Sockets.combine_price(data, prices)
-		var b := _button("", Rect2(RIGHT.position.x + 18, 158 + n * 62, 356, 60), _combine.bind(ready[n]))
+		var b := _row(leaf, Rect2(4, n * high, 350, high - 2.0), _combine.bind(ready[n]))
 		_goods(b, {"item": data["ust"], "nadirlik": "run" if data["yuva"] == "run" else "tas"}, tr(String(data["ust"]) + "_NAME"), "3 × " + tr(ready[n] + "_NAME"), str(price))
 		b.disabled = inventory.gold < price
 	_label(tr("UI_RUNE_WORDS"), Vector2(x, 356), 26, Color("4a140e"), "MurekkepBaslik")
 	var held := {}
 	for entry: Dictionary in inventory.bag:
 		held[entry["esya"]["item"]] = true
-	var y := 394.0
+	var words := List.column(List.scroll(_stage, Rect2(x, 394, 344, 272)), Vector2.ZERO, 326.0, 0)
 	for word: Dictionary in inventory.words:
-		if y > 620.0 or not (word["runler"] as Array).any(func(id: String) -> bool: return held.has(id)):
+		if not (word["runler"] as Array).any(func(id: String) -> bool: return held.has(id)):
 			continue
 		var names := PackedStringArray()
 		for id: String in word["runler"]:
@@ -165,10 +181,9 @@ func _build_combine() -> void:
 		var slots := PackedStringArray()
 		for slot: String in word["yuvalar"]:
 			slots.append(tr("UI_SLOT_" + slot.to_upper()))
-		_label("%s — %s" % [tr(word["anahtar"]), " + ".join(names)], Vector2(x, y), 17, ItemText.INKS["benzersiz"])
-		_label(", ".join(slots), Vector2(x, y + 20), 15, DIM)
-		y += 46.0
-	if y == 394.0:
+		List.row(words, "%s — %s" % [tr(word["anahtar"]), " + ".join(names)], 17, "Murekkep", ItemText.INKS["benzersiz"])
+		List.row(words, ", ".join(slots), 15, "Murekkep", DIM)
+	if words.get_child_count() == 0:
 		_label(tr("UI_RUNE_WORDS_HINT"), Vector2(x, 394), 17, DIM, "Murekkep", 336.0)
 
 func _pick(item: Dictionary) -> void:

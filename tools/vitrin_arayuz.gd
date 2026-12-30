@@ -2,7 +2,7 @@ extends SceneTree
 ## Arayüz ekranlarının oyun içi resimleri: `bash tools/vitrin_arayuz.sh <ekran,ekran|hepsi> <klasör> [dokun] [tr] [MAP_xxx]`.
 ## Ekranlar: baslik ayar hud borc (KAHRAMAN=CHR_005) canta canta2 karakter yetenek yetenek2 gorev gorev2 satici sandik gecit tus ipucu kol yok (arayüzsüz: çizim farkı için) harita harita2 acilis kapanis gecit2 mektup (4. perde: acilis4 gecit4 konakgorev4 konak4 soz4 memur4 yusuf4 elif4 satici4 defter4) (3. perde: acilis3 kapanis3 gecit3 konakgorev3 soz3 mektup3 corba) konakgorev soz olum seviye bolge boss. Her resimde o andaki çizim çağrısını da yazar.
 
-const ALL := ["hud", "bolge", "seviye", "canta", "canta2", "karakter", "yetenek", "yetenek2", "gorev", "gorev2", "satici", "sandik", "gecit", "dustu", "tus", "ayar", "harita", "harita2", "tezgah", "kumar", "kahraman", "yeni", "yetenek3", "boss", "ipucu", "kol", "acilis", "kapanis", "gecit2", "mektup", "konakgorev", "soz", "olum"]
+const ALL := ["satici2", "sandik2", "raf2", "hud", "bolge", "seviye", "canta", "canta2", "karakter", "yetenek", "yetenek2", "gorev", "gorev2", "satici", "sandik", "gecit", "dustu", "tus", "ayar", "harita", "harita2", "tezgah", "kumar", "kahraman", "yeni", "yetenek3", "boss", "ipucu", "kol", "acilis", "kapanis", "gecit2", "mektup", "konakgorev", "soz", "olum"]
 
 var main: Node
 var n := 0
@@ -71,6 +71,9 @@ func _open(what: String) -> void:
 		"gorev": main.town.journal.open("")
 		"gorev2": main.town.journal.open("QST_004")
 		"satici", "sandik": main.town.screen.open(what)
+		"satici2", "sandik2", "raf2": # Telefonda seçilen eşyanın kaydı.
+			main.town.screen.open("sandik" if what == "sandik2" else "satici")
+			main.town.screen._pick(2 if what == "raf2" else 1, "raf" if what == "raf2" else "canta", func(_i: int) -> void: pass)
 		"gecit", "dustu":
 			main.town.fallen = "MAP_008" if what == "dustu" else ""
 			main.town.travel_screen.open()
@@ -239,6 +242,7 @@ func _process(_delta: float) -> bool:
 		seed(5)
 		var settings: GDScript = load("res://game/scripts/core/settings.gd")
 		settings.values["kalite"] = 0.0
+		settings.as_phone = args.has("dokun")
 		settings.values["language"] = "tr" if args.has("tr") else "en"
 		TranslationServer.set_locale(settings.values["language"])
 		list = ALL if args[0] == "hepsi" else Array(args[0].split(","))

@@ -4,8 +4,10 @@ extends Control
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const Ink := preload("res://game/scripts/ui/road_ink.gd")
 const Acts := preload("res://game/scripts/core/acts.gd")
-const ROW := 6 ## Bir sıradaki göz: dört perde ve yirmi dört mektup panoya sığar.
-const CELL := Vector2(86, 70) ## Gözün boyu: parmakla basılır.
+static var ROW: int: ## Bir sıradaki göz: dört perde ve yirmi dört mektup panoya sığar.
+	get: return 7 if Kit.phone else 6
+static var CELL: Vector2: ## Gözün boyu: parmakla basılır.
+	get: return Vector2(80, 86) if Kit.phone else Vector2(86, 70)
 const BOARD := Rect2(26, 104, 640, 594)
 const SHEET := Rect2(690, 104, 564, 594)
 
@@ -70,11 +72,11 @@ func _build() -> void:
 	var words := Kit.label(stage, tr(picked), Vector2(748, 232), 29, "Murekkep", Color.TRANSPARENT, 448.0)
 	words.add_theme_constant_override("line_spacing", 9)
 	var fate := picked + "_FATE" # Mektuba ne oldu: Gece Memuru'nun kenar notu.
-	var from := Kit.label(stage, tr(fate) if tr(fate) != fate else tr("UI_LETTER_FATE"), Vector2(748, 526), 21, "Murekkep", Color(Kit.INK, 0.8), 330.0)
+	var from := Kit.label(stage, tr(fate) if tr(fate) != fate else tr("UI_LETTER_FATE"), Vector2(748, 522), 21, "Murekkep", Color(Kit.INK, 0.8), 350.0)
 	from.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 
 func _cell(y: float, n: int) -> Vector2:
-	return Vector2(BOARD.position.x + 34 + (n % ROW) * (CELL.x + 12), y + 34 + (n / ROW) * CELL.y)
+	return Vector2(BOARD.position.x + 34 + (n % ROW) * (CELL.x + (4 if Kit.phone else 12)), y + 34 + (n / ROW) * CELL.y)
 
 func _paint(ci: Control) -> void:
 	Kit.nine(ci, "panel", Rect2(8, 20, 1264, 692))

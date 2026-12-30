@@ -3,6 +3,7 @@ extends Control
 ## Eşyalar görünmez düğmedir (`add`); sürüklenirken düğmenin yeri izlenir.
 
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
+const SLOP := 26.0
 const EMPTY := {"yuzuk1": "yuzuk", "yuzuk2": "yuzuk"}
 
 var inventory: RefCounted ## Eşya verisi için.
@@ -14,7 +15,22 @@ var selected: Button
 func _init(owner_bag: RefCounted) -> void:
 	inventory = owner_bag
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mouse_filter = Control.MOUSE_FILTER_STOP if Kit.phone else Control.MOUSE_FILTER_IGNORE
+
+## Telefonda eşyanın hemen yanına değen parmak onu seçer: küçük eşya parmak ucundan dardır.
+func _gui_input(event: InputEvent) -> void:
+	if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed):
+		return
+	var best: Button = null
+	var gap := SLOP
+	for row in _items:
+		var r: Rect2 = (row["dugme"] as Button).get_rect()
+		var far: float = event.position.distance_to((event.position as Vector2).clamp(r.position, r.end))
+		if far < gap:
+			gap = far
+			best = row["dugme"]
+	if best:
+		best.pressed.emit()
 
 func grid(at: Vector2, columns: int, rows: int, cell: float) -> void:
 	for y in rows:

@@ -1,6 +1,7 @@
 extends "res://game/scripts/map/mechanics/kind.gd"
-## 4. perdenin dokunulan küçük hikâyeleri (GDD 16: 35-43). Bölge mekaniği gibi çalışır ama oyunu değiştirmez; konağa yakın durunca düğme çıkar.
+## Bölgelerin dokunulan küçük hikâyeleri (GDD 16). Bölge mekaniği gibi çalışır ama oyunu değiştirmez; yanında durunca düğme çıkar.
 ## Hikâyeler iki dosyadadır: tales_city.gd (kedi, çamaşır, heykel), tales_brass.gd (emir, resimler, numara, zil, ayak izleri).
+## Yeni bölge: SETS'e satır, `begin(host) tick(delta) draw(s, delta)` taşıyan dosya; istenirse `blow heat chill clear`. `struck` yazan dosyada (4. perde) saat duyulur.
 ## Büyük Saat da buradan duyulur: vurmaya yeltenir, vuramaz. Kahraman tek cümle söyler, ipteki çamaşır bir an sallanır.
 
 const SETS := {"sehir": "tales_city", "ocak": "tales_brass", "kule": "tales_brass", "kayip": "tales_lost"}
@@ -23,9 +24,24 @@ func settle() -> void:
 	tale.begin(self)
 
 func clear() -> void:
+	if tale and tale.has_method("clear"):
+		tale.clear()
 	spots.clear()
 	close = {}
 	tale = null
+
+## Darbe, ateş ve soğuk hikâyeye de değer.
+func blow(at: Vector3, radius: float) -> void:
+	if tale and tale.has_method("blow"):
+		tale.blow(at, radius)
+
+func heat(at: Vector3, radius: float) -> void:
+	if tale and tale.has_method("heat"):
+		tale.heat(at, radius)
+
+func chill(at: Vector3, radius: float) -> void:
+	if tale and tale.has_method("chill"):
+		tale.chill(at, radius)
 
 func add(tag: String, at: Vector3, work: Callable, ready := Callable()) -> void:
 	spots.append({"ad": tag, "at": at, "is": work, "hazir": ready})
@@ -42,7 +58,7 @@ func tick(delta: float) -> void:
 			best = gap
 			close = spot
 	_strike -= delta
-	if _strike <= 0.0:
+	if _strike <= 0.0 and tale.has_method("struck"):
 		_strike = rng.randf_range(cfg["saat_ara"][0], cfg["saat_ara"][1])
 		strike()
 	tale.tick(delta)

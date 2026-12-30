@@ -22,6 +22,7 @@ const UNIQUE_TINTS := {"hizli": Color(1.5, 5.0, 9.0), "zirhli": Color(6.0, 6.0, 
 const FX_TINTS := {"donma": Color(4.0, 10.0, 14.0), "yavas": Color(1.6, 3.2, 4.6), "yanik": Color(5.5, 2.4, 1.0), "zehir": Color(2.0, 4.6, 1.2), "zayif": Color(3.0, 2.8, 1.3)}
 const STATUE_TINT := Color(0.8, 1.35, 1.75) ## Buz tutmuş vardiyacı: boyası okunur, rengi çekilmiştir.
 const FLASH_TINT := Color(14.0, 14.0, 14.0)
+const FLASH_GAP := 0.28 ## sn
 
 var swarm := Swarm.new()
 var room: Node
@@ -158,10 +159,17 @@ func _draw_swarm(delta: float) -> void:
 		used[id] = n + 1
 		mm.set_instance_transform(n, _stand(d, p))
 		mm.set_instance_custom_data(n, Anim.custom(d, PoseBank.of(def["model"])["clips"]))
-		mm.set_instance_color(n, Color(FLASH_TINT if swarm.flash[i] > 0.06 else d["tint"], Anim.wound(d)))
+		mm.set_instance_color(n, Color(FLASH_TINT if _flashes(d, swarm.flash[i], delta) else d["tint"], Anim.wound(d)))
 	_draw_corpses(delta, used)
 	for id: String in _layers:
 		(_layers[id] as MultiMesh).visible_instance_count = used[id]
+
+## Vuruşun beyaz parlayışı; saniyede çok kez vuran yetenekte (kar fırtınası) canavar bembeyaz kalmasın diye arası en az FLASH_GAP.
+func _flashes(d: Dictionary, left: float, delta: float) -> bool:
+	d["parla"] = float(d.get("parla", 0.0)) - delta
+	if left > 0.06 and d["parla"] <= 0.0:
+		d["parla"] = FLASH_GAP
+	return d["parla"] > FLASH_GAP - 0.045
 
 func _tint(i: int) -> Color:
 	if swarm.mind[i].has("heykel"):

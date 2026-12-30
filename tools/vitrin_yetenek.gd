@@ -10,7 +10,7 @@ func _process(_delta: float) -> bool:
 	var args := OS.get_cmdline_user_args()
 	if main == null:
 		seed(5)
-		(load("res://game/scripts/core/settings.gd") as GDScript).values["kalite"] = 2.0
+		(load("res://game/scripts/core/settings.gd") as GDScript).values["kalite"] = float(OS.get_environment("KALITE")) if OS.has_environment("KALITE") else 2.0
 		(load("res://game/scripts/ui/menu.gd") as GDScript).skip = true
 		(load("res://tools/kahraman.gd") as GDScript).pick()
 		main = (load("res://game/scenes/main.tscn") as PackedScene).instantiate()

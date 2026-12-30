@@ -120,7 +120,7 @@ func on_found(id: String) -> void:
 	_found(id, kind(id))
 
 func _found(id: String, how: String) -> void:
-	if status(id) != "aktif" or kind(id) != how or how == "oldur":
+	if status(id) != "aktif" or kind(id) != how or how == "oldur" or state[id].has("bos"): # Boş tas sofraya konmaz.
 		return
 	if defs[id].has("haritalar"):
 		state[id]["yer"] = state[id].get("yer", []) + [place]

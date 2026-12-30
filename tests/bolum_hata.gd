@@ -150,3 +150,18 @@ func test_bosalmis_bolge_gorev_icin_dolar() -> void:
 	t.check(not q.starved("MAP_001", types, s), "hedef duruyorsa bölge bırakıldığı gibi kalmalı")
 	q.on_kill("x", false)
 	kit.db.free()
+
+## Dökülen çorbanın boş tası sofraya konup görev bitiyordu.
+func test_bos_tas_gorevi_bitirmez() -> void:
+	var db: Node = t._db()
+	var q: RefCounted = load("res://game/scripts/quests/quests.gd").new()
+	q.defs = q.ready(db.all("QST_"), db.has_id)
+	q.place = "MAP_017"
+	q.accept("QST_018")
+	q.spill("QST_018")
+	q.on_found("QST_018")
+	t.check(q.status("QST_018") == "aktif", "boş tas görevi bitirdi")
+	q.refill("QST_018")
+	q.on_found("QST_018")
+	t.check(q.status("QST_018") == "hazir", "dolu tas görevi bitirmeli")
+	db.free()

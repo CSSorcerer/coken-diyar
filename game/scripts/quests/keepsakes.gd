@@ -138,6 +138,11 @@ func _burn(at: Vector3, part: String) -> void:
 ## Aktif görevlerin eksik nesnelerini yerleştirir; biten görevinkini kaldırır.
 func _sync() -> void:
 	var wanted: Dictionary = main.quests.wanted(main.map_id)
+	for n in range(things.size() - 1, -1, -1): # Çorba dökülünce sofra da bekler: tas dolana dek düğmesi çıkmaz.
+		var id: String = things[n]["id"]
+		if main.quests.defs.has(id) and not wanted.has(id) and not main.quests.defs[id].has("dusurur"):
+			things[n]["node"].queue_free()
+			things.remove_at(n)
 	for id: String in wanted:
 		var here := things.filter(func(t: Dictionary) -> bool: return t["id"] == id).size()
 		for n in int(wanted[id]) - here:

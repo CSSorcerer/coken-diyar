@@ -73,7 +73,10 @@ func _ready_hero() -> void:
 	main.player.stats.bonus["can"] = float(main.player.stats.bonus.get("can", 0.0)) + gift
 	main.hero.refresh()
 	main.player.health.hp = main.player.health.max_hp
-	main.player.health.died.connect(func() -> void: count_deaths += 1)
+	main.player.health.died.connect(func() -> void:
+		count_deaths += 1
+		if OS.has_environment("AYRINTI"):
+			print("  öldü %d %s %s darbe %s etki %s" % [n, main.map_id, main.player.position, str(main.swarm_view.swarm.blow).left(160), main.player.fx.keys()]))
 	wit = Wit.new(main, tree)
 	_grow()
 	goal_at = _reached()
@@ -106,7 +109,8 @@ func _process(delta: float) -> bool:
 			_ready_hero()
 		return false
 	if n % 400 == 0 and OS.has_environment("AYRINTI"):
-		print("  .. %d %s içeride %s hedef %s sv%d %s" % [n, main.map_id, main.town.inside, ROUTE[mini(goal_at, 15)], main.hero.level, main.player.position])
+		var b: int = main.swarm_view.swarm.boss_index()
+		print("  .. %d %s içeride %s hedef %s sv%d %s can %d/%d%s" % [n, main.map_id, main.town.inside, ROUTE[mini(goal_at, 15)], main.hero.level, main.player.position, main.player.health.hp, main.player.health.max_hp, " boss %d/%d" % [main.swarm_view.swarm.hp[b], main.swarm_view.swarm.mind[b]["tam"]] if b >= 0 else ""])
 	if n >= most:
 		return _finish("süre doldu")
 	if _screens():
@@ -163,6 +167,13 @@ func _screens() -> bool:
 		if n % 40 == 0:
 			_key(KEY_SPACE)
 		return true
+	var seals: Control = main.road.office.closing
+	if seals._panel: # Yirmi dördüncü mektup.
+		_key(KEY_SPACE)
+		if seals._button.visible:
+			seals._button.pressed.emit()
+			main.road.letters.close()
+		return true
 	if main.town.journal._panel or main.town.travel_screen._panel or main.town.screen._panel:
 		_stuck += 1
 		if _stuck == 400:
@@ -171,7 +182,7 @@ func _screens() -> bool:
 		return true
 	_stuck += 1
 	if _stuck == 600:
-		_bad("oyun duraklamış kaldı: ")
+		_bad("oyun duraklamış kaldı: %s" % str(main.get_node("Ui").get_children().filter(func(c: Node) -> bool: return c.get("_panel") != null).map(func(c: Node) -> String: return (c.get_script() as Script).resource_path)))
 		paused = false
 	return true
 
@@ -294,13 +305,19 @@ func _in_town() -> void:
 		_talk(offer)
 		return
 	home = false
-	if q.state.values().any(func(st: Dictionary) -> bool: return st.has("bos")) and main.town.settlement.hearth != Vector3.INF:
+	if q.state.values().any(func(st: Dictionary) -> bool: return st.has("bos") and st["durum"] == "aktif") and main.town.settlement.hearth != Vector3.INF:
 		_walk(main.town.settlement.hearth)
 		return
 	if main.town.return_at != Vector3.INF:
 		main.town.use_portal()
 		return
 	if goal_at > 15:
+		if OS.has_environment("DEVAM") and main.hero.difficulty == "normal":
+			_after_the_end()
+		else:
+			_done_text = "oyun bitti"
+		return
+	if main.hero.difficulty != "normal" and goal_at > int(OS.get_environment("DEVAM")):
 		_done_text = "oyun bitti"
 		return
 	var want: String = ROUTE[goal_at]
@@ -328,6 +345,66 @@ func _in_town() -> void:
 		main.town.interact()
 		if main.town.travel_screen._panel:
 			main.town.travel_screen.go(stop)
+
+## Oyun bitti (DEVAM=<Kâbus'ta oynanacak son bölge sırası>): memurun görevi, dairenin ilk katı, dönüş, ödül, sonra konaktan Kâbus'a geçiş.
+func _after_the_end() -> void:
+	var q: RefCounted = main.quests
+	if main.hero.journey.kat == 0:
+		_walk(main.town.waypoint_at)
+		if main.town.near == "gecit":
+			if q.status("QST_026") != "aktif" or not main.town.travel_screen.stops(4).has("MAP_020"):
+				if main.town.settlement.place != "MAP_019":
+					main.town.travel_screen.go("MAP_019")
+					return
+				_bad("daireye yol açılmadı: " + q.status("QST_026"))
+				_done_text = "daire kapalı"
+				return
+			main.town.travel_screen.go("MAP_020")
+		return
+	if main.town.settlement.place != "MAP_019": # Yeniden açılışta köyde uyanılır; memur konaktadır.
+		_walk(main.town.waypoint_at)
+		if main.town.near == "gecit":
+			main.town.travel_screen.go("MAP_019")
+		return
+	if q.status("QST_026") == "hazir":
+		_bad("memur koliyi almıyor: ")
+	if main.hero.attempts != ["normal", "kabus"]:
+		_bad("Kâbus açılmadı: %s" % str(main.hero.attempts))
+		_done_text = "Kâbus yok"
+		return
+	main.save_game()
+	_before = _state()
+	_before["zorluk"] = "kabus"
+	for own: String in ["gorevler", "gecitler", "sifirlandi", "yolculuk"]: # Bunlar her denemede baştan başlar.
+		_before.erase(own)
+	main.town.travel_screen.open()
+	main.town.travel_screen._open_tiers()
+	main.menu.tiers._go(1)
+	print("  Kâbus'a geçildi, kare ", n)
+
+## Dairenin katı: kesilir, merdivene gidilir, koli alınıp çıkılır.
+func _in_office() -> void:
+	var office: Node = main.road.office
+	var i: int = wit.prey()
+	if not office.cleared:
+		if i >= 0:
+			_fight(i)
+		return
+	if office.screen._panel:
+		return
+	main.arsenal_view.mouse_attack = false
+	_walk(main.exit_at)
+	if main.town.near == "cikis":
+		main.town.interact()
+		if office.screen._panel == null:
+			_bad("kat ekranı açılmadı: ")
+			_done_text = "kat"
+			return
+		var gold: int = main.inventory.gold
+		var due: int = int(office.parcel["altin"])
+		office.screen._act(office.leave)
+		if main.town.settlement.place != "MAP_019" or not main.town.inside or main.inventory.gold < gold + due:
+			_bad("koli teslim edilmedi: %d + %d -> %d" % [gold, due, main.inventory.gold])
 
 func _talk(id: String) -> void:
 	var q: RefCounted = main.quests
@@ -370,6 +447,9 @@ func _in_field() -> void:
 	if n - _entered > 22000:
 		_bad("bölge bitmiyor: hedef %s, canavar %d, görev %s" % [ROUTE[mini(goal_at, 15)], s.count(), str(q.state).left(300)])
 		_done_text = "bölge bitmedi"
+		return
+	if main.road.office.n > 0:
+		_in_office()
 		return
 	var post: Node3D = main.road.last_post
 	var boss: int = s.boss_index()
@@ -430,7 +510,7 @@ func _in_field() -> void:
 		goal_at += 1
 	_walk(main.exit_at)
 	if main.town.near == "cikis":
-		if goal_at > 15:
+		if goal_at > 15 and not OS.has_environment("DEVAM"):
 			_done_text = "oyun bitti"
 		main.town.interact()
 

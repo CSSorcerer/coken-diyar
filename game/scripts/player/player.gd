@@ -71,7 +71,7 @@ func _suffer(delta: float, moving: bool) -> void:
 		var safe: float = health.invulnerable
 		health.invulnerable = 0.0
 		health.damage(hurt[kind], 0.0, false, kind)
-		health.invulnerable = safe
+		health.invulnerable = maxf(health.invulnerable, safe) # Son Nefes ya da Daha Değil kaldırdıysa verdiği süre silinmez.
 
 func _process(delta: float) -> void:
 	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")

@@ -100,7 +100,16 @@ static func _summon(s: RefCounted, i: int) -> void:
 			s.awake[j] = 1
 			follow(s, j, s.title[i])
 			s.mind[j]["yavru"] = s.pack[i]
+			summoned(s, j)
 	s.did.emit("cagri", s.pos[i], {"id": s.kind[i]})
+
+## Çağrılanın ilk birkaçı ganimet ve tecrübe verir (bir öbekte `cagri_verim`), sonrakiler boştur: efendiyi sağ bırakıp yavrusunu biçmek sonsuz altın olmasın.
+static func summoned(s: RefCounted, j: int) -> void:
+	var p: Dictionary = Late.mould(s)
+	var key := "cagrilan%d" % s.pack[j]
+	p[key] = int(p.get(key, 0)) + 1
+	if p[key] > int(rules()["cagri_verim"]):
+		s.mind[j]["bos"] = true
 
 ## Uzaktaki kahramanın arkasında belirir; belireceği yer önceden kararır.
 static func _blink(s: RefCounted, i: int, delta: float, hero: Vector3) -> void:

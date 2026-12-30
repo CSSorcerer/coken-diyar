@@ -216,5 +216,5 @@ func tick(delta: float, at: Vector3) -> void:
 		for p in trail:
 			points.append(p["pos"])
 		for k in range(swarm.count() - 1, -1, -1):
-			if swarm.falling[k] <= 0.0 and points.any(func(p: Vector3) -> bool: return Vector2(swarm.pos[k].x - p.x, swarm.pos[k].z - p.z).length() <= 0.9 + swarm.girth(i)):
+			if swarm.falling[k] <= 0.0 and points.any(func(p: Vector3) -> bool: return Vector2(swarm.pos[k].x - p.x, swarm.pos[k].z - p.z).length() <= 0.9 + swarm.girth(k)):
 				engine.touch("SKL_002", k, damage, swarm.pos[k])

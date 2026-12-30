@@ -31,6 +31,21 @@ static func _shape(value: float, form: String) -> String:
 			return str(int(value))
 	return str(roundi(value))
 
+## Kuşanılanın yeteneğe kattığı: yazıdaki sayı, kullanınca olanla aynı olsun (skill_book.gd: reach, wait_of, _throw; yoldas.gd, engine.gd).
+static func _worn(book: RefCounted, s: Dictionary, key: String, value: float) -> float:
+	var stats: RefCounted = book.stats
+	var kind: String = s.get("davranis", "")
+	if key in SCALED or key == "menzil" and kind in ["kanal", "nefes"]:
+		return stats.value("alan", value) * (1.0 + (stats.total("nara") if key == "yaricap" and kind in ["nova", "aura", "patlama"] else 0.0))
+	match key:
+		"bekleme":
+			return value * maxf(1.0 + stats.total("yetenek_bekleme"), book.MIN_WAIT)
+		"adet":
+			return value + stats.total({"koli": "koli_adet", "yoldas": "cagri_adet" if float(s.get("sure", 0.0)) <= 0.0 else ""}.get(kind, ""))
+		"en_cok_kurulu":
+			return value + int(s.get("kurma", 0)) * stats.total("cagri_adet")
+	return value
+
 ## Bir seviyenin bütün sayıları, satır satır.
 static func lines(book: RefCounted, id: String, rank: int) -> PackedStringArray:
 	var s: Dictionary = book.skills[id]
@@ -49,8 +64,7 @@ static func lines(book: RefCounted, id: String, rank: int) -> PackedStringArray:
 		var value := Engine_.num(s, row[0], rank)
 		if row[0] == "sure" and value <= 0.0: # Kalıcı yandaş.
 			continue
-		if row[0] in SCALED:
-			value = book.stats.value("alan", value)
+		value = _worn(book, s, row[0], value)
 		if row[0] == "mana" and book.hero.base.get("kaynak", {}).has("ad"): # Kaynağın adı sınıfa göre: Warmth, Cold...
 			out.append("%s: %s" % [_t(book.hero.base["kaynak"]["ad"]), _shape(value, row[2])])
 			continue
@@ -77,7 +91,7 @@ static func lines(book: RefCounted, id: String, rank: int) -> PackedStringArray:
 		out.append("%s: %s" % [_t("UI_SK_CIKAR"), _shape(gift["sans"], "%")])
 	for kind: String in s.get("etki", {}):
 		var e: Dictionary = s["etki"][kind]
-		var time := _shape(Engine_.num(e, "sure", rank), "sn")
+		var time := _shape(Engine_.num(e, "sure", rank) * (1.0 + book.stats.total("etki_sure")), "sn")
 		var power := Engine_.num(e, "guc", rank)
 		var label := _t("UI_SK_" + kind.to_upper())
 		match kind:

@@ -26,6 +26,7 @@ var attempts: Array = ["normal"] ## Açılmış denemeler.
 var rules := {} ## denge.json.
 var stats: RefCounted
 var health: RefCounted
+var _owed_hp := 0.0 ## Azami can azalırken 1 canda kaldığı için düşülemeyen.
 var base := {} ## Sınıfın taban can, mana, dolum değerleri.
 
 func setup(class_data: Dictionary, denge: Dictionary, stat_sheet: RefCounted, vitals: RefCounted) -> void:
@@ -87,8 +88,16 @@ func refresh() -> void:
 	var mana_gain: float = stats.value("mana", base["mana"]) - health.max_mana
 	health.max_hp += hp_gain
 	health.max_mana += mana_gain
+	if health.hp + hp_gain >= health.max_hp:
+		_owed_hp = 0.0
+	if hp_gain > 0.0: # Can azken çıkarılıp yeniden takılan eşya iyileştirmez: önce 1 canda silinen geri ödenir.
+		var paid := minf(_owed_hp, hp_gain)
+		_owed_hp -= paid
+		hp_gain -= paid
+	elif health.hp > 0.0:
+		_owed_hp += maxf(1.0 - health.hp - hp_gain, 0.0)
 	health.hp = clampf(health.hp + hp_gain, minf(health.hp, 1.0), health.max_hp)
-	health.mana = clampf(health.mana + mana_gain, 0.0, health.max_mana)
+	health.mana = clampf(health.mana + mana_gain, minf(health.mana, 0.0), health.max_mana) # Borç (Saatçi) eşya değişince silinmez.
 	health.mana_regen = stats.value("mana_dolum", base["mana_dolum"])
 	health.armor = stats.total("savunma") + float(base.get("savunma", 0.0)) # Şövalye zırhıyla doğar.
 	for kind: String in ["fiziksel", "isik", "ates", "buz", "zehir"]:

@@ -34,8 +34,9 @@ func find(kind: String, nth := 0, total := 1) -> Vector3:
 	if kind == "mezar" and room.painted:
 		for cell: Vector2i in room.painted.props:
 			for prop: Dictionary in room.painted.props[cell]:
-				if String(prop["tur"]).begins_with("mezar"):
-					pool.append(prop["at"] + (prop["durus"] as Basis).z.normalized() * 0.95)
+				if String(prop["tur"]).begins_with("mezar") and prop["at"].y > -0.1: # Uçurumun yamacındaki taş sayılmaz.
+					var front: Vector3 = prop["at"] + (prop["durus"] as Basis).z.normalized() * 0.95
+					pool.append(Vector3(front.x, 0, front.z))
 	else:
 		for i: int in room.grid.state.size():
 			if room.tile_center(i).distance_to(main.start_at) > 22.0:
@@ -55,7 +56,7 @@ func rail_trap(at: Vector3) -> Dictionary:
 
 func _allowed(at: Vector3) -> bool:
 	var room: Node3D = main.room
-	if absf(at.x) >= room.grid.width * room.tile_size * 0.5 or absf(at.z) >= room.grid.height * room.tile_size * 0.5:
+	if absf(at.x) >= room.grid.width * room.tile_size * 0.5 - 0.5 or absf(at.z) >= room.grid.height * room.tile_size * 0.5 - 0.5:
 		return false
 	if not room.is_solid(at) or not room.solids.hit(at, 0.05).is_empty() or at.distance_to(main.start_at) < APART or at.distance_to(main.exit_at) < 4.0:
 		return false

@@ -113,10 +113,12 @@ func _build_hero() -> void:
 		_button(tr("UI_DELETE_SURE" if _sure else "UI_DELETE"), Rect2(744, 576, 440, 72), _delete, "Satir")
 		return
 
-func _play(no: int) -> void:
+func _play(no: int, tier := "") -> void:
 	var hero: Array = (Roster.open(Save.PATH)["kahramanlar"] as Array).filter(func(h: Dictionary) -> bool: return int(h["no"]) == no)
 	Packs.open_hero(hero[0]["sinif"], func() -> void: # Dosyaları gelmeden seçim yazılmaz: vazgeçen eski kahramanıyla sürer.
 		Save.hold = false
+		if tier != "":
+			hero[0]["zorluk"] = tier
 		Roster.select(no, Save.PATH)
 		_reload())
 
@@ -126,8 +128,7 @@ func _open_tiers(hero: Dictionary) -> void:
 	_panel = null
 	tiers.on_close = open
 	tiers.open(hero, func(id: String) -> void:
-		hero["zorluk"] = id
-		_play(int(hero["no"])))
+		_play(int(hero["no"]), id))
 
 ## Son kayıt başka kahramanın üstüne yazılmasın diye sahne kayıtsız yeniden kurulur.
 func _reload() -> void:

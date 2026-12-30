@@ -3,7 +3,7 @@
  "ad": "Kül Kâtibi",
  "can": 37,
  "hiz": 2.1,
- "hasar": 14,
+ "hasar": 11,
  "tecrube": 3,
  "model": "MDL_097",
  "davranis": "nisan",
@@ -33,7 +33,7 @@
   "tur": "ates",
   "etki": {
    "yanik": [
-    2.8,
+    2.0,
     2.5
    ]
   }

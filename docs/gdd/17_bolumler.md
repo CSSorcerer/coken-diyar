@@ -161,14 +161,14 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 **Canavarlar** (sayılar bölge gücünden önce; 1. perdedekiler 10-40 can, 8-18 hasar)
 | Kimlik | Ad | Can | Hız | Hasar | Tec. | Rol | Silüet | Anlamı ve davranışı | Ölümü |
 |---|---|---|---|---|---|---|---|---|---|
-| ENM_030 | Drowned Clerk (Boğulmuş Memur) | 20 | 2.7 | 12 | 1 | yakın, damgalar | cübbesinden su akan memur, elinde defter | dalga inerken masasındaydı; damgası işaretler | içindeki su boşalır, giysi kalır |
-| ENM_031 | False Lantern (Sahte Fener) | 48 | 3.0 | 22 | 3 | pusu | sokak feneri; altında ağız | balığın feneri. Bazen sahte altın parıltısı gösterir (%25). Gerçek fenerden farkı: böcek konmaz, alevi rüzgâra ters eğilir | ışık son bir kez davet eder, söner |
-| ENM_032 | Barnacle Porter (Midyeli Hamal) | 86 | 1.7 | 19 | 4 | kalkanlı ağır | kapı kadar geniş, önü midye kaplı | limandan sandık taşıyan hamal. Önden %80 az hasar; ağır yetenek kabuğu kırar | kabuk saçılır, altından sıradan bir adam çıkar, kül olur |
-| ENM_033 | Ash Scribe (Kül Kâtibi) | 37 | 2.1 | 14 | 3 | yelpaze, yakar | yanık kâğıt cübbe, yüzü yanan bir mektup | yakılanların hepsini ezbere bilen kâtip | satır satır yanar |
-| ENM_034 | Slag (Cüruf) | 60 | 1.8 | 18 | 4 | bölünen, ateş izi | erimiş cam ve kömür yığını, içinde okunmayan yazı | yanmayan mürekkep. Ölünce ikiye bölünür | çekirdek soğur, cam olur |
-| ENM_035 | Ticker (Tıkırdak) | 34 | 5.2 | 17 | 2 | tık-tık yürüyen | pirinç tazı, yay kuyruk | kulenin bekçi köpeği; hepsi aynı anda yürür, aynı anda durur (0,7 sn) | yayı boşalır, kendi çevresinde döner |
-| ENM_036 | Second Hand (Saniye Kolu) | 68 | 2.6 | 23 | 5 | düellocu | saat ibresinden bacaklar, tek kılıç | kaybolan saniyelerin kolu. Durduğu an vurursan savuşturur; sersemletme savuşturmayı bozar | ibre yere saplanır, titrer |
-| ENM_037 | The Unsigned (İmzasız) | 31 | 3.6 | 16 | 1.5 | çağrılan, atılır | içi boş gri ulak üniforması | henüz işe alınmamış ulaklar | üniforma çöker, düğmeler yuvarlanır |
+| ENM_030 | Drowned Clerk (Boğulmuş Memur) | 20 | 2.7 | 10 | 1 | yakın, damgalar | cübbesinden su akan memur, elinde defter | dalga inerken masasındaydı; damgası işaretler | içindeki su boşalır, giysi kalır |
+| ENM_031 | False Lantern (Sahte Fener) | 48 | 3.0 | 17 | 3 | pusu | sokak feneri; altında ağız | balığın feneri. Bazen sahte altın parıltısı gösterir (%25). Gerçek fenerden farkı: böcek konmaz, alevi rüzgâra ters eğilir | ışık son bir kez davet eder, söner |
+| ENM_032 | Barnacle Porter (Midyeli Hamal) | 86 | 1.7 | 15 | 4 | kalkanlı ağır | kapı kadar geniş, önü midye kaplı | limandan sandık taşıyan hamal. Önden %80 az hasar; ağır yetenek kabuğu kırar | kabuk saçılır, altından sıradan bir adam çıkar, kül olur |
+| ENM_033 | Ash Scribe (Kül Kâtibi) | 37 | 2.1 | 11 | 3 | yelpaze, yakar | yanık kâğıt cübbe, yüzü yanan bir mektup | yakılanların hepsini ezbere bilen kâtip | satır satır yanar |
+| ENM_034 | Slag (Cüruf) | 60 | 1.8 | 14 | 4 | bölünen, ateş izi | erimiş cam ve kömür yığını, içinde okunmayan yazı | yanmayan mürekkep. Ölünce ikiye bölünür | çekirdek soğur, cam olur |
+| ENM_035 | Ticker (Tıkırdak) | 34 | 5.2 | 14 | 2 | tık-tık yürüyen | pirinç tazı, yay kuyruk | kulenin bekçi köpeği; hepsi aynı anda yürür, aynı anda durur (0,7 sn) | yayı boşalır, kendi çevresinde döner |
+| ENM_036 | Second Hand (Saniye Kolu) | 68 | 2.6 | 18 | 5 | düellocu | saat ibresinden bacaklar, tek kılıç | kaybolan saniyelerin kolu. Durduğu an vurursan savuşturur; sersemletme savuşturmayı bozar | ibre yere saplanır, titrer |
+| ENM_037 | The Unsigned (İmzasız) | 31 | 3.6 | 13 | 1.5 | çağrılan, atılır | içi boş gri ulak üniforması | henüz işe alınmamış ulaklar | üniforma çöker, düğmeler yuvarlanır |
 
 **Oyundaki kuralları** (`enemies/act4.gd`: Memur, Fener, Hamal · `act4_ash.gd`: Kâtip, Cüruf · `act4_brass.gd`: Tıkırdak, Saniye Kolu, İmzasız; verideki `akil` seçer, görüntü `act4_view.gd` + `act4_show.gd`, ölümler `fx/deaths_act4.gd` + `deaths_clock.gd`):
 - Memur `damga`: yolu 0,5 sn yanar, ıslak yaprak uçar, işaretler (+%20 hasar alırsın). Sersemleyen damgasını düşürür.
@@ -230,7 +230,7 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 - **Bölge hasar gücü ayrı:** hasar = taban x `guc^0.66` (can ve tecrübe `guc` ile). Yoksa ileri bölgede iki darbede ölünür. Harita `guc` alanı aynı kalır; `swarm.gd: damage_of` üs alır.
 - Seviye sınırı Normal'de 30 olmalı (şimdi `en_cok_seviye` 15; T-F12'de değişir).
 - Silah taban hasarı hedefi: eşya seviyesi s için `10 x 1.048^s` (s12: 17,5 · s24: 31 · s45: 82 · s60: 166).
-- BOS_001 bugünkü sayıyla ~44 sn sürüyor görünüyor (hedef 90-150, 14); değiştirilmedi, T-F16'da oyunda ölçülür.
+- Bu tablo kaba hesaptır. Oyunda ölçülen süreler, ölümler ve boss'lar: 19. Boss canı (T-F16): 1900 / 3500 / 2600 / 1450. Mahzenin (MAP_007) hasar gücü de güç^0,66'dır.
 
 ## Ganimet (perdeye özgü benzersizler; ITM kimliğini T-F15 verir)
 | Perde | Benzersiz (ad · yuva · özellik) |

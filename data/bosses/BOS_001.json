@@ -1,9 +1,9 @@
 {
  "id": "BOS_001",
  "ad": "Mezar Bekçisi",
- "can": 1800,
+ "can": 1900,
  "hiz": 2.0,
- "hasar": 25,
+ "hasar": 19,
  "evre_esikleri": [
   0.66,
   0.33
@@ -27,6 +27,6 @@
  "direnc": {
   "zehir": 0.6,
   "ates": 0.2,
-  "buz": 0.2
+  "buz": 0.35
  }
 }

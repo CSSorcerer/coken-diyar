@@ -63,8 +63,8 @@ func tick(delta: float) -> void:
 	var hero: Vector3 = main.player.position
 	for i: int in swarm.count():
 		var d: Dictionary = swarm.look[i]
-		# Görünüm hafızasını swarm_anim.gd doldurur; boşken dokunulmaz.
-		if not d.is_empty() and (swarm.pos[i] as Vector3).distance_to(hero) < RANGE + swarm.girth(i) * 8.0:
+		# Görünüm hafızasını swarm_anim.gd doldurur; boşken dokunulmaz (4. perde yön ve yeri önceden yazar: `clip` gelene dek beklenir).
+		if d.has("clip") and (swarm.pos[i] as Vector3).distance_to(hero) < RANGE + swarm.girth(i) * 8.0:
 			_watch(i, d, step)
 	if swarm.slams.size() > _slams:
 		var boss: int = swarm.boss_index()

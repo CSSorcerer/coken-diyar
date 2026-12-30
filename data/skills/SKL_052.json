@@ -20,6 +20,12 @@
  "hasar_seviye": 8.4,
  "hasar_turu": "fiziksel",
  "savur": 0.8,
+ "azalt": 0.25,
+ "azalt_seviye": 0.01,
+ "azalt_tavan": 0.35,
+ "kendine": {
+  "sure": 1.4
+ },
  "sinerji": {
   "SKL_050": 0.04,
   "SKL_051": 0.04

@@ -7,7 +7,7 @@ Hikâyesi 16: üç zorluk koliyi teslim etmenin üç denemesidir. Sayılar `data
 | Açılır | baştan | BOS_004 Normal'de yenilince | BOS_004 Nightmare'de yenilince |
 | Kahraman seviyesi | 1-25 (sınır 30) | 25-45 (sınır 45) | 45-60 (sınır 60) |
 | Bölge gücü | haritadaki `guc` (0,7-6,4) | `10 x guc^0,44` (8,5-22,6) | `30 x guc^0,41` (26-64) |
-| Bölge hasar gücü | güç^0,66 | aynı | aynı |
+| Bölge hasar gücü | güç^0,66 | aynı | aynı x 0,72 (`hasar_kat`) |
 | Direnç cezası (oyuncu) | 0 | -25 | -50 |
 | Canavar direnci | - | +10 | +20 (eksi dirençler kalır) |
 | Ölünce altın kaybı | %20 | %25 | %30 |
@@ -28,7 +28,17 @@ Hikâyesi 16: üç zorluk koliyi teslim etmenin üç denemesidir. Sayılar `data
 | en ağır canavar kaç vuruşta öldürür | 6-20 | 3,4-6,5 (ilk bölge 24) | 2,3-4,6 (ilk bölge 15) |
 İlk bölge (MAP_009) her zorlukta ısınmadır.
 
-**Oyunda ölçülünce eklenen iki ayar (T-F15):** bölgenin `dayanim`ı Normal'in eşyasına göredir; Kâbus'ta boss canı `boss_can` 0,45 ile, Cehennem'de boss darbesi düz zırh yetmediği için `boss_hasar` 0,75 ile çarpılır. Ölçüm: `tools/denge_dovus.gd -- kabus|cehennem`, oyunun içinde `tools/bot_zorluk.gd`.
+**Oyunda ölçülünce eklenen iki ayar (T-F15):** bölgenin `dayanim`ı Normal'in eşyasına göredir; Kâbus'ta boss canı `boss_can` 0,45 ile, Cehennem'de boss darbesi düz zırh yetmediği için `boss_hasar` 0,75 ile çarpılır. 2.-4. perde boss'larının kendi çarpanı vardır (`boss_perde`, T-F16: canı `boss_can`ın, darbesi `boss_hasar`ın yerine geçer), çünkü ileride yetenekler çok güçlenir. Ölçüm: `tools/denge_dovus.gd -- [perde2-4] kabus|cehennem`, oyunun içinde `tools/bot_zorluk.gd`.
+
+## Oyunda ölçülen (T-F16, `tools/denge_sefer.gd`)
+Bot 1. seviyeden başlar, kendi düşürdüğü eşyayı kuşanır, iksirini kendi altınıyla alır. Haritayı bilir, oyalanmaz: süresi insanınkinden çok kısadır, hedef sürelerle doğrudan karşılaştırılmaz; tehlikeden geç kaçar.
+| Normal, beş kahraman | Bölge süresi | Bölge başına ölüm | Boss dövüşü | Boss'ta ölüm | Perde sonu seviye |
+|---|---|---|---|---|---|
+| 1. perde | 0,7-3,9 dk | 0-1 | 0,8-3,4 dk | 0-1 | 9-10 |
+| 2. perde | 1,4-4,2 dk | 0-1 | 1,0-2,4 dk | 0-2 | 14-15 |
+| 3. perde | 1,3-5,4 dk | 0-2 | 0,7-2,4 dk | 0-3 | 18-19 |
+| 4. perde | 2,0-5,1 dk | 0-1 | 1,0-2,0 dk | 0-3 | 23-24 |
+Zor denemeler (beklenen kuşamla; Kurye, Şövalye, Saatçi): Kâbus boss 1,6-2,7 dk ve 1-6 ölüm; Cehennem boss 1,6-3,5 dk ve 0-4 ölüm. Cehennem'in 3. ve 4. perde bölgeleri bot için hâlâ serttir (1-18 ölüm; en kötüsü Kurye, MAP_004): bot direnç toplamaz.
 
 ## Dünyada ne değişir (sayı değil görüntü)
 | | Nightmare | Hell |

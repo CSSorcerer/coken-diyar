@@ -3,7 +3,7 @@ extends SceneTree
 ## `godot --headless --script tools/denge_dovus.gd -- [ağaç] [tekrar]`. Her basamakta her ağaç birkaç öbekle ve arenada boss'la dövüşür:
 ## süre, kaybedilen can oranı, sıradan canavara gereken asa vuruşu. Eşya: ganimet_sim.py'nin bölge sonu ortalaması.
 ## 2. ve 3. perde: ilk değişken `perde2`, `perde3` ya da `perde4` olur (`-- perde2 [ağaç] [tekrar]`); açılmamış harita taslaktan okunur.
-## Kâbus ve Cehennem'in 1. perdesi: `-- kabus` ya da `-- cehennem [ağaç] [tekrar]`; eşya loot.gd'den atılır, her yuvada birkaç düşüşün iyisi kuşanılır.
+## Kâbus ve Cehennem'in 1. perdesi: `-- [perde2-4] kabus` ya da `-- [perde2-4] cehennem [ağaç] [tekrar]`; eşya loot.gd'den atılır, her yuvada birkaç düşüşün iyisi kuşanılır.
 ## Oyuncu yerine kaba bir akıl oynar (vurur, dibine gelen olunca çekilir, boss gölgesinden kaçar); karşılaştırma içindir.
 
 const STEP := 1.0 / 30.0
@@ -84,9 +84,12 @@ func _init() -> void:
 	if args.size() > 0 and HARD.has(args[0]):
 		Difficulty.now = args.pop_front()
 		hard = true
-		STAGES = HARD[Difficulty.now]
+		STAGES = HARD[Difficulty.now] if BOSS[0] == "BOS_001" else _later_hard()
 		BOSS[1] = STAGES.keys()[-1]
 	var tries := int(args[1]) if args.size() > 1 else 3
+	if OS.has_environment("BOSS"): # Yalnız boss satırları: BOSS=1.
+		PACKS = {}
+		STAGES = {BOSS[1]: STAGES.get(BOSS[1], STAGES.values()[-1])}
 	print("%-17s %3s  %s" % ["ağaç", "sv", "  ".join((PACKS.keys() + ["Şampiyon", "Boss"]).map(func(k: String) -> String: return "%-12s" % k))])
 	for build: String in BUILDS:
 		if args.size() > 0 and args[0] != "hepsi" and args[0] != build:
@@ -95,11 +98,12 @@ func _init() -> void:
 			var cells := PackedStringArray()
 			for pack: String in PACKS:
 				cells.append(_cell(build, level, PACKS[pack], tries, 0))
-			cells.append(_cell(build, level, [PACKS.values()[-1][0], 1], tries, 1))
+			if not PACKS.is_empty():
+				cells.append(_cell(build, level, [PACKS.values()[-1][0], 1], tries, 1))
 			if level >= 10 and (BOSS[0] == "BOS_001" or level == BOSS[1]):
-				cells.append(_cell(build, BOSS[1], [BOSS[0], 1], 1 if BOSS[0] == "BOS_001" else tries, 0))
+				cells.append(_cell(build, BOSS[1], [BOSS[0], 1], tries, 0))
 			print("%-17s %3d  %s" % [build, level, "  ".join(cells)])
-	for level: int in STAGES if not hard else {}:
+	for level: int in STAGES if not hard and not PACKS.is_empty() else {}:
 		var w := _hero(level, "yalnız asa")
 		var rows := PackedStringArray()
 		for pack: String in PACKS:
@@ -118,6 +122,14 @@ func _init() -> void:
 		print("asa vuruşu, seviye %d (%s): %s" % [level, STAGES[level][0], ", ".join(rows)])
 	quit()
 
+## Zor denemede 2.-4. perde: `-- perde3 kabus [ağaç] [tekrar]`. Seviye GDD 19'daki aralıktan, eşya bölgenin kendi eşya seviyesinden.
+func _later_hard() -> Dictionary:
+	var from: int = {"kabus": 32, "cehennem": 51}[Difficulty.now] + {"BOS_002": 0, "BOS_003": 5, "BOS_004": 9 if Difficulty.now == "kabus" else 8}[BOSS[0]]
+	var out := {}
+	for level: int in STAGES:
+		out[from + out.size()] = [STAGES[level][0], preload("res://game/scripts/items/loot.gd").level_of(db.get_data(STAGES[level][0]))]
+	return out
+
 func _late(act: int) -> void:
 	var worn: Dictionary = STAGES[13][1]
 	STAGES = {}
@@ -131,7 +143,7 @@ func _late(act: int) -> void:
 			gear[key] = worn[key] * plan[level][1]
 		STAGES[level] = [id, gear]
 	PACKS = {2: LATE_PACKS, 3: LATE_PACKS3, 4: LATE_PACKS4}[act]
-	BOSS = {2: ["BOS_002", 15, "MAP_014"], 3: ["BOS_003", 19, "MAP_018"], 4: ["BOS_004", 0, "MAP_021"]}[act] # 4: boss işçisi seviyesini yazar (24).
+	BOSS = {2: ["BOS_002", 15, "MAP_014"], 3: ["BOS_003", 19, "MAP_018"], 4: ["BOS_004", 23, "MAP_021"]}[act]
 
 func _cell(build: String, level: int, pack: Array, tries: int, rank: int) -> String:
 	var time := 0.0
@@ -235,7 +247,7 @@ func _fight(build: String, level: int, pack: Array, seed_: int, rank: int) -> Ar
 	p.health.block = minf(p.stats.total("blok"), 0.5) if knight else 0.0
 	var lost := 0.0
 	var time := 0.0
-	while time < (300.0 if boss else 60.0) and s.count() > 0:
+	while time < (300.0 if boss else 60.0) and s.count() > 0 and not (boss and s.boss_index() >= 0 and s.mind[s.boss_index()].has("diz")): # 4. boss ölmez, diz çöker.
 		time += STEP
 		var near: Array[Vector3] = s.nearest(p.position, 7.0, 1)
 		var way := Vector2.ZERO

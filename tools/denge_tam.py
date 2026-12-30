@@ -22,7 +22,7 @@ print("bölge    zorluk     güç   seviye  sıradan  şampiyon  boss     ölüm
 for z in Z["siralama"]:
     c=Z[z];xp=0.0
     for i in YOL:
-        m=oku("maps",i);g=c["carpan"]*m["guc"]**c["us"];hg=g**Z["hasar_us"]
+        m=oku("maps",i);g=c["carpan"]*m["guc"]**c["us"];hg=g**Z["hasar_us"]*c.get("hasar_kat",1)
         E=[oku("enemies",e) for e in m["dusmanlar"]];B=oku("bosses",m["boss"]) if "boss" in m and "izgara" in m else None
         bas=sv
         if "obek" in m:

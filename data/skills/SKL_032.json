@@ -22,7 +22,7 @@
  "azalma": 0.88,
  "hasar_turu": "isik",
  "sinerji": {
-  "SKL_030": 0.05,
-  "SKL_019": 0.04
+  "SKL_030": 0.035,
+  "SKL_019": 0.03
  }
 }

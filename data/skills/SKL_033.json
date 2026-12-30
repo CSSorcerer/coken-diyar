@@ -13,8 +13,8 @@
  "bekleme": 6,
  "sure": 12,
  "sure_seviye": 0.5,
- "hasar": 12,
- "hasar_seviye": 3.6,
+ "hasar": 13.5,
+ "hasar_seviye": 4,
  "ara": 0.9,
  "menzil": 7,
  "menzil_ates": 7,
@@ -24,7 +24,7 @@
  "en_cok_kurulu_tavan": 3,
  "hasar_turu": "isik",
  "sinerji": {
-  "SKL_032": 0.05,
-  "SKL_035": 0.05
+  "SKL_032": 0.035,
+  "SKL_035": 0.035
  }
 }

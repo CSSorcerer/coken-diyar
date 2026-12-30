@@ -18,7 +18,7 @@
   }
  },
  "seviye_taban": 5,
- "seviye_carpan": 3,
+ "seviye_carpan": 2.6,
  "dusman_can_dakika": 0.09,
  "dusman_hasar_dakika": 0.04,
  "hasar_us": 0.66,
@@ -75,7 +75,7 @@
   "can": 0.4,
   "mana": 0.4,
   "sans": 0.06,
-  "baslangic": 2
+  "baslangic": 3
  },
  "dusme_can_orani": 0.2,
  "dusme_dokunulmazlik_sn": 1.5,
@@ -449,6 +449,7 @@
     46
    ],
    "boss_bekleme": 0.9, "boss_can": 0.45,
+   "boss_perde": {"BOS_002": {"can": 0.75, "hasar": 0.5}, "BOS_003": {"can": 0.9, "hasar": 0.5}, "BOS_004": {"can": 0.82, "hasar": 0.55}},
    "boss_tekrar": 0.35
   },
   "cehennem": {
@@ -472,6 +473,8 @@
     62
    ],
    "boss_bekleme": 0.8, "boss_hasar": 0.75,
+   "hasar_kat": 0.72,
+   "boss_perde": {"BOS_002": {"can": 0.8, "hasar": 0.22}, "BOS_003": {"can": 1.05, "hasar": 0.35}, "BOS_004": {"can": 0.88, "hasar": 0.36}},
    "siradan_ozel": 0.12,
    "boss_tekrar": 0.35
   },

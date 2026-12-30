@@ -9,6 +9,7 @@ import sentez as s
 import denetle_hepsi as d
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+MUSIC, EFFECT = 20 * np.log10(0.7), 20 * np.log10(0.8)  # settings.gd varsayılanı
 SPAM = 5.0  # Bir olay saniyede bundan sık çalarsa makineli tüfek gibidir
 
 
@@ -83,7 +84,7 @@ def mix(path, out, start, length):
             x = wave(file)
             if pitch != 1: x = np.stack([np.interp(np.arange(0, len(x) - 1, pitch), np.arange(len(x)), x[:, c]) for c in (0, 1)], 1)
             p = np.clip(0.5 + side, 0, 1)  # Godot 2B çalar: kanal kazancı 0..1, ortada yarı
-            y = x * 10 ** (db / 20) * np.array([1 - p, p])
+            y = x * 10 ** ((db + EFFECT) / 20) * np.array([1 - p, p])
             a = int(t * rate)
             b0, a = max(-a, 0), max(a, 0)
             m = min(len(y) - b0, n - a)
@@ -96,7 +97,7 @@ def mix(path, out, start, length):
         x = wave(file)
         t = np.arange(n) / rate
         ts = sorted(pts)
-        g = 10 ** (np.interp(t, ts, [pts[q] for q in ts], left=-80, right=pts[ts[-1]]) / 20)
+        g = 10 ** ((np.interp(t, ts, [pts[q] for q in ts], left=-80, right=pts[ts[-1]]) + (EFFECT if k.startswith("y:") else MUSIC)) / 20)
         g[(t < ts[0]) | (t > ts[-1] + 0.2)] = 0
         idx = (np.arange(n) + int(start * rate)) % len(x)
         parts["yatak" if k.startswith("y:") else "müzik"] += x[idx] * g[:, None]
@@ -106,6 +107,8 @@ def mix(path, out, start, length):
     for k, x in parts.items():
         mono = x.mean(1)
         print(f"{k:6} bütün {d.level(mono, rate, whole=True):6.1f} dB  telefon {d.level(mono, rate, small=True, whole=True):6.1f} dB  en yüksek {d.level(mono, rate):6.1f}")
+    small = d.level(total.mean(1), rate, small=True, whole=True)
+    print(f"karışımın bütünü {d.level(total.mean(1), rate, whole=True):.1f} dB, telefon {small:.1f} dB")
     # Maskeleme: olayın telefon bandındaki gücü, aynı 0,2 sn'de geri kalan her şeyden kaç dB yukarıda?
     rest = {}
     for a, m, name, y in each:

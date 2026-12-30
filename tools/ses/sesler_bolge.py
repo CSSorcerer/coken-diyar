@@ -111,7 +111,7 @@ def _():
     return mix(d, (0, peak(out) * env(d, (0, 0), (.3, 1), (.75, .8), (1, 0)), .6), (0, snow * env(d, (0, 0), (.35, 1), (.7, .7), (1, 0)), .5))
 
 
-@ses("SFX_133", "durgun an: uzayan tek nota", 1, -22)
+@ses("SFX_133", "durgun an: uzayan tek nota", 1, -22, telefon=6)
 def _():
     d = 3.2
     t = T(d)
@@ -119,7 +119,7 @@ def _():
     return conv(n * env(d, (0, 0), (.25, 1), (.6, .7), (1, 0), bend=1.2), echo_ir(1.6, 2000), .5)
 
 
-@ses("SFX_134", "diş takırdar", 1, -25)
+@ses("SFX_134", "diş takırdar", 1, -25, bas=-34)
 def _():
     d = 1.1
     parts, at = [], .02

@@ -9,7 +9,15 @@ CODE = {p: p.read_text(encoding="utf-8") for p in (ROOT / "game").rglob("*.gd")}
 ALL = "\n".join(CODE.values())
 tekil_adlari = {t[0] for b in CFG["bolgeler"].values() for t in b["tekil"]}
 # Bilerek sessiz anlar: gerekçesiyle.
-SESSIZ = {}
+SESSIZ = {
+    "fener": "devrilen fenerin sesi yıkımdan gelir (fener_kirilir)", "uyan": "her canavar kendi `_uyanir`ıyla duyulur", "uyari": "yalnız yerdeki gölge; hamlenin kendi sesi vardır",
+    "cagri_sozu": "söz yazıdır; ses `_hamle_`den gelir", "katlanir": "mudur_hamle_isinlan_vur aynı anda çalar", "etki_": "ad çalışırken kurulur", "hamle_": "ad çalışırken kurulur",
+    "kuf_birakir": "trait_fx: kuf", "ayna_acik": "trait_fx: ayna_hazir uyarısında duyulur", "ikiz_ayrilir": "trait_fx: ikiz", "ikiz_olur": "trait_fx: ikiz",
+    "durus": "say: zaman_durur", "dalga_indi": "say: dalga_iner", "spor_puf": "say: kese_puf", "kul_yagmuru": "say: kul_iner", "ayaz_doldu": "say: dis_takirdar",
+    "suya_dustu": "say: suya_duser", "perdeden_gecti": "say: perde_gecilir", "fener_yandi": "say: fitil_tutusur", "sapka": "say: sapka_firlatir",
+    "kullan": "`_salinir` aynı anda çalar", "nova": "`_salinir` aynı anda çalar", "kur": "`_salinir` aynı anda çalar", "nefes": "`_salinir` uzun nefestir", "alan_ac": "`_salinir` aynı anda çalar",
+    "iz": "atılmanın sesi sürer", "toprak": "nine_kazar", "kazar": "SKL tünelinin salınması sürer", "lokma": "yarım saniyede bir iyileşme: sayı ve ışık yeter"}
+YEDEK = {"yetenek_yukle"}  # Bekleyen kural: yüklenen yetenek gelirse
 
 
 def data_words():
@@ -40,6 +48,7 @@ def bak():
     out = []
     words = data_words()
     literal = set(re.findall(r'"([a-zA-Z_0-9]+)"', ALL)) | words
+    stems = set(re.findall(r'"([a-zA-Z_]+_)(?:%[ds])?"', ALL))  # "bulasir_" + tür gibi kurulan adlar
     heads = [c["ad"] for c in CFG["canavarlar"].values()]
     voices = {json.loads(p.read_text(encoding="utf-8")).get("govde", {}).get("ses", "") for p in (ROOT / "data/characters").glob("*.json")} - {""}
     skills = {p.stem: json.loads(p.read_text(encoding="utf-8")).get("davranis", "") for p in (ROOT / "data/skills").glob("SKL_*.json")}
@@ -75,11 +84,13 @@ def bak():
     for name in RULES:
         if name in used or name in literal: continue
         parts = name.split("_")
-        ok = False
+        ok = name in YEDEK or any(name.startswith(x) and (name[len(x):] in literal or name[len(x):].isdigit()) for x in stems)
         for n in range(1, len(parts)):
             head, tail = "_".join(parts[:n]), "_".join(parts[n:])
             if head in heads and tail in tails | {"olur", "vurulur", "acir", "uyanir", "adim", "bosta", "saldirir", "cagirir", "darbe", "evre"}: ok = True
-            if head in voices and tail in RULES: ok = True
+            if head in voices and (tail in tails or tail in RULES): ok = True
+            if tail.startswith(("hamle_", "etki_")) and tail.split("_", 1)[1] in tails and head in heads: ok = True
+            if head in ("ekran_ac", "ekran_kapa"): ok = True  # Ekranın düğüm adı main.tscn'dedir
             if (head in skills or head in skills.values()) and tail in tails | {"salinir", "carpar"}: ok = True
             if head == "yetenek" and tail in tails: ok = True
             if head in ("kirilir", "dalga", "can", "ekran_ac", "ekran_kapa", "adim") and tail in tails | {str(k) for k in range(9)}: ok = True

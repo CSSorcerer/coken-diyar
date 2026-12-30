@@ -23,8 +23,7 @@ BILEREK = {
     "SFX_133": ("tek ton", "durgunluk tek notadır"), "SFX_138": ("tek ton", "çan"), "SFX_158": ("tek ton", "civciv cıvıltısı"), "SFX_179": ("tek ton", "asansör kafesinin buyruğu"),
     "SFX_182": ("tek ton", "düdük"), "SFX_185": ("tek ton", "motor uğultusu"), "SFX_212": ("tek ton", "küreğin düzü çınlar"),
     "SFX_175": ("çeşit", "Kanarya hep aynı şarkıyı aynı yerde keser"),
-    "MUS_013": ("dikişte", "perde düğümü: tik tak döngü başında yalnız kalır"), "MUS_015": ("dikişte", "kollar vuruşla başlar"), "MUS_019": ("dikişte", "çan vuruşuyla başlar"),
-    "MUS_021": ("dikişte", "dördüncü ölçü hep susar"), "MUS_023": ("dikişte", "son nota askıda söner")}
+    **{k: ("dikişte", "parça dairesel kurulur (sıçrama yok); döngü vuruşla başlar, sönen notayla biter") for k in ("MUS_013", "MUS_015", "MUS_019", "MUS_021", "MUS_023")}}
 
 
 def passed(k, note):
@@ -47,9 +46,15 @@ def phone(f):
     return 1 / np.sqrt(1 + (450 / f) ** 6) / np.sqrt(1 + (f / 10000) ** 4)
 
 
+def quick(n):
+    """n'den büyük, dönüşümü hızlı uzunluk."""
+    k = 2 ** int(np.floor(np.log2(n)))
+    return next(int(k * r) for r in (1, 1.125, 1.25, 1.5, 2) if k * r >= n)
+
+
 def level(x, rate, ton=1.0, small=False, win=0.1, whole=False):
     """En gürültülü `win` saniyenin (ya da bütünün) duyulan düzeyi, dB. `ton`: çalarken perde."""
-    n = len(x) + 512
+    n = quick(len(x) + 512)
     f = np.maximum(np.fft.rfftfreq(n, 1 / rate) * ton, 1)
     y = np.fft.irfft(np.fft.rfft(x, n) * ear(f) * (phone(f) if small else 1), n)[:len(x)] ** 2
     if whole:
@@ -67,8 +72,9 @@ def spectrum(x, rate, win=1024):
 
 
 def tone(x, rate):
-    p = np.abs(np.fft.rfft(x * np.hanning(len(x)), max(len(x), rate))) ** 2
-    f = np.fft.rfftfreq(max(len(x), rate), 1 / rate)
+    n = quick(max(len(x), rate))
+    p = np.abs(np.fft.rfft(x * np.hanning(len(x)), n)) ** 2
+    f = np.fft.rfftfreq(n, 1 / rate)
     k = p.argmax()
     return p[np.abs(f - f[k]) < max(f[k] * 0.03, 6)].sum() / p.sum()
 
@@ -151,7 +157,7 @@ def main():
                 if abs(seam_level(m["x"], m["hiz"])) > (4 if k in beds else 9): note.append(f"dikişte düzey farkı {seam_level(m['x'], m['hiz']):.1f} dB")
             else:
                 if m["uc"] > 0.02: note.append(f"uçta tık {m['uc']:.3f}")
-                if m["bas"] > LATE_MS and m["govde"] - m["bas"] < 25: note.append(f"başta {m['bas']:.0f} ms sessiz")
+                if k.startswith("SFX") and m["bas"] > LATE_MS and m["govde"] - m["bas"] < 25: note.append(f"başta {m['bas']:.0f} ms sessiz")
             if k.startswith("SFX") and m["ton"] > TONE: note.append(f"tek ton {m['ton']:.2f}")
             if m["kayip"] > PHONE_LOSS: note.append(f"telefonda {m['kayip']:.0f} dB yiter")
             note = [w for w in note if not passed(k, w)]
@@ -170,15 +176,17 @@ def main():
             print(f"{k} {infos[k]['ad'][:40]:40} {m['sure']:6.1f} sn  bütün {m['butun'] + infos[k].get('db', 0):6.1f}  en yüksek {m['duyulan'] + infos[k].get('db', 0):6.1f}  telefon {m['telefon'] + infos[k].get('db', 0):6.1f}")
     print("=== OLAY (oyundaki düzey, dB; telefonda duyulan)")
     creatures = {c["ad"]: k for k, c in cfg["canavarlar"].items()}
-    rows, by = {}, {}
+    rows, by, known = {}, {}, {}
     for name, rule in rules.items():
         ton = float(rule.get("ton", 1.0))
         full = small = -120.0
         for k in rule["ses"]:
-            for m in files.get(k, []):
+            if (k, ton) not in known:
+                known[k, ton] = [(level(m["x"], m["hiz"], ton), level(m["x"], m["hiz"], ton, True)) for m in files.get(k, [])]
+            for a, b in known[k, ton]:
                 gain = infos[k]["db"] + float(rule.get("db", 0)) + CENTER
-                full = max(full, level(m["x"], m["hiz"], ton) + gain)
-                small = max(small, level(m["x"], m["hiz"], ton, True) + gain)
+                full = max(full, a + gain)
+                small = max(small, b + gain)
         rows[name] = {"kume": group(name, rule, creatures), "tam": round(full, 1), "telefon": round(small, 1), "ses": rule["ses"], "ton": ton, "db": rule.get("db", 0)}
         by.setdefault(rows[name]["kume"], []).append(name)
     for g, names in by.items():

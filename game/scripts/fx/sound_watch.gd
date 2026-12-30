@@ -129,7 +129,9 @@ func _tiles() -> void:
 		_grid = grid
 		_landing.clear()
 	for tile: int in _landing.keys():
-		if not grid.active.has(tile):
+		if tile >= grid.state.size(): # Aynı ızgara daha küçük bölgeye kuruldu: o karo artık yok.
+			_landing.erase(tile)
+		elif not grid.active.has(tile):
 			if grid.state[tile] == TileGrid.SAGLAM:
 				audio.event("karo_oturur", main.room.tile_center(tile))
 			_landing.erase(tile)

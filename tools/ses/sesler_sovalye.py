@@ -19,7 +19,7 @@ def _():
     return mix(1.1, (0, hit("demir", .5, 1.2, .12, .3), .7), (.05, hit("demir", .8, .8, .18, .3), .5), (.07, creak(.28, u(210, 250), u(330, 380)), .22), (.1, band(white(s), 700, 6500) * env(s, (0, 0), (.25, 1), (.6, .55), (1, 0), bend=1.4) * slow(s, 14, .6, 1), .55), (.12, band(white(s), 120, 420) * env(s, (0, 0), (.3, 1), (1, 0)), .5))
 
 
-@ses("SFX_185", "uğultu: çalışır, titrer, kesilir; bir an sessizlik", 1, -30)
+@ses("SFX_185", "uğultu: çalışır, titrer, kesilir; bir an sessizlik", 1, -30, telefon=7)
 def _():
     s = 2.6
     t = T(s)

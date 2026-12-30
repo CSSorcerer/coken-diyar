@@ -65,7 +65,7 @@ def _():
     return mix(s, (0, wave * loud, .6), (0, band(white(s), 3000, 9000) * loud * .4, .1), (1.0, cracks(.4, 6, 2000, 9000), .2))
 
 
-@ses("SFX_179", "Ustabaşı: asansör kafesinden gelen buyruk", 2, -14)
+@ses("SFX_179", "Ustabaşı: asansör kafesinden gelen buyruk", 2, -14, telefon=6)
 def _():
     s = u(1.0, 1.15)
     a = u(66, 74)

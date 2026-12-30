@@ -13,6 +13,8 @@ static func cast(w: RefCounted, id: String, s: Dictionary, from: Vector3, spot: 
 	match s["davranis"]:
 		"kur":
 			w.live.append({"tur": "kur", "id": id, "pos": from, "yon": way, "left": w.n(id, "kur_sn") + 0.35, "yas": 0.0, "guc": 0.0, "tik": 0.0, "yuva": w.book.slots.find(id)})
+			if _mouse(w.live[-1]["yuva"]): # Kısa tık ilk kareden önce bırakılabilir.
+				w.live[-1]["tuttu"] = true
 			w._slow_hero(w.n(id, "agir", 0.5))
 		"cark":
 			if w.book.room and not w.book.room.is_solid(spot):
@@ -85,8 +87,12 @@ static func _hand(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> 
 
 # --- Ana yay ---
 
+## Sağ tık 1. yuvayı kullanır (player/mouse_control.gd); tuş atamasında yoktur, ayrıca bakılır.
+static func _mouse(slot: int) -> bool:
+	return slot == 0 and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
+
 static func _held(slot: int) -> bool:
-	return slot >= 0 and InputMap.has_action("skill_%d" % (slot + 1)) and Input.is_action_pressed("skill_%d" % (slot + 1))
+	return _mouse(slot) or slot >= 0 and InputMap.has_action("skill_%d" % (slot + 1)) and Input.is_action_pressed("skill_%d" % (slot + 1))
 
 ## Tuş bırakılınca (ya da yay dolunca) boşalır. Dokunmatik ve sınama tuşu tutmaz: orada kendiliğinden sonuna dek kurulur.
 static func _wind(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> bool:

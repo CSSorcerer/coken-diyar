@@ -33,20 +33,20 @@ func setup(value: float) -> void:
 	max_hp = value
 	hp = value
 
-## Dokunulmazlık sürerken hasar yok sayılır.
-func damage(amount: float, invuln: float, pierce := false, kind := "fiziksel") -> void:
+## Dokunulmazlık sürerken hasar yok sayılır. Darbe değdiyse true: kaçınılan ve bloklanan darbe etki bırakmaz.
+func damage(amount: float, invuln: float, pierce := false, kind := "fiziksel") -> bool:
 	if hp <= 0.0 or invulnerable > 0.0:
-		return
+		return false
 	raw = 0.0 # Düşmek darbe değildir: eski darbenin dikeni yeniden vurmaz.
 	if not pierce:
 		if invuln > 0.0 and dodge > 0.0 and rng.randf() < dodge:
 			invulnerable = invuln * 0.6
 			dodged.emit(amount)
-			return
+			return false
 		if invuln > 0.0 and block > 0.0 and rng.randf() < block: # Süreli hasar kalkana takılmaz.
 			invulnerable = invuln * 0.6
 			blocked.emit(amount)
-			return
+			return false
 		raw = amount if invuln > 0.0 else 0.0
 		amount *= 1.0 - clampf(float(resist.get(kind, 0.0)), -1.0, RESIST_MOST)
 		# Zırh, büyülü darbeyi yarım keser.
@@ -57,7 +57,7 @@ func damage(amount: float, invuln: float, pierce := false, kind := "fiziksel") -
 			amount -= ward.call(amount)
 			if amount <= 0.01: # Hepsi karşılandı: yara yok.
 				invulnerable = maxf(invulnerable, invuln * 0.6)
-				return
+				return true
 	hp = maxf(hp - amount, 0.0)
 	invulnerable = maxf(invulnerable, invuln * (1.0 + recovery))
 	if hp <= 0.0 and cheat.is_valid():
@@ -66,6 +66,7 @@ func damage(amount: float, invuln: float, pierce := false, kind := "fiziksel") -
 	changed.emit()
 	if hp <= 0.0:
 		died.emit()
+	return true
 
 func heal(amount: float) -> void:
 	hp = minf(hp + amount, max_hp)

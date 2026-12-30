@@ -1,7 +1,7 @@
 # DURUM
 Aşama: TAM SÜRÜM, Aşama 1 (Diablo 2 tarzı ARPG; 2026-12-27'de GDD çevrildi)
 Sıradaki kart: yok, GDD tamam. Kullanıcı telefonda oynar; bulduğu hatalar ve istekleri sıradaki iştir.
-Son yapılan: alınmayan kat kolisi kayıtta saklanır (0.21.2); ses ve hata taraması (0.21.0, 0.21.1).
+Son yapılan: bilinen altı hata (H1-H6) düzeltildi (0.21.3), ayrıntı DEVELOPMENT_LOG.
 Yarım kalan: yok
 Açık hatalar: yok
 Kararlar: Godot 4.7.2 + Blender. Hedef Windows (en zayıfında da akıcı), kontrol fare + klavye (kullanıcı, 2026-12-27). Kullanıcı telefondan web linkiyle dener; dokunmatik deneme için kalır.
@@ -17,3 +17,4 @@ Notlar:
 - Denge botla ölçüldü, insan denemedi. Gerçek telefonda ve zayıf bilgisayarda ölçüm yok. BOS_005 yalnız planlıdır.
 - MAP_001'e girişten 3 sn sonra bir kez 1,4 sn'lik takılma görüldü, sebebi bulunmadı (tools/takilma.sh).
 - Web sesi: yollar `default_bus_layout.tres`te durur, kodda `add_bus` çağrılmaz (motor hatası sesi keser). Ölçüm: yayın adresi + `?ses=1`.
+- `yol4_oyun.gd` ara sıra rastlantıyla düşer (0.21.2 kodunda 14 koşuda 3): yeniden koş, sebebi bulunmadı.

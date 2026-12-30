@@ -59,7 +59,8 @@ func strike(i: int, shot: Dictionary) -> void:
 		Harm.afflict(swarm, i, kind, (float(shot["damage"]) if Harm.Status.rules()[kind].has("tur") else 1.0) * float(shot["etki"][kind][0]), float(shot["etki"][kind][1]))
 	for element: String in found: # Etkiler bu darbeyi değil, sonrakileri güçlendirir.
 		brand(i, element, found[element])
-	_drink(minf(amount, maxf(swarm.hp[i], 0.0)))
+	if not swarm.mind[i].has("dokunulmaz"): # Canı gitmeyenden can emilmez.
+		_drink(minf(amount, maxf(swarm.hp[i], 0.0)))
 	landed.emit(at, amount, crit, main_element)
 	swarm.wound(i, amount)
 	if powers:

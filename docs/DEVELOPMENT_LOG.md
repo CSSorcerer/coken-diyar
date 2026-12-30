@@ -24,6 +24,13 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
+### 2026-12-30, 0.21.3 (PR 51): Bilinen altı hata (H1-H6)
+- Yapılan: H1 uyanmış söz yeni yuvayı engeller, eskiden bozulmuş eşyanın sözü geri gelir. H2, H3 kaçınılan ya da bloklanan darbe etki bırakmaz, vampiri beslemez; tuzaklar da öyle. H4 dokunulmaz canavar süreli hasardan can kaybetmez, ondan can ve mana emilmez. H5 Ana Zemberek sağ tık bırakılınca boşalır. H6 web açılışı eski pakette beklemez, yenileme düğmesi çıkar; yeni dosya eskisinden kısaysa da hemen anlaşılır.
+- Neden: kullanıcı istedi.
+- Dokunulan sistemler: eşya ve tezgâh, savaş, tuzak, Saatçi, açılış, paketler. Kayıt biçimi değişmedi.
+- Sınama ve sonucu: her hata önce sınamada gösterildi, sonra düzeltildi. `hizli.sh` 375 sınama, 0 hata (önceki bir koşuda `test_konak4_yuruyusu` rastlantıyla düştü). boss2, boss3, boss4, son, yetenek, eski, maymun, dokunus, degis, bayat yürüyüşleri temiz. `dene.mjs` oturumda sahte dosyalarla koştu; gerçek derlemeyle Actions'ta koşar.
+- Açık kalan: `yol4_oyun.gd` rastlantıyla düşüyor (0.21.2 kodunda da). Gerçek fare ve telefonda denenmedi. H4 yüzünden boss dövüşleri biraz uzayabilir (tahmin).
+
 ### 2026-12-30, sürüm değişmedi: Kalıcı belgeler
 - Yapılan: `CLAUDE.md` sonuna çalışma kuralları eklendi; `docs/` altında altı yeni belge oluşturuldu.
 - Neden: her yeni oturum mimariyi ve kuralları belgelerden okuyarak başlasın.

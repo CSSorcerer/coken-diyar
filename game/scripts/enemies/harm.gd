@@ -52,11 +52,11 @@ static func afflict(s: RefCounted, i: int, kind: String, power: float, time: flo
 		s.did.emit("etki_" + kind, s.pos[i], {"id": s.kind[i]})
 	return true
 
-## Süreli hasarı işler; canavar ölürse false.
+## Süreli hasarı işler; canavar ölürse false. Dokunulmaz olanın etkisi sürer, canı gitmez.
 static func tick(s: RefCounted, i: int, delta: float) -> bool:
 	var moving: bool = Status.pace(s.fx[i]) > 0.3
 	var hurt := Status.tick(s.fx[i], delta, moving)
-	for type: String in hurt:
+	for type: String in hurt if not s.mind[i].has("dokunulmaz") else {}:
 		var amount: float = hurt[type] * (1.0 - resist(s, i, type))
 		s.hp[i] -= amount
 		s.struck.emit(s.pos[i], amount)
@@ -95,7 +95,8 @@ static func strike_hero(player: Node3D, s: RefCounted, amount: float, invuln: fl
 	if player.guard.is_valid() and player.guard.call(amount, s.blow):
 		h.invulnerable = maxf(h.invulnerable, invuln)
 		return
-	h.damage(amount, invuln, false, s.blow.get("tur", "fiziksel"))
+	if not h.damage(amount, invuln, false, s.blow.get("tur", "fiziksel")):
+		return # Boşa giden darbe ne etki bırakır ne vampiri besler.
 	for kind: String in s.blow.get("etki", {}):
 		var e: Array = s.blow["etki"][kind]
 		player.afflict(kind, float(e[0]) * (s.damage_power if Status.rules()[kind].has("tur") else 1.0), float(e[1]))

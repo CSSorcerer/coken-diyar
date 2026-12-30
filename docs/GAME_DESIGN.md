@@ -217,7 +217,7 @@ Etiket: karar GDD'de, yokluğu veri ve kod taramasıyla uyumlu.
 - MAP_001 girişinde bir kez görülen 1,4 saniyelik takılmanın sebebi bulunmadı ([DURUM](DURUM.md)).
 
 **Kod okunurken görülen, düzeltilmemiş sınırlardan oynanışı en çok etkileyen ikisi** (oyunda denenmedi; altısının tamamı [SYSTEM_INVENTORY.md](SYSTEM_INVENTORY.md) "Bilinen hatalar"dadır):
-- Rün sözü uyanmış eşyaya yeni yuva açılırsa söz bozulur ve geri gelmez (`items/sockets.gd`).
+- Rün sözü uyanmış eşyaya yeni yuva açılamaz (`items/sockets.gd`, 0.21.3).
 - Kalkan ya da kaçınma darbeyi tutsa bile darbenin zehir, yavaşlatma gibi etkisi işler; Leeching canavar da can kazanır (`enemies/harm.gd: strike_hero`).
 
 ## 17. GDD'nin eskiyen yerleri

@@ -7,6 +7,7 @@ extends Node3D
 const Stamp := preload("res://game/scripts/player/stamp_head.gd")
 const Models := preload("res://game/scripts/map/models.gd")
 const Save := preload("res://game/scripts/core/save.gd")
+const ParcelMarks := preload("res://game/scripts/player/parcel_marks.gd")
 const LOOPS := ["idle", "run", "attack", "run_attack", "glide", "channel"]
 const SCRATCH_AT := 2.5 ## Durduktan sonra (sn).
 const REST_AT := 20.0
@@ -31,6 +32,7 @@ var _flames: Array[int] = []
 var _heads := {} ## WPN kimliği -> silah başının kemiği.
 var _weapon := ""
 var _stamp := Stamp.new() ## Her sınıfın taşıyabildiği damga çekicinin başı.
+var marks: Node3D ## Kolinin damgaları (parcel_marks.gd); ilk denemede null.
 var _warm := 1.0
 var _still := 0.0 ## Ne kadardır boşta.
 var _empty := 0.0 ## Koli fırlatıldı: sırtına yenisi binene kadar yok.
@@ -47,6 +49,8 @@ func _ready() -> void:
 	_bones = model.find_children("*", "Skeleton3D", true, false)[0]
 	_lantern = _bones.find_bone(_body.get("isik_kemik", "fener"))
 	_parcel = _bones.find_bone("koli")
+	ParcelMarks.World.wake(Save) # Kahraman sahnenin kendisinden önce hazır olur.
+	marks = ParcelMarks.dress(_bones, _body.get("koli_kutu", []))
 	for bone: String in _body.get("alev", []):
 		_flames.append(_bones.find_bone(bone))
 	for id: String in _body.get("silah_basi", {}):

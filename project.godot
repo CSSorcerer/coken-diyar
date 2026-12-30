@@ -54,6 +54,10 @@ bolge_derin={
 "type": "color",
 "value": Color(0.2, 0.3, 0.41, 1)
 }
+goz_altin={
+"type": "float",
+"value": 0.0
+}
 kahraman_yer={
 "type": "vec3",
 "value": Vector3(0, 0, 0)

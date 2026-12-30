@@ -55,7 +55,7 @@ var road := Road.new()
 
 func _ready() -> void:
 	add_to_group("kayit")
-	Hero.Difficulty.now = Save.active_tier()
+	Hero.Difficulty.now = Hero.World.wake(Save)
 	InputSetup.ensure()
 	var denge: Dictionary = Db.read_json("res://data/denge.json")
 	karo = denge["karo"]

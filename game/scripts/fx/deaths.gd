@@ -16,7 +16,9 @@ const Act3View := preload("res://game/scripts/enemies/act3_view.gd")
 const Act4View := preload("res://game/scripts/enemies/act4_view.gd")
 const PackList := preload("res://game/scripts/core/pack_list.gd")
 const Settings := preload("res://game/scripts/core/settings.gd")
-const EYE := Color(0.24, 1.0, 0.6)
+const World := preload("res://game/scripts/core/world.gd")
+var EYE: Color: ## Yolda kalmışın mührü; denemeler ilerledikçe altına döner.
+	get: return World.eye()
 const EMBER := Color(1.0, 0.45, 0.12)
 const CRACK := 0.42 ## Tümsek'in kabuğu bu anda açılır (sn).
 
@@ -140,6 +142,8 @@ func _died(at: Vector3, data: Dictionary, fell: bool) -> void:
 			foreman.begin(at, d)
 		_:
 			Act4.kit(body).died(self, body, at, d)
+	if d.has("kor"):
+		d["kor"] *= World.linger() # Varmaya yakın olan daha uzun parlar (GDD 19).
 
 ## Parçayı gövdedeki yerinden koparır; havuz numarası döner.
 func shed(d: Dictionary, part: String, at: Vector3, power: float, up: float, sticks := false, offset := Vector3.ZERO, spun := 0.0) -> int:

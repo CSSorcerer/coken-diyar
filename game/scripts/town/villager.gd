@@ -55,6 +55,11 @@ func _keep_only(model: Node3D, part: String) -> void:
 	model.scale = Vector3.ONE * float(data.get("boy", 1.0))
 	tall *= float(data.get("boy", 1.0))
 
+## İşinin başındayken baktığı yön.
+func face(way: float) -> void:
+	_rest = way
+	rotation.y = way
+
 ## Söz söylerken elini oynatır.
 func talk() -> void:
 	_play("talk" if _anim and _anim.has_animation(_clips + "talk") else "greet", 0.0)

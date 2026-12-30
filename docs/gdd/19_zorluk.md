@@ -44,13 +44,13 @@ Zor denemeler (beklenen kuşamla; Kurye, Şövalye, Saatçi): Kâbus boss 1,6-2,
 | | Nightmare | Hell |
 |---|---|---|
 | gök | doğu ufku bir ton açık; ay daha alçak | doğuda ince bir şerit; ay yok |
-| köy | nüfus tahtasında yeni bir sayı; Rıfat takvim tutmaya başlar | herkes pencereden doğuya bakar |
+| köy | nüfus tahtasında yeni bir sayı; Aldous takvim tutmaya başlar | herkes pencereden doğuya bakar |
 | canavar | yeşil gözde altın benek | altın çoğunlukta; ölünce daha uzun parlar (*varmaya* yakınlar) |
 | koli | ipi değişmiş, ikinci damga vurulmuş | üç damga, köşesi ezik, daha sıcak |
-| Elif | bir basamak daha yakın durur | elini koliye değdirir |
+| Wren | bir basamak daha yakın durur | elini koliye değdirir |
 | son konak | Night Clerk "number two" der | askı boştur: üniforma işe çıkmış |
 
-**Kodda (T-F15 D5):** `core/world.gd` + `data/dunya.json`. Dünyanın adı: ilk deneme "", `1`, `1b` (ikincisi teslim edildi), `2`, `teslim`, `iade`. Gök ve ışık `map/theme.gd dressed`, göz `boya.gdshaderinc goz_altin`, köy `town/life_koy.gd` (nüfus 37'den başlar, her boss'ta bir artar, hiç azalmaz), koli `player/parcel_marks.gd`, Elif ve memur `town/settlement.gd`, sözler `NPC_nnn_{T2,T3,TESLIM,IADE}`, sayfalar `ACT_n_{OPEN,CLOSE}_{2,3}` ve `END_{ONE,TWO,HERO,HOME}_CHR_nnn`, açılış menüsü `ui/menu_scene.gd` (varılan perdenin havası, teslimde güneş, iadede adının yazılı olduğu kapı). Sondan sonra Elif konaklarda durmaz; yerinde ıslak bir pul kalır (QST_025 sürüyorsa bitene dek bekler). Resim: `DUNYA=2 bash tools/vitrin.sh kasaba gez:0:2 a.png`.
+**Kodda (T-F15 D5):** `core/world.gd` + `data/dunya.json`. Dünyanın adı: ilk deneme "", `1`, `1b` (ikincisi teslim edildi), `2`, `teslim`, `iade`. Gök ve ışık `map/theme.gd dressed`, göz `boya.gdshaderinc goz_altin`, köy `town/life_koy.gd` (nüfus 37'den başlar, her boss'ta bir artar, hiç azalmaz), koli `player/parcel_marks.gd`, Wren ve memur `town/settlement.gd`, sözler `NPC_nnn_{T2,T3,TESLIM,IADE}`, sayfalar `ACT_n_{OPEN,CLOSE}_{2,3}` ve `END_{ONE,TWO,HERO,HOME}_CHR_nnn`, açılış menüsü `ui/menu_scene.gd` (varılan perdenin havası, teslimde güneş, iadede adının yazılı olduğu kapı). Sondan sonra Wren konaklarda durmaz; yerinde ıslak bir pul kalır (QST_025 sürüyorsa bitene dek bekler). Resim: `DUNYA=2 bash tools/vitrin.sh kasaba gez:0:2 a.png`.
 
 ## Canavar özellikleri
 T-F11'in dokuzu her zorlukta vardır: `hizli zirhli atesli cagiran isinlanan aura vampir tas bolunen` (`enemies/traits.gd`). Zorlukla gelen yedi yeni (`UI_TRAIT_*`):

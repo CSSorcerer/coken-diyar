@@ -54,7 +54,7 @@ Tasarım hazır: 16 (hikâye), 17 (bölümler), 18 (kahramanlar), 19 (zorluk). T
 | Bölge mekaniği | `game/scripts/map/mechanics/mechanics.gd` listeyi okur, tür başına bir dosya (`spores.gd`...). Arayüz: `setup(main, cfg, rng)`, `tick(delta)`, `clear()`, `affects(pos) -> Dictionary` |
 | Tuzak | `traps.gd` TRP kimliğine değil `davranis` alanına bakar: `basinca, dongu, salinim, ray`; `model` ve `parca` veriden |
 | Görev | `quests.gd` `tur` alanı (17); olaylar `on_kill, on_pick, on_use, on_reach, on_clear` |
-| Kişi | NPC `model` + `parca`; `harita` boşsa köy; Elif `duraklar`dan |
+| Kişi | NPC `model` + `parca`; `harita` boşsa köy; Wren `duraklar`dan |
 | Söz | `say_lines.gd`: ilk konuşma `HI_CHR`, sonra `ACT_n`, sonra sırayla `IDLE_1..3`; başlık kutusu tek kutu, çizim çağrısı artmaz |
 | Kimlik | bu dosyadaki aralıklar; yeni SFX/MUS ve ITM/SET/AFX aralığını koordinatör verir |
 

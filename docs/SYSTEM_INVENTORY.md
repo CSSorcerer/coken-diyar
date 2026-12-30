@@ -114,7 +114,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 ## 14. Arayüz ve menüler: çalışıyor
 - **Dosyalar:** `S/ui/` (33 betik), `S/core/settings.gd`, `assets/arayuz/`, `localization/metin.csv`.
 - **Bağlı olduğu:** neredeyse bütün sistemleri okur.
-- **Koru:** telefonda önce seçme, iki basışla silme, 2.058 yazının iki dilde tam olması.
+- **Koru:** telefonda önce seçme, iki basışla silme, 2.058 yazının tam ve Türkçesiz olması (tek dil, K-22).
 - **Borç:** ekranları yöneten tek yer yok, 18 dosya oyunu durdurup başlatıyor. Kolla uzun yazı kaydırılamıyor. Menülerde klavye odağı yok.
 - **Sınama:** `durus_oyun.gd`, `tests/ekran_duzen.gd`.
 
@@ -152,4 +152,4 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 
 ## Sayılar
 
-5 kahraman · 126 etkin yetenek · 215 eşya · 28 düşman dosyası · 60 oda · 2.058 yazı · 991 kimlik (946 etkin, 43 kaldırılmış, 2 planlı) · 371 birim sınaması · 15 betikte tam yürüyüş.
+5 kahraman · 126 etkin yetenek · 215 eşya · 28 düşman dosyası · 60 oda · 2.058 yazı · 991 kimlik (946 etkin, 43 kaldırılmış, 2 planlı) · 376 birim sınaması · 15 betikte tam yürüyüş.

@@ -6,6 +6,31 @@ Kalıcı kararlar ve sebepleri. En yeni üstte. Bir karar değişirse eskisi sil
 
 **Yeni kayıt biçimi:** numara ve başlık, tarih, kim, karar, sebep, etkilediği sistemler.
 
+## K-22 Oyun yalnız İngilizcedir
+- **Tarih:** 2026-12-30, 0.22.0. **Kim:** Kullanıcı ("herhangi Türkçe herhangi bir ad varsa hepsini İngilizceye çevir. Hatta Türkçeyi tamamen sil. Türkçe dilini kaldır.").
+- **Karar:** Türkçe dil seçeneği, `tr` yazı sütunu ve Türkçe başlık resmi kaldırıldı. Ekrandaki kişi adları da İngilizcedir; yeni içerikte Türkçe kişi ya da yer adı kullanılmaz. K-12'nin yerini alır.
+- **Kapsam dışı:** kod, dosya adları, yorumlar ve belgeler Türkçe kalır. Kimlikler, yazı anahtarları, oyun kaydı ve kayıt klasörünün adı değişmedi. Ayar dosyasındaki eski `language` artık okunmaz ve yazılmaz.
+- **Yeni adları geliştirme seçti.** Bir kişi her yerde aynı adı taşır:
+
+| Kim | Eski | Yeni |
+|---|---|---|
+| NPC_001, satıcı | Husnu | Hobb |
+| NPC_002, şifacı | Nermin | Nell |
+| NPC_003, bilge | Rifat | Aldous |
+| NPC_005, konakçı | Idris | Edric |
+| NPC_006, otacı | Sabiha | Sorrel |
+| NPC_007, lamba hemşiresi | Zehra | Lucy |
+| NPC_008, dokuz parmaklı | Cemal | Clem |
+| NPC_009, kayıkçı | Nazli | Merrin |
+| NPC_010, ateşçi | Yusuf | Silas |
+| NPC_011, pullu kız | Elif | Wren |
+| BOS_004, Posta Müdürü | Halim | Hallam |
+| Mektuptaki kedi | Mustafa | Mortimer |
+| Madenciler | Halil, Bekir, Osman, Musa, Kadir, Ibrahim | Harvey, Becket, Oswald, Moses, Conrad, Abram |
+| Adlı canavarlar | Mouldy Hasan, Echo Emine, Brine Riza | Mouldy Horace, Echo Emmeline, Brine Reuben |
+
+- **Etkiler:** yazılar, ayarlar, menü, web açılışı, sınamalar.
+
 ## K-21 Altı hata düzeltilir
 - **Tarih:** 2026-12-30, 0.21.3. **Kim:** Kullanıcı ("Evet, bilinen 6 hatayı düzelt").
 - **Karar:** H1-H6 düzeltildi; K-19'un yerini alır. Uyanmış rün sözü eşyayı mühürler: yeni yuva açılmaz.
@@ -50,7 +75,7 @@ Kalıcı kararlar ve sebepleri. En yeni üstte. Bir karar değişirse eskisi sil
 - **Tarih:** 2026-12-27. **Kim:** Kullanıcı.
 - **Karar:** Büyük işler parçalara bölünür, her ajan kendi kopyasında çalışır.
 
-## K-12 Oyunun dili İngilizcedir
+## K-12 Oyunun dili İngilizcedir (değişti: K-22)
 - **Tarih:** 2026-12-27. **Kim:** Kullanıcı.
 - **Karar:** Ekrandaki her yazı varsayılan olarak İngilizcedir. Türkçe karşılıklar yazı dosyasında durur ve başlangıç menüsünden seçilebilir.
 

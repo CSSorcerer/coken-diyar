@@ -223,11 +223,11 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 ---
 ## Kişiler onlara ne der
 On bir kişi ve Gece Memuru x beş kahraman = 60 söz: `NPC_nnn_HI_CHR_nnn` (taslak csv). Birkaçı:
-- Husnu → Chicken Mage: *Welcome, Magister. I'll just move the eggs off the counter... Forgive me. You saw nothing.*
-- Nermin → Granny: *You buried my mother. The kettle's already on.*
+- Hobb → Chicken Mage: *Welcome, Magister. I'll just move the eggs off the counter... Forgive me. You saw nothing.*
+- Nell → Granny: *You buried my mother. The kettle's already on.*
 - The Night Clerk → Fridge Knight: *Perishable. Keep upright. Understood. We shall.*
-- Yusuf → Clockmaker: *The furnace was built to turn your tower. So you and I are one machine.*
-- Elif → Granny: *Don't dig one for me yet, Granny, all right? I've still got a delivery.*
+- Silas → Clockmaker: *The furnace was built to turn your tower. So you and I are one machine.*
+- Wren → Granny: *Don't dig one for me yet, Granny, all right? I've still got a delivery.*
 
 ## Kod sözleşmesi (T-F12 K1)
 `hero.setup(CHR_...)`: seçilen sınıf kayıtta zaten `sinif` alanıdır; `main.gd`deki sabit `"CHR_001"` tek yerden okunur. Yetenek kitabı yalnız `sinif` eşleşen (alan yoksa CHR_001) yetenekleri gösterir. Model eşlemesi CHR `model` alanından. Kaynak davranışı `player/resource.gd` (yeni): `mana`, `soguk`, `dakika`, `toprak`. Yeni pasif statlar: `ates_yuzde, buz_yuzde, cagri_hasar, cagri_adet, tuzak_hasar, etki_sure, mana_dolum, kacinma` (+ T-F10'dan `blok, oldurme_can`); doğrulayıcının STAT kümesine eklenir.

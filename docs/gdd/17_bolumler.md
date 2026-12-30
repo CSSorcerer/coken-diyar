@@ -11,7 +11,7 @@ Hikâyesi 16'da. Sayıların tek yeri veri dosyalarıdır (taslak: `data_taslak/
 
 **Karar:** planlı üç tema (Batık Şehir, Kül Ocağı, Saat Kulesi) tek perdede birleşti. Kıyı → mektupların yakıldığı ocak → ocağın döndürdüğü saat: aynı makinenin üç katı. Finalin adı MAP_021. BOS_005 ve BOS_006 planlı kalır; oyunda sözleri geçmez.
 
-**Fenerli Köy ana ev olarak kalır:** nitelik sıfırlama, büyük sandık ve bilge yalnız oradadır. Her perdede küçük bir **konak** (relay) vardır: 12x12, savaşsız, satıcı + şifacı + sandık + geçit taşı + Elif. Konağın planı haritasının kendi dosyasındadır (`data/maps/MAP_011.json`: `izgara, sus, kisiler, sandik, gecit, kapi, tabela`; taslaktan `taslak_tasi.py` birleştirir); köyle aynı yoldan kurulur (`town/settlement.gd`). Perdelerin sırası `data/perdeler.json`da: konak, ilk bölge, geçitler, arena, boss. Boss ölünce sonraki konağın geçidi açılır: `ACT_n_CLOSE` → `ACT_n+1_OPEN` → konak.
+**Fenerli Köy ana ev olarak kalır:** nitelik sıfırlama, büyük sandık ve bilge yalnız oradadır. Her perdede küçük bir **konak** (relay) vardır: 12x12, savaşsız, satıcı + şifacı + sandık + geçit taşı + Wren. Konağın planı haritasının kendi dosyasındadır (`data/maps/MAP_011.json`: `izgara, sus, kisiler, sandik, gecit, kapi, tabela`; taslaktan `taslak_tasi.py` birleştirir); köyle aynı yoldan kurulur (`town/settlement.gd`). Perdelerin sırası `data/perdeler.json`da: konak, ilk bölge, geçitler, arena, boss. Boss ölünce sonraki konağın geçidi açılır: `ACT_n_CLOSE` → `ACT_n+1_OPEN` → konak.
 
 **Geçit taşları (sıra):** Lantern Village · MAP_009 · MAP_001 · MAP_007 · MAP_011 · MAP_002 · MAP_013 · MAP_015 · MAP_003 · MAP_017 · MAP_019 · MAP_004 · MAP_006 · MAP_005 · MAP_020 (oyun sonu). İlk giriş bölgeleri (MAP_012, 016) konağın yanıdır, taş yok. Arenalarda taş yok.
 
@@ -60,7 +60,7 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 # Perde 2: The Mushroom Forest
 **Hava:** mor-lacivert gece, mavi ve kehribar ışık, spor kıvılcımı. Ağaç kalmamış gibidir; dev mantarlar eski ulak kasabası **Last Post**'un (Son Posta) çatılarını delip çıkmıştır. **Anlam:** dağıtılmayan mektuplar toprağa karıştı, mantarlar kelimeyle beslendi. Mavi ışık gömülü mektup, kehribar yaşayan biridir. Oyuncu ilk kez dünyanın *konuştuğunu* duyar.
 
-**Mossgate Relay:** Idris'in konağı; çatısı yosun, içeriden on üç kişilik sofra görünür. Köyden farkı: ses var. Tabak, su, tahta.
+**Mossgate Relay:** Edric'in konağı; çatısı yosun, içeriden on üç kişilik sofra görünür. Köyden farkı: ses var. Tabak, su, tahta.
 
 | Bölge | Ruh hâli | Yerleşim |
 |---|---|---|
@@ -80,7 +80,7 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 | ENM_015 | Borrowed Voice (Ödünç Ses) | 34 | 2.4 | 16 | 4 | tuzakçı nişancı | arkadan kapüşonlu bir insan; önden boş, içi mantar | okuduğu mektubun sahibinin sesini takınır, çağırır ve çeker | ses dağılır, boş pelerin yere iner |
 | ENM_016 | Sporeling (Spor Yavrusu) | 6 | 3.8 | 5 | 0.3 | çağrılan sürü | bir karış | bosun harfleri | küçük puf |
 
-**Şampiyon ve benzersizler:** şampiyonun gözü değil *mührü* parlar (alnında pul). Adlar `ENM_nnn_TITLE_n` (T-F11 düzeni). Bölgeye özgü: Lady Mildew (Bellcap) öldüğünde bulutları iyileştirir, Echo Emine (Borrowed Voice) iki yanıltıcı kopya bırakır.
+**Şampiyon ve benzersizler:** şampiyonun gözü değil *mührü* parlar (alnında pul). Adlar `ENM_nnn_TITLE_n` (T-F11 düzeni). Bölgeye özgü: Lady Mildew (Bellcap) öldüğünde bulutları iyileştirir, Echo Emmeline (Borrowed Voice) iki yanıltıcı kopya bırakır.
 
 ### Mother Vellum (BOS_002)
 **Silüet:** 4 m, eğik dev şapka; altında binlerce solungaç-sayfa, ortasında açılıp kapanan cilt; gövdesinden mühür mumları sızar. Yürümez, *kayar* (0,9). **Ne anlatır:** kendisine yazılmış tek satırı arıyor.
@@ -100,7 +100,7 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 # Perde 3: The Ice Mine
 **Hava:** beyaz-mavi soğuk, turuncu yağ lambaları. **Anlam:** diyarı havada tutan buz buradan sökülüp Saat'e götürüldü. Ocak **tek bir anda** dondu: kazma havada, çay bardakta. Vardiya bitmedi.
 
-**Pithead Relay:** ortasında sürekli yanan ocak (yanında ayaz sıfırlanır), 23 lamba rafı, Cemal'in makas atölyesi.
+**Pithead Relay:** ortasında sürekli yanan ocak (yanında ayaz sıfırlanır), 23 lamba rafı, Clem'in makas atölyesi.
 
 | Bölge | Ruh hâli | Yerleşim |
 |---|---|---|
@@ -120,7 +120,7 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 | ENM_025 | Hanging Sister (Sarkıt) | 42 | 0.0 | 17 | 3 | tavandan inen kule | baş aşağı rahibe gibi sarkıt, elleri kavuşuk | tavanda dua eden buz; gölgesi büyür, iner, orada kalıp üçlü atar | boyuna çatlar, düşer |
 | ENM_026 | Half-Shift (Yarım Vardiyacı) | 10 | 2.0 | 9 | 0.5 | çağrılan | belden yukarısı | asansörden yarısı çıkan | ufalanır |
 
-**Şampiyonlar:** göğüs plakası parlar.  The Other Osman (Shiftman): iki kez kalkar; öldüğünde yalnız bir plaka bırakır, üstünde ad yok. Overtime (Runaway Tub): hücumu duvarda biter bitmez yeniden başlar.
+**Şampiyonlar:** göğüs plakası parlar.  The Other Oswald (Shiftman): iki kez kalkar; öldüğünde yalnız bir plaka bırakır, üstünde ad yok. Overtime (Runaway Tub): hücumu duvarda biter bitmez yeniden başlar.
 
 ### The Foreman Below (BOS_003)
 **Silüet:** 3,5 m, gövdesi asansör kafesi; içinde yanan lamba (zayıf yeri, ışığı görünür), bir kolu buz kırma balyozu, omzunda düdüksüz zincir. Sakalı sarkıt.
@@ -129,7 +129,7 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 | 1 Clock In | %100-70 | balyoz (buzu çatlatır), soğuk nefes konisi (dondurur), tek vagon | nefes: kafesin lambası maviye döner; vagon: ray titrer, turuncu şerit | sağlam göl |
 | 2 Lights Down | %70-40 | + 5 Yarım Vardiyacı, + sarkıt yağmuru (6 gölge) | lambayı avucuyla kapatır | lambalar söner, 3'ü kalır; yakmak için etkileş (1 sn): yanan lambanın 4 m'sinde boss 1,2 kat hasar alır |
 | 3 No Whistle | %40-0 | + üç vagon birden, + **omuz hücumu** 9 m: duvara ya da vagona çarparsa 2,5 sn sersemler | ayağını üç kez yere vurur | dış 2 halka kırılır, 5 ada kalır; adalar yavaşça sallanır, aralarında hep en az 2 karo geniş buz köprüsü |
-**Tatlar:** vagon boss'a da çarpar (azami canının %4'ü, vagon başına bir). Ateş yeteneği kırılan karoyu geç dondurur. **Ölüm:** yukarıdan düdük sesi (Zehra); balyozu bırakır, lambasını kendi söndürür, asansör kafesi boş kalır. **İz:** gölün altında ışıklar görünür, yukarı doğru gider.
+**Tatlar:** vagon boss'a da çarpar (azami canının %4'ü, vagon başına bir). Ateş yeteneği kırılan karoyu geç dondurur. **Ölüm:** yukarıdan düdük sesi (Lucy); balyozu bırakır, lambasını kendi söndürür, asansör kafesi boş kalır. **İz:** gölün altında ışıklar görünür, yukarı doğru gider.
 
 **Kurallar (koddaki hâli; sayılar veride):**
 - Vardiyacı buz tutarken yanıyorsa donamaz: ateş onu bir kerede öldürür. Heykel kırılınca 1 m yanındaki heykel de kırılır. Adlı olan iki kez kalkar.
@@ -198,7 +198,7 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 
 **Tuzaklar:** The Returning Tide (TRP_014, şehir), Return Press (TRP_015, ocak ve kule: "RETURNED" damgalı pres, bastığına işaret koyar), Steam Grate (TRP_016, ocak), Pendulum (TRP_017, kule).
 
-**Görevler:** 020 gemi çanları · 021 sahte fenerler · 022 gönderen adresi · 023 üç regülatör (`durus` kapanır, tuzaklar yarı hızlanır: kule nefes alır) · 024 son teslimat · 025 Elif'in dört pulu (perde başına bir: P1 melek kutusu, P2 on ikinci ulağın çizmesi, P3 yemek masası, P4 bekleme salonu) · 026 ölü mektuplar (tekrarlı).
+**Görevler:** 020 gemi çanları · 021 sahte fenerler · 022 gönderen adresi · 023 üç regülatör (`durus` kapanır, tuzaklar yarı hızlanır: kule nefes alır) · 024 son teslimat · 025 Wren'in dört pulu (perde başına bir: P1 melek kutusu, P2 on ikinci ulağın çizmesi, P3 yemek masası, P4 bekleme salonu) · 026 ölü mektuplar (tekrarlı).
 
 **Gizli bölge MAP_022 Lost Property:** Sunken City'de bir çamaşır ipinden düşen **tek çorap** (`UI_UNIQUE_SOCK`'un eşi) çantadayken posta sarayındaki dolap açılır. İçerisi diyarın kaybettiği her şeydir: çoraplar, tek küpeler, şemsiyeler, bir köy. Canavarlar kaybolmuş eşyaya bağlıdır; bol ganimet; nadir absürt mizahın tek yoğun yeri. Girişte tek yazı: *Please wait.*
 Oyunda: saat vurunca ipten bir çorap düşer (`mechanics/tales_drawer.gd`), alınınca ortadaki sarayın "LOST PROPERTY" çekmecesi açılır ve hep açık kalır. İçeride on dört raf, her birinin okunan fişi (`data/kayip.json`, `TALE_K_*`, `mechanics/tales_lost.gd`); en uzaktaki bankta çorabın eşi bekler, yanına konunca bir kez adlı eşya ve altın bırakır. Yalnız 4. perdenin canavarlarını kullanır: ek indirme istemez. Çıkışı konağa açılır.
@@ -237,7 +237,7 @@ Oyunda: saat vurunca ipten bir çorap düşer (`mechanics/tales_drawer.gd`), al�
 | Perde | Benzersiz (ad · yuva · özellik) |
 |---|---|
 | 2 | *Unsent* · muska · yetenek hasarı, öldürünce bir fısıltı metni · *Mossgate Slippers* · ayakkabı · zehir direnci, spor bulutunda hız · *Reader's Lamp* · yan el · mavi mantarları söndürmez, ışık hasarı · *The Twelfth's Satchel* · kemer · iksir yeri +1 |
-| 3 | *Twenty-Four* · başlık · yirmi dördüncü lamba: karanlıkta görüş · *Cemal's Tenth* · eldiven · saldırı hızı; bir parmağı boş · *Hot Soup* · kemer · can dolumu, ayaz dolmaz · *The Whistle* · muska · nara yarıçapı |
+| 3 | *Twenty-Four* · başlık · yirmi dördüncü lamba: karanlıkta görüş · *Clem's Tenth* · eldiven · saldırı hızı; bir parmağı boş · *Hot Soup* · kemer · can dolumu, ayaz dolmaz · *The Whistle* · muska · nara yarıçapı |
 | 4 | *Order Thirteen* · silah (WPN_018) · işaretliye hasar · *High Water* · zırh · ateş direnci, su perdesi mermi iter · *Quarter To* · yüzük · yetenek beklemesi · *The Black-Edged Letter* · yan el · açılamaz; taşıdıkça hasar artar, can azalır |
 Setler: Late Shift (3 parça, P3), Office Hours (4 parça, P4), Dawn College, Cold Hearth, Sexton's Sunday Best, Regulator's Apprentice (kahraman setleri, Kâbus'tan sonra).
 

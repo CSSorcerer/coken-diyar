@@ -2,11 +2,11 @@
 Ekranlar: Ana menü · Kahraman seçimi/oluşturma · HUD · Envanter + kuşanma · Karakter (nitelik) · Yetenek ağacı · Satıcı · Sandık · Görev günlüğü · Harita/geçit · Duraklat · Ayarlar.
 - HUD: altta iki cam küre (canı demir el, manayı kökler taşır), arada kurye kemeri (atılma, iki yetenek, dört iksir ilmeği), üstünde küçük Kurye'nin yürüdüğü tecrübe yolu; köşelerde simgeli düğmeler; üstte boss çubuğu ya da imlecin altındaki canavar.
 - Bir ekran açıkken oyun durur.
-- Tüm yazılar `localization/metin.csv`de (anahtar, tr, en). Kodda düz yazı yok.
-- **Asıl dil İngilizce** (oyunun adı: Crumbling Realm). Aygıtın dili ne olursa olsun oyun İngilizce açılır; Türkçe yalnız ana menüdeki "Language" düğmesiyle seçilir (ayar anahtarı `language`). Yeni yazı önce İngilizce düşünülür; kısa, karanlık masal havasında. Kayıt klasörü eski adla kalır (`project.godot` custom_user_dir_name), değiştirme.
+- Tüm yazılar `localization/metin.csv`de (anahtar, en). Kodda düz yazı yok.
+- **Tek dil İngilizce** (oyunun adı: Crumbling Realm). Aygıtın dili ne olursa olsun oyun İngilizce açılır; dil seçeneği yoktur, Türkçe kişi ya da yer adı kullanılmaz (DECISIONS K-22). Yeni yazı önce İngilizce düşünülür; kısa, karanlık masal havasında. Kayıt klasörü eski adla kalır (`project.godot` custom_user_dir_name), değiştirme.
 - Asıl düzen bilgisayar: 1280x720 taban, 1080p ve geniş ekrana uyar; küçük köşe düğmeleri tuş harfiyle. Geniş ekranda ekranlar 1280x720 sahnede ortalanır. Yazı en az 13 px.
 - Dokunulunca telefon düzenine geçer: düğme en az 72 px, yazı en az 18 px.
-- Ayarlar: ses, dil, sarsıntı, tam ekran, çözünürlük, görüntü kalitesi, klavye tuş atama. Tuş adları son kullanılan aygıta göre yazılır.
+- Ayarlar: ses, sarsıntı, tam ekran, çözünürlük, görüntü kalitesi, klavye tuş atama. Tuş adları son kullanılan aygıta göre yazılır.
 
 ## Deri (T-F07): her ekran kuryenin bir eşyasıdır
 | Ekran | Nesne | Neden |
@@ -18,7 +18,7 @@ Ekranlar: Ana menü · Kahraman seçimi/oluşturma · HUD · Envanter + kuşanma
 | Yetenek | köyden çıkan üç yol, 5 basamak (yer veride: `satir`, `sutun`); aktif = demir pul, pasif = posta pulu | öğrenilen durağa kırmızı ayak izi gider |
 | Görev | iple bağlı teslim fişleri, damga = durum, çentik = sayım | iş, teslim edilince biter |
 | Kahramanlar | lonca defteri: solda fişler, sağda açılan kayıt | her kahraman kayıtlı bir kuryedir |
-| Tezgâh / Kapalı çıkın | Hüsnü'nün tahta tezgâhı, üç kâğıt / bağlı koliler, içindeki yalnız gölge | takılan taş çıkmaz, çıkının içini kimse bilmez |
+| Tezgâh / Kapalı çıkın | Hobb'un tahta tezgâhı, üç kâğıt / bağlı koliler, içindeki yalnız gölge | takılan taş çıkmaz, çıkının içini kimse bilmez |
 | Satıcı / Sandık | satıcının defteri / demir kuşaklı sandığın içi | alışveriş yazılır, emanet saklanır |
 | Geçit / Harita | rota haritası / mürekkepli katlı harita (Tab: küçük, büyük, kapalı) | gezilmeyen yer çizilmemiştir |
 | Perde ekranı | gece, perdenin gravürü, fenere yürüyen kurye | yol uzundur, ışık hep bir adım öndedir |

@@ -45,3 +45,4 @@
 - 0.21.1: Web: ses 22 ölçümde doğrulandı (?ses=1); kahraman paketi beklenirken zamanlayıcı yerine kare sayılır.
 - 0.21.2: Ölü Mektuplar Dairesi: biten katın alınmamış kolisi kayıtta saklanır, oyun kapanırsa açılışta verilir.
 - 0.21.3: Bilinen altı hata düzeldi: uyanmış rün sözü yeni yuvayla bozulmaz (bozulmuş eski eşya onarılır), boşa giden darbe zehirlemez ve vampiri beslemez, dokunulmaz boss yanıktan can vermez, Saatçi'nin zembereği sağ tık bırakılınca boşalır, web açılışı eski pakette beklemez, yenileme düğmesi çıkar.
+- 0.22.0: Oyun yalnız İngilizce: Türkçe dil seçeneği ve yazıları kalktı, 21 Türkçe kişi adı İngilizce oldu (liste DECISIONS K-22).

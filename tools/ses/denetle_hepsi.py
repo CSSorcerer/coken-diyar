@@ -26,6 +26,9 @@ BILEREK = {
     **{k: ("dikişte", "parça dairesel kurulur (sıçrama yok); döngü vuruşla başlar, sönen notayla biter") for k in ("MUS_013", "MUS_015", "MUS_019", "MUS_021", "MUS_023")}}
 
 
+OLAY_BILEREK = {"mudur_olur": "son sahnede ezgi başlar, Müdür sessizce gider", "dolap_ugultu": "3,4 saniyede bir gelen kısık uğultu: sürekli duyulan ses yormasın"}
+
+
 def passed(k, note):
     return k in BILEREK and note.startswith(BILEREK[k][0])
 
@@ -196,6 +199,7 @@ def main():
         for n in sorted(names, key=lambda n: rows[n]["telefon"]):
             r = rows[n]
             if prefix and n.startswith(prefix): print(f"   {n:34} tam {r['tam']:6.1f} tel {r['telefon']:6.1f} {r['ses']} ton {r['ton']}")
+            if n in OLAY_BILEREK: continue
             if r["tam"] - r["telefon"] > PHONE_LOSS and r["telefon"] < mid - 6:
                 warn.append(f"olay {n} ({g}): telefonda duyulmaz, tam {r['tam']}, telefon {r['telefon']}, {r['ses']} ton {r['ton']}"); print(warn[-1])
             elif abs(r["telefon"] - mid) > 12:

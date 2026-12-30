@@ -202,3 +202,124 @@ func test_iz_iri_canavari_yakar() -> void:
 	t.check(s.hp[0] < full, "iz boss'un gövdesine değdi ama yakmadı")
 	b.engine.clear()
 	kit.db.free()
+
+# --- H1-H5 (2026-12-30): docs/SYSTEM_INVENTORY.md "Bilinen hatalar"
+
+## H1: tamamlanmış rün sözlü eşyaya yeni yuva açılınca söz kalıcı bozuluyor, adı ekranda kalıyordu.
+func test_run_sozu_yeni_yuvayla_bozulmaz() -> void:
+	var sockets: GDScript = load("res://game/scripts/items/sockets.gd")
+	var inv: RefCounted = (load("res://game/scripts/items/inventory.gd") as GDScript).new()
+	var db: Node = t._db()
+	inv.items = db.all("ITM_")
+	var prices: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/denge.json"))["fiyat"]
+	inv.words = JSON.parse_string(FileAccess.get_file_as_string("res://data/run_sozleri.json"))["sozler"]
+	inv.gold = 100000
+	for word: Dictionary in inv.words:
+		var wide: Array = inv.items.keys().filter(func(id: String) -> bool: return inv.items[id]["yuva"] in word["yuvalar"] and int(inv.items[id].get("yuva_sayisi", 0)) > word["runler"].size())
+		if wide.is_empty():
+			continue
+		var item := {"item": wide[0], "nadirlik": "siradan", "ekler": [], "tanimli": true, "yuvalar": (word["runler"] as Array).duplicate(), "soz": word["anahtar"]}
+		t.check(not sockets.open(inv, item, prices) and inv.gold == 100000, "%s uyanıkken yuva açıldı" % word["anahtar"])
+		t.check(sockets.word_of(item, inv.items, inv.words) == word, "%s bozuldu" % word["anahtar"])
+		item["yuvalar"].append("") # Eski sürümde bozulmuş kayıt: sözü geri gelir.
+		t.check(sockets.word_of(item, inv.items, inv.words) == word, "%s eski kayıtta bozuk kaldı" % word["anahtar"])
+		item["yuvalar"][-1] = "ITM_082"
+		t.check(sockets.word_of(item, inv.items, inv.words) == word, "%s fazla yuvaya taş takılınca bozuldu" % word["anahtar"])
+		item.erase("soz")
+		t.check(sockets.word_of(item, inv.items, inv.words).is_empty(), "%s fazla yuvayla kendiliğinden uyandı" % word["anahtar"])
+	var plain := {"item": inv.items.keys().filter(func(id: String) -> bool: return int(inv.items[id].get("yuva_sayisi", 0)) > 0)[0], "nadirlik": "siradan", "ekler": [], "tanimli": true}
+	t.check(sockets.open(inv, plain, prices), "sözsüz eşyaya yuva açılmalı")
+	db.free()
+
+## H2, H3: kaçınılan ya da bloklanan darbe zehirliyor, vampiri iyileştiriyordu. Tuzakta da öyleydi.
+func test_bosa_giden_darbe_iz_birakmaz() -> void:
+	var w := _clock()
+	var s: RefCounted = w[0]
+	var p: Node3D = w[2]
+	for how: String in ["dodge", "block", ""]:
+		for trap: bool in [false, true]:
+			var who := {"vampir": 0.5}
+			p.fx.clear()
+			p.health.setup(1000.0)
+			p.health.invulnerable = 0.0
+			p.health.dodge = 1.0 if how == "dodge" else 0.0
+			p.health.block = 1.0 if how == "block" else 0.0
+			if trap:
+				var traps: Node3D = (load("res://game/scripts/map/traps.gd") as GDScript).new()
+				traps.player = p
+				traps.swarm = s
+				traps.hurt_hero({"hasar": 20.0, "etki": {"zehir": [3.0, 3.0]}})
+				traps.free()
+			else:
+				s.blow = {"tur": "fiziksel", "etki": {"zehir": [3.0, 3.0]}, "kim": who}
+				Kit.Harm.strike_hero(p, s, 20.0, 0.5)
+			var name := "%s, %s" % [how if how else "isabet", "tuzak" if trap else "canavar"]
+			t.check(p.fx.has("zehir") == (how == ""), name + ": zehir yanlış")
+			t.check((p.health.hp < 1000.0) == (how == ""), name + ": can yanlış")
+			if not trap:
+				t.check(who.has("sifa") == (how == ""), name + ": vampir yanlış")
+	_end(w)
+
+## H4: dokunulmaz boss yanıktan can kaybediyor, ona vurmak can veriyordu.
+func test_dokunulmaz_boss_can_vermez() -> void:
+	var w := _clock()
+	var s: RefCounted = w[0]
+	s.spawn("BOS_001", Vector3(2, 0, 0), 0.0)
+	s.hp[0] = 5000.0
+	var blows: RefCounted = (load("res://game/scripts/combat/blows.gd") as GDScript).new()
+	blows.cfg = JSON.parse_string(FileAccess.get_file_as_string("res://data/denge.json"))["savas"]
+	blows.stats = w[1].stats
+	blows.stats.gear = {"can_calma": 0.05, "mana_calma": 0.05}
+	blows.vitals = w[2].health
+	blows.swarm = s
+	blows.vitals.setup(1000.0)
+	blows.vitals.setup_mana(1000.0, 0.0)
+	for shielded: bool in [true, false]:
+		if shielded:
+			s.mind[0]["dokunulmaz"] = true
+		else:
+			s.mind[0].erase("dokunulmaz")
+		blows.vitals.hp = 100.0
+		blows.vitals.mana = 100.0
+		blows.strike(0, {"damage": 100.0})
+		t.check((blows.vitals.hp > 100.0) == not shielded and (blows.vitals.mana > 100.0) == not shielded, "can çalma, dokunulmaz %s: %s" % [shielded, blows.vitals.hp])
+		var before: float = s.hp[0]
+		s.fx[0].clear()
+		Kit.Status.apply(s.fx[0], "yanik", 50.0, 2.0)
+		for k in 60:
+			Kit.Harm.tick(s, 0, STEP)
+		t.check((s.hp[0] < before) == not shielded, "yanık, dokunulmaz %s: %s -> %s" % [shielded, before, s.hp[0]])
+		t.check(float(s.fx[0]["yanik"]["left"]) < 1.1, "yanığın süresi yine akmalı")
+	_end(w)
+
+func _right(down: bool) -> void:
+	var e := InputEventMouseButton.new()
+	e.button_index = MOUSE_BUTTON_RIGHT
+	e.pressed = down
+	Input.parse_input_event(e)
+	Input.flush_buffered_events()
+
+## H5: Ana Zemberek sağ tık bırakılınca boşalmıyor, hep sonuna dek kuruluyordu.
+func test_zemberek_sag_tikla_birakilir() -> void:
+	for quick: bool in [false, true]: # quick: ilk kareden önce bırakılan kısa tık.
+		var w := _clock()
+		var b: RefCounted = w[1]
+		b.raise("SKL_236", 1)
+		b.slots[0] = "SKL_236"
+		b.vitals.setup_mana(999.0, 0.0)
+		var loose := []
+		b.acted.connect(func(what: String, _at: Vector3, data: Dictionary) -> void:
+			if what == "bosalir":
+				loose.append(data["guc"]))
+		_right(true)
+		t.check(b.use(0, Vector3.ZERO, Vector3.RIGHT), "kullanılmalı")
+		if quick:
+			_right(false)
+		for k in 20:
+			b.engine.tick(STEP, Vector3.ZERO)
+		t.check(loose.is_empty() == not quick, "kısa tık %s, basılıyken boşaldı: %s" % [quick, loose])
+		_right(false)
+		for k in 3:
+			b.engine.tick(STEP, Vector3.ZERO)
+		t.check(loose.size() == 1 and loose[0] < 0.9, "kısa tık %s, bırakınca boşalmalı: %s" % [quick, loose])
+		_end(w)

@@ -110,7 +110,7 @@ def _():
     return mix(1.0, (0, pop, .5), (.004, hit("cam", .8, .5), .15), (.13, gulp(330), 1), (.31, gulp(300), 1.1), (.49, gulp(360), .9), (.68, hit("cam", 1.2, .5), .25), (.70, band(white(.25), 600, 3200, 1) * env(.25, (0, 0), (.3, 1), (1, 0)), .22))
 
 
-@ses("SFX_101", "kalp atışı: can azaldı", 2, -20)
+@ses("SFX_101", "kalp atışı: can azaldı", 2, -20, telefon=6)
 def _():
     beat = lambda f, g: thud(f, f * .62, .045, .25, 3.2, .12) * g
     return band(mix(.55, (0, beat(92, 1), 1), (u(.17, .19), beat(80, .75), 1)), 45, 900, 1)
@@ -181,7 +181,7 @@ def _():
 
 
 # --- Çevre: her biri dünyada olan bir şeyin sesidir ---
-@ses("SFX_111", "uzak çan: kayıp köy", 2, -24)
+@ses("SFX_111", "uzak çan: kayıp köy", 2, -24, telefon=6)
 def _():
     n = int(u(2, 4))
     return far(mix(2.4 * n + 3, *[(k * 2.3 + u(-.05, .05), bell(146.8, 5.0, 2.4, .5), u(.7, 1)) for k in range(n)]), 1500, 2.6, .9)
@@ -227,9 +227,9 @@ def _():
 
 @ses("SFX_116", "rüzgâr yıkıntıda uğuldar", 3, -26)
 def _():
-    s = u(2.6, 3.4)
-    a = u(240, 460)
-    path = a * (1 + .7 * slow(s, u(.8, 1.6)) + .06 * slow(s, 5))
+    s = u(2.4, 3.8)
+    a = u(230, 520)
+    path = a * (1 + u(.4, 1.1) * slow(s, u(.6, 2.2)) + .06 * slow(s, 5))
     c = lambda t: np.interp(t, T(s), path)
     return tv(white(s), lambda t, f: np.exp(-(np.log(f / c(t)) / .10) ** 2) + .35 * np.exp(-(np.log(f / (c(t) * 2.02)) / .08) ** 2) + .35 * bp(f, 120, 900, 1), 2048) * env(s, (0, 0), (u(.25, .7), 1), (1, 0), bend=u(1.1, 1.9))
 

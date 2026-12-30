@@ -312,6 +312,7 @@ def _():
     tr = Track(56, 13, .06)
     for beat, length, note in [(0, 1.5, 69), (1.5, .5, 65), (2, 1, 67), (3, 1, 65), (4, 4, 62)]:
         tr.add(beat, strings(note - 12, length * tr.beat, .25, 1.4, .9, 3, 1.4), .15, -.15, .8)
+        tr.add(beat, strings(note, length * tr.beat, .25, 1.4, .9, 3, 1.4), .12, .2, .8)  # Küçük hoparlörde de ezgi duyulsun.
         if beat in (0, 4):
             tr.add(beat, bell(hz(note - 24), 4.5, 2.8, .2), .16, .2, 1)
     for note in (38, 45, 53):
@@ -508,7 +509,7 @@ def uret(kimlikler):
         (DATA / f"{kimlik}.json").write_text(json.dumps({"id": kimlik, "ad": ad, "dosya": f"assets/audio/{kimlik}.ogg", "dongu": loop}, ensure_ascii=False, indent=1), encoding="utf-8")
         reg[kimlik] = {"ad": ad, "status": "active"}
         print(kimlik, ad, f"{len(x) / SR:.1f} sn, {(OUT / (kimlik + '.ogg')).stat().st_size // 1024} KB", flush=True)
-    path.write_text(json.dumps(dict(sorted(reg.items())), ensure_ascii=False, indent=1), encoding="utf-8")
+    path.write_text(json.dumps(reg, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":

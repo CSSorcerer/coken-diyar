@@ -62,9 +62,10 @@ def _():
 
 @ses("SFX_263", "zaman geri sarar: ters tıklar, ters nefes", 2, -15)
 def _():
-    parts = [(.02 + .085 * k, geri(tik(1900 - 90 * k, 1.0)), .5 + .06 * k) for k in range(8)]
+    top, gap = u(1550, 2300), u(.074, .096)
+    parts = [(.02 + gap * k, geri(tik(top - 90 * k, 1.0)), .5 + .06 * k) for k in range(8)]
     s = .85
-    sweep = geri(whoosh(s, 500, 4200, .6, .2))
+    sweep = geri(whoosh(s, u(380, 700), u(3000, 5600), .6, u(.14, .3)))
     wob = sum(np.sin(TAU * np.cumsum(np.linspace(a * 1.8, a, len(T(s)))) / SR) * .4 for a in (330, 494, 659)) * env(s, (0, 0), (.85, 1), (1, 0))
     return mix(1.1, (0, sweep, .6), (0, wob, .16), *parts, (.8, tik(1300, 1.3), .9), (.8, bell(784, .3, 1.4, .3), .2))
 

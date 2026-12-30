@@ -352,6 +352,24 @@ def limit(x, top=0.74):
     return np.clip(x * g, -top, top)
 
 
+def phone(x):
+    """Küçük telefon hoparlöründen çıkanı: 450 Hz altı hızla söner."""
+    return shape(np.concatenate([x, np.zeros(1024)]), lambda f: 1 / np.sqrt(1 + (450 / f) ** 6))[:len(x)]
+
+
+def lift(x, loss=7.0):
+    """Yalnız bas olan sese küçük hoparlörün katını ekler: basın doyarak doğan üst sesleri (kulak eksik temeli onlardan duyar).
+    `loss`: telefonda en çok bu kadar dB yitsin. Büyük hoparlörde rengi değişmez, zarfı asıl sesinkidir."""
+    x = peak(x)
+    low = peak(band(x, 40, 340, 1.5))
+    over = peak(band(drive(low + .35 * low ** 2, 5.0), 420, 1900, 1.3))
+    for g in np.geomspace(.03, 3.0, 40):
+        y = x + g * over
+        if loudness(y) - loudness(phone(y)) <= loss:
+            break
+    return y
+
+
 def finish(x, level=-16.0, hp=38, tail=0.02, trim=-55):
     """Doğru akımı atar, sessiz kuyruğu keser, düzeyi eşitler; tepeyi en çok 3,5 dB yumuşatır."""
     x = shape(np.concatenate([x, np.zeros(2048)]), lambda f: 1 / np.sqrt(1 + (hp / f) ** 6))
@@ -363,6 +381,14 @@ def finish(x, level=-16.0, hp=38, tail=0.02, trim=-55):
     x[:16] *= np.linspace(0, 1, 16)
     x = x * min(10 ** ((level - loudness(x)) / 20), 0.74 * 1.5 / np.abs(x).max())
     return limit(x)
+
+
+def lead(x, under=-34):
+    """Tepenin `under` dB altındaki başlangıcı keser; 5 ms boşluk ve yumuşak giriş kalır."""
+    a = max(int(np.argmax(np.abs(x) > np.abs(x).max() * 10 ** (under / 20))) - 160, 0)
+    x = x[a:].copy()
+    x[:96] *= np.linspace(0, 1, 96)
+    return x
 
 
 def save(path, x, rate=SR, quality=0):

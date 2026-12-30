@@ -31,5 +31,9 @@ Uzak çan kayıp köyündür; ulak borusu yolda başka kuryeler olduğunu söyle
 
 ## Üretim ve sınama
 `python3 tools/ses/uret.py [SFX_013]`, `python3 tools/ses/muzik.py [MUS_004]`, `python3 tools/ses/denetle.py --resim /tmp/x` (kırpma, tık, tek ton, benzerlik, döngü, tayf resmi), `bash tools/ses/dene.sh /tmp/k.wav` (oyunu oynatıp sesini kaydeder). Toplam ses 5 MB'ı aşmaz (testte sınanır).
+- `python3 tools/ses/denetle_hepsi.py`: dinlemeden ölçüm. Her dosya (kırpma, baştaki sessizlik, uç tıkı, dikiş, tek ton, benzer çeşit), her olayın oyundaki düzeyi (tam bant ve küçük telefon hoparlörü), kapsam (`kapsam.py`: kod <-> kural <-> dosya). Uyarı kalmamalı.
+- `bash tools/ses/gunluk.sh /tmp/k.log tools/ses/gez.gd -- 30 MAP_009`: bot bölgeleri gezer, çalan her ses günlüğe yazılır; `gunluk.py` sıklığı, müziğin hâlini ve karışımın maskelemesini döker.
+- **Telefon:** kullanıcı telefondan dinler, 450 Hz altı orada yoktur. Yalnız bas olan sese `@ses(..., telefon=6)` verilir (`sentez.lift`). Uyarı sesleri (hamle, titreme, sallanma) telefonda -25 dB'nin altına inmez.
+- Kahraman ve perde paketinin sesi ortak olaya konmaz (testte sınanır).
 - Üst üste çalan müzikler aynı tempo ve uzunluktadır. Tarayıcı ilk dokunuştan önce ses çalmaz.
 - Yalnız ticari kullanım hakkı olan ses konur; kaynağı KAYNAKLAR.md'ye yazılır.

@@ -25,7 +25,10 @@ def make(kimlik):
     size, loud = 0, []
     for n in range(count):
         s.seed(int(kimlik[4:]) * 100 + n + int(extra.get("tohum", 0)))
-        wave = s.finish(recipe(), hp=extra.get("hp", 38))
+        raw = recipe()
+        if "telefon" in extra:  # Yalnız bas olan ses telefonda da duyulsun.
+            raw = s.lift(raw, extra["telefon"])
+        wave = s.finish(raw, hp=extra.get("hp", 38))
         loud.append(s.loudness(wave))
         path = OUT / name(kimlik, n)
         s.save(path, wave)

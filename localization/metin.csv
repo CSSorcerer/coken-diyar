@@ -649,6 +649,7 @@ UI_GAMBLE,Kapalı çıkın,Sealed bundles
 UI_BENCH_HINT,Yuvaya takılan bir daha çıkmaz.,What is set into a socket stays there.
 UI_BENCH_EMPTY,Yuva açılabilecek eşyan yok.,You carry nothing that can hold a socket.
 UI_OPEN_SOCKET,Yuva aç,Cut a socket
+UI_WORD_SEALED,Söz uyandı. Bir yuva daha açmak onu bozar.,The word is awake. Another socket would break it.
 UI_SET_GEM_HINT,Boş yuvaya tak:,Set into the empty socket:
 UI_COMBINE,Üçünü birleştir,Combine three
 UI_COMBINE_HINT,"Aynı taştan ya da rünün aynısından

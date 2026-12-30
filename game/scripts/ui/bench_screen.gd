@@ -131,7 +131,10 @@ func _build_item(item: Dictionary) -> void:
 	var body := List.column(List.scroll(_stage, Rect2(466, 224, 374, 152)), Vector2.ZERO, 356.0, 0)
 	List.row(body, ItemText.lines(item, inventory), 16)
 	var y := 382.0
-	if Sockets.room_for(item, inventory.items) > 0:
+	if Sockets.room_for(item, inventory.items) > 0 and Sockets.sealed(inventory, item):
+		_label(tr("UI_WORD_SEALED"), Vector2(466, y), 17, DIM, "Murekkep", 370.0)
+		y += 62.0 if Kit.phone else 50.0
+	elif Sockets.room_for(item, inventory.items) > 0:
 		var price := Sockets.open_price(item, prices)
 		_button("%s · %d" % [tr("UI_OPEN_SOCKET"), price], Rect2(462, y, 376, Kit.tall(60)), _open_socket, "").disabled = inventory.gold < price
 		y += Kit.tall(60) + 4.0

@@ -11,15 +11,23 @@ static func is_gem(data: Dictionary) -> bool:
 ## Yuvaların hepsi doğru sırada rünle doluysa söz; değilse {}. Söz yalnız adsız eşyada (sıradan, büyülü değil) uyanır.
 static func word_of(item: Dictionary, items: Dictionary, words: Array) -> Dictionary:
 	var holes: Array = item.get("yuvalar", [])
-	if holes.size() < 2 or holes.has("") or item["nadirlik"] != "siradan":
+	if holes.size() < 2 or (holes.has("") and not item.has("soz")) or item["nadirlik"] != "siradan":
 		return {}
 	for word: Dictionary in words:
 		if word["runler"] == holes and (word["yuvalar"] as Array).has(items[item["item"]]["yuva"]):
+			return word
+	# 0.21.2 ve öncesi uyanmış sözlü eşyaya yuva açabiliyordu: fazladan yuva sözü bozmaz, eski kayıttaki eşya onarılır.
+	for word: Dictionary in words:
+		if item.get("soz", "") == word["anahtar"] and holes.slice(0, word["runler"].size()) == word["runler"]:
 			return word
 	return {}
 
 static func room_for(item: Dictionary, items: Dictionary) -> int:
 	return int(items[item["item"]].get("yuva_sayisi", 0)) - (item.get("yuvalar", []) as Array).size()
+
+## Uyanmış söz eşyayı mühürler: yeni yuva açılmaz.
+static func sealed(inventory: RefCounted, item: Dictionary) -> bool:
+	return not word_of(item, inventory.items, inventory.words).is_empty()
 
 ## Tezgâhta yuva açma ücreti: her yuva bir öncekinden pahalıdır.
 static func open_price(item: Dictionary, prices: Dictionary) -> int:
@@ -28,7 +36,7 @@ static func open_price(item: Dictionary, prices: Dictionary) -> int:
 
 static func open(inventory: RefCounted, item: Dictionary, prices: Dictionary) -> bool:
 	var price := open_price(item, prices)
-	if not item["tanimli"] or room_for(item, inventory.items) <= 0 or inventory.gold < price:
+	if not item["tanimli"] or sealed(inventory, item) or room_for(item, inventory.items) <= 0 or inventory.gold < price:
 		return false
 	inventory.gold -= price
 	item["yuvalar"] = (item.get("yuvalar", []) as Array) + [""]

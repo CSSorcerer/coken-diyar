@@ -2059,3 +2059,8 @@ UI_SELL,Sell
 UI_BELT_FULL,Belt is full
 UI_STASH_FULL,Stash is full
 UI_DROP_TOWN,Not in town
+UI_REPORT_TITLE,Problem Report
+UI_REPORT_NOTE,Nothing is sent. The text is only copied.
+UI_REPORT_COPY,Copy report
+UI_REPORT_COPIED,Copied. Paste it into your message.
+UI_REPORT_FAILED,"Not copied. Try again, or take a screenshot."

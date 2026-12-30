@@ -4,7 +4,10 @@ taşı ve karı yutuyordu; burada her taş ayrı ayrı azaltılır, boyanın yer
 import bpy, bmesh, math, pathlib, sys
 K = pathlib.Path(__file__).resolve().parents[2]
 HEDEF = {"zemin": 105, "saat": 120, "duvar": 260, "kule": 210, "mantar": 110, "fener": 380, "agac": 620} # parça başına üçgen (dev mantar dışında)
-AYRI = {"MDL_030": HEDEF | {"zemin": 150, "kemikler": 170, "moloz": 130, "kitabe": 330, "lahit": 620, "lahit_kirik": 520, "mumlar": 330, "kule": 170, "vazo": 230, "vazo_kirik": 150, "sutun": 560, "sutun_kirik": 380}, "MDL_070": {"zemin": 116, "duvar": 325, "mantar": 120}, "MDL_091": HEDEF | {"saat_10": 420, "zemin_2": 180, "zemin_13": 180, "zemin_8": 250, "zemin_5": 300, "saat_2": 190, "saat_13": 190}} # Ormanın karosu dört beş ayrı taş ve kök taşır
+AYRI = {"MDL_030": HEDEF | {"zemin": 150, "kemikler": 170, "moloz": 130, "kitabe": 330, "lahit": 620, "lahit_kirik": 520, "mumlar": 330, "kule": 170, "vazo": 230, "vazo_kirik": 150, "sutun": 560, "sutun_kirik": 380}, "MDL_070": {"zemin": 116, "duvar": 325, "mantar": 120}, "MDL_091": HEDEF | {"saat_10": 420, "zemin_2": 180, "zemin_13": 180, "zemin_8": 250, "zemin_5": 300, "saat_2": 190, "saat_13": 190},
+    "MDL_090": HEDEF | {"zemin_13": 190, "zemin_7": 135, "zemin_14": 150}, "MDL_080": HEDEF | {"zemin_2": 135}} # Ormanın karosu dört beş ayrı taş ve kök taşır
+
+YASSI = 44 # Yassı parçanın en az üçgeni: çember çember kalsın.
 
 def azalt(o, hedef):
     b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.remove_doubles(b, verts=b.verts, dist=1e-4)
@@ -24,16 +27,36 @@ def azalt(o, hedef):
             for e in q.link_edges:
                 w = e.other_vert(q)
                 if not w.tag: w.tag = True; yig.append(w)
-        kume.append((len(f), sum(x.calc_area() for x in f))); say += 1
+        kose = [x.co for y in f for x in y.verts]; genis = sorted(max(c[a] for c in kose) - min(c[a] for c in kose) for a in range(3))[1]
+        kume.append((len(f), sum(x.calc_area() for x in f), genis)); say += 1
     b.to_mesh(o.data); b.free()
-    ufak = sum(n for n, _ in kume if n <= 8); buyuk = [(k, n, a) for k, (n, a) in enumerate(kume) if n > 8]
+    tam = lambda n, genis: n <= 8 or n <= 40 and genis > 1.25 # Geniş levha zaten az üçgenlidir; azalınca altındaki kara yüz çıkıyordu.
+    ufak = sum(n for n, _, g in kume if tam(n, g)); buyuk = [(k, n, a) for k, (n, a, g) in enumerate(kume) if not tam(n, g)]
     kalan = max(hedef - ufak, len(buyuk) * 6); top = sum(math.sqrt(a) for _, _, a in buyuk) or 1
     oran = {k: min(1, max(6, kalan * math.sqrt(a) / top) / n) for k, n, a in buyuk}
     return oran
 
+def yassi(t, ortasi, o_ad):
+    """Yassı parçanın (kadran, çark, kum, eğrelti) sadesi: yalnız kameraya bakan yüzü kalır, düzlükler birleşir. Kenar çöktürme
+    bunları buruşturuyordu. Yassı değilse None."""
+    kose = [v.co for v in t.verts]; boy = [max(c[a] for c in kose) - min(c[a] for c in kose) for a in range(3)]; e = boy.index(min(boy))
+    duvar = o_ad.startswith("duvar")
+    if boy[e] > (.2 if duvar else .14) or not .3 < sorted(boy)[1] < 1.6 or e == 0 or boy[e] * (2.5 if duvar else 4) > sorted(boy)[1]: return None
+    yon = 1 if e == 2 or sum(c[e] for c in kose) / len(kose) > ortasi[e] else -1; t.normal_update()
+    bmesh.ops.delete(t, geom=[f for f in t.faces if f.normal[e] * yon < .25], context="FACES")
+    t.faces.ensure_lookup_table()
+    if not t.faces: return None
+    # Kubbe düzleşince kenarı altındaki taşa gömülüyordu: kenar, kendi düzleminde üst yarısına kalkar.
+    alan = sum(f.calc_area() for f in t.faces); n = sum((f.normal * f.calc_area() for f in t.faces), t.faces[0].normal * 0).normalized(); m = sum((f.calc_center_median() * f.calc_area() for f in t.faces), n * 0) / alan
+    kalkan = max((v.co - m).dot(n) for v in t.verts) * .6
+    for v in t.verts:
+        if v.is_boundary: v.co += n * max(0, kalkan - (v.co - m).dot(n))
+    bmesh.ops.dissolve_limit(t, angle_limit=math.radians(24), verts=t.verts, edges=t.edges, delimit={"UV", "MATERIAL"})
+    bmesh.ops.triangulate(t, faces=t.faces); return len(t.faces)
+
 def uygula(o, oran):
     """Payı farklı olan taşlar ayrılıp tek tek azaltılır, sonra birleşir."""
-    me = o.data; at = me.attributes["g"].data; parcalar = []
+    me = o.data; orta = sum((v.co for v in me.vertices), start=o.data.vertices[0].co * 0) / len(me.vertices); at = me.attributes["g"].data; parcalar = []
     for k, r in oran.items():
         if r >= 1: continue
         parcalar.append((k, r))
@@ -41,6 +64,9 @@ def uygula(o, oran):
     sec = {k for k, _ in parcalar}; bmesh.ops.delete(out, geom=[v for v in out.verts if v[go] in sec], context="VERTS")
     for k, r in parcalar:
         t = ana.copy(); gt = t.verts.layers.int["g"]; bmesh.ops.delete(t, geom=[v for v in t.verts if v[gt] != k], context="VERTS")
+        once = len(t.faces); y = t.copy(); n = yassi(y, orta, o.name)
+        if n: t.free(); t = y; r = min(1, max(YASSI, r * once) / n)
+        else: y.free()
         m = bpy.data.meshes.new("t"); t.to_mesh(m); t.free()
         for s in me.materials: m.materials.append(s)
         x = bpy.data.objects.new("t", m); bpy.context.collection.objects.link(x)

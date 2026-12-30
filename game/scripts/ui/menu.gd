@@ -57,6 +57,11 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 ## Açık ekranı kapatır; hiçbiri açık değilse menüyü açar.
 func back() -> void:
+	var road := Packs.get_node_or_null("Yol") # Bekleme ekranı: dönüşü varsa geri döner.
+	if road:
+		if road._turn.visible and Packs.state != Packs.STALE:
+			road.close()
+		return
 	if _panel:
 		if _letter:
 			_toggle_letter()

@@ -8,7 +8,7 @@ var _event: JavaScriptObject
 var main: Node
 
 ## Telefonda oyunun yazı kutusu klavye açamaz: dokununca sayfanın kendi kutusu açılır, sonuç buraya yazılır.
-static func type_into(edit: LineEdit, title: String, done: String) -> void:
+static func type_into(edit: LineEdit, title: String) -> void:
 	if not OS.has_feature("web") or not Kit.phone:
 		return
 	edit.virtual_keyboard_enabled = false
@@ -21,7 +21,7 @@ static func type_into(edit: LineEdit, title: String, done: String) -> void:
 				edit.text_changed.emit(edit.text))
 		var window: JavaScriptObject = JavaScriptBridge.get_interface("window")
 		if window.diyarYazi:
-			window.diyarYazi(title, edit.text, edit.max_length, done, _typed))
+			window.diyarYazi(title, edit.text, edit.max_length, _typed))
 
 func setup(main_node: Node) -> void:
 	main = main_node
@@ -30,6 +30,7 @@ func setup(main_node: Node) -> void:
 		return
 	_event = JavaScriptBridge.create_callback(func(args: Array) -> void: heard(str(args[0])))
 	(JavaScriptBridge.get_interface("window") as JavaScriptObject).diyarOlay = _event
+	JavaScriptBridge.eval("window.diyarGeri && window.diyarGeri()", true)
 
 ## "gizli": sekme arkaya gitti, "geri": telefonun geri tuşu.
 func heard(what: String) -> void:
@@ -42,3 +43,6 @@ func heard(what: String) -> void:
 		"geri":
 			if not main.menu.on_title():
 				main.menu.back()
+			elif OS.has_feature("web"):
+				main.save_game()
+				JavaScriptBridge.eval("window.diyarCik && window.diyarCik()", true)

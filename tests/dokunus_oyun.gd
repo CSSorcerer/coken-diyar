@@ -95,6 +95,8 @@ func _run() -> void:
 	await _village()
 	await _field()
 	await _screens()
+	await _road()
+	await _mouse()
 	await _death()
 	await _heroes()
 	print("SONUC: %d hata, %d bakış" % [fails, seen])
@@ -276,6 +278,21 @@ func _screens() -> void:
 	up(at + Vector2(0, 300))
 	await wait(4)
 	check(bag.bag.size() == many - 1, "dışarı bırakılan eşya yere düşmeli")
+	# Sürüklerken uygulamadan çıkılır: eşya yerine döner, çanta donmaz.
+	_give("ITM_005")
+	screen._rebuild()
+	await wait(3)
+	at = _item(screen, bag.equipped.size()).get_global_rect().get_center()
+	down(at)
+	await wait()
+	slide(at, at + Vector2(90, 40))
+	await wait()
+	check(not screen._drag.is_empty(), "sürükleme başlamadı")
+	root.propagate_notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	await wait(3)
+	up(at)
+	await tap(at)
+	check(screen._drag.is_empty() and screen._selected.has("sira"), "odak gidince çanta dondu %s %s" % [screen._drag, screen._selected])
 	# Sürüklerken ekran kapanır.
 	if not bag.bag.is_empty():
 		at = _item(screen, bag.equipped.size()).get_global_rect().get_center()
@@ -372,6 +389,102 @@ func held_goods(shop: Node, bag: RefCounted) -> void:
 	for b: Button in shop._panel.find_children("*", "ScrollContainer", true, false)[0].find_children("*", "Button", true, false).slice(0, 4):
 		check(b.disabled, "parasızken satın alma açık")
 	check(bag.gold == 0, "altın eksiye düştü")
+
+## Perdenin paketi inmemişse: bekleme ekranı, kopuk bağlantı yazısı, dönüş düğmesi, paket gelince yola devam.
+func _road() -> void:
+	var packs: Node = root.get_node("Packs")
+	var pack := int(packs.List.plan()["2"]["gerek"][0])
+	packs._here[pack] = false
+	main.town.travel("MAP_002")
+	await wait(20)
+	check(packs.has_node("Yol") and paused, "bekleme ekranı çıkmadı")
+	check(packs.lost and packs.get_node("Yol").line.text.begins_with(tr("UI_ROAD_LOST").get_slice("%", 0)), "bağlantı kopunca yazı değişmeli: " + packs.get_node("Yol").line.text)
+	await press(tr("UI_ROAD_BACK"), packs)
+	await wait(3)
+	check(not packs.has_node("Yol") and not paused, "geri dönülemedi")
+	main.town.travel("MAP_002")
+	await wait(20)
+	await key(KEY_ESCAPE)
+	await wait(3)
+	check(not packs.has_node("Yol") and not paused, "Esc bekleme ekranından dönmeli")
+	main.town.travel("MAP_002")
+	await wait(20)
+	packs._here[pack] = true
+	packs._queue.clear()
+	packs.state = packs.IDLE
+	await wait(6)
+	check(main.map_id == "MAP_002" and not main.town.inside and not paused, "paket gelince yola devam edilmedi")
+	main.road._cues.clear()
+	main.town.enter(Vector3.INF, "")
+	await wait(3)
+	main.road._cues.clear()
+
+func _move(at: Vector2) -> void:
+	var e := InputEventMouseMotion.new()
+	e.position = root.get_final_transform() * at
+	Input.parse_input_event(e)
+	await wait()
+
+func click(at: Vector2, button := MOUSE_BUTTON_LEFT) -> void:
+	await _move(at)
+	for on: bool in [true, false]:
+		var e := InputEventMouseButton.new()
+		e.position = root.get_final_transform() * at
+		e.button_index = button
+		e.pressed = on
+		Input.parse_input_event(e)
+		await wait()
+
+## Fare ve klavye: düzen değişir, bilgi kutusu açılır, sağ tık kuşanır, tek tık satar, tuş atanır.
+func _mouse() -> void:
+	Settings.as_phone = false
+	root.size = Vector2i(1280, 720)
+	main.touch._last_touch = -100000
+	await _move(Vector2(640, 300))
+	check(not main.touch.visible and not Kit.phone, "fare oynayınca fare düzenine geçilmedi")
+	var bag: RefCounted = main.inventory
+	bag.bag.clear()
+	bag.equipped.erase("muska")
+	_give("ITM_013")
+	await key(KEY_I)
+	await wait(16)
+	var screen: Node = ui("Envanter")
+	var at := _item(screen, bag.equipped.size()).get_global_rect().get_center()
+	await _move(at)
+	check(screen._tip.visible and root.get_visible_rect().encloses(screen._tip.get_global_rect()), "bilgi kutusu açılmadı ya da taştı")
+	await click(at, MOUSE_BUTTON_RIGHT)
+	check(bag.bag.is_empty(), "sağ tık kuşanmadı")
+	await key(KEY_ESCAPE)
+	_give("ITM_005")
+	main.town.screen.open("satici")
+	await wait(16)
+	var gold: int = bag.gold
+	await click(_item(main.town.screen, 0).get_global_rect().get_center())
+	check(bag.bag.is_empty() and bag.gold > gold, "fareyle tek tık satmalı")
+	await key(KEY_ESCAPE)
+	var keys: Node = main.menu._keys
+	keys.on_close = Callable()
+	keys.open()
+	await wait(16)
+	var row: Button = keys._panel.find_children("*", "Button", true, false).filter(func(b: Button) -> bool: return b.theme_type_variation == "Satir")[4] # Saldırı.
+	await click(row.get_global_rect().get_center())
+	await key(KEY_P)
+	check(int(Settings.values["tuslar"].get("attack", 0)) == KEY_P, "tuş atanmadı: %s" % Settings.values["tuslar"])
+	await press_mouse(tr("UI_KEYS_DEFAULT"), keys)
+	check(Settings.values["tuslar"].is_empty(), "varsayılan tuşlar dönmedi")
+	await key(KEY_ESCAPE)
+	check(not paused, "tuş ekranı kapanmadı")
+	Settings.as_phone = true
+	root.size = Vector2i(780, 360)
+	await tap(Vector2(700, 100))
+	check(main.touch.visible and Kit.phone, "dokununca telefon düzenine geçilmedi")
+
+func press_mouse(text: String, top: Node) -> void:
+	for b: Button in top.find_children("*", "Button", true, false):
+		if b.text == text and not b.is_queued_for_deletion():
+			await click(b.get_global_rect().get_center())
+			return
+	check(false, "düğme yok: " + text)
 
 func _death() -> void:
 	main.town.travel("MAP_009")

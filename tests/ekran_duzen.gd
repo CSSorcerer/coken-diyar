@@ -122,7 +122,7 @@ func _look(what: String, traced: Array) -> void:
 		looked += 1
 		if not view.encloses((t[1] as Rect2).grow(-2.0)):
 			_note("yazı ekran dışında: \"%s\" %s" % [t[0], t[1]])
-		_letters(t[0], t[2])
+		_letters(t[0], t[2], not t[3] is Label)
 	for i in texts.size():
 		for j in range(i + 1, texts.size()):
 			if texts[i][0] == texts[j][0]:
@@ -158,8 +158,8 @@ func _look(what: String, traced: Array) -> void:
 func _dull(b: Button) -> bool:
 	return b.theme_type_variation == "Duz" or b.theme_type_variation == "Satir"
 
-func _letters(text: String, px: int) -> void:
-	if px < (24 if touching else 13):
+func _letters(text: String, px: int, drawn := false) -> void:
+	if px < ((20 if drawn else 24) if touching else 13): # Elle çizilen uzun ad kutuya sığana dek küçülür.
 		_note("yazı küçük (%d): \"%s\"" % [px, text.left(50)])
 	if raw.search(text):
 		_note("ham kimlik: \"%s\"" % text.left(60))

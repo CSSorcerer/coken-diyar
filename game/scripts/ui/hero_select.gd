@@ -195,7 +195,7 @@ func _build_maker() -> void:
 	edit.add_theme_font_size_override("font_size", 24)
 	edit.text_changed.connect(func(text: String) -> void: _name = text)
 	edit.text_submitted.connect(func(_text: String) -> void: _create())
-	WebPage.type_into(edit, tr("UI_NAME"), tr("UI_CLOSE"))
+	WebPage.type_into(edit, tr("UI_NAME"))
 	_stage.add_child(edit)
 	_button(tr("UI_ANOTHER_NAME"), Rect2(900, 484, 300, Kit.tall(68)), func() -> void:
 		_name = NAMES.pick_random()

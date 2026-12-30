@@ -38,9 +38,17 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory"):
 		toggle()
 
+## Sürüklerken uygulamadan çıkılırsa bırakma gelmez: eşya yerine döner.
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT] and not _drag.is_empty() and _panel:
+		_drag = {}
+		_press = Vector2.INF
+		_rebuild.call_deferred() # Bildirim dağılırken düğüm eklenmez.
+
 func toggle() -> void:
 	_tip.close()
 	_drag = {}
+	_press = Vector2.INF
 	if _panel:
 		Kit.leave(_panel)
 		_panel = null
@@ -59,6 +67,8 @@ func select(what: Dictionary) -> void:
 	_rebuild()
 
 func _rebuild() -> void:
+	if _panel == null:
+		return
 	_panel.queue_free()
 	_build()
 
@@ -147,7 +157,7 @@ func _on_item_input(event: InputEvent, b: Button, what: Dictionary) -> void:
 func _finish_drag() -> void:
 	var what := _drag
 	_drag = {}
-	if _panel == null or what.is_empty():
+	if _panel == null or what.is_empty() or not is_instance_valid(_ghost):
 		return
 	var center := _ghost.position + _ghost.size * 0.5
 	var corner := (_ghost.position - BAG_AT) / CELL

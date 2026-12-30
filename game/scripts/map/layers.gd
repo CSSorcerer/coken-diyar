@@ -17,6 +17,7 @@ const STEP := 1.2 ## Kamera bu kadar kayınca (m) yeniden doldurulur.
 const REACH := 3.4 ## Hücrenin görünme payı: karo köşesi, süsün boyu ve kamera kayması.
 const FLAT := 2.7 ## Yere yatan parçanın (karo, ot) payı: köşesi ve kamera kayması; boyu yoktur.
 const BULKY := 3.2 ## Bundan büyük parça tek tek sınanır.
+const DEEP := -1.0 ## Bundan alçaktaki (bölge dışı ada, uçurum) de.
 
 var kit := "" ## Öneksiz parça adının takımı.
 var tile_size := 2.0
@@ -28,6 +29,7 @@ var _bulky: Array[Dictionary] = []
 var _live: Array[Dictionary] = [] ## Şu an çizilenler.
 var _low := Vector2i.ZERO
 var _high := Vector2i.ZERO
+var _boxed := Vector3.INF
 var _seen := Transform3D(Basis.IDENTITY, Vector3.INF)
 
 func cell_of(at: Vector3) -> Vector2i:
@@ -76,7 +78,7 @@ func add(part: String, at: Vector3, basis: Basis, color := Color.WHITE, cell := 
 	entry["adet"] = maxi(entry["adet"], entry["var"])
 	if color != Color.WHITE:
 		entry["ak"] = false
-	if entry["boy"] * basis.get_scale().x > BULKY:
+	if entry["boy"] * basis.get_scale().x > BULKY or at.y < DEEP: # Aşağıdaki ada ekranda daha geniş yer tarar: sıra hesabı onu kıyıda geç gösteriyordu.
 		item["iri"] = entry["boy"] * basis.get_scale().x
 		_bulky.append(item)
 	if _cells.has(place):
@@ -140,21 +142,31 @@ func _write(item: Dictionary, at: Vector3, heat: float) -> void:
 func refresh(camera: Camera3D) -> void:
 	var eye := camera.global_transform
 	if eye.origin.distance_to(_seen.origin) < STEP and eye.basis.is_equal_approx(_seen.basis):
+		if not eye.origin.is_equal_approx(_boxed):
+			_frame(eye.origin)
 		return
 	_seen = eye
 	# Kutu yalnız görünen yeri sarar: motor uzaklığı bilir ve gözün ayırmayacağı kadar yalın ağı (LOD) kendisi seçer.
-	var box := AABB(Vector3(eye.origin.x - 40.0, -26.0, eye.origin.z - 60.0), Vector3(80.0, 28.0, 58.6))
+	var box := _frame(eye.origin)
 	var level := Settings.quality()
 	var spare := level == 0 and Models.has_lean(kit)
 	var pixel := _pixel(camera, box)
 	for id: String in _sets:
 		var node: MultiMeshInstance3D = _sets[id]["dugum"]
-		node.custom_aabb = box
 		if spare:
 			node.lod_bias = pixel / _slack(id) if _slack(id) > 0.0 and not _sets[id].get("sade", false) else 1.0
 		else:
 			node.lod_bias = FINE[level] if id == "sutun_kirik" or id.contains("_kirik") or PLENTY.has(_kind(id)) else 1.0 # Hikâyesi olan süs ve karo hep tam çizilir.
 	fill(camera.get_frustum())
+
+## Kutu kamerayla her karede yürür: uzaklık sabit kalır, sade ağ (LOD) adım başı değişip çarkı, dalgayı zıplatmaz.
+func _frame(eye: Vector3) -> AABB:
+	_boxed = eye
+	var box := AABB(Vector3(eye.x - 40.0, -26.0, eye.z - 60.0), Vector3(80.0, 28.0, 58.6))
+	for id: String in _sets:
+		if _sets[id]["dugum"].visible or _seen.origin == eye:
+			_sets[id]["dugum"].custom_aabb = box
+	return box
 
 ## Kutunun kameraya en yakın yerinde bir noktanın boyu (m). Motor bütün kopyaların ağını o yere göre seçer; pencere büyüyünce de aynı sade ağ kalsın.
 static func _pixel(camera: Camera3D, box: AABB) -> float:
@@ -191,7 +203,7 @@ func fill(planes: Array[Plane]) -> void:
 					_show(item)
 	for item in _bulky:
 		var at: Vector3 = center(item["hucre"]) + item["kayma"] + Vector3(0, item["iri"] * 0.7, 0)
-		if planes.all(func(p: Plane) -> bool: return p.distance_to(at) < item["iri"]):
+		if planes.all(func(p: Plane) -> bool: return p.distance_to(at) < item["iri"] + STEP):
 			_show(item)
 	for id: String in _sets:
 		(_sets[id]["mm"] as MultiMesh).visible_instance_count = _sets[id]["dolu"]

@@ -19,6 +19,8 @@ static var _framed := {} ## Çerçeve dokusunda olanlar.
 static var _textures := {}
 static var _own := {} ## Yalnız bir sınıfın atlasında olan parça -> sınıf (assets/arayuz/kahraman_<sınıf>.webp).
 static var _sheets := {}
+static var phone := false ## Dokunmatik düzen mi? (touch_controls.gd yazar) Telefonda ekran 720 birimi ~360 css pikseline sığdırır: 24 birim = 12 css px.
+static var trace: Variant = null ## Sınama: dizi verilirse çizilen her yazı buraya da not edilir (tests/ekran_oyun.gd).
 static var hero := "CHR_001" ## Sahnedeki kahraman: "portre" ve "yuruyen_n" onunkidir (hud.gd yazar).
 
 static func _load() -> void:
@@ -81,6 +83,23 @@ static func skill_icon(id: String) -> String:
 static func font(title := false) -> Font:
 	return THEME.get_font("font", "Baslik") if title else THEME.default_font
 
+## Telefonda okunan en küçük yazı (12 css px) ve parmakla basılan en alçak düğme (44 css px).
+const READ := 24
+const TAP := 88.0
+
+static func px(n: int) -> int:
+	return maxi(n, READ) if phone else n
+
+static func tall(n: float) -> float:
+	return maxf(n, TAP) if phone else n
+
+## Yazı kutuya sığmıyorsa küçülür: farede 13'e, telefonda 20'ye kadar.
+static func fit(text: String, width: float, size: int, title := false) -> int:
+	var least := 20 if phone else 13
+	while width > 0.0 and size > least and font(title).get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > width:
+		size -= 1
+	return size
+
 # ---------- Çizim (aynı türdekileri art arda çağır: hepsi tek çizim olur)
 static func draw(ci: CanvasItem, name: String, rect: Rect2, tint := Color.WHITE) -> void:
 	if hero != "CHR_001" and (name == "portre" or name.begins_with("yuruyen_")):
@@ -109,11 +128,26 @@ static func nine(ci: CanvasItem, name: String, rect: Rect2, tint := Color.WHITE)
 	RenderingServer.canvas_item_add_nine_patch(ci.get_canvas_item(), rect, from, from_sheet.get_rid(), Vector2(m[0], m[1]), Vector2(m[2], m[3]),
 		RenderingServer.NINE_PATCH_TILE_FIT, RenderingServer.NINE_PATCH_TILE_FIT, true, tint)
 
-static func write(ci: CanvasItem, at: Vector2, text: String, width: float, px: int, tint := CREAM, align := HORIZONTAL_ALIGNMENT_CENTER, title := false, shadow := true) -> void:
+static func write(ci: CanvasItem, at: Vector2, text: String, width: float, size: int, tint := CREAM, align := HORIZONTAL_ALIGNMENT_CENTER, title := false, shadow := true) -> void:
 	var f := font(title)
+	size = fit(text, width, px(size), title)
 	if shadow:
-		ci.draw_string(f, at + Vector2(1, 2), text, align, width, px, Color(0.02, 0.01, 0.03, tint.a * 0.85))
-	ci.draw_string(f, at, text, align, width, px, tint)
+		ci.draw_string(f, at + Vector2(1, 2), text, align, width, size, Color(0.02, 0.01, 0.03, tint.a * 0.85))
+	ci.draw_string(f, at, text, align, width, size, tint)
+	if trace != null:
+		trace.append({"ci": ci, "at": at, "yazi": text, "en": width, "boy": size, "hiza": align, "baslik": title, "a": tint.a, "satir": 1})
+
+## Çok satırlı yazı; `lines` satırdan uzunsa küçülür.
+static func write_lines(ci: CanvasItem, at: Vector2, text: String, width: float, size: int, lines: int, tint := INK, shown := "") -> void:
+	size = px(size)
+	while lines > 0 and size > (20 if phone else 13) and rows(text, width, size) > lines:
+		size -= 1
+	ci.draw_multiline_string(font(), at, shown if shown != "" else text, HORIZONTAL_ALIGNMENT_LEFT, width, size, lines, tint)
+	if trace != null:
+		trace.append({"ci": ci, "at": at, "yazi": text, "en": width, "boy": size, "hiza": HORIZONTAL_ALIGNMENT_LEFT, "baslik": false, "a": tint.a, "satir": lines})
+
+static func rows(text: String, width: float, size: int) -> int:
+	return roundi(font().get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, width, size).y / font().get_height(size))
 
 # ---------- Ekran kurma
 ## Karartma + ortalanmış 1280x720 sahne. `host._panel` olarak saklanacak kök döner; parçalar `stage(kök)` içine konur.
@@ -171,7 +205,7 @@ static func layer(parent: Control, paint: Callable) -> Control:
 	return c
 
 ## kind: "" deri, "Satir" kâğıt, "Muhur" mum mühür, "Duz" görünmez. icon: atlas parçası.
-static func button(parent: Node, text: String, rect: Rect2, action: Callable, kind := "", px := 22, icon := "") -> Button:
+static func button(parent: Node, text: String, rect: Rect2, action: Callable, kind := "", size := 22, icon := "") -> Button:
 	var b := Button.new()
 	b.text = text
 	b.position = rect.position
@@ -180,16 +214,25 @@ static func button(parent: Node, text: String, rect: Rect2, action: Callable, ki
 	b.focus_mode = Control.FOCUS_NONE
 	b.clip_text = true
 	b.theme_type_variation = kind
-	b.add_theme_font_size_override("font_size", px)
 	if icon != "":
 		b.icon = tex(icon)
 		b.expand_icon = true
 		b.add_theme_constant_override("icon_max_width", int(rect.size.y * 0.72))
+	parent.add_child(b)
+	letter(b, size)
 	b.pressed.connect(func() -> void:
 		b.get_node("/root/Audio").play("SFX_012", randf_range(0.95, 1.08))
 		action.call())
-	parent.add_child(b)
 	return b
+
+## Düğmenin yazısı: telefonda okunacak kadar büyük, uzunsa kutuya sığacak kadar küçük.
+static func letter(b: Button, size: int) -> void:
+	size = px(size)
+	var skin := b.get_theme_stylebox("normal")
+	var room := b.size.x - skin.get_margin(SIDE_LEFT) - skin.get_margin(SIDE_RIGHT) - (b.size.y * 0.72 + 8.0 if b.icon else 0.0)
+	for line in b.text.split("\n"):
+		size = mini(size, fit(line, room, size))
+	b.add_theme_font_size_override("font_size", size)
 
 ## Sağ üstteki kapat mührü: iki çapraz sandık çivisi.
 static func closer(parent: Control, action: Callable, at := Vector2(1196, 8)) -> Button:
@@ -200,13 +243,13 @@ static func closer(parent: Control, action: Callable, at := Vector2(1196, 8)) ->
 	return b
 
 ## kind: "" açık yazı, "Baslik", "Murekkep" (kâğıt üstü), "MurekkepBaslik", "Soluk".
-static func label(parent: Node, text: String, at: Vector2, px := 0, kind := "", tint := Color.TRANSPARENT, width := 0.0) -> Label:
+static func label(parent: Node, text: String, at: Vector2, size := 0, kind := "", tint := Color.TRANSPARENT, width := 0.0) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.position = at
 	l.theme_type_variation = kind
-	if px > 0:
-		l.add_theme_font_size_override("font_size", px)
+	if size > 0:
+		l.add_theme_font_size_override("font_size", px(size))
 	if tint.a > 0.0:
 		l.add_theme_color_override("font_color", tint)
 	if width > 0.0:

@@ -31,9 +31,9 @@ func _row(key: String) -> bool:
 		var file := FileAccess.open("res://localization/metin.csv", FileAccess.READ)
 		while not file.eof_reached():
 			var row := file.get_csv_line()
-			if row.size() >= 3:
+			if row.size() >= 2:
 				_rows[row[0]] = row
-	return _rows.has(key) and _rows[key][1] != "" and _rows[key][2] != ""
+	return _rows.has(key) and _rows[key][1] != ""
 
 func test_dunyanin_adi() -> void:
 	for row: Array in [["normal", 0, "", ""], ["normal", 1, "", ""], ["normal", 2, "", "1"], ["kabus", 1, "", "1"], ["kabus", 2, "", "1b"], ["cehennem", 2, "", "2"], ["cehennem", 3, "teslim", "teslim"], ["normal", 3, "iade", "iade"]]:

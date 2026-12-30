@@ -720,15 +720,15 @@ func test_arena_daralir_kalici() -> void:
 	check(g.state[0] == TileGrid.BOSLUK and g.state[27] == TileGrid.SAGLAM and g.active.is_empty(), "kenar kalıcı düşmeli: %d" % g.state[0])
 	check(g.is_connected_without([]), "kalan tek parça")
 
-func test_metinler_iki_dilde_tam() -> void:
+func test_metinler_tam() -> void:
 	var file := FileAccess.open("res://localization/metin.csv", FileAccess.READ)
-	var width := file.get_csv_line().size()
+	check(file.get_csv_line() == PackedStringArray(["keys", "en"]), "yazı dosyasında tek dil olur")
 	var seen := {}
 	while not file.eof_reached():
 		var line := file.get_csv_line()
 		if line.size() == 1 and line[0] == "":
 			continue
-		check(line.size() == width and line[1] != "" and line[2] != "", "eksik çeviri: %s" % line[0])
+		check(line.size() == 2 and line[1].strip_edges() != "", "eksik yazı: %s" % line[0])
 		check(not seen.has(line[0]), "anahtar iki kez: %s" % line[0])
 		seen[line[0]] = true
 	var used := RegEx.create_from_string("tr\\(\"([A-Z][A-Z0-9_]+)\"\\)")
@@ -738,14 +738,18 @@ func test_metinler_iki_dilde_tam() -> void:
 
 func test_asil_dil_ingilizce() -> void:
 	var turkish := RegEx.create_from_string("[çğıöşüÇĞİÖŞÜ]")
+	# 0.22.0'da değişen kişi adları (DECISIONS K-22): Türkçe harf taşımadıkları için ayrıca aranır.
+	var old := RegEx.create_from_string("\\b(Husnu|Nermin|Rifat|Idris|Sabiha|Elif|Zehra|Cemal|Nazli|Yusuf|Halim|Mustafa|Hasan|Halil|Bekir|Osman|Musa|Kadir|Ibrahim|Emine|Riza)\\b")
+	var shell := FileAccess.get_file_as_string("res://tools/web/kabuk.html").get_slice("const SOZLER = [", 1).get_slice("];", 0)
+	check(shell.length() > 500 and old.search(shell) == null and turkish.search(shell) == null, "web açılışında Türkçe ad")
 	var file := FileAccess.open("res://localization/metin.csv", FileAccess.READ)
 	file.get_csv_line()
 	var seen := {}
 	while not file.eof_reached():
 		var line := file.get_csv_line()
-		if line.size() >= 3:
+		if line.size() >= 2:
 			seen[line[0]] = true
-			check(line[2].strip_edges() != "" and turkish.search(line[2]) == null, "İngilizcesi Türkçe ya da boş: %s" % line[0])
+			check(line[1].strip_edges() != "" and turkish.search(line[1]) == null and old.search(line[1]) == null, "Türkçe ya da boş yazı: %s" % line[0])
 	# "UI_A" if x else "UI_B" gibi dolaylı anahtarlar da sayılır; kodda düz Türkçe yazı olmaz.
 	var keys := RegEx.create_from_string("\"((?:UI_[A-Z0-9_]*[A-Z0-9])|(?:[A-Z]{3}_[0-9]{3}_[A-Z]+))\"")
 	var words := RegEx.create_from_string("\"[^\"]*[çğıöşüÇĞİÖŞÜ][^\"]*\"")
@@ -758,14 +762,31 @@ func test_asil_dil_ingilizce() -> void:
 	# Türkçe aygıtta da, eski "dil" ayarı olan oyuncuda da İngilizce açılır.
 	var settings: GDScript = load("res://game/scripts/core/settings.gd")
 	check(ProjectSettings.get_setting("internationalization/locale/test") == "en", "proje dili İngilizce olmalı")
-	check(settings.values["language"] == "en" and not settings.values.has("dil"), "varsayılan dil İngilizce olmalı")
+	check(ProjectSettings.get_setting("internationalization/locale/translations") == PackedStringArray(["res://localization/metin.en.translation"]), "oyunda tek dil olur")
 	TranslationServer.set_locale("tr_TR")
 	settings.apply()
 	check(TranslationServer.get_locale() == "en" and tr("UI_PLAY") == "Play", "dil aygıttan alınmamalı: %s" % TranslationServer.get_locale())
-	settings.values["language"] = "tr"
-	settings.apply()
-	check(tr("UI_PLAY") == "Oyna", "Türkçe seçilebilmeli")
-	settings.values["language"] = "en"
+
+## Ayarında Türkçe kayıtlı olan oyuncu İngilizce açılır; öteki ayarları kaybolmaz, dil bir daha yazılmaz.
+func test_turkce_ayarli_oyuncu_ingilizce_acilir() -> void:
+	var settings: GDScript = load("res://game/scripts/core/settings.gd")
+	var before: Dictionary = settings.values.duplicate(true)
+	var disk := FileAccess.get_file_as_string(settings.PATH) if FileAccess.file_exists(settings.PATH) else ""
+	var file := FileAccess.open(settings.PATH, FileAccess.WRITE)
+	file.store_string(JSON.stringify({"muzik": 0.3, "language": "tr", "dil": "tr", "sarsinti": false}))
+	file.close()
+	TranslationServer.set_locale("tr")
+	settings.restore()
+	check(TranslationServer.get_locale() == "en" and tr("UI_PLAY") == "Play" and tr("NPC_001_NAME") == "Hobb the Trader", "Türkçe ayarlı oyuncu İngilizce açılmalı: %s" % TranslationServer.get_locale())
+	check(is_equal_approx(settings.values["muzik"], 0.3) and settings.values["sarsinti"] == false, "öteki ayarlar korunmalı")
+	settings.change("muzik", 0.4)
+	var saved: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(settings.PATH))
+	check(not saved.has("language") and is_equal_approx(saved["muzik"], 0.4), "dil ayarı bir daha yazılmamalı")
+	settings.values = before
+	if disk == "":
+		DirAccess.remove_absolute(settings.PATH)
+	else:
+		FileAccess.open(settings.PATH, FileAccess.WRITE).store_string(disk)
 	settings.apply()
 
 ## Oyun adı değişse de eski kayıtlar aynı klasörde bulunur.
@@ -1300,7 +1321,7 @@ func test_her_sus_kirilir() -> void:
 		_end(w)
 	db.free()
 
-## Açılış sahnesi (T-F17): ilk sahne odur, yazıları iki dilde vardır, ısıttığı katmanlar yerinde.
+## Açılış sahnesi (T-F17): ilk sahne odur, yazıları vardır, ısıttığı katmanlar yerinde.
 func test_acilis_sahnesi() -> void:
 	check(ProjectSettings.get_setting("application/run/main_scene") == "res://game/scenes/boot.tscn", "ilk sahne açılış değil")
 	check(ResourceLoader.exists("res://game/scenes/boot.tscn"), "açılış sahnesi yok")

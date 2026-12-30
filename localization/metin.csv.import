@@ -6,10 +6,10 @@ uid="uid://caru3cunrpdoo"
 
 [deps]
 
-files=["res://localization/metin.tr.translation", "res://localization/metin.en.translation"]
+files=["res://localization/metin.en.translation"]
 
 source_file="res://localization/metin.csv"
-dest_files=["res://localization/metin.tr.translation", "res://localization/metin.en.translation"]
+dest_files=["res://localization/metin.en.translation"]
 
 [params]
 

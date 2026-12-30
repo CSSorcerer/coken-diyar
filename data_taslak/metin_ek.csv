@@ -1,20 +1,20 @@
-keys,tr,en
-BOS_001_SAY_1,Yer hazır. Yat.,Your place is ready. Lie down.
-BOS_001_SAY_2,Yarım bırakmam. Hiç bırakmadım.,I don't leave work half done. Never have.
-BOS_001_SAY_3,Herkese yer var. Herkese... yer var.,There's room for everyone. There's room... for everyone.
-BOS_001_DIE,Benimkini... biraz geniş kazdım.,I dug mine... a little wide.
-UI_UNIQUE_SOCK,Son Çorap,The Last Sock
-UI_RES_DEBT,Borç,Owed
-UI_ST_YANIK,Yanıyor,Burning
-UI_ST_DONMA,Dondu,Frozen
-UI_ST_ZEHIR,Zehirli,Poisoned
-UI_ST_SERSEM,Sersem,Stunned
-UI_ST_KORKU,Korkmuş,Afraid
-UI_ST_KANAMA,Kanıyor,Bleeding
-UI_ST_ISARET,İşaretli,Marked
-UI_ST_BAGLI,Bağlı,Rooted
-UI_ST_YAVAS,Yavaş,Slowed
-UI_ST_WARM_SELF,Isın,Warm yourself
-CHR_001_INTRO,"On üçüncü ulak. Koliyi kapıda buldu ve kimin olduğunu sormadı, yalnız nerede olduğunu.","The thirteenth courier. Found the parcel on the step, and did not ask whose it was, only where."
-CHR_001_HURT,Koli sağlam.,The parcel's fine.
-CHR_001_LOW,Bir kapı daha. Bir kapı daha.,One more door. One more door.
+keys,en
+BOS_001_SAY_1,Your place is ready. Lie down.
+BOS_001_SAY_2,I don't leave work half done. Never have.
+BOS_001_SAY_3,There's room for everyone. There's room... for everyone.
+BOS_001_DIE,I dug mine... a little wide.
+UI_UNIQUE_SOCK,The Last Sock
+UI_RES_DEBT,Owed
+UI_ST_YANIK,Burning
+UI_ST_DONMA,Frozen
+UI_ST_ZEHIR,Poisoned
+UI_ST_SERSEM,Stunned
+UI_ST_KORKU,Afraid
+UI_ST_KANAMA,Bleeding
+UI_ST_ISARET,Marked
+UI_ST_BAGLI,Rooted
+UI_ST_YAVAS,Slowed
+UI_ST_WARM_SELF,Warm yourself
+CHR_001_INTRO,"The thirteenth courier. Found the parcel on the step, and did not ask whose it was, only where."
+CHR_001_HURT,The parcel's fine.
+CHR_001_LOW,One more door. One more door.

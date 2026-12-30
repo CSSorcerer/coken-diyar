@@ -56,11 +56,9 @@ func test_butun_yetenekleri_calisir() -> void:
 		var b: RefCounted = w[1]
 		var d: Dictionary = b.skills[id]
 		trees[d["agac"]] = trees.get(d["agac"], 0) + 1
-		for locale: String in ["en", "tr"]:
-			TranslationServer.set_locale(locale)
-			t.check(TranslationServer.translate(id + "_DESC") != id + "_DESC", id + ": metin yok")
-			for line in Text.lines(b, id, 2) + Text.synergies(b, id):
-				t.check(not "UI_" in line, "%s: çevirisiz satır %s" % [id, line])
+		t.check(TranslationServer.translate(id + "_DESC") != id + "_DESC", id + ": metin yok")
+		for line in Text.lines(b, id, 2) + Text.synergies(b, id):
+			t.check(not "UI_" in line, "%s: çevirisiz satır %s" % [id, line])
 		t.check(not Text.lines(b, id, 2).is_empty(), id + ": sayılar yazılmalı")
 		for k in 6:
 			_dummy(s, Vector3(1.5 + k * 0.7, 0, 0.3 * (k % 3)))
@@ -446,8 +444,7 @@ func test_bosslarla_sozleri() -> void:
 		words.farewell(boss)
 		t.check(words._queue.size() == 1 and words._queue[0][1] == "CHR_005_%s_3" % boss, boss + ": son sözü")
 		for n in [1, 2, 3]:
-			for lang: String in ["en", "tr"]:
-				t.check(TranslationServer.get_translation_object(lang).get_message("CHR_005_%s_%d" % [boss, n]) != "", "CHR_005_%s_%d (%s) yok" % [boss, n, lang])
+			t.check(TranslationServer.get_translation_object("en").get_message("CHR_005_%s_%d" % [boss, n]) != "", "CHR_005_%s_%d yok" % [boss, n])
 	for key: String in ["CHR_005_LOW", "CHR_005_HURT", "CHR_005_INTRO", "CHR_005_CHIME", "CHR_005_ROLE"]:
 		t.check(TranslationServer.get_translation_object("en").get_message(key) != "", key + " yok")
 

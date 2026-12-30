@@ -114,7 +114,7 @@ func _build() -> void:
 	var stage := Kit.stage(_panel)
 	Kit.layer(stage, _paint)
 	var art := TextureRect.new()
-	art.texture = load("res://assets/arayuz/baslik_%s.webp" % ("tr" if Settings.values["language"] == "tr" else "en"))
+	art.texture = load("res://assets/arayuz/baslik_en.webp")
 	art.position = Vector2(24, 4) if _title else Vector2(40, 14)
 	art.scale = Vector2.ONE * (0.86 if _title else 0.62)
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -170,8 +170,6 @@ func _build_letter(stage: Control) -> void:
 			Settings.change("tam_ekran", not Settings.is_full()))
 	if Settings.has_window():
 		Kit.button(stage, tr("UI_KEYS"), _next_row(), _open_keys, "Satir", 22)
-	if _title:
-		Kit.button(stage, tr("UI_LANGUAGE"), _next_row(), _switch_language, "Satir", 22)
 
 func _open_keys() -> void:
 	close()
@@ -202,13 +200,6 @@ func _volume(stage: Control, key: String, title: String) -> void:
 		Kit.button(stage, ["−", "+"][side], Rect2(rect.end.x - (172 if Kit.phone else 144) + side * (88 if Kit.phone else 74), rect.position.y, 84 if Kit.phone else 70, rect.size.y), func() -> void:
 			Settings.change(key, snappedf(clampf(Settings.values[key] + (0.1 if side == 1 else -0.1), 0.0, 1.0), 0.1))
 			_rebuild(), "", 26)
-
-func _switch_language() -> void:
-	Settings.change("language", "en" if Settings.values["language"] == "tr" else "tr")
-	# Bütün yazılar yeni dille kurulsun.
-	skip = false
-	get_tree().paused = false
-	get_tree().reload_current_scene()
 
 func _open_heroes() -> void:
 	close()

@@ -62,6 +62,5 @@ func _routes(check: Callable) -> void:
 
 func _words(check: Callable) -> void:
 	for key: String in ["UI_BAG_HINT", "UI_BAG_HINT_TOUCH", "UI_LEVEL_UP", "UI_GATE", "UI_BELT", "UI_STASH_STORY", "UI_SKILL_HINT", "UI_UNDELIVERED", "UI_DEATH_NOTE"]:
-		for language: String in ["en", "tr"]:
-			var table := TranslationServer.get_translation_object(language)
-			check.call(table != null and String(table.get_message(key)) != "", "%s: %s yazısı yok" % [key, language])
+		var table := TranslationServer.get_translation_object("en")
+		check.call(table != null and String(table.get_message(key)) != "", key + " yazısı yok")

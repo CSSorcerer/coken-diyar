@@ -1579,15 +1579,15 @@
   "status": "active"
  },
  "NPC_001": {
-  "ad": "Satıcı Hüsnü",
+  "ad": "Satıcı Hobb",
   "status": "active"
  },
  "NPC_002": {
-  "ad": "Şifacı Nermin",
+  "ad": "Şifacı Nell",
   "status": "active"
  },
  "NPC_003": {
-  "ad": "Bilge Rıfat",
+  "ad": "Bilge Aldous",
   "status": "active"
  },
  "NPC_004": {
@@ -1595,31 +1595,31 @@
   "status": "active"
  },
  "NPC_005": {
-  "ad": "Konakçı İdris",
+  "ad": "Konakçı Edric",
   "status": "active"
  },
  "NPC_006": {
-  "ad": "Otacı Sabiha",
+  "ad": "Otacı Sorrel",
   "status": "active"
  },
  "NPC_007": {
-  "ad": "Lambacı Zehra",
+  "ad": "Lambacı Lucy",
   "status": "active"
  },
  "NPC_008": {
-  "ad": "Dokuzparmak Cemal",
+  "ad": "Dokuzparmak Clem",
   "status": "active"
  },
  "NPC_009": {
-  "ad": "Kayıkçı Nazlı",
+  "ad": "Kayıkçı Merrin",
   "status": "active"
  },
  "NPC_010": {
-  "ad": "Ateşçi Yusuf",
+  "ad": "Ateşçi Silas",
   "status": "active"
  },
  "NPC_011": {
-  "ad": "Elif",
+  "ad": "Wren",
   "status": "active"
  },
  "NPC_012": {
@@ -3735,7 +3735,7 @@
   "status": "active"
  },
  "ITM_179": {
-  "ad": "Halim'e, Teşekkürle",
+  "ad": "Hallam'a, Teşekkürle",
   "status": "active"
  },
  "ITM_180": {
@@ -3843,7 +3843,7 @@
   "status": "active"
  },
  "ITM_186": {
-  "ad": "Cemal'in Onuncusu",
+  "ad": "Clem'in Onuncusu",
   "status": "active"
  },
  "ITM_187": {

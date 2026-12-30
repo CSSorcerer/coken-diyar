@@ -1,5 +1,5 @@
 extends SceneTree
-## Arayüz ekranlarının oyun içi resimleri: `bash tools/vitrin_arayuz.sh <ekran,ekran|hepsi> <klasör> [dokun] [tr] [MAP_xxx]`.
+## Arayüz ekranlarının oyun içi resimleri: `bash tools/vitrin_arayuz.sh <ekran,ekran|hepsi> <klasör> [dokun] [MAP_xxx]`.
 ## Ekranlar: baslik ayar hud borc (KAHRAMAN=CHR_005) canta canta2 karakter yetenek yetenek2 gorev gorev2 satici sandik gecit tus ipucu kol yok (arayüzsüz: çizim farkı için) harita harita2 acilis kapanis gecit2 mektup (4. perde: acilis4 gecit4 konakgorev4 konak4 soz4 memur4 yusuf4 elif4 satici4 defter4) (3. perde: acilis3 kapanis3 gecit3 konakgorev3 soz3 mektup3 corba) konakgorev soz olum seviye bolge boss. Her resimde o andaki çizim çağrısını da yazar.
 
 const ALL := ["satici2", "sandik2", "raf2", "hud", "bolge", "seviye", "canta", "canta2", "karakter", "yetenek", "yetenek2", "gorev", "gorev2", "satici", "sandik", "gecit", "dustu", "tus", "ayar", "harita", "harita2", "tezgah", "kumar", "kahraman", "yeni", "yetenek3", "boss", "ipucu", "kol", "acilis", "kapanis", "gecit2", "mektup", "konakgorev", "soz", "olum"]
@@ -245,8 +245,7 @@ func _process(_delta: float) -> bool:
 		var settings: GDScript = load("res://game/scripts/core/settings.gd")
 		settings.values["kalite"] = 0.0
 		settings.as_phone = args.has("dokun")
-		settings.values["language"] = "tr" if args.has("tr") else "en"
-		TranslationServer.set_locale(settings.values["language"])
+		TranslationServer.set_locale(settings.LANGUAGE)
 		list = ALL if args[0] == "hepsi" else Array(args[0].split(","))
 		(load("res://game/scripts/ui/menu.gd") as GDScript).skip = args[0] != "baslik"
 		(load("res://tools/kahraman.gd") as GDScript).pick()

@@ -8,7 +8,7 @@ metin=[r for y in (K/"localization/metin.csv",T/"metin_ek.csv") for r in list(cs
 keys=[r[0] for r in metin]
 if len(keys)!=len(set(keys)):err.append("metin anahtarı iki kez: "+str({k for k in keys if keys.count(k)>1}))
 for r in metin:
-    if len(r)!=3 or not all(r):err.append(f"eksik metin: {r}")
+    if len(r)!=2 or not all(r):err.append(f"eksik metin: {r}")
 def oku(tur,i):
     f=T/tur/f"{i}.json"
     return json.loads((f if f.exists() else K/"data"/tur/f"{i}.json").read_text(encoding="utf-8"))

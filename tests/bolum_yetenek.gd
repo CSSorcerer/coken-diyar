@@ -161,9 +161,7 @@ func test_butun_yetenekler_calisir() -> void:
 		var d: Dictionary = b.skills[id]
 		trees[d["agac"]] = trees.get(d["agac"], 0) + 1
 		check(int(d["gerekli_seviye"]) in [1, 6, 12, 18, 24, 30] and int(d["satir"]) < 5, id + ": satır ya da kapı")
-		for key: String in ["UI_ACT", "tr", "en"]:
-			TranslationServer.set_locale("en" if key != "tr" else "tr")
-			check(TranslationServer.translate(id + "_NAME") != id + "_NAME" and TranslationServer.translate(id + "_DESC") != id + "_DESC", id + ": metin yok")
+		check(TranslationServer.translate(id + "_NAME") != id + "_NAME" and TranslationServer.translate(id + "_DESC") != id + "_DESC", id + ": metin yok")
 		_learn(b, id, 3)
 		check(not Text.lines(b, id, 3).is_empty() and not (Text.next_lines(b, id).is_empty() and int(d["en_cok"]) > 3), id + ": sayılar yazılmalı")
 		for line in Text.lines(b, id, 3) + Text.synergies(b, id):

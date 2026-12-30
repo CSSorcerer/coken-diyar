@@ -1,4 +1,4 @@
-"""Oyunun adı: taşa oyulmuş, sağa doğru çöken harfler. İki dilde ayrı resim (assets/arayuz/baslik_en.webp, baslik_tr.webp).
+"""Oyunun adı: taşa oyulmuş, sağa doğru çöken harfler. Çıktı: assets/arayuz/baslik_en.webp.
 python3 tools/arayuz/yazi.py"""
 import pathlib
 import numpy as np
@@ -47,6 +47,6 @@ def title(lines, w, h, seed):
     return over(halo, over(under, shadow(img, 3, 1, 4, 0.9)))
 
 if __name__ == "__main__":
-    for lang, lines in (("en", [("Crumbling", 178, 24, -22, False), ("Realm", 178, 214, 122, False)]), ("tr", [("Çöken", 186, 40, -30, False), ("Diyar", 186, 236, 116, True)])):
-        to_image(title(lines, 760, 356, 11)).save(ROOT / f"assets/arayuz/baslik_{lang}.webp", quality=82, method=6)
-        print("BASLIK", lang, (ROOT / f"assets/arayuz/baslik_{lang}.webp").stat().st_size // 1024, "KB")
+    out = ROOT / "assets/arayuz/baslik_en.webp"
+    to_image(title([("Crumbling", 178, 24, -22, False), ("Realm", 178, 214, 122, False)], 760, 356, 11)).save(out, quality=82, method=6)
+    print("BASLIK", out.stat().st_size // 1024, "KB")

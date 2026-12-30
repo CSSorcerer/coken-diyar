@@ -13,6 +13,11 @@ uniform vec3 bulut : source_color;
 uniform float yildiz = 0.45;
 uniform vec3 yakin : source_color; // Uzak yıkıntı sıraları.
 uniform vec3 uzak : source_color;
+uniform float tan = 0.0; // Doğu ufkunun açıklığı (core/world.gd): 0 gece, 1 şafak.
+uniform vec3 tan_renk : source_color = vec3(1.0);
+uniform float gunes = 0.0;
+uniform float acik = 0.0;
+uniform vec2 dogu = vec2(0.47, 0.14); // Güneşin çıktığı yer: sağ ufuk.
 
 float ridge(float x, float seed, float s) { return texture(gurultu, vec2(x * s + seed, seed)).r; }
 
@@ -32,6 +37,24 @@ void fragment() {
 	c = mix(c, bulut, cloud * (0.45 + 0.35 * moon));
 	float star = step(0.9965, fract(sin(dot(floor(q * 190.0), vec2(12.99, 78.23))) * 43758.5));
 	c += star * (1.0 - moon) * (1.0 - cloud) * yildiz * smoothstep(-0.1, 0.4, p.y);
+	vec3 far = uzak;
+	vec3 near = yakin;
+	if (tan > 0.0) {
+		float east = smoothstep(-0.75, 0.75, p.x); // Doğu sağdadır; batı gece kalır.
+		float line = exp(-abs(q.y - 0.11 - (n1 - 0.5) * 0.10) * mix(16.0, 4.5, tan * tan)); // İnce şeritten açık göğe.
+		float glow = line * east * tan;
+		c = mix(c, tan_renk * (0.75 + 0.5 * n2), clamp(glow, 0.0, 0.92));
+		c += tan_renk * vec3(0.9, 0.45, 0.55) * smoothstep(0.42, 0.7, n2) * east * tan * tan * exp(-abs(q.y - 0.27) * 7.0) * 0.4; // Bulutun altı kızarır.
+		if (gunes > 0.0) {
+			vec2 s = vec2(q.x, q.y) - dogu;
+			float r = length(s);
+			c += tan_renk * exp(-r * 4.2) * 0.75 * gunes;
+			c = mix(c, vec3(1.0, 0.90, 0.68) * 1.25, smoothstep(0.088, 0.082, r + (n2 - 0.5) * 0.004) * gunes);
+		}
+		far = mix(uzak, tan_renk, 0.34 * tan * east); // Uzaktaki yıkıntı aydınlığın içinde silinir.
+		near = mix(yakin, tan_renk * 0.5, 0.22 * tan * east);
+	}
+	c *= 1.0 + acik;
 	// İki sıra uzak yıkıntı: yakını koyu, uzağı sisli.
 	for (int k = 0; k < 2; k++) {
 		float f = float(k);
@@ -45,7 +68,7 @@ void fragment() {
 		float body = step(in_cell, width) * smoothstep(spire + 0.003, spire, p.y);
 		float hill = smoothstep(0.02, 0.0, p.y - (0.10 - f * 0.13 + ridge(x, f * 0.37, 0.4) * 0.14 - kayma.y * 0.003));
 		float fade = smoothstep(-0.15 - f * 0.12, 0.30 - f * 0.12, p.y);
-		c = mix(c, mix(uzak, yakin * (1.0 + (1.0 - f) * 0.7), fade), max(body, hill) * 0.9);
+		c = mix(c, mix(far, near * (1.0 + (1.0 - f) * 0.7), fade), max(body, hill) * 0.9);
 	}
 	ALBEDO = c;
 }

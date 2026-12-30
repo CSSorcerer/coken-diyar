@@ -4,7 +4,7 @@ extends RefCounted
 const PATH := "user://settings.json"
 const LANGUAGES := ["en", "tr"] ## Asıl dil İngilizce; aygıtın diline bakılmaz. Eski "dil" ayarı okunmaz.
 
-static var values := {"muzik": 0.7, "efekt": 0.8, "language": "en", "sarsinti": true, "tam_ekran": true, "kalite": -1.0, "cozunurluk": 1.0, "tuslar": {}}
+static var values := {"muzik": 0.7, "efekt": 0.8, "language": "en", "sarsinti": true, "tam_ekran": true, "kalite": -1.0, "oto_kalite": -1.0, "cozunurluk": 1.0, "tuslar": {}}
 
 static func restore() -> void:
 	if FileAccess.file_exists(PATH):
@@ -18,7 +18,7 @@ static func restore() -> void:
 		values["tam_ekran"] = false
 	apply()
 
-## 0 düşük, 1 orta, 2 yüksek. Seçilmediyse bilgisayarda yüksek, tarayıcı ve telefonda orta; yavaşsa kendiliğinden iner.
+## 0 düşük, 1 orta, 2 yüksek. Seçilmediyse aygıta göre (core/device.gd, açılışta); yavaşsa kendiliğinden iner ve sonraki açılışta oradan başlar (`oto_kalite`).
 static func quality() -> int:
 	if values["kalite"] >= 0.0:
 		return int(values["kalite"])

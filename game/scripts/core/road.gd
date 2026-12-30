@@ -10,6 +10,7 @@ const Speech := preload("res://game/scripts/town/speech.gd")
 const Save := preload("res://game/scripts/core/save.gd")
 const Soup := preload("res://game/scripts/quests/soup.gd")
 const LastPost := preload("res://game/scripts/core/last_post.gd")
+const Traces := preload("res://game/scripts/map/traces.gd")
 const HUSH := 3.0 ## Boss öldükten sonraki sessizlik (sn).
 const CHAT_EVERY := 14.0 ## Aynı kişi bu süre geçmeden kendiliğinden yeniden konuşmaz.
 const OLD_BOSS := {"QST_004": "BOS_001", "QST_014": "BOS_002", "QST_019": "BOS_003", "QST_024": "BOS_004"} ## Bosslar kayda girmeden önceki kayıtlar görevden anlaşılır.
@@ -21,6 +22,7 @@ var act_screen := ActScreen.new()
 var letters := LettersScreen.new()
 var soup := Soup.new()
 var last_post := LastPost.new() ## Son teslimat (MAP_021).
+var office := preload("res://game/scripts/endgame/dead_office.gd").new() ## Oyun sonu (MAP_020, MAP_022).
 var _cues: Array = [] ## Sıradaki perde ekranları: [bekleme sn, anahtar].
 var _open_at := -1.0 ## İleri yolun açılmasına kalan süre; < 0: beklenmiyor.
 var _spoke := {} ## Kişi -> son konuştuğu an.
@@ -43,7 +45,10 @@ func setup(main_node: Node3D) -> void:
 	add_child(soup)
 	soup.setup(main)
 	add_child(last_post)
+	add_child(Traces.new())
 	last_post.setup(main)
+	add_child(office)
+	office.setup(main)
 	_post = Db.read_json("res://data/mektuplar.json")
 	var journey: RefCounted = main.hero.journey
 	for quest: String in OLD_BOSS:
@@ -51,6 +56,8 @@ func setup(main_node: Node3D) -> void:
 			journey.mark(journey.bosses, OLD_BOSS[quest])
 	if Save.Roster.current(Save.Roster.open(Save.PATH)).has("yeni"): # Yeni açılan kahraman: koli kapıda.
 		_cue(0.4, "ACT_1_OPEN")
+	elif main.Hero.World.tier > 0 and journey.bosses.is_empty(): # Yeni deneme: koli yine kapıda (GDD 19).
+		_cue(0.4, main.Hero.World.page("ACT_1_OPEN"))
 	main.swarm_view.swarm.removed.connect(_fell)
 	main.town.entered.connect(_arrived)
 	_dodge.call_deferred()
@@ -102,6 +109,7 @@ func _boss_fell() -> void:
 	var journey: RefCounted = main.hero.journey
 	var boss: String = Acts.act(act)["boss"]
 	journey.mark(journey.bosses, boss)
+	main.Hero.World.learn(main.hero.difficulty, journey)
 	main.quests.on_boss(boss)
 	main.Hero.Difficulty.boss_fell(main, boss)
 	var hush := float(Acts.act(act).get("sessizlik_sn", HUSH)) # Uzun ölüm sahnesi bitmeden söz açılmaz.
@@ -131,7 +139,7 @@ func _arrived() -> void:
 	_by = ""
 	_sign = ""
 	if here != "":
-		_cue(0.7, "ACT_%d_OPEN" % Acts.of_map(Db, here))
+		_cue(0.7, main.Hero.World.page("ACT_%d_OPEN" % Acts.of_map(Db, here)))
 
 # --- Mektup ---
 

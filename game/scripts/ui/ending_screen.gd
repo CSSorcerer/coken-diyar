@@ -12,13 +12,14 @@ const GUARD := 0.7 ## İlk anda basılan tuş yutulur.
 const TURN := 0.9 ## Sayfalar arası erime (sn).
 const WRITE_AT := 1.1
 const SIZE := Vector2(1280, 720)
-## Hikâye -> [resim, metin]. Teslimin ardından kahramanın kendi satırı gelir (END_HERO_<sınıf>); iadede adı kapıya yazılır.
+## Hikâye -> [resim, metin]. Sonuncunun ardından aynı resimde kahramanın kendi satırı gelir (OWN); iadede adı kapıya yazılır.
 const TALES := {
 	"0": [["son_teklif", "END_NORMAL_1"], ["son_kagit", "END_NORMAL_2"], ["son_yol", "END_NORMAL_3"]],
 	"1": [["son_imza", "END_NIGHTMARE_1"], ["son_geri", "END_NIGHTMARE_2"], ["son_dogu", "END_NIGHTMARE_3"]],
 	"teslim": [["son_fener", "END_DELIVER_1"], ["son_safak", "END_DELIVER_2"], ["son_pul", "END_DELIVER_3"]],
 	"iade": [["son_kiz", "END_RETURN_1"], ["son_ev", "END_RETURN_2"], ["son_kapi", "END_RETURN_3"]],
 }
+const OWN := {"0": "END_ONE_", "1": "END_TWO_", "teslim": "END_HERO_", "iade": "END_HOME_"}
 const CHOICE := ["son_secim", "END_HELL_1"]
 ## Resimdeki alevler: [x, y, çap, renk], 1280x720 üstünde.
 const LAMPS := {
@@ -56,8 +57,7 @@ func _ready() -> void:
 func tell(attempt: int, ending: String, hero: String) -> void:
 	_hero = hero
 	pages = (TALES[ending if attempt == 2 else str(attempt)] as Array).duplicate()
-	if ending == "teslim":
-		pages.append([pages[-1][0], "END_HERO_" + hero])
+	pages.append([pages[-1][0], OWN[ending if attempt == 2 else str(attempt)] + hero]) # Her hikâye kahramanın kendi satırıyla biter.
 	_choosing = false
 	_open()
 

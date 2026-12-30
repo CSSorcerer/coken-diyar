@@ -15,14 +15,14 @@
  "sure": 1.2,
  "sure_seviye": 0.05,
  "sure_tavan": 1.8,
- "hasar": 29,
+ "hasar": 34,
  "hasar_seviye": 7.7,
  "menzil": 7,
  "genislik": 0.6,
  "agir": 0.5,
  "hasar_turu": "isik",
  "sinerji": {
-  "SKL_019": 0.05,
+  "SKL_019": 0.035,
   "SKL_020": 0.03
  }
 }

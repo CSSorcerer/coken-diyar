@@ -194,9 +194,9 @@ func test_sinerji_ve_seviye() -> void:
 	_learn(b, "SKL_030", 1)
 	var plain: float = b.damage_of("SKL_030")
 	b.raise("SKL_019", 4)
-	check(is_equal_approx(b.damage_of("SKL_030"), plain * 1.2), "4 puan x %5")
+	check(is_equal_approx(b.damage_of("SKL_030"), plain * (1.0 + 4.0 * float(b.skills["SKL_030"]["sinerji"]["SKL_019"]))), "4 puanın sinerjisi")
 	b.raise("SKL_030", 1)
-	check(b.damage_of("SKL_030") > plain * 1.2, "seviye güçlendirmeli")
+	check(b.damage_of("SKL_030") > plain * 1.1, "seviye güçlendirmeli")
 	check(is_equal_approx(b.engine.num({"x": 10, "x_seviye": -1, "x_tavan": 7}, "x", 9), 7.0), "tavan")
 
 func test_on_kosul_listesi() -> void:

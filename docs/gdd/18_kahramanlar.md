@@ -14,7 +14,7 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 
 | | Kurye | Chicken Mage | Fridge Knight | Granny | Clockmaker |
 |---|---|---|---|---|---|
-| Can / kaynak | 100 / 50 | 82 / 80 | 160 / 60 | 125 / 50 | 88 / 65 |
+| Can / kaynak | 100 / 50 | 82 / 80 | 160 / 60 | 125 / 50 | 100 / 65 |
 | Hız | 6,0 | 5,9 | 5,2 | 5,5 | 6,1 |
 | Uzaklık | uzak | uzak | dibinde | dibinde, tuzakla orta | dibinde ya da kurulumla uzak |
 | Atılma | düz atılış, yanan iz | süzülme, boşluk aşar | omuz, vurur | yerin altından | anında atlar |
@@ -45,37 +45,37 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 **Dawn** (Şafak, `safak`)
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
 |---|---|---|---|---|---|
-| SKL_100 | First Light | mermi | 1 | Yakan bir ışık kıvılcımı atar. | 9 kaynak, 0.9 sn, 16+7, yanik 3 sn |
-| SKL_101 | Sunseed | yer alanı | 6 | Yere sarısı yanan bir yumurta kırar. | 16 kaynak, 4 sn, 24+10, yanik 2 sn |
+| SKL_100 | First Light | mermi | 1 | Yakan bir ışık kıvılcımı atar. | 9 kaynak, 0.9 sn, 13+5.5, yanik 3 sn |
+| SKL_101 | Sunseed | yer alanı | 6 | Yere sarısı yanan bir yumurta kırar. | 16 kaynak, 4 sn, 18+7.5, yanik 2 sn |
 | SKL_102 | Warm Hands | pasif | 4 | Ateş hasarı artar. | +0.08 ates_yuzde/puan |
 | SKL_103 | Cockcrow | nara | 6 | Güneşi çağırır; karanlıkta doğanlar kaçar. | 14 kaynak, 9 sn, 14+6, korku 2 sn |
-| SKL_104 | Daybreak Ring | halka | 12 | Çevrene genişleyen bir şafak halkası yayar. | 20 kaynak, 5 sn, 40+15, yanik 3 sn |
+| SKL_104 | Daybreak Ring | halka | 12 | Çevrene genişleyen bir şafak halkası yayar. | 20 kaynak, 5 sn, 34+12.5, yanik 3 sn |
 | SKL_105 | Early Riser | pasif | 8 | Sıcaklık daha çabuk dolar. | +0.1 mana_dolum/puan |
-| SKL_106 | Sunbeam | kanal | 18 | Tuttuğun sürece yakan bir ışık huzmesi. | 28 kaynak, 3 sn, 34+12, yanik 2 sn |
-| SKL_107 | The Sun, Briefly | yer alanı | 24 | Küçük bir güneş doğar, beş saniye kalır. | 45 kaynak, 40 sn, 120+35, yanik 4 sn |
+| SKL_106 | Sunbeam | kanal | 18 | Tuttuğun sürece yakan bir ışık huzmesi. | 28 kaynak, 3 sn, 26+8.5, yanik 2 sn |
+| SKL_107 | The Sun, Briefly | yer alanı | 24 | Küçük bir güneş doğar, beş saniye kalır. | 45 kaynak, 40 sn, 64+18, yanik 4 sn |
 
 **Brood** (Kuluçka, `kulucka`)
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
 |---|---|---|---|---|---|
-| SKL_110 | Hatchlings | yoldaş | 1 | Yanında savaşan civcivler çıkarır. | 18 kaynak, 6 sn, 7+3 |
-| SKL_111 | Thrown Egg | mermi | 6 | Patlayan yumurta; bazen içinden civciv çıkar. | 12 kaynak, 2.5 sn, 26+10 |
+| SKL_110 | Hatchlings | yoldaş | 1 | Yanında savaşan civcivler çıkarır. | 18 kaynak, 6 sn, 6+2.5 |
+| SKL_111 | Thrown Egg | mermi | 6 | Patlayan yumurta; bazen içinden civciv çıkar. | 12 kaynak, 2.5 sn, 22+8 |
 | SKL_112 | Brooding Heat | pasif | 4 | Çağırdıkların daha sert vurur. | +0.1 cagri_hasar/puan |
-| SKL_113 | Buried Egg | kapan | 12 | Basınca patlayan bir yumurta gömer. | 16 kaynak, 5 sn, 48+16, sersem 0.6 sn |
+| SKL_113 | Buried Egg | kapan | 12 | Basınca patlayan bir yumurta gömer. | 16 kaynak, 5 sn, 42+14, sersem 0.6 sn |
 | SKL_114 | Mother's Wing | güçlenme | 12 | Sana ve civcivlerine kalkan verir. | 22 kaynak, 16 sn |
 | SKL_115 | Full Clutch | pasif | 8 | Bir civciv daha. | +1 cagri_adet/puan |
-| SKL_116 | Old Redcomb | yoldaş | 18 | Dev bir horoz ruhu iner ve seni korur. | 40 kaynak, 30 sn, 30+11, kanama 3 sn |
+| SKL_116 | Old Redcomb | yoldaş | 18 | Dev bir horoz ruhu iner ve seni korur. | 40 kaynak, 30 sn, 26+9, kanama 3 sn |
 | SKL_117 | Everything Hatches | halka | 24 | Bütün yumurtalar aynı anda çatlar. | 45 kaynak, 45 sn, 130+38 |
 
 **Feather** (Tüy, `tuy`)
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
 |---|---|---|---|---|---|
-| SKL_120 | Quill Fan | yelpaze | 1 | Kanatan tüyler savurur. | 9 kaynak, 1.2 sn, 9+4, kanama 3 sn |
+| SKL_120 | Quill Fan | yelpaze | 1 | Kanatan tüyler savurur. | 9 kaynak, 1.2 sn, 7.5+3.2, kanama 3 sn |
 | SKL_121 | Flutter | atılma vuruşu | 6 | Boşluğun üstünden süzülür, ardında ağır tüyler bırakır. | 12 kaynak, 5 sn, 16+6 |
 | SKL_122 | Hollow Bones | pasif | 4 | Daha hızlı yürürsün. | +0.04 hiz/puan |
-| SKL_123 | Moulting Cloud | yer alanı | 12 | Canavarların göremediği bir tüy bulutu. | 18 kaynak, 8 sn, 14+5, yavas 1 sn |
+| SKL_123 | Moulting Cloud | yer alanı | 12 | Canavarların göremediği bir tüy bulutu. | 18 kaynak, 8 sn, 13+4.5, yavas 1 sn |
 | SKL_124 | Pecking Order | işaret | 12 | Hedefi işaretler: herkes ona saldırır. | 10 kaynak, 6 sn, isaret 8 sn |
 | SKL_125 | Down Coat | pasif | 8 | Savunman artar. | +1 savunma/puan |
-| SKL_126 | Updraft | halka | 18 | Çevreni geri iter; kenardakiler düşer. | 20 kaynak, 7 sn, 60+20 |
+| SKL_126 | Updraft | halka | 18 | Çevreni geri iter; kenardakiler düşer. | 20 kaynak, 7 sn, 54+17 |
 | SKL_127 | The Long Migration | kanal | 24 | Hayalet sürü ekranı boydan boya geçer. | 72 kaynak, 35 sn, 60+18, yavas 1 sn |
 
 **Kurulumlar:** *Dawn* yakıp patlatma (spor bulutlarını zincirler) · *Brood* işaretle ve sürüyü sal: `SKL_124` + 110 + 116 · *Feather* uçurumdan itme (126) ve kanama. Karma: `SKL_113` gömülü yumurta + `SKL_103` korku: kaçan canavar yumurtaya basar.
@@ -92,22 +92,22 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
 |---|---|---|---|---|---|
 | SKL_140 | Frost Swing | koni | 1 | Önündekileri biçer ve yavaşlatır. | 8 kaynak, 1.2 sn, 20+6, yavas 2 sn |
-| SKL_141 | Open a Crack | kanal | 6 | Tuttukça soğuk üfler; üçüncü nefeste dondurur. | 23 kaynak, 3 sn, 13+5, donma 0.8 sn |
+| SKL_141 | Open a Crack | kanal | 6 | Tuttukça soğuk üfler; üçüncü nefeste dondurur. | 23 kaynak, 3 sn, 12+4.5, donma 0.8 sn |
 | SKL_142 | Thicker Ice | pasif | 4 | Soğuk hasarı artar. | +0.08 buz_yuzde/puan |
 | SKL_143 | Ice Cubes | yelpaze | 6 | Seken buz küpleri savurur. | 12 kaynak, 3 sn, 12+5, yavas 1.5 sn |
 | SKL_144 | Cold Floor | yer alanı | 12 | Durduğun yeri buza keser. | 18 kaynak, 8 sn, 14+5, yavas 1 sn |
 | SKL_145 | Never Defrost | pasif | 8 | Donma ve yavaşlatma uzar. | +0.06 etki_sure/puan |
-| SKL_146 | Shatter | halka | 18 | Donmuş düşmanlar parçalanır. | 20 kaynak, 5 sn, 60+20 |
-| SKL_147 | Deep Winter | yer alanı | 24 | Çevrende kısa ve gerçek bir kış başlar. | 45 kaynak, 45 sn, 65+17, donma 1.2 sn |
+| SKL_146 | Shatter | halka | 18 | Donmuş düşmanlar parçalanır. | 20 kaynak, 5 sn, 54+17.5 |
+| SKL_147 | Deep Winter | yer alanı | 24 | Çevrende kısa ve gerçek bir kış başlar. | 45 kaynak, 45 sn, 52+13, donma 1.2 sn |
 
 **Door** (Kapak, `kapak`)
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
 |---|---|---|---|---|---|
-| SKL_150 | Door Slam | atılma vuruşu | 1 | Atılır ve kapıyı çarparsın. | 10 kaynak, 4 sn, 22+8, sersem 0.8 sn |
+| SKL_150 | Door Slam | atılma vuruşu | 1 | Atılır ve kapıyı çarparsın. | 10 kaynak, 4 sn, 22+10, sersem 0.8 sn |
 | SKL_151 | Shut Tight | güçlenme | 6 | Kapanırsın; açılınca soğuk patlar. | 14 kaynak, 12 sn |
 | SKL_152 | Enamel Plate | pasif | 4 | Savunman artar. | +2 savunma/puan |
 | SKL_153 | Rattle | nara | 6 | Düşmanları kendine çeker, gelen zarar azalır. | 12 kaynak, 10 sn |
-| SKL_154 | Swing Wide | halka | 12 | Kapıyı savurur, çevrendekileri iter. | 16 kaynak, 5 sn, 38+14 |
+| SKL_154 | Swing Wide | halka | 12 | Kapıyı savurur, çevrendekileri iter. | 16 kaynak, 5 sn, 44+18 |
 | SKL_155 | Heavy Hinges | pasif | 8 | Darbeyi kesme şansı. | +0.03 blok/puan |
 | SKL_156 | Polished Front | güçlenme | 18 | Mermiler atana döner. | 20 kaynak, 14 sn |
 | SKL_157 | Standing Order | aura | 24 | Süre boyunca ölemezsin, gelen zarar %30 azalır. | 45 kaynak, 60 sn, 5+0.5 sn |
@@ -183,7 +183,7 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 **Seconds** (Saniye, `saniye`)
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
 |---|---|---|---|---|---|
-| SKL_220 | Tick | mermi | 1 | Delip geri dönen bir saniye ibresi atar. | 8 kaynak, 0.9 sn, 15+6 |
+| SKL_220 | Tick | mermi | 1 | Delip geri dönen bir saniye ibresi atar. | 8 kaynak, 0.9 sn, 13+4.6 |
 | SKL_221 | Slow Minute | yer alanı | 6 | İçinde her şey ağır akar. | 16 kaynak, 8 sn, 10+4, yavas 1 sn |
 | SKL_222 | Steady Hands | pasif | 4 | Daha hızlı vurursun. | +-0.03 bekleme/puan |
 | SKL_223 | Stopwatch | halka | 12 | Çevrendekileri bir an durdurur. | 20 kaynak, 9 sn, 30+11, sersem 1.2 sn |
@@ -195,13 +195,13 @@ Nedenleri ve sesleri 16'da. Veri: `data_taslak/characters, skills, weapons`; mod
 **Springs** (Zemberek, `zemberek`)
 | Kimlik | Ad | Tür | Sev. | Ne yapar | Sayı |
 |---|---|---|---|---|---|
-| SKL_230 | Wind-up Turret | kule | 1 | Dişli atan kurmalı bir kule kurar. | 14 kaynak, 5 sn, 3.6+1.1 |
+| SKL_230 | Wind-up Turret | kule | 1 | Dişli atan kurmalı bir kule kurar. | 14 kaynak, 5 sn, 3+0.9 |
 | SKL_231 | Spring Trap | kapan | 6 | Basanı fırlatan yaylı plaka. | 12 kaynak, 4 sn, 20+6, sersem 0.4 sn |
 | SKL_232 | Oiled Gears | pasif | 4 | Kurduğun her şey daha sert vurur. | +0.1 cagri_hasar/puan |
 | SKL_233 | Cog Scatter | yelpaze | 12 | Geri dönen dişliler saçar. | 15 kaynak, 3 sn, 14+5, kanama 2 sn |
-| SKL_234 | Tin Sparrow | yoldaş | 12 | İşaretleyen iki teneke serçe. | 20 kaynak, 10 sn, 6+1.5, isaret 3 sn |
+| SKL_234 | Tin Sparrow | yoldaş | 12 | İşaretleyen iki teneke serçe. | 20 kaynak, 10 sn, 5+1.25, isaret 3 sn |
 | SKL_235 | Spare Parts | pasif | 8 | Bir kule ve bir kapan daha. | +1 cagri_adet/puan |
-| SKL_236 | Mainspring | kanal | 18 | Kurdukça güçlenen, bırakınca boşalan yay. | 24 kaynak, 8 sn, 38+11, sersem 0.6 sn |
+| SKL_236 | Mainspring | kanal | 18 | Kurdukça güçlenen, bırakınca boşalan yay. | 24 kaynak, 8 sn, 33+9.5, sersem 0.6 sn |
 | SKL_237 | The Great Escapement | kule | 24 | Dev bir çark kurar; her salınımda biçer. | 48 kaynak, 60 sn, 44+12.5, kanama 2 sn |
 
 **Regret** (Keşke, `keske`)

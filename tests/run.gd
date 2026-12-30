@@ -649,7 +649,7 @@ func test_gozcu_mesafe_korur_ve_ates_eder() -> void:
 	for n in 360:
 		hit = maxf(hit, s.tick(1.0 / 60.0, Vector3.ZERO, 0.0))
 	check(s.pos[0].length() > 3.0, "Gözcü yaklaştı: %f" % s.pos[0].length())
-	check(is_equal_approx(hit, 10.0), "mermi vurmadı: %f" % hit)
+	check(is_equal_approx(hit, float(s.defs["ENM_002"]["hasar"])), "mermi vurmadı: %f" % hit)
 
 func test_toslayan_hazirlanip_hucum_eder() -> void:
 	var s := _kinds()
@@ -694,7 +694,7 @@ func test_boss_evreleri() -> void:
 	var hit := 0.0
 	for n in 300:
 		hit = maxf(hit, s.tick(1.0 / 60.0, Vector3(-9, 0, 0), 0.0))
-	check(landed[0] >= 1 and hit >= 25.0, "darbe: %d, hasar %f" % [landed[0], hit])
+	check(landed[0] >= 1 and hit >= float(s.defs["BOS_001"]["hasar"]), "darbe: %d, hasar %f" % [landed[0], hit])
 	s.hp[0] = 1800.0 * 0.5
 	for n in 600:
 		s.tick(1.0 / 60.0, Vector3(-9, 0, 0), 0.0)
@@ -1307,7 +1307,5 @@ func test_acilis_sahnesi() -> void:
 	var text := FileAccess.get_file_as_string("res://localization/metin.csv")
 	for key: String in ["UI_BOOT_PAINT", "UI_BOOT_BEASTS", "UI_BOOT_TOWN", "UI_BOOT_LANTERNS"]:
 		check(text.contains(key + ","), key + " yazısı yok")
-	var view: Node = load("res://game/scripts/enemies/swarm_view.gd").new()
-	check(view.has_method("warm_layers"), "sürü ısıtma katmanı vermiyor")
-	view.free()
+	check(FileAccess.get_file_as_string("res://game/scripts/core/boot.gd").contains("Warm.run("), "açılış çizim türlerini ısıtmıyor")
 

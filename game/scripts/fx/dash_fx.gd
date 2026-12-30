@@ -26,7 +26,7 @@ func start() -> void:
 		_frost = not _feathers and rig.body_word("atilma") != "blink" # Saatçi soğuk değildir, yalnız geç kalır.
 	var bank := PoseBank.of(rig.model_id)
 	_clips = bank["clips"]
-	var mesh := (bank["lean"] as Mesh).duplicate() as ArrayMesh
+	var mesh := PoseBank.body(rig.model_id, 0).duplicate() as ArrayMesh
 	var mat := ShaderMaterial.new()
 	mat.shader = load("res://game/shaders/hayal.gdshader")
 	mat.set_shader_parameter("pozlar", bank["texture"])

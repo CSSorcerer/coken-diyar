@@ -4,12 +4,12 @@ extends RefCounted
 ## kapatan daire çarpmaz olur. Böylece karo düzeyindeki yol bulma ve çökmenin güvenlik kuralı aynen doğrudur.
 
 const TileGrid := preload("res://game/scripts/map/tile_grid.gd")
+const Detour := preload("res://game/scripts/map/detour.gd")
 const PATH := "res://data/carpisma.json"
 const CELL := 1.0 ## Arama ızgarası (m).
 const SUB := 5 ## Bir karo, kenar başına bu kadar noktayla sınanır.
 const LOOK := 3.0 ## Yürürken bu kadar ilerideki süsün yanından dolaşılır.
-const FINE := 0.4 ## Dolaşma ızgarası.
-const MARGIN := 1.8
+const SLIP := 0.015 ## Yol ararken göz yumulan değme; büyürse gövdenin sığmadığı aralık yol sanılır.
 
 static var _table := {}
 
@@ -18,8 +18,7 @@ var dropped := 0 ## Yolu kapattığı için çarpmaz yapılan daire sayısı.
 var _room: Node3D
 var _near := {} ## Izgara hücresi -> oraya değebilen daireler.
 var _count := 0
-var _stop := Vector3.INF ## Son bulunan durak; ona hâlâ düz gidiliyorsa yeniden aranmaz.
-var _stop_goal := Vector3.INF
+var detour := Detour.new() ## Süslerin arasından kurulu yol.
 
 static func table() -> Dictionary:
 	if _table.is_empty():
@@ -33,6 +32,9 @@ func count() -> int:
 func build(room: Node3D, props: Dictionary) -> void:
 	_room = room
 	_near.clear()
+	detour.solids = weakref(self)
+	detour.room = room
+	detour.plan.clear()
 	_count = 0
 	dropped = 0
 	body = table()["govde"]
@@ -137,46 +139,15 @@ func rest(goal: Vector3, from: Vector3) -> Vector3:
 			return spot
 	return goal
 
-## `from`dan `to`ya giderken önüne süs çıkıyorsa onun çevresinden dolaşan ilk durak; yol açıksa `to`.
-func around(from: Vector3, to: Vector3) -> Vector3:
+func near_free(from: Vector3, to: Vector3) -> bool:
 	var way := Vector3(to.x - from.x, 0, to.z - from.z)
-	var ahead := from + way.limit_length(LOOK)
-	if way.length() < 0.05 or free_line(from, ahead):
-		return to
-	if _stop_goal.distance_to(to) < 0.5 and from.distance_to(_stop) > 0.3 and free_line(from, _stop):
-		return _stop
-	# Yakın çevrede ince ızgara: yalnız önü kapalıyken kurulur.
-	var star := AStarGrid2D.new()
-	var low := Vector2i(floori((minf(from.x, ahead.x) - MARGIN) / FINE), floori((minf(from.z, ahead.z) - MARGIN) / FINE))
-	var high := Vector2i(ceili((maxf(from.x, ahead.x) + MARGIN) / FINE), ceili((maxf(from.z, ahead.z) + MARGIN) / FINE))
-	star.region = Rect2i(low, high - low + Vector2i.ONE)
-	star.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
-	star.update()
-	for y in range(low.y, high.y + 1):
-		for x in range(low.x, high.x + 1):
-			var at := Vector3(x * FINE, 0, y * FINE)
-			if not _roomy(at) or not hit(at, -0.02).is_empty():
-				star.set_point_solid(Vector2i(x, y))
-	var start := Vector2i(roundi(from.x / FINE), roundi(from.z / FINE))
-	star.set_point_solid(start, false)
-	var steps := star.get_id_path(start, Vector2i(roundi(ahead.x / FINE), roundi(ahead.z / FINE)), true)
-	for n in range(steps.size() - 1, 0, -1):
-		var at := Vector3(steps[n].x * FINE, 0, steps[n].y * FINE)
-		if n == 1 or free_line(from, at):
-			_stop = at
-			_stop_goal = to
-			return at
-	return to
-
-## Gövde genişliğinde boşluk ve sütundan uzak mı?
-func _roomy(at: Vector3) -> bool:
-	return _open(at + Vector3(0.2, 0, 0.2)) and _open(at + Vector3(-0.2, 0, 0.2)) and _open(at + Vector3(0.2, 0, -0.2)) and _open(at + Vector3(-0.2, 0, -0.2))
+	return way.length() < 0.05 or free_line(from, from + way.limit_length(LOOK))
 
 func free_line(from: Vector3, to: Vector3) -> bool:
 	var steps := maxi(ceili(from.distance_to(to) / 0.2), 1)
 	for n in range(1, steps + 1):
 		var at := from.lerp(to, float(n) / steps)
-		if not _open(at) or not hit(at, -0.05).is_empty():
+		if not _open(at) or not hit(at, -SLIP).is_empty():
 			return false
 	return true
 

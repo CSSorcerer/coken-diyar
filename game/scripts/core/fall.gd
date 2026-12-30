@@ -12,7 +12,7 @@ func setup(main_node: Node3D, denge: Dictionary) -> void:
 	main.player.health.died.connect(_fallen)
 
 func _fallen() -> void:
-	var lost := int(main.inventory.gold * share)
+	var lost := 0 if main.road.office.n > 0 else int(main.inventory.gold * share) # Dairede yalnız katın kolisi gider: kata geri dönülmez.
 	main.inventory.gold -= lost
 	if lost > 0:
 		main.ground_loot.drop({"tur": "altin", "miktar": lost}, main.player.last_solid)

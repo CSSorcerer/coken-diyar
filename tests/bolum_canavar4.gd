@@ -48,7 +48,7 @@ func test_memur_damgalar() -> void:
 	_run(s, 31, Vector3.ZERO)
 	t.check(s.shots.size() == 1 and s.shots[0]["cizim"] == "damgali", "yarım saniye sonra yaprak uçmalı")
 	var hit := _run(s, 30, Vector3.ZERO)
-	t.check(is_equal_approx(hit, 12.0 * 0.6) and s.blow["etki"].has("isaret"), "damga işaretlemeli: %f" % hit)
+	t.check(is_equal_approx(hit, float(s.defs["ENM_030"]["hasar"]) * 0.6) and s.blow["etki"].has("isaret"), "damga işaretlemeli: %f" % hit)
 	# Nişan alırken sersemleyen atamaz.
 	s = _swarm()
 	_put(s, "ENM_030", Vector3(4, 0, 0))
@@ -77,7 +77,7 @@ func test_sahte_fener() -> void:
 	t.check(s.mind[0].has("gizli") and s.pos[0] == Vector3(8, 0, 0), "öbeği uyansa da uzaktakine kıpırdamamalı")
 	_run(s, 2, Vector3(6, 0, 0))
 	t.check(not s.mind[0].has("gizli") and s.mind[1].has("gizli") and _heard("kalk") == 1 and not s.mind[0].has("sahte"), "yalnız dibine gelinen kalkmalı, yemi kaybolmalı")
-	t.check(_run(s, 40, Vector3(7.0, 0, 0)) > 22.0, "ağzını kapamalı")
+	t.check(_run(s, 40, Vector3(7.0, 0, 0)) >= float(s.defs["ENM_031"]["hasar"]), "ağzını kapamalı")
 	s.damage_area(s.pos[1], 0.5, 1.0)
 	_run(s, 2, Vector3(20, 0, 20))
 	t.check(not s.mind[1].has("gizli"), "vurulan lamba açılmalı")
@@ -105,7 +105,7 @@ func test_hamal_kabugu() -> void:
 	t.check(_heard("kabuk_kirilir") == 1 and s.mind[0].has("ciplak") and s.count() == 1, "ağır darbe kabuğu kırmalı")
 	t.check(s.mind[0]["klip"] == "break", "kırılma klibi")
 	_run(s, 60, s.pos[0] + Vector3(6, 0, 0))
-	t.check(s.mind[0]["klip"] in ["bare", "bare_run"] and is_equal_approx(s.damage_of(0), 19.0 * 0.5), "altındaki adam zayıf vurur")
+	t.check(s.mind[0]["klip"] in ["bare", "bare_run"] and is_equal_approx(s.damage_of(0), float(s.defs["ENM_032"]["hasar"]) * 0.5), "altındaki adam zayıf vurur")
 	# Küçük darbeler de birikir.
 	s = _swarm()
 	_put(s, "ENM_032", Vector3(3, 0, 0))
@@ -126,7 +126,7 @@ func test_hamal_sandigi() -> void:
 	for n in 60:
 		s.pos[0] = Vector3(2, 0, 0)
 		hit = maxf(hit, s.tick(STEP, Vector3.ZERO, 0.0))
-	t.check(is_equal_approx(hit, 19.0) and s.blow["etki"].has("sersem") and _heard("sandik_carpar") == 1, "sandık sersemletmeli")
+	t.check(is_equal_approx(hit, float(s.defs["ENM_032"]["hasar"])) and s.blow["etki"].has("sersem") and _heard("sandik_carpar") == 1, "sandık sersemletmeli")
 
 func test_kul_katibi() -> void:
 	var s := _swarm()
@@ -229,7 +229,7 @@ func test_saniye_kolu() -> void:
 	var hit := 0.0
 	for n in 80:
 		hit = maxf(hit, s.tick(STEP, Vector3.ZERO, 0.0))
-	t.check(_heard("belirir") == 1 and _heard("sapladi") == 1 and is_equal_approx(hit, 23.0), "kırpılıp yerinde duranı saplamalı: %f" % hit)
+	t.check(_heard("belirir") == 1 and _heard("sapladi") == 1 and is_equal_approx(hit, float(s.defs["ENM_036"]["hasar"])), "kırpılıp yerinde duranı saplamalı: %f" % hit)
 	t.check(s.mind[0]["hal"] == "acik" and not s.mind[0].has("dokunulmaz"), "ardından açık kalmalı")
 	life = s.hp[0]
 	s.hit(0, 5.0)
@@ -258,7 +258,7 @@ func test_imzasiz_sarilir() -> void:
 	_run(s, 2, Vector3.ZERO)
 	t.check(s.signs.size() == 1 and _heard("kollar_acilir") == 1, "atılacağı yol belli olmalı")
 	var hit := _run(s, 60, Vector3.ZERO)
-	t.check(hit >= 16.0 and _heard("sarilir") == 1 and s.mind[0].get("atil", 0.0) > 0.0, "sarılmalı")
+	t.check(hit >= float(s.defs["ENM_037"]["hasar"]) and _heard("sarilir") == 1 and s.mind[0].get("atil", 0.0) > 0.0, "sarılmalı")
 	t.check(s.defs["ENM_037"]["dogus_klip"] == "rise" and s.defs["ENM_037"]["ganimetsiz"], "çağrılan ulak kumaştan kalkar, ganimet bırakmaz")
 
 ## Modelde olmayan klip istenmemeli, kesilen parça boş çıkmamalı; ölüm ve vuruş tablosu tam olmalı.

@@ -1153,7 +1153,7 @@
  },
  "MAP_020": {
   "ad": "Ölü Mektuplar Dairesi",
-  "status": "planned"
+  "status": "active"
  },
  "MAP_021": {
   "ad": "Bir Dakika Kala",
@@ -1161,7 +1161,7 @@
  },
  "MAP_022": {
   "ad": "Kayıp Eşya",
-  "status": "planned"
+  "status": "active"
  },
  "MDL_001": {
   "ad": "Kurye",
@@ -1724,7 +1724,7 @@
  },
  "QST_026": {
   "ad": "Ölü Mektuplar",
-  "status": "planned"
+  "status": "active"
  },
  "ROM_001": {
   "ad": "Mezarlık odası 1",

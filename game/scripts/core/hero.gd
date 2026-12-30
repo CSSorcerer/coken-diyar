@@ -6,6 +6,7 @@ signal changed
 
 const Stats := preload("res://game/scripts/player/stats.gd")
 const Difficulty := preload("res://game/scripts/core/difficulty.gd")
+const World := preload("res://game/scripts/core/world.gd")
 const ATTRIBUTES := ["guc", "ceviklik", "canlilik", "enerji"]
 
 var title := "" ## Oyuncunun verdiği ad.

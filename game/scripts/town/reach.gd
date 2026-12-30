@@ -57,6 +57,8 @@ func text() -> String:
 			var known: Array = main.hero.waypoints
 			return "%s: %s" % [town.tr("UI_WAYPOINT"), town.tr(String(known[0]) + "_NAME")] if town.inside and known.size() == 1 else town.tr("UI_WAYPOINT")
 		"cikis":
+			if not town.inside and main.road.office.n > 0:
+				return main.road.office.door_text()
 			var next: String = town.next_place()
 			return "%s: %s" % [town.tr("UI_TRAVEL_ACT" if town.inside or Acts.is_hub(next) else "UI_DESCEND"), town.tr(next + "_NAME")]
 		"nesne":

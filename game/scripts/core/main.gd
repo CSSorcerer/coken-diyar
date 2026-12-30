@@ -55,7 +55,7 @@ var road := Road.new()
 
 func _ready() -> void:
 	add_to_group("kayit")
-	Hero.Difficulty.now = Save.active_tier()
+	Hero.Difficulty.now = Hero.World.wake(Save)
 	InputSetup.ensure()
 	var denge: Dictionary = Db.read_json("res://data/denge.json")
 	karo = denge["karo"]
@@ -117,7 +117,7 @@ func _ready() -> void:
 ## Bölgeyi sıfırdan kurar: karolar, süs, canavarlar, merdiven.
 func load_map(id: String) -> void:
 	map_id = id
-	var map: Dictionary = Db.get_data(id)
+	var map: Dictionary = road.office.plan(Db.get_data(id))
 	map_seed = randi() % 1000000
 	var rows: Array = map.get("izgara", [])
 	if rows.is_empty():

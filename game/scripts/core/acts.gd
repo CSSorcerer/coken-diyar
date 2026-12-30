@@ -22,7 +22,7 @@ static func of_map(db: Node, map: String) -> int:
 ## Bölgenin hasar gücü (GDD 17, 19): 1. perdede güç, sonra güç^0,66; yoksa ileri bölgede iki darbede ölünür.
 static func damage_power(map: Dictionary) -> float:
 	var power := float(map["guc"])
-	if int(map.get("perde", 1)) < 2:
+	if int(map.get("perde", 1)) < 2 and power <= 1.0: # İlk iki bölge olduğu gibi; mahzen de öbür perdelerin eğrisindedir.
 		return power
 	if _exponent == 0.0:
 		_exponent = float(JSON.parse_string(FileAccess.get_file_as_string("res://data/denge.json"))["hasar_us"])

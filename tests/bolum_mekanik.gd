@@ -86,7 +86,7 @@ func test_spor_bulutu() -> void:
 	other["hal"] = "bulut"
 	other["r"] = 2.2
 	other["kalan"] = 5.0
-	p.position = c["at"] + Vector3(0, 0, 9.0)
+	p.position = c["at"] - Vector3(0, 0, 9.0 * (1.0 if c["at"].z > 0.0 else -1.0)) # Haritanın içinde kalsın.
 	p.fx.clear()
 	w["swarm"].spawn("ENM_001", c["at"] + Vector3(1.0, 0, 0), 0.0)
 	w["swarm"].hp[0] = 500.0

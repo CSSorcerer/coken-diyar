@@ -10,6 +10,8 @@ var _time := 0.0
 func draw(delta: float) -> void:
 	_time += delta
 	for n in range(h.bits.size() - 1, -1, -1):
+		if n >= h.bits.size(): # Çatlayan yumurtanın kabukları sınırı aşınca eskiler silinmiş olabilir.
+			continue
 		var b: Dictionary = h.bits[n]
 		b["left"] -= delta
 		b["yas"] += delta

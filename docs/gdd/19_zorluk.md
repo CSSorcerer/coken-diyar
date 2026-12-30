@@ -7,7 +7,7 @@ Hikâyesi 16: üç zorluk koliyi teslim etmenin üç denemesidir. Sayılar `data
 | Açılır | baştan | BOS_004 Normal'de yenilince | BOS_004 Nightmare'de yenilince |
 | Kahraman seviyesi | 1-25 (sınır 30) | 25-45 (sınır 45) | 45-60 (sınır 60) |
 | Bölge gücü | haritadaki `guc` (0,7-6,4) | `10 x guc^0,44` (8,5-22,6) | `30 x guc^0,41` (26-64) |
-| Bölge hasar gücü | güç^0,66 | aynı | aynı |
+| Bölge hasar gücü | güç^0,66 | aynı | aynı x 0,72 (`hasar_kat`) |
 | Direnç cezası (oyuncu) | 0 | -25 | -50 |
 | Canavar direnci | - | +10 | +20 (eksi dirençler kalır) |
 | Ölünce altın kaybı | %20 | %25 | %30 |
@@ -28,7 +28,17 @@ Hikâyesi 16: üç zorluk koliyi teslim etmenin üç denemesidir. Sayılar `data
 | en ağır canavar kaç vuruşta öldürür | 6-20 | 3,4-6,5 (ilk bölge 24) | 2,3-4,6 (ilk bölge 15) |
 İlk bölge (MAP_009) her zorlukta ısınmadır.
 
-**Oyunda ölçülünce eklenen iki ayar (T-F15):** bölgenin `dayanim`ı Normal'in eşyasına göredir; Kâbus'ta boss canı `boss_can` 0,45 ile, Cehennem'de boss darbesi düz zırh yetmediği için `boss_hasar` 0,75 ile çarpılır. Ölçüm: `tools/denge_dovus.gd -- kabus|cehennem`, oyunun içinde `tools/bot_zorluk.gd`.
+**Oyunda ölçülünce eklenen iki ayar (T-F15):** bölgenin `dayanim`ı Normal'in eşyasına göredir; Kâbus'ta boss canı `boss_can` 0,45 ile, Cehennem'de boss darbesi düz zırh yetmediği için `boss_hasar` 0,75 ile çarpılır. 2.-4. perde boss'larının kendi çarpanı vardır (`boss_perde`, T-F16: canı `boss_can`ın, darbesi `boss_hasar`ın yerine geçer), çünkü ileride yetenekler çok güçlenir. Ölçüm: `tools/denge_dovus.gd -- [perde2-4] kabus|cehennem`, oyunun içinde `tools/bot_zorluk.gd`.
+
+## Oyunda ölçülen (T-F16, `tools/denge_sefer.gd`)
+Bot 1. seviyeden başlar, kendi düşürdüğü eşyayı kuşanır, iksirini kendi altınıyla alır. Haritayı bilir, oyalanmaz: süresi insanınkinden çok kısadır, hedef sürelerle doğrudan karşılaştırılmaz; tehlikeden geç kaçar.
+| Normal, beş kahraman | Bölge süresi | Bölge başına ölüm | Boss dövüşü | Boss'ta ölüm | Perde sonu seviye |
+|---|---|---|---|---|---|
+| 1. perde | 0,7-3,9 dk | 0-1 | 0,8-3,4 dk | 0-1 | 9-10 |
+| 2. perde | 1,4-4,2 dk | 0-1 | 1,0-2,4 dk | 0-2 | 14-15 |
+| 3. perde | 1,3-5,4 dk | 0-2 | 0,7-2,4 dk | 0-3 | 18-19 |
+| 4. perde | 2,0-5,1 dk | 0-1 | 1,0-2,0 dk | 0-3 | 23-24 |
+Zor denemeler (beklenen kuşamla; Kurye, Şövalye, Saatçi): Kâbus boss 1,6-2,7 dk ve 1-6 ölüm; Cehennem boss 1,6-3,5 dk ve 0-4 ölüm. Cehennem'in 3. ve 4. perde bölgeleri bot için hâlâ serttir (1-18 ölüm; en kötüsü Kurye, MAP_004): bot direnç toplamaz.
 
 ## Dünyada ne değişir (sayı değil görüntü)
 | | Nightmare | Hell |
@@ -39,6 +49,8 @@ Hikâyesi 16: üç zorluk koliyi teslim etmenin üç denemesidir. Sayılar `data
 | koli | ipi değişmiş, ikinci damga vurulmuş | üç damga, köşesi ezik, daha sıcak |
 | Elif | bir basamak daha yakın durur | elini koliye değdirir |
 | son konak | Night Clerk "number two" der | askı boştur: üniforma işe çıkmış |
+
+**Kodda (T-F15 D5):** `core/world.gd` + `data/dunya.json`. Dünyanın adı: ilk deneme "", `1`, `1b` (ikincisi teslim edildi), `2`, `teslim`, `iade`. Gök ve ışık `map/theme.gd dressed`, göz `boya.gdshaderinc goz_altin`, köy `town/life_koy.gd` (nüfus 37'den başlar, her boss'ta bir artar, hiç azalmaz), koli `player/parcel_marks.gd`, Elif ve memur `town/settlement.gd`, sözler `NPC_nnn_{T2,T3,TESLIM,IADE}`, sayfalar `ACT_n_{OPEN,CLOSE}_{2,3}` ve `END_{ONE,TWO,HERO,HOME}_CHR_nnn`, açılış menüsü `ui/menu_scene.gd` (varılan perdenin havası, teslimde güneş, iadede adının yazılı olduğu kapı). Sondan sonra Elif konaklarda durmaz; yerinde ıslak bir pul kalır (QST_025 sürüyorsa bitene dek bekler). Resim: `DUNYA=2 bash tools/vitrin.sh kasaba gez:0:2 a.png`.
 
 ## Canavar özellikleri
 T-F11'in dokuzu her zorlukta vardır: `hizli zirhli atesli cagiran isinlanan aura vampir tas bolunen` (`enemies/traits.gd`). Zorlukla gelen yedi yeni (`UI_TRAIT_*`):
@@ -62,8 +74,17 @@ Birlikte gelmez: `yansitan + atesli`, `isinlanan + ikiz`, `kalkanli + tas` (haks
 - Kahraman setleri (17) Nightmare'tan, "Final Notice" adlı 6 benzersiz yalnız Hell'den.
 
 ## Oyun sonu
-1. **Dead Letter Office (MAP_020):** Night Clerk'ten görev (QST_026, tekrarlı). Rastgele odalı katlar, ocak ve kule takımıyla. Her kat bir öncekinden %12 güçlü; 3 katta bir bütün katı etkileyen **şerh** eklenir ("Handle with Care": kırılan her şey patlar · "Do Not Bend": ışınlanan yok ama hepsi zırhlı · "Postage Due": altın düşmez, eşya iki kat). Kat bitince kahraman ya iner ya ödülünü alıp çıkar; ölürse yalnız o katın ödülü gider. En derin kat kayıtta ve kahraman ekranında durur.
-2. **Teslim edilen mektuplar:** her kat bir `LETTER_nn` parçası; 24'ü tamamlanınca BOS_005 "Addressee Unknown" (planlı) çağrılır.
+1. **Dead Letter Office (MAP_020):** son boss'tan sonra Night Clerk'ten görev (QST_026, tekrarlı); alınınca 4. perdenin haritasında geçit taşı uyanır. Ocak ve kule odalarından rastgele katlar, tek görünüm (`olu_mektuplar`). Her kat bir öncekinden %12 güçlü (can ve tecrübe; hasar güç^0,66). Canavarların %75'i kesilince merdiven açılır: ya inilir ya koli alınıp çıkılır. İnilen katların kolisi yukarı postalanmıştır; **ölünce yalnız o katınki gider** (altın da düşmez, çünkü kata dönülmez). Yeniden girişte 1. kat ya da bitirilen her üç katın sonrası seçilir. En derin kat denemeye özel kaydedilir (`yolculuk.kat`), kahraman ekranında durur; verilmeyi bekleyen koli `yolculuk.emanet`tedir. Sayıların hepsi `MAP_020.json: kademe`, kod `game/scripts/endgame/`.
+   **Şerhler:** 3 katta bir yenisi eklenir, en çok üçü birden geçerlidir (dördüncüsü gelince en eskisinin üstü çizilir); her biri koliye bir eşya ekler. Üstteki şeritte damga olarak hep görünür, kata girince ne yaptığı bir fişte okunur.
+   | Şerh | Bütün katta |
+   |---|---|
+   | Handle with Care | kırılan her şey 0,7 sn sonra patlar (turuncu çember); canavarı da vurur |
+   | Do Not Bend | ışınlanan ve göz kırpan yok, herkes zırhlı |
+   | Postage Due | altın düşmez, eşya iki kat düşer |
+   | Overdue | zemin üç kata yakın sık çöker |
+   | Registered Post | her öbeğin başında bir şampiyon |
+   | Burn After Reading | durmadan kül yağar, Kül Kâtibi hep vardır |
+2. **Mektuplar:** her kat okunmamış bir `LETTER_nn` verir. Defterde (`ui/letters_screen.gd`) her mektubun altında Gece Memuru'nun notu durur: ona ne oldu (`LETTER_nn_FATE`). Yirmi dördü okununca bir kez kapanış açılır (`endgame/letters_close.gd`): zarflar sırayla mühürlenir, defterin son sütunu dolar, 2 yetenek puanı ve altın verilir. Boss çağrılmaz; BOS_005 yalnız kayıtta planlıdır, oyunda sözü geçmez.
 3. **Bölge tekrarı:** temizlenen bölgeler yeni tohumla kurulur, günde değil istendiğinde.
 4. **Beş kahraman, tek sandık:** ikinci kahraman yarı sürede büyür (sandıktaki eşya). Son sahneler her kahramanda farklı bir cümle taşır.
 Süre, seri ya da "her gün gir" zorlaması yok.

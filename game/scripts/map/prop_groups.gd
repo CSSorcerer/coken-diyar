@@ -104,7 +104,7 @@ static func _diggers(f: RefCounted, count: int) -> void:
 		if not roomy(f, at):
 			continue
 		count -= 1
-		f.put("MDL_030:aletler", at, -0.3, 0.1)
+		f.put("aletler", at, -0.3, 0.1)
 		f.put(f.rubble(), at, 0.55, -0.35)
 		f.put("mumlar", at, 0.5, 0.5)
 		f.open_tiles.erase(at)

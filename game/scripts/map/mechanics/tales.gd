@@ -3,7 +3,7 @@ extends "res://game/scripts/map/mechanics/kind.gd"
 ## Hikâyeler iki dosyadadır: tales_city.gd (kedi, çamaşır, heykel), tales_brass.gd (emir, resimler, numara, zil, ayak izleri).
 ## Büyük Saat da buradan duyulur: vurmaya yeltenir, vuramaz. Kahraman tek cümle söyler, ipteki çamaşır bir an sallanır.
 
-const SETS := {"sehir": "tales_city", "ocak": "tales_brass", "kule": "tales_brass"}
+const SETS := {"sehir": "tales_city", "ocak": "tales_brass", "kule": "tales_brass", "kayip": "tales_lost"}
 const Glow := preload("res://game/scripts/fx/glow.gd")
 
 var spots: Array[Dictionary] = [] ## {"ad", "at", "is": Callable, "hazir": Callable?}: dokunulacak yerler.

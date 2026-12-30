@@ -15,7 +15,7 @@ static func show(main: Node, scene: String) -> void:
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.use_custom_data = true
 		mm.use_colors = true
-		mm.mesh = bank["lean" if clip.ends_with(".sade") else "mesh"]
+		mm.mesh = PoseBank.body(ids[k], 0 if clip.ends_with(".sade") else 2)
 		mm.instance_count = 1
 		var size: float = SIZE.get(ids[k], 1.25)
 		var side := (k - (ids.size() - 1) / 2.0) * 3.2 / maxf(ids.size() / 2.0, 1.0)

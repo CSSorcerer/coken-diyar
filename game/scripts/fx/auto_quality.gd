@@ -4,6 +4,7 @@ extends Node
 const Settings := preload("res://game/scripts/core/settings.gd")
 const WINDOW := 2.0 ## Ölçüm süresi (sn).
 const SLOW := 1.0 / 45.0
+const CRAWL := 1.0 / 25.0 ## Bu kadar yavaşsa adım adım beklenmez, kalite hemen iner.
 const SCALES := [1.0, 0.85, 0.7]
 
 static var level := -1 ## Seçilen kalite; -1: aygıtın varsayılanı.
@@ -26,14 +27,27 @@ func _process(delta: float) -> void:
 	_frames += 1
 	if _time < WINDOW:
 		return
-	_bad = _bad + 1 if _time / _frames > SLOW else 0
+	var mean := _time / _frames
+	_bad = _bad + 1 if mean > SLOW else 0
 	_time = 0.0
 	_frames = 0
 	if _bad >= 2:
 		_bad = 0
 		_rest = 1.5
-		if step_down():
+		var before := level
+		var changed := step_down()
+		while mean > CRAWL and changed and scale < 1.0 and step_down(): # Önce çözünürlüğün, sonra kalitenin adımı birlikte.
+			pass
+		if changed:
+			if level != before: # Sonraki açılış ağır başlamasın.
+				Settings.change("oto_kalite", float(level))
 			get_tree().call_group("goruntu", "apply_quality")
+
+## Açılışta bir kez: aygıtın tahmini; önceki oyunda daha aşağı inildiyse oradan (boot.gd).
+static func begin() -> void:
+	level = load("res://game/scripts/core/device.gd").level()
+	if Settings.values["oto_kalite"] >= 0.0:
+		level = mini(level, int(Settings.values["oto_kalite"]))
 
 ## Bir adım hafifletir; daha hafifi yoksa ya da oyuncu elle seçtiyse false.
 static func step_down() -> bool:

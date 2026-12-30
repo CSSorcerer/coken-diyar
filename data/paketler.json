@@ -1,6 +1,68 @@
 {
+ "1": {
+  "gerek": [
+   1
+  ],
+  "dosya": [
+   "assets/models/MDL_028.glb",
+   "assets/textures/toslayan_renk.jpg",
+   "assets/textures/toslayan_kabartma.png",
+   "assets/models/MDL_029.glb",
+   "assets/textures/bekci_renk.jpg",
+   "assets/textures/bekci_kabartma.png",
+   "assets/models/MDL_030.glb",
+   "assets/models/MDL_030_sade.glb",
+   "assets/textures/zindan_renk.jpg",
+   "assets/textures/zindan_kabartma.png",
+   "assets/models/MDL_038.glb",
+   "assets/textures/kirik_zindan_renk.jpg",
+   "assets/textures/kirik_zindan_kabartma.png",
+   "assets/models/MDL_061.glb",
+   "assets/textures/yasci_renk.jpg",
+   "assets/textures/yasci_kabartma.png",
+   "assets/models/MDL_062.glb",
+   "assets/textures/guve_renk.jpg",
+   "assets/textures/guve_kabartma.png",
+   "assets/audio/MUS_003.ogg",
+   "assets/audio/MUS_005.ogg",
+   "assets/audio/MUS_008.ogg",
+   "assets/audio/MUS_009.ogg",
+   "assets/audio/MUS_011.ogg",
+   "assets/audio/SFX_011.ogg",
+   "assets/audio/SFX_011_2.ogg",
+   "assets/audio/SFX_042.ogg",
+   "assets/audio/SFX_042_2.ogg",
+   "assets/audio/SFX_042_3.ogg",
+   "assets/audio/SFX_042_4.ogg",
+   "assets/audio/SFX_043.ogg",
+   "assets/audio/SFX_043_2.ogg",
+   "assets/audio/SFX_043_3.ogg",
+   "assets/audio/SFX_044.ogg",
+   "assets/audio/SFX_044_2.ogg",
+   "assets/audio/SFX_044_3.ogg",
+   "assets/audio/SFX_045.ogg",
+   "assets/audio/SFX_045_2.ogg",
+   "assets/audio/SFX_045_3.ogg",
+   "assets/audio/SFX_047.ogg",
+   "assets/audio/SFX_047_2.ogg",
+   "assets/audio/SFX_047_3.ogg",
+   "assets/audio/SFX_048.ogg",
+   "assets/audio/SFX_048_2.ogg",
+   "assets/audio/SFX_048_3.ogg",
+   "assets/audio/SFX_052.ogg",
+   "assets/audio/SFX_052_2.ogg",
+   "assets/audio/SFX_052_3.ogg",
+   "assets/audio/SFX_053.ogg",
+   "assets/audio/SFX_053_2.ogg",
+   "assets/audio/SFX_054.ogg",
+   "assets/audio/SFX_054_2.ogg",
+   "assets/audio/SFX_054_3.ogg",
+   "assets/audio/SFX_055.ogg"
+  ]
+ },
  "2": {
   "gerek": [
+   1,
    2
   ],
   "dosya": [
@@ -74,6 +136,7 @@
  },
  "3": {
   "gerek": [
+   1,
    2,
    3
   ],
@@ -231,6 +294,7 @@
  },
  "5": {
   "gerek": [
+   1,
    2,
    3,
    4,

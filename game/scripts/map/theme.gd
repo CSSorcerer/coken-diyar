@@ -10,5 +10,11 @@ static func all() -> Dictionary:
 		_all = JSON.parse_string(FileAccess.get_file_as_string(PATH))
 	return _all
 
+const World := preload("res://game/scripts/core/world.gd")
+
+## Bölge kurulurken: görünüm, dünyanın bu denemedeki hâliyle.
+static func dressed(id: String) -> Dictionary:
+	return World.dress(id, all()[id])
+
 static func of(id: String) -> Dictionary:
 	return all()[id]

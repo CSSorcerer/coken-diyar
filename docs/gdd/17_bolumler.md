@@ -9,7 +9,7 @@ Hikâyesi 16'da. Sayıların tek yeri veri dosyalarıdır (taslak: `data_taslak/
 | 4 The Minute Before | MAP_019 Low Tide Relay | MAP_004 → MAP_006 → MAP_005 → MAP_021 | BOS_004 The Last Postmaster | 19-25 |
 | oyun sonu | (konak 4) | MAP_020 Dead Letter Office, gizli MAP_022 Lost Property | - | 25-60 |
 
-**Karar:** planlı üç tema (Batık Şehir, Kül Ocağı, Saat Kulesi) tek perdede birleşti. Kıyı → mektupların yakıldığı ocak → ocağın döndürdüğü saat: aynı makinenin üç katı. Finalin adı MAP_021. BOS_005 ve BOS_006 planlı kalır (BOS_005 oyun sonuna ayrıldı: "Addressee Unknown", 19).
+**Karar:** planlı üç tema (Batık Şehir, Kül Ocağı, Saat Kulesi) tek perdede birleşti. Kıyı → mektupların yakıldığı ocak → ocağın döndürdüğü saat: aynı makinenin üç katı. Finalin adı MAP_021. BOS_005 ve BOS_006 planlı kalır; oyunda sözleri geçmez.
 
 **Fenerli Köy ana ev olarak kalır:** nitelik sıfırlama, büyük sandık ve bilge yalnız oradadır. Her perdede küçük bir **konak** (relay) vardır: 12x12, savaşsız, satıcı + şifacı + sandık + geçit taşı + Elif. Konağın planı haritasının kendi dosyasındadır (`data/maps/MAP_011.json`: `izgara, sus, kisiler, sandik, gecit, kapi, tabela`; taslaktan `taslak_tasi.py` birleştirir); köyle aynı yoldan kurulur (`town/settlement.gd`). Perdelerin sırası `data/perdeler.json`da: konak, ilk bölge, geçitler, arena, boss. Boss ölünce sonraki konağın geçidi açılır: `ACT_n_CLOSE` → `ACT_n+1_OPEN` → konak.
 
@@ -161,14 +161,14 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 **Canavarlar** (sayılar bölge gücünden önce; 1. perdedekiler 10-40 can, 8-18 hasar)
 | Kimlik | Ad | Can | Hız | Hasar | Tec. | Rol | Silüet | Anlamı ve davranışı | Ölümü |
 |---|---|---|---|---|---|---|---|---|---|
-| ENM_030 | Drowned Clerk (Boğulmuş Memur) | 20 | 2.7 | 12 | 1 | yakın, damgalar | cübbesinden su akan memur, elinde defter | dalga inerken masasındaydı; damgası işaretler | içindeki su boşalır, giysi kalır |
-| ENM_031 | False Lantern (Sahte Fener) | 48 | 3.0 | 22 | 3 | pusu | sokak feneri; altında ağız | balığın feneri. Bazen sahte altın parıltısı gösterir (%25). Gerçek fenerden farkı: böcek konmaz, alevi rüzgâra ters eğilir | ışık son bir kez davet eder, söner |
-| ENM_032 | Barnacle Porter (Midyeli Hamal) | 86 | 1.7 | 19 | 4 | kalkanlı ağır | kapı kadar geniş, önü midye kaplı | limandan sandık taşıyan hamal. Önden %80 az hasar; ağır yetenek kabuğu kırar | kabuk saçılır, altından sıradan bir adam çıkar, kül olur |
-| ENM_033 | Ash Scribe (Kül Kâtibi) | 37 | 2.1 | 14 | 3 | yelpaze, yakar | yanık kâğıt cübbe, yüzü yanan bir mektup | yakılanların hepsini ezbere bilen kâtip | satır satır yanar |
-| ENM_034 | Slag (Cüruf) | 60 | 1.8 | 18 | 4 | bölünen, ateş izi | erimiş cam ve kömür yığını, içinde okunmayan yazı | yanmayan mürekkep. Ölünce ikiye bölünür | çekirdek soğur, cam olur |
-| ENM_035 | Ticker (Tıkırdak) | 34 | 5.2 | 17 | 2 | tık-tık yürüyen | pirinç tazı, yay kuyruk | kulenin bekçi köpeği; hepsi aynı anda yürür, aynı anda durur (0,7 sn) | yayı boşalır, kendi çevresinde döner |
-| ENM_036 | Second Hand (Saniye Kolu) | 68 | 2.6 | 23 | 5 | düellocu | saat ibresinden bacaklar, tek kılıç | kaybolan saniyelerin kolu. Durduğu an vurursan savuşturur; sersemletme savuşturmayı bozar | ibre yere saplanır, titrer |
-| ENM_037 | The Unsigned (İmzasız) | 31 | 3.6 | 16 | 1.5 | çağrılan, atılır | içi boş gri ulak üniforması | henüz işe alınmamış ulaklar | üniforma çöker, düğmeler yuvarlanır |
+| ENM_030 | Drowned Clerk (Boğulmuş Memur) | 20 | 2.7 | 10 | 1 | yakın, damgalar | cübbesinden su akan memur, elinde defter | dalga inerken masasındaydı; damgası işaretler | içindeki su boşalır, giysi kalır |
+| ENM_031 | False Lantern (Sahte Fener) | 48 | 3.0 | 17 | 3 | pusu | sokak feneri; altında ağız | balığın feneri. Bazen sahte altın parıltısı gösterir (%25). Gerçek fenerden farkı: böcek konmaz, alevi rüzgâra ters eğilir | ışık son bir kez davet eder, söner |
+| ENM_032 | Barnacle Porter (Midyeli Hamal) | 86 | 1.7 | 15 | 4 | kalkanlı ağır | kapı kadar geniş, önü midye kaplı | limandan sandık taşıyan hamal. Önden %80 az hasar; ağır yetenek kabuğu kırar | kabuk saçılır, altından sıradan bir adam çıkar, kül olur |
+| ENM_033 | Ash Scribe (Kül Kâtibi) | 37 | 2.1 | 11 | 3 | yelpaze, yakar | yanık kâğıt cübbe, yüzü yanan bir mektup | yakılanların hepsini ezbere bilen kâtip | satır satır yanar |
+| ENM_034 | Slag (Cüruf) | 60 | 1.8 | 14 | 4 | bölünen, ateş izi | erimiş cam ve kömür yığını, içinde okunmayan yazı | yanmayan mürekkep. Ölünce ikiye bölünür | çekirdek soğur, cam olur |
+| ENM_035 | Ticker (Tıkırdak) | 34 | 5.2 | 14 | 2 | tık-tık yürüyen | pirinç tazı, yay kuyruk | kulenin bekçi köpeği; hepsi aynı anda yürür, aynı anda durur (0,7 sn) | yayı boşalır, kendi çevresinde döner |
+| ENM_036 | Second Hand (Saniye Kolu) | 68 | 2.6 | 18 | 5 | düellocu | saat ibresinden bacaklar, tek kılıç | kaybolan saniyelerin kolu. Durduğu an vurursan savuşturur; sersemletme savuşturmayı bozar | ibre yere saplanır, titrer |
+| ENM_037 | The Unsigned (İmzasız) | 31 | 3.6 | 13 | 1.5 | çağrılan, atılır | içi boş gri ulak üniforması | henüz işe alınmamış ulaklar | üniforma çöker, düğmeler yuvarlanır |
 
 **Oyundaki kuralları** (`enemies/act4.gd`: Memur, Fener, Hamal · `act4_ash.gd`: Kâtip, Cüruf · `act4_brass.gd`: Tıkırdak, Saniye Kolu, İmzasız; verideki `akil` seçer, görüntü `act4_view.gd` + `act4_show.gd`, ölümler `fx/deaths_act4.gd` + `deaths_clock.gd`):
 - Memur `damga`: yolu 0,5 sn yanar, ıslak yaprak uçar, işaretler (+%20 hasar alırsın). Sersemleyen damgasını düşürür.
@@ -201,6 +201,7 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 **Görevler:** 020 gemi çanları · 021 sahte fenerler · 022 gönderen adresi · 023 üç regülatör (`durus` kapanır, tuzaklar yarı hızlanır: kule nefes alır) · 024 son teslimat · 025 Elif'in dört pulu (perde başına bir: P1 melek kutusu, P2 on ikinci ulağın çizmesi, P3 yemek masası, P4 bekleme salonu) · 026 ölü mektuplar (tekrarlı).
 
 **Gizli bölge MAP_022 Lost Property:** Sunken City'de bir çamaşır ipinden düşen **tek çorap** (`UI_UNIQUE_SOCK`'un eşi) çantadayken posta sarayındaki dolap açılır. İçerisi diyarın kaybettiği her şeydir: çoraplar, tek küpeler, şemsiyeler, bir köy. Canavarlar kaybolmuş eşyaya bağlıdır; bol ganimet; nadir absürt mizahın tek yoğun yeri. Girişte tek yazı: *Please wait.*
+Oyunda: saat vurunca ipten bir çorap düşer (`mechanics/tales_drawer.gd`), alınınca ortadaki sarayın "LOST PROPERTY" çekmecesi açılır ve hep açık kalır. İçeride on dört raf, her birinin okunan fişi (`data/kayip.json`, `TALE_K_*`, `mechanics/tales_lost.gd`); en uzaktaki bankta çorabın eşi bekler, yanına konunca bir kez adlı eşya ve altın bırakır. Yalnız 4. perdenin canavarlarını kullanır: ek indirme istemez. Çıkışı konağa açılır.
 
 ---
 
@@ -230,7 +231,7 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 - **Bölge hasar gücü ayrı:** hasar = taban x `guc^0.66` (can ve tecrübe `guc` ile). Yoksa ileri bölgede iki darbede ölünür. Harita `guc` alanı aynı kalır; `swarm.gd: damage_of` üs alır.
 - Seviye sınırı Normal'de 30 olmalı (şimdi `en_cok_seviye` 15; T-F12'de değişir).
 - Silah taban hasarı hedefi: eşya seviyesi s için `10 x 1.048^s` (s12: 17,5 · s24: 31 · s45: 82 · s60: 166).
-- BOS_001 bugünkü sayıyla ~44 sn sürüyor görünüyor (hedef 90-150, 14); değiştirilmedi, T-F16'da oyunda ölçülür.
+- Bu tablo kaba hesaptır. Oyunda ölçülen süreler, ölümler ve boss'lar: 19. Boss canı (T-F16): 1900 / 3500 / 2600 / 1450. Mahzenin (MAP_007) hasar gücü de güç^0,66'dır.
 
 ## Ganimet (perdeye özgü benzersizler; ITM kimliğini T-F15 verir)
 | Perde | Benzersiz (ad · yuva · özellik) |

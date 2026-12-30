@@ -47,13 +47,13 @@ func setup(defs: Dictionary, denge: Dictionary, tiles: Node, target: Node3D) -> 
 	danger.setup(swarm)
 	for id: String in defs:
 		if not PackList.is_late(defs[id]["model"]): # İleri perdeninki bölgesinde kurulur (_meet).
-			_layers[id] = _layer(PoseBank.of(defs[id]["model"])["mesh"])
+			_layers[id] = _layer(null)
 	_build_shade()
 	swarm.removed.connect(_fall_down)
 	add_to_group("goruntu")
 	apply_quality()
 
-## Düşük ve orta kalitede sade model; boss tek olduğu için hep tam.
+## Kaliteye göre üç incelik; boss tek olduğu için hep tam.
 func apply_quality() -> void:
 	var rules: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/olay.json"))
 	corpse_cap = int(rules["sinir"]["olu"][Settings.quality()])
@@ -62,8 +62,7 @@ func apply_quality() -> void:
 		_dress(id)
 
 func _dress(id: String) -> void:
-	var full: bool = Settings.quality() >= 2 or swarm.defs[id].has("evre_esikleri")
-	(_layers[id] as MultiMesh).mesh = PoseBank.of(swarm.defs[id]["model"])["mesh" if full else "lean"]
+	(_layers[id] as MultiMesh).mesh = PoseBank.body(swarm.defs[id]["model"], 2 if swarm.defs[id].has("evre_esikleri") else Settings.quality())
 
 ## Katmanı olmayan canavar ilk kez görülüyor: bölge kurulurken doğanlar yükleme anına denk gelir.
 func _meet() -> void:
@@ -84,10 +83,6 @@ func _part() -> void:
 			_layers.erase(id)
 			PoseBank.drop(model)
 			Remains.drop(model)
-
-## Açılışta gölgelendiricisi önceden derlenecek katmanlar (boot.gd).
-func warm_layers() -> Array:
-	return _layers.values()
 
 ## Ekranın dışındakiler çizilmez. Kenarda birden belirmesin diye nokta oyuncuya doğru çekilip sınanır.
 func _seen(at: Vector3) -> bool:

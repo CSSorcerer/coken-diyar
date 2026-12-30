@@ -45,9 +45,10 @@ func test_perde_yolu() -> void:
 ## 1. perdenin hasarı değişmez; 2. perdede güç^0,66.
 func test_hasar_gucu() -> void:
 	var db: Node = t._db()
-	for id: String in ["MAP_009", "MAP_001", "MAP_007", "MAP_008"]:
+	for id: String in ["MAP_009", "MAP_001", "MAP_008"]:
 		t.check(Acts.damage_power(db.get_data(id)) == float(db.get_data(id)["guc"]), id + " hasarı değişmiş")
 	t.check(absf(Acts.damage_power(db.get_data("MAP_002")) - pow(2.2, 0.66)) < 0.001, "MAP_002 hasar gücü")
+	t.check(absf(Acts.damage_power(db.get_data("MAP_007")) - pow(1.6, 0.66)) < 0.001, "mahzen hasar gücü")
 	db.free()
 
 func test_eski_kayit_yolu_bulur() -> void:

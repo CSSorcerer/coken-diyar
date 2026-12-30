@@ -4,11 +4,12 @@ import http from 'node:http';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import crypto from 'node:crypto';
+import zlib from 'node:zlib';
 
 const yer = process.argv[2];
 const html = fs.readFileSync(`${yer}/index.html`, 'utf8');
 const kod = html.match(/<script>\n'use strict';([\s\S]*?)<\/script>/)[1];
-const dosya = { '/index.pck': fs.readFileSync(`${yer}/index.pck`), '/index.wasm.bin': fs.readFileSync(`${yer}/index.wasm.bin`), '/index.wasm': fs.readFileSync(`${yer}/index.wasm`) };
+const dosya = { '/index.pck': fs.readFileSync(`${yer}/index.pck`), '/index.pck.bin': fs.readFileSync(`${yer}/index.pck.bin`), '/index.wasm.bin': fs.readFileSync(`${yer}/index.wasm.bin`), '/index.wasm': fs.readFileSync(`${yer}/index.wasm`) };
 for (const ad of fs.readdirSync(yer)) if (/^paket_\d+\.pck$/.test(ad)) dosya['/' + ad] = fs.readFileSync(`${yer}/${ad}`);
 const PERDE = Object.keys(dosya).map((a) => /paket_(\d+)/.exec(a)).filter(Boolean).map((m) => Number(m[1]));
 let istek = 0, aralik = 0, kes = 0;
@@ -54,15 +55,16 @@ s = sayfa({ DecompressionStream: undefined });
 bak('gzip açamayan tarayıcı ham motoru alır', await ayni(s));
 await bitti();
 // Yeni sürüm: içerik ve özet değişir.
-const eski = dosya['/index.pck'];
-const yeni = Buffer.concat([eski, Buffer.from('yeni')]);
+const eski = dosya['/index.pck.bin'];
+const yeniHam = Buffer.concat([dosya['/index.pck'], Buffer.from('yeni')]), yeni = zlib.gzipSync(yeniHam);
 const oz = (b) => crypto.createHash('sha256').update(b).digest('hex').slice(0, 16);
-dosya['/index.pck'] = yeni;
+dosya['/index.pck.bin'] = yeni;
+kasa.set('index.pck?h=0123', new Blob(['0.19 sıkışmamış paketi'])); // Eski adla duran da silinmeli.
 const kod2 = kod.replace(oz(eski), oz(yeni)).replace(`"b": ${eski.length}`, `"b": ${yeni.length}`);
 s = sayfa({}, kod2);
-bak('yeni sürüm iner', (await al(s, 'index.pck')).equals(yeni));
+bak('yeni sürüm iner', (await al(s, 'index.pck')).equals(yeniHam));
 await bitti();
-bak('eski sürüm depodan silinir', [...kasa.keys()].filter((k) => k.startsWith('index.pck')).join() === `index.pck?h=${oz(yeni)}`);
+bak('eski sürüm depodan silinir', [...kasa.keys()].filter((k) => k.startsWith('index.pck')).join() === `index.pck.bin?h=${oz(yeni)}`);
 // Sayfa eski, sunucudaki dosya yeni (yayın anı): saklanmaz, sayfa tazelenir.
 kasa.clear(); s = sayfa();
 s.window.fetch('index.pck').then((r) => r.arrayBuffer()).catch(() => {});
@@ -71,7 +73,7 @@ bak('yayın anında uyuşmayan dosya saklanmaz, sayfa tazelenir', kasa.size === 
 bak('ilerleme yazısı', /MB|lantern/.test(s.ogeler.sol.textContent));
 // Perde paketleri: açılışta istenmez; oyundan istenince iner, kopunca sürer, depodan gelir, sayfa kapansa da çubuğa dokunmaz.
 const bekleDurum = async (s, no) => { const g = []; for (let k = 0; k < 400; k++) { const d = s.window.diyarPaketDurum(no); g.push(d); if (d === 2 || d < 0) break; await new Promise((r) => setTimeout(r, 25)); } return g; };
-dosya['/index.pck'] = eski;
+dosya['/index.pck.bin'] = eski;
 for (const no of PERDE) {
  const ad = `paket_${no}.pck`;
  kasa.clear(); istek = 0;

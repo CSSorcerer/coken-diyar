@@ -8,7 +8,12 @@ const PoseBank := preload("res://game/scripts/enemies/pose_bank.gd")
 const Theme_ := preload("res://game/scripts/map/theme.gd")
 const Town := preload("res://game/scripts/town/town.gd")
 const Save := preload("res://game/scripts/core/save.gd")
+const Settings := preload("res://game/scripts/core/settings.gd")
+const AutoQuality := preload("res://game/scripts/fx/auto_quality.gd")
+const Warm := preload("res://game/scripts/core/warm.gd")
 const MAIN := "res://game/scenes/main.tscn"
+## Sahnenin betikleri ağaç ağaç derlenir: toplam süre aynı, tek karede donma yok.
+const SCRIPTS := ["enemies/swarm", "enemies/swarm_view", "skills/skill_view", "fx/stage", "fx/atmosphere", "ui/hud", "ui/menu", "map/furnisher", "map/traps", "core/main"]
 const GOLD := Color("ffd894")
 
 var _kept: Array[Resource] = [] ## Oyun sahnesi kurulana dek bellekten düşmesinler.
@@ -18,6 +23,7 @@ var _line: Label
 
 func _ready() -> void:
 	_draw_screen()
+	AutoQuality.begin()
 	await _step(0.0, "UI_BOOT_PAINT")
 	await _hero_here()
 	var ids: Array = Models.at_start(Theme_.of(Db.get_data(Town.FIRST_MAP)["gorunum"]), Save.active_class())
@@ -30,7 +36,7 @@ func _ready() -> void:
 	var n := 0
 	for id: String in beasts:
 		if not PackList.is_late(beasts[id]["model"]):
-			PoseBank.of(beasts[id]["model"])
+			PoseBank.body(beasts[id]["model"], 2 if beasts[id].has("evre_esikleri") else Settings.quality())
 		n += 1
 		await _step(0.5 + 0.2 * n / beasts.size(), "UI_BOOT_BEASTS")
 	await _step(0.7, "UI_BOOT_TOWN")
@@ -47,11 +53,18 @@ func _hero_here() -> void:
 
 func _open() -> void:
 	var tree := get_tree()
-	var main: Node = (load(MAIN) as PackedScene).instantiate()
+	for i in SCRIPTS.size():
+		_kept.append(load("res://game/scripts/%s.gd" % SCRIPTS[i]))
+		await _step(0.7 + 0.07 * (i + 1) / SCRIPTS.size(), "UI_BOOT_TOWN")
+	var scene: PackedScene = load(MAIN)
+	await _step(0.78, "UI_BOOT_TOWN")
+	var main: Node = scene.instantiate()
+	await _step(0.8, "UI_BOOT_TOWN")
 	tree.root.add_child(main)
 	tree.current_scene = main
-	_tell(0.9, "UI_BOOT_LANTERNS")
-	await _warm(main)
+	_tell(0.88, "UI_BOOT_LANTERNS")
+	process_mode = Node.PROCESS_MODE_ALWAYS # Açılış menüsü oyunu durdurur.
+	await Warm.run(main, func(at: float) -> void: _tell(0.88 + 0.12 * at, "UI_BOOT_LANTERNS"))
 	if OS.has_feature("web"):
 		JavaScriptBridge.eval("window.diyarHazir && window.diyarHazir()", true)
 		queue_free()
@@ -63,30 +76,6 @@ func _open() -> void:
 	fade.chain()
 	fade.tween_property(_screen, "modulate:a", 0.0, 0.5)
 	fade.tween_callback(queue_free)
-
-## Canavarların gölgelendiricisi ilk çizimde derlenir. Perde arkasında her türden bir tane çizdirilir;
-## yoksa oyun ilk canavarı gördüğü anda takılırdı.
-func _warm(main: Node) -> void:
-	process_mode = Node.PROCESS_MODE_ALWAYS # Açılış menüsü oyunu durdurur.
-	var shown: Array[Node3D] = []
-	var hero: Node3D = main.get("player")
-	for layer: MultiMesh in main.get("swarm_view").warm_layers():
-		var one := MultiMesh.new()
-		one.transform_format = layer.transform_format
-		one.use_colors = layer.use_colors
-		one.use_custom_data = layer.use_custom_data
-		one.mesh = layer.mesh
-		one.instance_count = 1
-		one.set_instance_transform(0, Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * 0.2), hero.global_position))
-		var node := MultiMeshInstance3D.new()
-		node.multimesh = one
-		main.add_child(node)
-		shown.append(node)
-	for i in 4:
-		await get_tree().process_frame
-	for node in shown:
-		node.queue_free()
-	await get_tree().process_frame
 
 func _step(ratio: float, key: String) -> void:
 	_tell(ratio, key)

@@ -131,6 +131,8 @@ Her satır bir süs öbeğidir (`prop_groups.gd` ya da benzeri). **Tepki** ve **
 | 45 | her yer | yıkılan sütunun altından çıkan pul | adresler duvarlara işlenmişti | vurunca döner, sahibinin yüzü üstte kalır | toplanır, tek altın |
 | 46 | her yer | kestiğin canavarın yanında bazen ulaşan mektup | *varır* | mektup açılınca yeşil ışığın son zerresi altına döner | okunan mektup günlükte kalır |
 
+**Oyunda çalışan tepkiler (T-F15 D5):** 7, 8, 9 (buhar), 22 (vardiya bitince sönen raf), 23, 25, 32, 33, 35-43. Öbür satırlarda süs öbeği vardır ya da hiç yoktur; tepkisi yazılmamıştır (10: çizmeler kapı modelinin parçasıdır, ayrılmadan kalkamaz).
+
 ## Dünya oyuncuya nasıl tepki verir
 - Boss öldükçe köyde ışık artar, düşen uçtaki ev geri gelmez ama kazıkla tutturulur, nüfus tahtası değişir, Hüsnü'nün sergisine o perdenin malı gelir.
 - Kişiler kahramanı tanır (`NPC_nnn_HI_CHR_nnn`, ilk konuşmada bir kez), sonra sıradaki `IDLE` sözünü söyler; yeni perde açılınca `ACT_n` sözü öne geçer.

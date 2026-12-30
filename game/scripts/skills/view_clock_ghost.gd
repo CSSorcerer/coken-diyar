@@ -19,7 +19,7 @@ func setup(rig: Node3D) -> void:
 	_rig = rig
 	var bank := PoseBank.of(rig.model_id)
 	_clips = bank["clips"]
-	var mesh := (bank["lean"] as Mesh).duplicate() as ArrayMesh
+	var mesh := PoseBank.body(rig.model_id, 1).duplicate() as ArrayMesh
 	var mat := ShaderMaterial.new()
 	mat.shader = load("res://game/shaders/hayal.gdshader")
 	mat.set_shader_parameter("pozlar", bank["texture"])

@@ -1,9 +1,9 @@
 {
  "id": "BOS_002",
  "ad": "Parşömen Ana",
- "can": 2900,
+ "can": 3500,
  "hiz": 0.9,
- "hasar": 24,
+ "hasar": 21,
  "evre_esikleri": [
   0.7,
   0.4
@@ -23,7 +23,7 @@
  ],
  "direnc": {
   "zehir": 1.0,
-  "ates": -0.25
+  "ates": -0.15
  },
  "cagri_sinir": 16,
  "hamleler": [

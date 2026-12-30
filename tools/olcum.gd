@@ -59,7 +59,7 @@ func _stand(at: Vector3, town: bool) -> void:
 		return
 	var kinds: Array = ["ENM_002", "ENM_003", "ENM_004", "ENM_005", "ENM_006", "ENM_001"] # 1. perdede hepsi; sonra bölgenin kendi canavarları.
 	if int(map_of(main.map_id).get("perde", 1)) > 1:
-		kinds = main.Acts.living(root.get_node("Db"), map_of(main.map_id), "dusmanlar")
+		kinds = main.road.office.kinds if main.road.office.n > 0 else main.Acts.living(root.get_node("Db"), map_of(main.map_id), "dusmanlar")
 	for i in 50:
 		var spot: Vector3 = at + Vector3.RIGHT.rotated(Vector3.UP, i * 0.7) * (3.0 + i * 0.12)
 		main.swarm_view.swarm.spawn(kinds[i % kinds.size()], main.room.nearest_safe(spot), 0.0)
@@ -155,6 +155,9 @@ func _process(_delta: float) -> bool:
 		if safe and args[0] != "kasaba": # Konak
 			main.town.enter(Vector3.INF, args[0])
 		elif not safe:
+			if OS.has_environment("KAT"): # Oyun sonunun derin katı: KAT=18 bash tools/olcum.sh MAP_020 0
+				main.road.office.next = int(OS.get_environment("KAT"))
+				main.road.office.order = (root.get_node("Db").get_data("MAP_020")["kademe"]["serhler"] as Dictionary).keys()
 			main.load_map(args[0])
 			main.town.return_at = Vector3.INF
 			main.town._set_zone(false)

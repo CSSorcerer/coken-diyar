@@ -1418,6 +1418,8 @@
     ]
    ]
   },
+  "olu_mektuplar": {"yatak": "MUS_022", "yatak_db": -1, "zemin": "tas", "oda": 0.95, "sonum": 0.25, "islak": 0.28, "yankilar": [[0.07, -8], [0.18, -11], [0.37, -16]], "muzik": {"sakin": ["MUS_021"], "savas": ["MUS_021", "MUS_002"]}, "tekil": [["uzak_cark", 7, 18, "uzak"], ["orman_kagit", 6, 16, "cevre"], ["uzak_tik", 12, 26, "cevre"], ["uzak_yikim", 40, 90, "uzak"], ["ocak", 8, 20, "fener"]]},
+  "kayip_esya": {"yatak": "MUS_018", "yatak_db": 0, "zemin": "tas", "oda": 0.6, "sonum": 0.7, "islak": 0.12, "yankilar": [[0.11, -15], [0.27, -21]], "muzik": {"sakin": ["MUS_019"], "savas": ["MUS_019", "MUS_002"]}, "tekil": [["ip_gerilir", 10, 26, "cevre"], ["damla", 4, 12, "cevre"], ["uzak_tik", 18, 40, "uzak"], ["zincir", 40, 100, "uzak"], ["ocak", 4, 10, "fener"]]},
   "konak_gelgit": {
    "yatak": "MUS_018",
    "yatak_db": 0,
@@ -11218,6 +11220,27 @@
     -14,
     3.0
    ]
+  },
+  "tebesir": {
+   "ses": [
+    "SFX_066"
+   ],
+   "ton": 1.7,
+   "perde": 0.05,
+   "en_cok": 1,
+   "bekleme": 1.0,
+   "onem": 3
+  },
+  "koli_isinir": {
+   "ses": [
+    "SFX_111"
+   ],
+   "ton": 1.6,
+   "db": -7,
+   "perde": 0.02,
+   "en_cok": 1,
+   "bekleme": 2.0,
+   "onem": 5
   },
   "sayfa_cevrilir": {
    "ses": [

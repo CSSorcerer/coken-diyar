@@ -1,8 +1,9 @@
 extends RefCounted
 ## Kişinin sıradaki sözü (GDD 16). Sıra: kahramanı tanır (HI_CHR), yenilen bossu duyar (BOS), işini anlatır (TALK),
-## yeni perdeyi söyler (ACT), süren işi sorar (WAIT) ve boş zamanında IDLE sözlerini döndürür.
+## dünyanın bu hâlini söyler (T2, T3, TESLIM, IADE: core/world.gd), yeni perdeyi söyler (ACT), süren işi sorar (WAIT) ve boş zamanında IDLE sözlerini döndürür.
 ## Bir kez söylenenler `journey.heard`da durur ve kayda girer.
 
+const World := preload("res://game/scripts/core/world.gd")
 const Acts := preload("res://game/scripts/core/acts.gd")
 
 var _turn := {} ## Kişi -> döngüdeki sırası.
@@ -16,6 +17,8 @@ func next(npc: String, hero_class: String, journey: RefCounted, quests: RefCount
 		if exists(key) and journey.mark(journey.heard, key):
 			return key
 	var pool: Array = []
+	if World.voice() != "" and exists("%s_%s" % [npc, World.voice()]):
+		pool.append("%s_%s" % [npc, World.voice()])
 	for id: String in quests.state:
 		if quests.status(id) == "aktif" and quests.defs[id]["veren"] == npc and exists(id + "_WAIT"):
 			pool.append(id + "_WAIT")
@@ -30,6 +33,8 @@ func next(npc: String, hero_class: String, journey: RefCounted, quests: RefCount
 
 func _once(npc: String, hero_class: String, journey: RefCounted, quests: RefCounted) -> Array:
 	var out := ["%s_HI_%s" % [npc, hero_class]]
+	if World.voice() != "":
+		out.append("%s_%s" % [npc, World.voice()])
 	for plan: Dictionary in Acts.all():
 		if journey.bosses.has(plan["boss"]):
 			out.append("%s_%s" % [npc, plan["boss"]])

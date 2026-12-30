@@ -3,6 +3,7 @@
  "ad": "Yosunkapı Konağı",
  "perde": 2,
  "guvenli": true,
+ "canli": "konak",
  "gorunum": "konak_orman",
  "coken": false,
  "cokme_aralik": 0,

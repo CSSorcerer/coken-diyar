@@ -56,7 +56,13 @@ func tile_at(pos: Vector3) -> int:
 	var y := clampi(floori(pos.z / tile_size + grid.height * 0.5), 0, grid.height - 1)
 	return y * grid.width + x
 
+## Haritanın dışı duvardır: tile_at kenar karosunu verdiği için ayrıca sorulur (canavar dışarı itilip vurulmaz oluyordu).
+func outside(pos: Vector3) -> bool:
+	return absf(pos.x) >= grid.width * tile_size * 0.5 or absf(pos.z) >= grid.height * tile_size * 0.5
+
 func is_blocked(pos: Vector3) -> bool:
+	if outside(pos):
+		return true
 	return grid.state[tile_at(pos)] == TileGrid.SUTUN
 
 ## Yarıçaptaki karoları çatlatır (yalnız çöken bölgede).
@@ -84,6 +90,8 @@ func farthest(from: Vector3) -> Vector3:
 
 func is_walkable(pos: Vector3) -> bool:
 	var s := grid.state[tile_at(pos)]
+	if outside(pos):
+		return false
 	return s == TileGrid.SAGLAM or s == TileGrid.UYARI
 
 func is_solid(pos: Vector3) -> bool:

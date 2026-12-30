@@ -19,6 +19,7 @@ const sunucu = http.createServer((q, r) => {
  if (!b) { r.writeHead(404); r.end(); return; }
  const m = /bytes=(\d+)-/.exec(q.headers.range || '');
  const bas = m ? Number(m[1]) : 0;
+ if (bas && bas >= b.length) { r.writeHead(416, { 'Content-Range': `bytes */${b.length}` }); r.end(); return; } // Gerçek sunucu gibi.
  if (m) aralik++;
  r.writeHead(m ? 206 : 200, { ETag: '"a"', 'Content-Length': b.length - bas });
  if (kes > 0) { kes--; r.write(b.subarray(bas, bas + 3e6), () => setTimeout(() => r.destroy(), 50)); } else r.end(b.subarray(bas));
@@ -96,6 +97,11 @@ for (const no of PERDE) {
  kasa.clear(); s = sayfa(); s.window.diyarYaz = yaz;
  s.window.diyarPaket(no);
  bak(`${ad} yayın yenilenince -2`, (await bekleDurum(s, no)).at(-1) === -2 && !s.yenilendi && kasa.size === 0);
+ // Yenisi daha kısaysa sunucu "o bayt yok" (416) der: bağlantı kopmuş gibi dakikalarca denenmez (H6).
+ dosya['/' + ad] = asil.subarray(0, asil.length - 9);
+ kasa.clear(); s = sayfa(); s.window.diyarYaz = yaz;
+ s.window.diyarPaket(no);
+ bak(`${ad} yenisi kısaysa da -2`, (await bekleDurum(s, no)).at(-1) === -2 && kasa.size === 0);
  dosya['/' + ad] = asil;
  // Dosya yayında yok: -1; geri gelince yeniden istenebilir.
  delete dosya['/' + ad];
@@ -112,6 +118,16 @@ bak('kahraman paketleri yayında (102, 103)', KAHRAMAN.includes(102) && KAHRAMAN
  for (const no of KAHRAMAN) s.window.diyarPaket(no);
  const son = []; for (const no of KAHRAMAN) son.push((await bekleDurum(s, no)).at(-1));
  bak('iki kahraman birlikte istenince ikisi de birebir iner', son.every((d) => d === 2) && KAHRAMAN.every((no) => fs3[`/paket_${no}.pck`]?.equals(dosya[`/paket_${no}.pck`])));
+}
+// Açılışta kahraman paketi bayat çıktı (H6): beklemek boşunadır, yenileme düğmesi çıkar; düğme sayfanın tazesini ister.
+{
+ s = sayfa();
+ const dolap = []; s.document.createElement = () => { const o = { style: {}, append() {} }; dolap.push(o); return o; };
+ if (s.window.diyarBayat) s.window.diyarBayat('The road was redrawn.', 'Reload the page');
+ const dugme = dolap.find((o) => o.onclick);
+ bak('bayat açılışta yenileme düğmesi', dugme?.textContent === 'Reload the page' && s.ogeler.hata.style.display === 'block');
+ dugme?.onclick();
+ bak('düğme taze sayfa ister', String(s.yenilendi).startsWith('/?t='));
 }
 bak('listede olmayan perde -1', (s.window.diyarPaket(9), s.window.diyarPaketDurum(9)) === -1);
 // --- Ses kilidi ve bekçi (kabuk.html: diyarSes), sahte Web Audio ile. ---

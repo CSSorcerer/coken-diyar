@@ -114,11 +114,11 @@ function cubuk(oran, sol, sag) {
  if (sag !== undefined) el('sag').textContent = sag;
 }
 
-function hata(baslik, metin, dugme) {
+function hata(baslik, metin, dugme, bas = () => location.reload()) {
  const h = el('hata');
  h.textContent = '';
  h.append(Object.assign(document.createElement('h2'), { textContent: baslik }), Object.assign(document.createElement('div'), { textContent: metin }));
- if (dugme) h.append(Object.assign(document.createElement('button'), { textContent: dugme, onclick: () => location.reload() }));
+ if (dugme) h.append(Object.assign(document.createElement('button'), { textContent: dugme, onclick: bas }));
  h.style.display = 'block';
  document.querySelector('footer').style.visibility = 'hidden';
 }
@@ -161,6 +161,7 @@ async function akit(ad, p, ver, say = (n) => { inen[ad] = n; indirmeYaz(); }) {
  while (n < p.b) {
   try {
    const r = await asilFetch(url, n && kimlik ? { headers: { Range: `bytes=${n}-`, 'If-Range': kimlik } } : {});
+   if (r.status === 416 && n) break; // Dosya elimizdekinden uzun değil, listedekinden kısa: yenisi yayınlanmış.
    if (r.status === 404) throw Object.assign(new Error('yok'), { kalici: true });
    if (!r.ok) throw new Error('HTTP ' + r.status);
    kimlik = r.headers.get('ETag') || '';
@@ -200,11 +201,14 @@ async function akit(ad, p, ver, say = (n) => { inen[ad] = n; indirmeYaz(); }) {
  }
 }
 
+// Adres değişince ara bellekteki eski sayfa gelmez.
+function tazeSayfa() { location.replace(location.pathname + '?t=' + Date.now() + (diyarSes.deney ? '&ses=1' : '')); }
+
 function tazele() {
  let once = true;
  try { once = sessionStorage.getItem('taze') === '1'; sessionStorage.setItem('taze', '1'); } catch (e) { /* gizli pencere */ }
  if (once) return; // İkinci kez de uymadı: saklamadan devam et, oyun yine açılabilir.
- location.replace(location.pathname + '?t=' + Date.now() + (diyarSes.deney ? '&ses=1' : ''));
+ tazeSayfa();
  return new Promise(() => {});
 }
 
@@ -315,6 +319,8 @@ diyarSes.deney = /[?&]ses=1\b/.test(location.search || ''); // Ses deneyi: tools
 // --- Oyunun kendisi bu ikisini çağırır (boot.gd). ---
 let bekci = 0;
 window.diyarAdim = (oran, yazi) => { if (!el('acilis')) return; cubuk(0.85 + 0.15 * oran, yazi, ''); clearTimeout(bekci); bekci = setTimeout(window.diyarHazir, 30000); };
+// Açılışta beklenen kahraman paketi eski sürümünmüş (boot.gd): beklemek boşuna, taze sayfa ister.
+window.diyarBayat = (yazi, dugme) => { clearTimeout(bekci); hata('The road has changed', yazi, dugme, tazeSayfa); };
 window.diyarHazir = () => {
  if (!el('acilis')) return;
  clearTimeout(bekci); clearInterval(sozSaat);

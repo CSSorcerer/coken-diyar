@@ -47,13 +47,26 @@ func _ready() -> void:
 	_open()
 
 ## Kayıttaki kahramanın dosyaları ayrı pakette olabilir (web): gelmeden sahne kurulmaz.
+## Sayfa açıkken yeni sürüm yayınlandıysa paket artık inmez: beklenmez, sayfayı yenileme düğmesi çıkar.
 func _hero_here() -> void:
 	var who := Save.active_class()
 	var pack: int = PackList.pack_of(who)
+	var stale := false
 	while not Packs.has_hero(who):
+		if Packs.state == Packs.STALE:
+			if not stale:
+				stale = true
+				_tell_stale()
+			await get_tree().process_frame
+			continue
 		Packs.fetch(pack)
 		_tell(0.0, "UI_HERO_LOST" if Packs.lost else "UI_HERO_WAIT", int(Packs.ratio(pack) * 100.0))
 		await get_tree().process_frame # Kare kare: indirme biter bitmez geçer.
+
+func _tell_stale() -> void:
+	_line.text = tr("UI_ROAD_STALE")
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("window.diyarBayat && window.diyarBayat(%s, %s)" % [JSON.stringify(_line.text), JSON.stringify(tr("UI_ROAD_RELOAD"))], true)
 
 func _open() -> void:
 	var tree := get_tree()

@@ -14,8 +14,16 @@ func _ready() -> void:
 	Audio.ambience.set_process(false)
 	_quiet_ambience()
 	_js("sesYaz('game ready; buses: ' + %s)" % JSON.stringify(_buses()))
-	while OS.has_feature("web") and _js("!!window.sesBasildi && diyarSes.ctx.state === 'running'") != true:
-		await get_tree().create_timer(0.2).timeout
+	var turns := 0
+	while OS.has_feature("web"):
+		var state: Variant = _js("(window.sesBasildi ? 'basildi ' : 'bekle ') + diyarSes.ctx.state")
+		if turns % 120 == 0:
+			_say("wait loop, turn %d, saw %s (type %d), clock %d ms" % [turns, state, typeof(state), Time.get_ticks_msec()])
+		if str(state) == "basildi running":
+			break
+		turns += 1
+		await get_tree().process_frame
+	_say("unlocked, steps begin")
 	await _wait(1.5) # Kilit açılırken birikenler dağılsın.
 	await _step("nothing plays", false, 1.0, Callable())
 	await _round("SAMPLE")
@@ -63,8 +71,14 @@ func _step(title: String, loud: bool, time: float, act: Callable) -> void:
 	if not OS.has_feature("web"):
 		print(line)
 
+## Saat gerçek zamana bakar, kare kare bekler.
 func _wait(time: float) -> void:
-	await get_tree().create_timer(time).timeout
+	var until := Time.get_ticks_msec() + int(time * 1000.0)
+	while Time.get_ticks_msec() < until:
+		await get_tree().process_frame
+
+func _say(text: String) -> void:
+	_js("sesYaz(%s)" % JSON.stringify(text))
 
 func _quiet_music() -> void:
 	Audio.music_box.mood = ""

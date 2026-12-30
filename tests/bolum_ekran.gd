@@ -6,6 +6,7 @@ const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 var t: SceneTree
 
 func test_dokunma_parmaklari() -> void:
+	(load("res://game/scripts/core/input_setup.gd") as GDScript).ensure() # Pay bölünmesi değişince de tuşlar kurulu olsun.
 	var pad: Control = load("res://game/scripts/ui/touch_controls.gd").new()
 	pad.size = Vector2(1560, 720)
 	t.root.add_child(pad)

@@ -1971,6 +1971,7 @@ UI_OFFICE_STAIRS,Floor cleared. The stairs are open.
 UI_OFFICE_CLEAR,Floor cleared. The stairs are open.
 UI_OFFICE_DOOR,"The stairs: go down, or take your parcel"
 UI_OFFICE_OPEN,New waypoint: Dead Letter Office
+UI_EXTRA_OPEN,New waypoint: %s
 UI_OFFICE_DONE,Floor %d cleared
 UI_OFFICE_PARCEL,This floor's parcel
 UI_OFFICE_POSTED,You already have this floor's parcel. There is another one below.

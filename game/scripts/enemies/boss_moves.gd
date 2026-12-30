@@ -15,6 +15,7 @@ const KINDS := {
 	"geri_sar": preload("res://game/scripts/enemies/moves/geri_sar.gd"), "isinlan_vur": preload("res://game/scripts/enemies/moves/isinlan_vur.gd"),
 }
 const Last := preload("res://game/scripts/enemies/last_master.gd")
+const OWN := {"BOS_005": preload("res://game/scripts/enemies/sorting_engine.gd"), "BOS_006": preload("res://game/scripts/enemies/stray_house.gd")} ## Ek bossların hamleden bağımsız kuralı: tick, holds, open.
 const IMPACT := 0.7 ## Klibin darbe anı; `klip_sn` yazılmamışsa boyu buradan çıkar.
 enum { WAVE = 2, AREA = 4, PATH = 5, WRITING = 6, PULL = 7, CONE = 8 } ## leke.gdshader türleri.
 
@@ -56,6 +57,8 @@ static func area(s: RefCounted, i: int, now: Dictionary, what: String, at: Vecto
 static func tick_signs(s: RefCounted, delta: float) -> void:
 	s.Act3.Carts.tick(s, delta)
 	Last.tick(s, delta)
+	for rule: GDScript in OWN.values():
+		rule.tick(s, delta)
 	for n in range(s.signs.size() - 1, -1, -1):
 		s.signs[n]["left"] -= delta
 		if s.signs[n]["left"] <= 0.0:
@@ -130,7 +133,7 @@ static func forget(s: RefCounted, i: int) -> void:
 
 static func act(s: RefCounted, i: int, delta: float, hero: Vector3, data: Dictionary) -> void:
 	var m: Dictionary = s.mind[i]
-	if Last.holds(s, i, delta):
+	if Last.holds(s, i, delta) or (OWN.has(s.kind[i]) and OWN[s.kind[i]].holds(s, i, delta)):
 		return
 	var stage := 1
 	for limit: float in data["evre_esikleri"]:

@@ -8,7 +8,7 @@ const Acts := preload("res://game/scripts/core/acts.gd")
 const SHEET := Rect2(120, 96, 1040, 590)
 const PLACES := {"MAP_011": "yer_konak", "MAP_012": "yer_patika", "MAP_002": "yer_orman", "MAP_013": "yer_kovuk", "MAP_014": "yer_halka",
 	"MAP_015": "yer_kuyu", "MAP_016": "yer_ayaz", "MAP_003": "yer_maden", "MAP_017": "yer_damar", "MAP_018": "yer_gol", "MAP_019": "yer_iskele",
-	"MAP_004": "yer_sehir", "MAP_006": "yer_ocak", "MAP_005": "yer_kule", "MAP_021": "yer_kadran", "MAP_020": "zarf_bos"} ## road_ink.gd'deki resmi; öbürleri ui_kit.gd: MARKS.
+	"MAP_004": "yer_sehir", "MAP_006": "yer_ocak", "MAP_005": "yer_kule", "MAP_021": "yer_kadran", "MAP_020": "zarf_bos", "MAP_031": "yer_konak"} ## road_ink.gd'deki resmi; öbürleri ui_kit.gd: MARKS.
 
 var main: Node
 var db: Node ## Boşsa oyunun Db'si (sınamada elle verilir).
@@ -44,7 +44,8 @@ func reached(n: int) -> bool:
 
 ## Perdenin durakları; Ölü Mektuplar Dairesi yalnız taşı uyanınca görünür (QST_026).
 func stops(n: int) -> Array:
-	return Acts.stops(db, n) + (["MAP_020"] if n == Acts.all().size() and main.hero.waypoints.has("MAP_020") else [])
+	var extra: Array = Acts.extras(db).filter(func(e: Dictionary) -> bool: return int(e.get("perde", 0)) == n and main.hero.waypoints.has(e["harita"])).map(func(e: Dictionary) -> String: return e["harita"])
+	return Acts.stops(db, n) + extra + (["MAP_020"] if n == Acts.all().size() and main.hero.waypoints.has("MAP_020") else [])
 
 ## Gidilecek tek yer varsa sormadan gider.
 func open() -> void:

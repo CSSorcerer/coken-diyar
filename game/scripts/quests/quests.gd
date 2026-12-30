@@ -8,6 +8,7 @@ signal spoiled(id: String) ## Taşınan şey zamanında varmadı ya da döküld�
 var defs := {} ## QST kimliği -> veri.
 var place := "" ## Kahramanın bulunduğu bölge; `bolge` yazan görevler yalnız orada sayar.
 var beaten: Array = [] ## Yenilmiş bosslar (journey.bosses): boss görevi sonradan alınırsa hazır başlar.
+var tier := 0 ## Kaçıncı deneme (0-2): `en_az_deneme` yazan görev ondan önce verilmez.
 var state := {} ## QST kimliği -> {"durum": String, "sayi": int, "yer": [bölge], "kalan": sn, "bos": kap boşaldı}
 
 func status(id: String) -> String:
@@ -51,7 +52,7 @@ func offer_of(npc: String) -> String:
 		if status(id) == "hazir" and receiver(id) == npc:
 			return id
 	for id: String in defs:
-		if status(id) == "yok" and defs[id]["veren"] == npc and (not defs[id].has("sonra_boss") or beaten.has(defs[id]["sonra_boss"])):
+		if status(id) == "yok" and defs[id]["veren"] == npc and tier >= int(defs[id].get("en_az_deneme", 0)) and (not defs[id].has("sonra_boss") or beaten.has(defs[id]["sonra_boss"])):
 			return id
 	return ""
 

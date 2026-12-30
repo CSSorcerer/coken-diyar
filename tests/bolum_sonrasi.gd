@@ -114,6 +114,7 @@ func test_kayit() -> void:
 	j.kat = 7
 	j.emanet = [{"item": "ITM_001"}]
 	j.emanet_altin = 50
+	j.koli = {"altin": 9, "esyalar": [{"item": "ITM_002"}], "mektup": "LETTER_02"}
 	var kept := Attempts.fold({"zorluk": "normal", "yolculuk": j.pack()}, {})
 	t.check(kept["yolculuk"]["kat"] == {"normal": 7}, "kat denemeye yazılmalı")
 	var hard := kept.duplicate(true)
@@ -124,6 +125,7 @@ func test_kayit() -> void:
 	var back := Journey.new()
 	back.unpack(JSON.parse_string(JSON.stringify(Attempts.unfold(kept)["yolculuk"])))
 	t.check(back.kat == 7 and back.letters == ["LETTER_01"], "geri okununca aynı")
+	t.check(int(back.koli["altin"]) == 9 and back.koli["esyalar"].size() == 1 and back.koli["mektup"] == "LETTER_02", "alınmamış kat kolisi kayıtta kalmalı")
 
 func test_gorev_yinelenir() -> void:
 	var db: Node = t._db()

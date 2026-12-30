@@ -2,7 +2,7 @@ extends SceneTree
 ## Arayüz ekranlarının oyun içi resimleri: `bash tools/vitrin_arayuz.sh <ekran,ekran|hepsi> <klasör> [dokun] [MAP_xxx]`.
 ## Ekranlar: baslik ayar hud borc (KAHRAMAN=CHR_005) canta canta2 karakter yetenek yetenek2 gorev gorev2 satici sandik gecit tus ipucu kol yok (arayüzsüz: çizim farkı için) harita harita2 acilis kapanis gecit2 mektup (4. perde: acilis4 gecit4 konakgorev4 konak4 soz4 memur4 yusuf4 elif4 satici4 defter4) (3. perde: acilis3 kapanis3 gecit3 konakgorev3 soz3 mektup3 corba) konakgorev soz olum seviye bolge boss. Her resimde o andaki çizim çağrısını da yazar.
 
-const ALL := ["satici2", "sandik2", "raf2", "hud", "bolge", "seviye", "canta", "canta2", "karakter", "yetenek", "yetenek2", "gorev", "gorev2", "satici", "sandik", "gecit", "dustu", "tus", "ayar", "harita", "harita2", "tezgah", "kumar", "kahraman", "yeni", "yetenek3", "boss", "ipucu", "kol", "acilis", "kapanis", "gecit2", "mektup", "konakgorev", "soz", "olum"]
+const ALL := ["satici2", "sandik2", "raf2", "hud", "bolge", "seviye", "canta", "canta2", "karakter", "yetenek", "yetenek2", "gorev", "gorev2", "satici", "sandik", "gecit", "dustu", "tus", "ayar", "harita", "harita2", "tezgah", "kumar", "kahraman", "yeni", "yetenek3", "boss", "ipucu", "kol", "acilis", "kapanis", "gecit2", "mektup", "konakgorev", "soz", "olum", "canta_kilit", "satici_kilit", "satici_geri", "geride"]
 
 var main: Node
 var n := 0
@@ -74,6 +74,27 @@ func _open(what: String) -> void:
 		"satici2", "sandik2", "raf2": # Telefonda seçilen eşyanın kaydı.
 			main.town.screen.open("sandik" if what == "sandik2" else "satici")
 			main.town.screen._pick(2 if what == "raf2" else 1, "raf" if what == "raf2" else "canta", func(_i: int) -> void: pass)
+		"canta_kilit": # Kilitli eşyalar; seçilenin düğmesi "Unlock".
+			for k: int in [0, 4, 6]:
+				main.inventory.bag[k]["esya"]["kilit"] = true
+			main.inventory.equipped["silah"]["kilit"] = true
+			ui.get_node("Envanter").toggle()
+			ui.get_node("Envanter").select({"sira": 0})
+		"satici_kilit", "satici_geri": # Kilitli satılmaz; satılan geri alınır.
+			main.inventory.bag[0]["esya"]["kilit"] = true
+			main.town.screen.open("satici")
+			if what == "satici_kilit":
+				main.town.screen._sell(0)
+			else:
+				for k in 3:
+					main.town.screen._sell(1)
+				main.town.screen._turn()
+		"geride": # Bölgeden ayrılırken yerde kalanlar.
+			main.town.travel_screen.leaving.on = true
+			for k in 6:
+				main.ground_loot.drop({"tur": "esya", "esya": {"item": ["ITM_009", "ITM_014", "ITM_020", "ITM_004", "ITM_016", "ITM_008"][k], "nadirlik": ["nadir", "benzersiz", "set", "nadir", "benzersiz", "nadir"][k], "ekler": [], "tanimli": k != 3}}, main.start_at)
+			main.town.travel_screen.leaving.ask(func() -> void: pass)
+			main.ground_loot.clear()
 		"gecit", "dustu":
 			main.town.fallen = "MAP_008" if what == "dustu" else ""
 			main.town.travel_screen.open()

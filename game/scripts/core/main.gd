@@ -199,7 +199,7 @@ func _setup_loot(denge: Dictionary) -> void:
 			ground_loot.drop(entry, where))
 	$Ui/Envanter.inventory = inventory
 	$Ui/Envanter.on_drop = func(item: Dictionary) -> void:
-		ground_loot.drop({"tur": "esya", "esya": item}, player.position)
+		ground_loot.drop({"tur": "esya", "esya": item, "atildi": true}, player.position)
 
 func _setup_skills() -> void:
 	var book: RefCounted = skill_view.book

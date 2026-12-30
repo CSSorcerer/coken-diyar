@@ -211,7 +211,7 @@ ITM_021_NAME,Night Shift Gloves
 ITM_022_NAME,Night Shift Belt
 SET_001_NAME,Night Shift
 UI_SET_PIECES,pieces
-UI_BAG_HINT,"Click an item to read its tag. Right-click equips, dragging moves it; let go outside the bag and it falls to the ground."
+UI_BAG_HINT,"Click an item to read its tag. Right-click equips, dragging moves it; let go outside the bag and it falls to the ground. Middle-click or L locks it: no selling, no dropping."
 UI_SELL_FOR,Sells for
 MAP_009_NAME,Graveyard Road
 UI_MAP,Map
@@ -826,7 +826,7 @@ UI_STAT_KIS_YOLU,Slow from Road skills
 UI_ACT_SKILL_3,Skill 3
 UI_ACT_SKILL_4,Skill 4
 UI_FX_BAGLI,Held fast: dash to break free
-UI_BAG_HINT_TOUCH,Tap an item to read its tag.
+UI_BAG_HINT_TOUCH,Tap an item to read its tag. A locked item cannot be sold or dropped.
 UI_LEVEL_UP,Level gained
 UI_GATE,Portal
 UI_BELT,Potions (health + mana)
@@ -2059,3 +2059,13 @@ UI_SELL,Sell
 UI_BELT_FULL,Belt is full
 UI_STASH_FULL,Stash is full
 UI_DROP_TOWN,Not in town
+UI_LOCK,Lock
+UI_UNLOCK,Unlock
+UI_LOCKED,Locked
+UI_LOCKED_SELL,Locked. Unlock it in your bag.
+UI_BUYBACK,Buy back
+UI_GOODS,Goods
+UI_LEFT_TITLE,Left on the ground
+UI_LEFT_TEXT,"There is no coming back for this. Once you go, all that was left at %s is gone for good."
+UI_GO_BACK,Go back
+UI_LEAVE_IT,Leave it

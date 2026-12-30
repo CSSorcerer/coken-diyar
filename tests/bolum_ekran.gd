@@ -45,6 +45,11 @@ func test_duzen_fare() -> void:
 func test_maymun() -> void:
 	_walk("tests/maymun_oyun.gd", ["7", "160"])
 
+## Başka bölümün sahne yürüyüşü.
+func walk_for(tree: SceneTree, script: String, extra: Array) -> void:
+	t = tree
+	_walk(script, extra)
+
 func _walk(script: String, extra: Array) -> void:
 	var home := OS.get_environment("XDG_DATA_HOME")
 	var temp := OS.get_temp_dir().path_join("ekran_%d_%d" % [OS.get_process_id(), Time.get_ticks_usec()])

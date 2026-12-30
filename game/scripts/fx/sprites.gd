@@ -21,6 +21,7 @@ var rng := RandomNumberGenerator.new()
 var _mm: MultiMesh
 var _mat: ShaderMaterial
 var _ends := PackedFloat32Array() ## Uçan yerlerin bitiş anı.
+var _spots := PackedVector3Array() ## Yerdeki izlerin yeri.
 var _next_ground := 0
 var _next_fly := 0
 var _now := 0
@@ -54,6 +55,8 @@ func setup(limits: Dictionary, level: int, total: int) -> void:
 func clear() -> void:
 	_ends.resize(fly_cap)
 	_ends.fill(-1.0)
+	_spots.resize(ground_cap)
+	_spots.fill(Vector3.INF)
 	for n in _mm.instance_count:
 		_mm.set_instance_transform(n, HIDDEN)
 	_next_ground = 0
@@ -90,7 +93,15 @@ func _write(slot: int, cell: int, mode: int, at: Vector3, speed: Vector3, life: 
 ## Yere iz bırakır; dolunca en eskisinin yerini alır.
 func mark(cell: int, at: Vector3, size: float, life: float, color: Color, yaw := 0.0, light := 0.0, grow := 1.0) -> void:
 	_write(_next_ground, cell, FLAT, Vector3(at.x, 0.11, at.z), Vector3.ZERO, life, size, size * grow, yaw, color, light, 0.0, 0.0, 0.0)
+	_spots[_next_ground] = at
 	_next_ground = (_next_ground + 1) % ground_cap
+
+## Karo düştü: üstündeki izler onunla gider, boşlukta asılı kalmaz.
+func lose(tile: Vector3, half: float) -> void:
+	for n in _spots.size():
+		if absf(_spots[n].x - tile.x) <= half and absf(_spots[n].z - tile.z) <= half:
+			_mm.set_instance_transform(n, HIDDEN)
+			_spots[n] = Vector3.INF
 
 ## Tek resim uçurur. Ortak bütçe doluysa false. `light` 1: ışık, 0: boyalı eşya.
 func fly(cell: int, mode: int, at: Vector3, speed: Vector3, life: float, from: float, to: float, color := Color.WHITE, light := 0.0, gravity := 0.0, drag := 0.0, spin := 0.0, angle := INF) -> bool:

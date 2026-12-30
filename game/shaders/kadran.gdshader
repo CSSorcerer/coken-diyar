@@ -14,6 +14,7 @@ uniform float uyari_y = 0.0;   // Yelkovanınki.
 uniform float kirik = 0.0;     // 0-1: çatlaklar göbekten kıyıya yürür.
 uniform float ince = 1.0;      // 0: düşük kalite, tek sıra çark.
 varying vec3 yer;
+varying float boy_y; // Karonun kendi tabanına göre: düşerken üstü sapsarı kesilmesin.
 
 const float TUR = 6.2831853;
 const float DIS = 13.7;
@@ -65,7 +66,10 @@ vec2 cark(vec2 p, vec2 c, float r, float dis, float hiz) {
 	float yuz = 0.55 + 0.45 * sin(a - an * hiz * 1.0 + 2.2) * smoothstep(r * 0.2, r, l);
 	return vec2(max(max(govde, kol), gobek), yuz * (0.75 + 0.25 * smoothstep(0.0, 0.08, abs(l - r * 0.86))));
 }
-void vertex() { yer = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
+void vertex() {
+	yer = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	boy_y = yer.y - MODEL_MATRIX[3].y;
+}
 
 void fragment() {
 	vec2 p = yer.xz;
@@ -197,10 +201,10 @@ void fragment() {
 	float down = smoothstep(-0.15, -5.0, yer.y);
 	float sonme = min(max(COLOR.r, max(COLOR.g, COLOR.b)), 1.0);
 	float heat = 1.0 - COLOR.a;
-	float gap = smoothstep(0.0, -0.12, yer.y) * smoothstep(-6.0, -0.3, yer.y);
+	float gap = smoothstep(0.0, -0.12, boy_y) * smoothstep(-6.0, -0.3, boy_y);
 	float yansi = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
 	ALBEDO = renk * sonme * 1.25 * (1.0 - down);
 	ROUGHNESS = 1.0;
 	EMISSION = bolge_derin.rgb * down + (renk * (0.16 + 0.55 * isik * max(halka, gobek)) + renk * parla + bolge_kenar.rgb * yansi * 0.10) * (1.0 - down);
-	EMISSION += vec3(1.0, 0.36, 0.06) * heat * (gap * 2.4 + 0.12 + 0.5 * smoothstep(0.7, 1.0, 1.0 - ust));
+	EMISSION += vec3(1.0, 0.36, 0.06) * heat * (gap * 2.4 + 0.24 + 0.5 * smoothstep(0.7, 1.0, 1.0 - ust));
 }

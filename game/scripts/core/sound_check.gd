@@ -30,6 +30,10 @@ func _ready() -> void:
 	if not OS.has_feature("web"):
 		get_tree().quit()
 
+func _process(_delta: float) -> void: # Nabız: motorun karesi dönüyor mu?
+	if Engine.get_process_frames() % 15 == 0:
+		_js("window.sesKare = %d" % Engine.get_process_frames())
+
 func _round(way: String) -> void:
 	for what: String in EVENTS:
 		await _step("%s: event %s (%s)" % [way, what, "Efekt" if Audio.rules[what].has("arayuz") else "Dunya>Efekt"], true, 1.2, _event.bind(what))

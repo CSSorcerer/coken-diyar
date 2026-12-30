@@ -22,6 +22,8 @@ jobs:
         run: |
           godot --headless --script tests/run.gd 2>&1 | tee test.log
           ! grep -q "SCRIPT ERROR" test.log
+          godot --headless --script tests/derlenir.gd 2>&1 | grep -E "HATA|DERLENIR" | tee derlenir.log
+          grep -q ", 0 hata" derlenir.log
       - uses: actions/cache@v4
         with:
           path: ~/.local/share/godot/export_templates

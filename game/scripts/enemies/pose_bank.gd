@@ -82,7 +82,7 @@ static func _row(bones: Skeleton3D, skin: Skin, a: Animation, time: float) -> Pa
 	return out
 
 ## Kemik bilgisini UV2'ye taşır, gözü ve gövdeyi tek yüzeyde toplar; malzeme pozu dokudan okur.
-static func _mesh(source: Mesh, texture: Texture2D, keep: float) -> ArrayMesh:
+static func _mesh(source: Mesh, texture: Texture2D, keep := 1.0) -> ArrayMesh:
 	var lists: Array = []
 	for s in source.get_surface_count():
 		var arrays := source.surface_get_arrays(s)

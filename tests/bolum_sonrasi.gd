@@ -36,7 +36,7 @@ func test_kat_yuzde_on_iki_guclenir() -> void:
 			var plan := Floor.plan(map, n, Floor.notes(ORDER, n, map["kademe"]), rng)
 			var power := Difficulty.power(plan)
 			t.check(before == 0.0 or absf(power / before - 1.12) < 0.001, "%s %d. kat: %.3f" % [tier, n, power / before])
-			t.check(absf(Difficulty.damage_power(plan) - pow(power, 0.66)) < 0.01, "%s hasar gücü" % tier)
+			t.check(absf(Difficulty.damage_power(plan) - pow(power, 0.66) * Difficulty.value("hasar_kat", 1.0)) < 0.01, "%s hasar gücü" % tier)
 			before = power
 	Difficulty.now = was
 	t.check(map == _map(), "kat kurmak bölgenin verisini bozmamalı")

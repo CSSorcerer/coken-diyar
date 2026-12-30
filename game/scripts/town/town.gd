@@ -76,7 +76,7 @@ func home() -> String:
 ## Bulunulan yerin adı.
 func place_name() -> String:
 	if not inside:
-		return tr(main.map_id + "_NAME")
+		return tr(main.map_id + "_NAME") + main.road.office.suffix()
 	return tr("UI_TOWN") if settlement.place == "" else tr(settlement.place + "_NAME")
 
 func _field_nodes() -> Array:
@@ -134,13 +134,13 @@ func current_floor() -> Node3D:
 
 ## Geçitle bir bölgeye gider. Son bölge bırakıldığı gibidir; başkası yeniden kurulur.
 func travel(map: String) -> void:
-	if map != "" and not Packs.open_road(map, travel.bind(map)):
+	if map != "" and not Packs.open_road(map, travel.bind(map)) or main.road.office.gate(map):
 		return
 	if Acts.is_hub(map):
 		enter(Vector3.INF, map)
 		return
 	return_at = Vector3.INF
-	if map != main.map_id:
+	if map != main.map_id or main.road.office.waiting and map == main.road.office.MAP:
 		main.load_map(map)
 	leave()
 
@@ -156,13 +156,18 @@ func next_place() -> String:
 
 func descend() -> void:
 	var next := next_place()
+	if not inside and main.road.office.at_door():
+		return
 	if inside or Acts.is_hub(next):
 		_by_gate = inside
 		travel(next)
 		main.save_game()
 		return
-	if not Packs.open_road(next, descend):
-		return
+	if Packs.open_road(next, descend):
+		pass_to(next)
+
+## Yürüyerek geçilen yeni bölge.
+func pass_to(next: String) -> void:
 	main.load_map(next)
 	return_at = Vector3.INF
 	_set_zone(false)

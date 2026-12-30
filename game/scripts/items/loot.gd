@@ -13,6 +13,7 @@ var class_id := "" ## Yalnız bu sınıfın silahı düşer; boşsa hepsi.
 var level := 12 ## Bölgenin eşya seviyesi; canavarın rütbesi üstüne eklenir.
 var gold_find := 0.0
 var gold_scale := 1.0 ## Bölgenin altın payı (difficulty.gd: enter).
+var due := false ## "Postage Due" şerhi: altın düşmez, eşya iki kat.
 var boss_sure := 1.0 ## Boss'un adlı eşya bırakma şansı.
 var rng := RandomNumberGenerator.new()
 
@@ -164,4 +165,8 @@ func drops(monster: Dictionary, luck: float) -> Array[Dictionary]:
 		if n == 0 and boss:
 			rarity = "benzersiz" if boss_sure >= 1.0 or rng.randf() < boss_sure else "nadir"
 		out.append(_entry(make_item(rarity, at)))
+	if due:
+		out = out.filter(func(e: Dictionary) -> bool: return e["tur"] != "altin")
+		for e: Dictionary in out.filter(func(e: Dictionary) -> bool: return e["tur"] == "esya"):
+			out.append(_entry(make_gem(e["esya"]["nadirlik"], at) if e["esya"]["nadirlik"] in ["tas", "run"] else make_item(e["esya"]["nadirlik"], at)))
 	return out

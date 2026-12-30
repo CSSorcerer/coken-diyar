@@ -71,6 +71,8 @@ func _build() -> void:
 	if hero.difficulty != "normal": # Kaçıncı deneme olduğu ve dirence bindirdiği ceza.
 		var line := "%s · %s %+d%%" % [tr(hero.Difficulty.rules()[hero.difficulty]["ad"]), tr("UI_DIFF_ROW_RESIST"), roundi(hero.Difficulty.value("direnc_cezasi", 0.0, hero.difficulty) * 100.0)]
 		Kit.label(stage, line, Vector2(200, 650), 17, "Murekkep", Kit.WAX, 324.0).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if hero.journey.kat > 0: # Ölü Mektuplar Dairesi'nde inilen en derin kat.
+		Kit.label(stage, tr("UI_OFFICE_DEEPEST") % hero.journey.kat, Vector2(200, 630 if hero.difficulty != "normal" else 644), 17, "Murekkep", Color(Kit.INK, 0.8), 324.0).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	Kit.label(stage, "%s: %d" % [tr("UI_POINTS"), hero.points], Vector2(580, 84), 30, "MurekkepBaslik", Kit.WAX if hero.points > 0 else Kit.INK)
 	for k in Hero.ATTRIBUTES.size():
 		var attribute: String = Hero.ATTRIBUTES[k]

@@ -74,8 +74,17 @@ Birlikte gelmez: `yansitan + atesli`, `isinlanan + ikiz`, `kalkanli + tas` (haks
 - Kahraman setleri (17) Nightmare'tan, "Final Notice" adlı 6 benzersiz yalnız Hell'den.
 
 ## Oyun sonu
-1. **Dead Letter Office (MAP_020):** Night Clerk'ten görev (QST_026, tekrarlı). Rastgele odalı katlar, ocak ve kule takımıyla. Her kat bir öncekinden %12 güçlü; 3 katta bir bütün katı etkileyen **şerh** eklenir ("Handle with Care": kırılan her şey patlar · "Do Not Bend": ışınlanan yok ama hepsi zırhlı · "Postage Due": altın düşmez, eşya iki kat). Kat bitince kahraman ya iner ya ödülünü alıp çıkar; ölürse yalnız o katın ödülü gider. En derin kat kayıtta ve kahraman ekranında durur.
-2. **Teslim edilen mektuplar:** her kat bir `LETTER_nn` parçası; 24'ü tamamlanınca BOS_005 "Addressee Unknown" (planlı) çağrılır.
+1. **Dead Letter Office (MAP_020):** son boss'tan sonra Night Clerk'ten görev (QST_026, tekrarlı); alınınca 4. perdenin haritasında geçit taşı uyanır. Ocak ve kule odalarından rastgele katlar, tek görünüm (`olu_mektuplar`). Her kat bir öncekinden %12 güçlü (can ve tecrübe; hasar güç^0,66). Canavarların %75'i kesilince merdiven açılır: ya inilir ya koli alınıp çıkılır. İnilen katların kolisi yukarı postalanmıştır; **ölünce yalnız o katınki gider** (altın da düşmez, çünkü kata dönülmez). Yeniden girişte 1. kat ya da bitirilen her üç katın sonrası seçilir. En derin kat denemeye özel kaydedilir (`yolculuk.kat`), kahraman ekranında durur; verilmeyi bekleyen koli `yolculuk.emanet`tedir. Sayıların hepsi `MAP_020.json: kademe`, kod `game/scripts/endgame/`.
+   **Şerhler:** 3 katta bir yenisi eklenir, en çok üçü birden geçerlidir (dördüncüsü gelince en eskisinin üstü çizilir); her biri koliye bir eşya ekler. Üstteki şeritte damga olarak hep görünür, kata girince ne yaptığı bir fişte okunur.
+   | Şerh | Bütün katta |
+   |---|---|
+   | Handle with Care | kırılan her şey 0,7 sn sonra patlar (turuncu çember); canavarı da vurur |
+   | Do Not Bend | ışınlanan ve göz kırpan yok, herkes zırhlı |
+   | Postage Due | altın düşmez, eşya iki kat düşer |
+   | Overdue | zemin üç kata yakın sık çöker |
+   | Registered Post | her öbeğin başında bir şampiyon |
+   | Burn After Reading | durmadan kül yağar, Kül Kâtibi hep vardır |
+2. **Mektuplar:** her kat okunmamış bir `LETTER_nn` verir. Defterde (`ui/letters_screen.gd`) her mektubun altında Gece Memuru'nun notu durur: ona ne oldu (`LETTER_nn_FATE`). Yirmi dördü okununca bir kez kapanış açılır (`endgame/letters_close.gd`): zarflar sırayla mühürlenir, defterin son sütunu dolar, 2 yetenek puanı ve altın verilir. Boss çağrılmaz; BOS_005 yalnız kayıtta planlıdır, oyunda sözü geçmez.
 3. **Bölge tekrarı:** temizlenen bölgeler yeni tohumla kurulur, günde değil istendiğinde.
 4. **Beş kahraman, tek sandık:** ikinci kahraman yarı sürede büyür (sandıktaki eşya). Son sahneler her kahramanda farklı bir cümle taşır.
 Süre, seri ya da "her gün gir" zorlaması yok.

@@ -1,12 +1,12 @@
 {
  "id": "MAP_022",
  "ad": "Kayıp Eşya",
- "perde": 5,
+ "perde": 4,
  "gorunum": "kayip_esya",
  "odalar": [
   "ROM_047",
-  "ROM_050",
-  "ROM_038",
+  "ROM_045",
+  "ROM_048",
   "ROM_024"
  ],
  "boyut": [
@@ -19,18 +19,18 @@
  ],
  "dusmanlar": [
   "ENM_010",
-  "ENM_023",
-  "ENM_030"
+  "ENM_030",
+  "ENM_031"
  ],
  "tuzaklar": [],
  "coken": false,
  "cokme_aralik": 0,
  "guc": 6.0,
  "obek": {
-  "sayi": 12,
+  "sayi": 10,
   "boyut": [
-   5,
-   9
+   4,
+   7
   ],
   "sampiyon_sans": 0.6,
   "benzersiz": 3,
@@ -40,6 +40,11 @@
   "giris": "MAP_004",
   "sart": "tek_corap"
  },
+ "paket": 4,
+ "gecitsiz": true,
+ "cikis": "MAP_019",
+ "dayanim": 4.2,
+ "esya_seviyesi": 32,
  "hedef_seviye": [
   22,
   60

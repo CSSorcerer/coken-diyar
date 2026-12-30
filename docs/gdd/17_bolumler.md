@@ -9,7 +9,7 @@ Hikâyesi 16'da. Sayıların tek yeri veri dosyalarıdır (taslak: `data_taslak/
 | 4 The Minute Before | MAP_019 Low Tide Relay | MAP_004 → MAP_006 → MAP_005 → MAP_021 | BOS_004 The Last Postmaster | 19-25 |
 | oyun sonu | (konak 4) | MAP_020 Dead Letter Office, gizli MAP_022 Lost Property | - | 25-60 |
 
-**Karar:** planlı üç tema (Batık Şehir, Kül Ocağı, Saat Kulesi) tek perdede birleşti. Kıyı → mektupların yakıldığı ocak → ocağın döndürdüğü saat: aynı makinenin üç katı. Finalin adı MAP_021. BOS_005 ve BOS_006 planlı kalır (BOS_005 oyun sonuna ayrıldı: "Addressee Unknown", 19).
+**Karar:** planlı üç tema (Batık Şehir, Kül Ocağı, Saat Kulesi) tek perdede birleşti. Kıyı → mektupların yakıldığı ocak → ocağın döndürdüğü saat: aynı makinenin üç katı. Finalin adı MAP_021. BOS_005 ve BOS_006 planlı kalır; oyunda sözleri geçmez.
 
 **Fenerli Köy ana ev olarak kalır:** nitelik sıfırlama, büyük sandık ve bilge yalnız oradadır. Her perdede küçük bir **konak** (relay) vardır: 12x12, savaşsız, satıcı + şifacı + sandık + geçit taşı + Elif. Konağın planı haritasının kendi dosyasındadır (`data/maps/MAP_011.json`: `izgara, sus, kisiler, sandik, gecit, kapi, tabela`; taslaktan `taslak_tasi.py` birleştirir); köyle aynı yoldan kurulur (`town/settlement.gd`). Perdelerin sırası `data/perdeler.json`da: konak, ilk bölge, geçitler, arena, boss. Boss ölünce sonraki konağın geçidi açılır: `ACT_n_CLOSE` → `ACT_n+1_OPEN` → konak.
 
@@ -201,6 +201,7 @@ Her biri tohumla yerleşir, tek yöneticide dizidir, çizimi MultiMesh. Kahraman
 **Görevler:** 020 gemi çanları · 021 sahte fenerler · 022 gönderen adresi · 023 üç regülatör (`durus` kapanır, tuzaklar yarı hızlanır: kule nefes alır) · 024 son teslimat · 025 Elif'in dört pulu (perde başına bir: P1 melek kutusu, P2 on ikinci ulağın çizmesi, P3 yemek masası, P4 bekleme salonu) · 026 ölü mektuplar (tekrarlı).
 
 **Gizli bölge MAP_022 Lost Property:** Sunken City'de bir çamaşır ipinden düşen **tek çorap** (`UI_UNIQUE_SOCK`'un eşi) çantadayken posta sarayındaki dolap açılır. İçerisi diyarın kaybettiği her şeydir: çoraplar, tek küpeler, şemsiyeler, bir köy. Canavarlar kaybolmuş eşyaya bağlıdır; bol ganimet; nadir absürt mizahın tek yoğun yeri. Girişte tek yazı: *Please wait.*
+Oyunda: saat vurunca ipten bir çorap düşer (`mechanics/tales_drawer.gd`), alınınca ortadaki sarayın "LOST PROPERTY" çekmecesi açılır ve hep açık kalır. İçeride on dört raf, her birinin okunan fişi (`data/kayip.json`, `TALE_K_*`, `mechanics/tales_lost.gd`); en uzaktaki bankta çorabın eşi bekler, yanına konunca bir kez adlı eşya ve altın bırakır. Yalnız 4. perdenin canavarlarını kullanır: ek indirme istemez. Çıkışı konağa açılır.
 
 ---
 

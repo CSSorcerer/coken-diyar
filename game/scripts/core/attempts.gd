@@ -3,7 +3,7 @@ extends RefCounted
 ## perde ekranı ve son konak her denemede ayrıdır: dosyada {"normal": ..., "kabus": ...}, oyunda yalnız seçili denemeninki.
 
 const SPLIT := ["gorevler", "gecitler", "sifirlandi"]
-const ROAD := ["boss", "ekran", "konak"] ## `yolculuk` içindekiler. Mektup ve duyulan söz ortaktır.
+const ROAD := ["boss", "ekran", "konak", "kat"] ## `yolculuk` içindekiler. Mektup ve duyulan söz ortaktır.
 
 ## Dosyadaki `kept`in üstüne yazılacak hâl; öbür denemelerin kaydı korunur.
 static func fold(flat: Dictionary, kept: Dictionary) -> Dictionary:

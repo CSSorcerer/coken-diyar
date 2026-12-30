@@ -1,0 +1,194 @@
+{
+ "id": "MAP_020",
+ "ad": "Ölü Mektuplar Dairesi",
+ "perde": 4,
+ "gorunum": "olu_mektuplar",
+ "odalar": [
+  "ROM_050",
+  "ROM_051",
+  "ROM_052",
+  "ROM_053",
+  "ROM_054",
+  "ROM_055",
+  "ROM_056",
+  "ROM_057",
+  "ROM_058",
+  "ROM_059",
+  "ROM_060"
+ ],
+ "boyut": [
+  2,
+  3
+ ],
+ "baslangic": [
+  -12,
+  30
+ ],
+ "dusmanlar": [
+  "ENM_015",
+  "ENM_022",
+  "ENM_030",
+  "ENM_033",
+  "ENM_035",
+  "ENM_036"
+ ],
+ "tuzaklar": [
+  "TRP_015",
+  "TRP_017"
+ ],
+ "coken": true,
+ "cokme_aralik": 9,
+ "guc": 7.0,
+ "cikis": "MAP_020",
+ "obek": {
+  "sayi": 12,
+  "boyut": [
+   2,
+   5
+  ],
+  "sampiyon_sans": 0.4,
+  "benzersiz": 2,
+  "en_az_uzaklik": 13
+ },
+ "mekanik": [
+  {
+   "tur": "durus",
+   "aralik": [
+    14,
+    20
+   ],
+   "sure": 2.0,
+   "uyari": 1.0
+  }
+ ],
+ "kademe": {
+  "not": "Oyun sonu katları (GDD 19). Sayılar buradadır; kod game/scripts/endgame/.",
+  "guc_artis": 0.12,
+  "serh_her": 3,
+  "serh_en_cok": 3,
+  "pay": 0.75,
+  "tur": 3,
+  "boyut": [
+   [
+    1,
+    [
+     [
+      2,
+      2
+     ]
+    ]
+   ],
+   [
+    3,
+    [
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      2
+     ]
+    ]
+   ],
+   [
+    6,
+    [
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      2
+     ]
+    ]
+   ],
+   [
+    10,
+    [
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      3
+     ]
+    ]
+   ]
+  ],
+  "oda_obek": 2.2,
+  "oda_benzersiz": 0.34,
+  "seviye_art": 1,
+  "seviye_en_cok": 46,
+  "odul": {
+   "esya": 1,
+   "serh_esya": 1,
+   "kat_esya": 5,
+   "nadir": 0.55,
+   "adli_her": 3,
+   "altin": 420,
+   "tas_her": 2
+  },
+  "serhler": {
+   "SERH_BAKIM": {
+    "kural": "patlar",
+    "yari": 2.6,
+    "sure": 0.7,
+    "hasar": 20,
+    "canavar": 46
+   },
+   "SERH_KATLAMA": {
+    "kural": "zirhli",
+    "cikar": [
+     "ENM_036"
+    ]
+   },
+   "SERH_TAKSA": {
+    "kural": "taksa"
+   },
+   "SERH_GECIKME": {
+    "harita": {
+     "cokme_aralik": 3.5
+    }
+   },
+   "SERH_TAAHHUT": {
+    "obek": {
+     "sampiyon_sans": 1.0
+    }
+   },
+   "SERH_YAK": {
+    "mekanik": [
+     {
+      "tur": "kul_yagmuru",
+      "aralik": [
+       6,
+       9
+      ],
+      "sure": 5.0,
+      "gorus": 0.6
+     }
+    ],
+    "ekle": [
+     "ENM_033"
+    ]
+   }
+  }
+ },
+ "hedef_seviye": [
+  25,
+  60
+ ],
+ "paket": 5,
+ "dayanim": 4.4,
+ "esya_seviyesi": 35
+}

@@ -23,17 +23,17 @@ static func value(key: String, otherwise := 0.0, id := now) -> float:
 
 ## Bölge gücü: düz çarpan değil üslü eğri; böylece ilk perde kolay, son perde aşılmaz olmaz.
 static func power(map: Dictionary) -> float:
-	return value("carpan", 1.0) * pow(float(map["guc"]), value("us", 1.0)) if now != "normal" else float(map["guc"])
+	return (value("carpan", 1.0) * pow(float(map["guc"]), value("us", 1.0)) if now != "normal" else float(map["guc"])) * float(map.get("kat_guc", 1.0)) # kat_guc: oyun sonu katı (endgame/office_floor.gd).
 
 static func damage_power(map: Dictionary) -> float:
-	return Acts.damage_power(map) if now == "normal" else pow(power(map), float(rules()["hasar_us"])) * value("hasar_kat", 1.0)
+	return Acts.damage_power(map) * pow(float(map.get("kat_guc", 1.0)), float(rules()["hasar_us"])) if now == "normal" else pow(power(map), float(rules()["hasar_us"])) * value("hasar_kat", 1.0)
 
 ## Bölge kurulurken: sürünün ve ganimetin gücü. `again`: bu boss bu denemede daha önce kesildi mi.
 static func enter(main: Node3D, map: Dictionary) -> void:
 	var swarm: RefCounted = main.swarm_view.swarm
 	swarm.power = power(map)
 	swarm.damage_power = damage_power(map)
-	coin = float(map["guc"]) * loot_factor("altin")
+	coin = float(map["guc"]) * float(map.get("kat_guc", 1.0)) * loot_factor("altin")
 	main.loot.gold_scale = coin / swarm.power # Canavarın tecrübesinde bölge gücü zaten var.
 	main.loot.boss_sure = value("boss_tekrar", 1.0) if main.hero.journey.bosses.has(map.get("boss", "")) else 1.0
 

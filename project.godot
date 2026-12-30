@@ -15,6 +15,8 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
 
+; İlk sırada: ötekiler açılırken çıkan hatayı da yakalar.
+Report="*res://game/scripts/core/report.gd"
 Db="*res://game/scripts/core/db.gd"
 Audio="*res://game/scripts/core/audio.gd"
 Packs="*res://game/scripts/core/packs.gd"

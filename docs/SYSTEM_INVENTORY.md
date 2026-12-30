@@ -1,0 +1,153 @@
+# SİSTEM LİSTESİ
+
+Her sistemin dosyaları, durumu, bağlantıları ve bilinen hataları.
+
+- **Son doğrulama:** 2026-12-30, sürüm 0.21.2, kod okunarak.
+- Bir sisteme dokunmadan önce onun bölümünü oku, işin bitince güncelle.
+- Kısaltma: `S/` = `game/scripts/`.
+
+**Durum adları**
+- **Çalışıyor:** kodda var ve kullanılıyor. Hatasız demek değildir.
+- **Yarım:** bir bölümü var.
+- **Yok:** kodda bulunamadı.
+
+## Bilinen hatalar
+
+Altısı da kodda doğrulandı. **Kullanıcı 2026-12-30'da "Şimdilik dokunma" dedi; kendisi istemeden düzeltme.**
+
+| No | Hata | Yer |
+|---|---|---|
+| H1 | Tamamlanmış rün sözlü eşyaya yeni yuva açılınca söz kalıcı bozulur, adı ekranda kalır | `S/items/sockets.gd open`, `S/ui/bench_screen.gd` |
+| H2 | Kaçınılan ya da bloklanan darbe zehir, donma gibi etkisini yine bırakır | `S/enemies/harm.gd strike_hero` |
+| H3 | Vampir canavar, kaçınılan darbeden de iyileşir | `S/enemies/harm.gd strike_hero` |
+| H4 | Dokunulmaz boss süreli hasardan can kaybeder; ondan can emilebilir | `S/enemies/harm.gd tick`, `S/combat/blows.gd` |
+| H5 | Saatçi'nin "basılı tut" yeteneği (SKL_236) sağ tıkla erken bırakılamaz | `S/player/mouse_control.gd`, `S/skills/kinds/saatci.gd` |
+| H6 | Web: sayfa açıkken yeni sürüm yayınlanır ve kahraman paketi inmemişse açılış beklemede kalır | `S/core/boot.gd _hero_here`, `S/core/packs.gd` |
+
+## 1. Açılış ve sahneler: çalışıyor
+- **Dosyalar:** `S/core/boot.gd`, `main.gd`, `warm.gd`, `packs.gd`, `tools/web/kabuk.html`.
+- **Bağlı olduğu:** paketler, kayıt, modeller, bütün sistemler.
+- **Koru:** kare kare açılış, yarım indirmenin sürmesi, kahraman kaydı koruması.
+- **Borç:** `_ready` sırası elle dizili. Ön ısıtma yalnız ilk açılışta çalışır. H6.
+- **Sınama:** `eski_oyun.gd`, `degis_oyun.gd`, `tools/web/dene.mjs`.
+
+## 2. Hareket ve kontrol: çalışıyor
+- **Dosyalar:** `S/player/player.gd`, `mouse_control.gd`, `S/core/input_setup.gd`, `S/ui/touch_controls.gd`, `pad.gd`.
+- **Bağlı olduğu:** karolar, zemin, nitelikler, etkiler.
+- **Koru:** boşluk aşan atılma, duvarda kayma, sahte fare koruması, parmakların odak kaybında bırakılması, tuş değiştirme.
+- **Borç:** Atılma yalnız varılan noktayı denetler; hesapla, düşük kare hızında CHR_005 sütundan geçebilir (oyunda denenmedi). Tuşlar birkaç dosyada okunur.
+- **Sınama:** `dokunus_oyun.gd`, `maymun_oyun.gd`.
+
+## 3. Kamera: çalışıyor
+- **Dosyalar:** `S/player/follow_camera.gd`, `game/shaders/boya.gdshaderinc` (önü kapatanı seyreltme).
+- **Bağlı olduğu:** oyuncu, menü sahnesi.
+- **Koru:** sabit açı, kapatılabilen sarsıntı.
+- **Yok:** yakınlaşma ve döndürme.
+
+## 4. Bölge, karo ve tuzaklar: çalışıyor
+- **Dosyalar:** `S/map/`, `S/map/mechanics/`, `data/maps`, `data/rooms`.
+- **Bağlı olduğu:** veri, model paketleri. Hareket, canavar ve yetenek ona bağlı.
+- **Koru:** tek parça sağlam zemin, yolu tıkayan süsün kaldırılması, tohumla üretim.
+- **Borç:** yol ağı her aramada yeniden kurulur (`path_finder.gd`).
+- **Sınama:** birim sınamaları harita betiklerinin hepsine ulaşır; `yol3_oyun.gd`, `yol4_oyun.gd`.
+
+## 5. Savaş ve hasar: çalışıyor
+- **Dosyalar:** `S/weapons/`, `S/combat/`, `S/enemies/harm.gd`, `S/player/health.gd`, `S/skills/status.gd`, `data/denge.json`.
+- **Bağlı olduğu:** eşya, nitelik, zorluk. Ganimet, efekt, ses ve görev ona bağlı.
+- **Koru:** karede tek ağır darbe, üst sınırlar, zincir güçlerin sıraya alınması.
+- **Borç:** H2, H3, H4. `S/combat/ailments.gd` hiçbir yerde kullanılmıyor. Direnç sınırı üç yerde yazılı.
+
+## 6. Canavarlar ve bosslar: çalışıyor
+- **Dosyalar:** `S/enemies/`, `S/enemies/moves/`, `data/enemies`, `data/bosses`.
+- **Bağlı olduğu:** karo, etki, zorluk. Savaş, ganimet, görev, ses ve oyun sonu ona bağlı.
+- **Koru:** saldırı sırası, önceden gösterilen darbeler, özellik çakışma tablosu, çağrılanın ganimet vermemesi.
+- **Borç:** yol bulma yok. Durum anahtarları düz yazı. `s.packs`ta gizli sayılar. `S/enemies/act2.gd rests` kare hızına bağlı. BOS_001 ayrı beyin kullanır.
+- **Sınama:** `boss2_oyun.gd`, `boss3_oyun.gd`, `boss4_oyun.gd`.
+
+## 7. Envanter ve eşya: çalışıyor
+- **Dosyalar:** `S/items/`, `S/ui/inventory_screen.gd`, `town_screen.gd`, `bench_screen.gd`, `data/items`, `data/run_sozleri.json`.
+- **Bağlı olduğu:** kahraman, denge. Nitelik, savaş, kayıt, görev ve arayüz ona bağlı.
+- **Koru:** kuşanma geri alması, sınıf sınırı, çanta doluyken ödülün kalması.
+- **Borç:** H1. Bilgisayarda tek tıkla satış var, kilit ve geri alma yok. Eşya sözlüğü birkaç yerde elle kuruluyor.
+
+## 8. Ganimet: çalışıyor
+- **Dosyalar:** `S/items/loot.gd`, `ground_loot.gd`, `S/fx/loot_fx.gd`, `denge.json: ganimet`.
+- **Bağlı olduğu:** canavar ölümü, zorluk, şans.
+- **Koru:** ilk boss ödülü, çöken karodaki eşyanın kurtarılması.
+- **Borç:** yerdeki eşya bölge değişince ve kapanınca uyarısız silinir. Eklerin en yükseği 25. seviyede.
+
+## 9. Gelişim ve nitelikler: çalışıyor
+- **Dosyalar:** `S/core/hero.gd`, `S/player/stats.gd`, `S/core/difficulty.gd`.
+- **Bağlı olduğu:** eşya, yetenek. Savaş, kuşanma koşulu ve kayıt ona bağlı.
+- **Koru:** eşya çıkarıp takarak can doldurmayı engelleyen kural.
+- **Borç:** yanlış yazılan nitelik adı sessizce sıfır sayılır. Sıfırlama her zorlukta bir kez.
+
+## 10. Yetenekler: çalışıyor
+- **Dosyalar:** `S/skills/`, `S/skills/kinds/`, `S/ui/skill_screen.gd`, `data/skills` (126 etkin, 9 kaldırılmış).
+- **Bağlı olduğu:** kahraman, nitelik, canavar, zemin. Alt çubuk, dokunma, kayıt ve eşya güçleri ona bağlı.
+- **Koru:** sayıların veride olması, biten yeteneğin etkisini geri alması, açıklamadaki gerçek sayılar.
+- **Borç:** H5. 3. ve 4. yuvanın tuşu görüntü betiğinde. Bilinmeyen davranış manayı harcar, bir şey yapmaz. Kahraman verisindeki `yetenekler` alanı okunmuyor.
+- **Sınama:** `yetenek_oyun.gd`, `tests/bolum_yetenek*.gd`.
+
+## 11. Kayıt: çalışıyor
+- **Dosyalar:** `S/core/save.gd`, `roster.gd`, `migrations.gd`, `attempts.gd`, `journey.gd`.
+- **Bağlı olduğu:** kahraman, eşya, yetenek, görev, yolculuk.
+- **Koru:** yedekli yazma, dönüşümler, `bind` ve `hold`.
+- **Borç:** yazma hatası oyuncuya söylenmez. Dosya ve yedeği bozuksa boş kayıt açılır ve üstüne yazılır. Tanınmayan eşya kalıcı silinir. Webde dışarı alma yok.
+- **Sınama:** `eski_oyun.gd`, `tests/kayitlar/`.
+
+## 12. Kasaba, görevler ve hikâye: çalışıyor
+- **Dosyalar:** `S/town/`, `S/quests/`, `S/core/road.gd`, `last_post.gd`, `S/endgame/letters_close.gd`, `data/quests`, `data/npcs`.
+- **Bağlı olduğu:** canavar, bölge, yazılar, kayıt.
+- **Koru:** ödülün çanta doluyken beklemesi, denemeye göre değişen dünya.
+- **Not:** bu bölüm analizde ayrı bir başlık olarak incelenmedi, bağlantılarıyla görüldü. `quests.gd on_pick` ve `on_use` hiç çağrılmıyor.
+- **Sınama:** `son_oyun.gd`, `dunya_oyun.gd`.
+
+## 13. Oyun sonu: çalışıyor
+- **Dosyalar:** `S/endgame/dead_office.gd`, `office_floor.gd`, `office_notes.gd`, `office_screen.gd`, `data/maps/MAP_020.json`.
+- **Bağlı olduğu:** bölge kurma, ganimet, görev, kayıt.
+- **Koru:** ölünce yalnız o katın kolisi gider; alınmamış koli kayıtta durur (0.21.2).
+- **Sınama:** `sonrasi_oyun.gd`.
+
+## 14. Arayüz ve menüler: çalışıyor
+- **Dosyalar:** `S/ui/` (33 betik), `S/core/settings.gd`, `assets/arayuz/`, `localization/metin.csv`.
+- **Bağlı olduğu:** neredeyse bütün sistemleri okur.
+- **Koru:** telefonda önce seçme, iki basışla silme, 2.058 yazının iki dilde tam olması.
+- **Borç:** ekranları yöneten tek yer yok, 18 dosya oyunu durdurup başlatıyor. Kolla uzun yazı kaydırılamıyor. Menülerde klavye odağı yok.
+- **Sınama:** `durus_oyun.gd`, `tests/ekran_duzen.gd`.
+
+## 15. Efekt ve yıkım: çalışıyor
+- **Dosyalar:** `S/fx/`, `S/wreck/`, `game/shaders/`.
+- **Bağlı olduğu:** savaş, yetenek ve bölge olayları.
+- **Koru:** parça ve çizim bütçesi, açılışta ısıtma.
+- **Not:** analizde ayrı incelenmedi.
+- **Sınama:** `olay_oyun.gd`.
+
+## 16. Ses ve müzik: çalışıyor
+- **Dosyalar:** `S/core/audio.gd`, `music.gd`, `ambience.gd`, `web_sound.gd`, `default_bus_layout.tres`.
+- **Bağlı olduğu:** savaş, yetenek, bölge olayları.
+- **Koru:** ses yolu dosyası, ilk dokunuşta sesin açılması.
+- **Ölçüm:** canlı sayfada `?ses=1`, 22 ölçümün 22'si doğru (bulut tarayıcısı). Gerçek telefonda ölçülmedi.
+
+## 17. Derleme, yayın ve araçlar: çalışıyor
+- **Dosyalar:** `.github/workflows/derle.yml`, `tools/`, `export_presets.cfg`.
+- **Koru:** sabit motor sürümü, boyut sınırları, kimlik denetimi.
+- **Borç:** tam yürüyüşler otomatik koşmuyor. `data/id_lock.json`da 991 kimliğin 120'si var. Python kitaplıklarının sürümü yazılı değil. `assets/KAYNAKLAR.md` eksik.
+
+## Olmayan ya da yarım sistemler
+
+| Sistem | Durum | Kaynak |
+|---|---|---|
+| Hata günlüğü (`Log`) | Yok, planda var | gdd/11, gdd/13 |
+| Olay yolu (`Events`) | Yok, planda var | gdd/11 |
+| BOS_005, BOS_006 | Yok, kayıtta "planlı" | `data/id_registry.json` |
+| Kaydı dışarı alma, bulut kaydı | Yok, planda bulunamadı | kod ve belge araması |
+| Başarımlar, oynanış istatistiği | Yok, planda bulunamadı | kod ve belge araması |
+| Tarifle üretim, oyuncu takası | Yok, planda bulunamadı | kod ve belge araması |
+| Erişilebilirlik | Yarım: sarsıntı ve tuş ayarı var; yazı boyu ve renk körlüğü yok | `S/core/settings.gd` |
+| Çok oyunculu | Bilerek dışarıda | gdd/00 |
+| Eşya yıpranması | Bilerek dışarıda | gdd/05 |
+
+## Sayılar
+
+5 kahraman · 126 etkin yetenek · 215 eşya · 28 düşman dosyası · 60 oda · 2.058 yazı · 991 kimlik (946 etkin, 43 kaldırılmış, 2 planlı) · 371 birim sınaması · 15 betikte tam yürüyüş.

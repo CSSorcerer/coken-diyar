@@ -1,0 +1,160 @@
+# GELİŞTİRME GÜNLÜĞÜ
+Amaç: projede ne yapıldığını, neden yapıldığını, neyin sınandığını ve neyin açık kaldığını kalıcı olarak saklamak. En yeni kayıt üsttedir.
+
+Kaynak: git geçmişi, `docs/DEGISIKLIKLER.md`, `docs/DURUM.md` ve onun eski sürümleri. Tarihler commit tarihidir (Europe/Istanbul). Sebep veya sınama sonucu bu kaynaklarda bulunmuyorsa "kayıtta yok" yazar; bu, işin sınanmadığı anlamına gelmez, sonucun yazılmadığı anlamına gelir.
+
+## Üç belgenin iş bölümü
+| Belge | Ne tutar | Ne zaman değişir |
+|---|---|---|
+| `DEVELOPMENT_LOG.md` | Ne, neden, hangi sınama, ne açık kaldı. Eski kayıt silinmez | Her işin sonunda üste bir kayıt |
+| `DEGISIKLIKLER.md` | Sürüm başına tek satır: oyunda ne değişti | Sürüm numarası değişince |
+| `DURUM.md` | Yalnız bugünkü durum: sıradaki iş, yarım kalan, açık hata, notlar (en çok 25 satır) | Her işin sonunda, eskisi üzerine yazılır |
+
+## Kayıt nasıl eklenir
+Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştırılmayan sınamayı çalıştırılmış gibi yazma. Eski kayıtta yanlış varsa silme, altına "Düzeltme (tarih)" satırı ekle.
+
+```
+### YYYY-AA-GG, sürüm (PR no): kısa başlık
+- Yapılan:
+- Neden:
+- Dokunulan sistemler:
+- Sınama ve sonucu:
+- Açık kalan:
+```
+
+# Kayıtlar
+
+### 2026-12-30, sürüm değişmedi: Kalıcı belgeler
+- Yapılan: `CLAUDE.md` sonuna çalışma kuralları eklendi; `docs/` altında altı yeni belge oluşturuldu.
+- Neden: her yeni oturum mimariyi ve kuralları belgelerden okuyarak başlasın.
+- Dokunulan sistemler: yalnız belgeler. Kod değişmedi, oyun sürümü 0.21.2 kaldı.
+- Açık kalan: analizde bulunan altı hata (bir alttaki kayıt).
+
+### 2026-12-30, sürüm değişmedi: Salt okuma mimari analizi
+- Yapılan: proje 14 başlıkta kod okunarak incelendi. Hiçbir dosya değişmedi.
+- Neden: kullanıcı, çalışan oyuna dokunmadan yapının anlaşılmasını istedi.
+- Dokunulan sistemler: yok. Bulgular kod okumaya dayanır.
+- Açık kalan: bulunan altı hata `SYSTEM_INVENTORY.md` içindedir. Kullanıcı düzeltilmelerini şimdilik istemedi.
+
+### 2026-12-30, 0.21.2 (PR 49): Alınmamış koli kayıtta saklanır
+- Yapılan: Ölü Mektuplar Dairesi'nde biten katın alınmamış kolisi kayda yazılır, oyun kapanırsa açılışta verilir.
+- Neden: katı bitirip koliyi almadan oyunu kapatan oyuncu ödülünü kaybediyordu. 0.21.0'da bu, karar bekleyen konu olarak yazılmıştı.
+- Dokunulan sistemler: oyun sonu katları, kayıt.
+- Sınama ve sonucu: 371 sınama, 0 hata; `sonrasi_oyun` yürüyüşü, 0 hata.
+- Açık kalan: gerçek telefonda deneme yazılı değil.
+
+### 2026-12-30, 0.21.1 (PR 46, 47, 48): Web sesinin ölçülmesi
+- Yapılan: `?ses=1` ses deneyi önce kendi kare saatine geçirildi (PR 46), sonra kare kare beklemeye alındı (PR 47). Kahraman paketi beklenirken de zamanlayıcı yerine kare sayılmaya başlandı (PR 48).
+- Neden: 0.21.0'daki ses düzeltmesini yayındaki sayfada doğrulamak. Zamanlayıcının bırakılma sebebi ayrıntısıyla kayıtta yok.
+- Dokunulan sistemler: web sesi deneyi, web'de paket bekleme.
+- Sınama ve sonucu: ses canlı sayfada bir bulut tarayıcısında ölçüldü, 22 ölçümün 22'si doğru.
+- Açık kalan: gerçek telefonda ses ölçülmedi.
+
+### 2026-12-30, 0.21.0 (PR 45): Ses, görüntü, dokunmatik ve oynanış taraması
+- Yapılan: iş beş kolda yürüdü (web sesi, sesler, ekran, görüntü, hata). Web sesi geldi; Tavuk, Nine ve Saatçi'nin derlenmeyen yetenek görüntüleri düzeldi; ölünce takılan ekran, telefonda yazı ve düğme boyları, geri tuşu, karanlık bölgeler, eski kayıtların açılması ve görev hataları düzeltildi.
+- Neden: web'de ses yolları kodla ekleniyordu (`add_bus`) ve bu bütün sesi susturuyordu. Kayıp yetenek görüntüleri 0.20.0'dan kalan bir hataydı. Taramayı başlatan istek bu kaynaklarda yazılı değil.
+- Dokunulan sistemler: ses, web sayfası, dokunma, ekranlar, yetenek görüntüleri, kayıt, görevler, karo ve bölge görünümü.
+- Sınama ve sonucu: 681 ses ölçüldü. Her betiği derleyen `tests/derle.gd` ile ekran, dokunma akışı ve eski kayıt sınamaları eklendi. Toplam sınama sonucu kayıtta yok.
+- Açık kalan: alınmayan kat kolisi için karar (0.21.2'de çözüldü).
+
+### 2026-12-30, 0.20.0 (PR 44): Oyun sonu, hikâye ekranları, denge, hafiflik (T-F15, T-F16)
+- Yapılan: Ölü Mektuplar Dairesi (sonsuz katlar), Kayıp Eşya, mektupların kapanışı; dünyanın denemeye ve sona göre değişmesi; denge ayarı; açılışın hafiflemesi. İşin çoğu 29 Aralık akşamı commit edildi, 30 Aralık'ta birleşti.
+- Neden: GDD'nin son iki kartı. Denge, bot ölçümlerine göre değişti.
+- Dokunulan sistemler: oyun sonu, hikâye, menü, yetenek ve boss sayıları, web paketleri, kalite seçimi, yol bulma, bölge geçişi.
+- Sınama ve sonucu: bütün oyun botla ölçüldü (tablolar `docs/gdd/19_zorluk.md`). Ana indirme 25 MB'tan 17 MB'a indi, her bölge düşük kalitede 200 bin üçgenin altında.
+- Açık kalan: dengeyi insan denemedi; gerçek telefonda ve zayıf bilgisayarda ölçüm yok. MAP_001'e girişten 3 saniye sonra bir kez 1,4 saniyelik takılma görüldü, sebebi bulunmadı. BOS_005 yalnız planlı.
+
+### 2026-12-29, 0.19.0 (PR 43): Son bölüm, iki son, Saatçi, zorluklar (T-F14, T-F15 D1-D3)
+- Yapılan: 4. bölüm açıldı (sekiz canavar, beş görev, Son Posta Müdürü, iki son); beşinci kahraman Saatçi; Kâbus ve Cehennem denemeleri. İş 28 Aralık gecesi başladı.
+- Neden: `TAM.md` planının sıradaki kartları; hikâye baştan sona oynanır hâle geldi.
+- Dokunulan sistemler: bölge, boss, görev, kahraman, zorluk, kayıt (v3: deneme başına görev, geçit, boss), eşya, son ekranı, web paketi (4. perde ikiye bölündü).
+- Sınama ve sonucu: teslim akışı fare, tuş ve dokunuşla sınandı (`tests/son_oyun.gd`); dövüş ve zorluk botları yazıldı. Bunlar koliye yürünemeyen bir kilidi ve betik hatalarını ortaya çıkardı, düzeltildi. Toplam sonuç kayıtta yok.
+- Açık kalan: MAP_005 düşük kalitede 211 bin üçgendi, hedef 200 bin (0.20.0'da çözüldü).
+
+### 2026-12-28, 0.18.0 (PR 42): Mezarcı Nine ve 4. bölümün yerleri (T-F14 ilk dalga)
+- Yapılan: dördüncü kahraman Mezarcı Nine; 4. bölümün yer, tuzak, canavar ve son boss modelleri.
+- Neden: T-F14 iki dalgaya bölündü; önce görünüş, sonra davranış.
+- Dokunulan sistemler: kahraman, yetenek türleri, modeller, bölge mekanikleri, sınama düzeni.
+- Sınama ve sonucu: sınamalar `tests/hizli.sh` ile üç pay yan yana koşmaya başladı (yaklaşık 40 sn). Sonuç kayıtta yok.
+- Açık kalan: 4. bölümün haritaları kapalıydı (0.19.0'da açıldı).
+
+### 2026-12-28, 0.17.0 (PR 41): Buz Madeni ve Buzdolabı Şövalyesi (T-F13)
+- Yapılan: 3. bölüm (yedi canavar, Alttaki Ustabaşı, beş görev), üçüncü kahraman, kahraman başına ayrı paket.
+- Neden: planın sıradaki kartı; düşük kalitede sade karo ve duvarlar üçgen yükünü düşürmek için eklendi.
+- Dokunulan sistemler: bölge, canavar, boss, kahraman, web paketleri. BOS_002 arena dayanımı 5.4'ten 3.4'e indi (sebebi kayıtta yok).
+- Sınama ve sonucu: 2. ve 3. bölümde üçgen yükü en çok 200 bin ölçüldü. Baştan sona yürüyüş sınaması eklendi; sonucu kayıtta yok.
+- Açık kalan: MAP_007'de 341 bin üçgen, zayıf bilgisayarda denenmedi (üçgen yükü 0.20.0'da çözüldü).
+
+### 2026-12-28, 0.16.0 (PR 40): Mantar Ormanı ve Tavuk Büyücüsü (T-F12)
+- Yapılan: 2. bölüm (yedi canavar, Parşömen Ana, altı görev, mektup günlüğü, bölge mekanikleri) ve ikinci kahraman. Dip dibe atışın beklemeyi atlatması düzeldi.
+- Neden: planın sıradaki kartı. Perde sesleri ayrı pakete alındı, ana web paketi sınırı 24'ten 27 MB'a çıktı.
+- Dokunulan sistemler: bölge, canavar aklı, boss, görev, günlük, kahraman, tuzak, web paketleri. BOS_002 arena dayanımı 3.4'ten 5.4'e çıktı.
+- Sınama ve sonucu: 2. bölüm haritalarında 180 ile 416 bin arası üçgen ölçüldü. Sınama sonucu kayıtta yok.
+- Açık kalan: üçgen yükü yüksekti (0.17.0'da 200 bine indi).
+
+### 2026-12-28, 0.15.0 (PR 39): Eşya, yetenek ve canavar derinliği (T-F09, T-F10, T-F11)
+- Yapılan: 118 yeni eşya, tezgâh, kahraman ekranı, yan görevler, 30 yetenek, durum etkileri, üç canavar, iki tuzak. Seviye sınırı 15'ten 30'a çıktı.
+- Neden: `TAM.md` Aşama 2, "temel oynanışı derinleştir". Canavar can çarpanı 2.0 denge benzetimiyle birlikte geldi.
+- Dokunulan sistemler: eşya, savaş kuralları, yetenek motoru, kayıt (çok kahraman), görev, web paketleri.
+- Sınama ve sonucu: ganimet ve denge benzetimi, dayanım denemesi yapıldı; sonuçların özeti kayıtta yok.
+- Açık kalan: MAP_012 ve MAP_016 o sırada kapalı deneme bölgesiydi.
+
+### 2026-12-28, 0.14.0 (PR 38): Olay katmanları, arayüz, sesler (T-F06, T-F07, T-F08)
+- Yapılan: adım, vuruş, ölüm, yetenek ve ganimet görüntüleri; çizilmiş arayüz; 120 ses ve 12 müzik.
+- Neden: `TAM.md` Aşama 1, "görüntü, detay, hız".
+- Dokunulan sistemler: olay sahnesi, arayüz, ses, web boy sınırı (20'den 24 MB'a).
+- Sınama ve sonucu: kasabada çizim sayısı 145'ten 112'ye indi. Diğer sınama sonucu kayıtta yok.
+
+### 2026-12-28, 0.13.0 (PR 37): Yıkım sistemi ve hızlı açılış (T-F05, T-F17)
+- Yapılan: kırılan sütun, mezar, duvar ve fenerler, düşen tavan taşı; küçük web paketi ve yeni yükleme sayfası.
+- Neden: yıkım planın kartıydı; hızlı açılışın gerekçesi kayıtta yok.
+- Dokunulan sistemler: süsler, tuzak ve boss bağları, web paketi, açılış sahnesi.
+- Sınama ve sonucu: indirme 113 MB'tan 24,5 MB'a indi. Her süs türünün kırılışı için sınama yazıldı; sonucu kayıtta yok.
+- Süreç kararı: kullanıcı "Sormadan ekle" dedi; sınamaları geçen kart sorulmadan ana dala eklenir.
+
+### 2026-12-28, 0.12.0 (PR 36): Bütün bölgeler yeni görüntüde, ana dil İngilizce (T-F04)
+- Yapılan: kasaba, mezarlıklar, yeraltı mezarı ve arena boyandı; eski görüntü silindi; oyun İngilizce açılır.
+- Neden: 0.10.0'daki örnek görüntü bütün oyuna yayıldı. Dil kararının gerekçesi kayıtta yok.
+- Dokunulan sistemler: bölge görünümü, köylüler, eşya, sandık, tuzak modelleri, dil (eski kayıtlar korunur).
+- Sınama ve sonucu: görüntü bütçesi yol boyunca ölçülmeye başladı; sonuç kayıtta yok.
+
+### 2026-12-27, 0.11.0 (PR 35): İskeletli kahraman ve canavarlar (T-F03)
+- Yapılan: Kurye, üç canavar ve Mezar Bekçisi yeni boyalı modeller ve iskelet animasyonları aldı.
+- Neden: planın sıradaki kartı. Kullanıcı onaylamadan ana dala ekleme yapılmayacaktı.
+- Dokunulan sistemler: kahraman ve canavar modelleri, ölüm görüntüsü.
+- Sınama ve sonucu: kayıtta yok.
+- Açık kalan: eski bölgelerin görüntüsü (0.12.0'da yenilendi).
+
+### 2026-12-27, 0.10.0 (PR 34): Hız ölçümü ve örnek köşe (T-F01, T-F02)
+- Yapılan: çizim ve kare ölçümü, kendiliğinden kalite, boyanmış küçük mezarlık köşesi (MAP_010).
+- Neden: yeni görüntü bütün oyuna yayılmadan önce kullanıcı küçük bir örnekte görsün diye karar noktası kondu.
+- Dokunulan sistemler: ölçüm, kalite ayarı, menü, modeller.
+- Sınama ve sonucu: görüntü bütçesi ölçülür; sayılar kayıtta yok.
+- Açık kalan: kullanıcı kararı (sonraki kart aynı gün yapıldı).
+
+# İlk sürümler (hepsi 2026-12-27)
+Sürüm başına sınama sonucu kayıtta yok; `DURUM.md` o sırada çoğu kart için "telefonda denenecek" diyordu.
+
+### 21:54 ile 22:05, sürüm değişmedi (PR 32, 33): Tam sürüm planı
+- Yapılan: Steam sona ertelendi, tam sürüm yolu yazıldı; ardından GDD'ye resim gibi görüntü, detay, yıkım ve zayıf bilgisayar bütçesi eklendi, mağaza işleri plandan çıktı.
+- Neden: hedef "en zayıf Windows bilgisayarda bile akıcı" olarak yazıldı.
+
+### 21:09 ile 21:45, 0.9.1 ile 0.9.6 (PR 25-31): Bilgisayara uyarlama (T-S01..T-S07)
+- Yapılan: fare ve klavye (0.9.1, PR 25), görüntü kalitesi (0.9.2, PR 26), fareyle çanta, benzersiz eşya ve set (0.9.3, PR 27), tuzak, Mezarlık Yolu, geçit ekranı ve harita (0.9.4, PR 28), oyun kolu ve tuş atama (0.9.5, PR 29), Windows indirmesi ve tarayıcıdaki tuş adı hatası (0.9.6, PR 30, 31).
+- Neden: kullanıcı hedefi Android'den Windows'a, kontrolü fare ve klavyeye çevirdi. Dokunmatik, telefondan deneme için kaldı.
+- Açık kalan: Windows sürümünün gerçek bilgisayarda denenmesi (T-S08) karar noktasıydı; sonucu kayıtta yok.
+
+### 20:32 ile 20:51, 0.0.18 ile 0.9.0 (PR 18-24): Modeller, zindan, menü, demo (T-R14..T-R20)
+- Yapılan: Blender ile kodla üretilen modeller (0.0.18-0.0.20), yeni canavar davranışları (0.0.21), Yeraltı Mezarı ve üç evreli Mezar Bekçisi (0.0.22), menü, ayar, ışık ve müzik (0.0.23), Android demosu (0.9.0).
+- Neden: demo planının kartları.
+- Açık kalan: müzik, zorluk ve düğme yerleri için kullanıcı görüşü bekleniyordu; T-R13 karar noktasının (30 dakika oynama) sonucu kayıtta yok.
+
+### 19:52 ile 20:12, 0.0.9 ile 0.0.17 (PR 8-17): Aksiyon RPG'ye dönüş (T-R01..T-R12)
+- Yapılan: GDD Diablo 2 tarzına çevrildi (PR 8). Elle saldırı ve küreler, canavar öbekleri, seviye ve nitelikler, büyük harita, ganimet ve çanta, yetenek ağacı, iksir ve kayıt, Fenerli Köy, görevler (PR 9-17).
+- Neden: tür değişti; dalgalar, otomatik ateş ve üç kart ekranı bu yüzden kalktı. Kararın gerekçesi kayıtta yok.
+- Açık kalan: ROM_001'in kalıcı delikleri canavarları çok yutuyor; not `DURUM.md`de hâlâ duruyor.
+
+### 18:45 ile 19:36, 0.0.1 ile 0.0.8 (PR 1-7): İlk oynanır sürüm (T-D01..T-D08)
+- Yapılan: GDD, kimlik sistemi, iskelet ve derleme hattı (0.0.1, doğrudan ana dala). Hareket ve kamera, çöken karolar, düşme ve ölüm, düşman sürüsü, silah, seviye kartları, vuruş hissi (0.0.2-0.0.8, sırayla PR 1-7).
+- Neden: demo planının ilk kartları; oyun o sırada roguelite idi.
+- Sınama ve sonucu: web sürümü telefonda açıldı (T-D01). 5 dakikalık bot turunda 144 düşman silahla öldü, 249'u boşluğa düştü.

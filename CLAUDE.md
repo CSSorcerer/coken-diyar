@@ -33,3 +33,39 @@ Sıradaki kartları sormadan, art arda yap ve ana dala birleştir (bir oturumda 
 ## Karar gerektiğinde
 - Godot API'sinden emin değilsen 4.7 belgesine bak. Motor sürümünü kendiliğinden yükseltme.
 - GDD'de cevabı olmayan büyük tasarım kararında tek soru sor; küçükse sade olanı seç ve DURUM.md'ye yaz.
+
+## Belgeler ve güvenli çalışma (kullanıcı, 2026-12-30)
+**Her yeni oturumda önce bu dosya, sonra işe göre ilgili belge okunur; okumadan dosya değiştirme.**
+
+| İş | Oku |
+|---|---|
+| Herhangi bir kod işi | `docs/SYSTEM_INVENTORY.md`te o sistemin bölümü ve "Bilinen hatalar" |
+| Sistemler arası bağlantı, açılış, kayıt, hasar | `docs/ARCHITECTURE.md` |
+| Oynanış, içerik, hikâye | `docs/GAME_DESIGN.md`, ayrıntısı `docs/gdd/` |
+| "Neden böyle?" | `docs/DECISIONS.md` |
+| Sıradaki iş önerileri | `docs/DEVELOPMENT_ROADMAP.md` (öneridir, istenmeden başlanmaz) |
+| Geçmiş | `docs/DEVELOPMENT_LOG.md` |
+
+**Güvenli değişiklik**
+- Var olan sistemi okuyup anlamadan yeniden tasarlama. Çalışan prototip korunur.
+- Önce bağlı sistemleri bul (`grep`), sistemin "Koru" satırındakileri bozma.
+- Kullanıcı "analiz et" ya da "dokunma" dediyse hiçbir dosyayı değiştirme.
+- Bilinen hatalar H1-H6, kullanıcı istemeden düzeltilmez (K-19).
+- Dosya silme, taşıma, yeniden adlandırma ve kayıt biçimi değişikliği için önce sor. Var olan belgenin üzerine yazma, ekle ya da ilgili satırı düzelt.
+
+**Küçük görevler**
+- Bir iş = bir konu. Hata düzeltmesi, yeni içerik ve kod düzenlemesi ayrı commit olur.
+- Büyük işi çalışan küçük adımlara böl; her adımdan sonra oyun açılıyor olmalı.
+- İş dışında gördüğünü düzeltme, `docs/SYSTEM_INVENTORY.md`e ya da yol haritasına yaz.
+
+**Test**
+- Hata düzeltirken önce hatayı gösteren sınamayı yaz, sonra düzelt.
+- Hızlı: `bash tests/hizli.sh` ve `python3 tools/validate_ids.py`.
+- Dokunulan sistemin tam yürüyüşü: `XDG_DATA_HOME=$(mktemp -d) godot --headless --fixed-fps 60 --script tests/<ad>_oyun.gd` (adlar SYSTEM_INVENTORY'de).
+- Kayda dokunan iş eski kayıtlarla da denenir (`tests/eski_oyun.gd`).
+- Çalıştırılmayan sınama ve denenmeyen aygıt raporda açıkça söylenir.
+
+**Dokümantasyon**
+- Sistem değiştiyse aynı işte `SYSTEM_INVENTORY.md`, gerekiyorsa `ARCHITECTURE.md` ve `GAME_DESIGN.md` güncellenir.
+- Her biten iş `DEVELOPMENT_LOG.md`ye, her kalıcı karar `DECISIONS.md`ye yazılır.
+- Yapılmamış özellik yapılmış gibi yazılmaz. Bilinmeyen "bilinmiyor", tahmin "tahmin" diye belirtilir. Belge ile kod çelişirse kod haklıdır, belge düzeltilir.

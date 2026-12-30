@@ -1,0 +1,98 @@
+# KARARLAR
+
+Kalıcı kararlar ve sebepleri. En yeni üstte. Bir karar değişirse eskisi silinmez, "değişti" diye işaretlenir ve yenisi eklenir.
+
+**Kim** satırı üç şeyden biridir: *Kullanıcı* (kendi sözüyle), *Geliştirme* (iş sırasında verilmiş, belgede ya da kodda yazılı), *Koddan görülen* (kod böyle, kararın kaydı bulunamadı).
+
+**Yeni kayıt biçimi:** numara ve başlık, tarih, kim, karar, sebep, etkilediği sistemler.
+
+## K-20 Kalıcı belgeler
+- **Tarih:** 2026-12-30. **Kim:** Kullanıcı.
+- **Karar:** Her oturumda önce `CLAUDE.md` ve ilgili sistem belgesi okunur. Var olan belgelerin üzerine yazılmaz.
+- **Sebep:** Var olan sistemler anlaşılmadan değiştirilmesin.
+
+## K-19 Altı hataya şimdilik dokunulmaz
+- **Tarih:** 2026-12-30. **Kim:** Kullanıcı ("Şimdilik dokunma").
+- **Karar:** Analizde bulunan H1-H6 kullanıcı istemeden düzeltilmez.
+- **Sebep:** Belirtilmedi.
+
+## K-18 Alınmamış kat kolisi kayıtta saklanır
+- **Tarih:** 2026-12-30, 0.21.2. **Kim:** Kullanıcı ("Saklansın").
+- **Karar:** Dead Letter Office'te kat bitip koli alınmadan oyun kapanırsa koli açılışta verilir. Ölünce yine kaybolur.
+- **Etkiler:** oyun sonu, kayıt.
+
+## K-17 Ses yolları yalnız dosyada kurulur
+- **Tarih:** 2026-12-30, 0.21.0. **Kim:** Geliştirme.
+- **Karar:** Ses yolları `default_bus_layout.tres`te durur, kodda `add_bus` çağrılmaz.
+- **Sebep:** Godot'nun web hatası (godotengine/godot#119026) sesi hoparlörden koparıyordu; 0.20.0'a dek webde ses yoktu.
+- **Etkiler:** ses, web.
+
+## K-16 Sayılar veridedir
+- **Tarih:** Kayıtta yok. **Kim:** Geliştirme (`CLAUDE.md`, `gdd/11_teknik.md`).
+- **Karar:** Can, hasar, süre gibi sayılar `data/`da durur.
+- **Sebep:** Denge kod değiştirmeden ayarlansın.
+
+## K-15 Biten iş sorulmadan yayınlanır
+- **Tarih:** 2026-12-28. **Kim:** Kullanıcı ("Sormadan ekle").
+- **Karar:** Sınamaları geçen, istenmiş iş ana dala eklenir ve yayınlanır. İstenmemiş işi başlatma izni değildir.
+
+## K-14 Web indirmesi paketlere bölünür
+- **Tarih:** 2026-12-28 ve sonrası, 0.13.0'dan başlayarak. **Kim:** Geliştirme, kullanıcının yavaş açılış geri bildirimi üzerine.
+- **Karar:** Ana paket küçük kalır; bölümler ve kahramanlar arkada iner. Sınırlar ana pakette 18 MB, ötekilerde 12 MB.
+- **Etkiler:** açılış, yolculuk, kahraman seçimi.
+
+## K-13 İşler alt ajanlara bölünür
+- **Tarih:** 2026-12-27. **Kim:** Kullanıcı.
+- **Karar:** Büyük işler parçalara bölünür, her ajan kendi kopyasında çalışır.
+
+## K-12 Oyunun dili İngilizcedir
+- **Tarih:** 2026-12-27. **Kim:** Kullanıcı.
+- **Karar:** Ekrandaki her yazı varsayılan olarak İngilizcedir. Türkçe karşılıklar yazı dosyasında durur ve başlangıç menüsünden seçilebilir.
+
+## K-11 Her şey detaylı ve anlamlı olur
+- **Tarih:** 2026-12-27. **Kim:** Kullanıcı.
+- **Karar:** Her olay beş katmanla yaşanır ve her detayın bir anlamı vardır (`gdd/15_detay.md`).
+
+## K-10 Eski görüntü kaldırıldı
+- **Tarih:** 2026-12-27, 0.12.0 ile yapıldı. **Kim:** Kullanıcı.
+- **Karar:** Bütün bölgeler yeni boyanmış görüntüye geçti, eskisi silindi.
+
+## K-09 Hedef Windows, deneme web
+- **Tarih:** 2026-12-27. **Kim:** Kullanıcı.
+- **Karar:** Asıl ürün Windows sürümüdür, zayıf bilgisayarda da akıcı olmalıdır. Kontrol fare ve klavye. Dokunmatik, telefondan deneme için korunur. Mağaza planda yok.
+
+## K-08 Diablo 2 tarzı aksiyon RPG
+- **Tarih:** 2026-12-27. **Kim:** Kayıtta yok (`gdd/00_vizyon.md`).
+- **Karar:** Oyun roguelite'tan kalıcı kahramanlı ARPG'ye çevrildi. Çok oyunculu yok.
+- **Etkiler:** Bazı eski kimlikler "kaldırılmış" oldu.
+
+## K-07 Kimlikler kalıcıdır
+- **Tarih:** Kayıtta yok. **Kim:** Geliştirme (`gdd/12_kimlikler.md`).
+- **Karar:** Kimlik değişmez, silinmez, yeniden kullanılmaz.
+- **Sebep:** Kayıtlar içeriğe kimlikle başvurur.
+
+## K-06 Kayıt tek JSON dosyasıdır
+- **Tarih:** Kayıtta yok. **Kim:** Geliştirme.
+- **Karar:** Sürüm numaralı tek dosya, yedekli yazma, eski sürümden dönüşüm.
+- **Etkiler:** bütün ilerleme.
+
+## K-05 Canavarlar düğüm değil dizidir
+- **Tarih:** Kayıtta yok. **Kim:** Geliştirme (`gdd/11_teknik.md`).
+- **Karar:** Tek yönetici, diziler ve MultiMesh. Fizik gövdesi yok.
+- **Sebep:** Zayıf bilgisayarda performans.
+
+## K-04 Modeller kodla üretilir
+- **Tarih:** Kayıtta yok. **Kim:** Geliştirme (`CLAUDE.md`).
+- **Karar:** Modeller Blender Python betikleriyle üretilir, GLB olarak saklanır.
+
+## K-03 Tarayıcı ayarları
+- **Tarih:** Kayıtta yok. **Kim:** Geliştirme (`gdd/11_teknik.md`).
+- **Karar:** Webde iş parçacığı ve servis işçisi kapalı. Basis Universal denendi, büyük geldiği için seçilmedi.
+
+## K-02 Eklenti kullanılmaz
+- **Tarih ve sebep:** Kayıtta yok. **Kim:** Koddan görülen.
+- **Durum:** Oyunda üçüncü taraf eklenti ve GDExtension yok.
+
+## K-01 Motor sürümü sabittir
+- **Tarih:** Kayıtta yok. **Kim:** Geliştirme (`CLAUDE.md`).
+- **Karar:** Godot 4.7.2, Compatibility çizici. Kendiliğinden yükseltilmez.

@@ -3,7 +3,7 @@ extends CanvasLayer
 ## Kahraman inerken aynı kâğıtta onun portresi durur (`face`). Oyuncu beklemek zorunda değil: geri dönebilir, indirme arkada sürer.
 
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
-const SHEET := Rect2(300, 250, 680, 220)
+const SHEET := Rect2(300, 230, 680, 260)
 const STEPS := 22
 
 var packs: Node ## core/packs.gd
@@ -33,7 +33,7 @@ func setup(owner_packs: Node, wanted: int, go: Callable) -> void:
 	_trail = Kit.layer(stage, _paint)
 	line = Kit.label(stage, "", Vector2(SHEET.position.x, SHEET.position.y + 34), 28, "Murekkep", Color.TRANSPARENT, SHEET.size.x)
 	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_turn = Kit.button(stage, tr("UI_ROAD_BACK"), Rect2(520, 396, 240, 60), _press, "Satir", 20)
+	_turn = Kit.button(stage, tr("UI_ROAD_BACK"), Rect2(490, 382, 300, Kit.tall(60)), _press, "Satir", 22)
 	_say()
 	Kit.enter(_panel)
 

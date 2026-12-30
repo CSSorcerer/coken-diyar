@@ -6,6 +6,7 @@ const ItemText := preload("res://game/scripts/items/item_text.gd")
 const ItemTip := preload("res://game/scripts/ui/item_tip.gd")
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const ItemBoard := preload("res://game/scripts/ui/item_board.gd")
+const List := preload("res://game/scripts/ui/ui_list.gd")
 const CELL := 60.0
 const GOODS := {"can": "UI_POTION_HP", "mana": "UI_POTION_MP", "tomar": "UI_SCROLL_ID", "donus": "UI_SCROLL_TP"}
 const GOOD_ICONS := {"can": "iksir_can", "mana": "iksir_mana", "tomar": "tomar", "donus": "tomar_donus"}
@@ -17,6 +18,8 @@ var bench: Control ## Tezgâh ekranı (bench_screen.gd).
 var stock: Array[Dictionary] = []
 var keeper := "NPC_001" ## Tezgâhın başındaki satıcı.
 var mode := "" ## "satici" / "sandik"
+var _picked := {} ## Telefonda seçilen eşya: {"yer": "raf" | "canta" | "sandik", "sira"}. Farede tek tık satar, alır, taşır.
+var _said := "" ## Olmayan işin sebebi.
 var _panel: Control
 var _tip := ItemTip.new()
 var _board: ItemBoard
@@ -29,6 +32,9 @@ func _ready() -> void:
 
 func open(job: String) -> void:
 	mode = job
+	set_meta("raf", 0.0)
+	_picked = {}
+	_said = ""
 	get_tree().paused = true
 	_build()
 	Kit.enter(_panel)
@@ -40,7 +46,9 @@ func close() -> void:
 	get_tree().paused = false
 	get_tree().call_group("kayit", "save_game")
 
-func _refresh() -> void:
+func _refresh(done := true, why := "") -> void:
+	_said = "" if done else tr(why)
+	_picked = {} if done else _picked
 	_panel.queue_free()
 	_build()
 
@@ -56,6 +64,31 @@ func _build() -> void:
 		_build_shop(stage)
 	else:
 		_build_stash(stage)
+	if _said != "":
+		Kit.label(stage, _said, Vector2(860, 66) if mode == "satici" else Vector2(300, 46), 24, "MurekkepBaslik" if mode == "satici" else "Baslik", Kit.WAX if mode == "satici" else ItemText.BAD)
+
+## Telefonda seçilen eşyanın kaydı ve tek işi; ikinci dokunuş da aynı işi yapar.
+func _card(stage: Control, rect: Rect2) -> void:
+	var from: String = _picked["yer"]
+	var i: int = _picked["sira"]
+	var item: Dictionary = stock[i] if from == "raf" else (inventory if from == "canta" else stash).bag[i]["esya"]
+	var price := Trade.buy_price(item, prices)
+	var act := [tr("UI_MOVE"), _move.bind(i, inventory, stash) if from == "canta" else _move.bind(i, stash, inventory), false]
+	if from == "raf":
+		act = ["%s · %d" % [tr("UI_BUY"), price], _buy_item.bind(i), inventory.gold < price]
+	elif mode == "satici":
+		act = ["%s · %d" % [tr("UI_SELL"), Trade.sell_price(item, prices)], _sell.bind(i), false]
+	List.card(stage, rect, item, inventory, inventory.equipped.get(inventory.slot_for(item), {}), [act])
+
+func _pick(i: int, from: String, act: Callable) -> void:
+	var what := {"yer": from, "sira": i}
+	if not Kit.phone or _picked == what:
+		act.call(i)
+		return
+	_picked = what
+	_said = ""
+	_panel.queue_free()
+	_build()
 
 ## Satıcının defteri: sol sayfa satılanlar, sağ sayfa Kurye'nin çantası. Ortada cilt.
 func _paint_shop(ci: Control) -> void:
@@ -65,55 +98,66 @@ func _paint_shop(ci: Control) -> void:
 	Kit.draw(ci, "sirt", Rect2(586, 54, 74, 626))
 	Kit.draw_fit(ci, "terazi", Rect2(56, 58, 48, 48))
 	Kit.draw_fit(ci, "altin", Rect2(652, 58, 48, 48))
-	for k in 3:
-		Kit.draw_fit(ci, ["iksir_can", "tomar", "tomar_donus"][k], Rect2(656 + k * 196, 440, 46, 52))
-	Kit.draw(ci, "damga", Rect2(1090, 548, 124, 124), Color(Kit.WAX, 0.45))
+	if _picked.is_empty():
+		for k in 3:
+			Kit.draw_fit(ci, ["iksir_can", "tomar", "tomar_donus"][k], Rect2(656 + k * 196, 440, 46, 52))
+		Kit.draw(ci, "damga", Rect2(1090, 548, 124, 124), Color(Kit.WAX, 0.45))
 
 func _build_shop(stage: Control) -> void:
 	Kit.label(stage, tr(keeper + "_NAME"), Vector2(112, 60), 34, "MurekkepBaslik")
 	# Satırlar sayfayı doldurur; sekiz satırda parmakla basılacak kadar yüksektir (72 px).
 	var y := 106.0
-	var pitch := minf((690.0 - y) / (GOODS.size() + stock.size()), 80.0)
+	var count := GOODS.size() + stock.size()
+	var pitch := maxf(Kit.TAP + 2.0 if Kit.phone else 0.0, minf((690.0 - y) / count, 80.0))
+	var left := stage
+	var x := 48.0
+	if Kit.phone: # Satırlar parmak boyunda, sayfa kayar.
+		left = List.page(stage, Rect2(46, y, 562, 574), pitch * count, self, "raf")
+		x = 0.0
+		y = 0.0
 	for kind: String in GOODS:
-		_line(stage, Rect2(48, y, 548, pitch - 1.0), GOOD_ICONS[kind], tr(GOODS[kind]), "", int(prices[kind]), Kit.INK, _buy.bind(kind))
+		_line(left, Rect2(x, y, 548, pitch - 1.0), GOOD_ICONS[kind], tr(GOODS[kind]), "", int(prices[kind]), Kit.INK, _buy.bind(kind))
 		y += pitch
 	for i in stock.size():
 		var item := stock[i]
-		var b := _line(stage, Rect2(48, y, 548, pitch - 1.0), Kit.item_icon(item["item"], inventory.items[item["item"]]["yuva"]), ItemText.title(item), ItemText.lines(item, inventory).replace("\n", ", "), Trade.buy_price(item, prices), ItemText.ink(item), _buy_item.bind(i))
+		var b := _line(left, Rect2(x, y, 548, pitch - 1.0), Kit.item_icon(item["item"], inventory.items[item["item"]]["yuva"]), ItemText.title(item), ItemText.kind_line(item, inventory) if Kit.phone else ItemText.lines(item, inventory).replace("\n", ", "), Trade.buy_price(item, prices), ItemText.ink(item), _pick.bind(i, "raf", _buy_item), Kit.phone)
 		_hook(b, item, "")
 		y += pitch
 	Kit.label(stage, str(inventory.gold), Vector2(708, 60), 34, "MurekkepBaslik")
 	Kit.label(stage, tr("UI_SELL_HINT"), Vector2(652, 112), 19, "Murekkep", Color(Kit.INK, 0.8))
-	_grid(inventory, Vector2(640, 146), _sell)
 	stage.add_child(_board)
+	_grid(inventory, Vector2(640, 146), "canta", _sell)
+	if not _picked.is_empty():
+		_card(stage, Rect2(652, 398, 580, 276))
+		return
 	var held := ["%d + %d / %d" % [inventory.potions("can"), inventory.potions("mana"), inventory.belt_size], str(inventory.scrolls), str(inventory.portals)]
 	for k in 3:
 		Kit.label(stage, held[k], Vector2(708 + k * 196, 442), 22, "Murekkep")
-		Kit.label(stage, tr(["UI_BELT", "UI_SCROLL_ID", "UI_SCROLL_TP"][k]), Vector2(708 + k * 196, 468), 18, "Murekkep", Color(Kit.INK, 0.7), 138.0)
+		Kit.label(stage, tr(["UI_BELT", "UI_SCROLL_ID", "UI_SCROLL_TP"][k]), Vector2(708 + k * 196, 468), 18, "Murekkep", Color(Kit.INK, 0.7), 142.0)
 	if bench:
-		Kit.button(stage, "%s · %s" % [tr("UI_BENCH"), tr("UI_GAMBLE")], Rect2(652, 572, 420, 80), func() -> void:
+		Kit.button(stage, "%s · %s" % [tr("UI_BENCH"), tr("UI_GAMBLE")], Rect2(652, 572, 420, 88), func() -> void:
 			close()
 			bench.open(), "", 24)
 
 ## Defter satırı: simge, ad, noktalar, fiyat.
-func _line(stage: Control, rect: Rect2, icon: String, title: String, note: String, price: int, tint: Color, action: Callable) -> Button:
-	var b := Kit.button(stage, "", rect, action, "Satir")
-	b.disabled = inventory.gold < price
-	var fade := 0.55 if b.disabled else 1.0
+func _line(stage: Control, rect: Rect2, icon: String, title: String, note: String, price: int, tint: Color, action: Callable, browse := false) -> Button:
+	var b := List.pass_(Kit.button(stage, "", rect, action, "Satir"))
+	b.disabled = inventory.gold < price and not browse # Parası yetmese de okunur.
+	var fade := 0.55 if inventory.gold < price else 1.0
 	Kit.layer(b, func(ci: Control) -> void:
 		Kit.draw_fit(ci, icon, Rect2(12, 5, 58, rect.size.y - 12), Color(fade, fade, fade))
 		Kit.draw_fit(ci, "altin", Rect2(rect.size.x - 52, rect.size.y * 0.5 - 18, 34, 34), Color(fade, fade, fade))
 		var mid := rect.size.y * 0.5 + (-4.0 if note != "" else 6.0)
-		Kit.write(ci, Vector2(84, mid), title, 300, 21, Color(tint, fade), HORIZONTAL_ALIGNMENT_LEFT, false, false)
+		Kit.write(ci, Vector2(84, mid), title, rect.size.x - 232, 21, Color(tint, fade), HORIZONTAL_ALIGNMENT_LEFT, false, false)
 		Kit.write(ci, Vector2(rect.size.x - 160, rect.size.y * 0.5 + 7), str(price), 100, 21, Color(Kit.INK if inventory.gold >= price else Kit.WAX, 1), HORIZONTAL_ALIGNMENT_RIGHT, false, false)
 		if note != "":
-			Kit.write(ci, Vector2(84, mid + 21), note, 392, 18, Color(Kit.INK, 0.72 * fade), HORIZONTAL_ALIGNMENT_LEFT, false, false))
+			Kit.write(ci, Vector2(84, mid + 21), note, rect.size.x - 216, 18, Color(Kit.INK, 0.72 * fade), HORIZONTAL_ALIGNMENT_LEFT, false, false))
 	return b
 
 ## Açık sandık: sol yanda çanta, sağda demir kuşaklı sandığın içi.
 func _paint_stash(ci: Control) -> void:
 	Kit.nine(ci, "panel", Rect2(8, 84, 624, 340))
-	Kit.nine(ci, "kagit", Rect2(40, 452, 560, 190))
+	Kit.nine(ci, "kagit", Rect2(12, 428, 616, 284) if Kit.phone else Rect2(40, 452, 560, 190))
 	Kit.nine(ci, "tahta", Rect2(628, 60, 644, 612))
 	Kit.draw_fit(ci, "canta", Rect2(30, 30, 64, 64))
 	Kit.draw_fit(ci, "sandik", Rect2(654, 6, 92, 76))
@@ -121,19 +165,24 @@ func _paint_stash(ci: Control) -> void:
 func _build_stash(stage: Control) -> void:
 	Kit.label(stage, tr("UI_BAG"), Vector2(104, 38), 34, "Baslik")
 	Kit.label(stage, tr("UI_STASH"), Vector2(756, 14), 34, "Baslik")
+	stage.add_child(_board)
+	_grid(inventory, Vector2(20, 132), "canta", _move.bind(inventory, stash))
+	_grid(stash, Vector2(650, 126), "sandik", _move.bind(stash, inventory))
+	if not _picked.is_empty():
+		_card(stage, Rect2(40, 446, 562, 244))
+		return
 	Kit.label(stage, tr("UI_STASH_HINT"), Vector2(80, 484), 20, "Murekkep", Color.TRANSPARENT, 480.0)
 	Kit.label(stage, tr("UI_STASH_STORY"), Vector2(80, 540), 18, "Murekkep", Color(Kit.INK, 0.7), 480.0)
-	_grid(inventory, Vector2(20, 132), _move.bind(inventory, stash))
-	_grid(stash, Vector2(650, 126), _move.bind(stash, inventory))
-	stage.add_child(_board)
 
 ## Çanta ızgarası; eşyaya dokununca action(sıra).
-func _grid(bag: RefCounted, at: Vector2, action: Callable) -> void:
+func _grid(bag: RefCounted, at: Vector2, from: String, action: Callable) -> void:
 	_board.grid(at, bag.WIDTH, bag.height, CELL)
 	for i in bag.bag.size():
 		var entry: Dictionary = bag.bag[i]
 		var item: Dictionary = entry["esya"]
-		var b := _board.add(item, Rect2(at + Vector2(entry["x"], entry["y"]) * CELL, Vector2(bag.size_of(item)) * CELL - Vector2(1, 1)), action.bind(i))
+		var b := _board.add(item, Rect2(at + Vector2(entry["x"], entry["y"]) * CELL, Vector2(bag.size_of(item)) * CELL - Vector2(1, 1)), _pick.bind(i, from, action))
+		if _picked == {"yer": from, "sira": i}:
+			_board.selected = b
 		_hook(b, item, "%s: %d" % [tr("UI_SELL_FOR"), Trade.sell_price(item, prices)] if mode == "satici" else "")
 
 func _hook(b: Button, item: Dictionary, extra: String) -> void:
@@ -141,12 +190,10 @@ func _hook(b: Button, item: Dictionary, extra: String) -> void:
 	b.mouse_exited.connect(_tip.close)
 
 func _buy(kind: String) -> void:
-	Trade.buy(inventory, kind, prices)
-	_refresh()
+	_refresh(Trade.buy(inventory, kind, prices), "UI_BELT_FULL")
 
 func _buy_item(i: int) -> void:
-	Trade.buy_item(inventory, stock, i, prices)
-	_refresh()
+	_refresh(Trade.buy_item(inventory, stock, i, prices), "UI_BAG_FULL")
 
 func _sell(i: int) -> void:
 	Trade.sell(inventory, i, prices)
@@ -154,5 +201,4 @@ func _sell(i: int) -> void:
 
 ## bind sırası: action.bind(from, to).bind(i) -> (i, from, to)
 func _move(i: int, from: RefCounted, to: RefCounted) -> void:
-	Trade.move(from, i, to)
-	_refresh()
+	_refresh(Trade.move(from, i, to), "UI_BAG_FULL" if to == inventory else "UI_STASH_FULL")

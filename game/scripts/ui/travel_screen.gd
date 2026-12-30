@@ -71,7 +71,7 @@ func _build() -> void:
 	var tabs := pages()
 	for k in tabs.size() if tabs.size() > 1 else 0:
 		var n: int = tabs[k]
-		var tab := Kit.button(stage, tr("UI_ACT") + " " + ["I", "II", "III", "IV"][n - 1], Rect2(150 + k * 176, 16 if n == act else 26, 168, 78), turn_to.bind(n), "", 26)
+		var tab := Kit.button(stage, tr("UI_ACT") + " " + ["I", "II", "III", "IV"][n - 1], Rect2(150 + k * 176, 6 if n == act else 14, 168, 88 if Kit.phone else 78), turn_to.bind(n), "", 26)
 		tab.disabled = n == act or not reached(n)
 		if n == act:
 			tab.add_theme_color_override("font_disabled_color", Kit.GOLD)
@@ -79,17 +79,17 @@ func _build() -> void:
 	Kit.layer(stage, _paint)
 	var title := Kit.label(stage, tr("UI_ACT_%d" % act) if tabs.size() > 1 else tr("UI_WAYPOINT"), Vector2(SHEET.position.x, 114), 40, "MurekkepBaslik", Color.TRANSPARENT, SHEET.size.x)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	Kit.closer(stage, close, Vector2(1110, 70))
+	Kit.closer(stage, close, Vector2(1110, 62 if Kit.phone else 70))
 	if _choice() and main.town.inside:
-		Kit.button(stage, "%s: %s" % [tr("UI_DIFF"), tr(main.menu.tiers.rules_name(main.hero.difficulty))], Rect2(150, 600, 380, 72), _open_tiers, "Satir", 22)
+		Kit.button(stage, "%s: %s" % [tr("UI_DIFF"), tr(main.menu.tiers.rules_name(main.hero.difficulty))], Rect2(150, 590, 400, Kit.tall(72)), _open_tiers, "Satir", 22)
 	var lost := _lost()
 	for stop in _stops:
 		var map: String = stop["harita"]
 		var text := tr("UI_TOWN") if map == "" else (tr(map + "_NAME") if stop["acik"] else tr("UI_UNKNOWN_PLACE"))
-		var b := Kit.button(stage, text, Rect2(stop["yer"] + Vector2(-124, 34), Vector2(248, 74)), go.bind(map), "Satir", 21)
+		var b := Kit.button(stage, text, Rect2(stop["yer"] + Vector2(-124, 30 if Kit.phone else 34), Vector2(248, Kit.tall(74))), go.bind(map), "Satir", 21)
 		if map == lost and lost != "":
 			b.text = "%s\n%s" % [tr("UI_WHERE_FELL"), text]
-			b.add_theme_font_size_override("font_size", 18)
+			Kit.letter(b, 18)
 		b.disabled = not stop["acik"] or stop["burada"]
 
 ## Duraklar kâğıdın üstünde kıvrılan yola eşit aralıkla dizilir.

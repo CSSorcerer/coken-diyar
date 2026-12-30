@@ -3,7 +3,8 @@ extends Control
 
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const Letters := preload("res://game/scripts/ui/letters_screen.gd")
-const SLIP := Vector2(584, 186)
+static var SLIP: Vector2:
+	get: return Vector2(584, 222) if Kit.phone else Vector2(584, 186)
 const STATUS := {"yok": "UI_QUEST_NEW", "aktif": "UI_QUEST_ACTIVE", "hazir": "UI_QUEST_READY", "bitti": "UI_QUEST_DONE"}
 
 var main: Node
@@ -60,7 +61,7 @@ func _build() -> void:
 	Kit.label(stage, tr("UI_QUESTS"), Vector2(108, 36), 40, "Baslik")
 	Kit.closer(stage, close)
 	if offered == "":
-		Kit.button(stage, "%s  %d / %d" % [tr("UI_LETTERS"), main.hero.journey.letters.size(), Letters.total()], Rect2(880, 30, 296, 68), _to_letters, "", 23, "tomar")
+		Kit.button(stage, "%s  %d / %d" % [tr("UI_LETTERS"), main.hero.journey.letters.size(), Letters.total()], Rect2(860 if Kit.phone else 880, 6 if Kit.phone else 30, 316, Kit.tall(68)), _to_letters, "", 23, "tomar")
 	var quests: RefCounted = main.quests
 	var list: Array = quests.defs.keys().filter(func(id: String) -> bool: return id == offered or quests.status(id) != "yok")
 	# Sunulan önce, sonra süren işler, en sonda bitenler.
@@ -81,10 +82,10 @@ func _build() -> void:
 	if list.is_empty():
 		Kit.label(stage, tr("UI_NO_QUESTS"), Vector2(120, 330), 24)
 	if offered != "":
-		Kit.button(stage, tr("UI_ACCEPT" if quests.status(offered) == "yok" else "UI_TURN_IN"), Rect2(50, 622, 300, 80), act, "", 28)
+		Kit.button(stage, tr("UI_ACCEPT" if quests.status(offered) == "yok" else "UI_TURN_IN"), Rect2(50, 616, 300, 88), act, "", 28)
 		var said := offered + ("_TALK" if quests.status(offered) == "yok" else "_WAIT")
 		if tr(said) != said: # İşi verenin kendi sözü.
-			var words := Kit.label(stage, "“%s”" % tr(said) if not tr(said).begins_with("“") else tr(said), Vector2(376, 620), 20, "", Kit.CREAM, 850.0)
+			var words := Kit.label(stage, "“%s”" % tr(said) if not tr(said).begins_with("“") else tr(said), Vector2(376, 616), 20, "", Kit.CREAM, 860.0)
 			words.size.y = 84
 			words.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 
@@ -107,18 +108,19 @@ func _slip(rows: Control, id: String) -> void:
 		Kit.draw(ci, "fiyonk", Rect2(500, -4, 60, 40))
 		# Çentikler: her beşincisi çapraz. Sayım dolunca yerini teslim edilecek kişinin adı alır.
 		for k in 0 if status == "hazir" else mini(goal, 20):
-			var at := Vector2(44 + k * 13 + (k / 5) * 8, 150)
+			var at := Vector2(44 + k * 13 + (k / 5) * 8, SLIP.y - 36)
 			Kit.draw_turned(ci, "murekkep_%d" % (k % 4), at if k % 5 < 4 else at - Vector2(34, 0), Vector2(26 if k % 5 < 4 else 58, 8), PI * 0.5 if k % 5 < 4 else -0.35, Color(Kit.INK if k < done else Color(Kit.INK, 0.22), 0.9 if k < done else 0.22))
-		Kit.draw_turned(ci, "damga_kare", Vector2(484, 136), Vector2(172, 54), -0.13, Color(tint, 0.85)))
+		Kit.draw_turned(ci, "damga_kare", Vector2(484, SLIP.y - 50), Vector2(172, 54), -0.13, Color(tint, 0.85)))
 	Kit.label(slip, tr(id + "_NAME"), Vector2(32, 18), 27, "MurekkepBaslik", Color.TRANSPARENT, 520.0)
 	Kit.label(slip, tr(id + "_DESC"), Vector2(32, 54), 19, "Murekkep", Color.TRANSPARENT, 520.0)
-	Kit.label(slip, "%s: %s" % [tr("UI_REWARD"), _reward(quests.defs[id]["odul"])], Vector2(32, 100), 18, "Murekkep", Color(Kit.INK, 0.75), 370.0)
+	Kit.label(slip, "%s: %s" % [tr("UI_REWARD"), _reward(quests.defs[id]["odul"])], Vector2(32, 116 if Kit.phone else 100), 18, "Murekkep", Color(Kit.INK, 0.75), 370.0)
 	if status == "aktif":
-		Kit.label(slip, "%d / %d" % [done, goal], Vector2(330, 138), 20, "Murekkep")
+		Kit.label(slip, "%d / %d" % [done, goal], Vector2(322, SLIP.y - 50), 20, "Murekkep")
 	elif status == "hazir": # Kime götürülecek?
-		Kit.label(slip, "→ " + tr(quests.receiver(id) + "_NAME"), Vector2(32, 134), 21, "Murekkep", Kit.WAX, 370.0)
-	var mark := Kit.label(slip, tr(STATUS[status]), Vector2(405, 130), 20, "MurekkepBaslik", tint)
-	mark.size = Vector2(160, 26)
+		Kit.label(slip, "→ " + tr(quests.receiver(id) + "_NAME"), Vector2(32, SLIP.y - 52), 21, "Murekkep", Kit.WAX, 370.0)
+	var mark := Kit.label(slip, tr(STATUS[status]), Vector2(405, SLIP.y - 58), 20, "MurekkepBaslik", tint)
+	mark.size = Vector2(160, 30)
+	mark.add_theme_font_size_override("font_size", Kit.fit(mark.text, 150.0, Kit.px(20), true))
 	mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	mark.rotation = -0.13
 

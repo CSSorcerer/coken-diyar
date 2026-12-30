@@ -11,6 +11,8 @@ func _ready() -> void:
 	visible = false
 
 func open() -> void:
+	if visible:
+		return
 	get_tree().paused = true
 	visible = true
 	_root = Kit.screen(self, 0.72)
@@ -20,7 +22,7 @@ func open() -> void:
 	Kit.enter(_root, "SFX_005")
 	# Damga en son, sertçe basılır.
 	art.set_meta("damga", 0.0)
-	var press := create_tween()
+	var press := art.create_tween() # Çabuk uyanırsa ekranla birlikte biter.
 	press.tween_interval(0.55)
 	press.tween_method(func(t: float) -> void:
 		art.set_meta("damga", t)
@@ -29,7 +31,7 @@ func open() -> void:
 
 func _paint(ci: Control) -> void:
 	Kit.draw(ci, "serit", Rect2(140, 20, 1000, 200), Color(1, 1, 1, 0.95))
-	Kit.nine(ci, "kagit", Rect2(380, 206, 520, 330))
+	Kit.nine(ci, "kagit", Rect2(360, 206, 560, 330))
 	Kit.draw_fit(ci, "koli", Rect2(410, 236, 220, 200), Color(0.72, 0.66, 0.68))
 	for k in 8:
 		Kit.draw(ci, "ip", Rect2(400 + k * 60, 452, 60, 14))
@@ -42,9 +44,13 @@ func _paint(ci: Control) -> void:
 		ci.draw_set_transform(Vector2(752, 338), -0.3)
 		Kit.write(ci, Vector2(-110, 12), tr("UI_UNDELIVERED"), 220, 34, Color(Kit.WAX, t), HORIZONTAL_ALIGNMENT_CENTER, true, false)
 		ci.draw_set_transform(Vector2.ZERO)
-	Kit.write(ci, Vector2(400, 502), tr("UI_DEATH_NOTE"), 480, 20, Kit.INK, HORIZONTAL_ALIGNMENT_CENTER, false, false)
+	Kit.write(ci, Vector2(384, 502), tr("UI_DEATH_NOTE"), 512, 20, Kit.INK, HORIZONTAL_ALIGNMENT_CENTER, false, false)
 
 func _retry() -> void:
+	if not visible:
+		return
+	visible = false # Ekran uyanınca kalkar; yoksa köyün üstünde durup her dokunuşu yutar.
+	_root.queue_free()
 	get_tree().paused = false
 	# Bölge silinmez: kasabada uyanılır (core/fall.gd).
 	get_tree().call_group("olum", "revive")

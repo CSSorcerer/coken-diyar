@@ -17,6 +17,7 @@ func setup(main_node: Node, right: Array[Button], left: Array[Button]) -> void:
 	main = main_node
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	main.get_node("Ui/Envanter").can_drop = func() -> bool: return not main.town.inside
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for side in 2:
 		var list := right if side == 0 else left
@@ -32,18 +33,24 @@ func setup(main_node: Node, right: Array[Button], left: Array[Button]) -> void:
 	get_parent().add_child(banner)
 	get_parent().move_child(banner, get_index() + 1)
 	banner.setup(main)
+	var page := preload("res://game/scripts/ui/web_page.gd").new()
+	add_child(page)
+	page.setup(main)
 
 func _apply(desktop: bool) -> void:
 	_desktop = desktop
-	var edge := 50.0 if desktop else 78.0
+	var edge := 50.0 if desktop else Kit.TAP
 	for tab in _tabs:
 		var b: Button = tab["dugme"]
 		b.custom_minimum_size = Vector2(edge, edge)
 		b.set_anchors_preset(Control.PRESET_TOP_RIGHT if tab["sag"] else Control.PRESET_TOP_LEFT)
-		b.offset_top = 20.0 + tab["sira"] * (edge + (10.0 if desktop else 26.0))
+		b.offset_top = 20.0 + tab["sira"] * (edge + (10.0 if desktop else 28.0))
 		b.offset_bottom = b.offset_top + edge
 		b.offset_left = -20.0 - edge if tab["sag"] else 20.0
 		b.offset_right = b.offset_left + edge
+	var sign_: Label = main.get_node("Ui/Label")
+	sign_.add_theme_font_size_override("font_size", 13 if desktop else 24)
+	sign_.offset_top = -44.0 if desktop else -68.0
 
 func _apply_talk() -> void:
 	var rows: Array[Button] = [main.town.talk_button, main.town.quest_button]
@@ -52,9 +59,9 @@ func _apply_talk() -> void:
 		b.theme_type_variation = "" if n == 0 else "Satir"
 		b.add_theme_font_size_override("font_size", 18 if _desktop else 24)
 		var wide := Kit.font().get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 18 if _desktop else 24).x + 72.0
-		b.custom_minimum_size = Vector2(maxf(wide, 220.0), 46) if _desktop else Vector2(maxf(wide, 300.0), 78)
+		b.custom_minimum_size = Vector2(maxf(wide, 220.0), 46) if _desktop else Vector2(maxf(wide, 300.0), Kit.TAP)
 		b.size = b.custom_minimum_size
-		b.position = Vector2(size.x * 0.5 - b.size.x * 0.5, (84.0 if _desktop else 72.0) + n * (54.0 if _desktop else 88.0))
+		b.position = Vector2(size.x * 0.5 - b.size.x * 0.5, (84.0 if _desktop else 60.0) + n * (54.0 if _desktop else 94.0))
 
 func _process(_delta: float) -> void:
 	if main == null:
@@ -113,7 +120,7 @@ func _draw() -> void:
 			Kit.draw(self, "tus", tag)
 			notes.append([tag.position + Vector2(0, 14), key, w, 13, Kit.INK])
 		else:
-			notes.append([b.position + Vector2(-20, b.size.y + 17), _label(tab), b.size.x + 40, 18, Kit.CREAM])
+			notes.append([b.position + Vector2(-20, b.size.y + 20), _label(tab), b.size.x + 40, 24, Kit.CREAM])
 	if not target.is_empty():
 		Kit.draw(self, "cubuk_dolgu", Rect2(bar.position + Vector2(11, 8), Vector2((bar.size.x - 22) * target["oran"], 18)))
 		if target["kapali"]: # Karartılmış: adı ve canı siyah şerit altında.

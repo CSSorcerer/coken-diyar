@@ -47,7 +47,7 @@ func _paint(ci: Control) -> void:
 	ci.draw_texture_rect_region(Kit.ATLAS, Rect2(212, 446, 300 * part, 22), Rect2(Kit.slice("yol_isik").position, Kit.slice("yol_isik").size * Vector2(part, 1)))
 	Kit.draw(ci, "yuruyen_2", Rect2(212 + 300 * part - 22, 412, 44, 44))
 	for k in 4:
-		Kit.draw_fit(ci, VALUES[k][0], Rect2(208 + (k % 2) * 160, 506 + (k / 2) * 76, 52, 58))
+		Kit.draw_fit(ci, VALUES[k][0], Rect2(208 + (k % 2) * 160, (500 if Kit.phone else 506) + (k / 2) * (66 if Kit.phone else 76), 52, 58))
 	for k in 4:
 		Kit.draw_fit(ci, Hero.ATTRIBUTES[k], Rect2(580, 158 + k * 118, 76, 84))
 	for k in 5:
@@ -65,14 +65,14 @@ func _build() -> void:
 	var h: RefCounted = hero.health
 	var values := [roundi(weapon_damage.call()) if weapon_damage.is_valid() else 0, int(h.armor), int(h.max_hp), int(h.max_mana)]
 	for k in 4:
-		var at := Vector2(266 + (k % 2) * 160, 506 + (k / 2) * 76)
+		var at := Vector2(266 + (k % 2) * 160, (500 if Kit.phone else 506) + (k / 2) * (66 if Kit.phone else 76))
 		Kit.label(stage, str(values[k]), at, 24, "Murekkep")
 		Kit.label(stage, tr(VALUES[k][1] if k < 3 else hero.base.get("kaynak", {}).get("ad", VALUES[k][1])), at + Vector2(0, 28), 18, "Murekkep", Color(Kit.INK, 0.7))
 	if hero.difficulty != "normal": # Kaçıncı deneme olduğu ve dirence bindirdiği ceza.
 		var line := "%s · %s %+d%%" % [tr(hero.Difficulty.rules()[hero.difficulty]["ad"]), tr("UI_DIFF_ROW_RESIST"), roundi(hero.Difficulty.value("direnc_cezasi", 0.0, hero.difficulty) * 100.0)]
-		Kit.label(stage, line, Vector2(200, 650), 17, "Murekkep", Kit.WAX, 324.0).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		Kit.label(stage, line, Vector2(200, 644 if Kit.phone else 650), 17, "Murekkep", Kit.WAX, 324.0).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	if hero.journey.kat > 0: # Ölü Mektuplar Dairesi'nde inilen en derin kat.
-		Kit.label(stage, tr("UI_OFFICE_DEEPEST") % hero.journey.kat, Vector2(200, 630 if hero.difficulty != "normal" else 644), 17, "Murekkep", Color(Kit.INK, 0.8), 324.0).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		Kit.label(stage, tr("UI_OFFICE_DEEPEST") % hero.journey.kat, Vector2(200, (618 if Kit.phone else 630) if hero.difficulty != "normal" else 640), 17, "Murekkep", Color(Kit.INK, 0.8), 324.0).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	Kit.label(stage, "%s: %d" % [tr("UI_POINTS"), hero.points], Vector2(580, 84), 30, "MurekkepBaslik", Kit.WAX if hero.points > 0 else Kit.INK)
 	for k in Hero.ATTRIBUTES.size():
 		var attribute: String = Hero.ATTRIBUTES[k]

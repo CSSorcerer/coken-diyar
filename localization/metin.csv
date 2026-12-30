@@ -2056,3 +2056,8 @@ TALE_K_DAKIKA_DO,Sandığın fişini oku,Read the ticket on the chest
 TALE_K_DAKIKA,"Gerisi dolgu. Fişte: ""Bir dakika. Sahibi biliyor, almaya gelmiyor."" Diyarın en ağır eşyası.","The rest is packing. The ticket says: one minute. The owner has been told, and will not come for it. It is the heaviest thing here."
 TALE_K_FOTO_DO,Resimlere bak,Look at the portraits
 TALE_K_FOTO,Üç aile resmi. Hepsinde aynı kişi eksik: resmi çeken.,Three family portraits. The same person is missing from each: the one who made it.
+UI_MOVE,Taşı,Move
+UI_SELL,Sat,Sell
+UI_BELT_FULL,Kemer dolu,Belt is full
+UI_STASH_FULL,Sandık dolu,Stash is full
+UI_DROP_TOWN,Köyde atılmaz,Not in town

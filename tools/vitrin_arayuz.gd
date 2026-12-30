@@ -1,8 +1,8 @@
 extends SceneTree
 ## Arayüz ekranlarının oyun içi resimleri: `bash tools/vitrin_arayuz.sh <ekran,ekran|hepsi> <klasör> [dokun] [MAP_xxx]`.
-## Ekranlar: baslik ayar hud borc (KAHRAMAN=CHR_005) canta canta2 karakter yetenek yetenek2 gorev gorev2 satici sandik gecit tus ipucu kol yok (arayüzsüz: çizim farkı için) harita harita2 acilis kapanis gecit2 mektup (4. perde: acilis4 gecit4 konakgorev4 konak4 soz4 memur4 yusuf4 elif4 satici4 defter4) (3. perde: acilis3 kapanis3 gecit3 konakgorev3 soz3 mektup3 corba) konakgorev soz olum seviye bolge boss. Her resimde o andaki çizim çağrısını da yazar.
+## Ekranlar: baslik ayar emek emek_metin (KLAVYE=1: klavye çerçevesiyle) hud borc (KAHRAMAN=CHR_005) canta canta2 karakter yetenek yetenek2 gorev gorev2 satici sandik gecit tus ipucu kol yok (arayüzsüz: çizim farkı için) harita harita2 acilis kapanis gecit2 mektup (4. perde: acilis4 gecit4 konakgorev4 konak4 soz4 memur4 yusuf4 elif4 satici4 defter4) (3. perde: acilis3 kapanis3 gecit3 konakgorev3 soz3 mektup3 corba) konakgorev soz olum seviye bolge boss. Her resimde o andaki çizim çağrısını da yazar.
 
-const ALL := ["satici2", "sandik2", "raf2", "hud", "bolge", "seviye", "canta", "canta2", "karakter", "yetenek", "yetenek2", "gorev", "gorev2", "satici", "sandik", "gecit", "dustu", "tus", "ayar", "harita", "harita2", "tezgah", "kumar", "kahraman", "yeni", "yetenek3", "boss", "ipucu", "kol", "acilis", "kapanis", "gecit2", "mektup", "konakgorev", "soz", "olum"]
+const ALL := ["satici2", "sandik2", "raf2", "hud", "bolge", "seviye", "canta", "canta2", "karakter", "yetenek", "yetenek2", "gorev", "gorev2", "satici", "sandik", "gecit", "dustu", "tus", "ayar", "emek", "harita", "harita2", "tezgah", "kumar", "kahraman", "yeni", "yetenek3", "boss", "ipucu", "kol", "acilis", "kapanis", "gecit2", "mektup", "konakgorev", "soz", "olum"]
 
 var main: Node
 var n := 0
@@ -100,7 +100,14 @@ func _open(what: String) -> void:
 		"ayar":
 			main.menu.open(false)
 			main.menu._toggle_letter()
+		"emek", "emek_metin", "emek_parca", "emek_yazi":
+			main.menu._credits.on_close = Callable()
+			main.menu._credits.open()
+			if what != "emek":
+				main.menu._credits.show_page({"emek_metin": "TEXTS", "emek_parca": "PARTS", "emek_yazi": "FONTS"}[what])
 		"baslik": pass
+		"baslik2": # Açılış menüsü, bu düzenle yeniden kurulmuş.
+			main.menu.open(true)
 		"yok": ui.visible = false
 		"borc": main.player.health.mana = -26.0 # Saatçi'nin borcu kürede kırmızı kenardır.
 		"ipucu":
@@ -236,6 +243,7 @@ func _close(what: String) -> void:
 			map.visible = false
 	if paused and what != "olum":
 		main.menu._letter = false
+		main.menu._title = false
 		main.menu.back()
 
 func _process(_delta: float) -> bool:
@@ -282,4 +290,6 @@ func _process(_delta: float) -> bool:
 			quit()
 			return true
 		_open(list[at])
+		if OS.get_environment("KLAVYE") != "": # Klavyenin çerçevesiyle.
+			get_first_node_in_group("odak").keys.on = true
 	return false

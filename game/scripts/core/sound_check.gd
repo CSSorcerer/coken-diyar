@@ -24,6 +24,9 @@ func _ready() -> void:
 		turns += 1
 		await get_tree().process_frame
 	_say("unlocked, steps begin")
+	_say("eval true: %s (type %d)" % [_js("true"), typeof(_js("true"))])
+	var born := Time.get_ticks_msec()
+	get_tree().create_timer(0.2).timeout.connect(func() -> void: _say("scene timer 0.2 s fired after %d ms" % (Time.get_ticks_msec() - born)))
 	await _wait(1.5) # Kilit açılırken birikenler dağılsın.
 	await _step("nothing plays", false, 1.0, Callable())
 	await _round("SAMPLE")

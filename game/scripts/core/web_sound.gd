@@ -15,7 +15,7 @@ static func ask(code: String) -> Variant:
 
 func asleep() -> bool:
 	if _locked:
-		_locked = ask("kapali()") == true
+		_locked = str(ask("kapali() ? 'kapali' : 'acik'")) == "kapali"
 	return _locked
 
 func _process(delta: float) -> void:

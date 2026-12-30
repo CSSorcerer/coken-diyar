@@ -53,7 +53,7 @@ func _hero_here() -> void:
 	while not Packs.has_hero(who):
 		Packs.fetch(pack)
 		_tell(0.0, "UI_HERO_LOST" if Packs.lost else "UI_HERO_WAIT", int(Packs.ratio(pack) * 100.0))
-		await get_tree().create_timer(0.1).timeout
+		await get_tree().process_frame # Zamanlayıcı değil kare: webde zamanlayıcının beklediği görüldü (sound_check.gd).
 
 func _open() -> void:
 	var tree := get_tree()

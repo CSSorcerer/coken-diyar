@@ -198,7 +198,9 @@ func _open(what: String) -> void:
 			main.hero.difficulty = "kabus"
 			match what:
 				"gecit_z": main.town.travel_screen.open()
-				"karakter_z": ui.get_node("Karakter").toggle()
+				"karakter_z":
+					main.hero.journey.kat = 12
+					ui.get_node("Karakter").toggle()
 				"kahraman_z": main.menu._heroes.open()
 		"esya15a", "esya15b", "esya15c", "esya15d": # T-F15 eşyaları: çantada simgeler, yanında bir bilgi kutusu.
 			var ids := range(181, 216).map(func(k: int) -> String: return "ITM_%d" % k)

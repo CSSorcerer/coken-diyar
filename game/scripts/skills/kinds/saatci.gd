@@ -62,7 +62,7 @@ static func close(w: RefCounted, e: Dictionary, why: String) -> void:
 
 static func _hand(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> bool:
 	if not e.has("donus"):
-		if w.Live._bolt(w, e, delta) and e["left"] > 0.06:
+		if w.Live._bolt(w, e, delta) and e["left"] > maxf(0.06, delta): # Kare uzunsa menzil bir sonraki karede biter: şimdi dön.
 			return true
 		e["donus"] = true # Menzil ya da duvar: geri döner, herkese bir kez daha uğrar.
 		e["left"] = 4.0

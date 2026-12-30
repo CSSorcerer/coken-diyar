@@ -8,6 +8,16 @@ const PATH := "user://save.json"
 
 static var hold := false ## Kahraman seçilmeden (ilk açılış) kendiliğinden kayıt yapılmaz.
 static var _clock := 0.0
+static var _bound := "" ## Sahnedeki kahraman ve denemesi, yalnız `_bound_path` dosyası için; sahne yokken (sınama) bakılmaz.
+static var _bound_path := ""
+
+## Sahne kurulurken: bundan sonra yalnız bu kahraman yazılır. Seçim değişip sahne yeniden kurulurken eskisi yenisinin üstüne yazamaz.
+static func bind(path := PATH) -> void:
+	_bound_path = path
+	_bound = _mark(Roster.current(Roster.open(path)))
+
+static func _mark(hero: Dictionary) -> String:
+	return "%d:%s" % [int(hero.get("no", 0)), hero.get("zorluk", "normal")]
 
 static func snapshot(hero: RefCounted, inventory: RefCounted, book: RefCounted, game_version: String, stash: RefCounted = null, quests: Dictionary = {}) -> Dictionary:
 	return {"save_version": VERSION, "game_version": game_version, "kahraman": {
@@ -88,6 +98,8 @@ static func write(data: Dictionary, path := PATH) -> bool:
 		return false
 	var all := Roster.open(path)
 	var hero := Roster.current(all)
+	if path == _bound_path and _bound != _mark(hero):
+		return false
 	if hero.is_empty():
 		Roster.create("Courier", data["kahraman"]["sinif"], path)
 		hero = Roster.current(all)
@@ -102,6 +114,8 @@ static func write(data: Dictionary, path := PATH) -> bool:
 	_clock = now
 	all["save_version"] = VERSION
 	all["game_version"] = data.get("game_version", "")
+	if path == _bound_path:
+		_bound = _mark(hero)
 	return Roster.store(all, path)
 
 ## Bütün kahramanları siler.

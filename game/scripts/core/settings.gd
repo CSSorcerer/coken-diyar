@@ -37,7 +37,7 @@ static func on_phone() -> bool:
 
 static func is_full() -> bool:
 	if OS.has_feature("web_android"):
-		return bool(JavaScriptBridge.eval("!!document.fullscreenElement", true))
+		return str(JavaScriptBridge.eval("document.fullscreenElement ? 'evet' : 'hayir'", true)) == "evet"
 	return values["tam_ekran"]
 
 static func fill_screen() -> void:

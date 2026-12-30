@@ -80,7 +80,9 @@ func _rub(_spot: Dictionary, statue: Dictionary) -> void:
 	var bag: RefCounted = t.land.main.inventory
 	var floor_: Vector3 = statue["sus"]["at"] + Vector3(0.1, 0, 1.7)
 	(func() -> void:
-		await t.land.get_tree().create_timer(0.75).timeout
+		var until := Time.get_ticks_msec() + 750 # Zamanlayıcı değil kare (core/boot.gd _hero_here).
+		while Time.get_ticks_msec() < until:
+			await (Engine.get_main_loop() as SceneTree).process_frame
 		bag.gold += 1
 		bag.changed.emit()
 		Audio.event("al_altin", floor_)).call()

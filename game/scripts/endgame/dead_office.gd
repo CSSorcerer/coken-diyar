@@ -22,7 +22,9 @@ var kinds: Array = [] ## Bu katın canavar türleri.
 var total := 0
 var sent := 0 ## Bu katta teslim edilen (kesilen).
 var cleared := false
-var parcel := {} ## Biten katın kolisi: {"altin", "esyalar", "mektup"}.
+var parcel: Dictionary: ## Biten katın kolisi: {"altin", "esyalar", "mektup"}. Yolculukta durur: oyun kapansa da kayıttadır.
+	get: return main.hero.journey.koli
+	set(value): main.hero.journey.koli = value
 var waiting := true ## Sıradaki gidişte kat yeni kurulur (iniş bitti ya da hiç başlamadı).
 var cfg := {}
 var notes := Notes.new()
@@ -51,7 +53,8 @@ func setup(main_node: Node3D) -> void:
 	main.player.health.died.connect(func() -> void:
 		if n > 0: # Yalnız bu katın kolisi gider.
 			parcel = {}
-			waiting = true)
+			waiting = true
+			main.save_game()) # Kapatıp açmak ölümü geri almasın.
 	main.town.entered.connect(hand_over)
 
 ## Yarım kalan iniş sürüyor mu?
@@ -73,7 +76,7 @@ func plan(map: Dictionary) -> Dictionary:
 	waiting = false
 	cleared = false
 	sent = 0
-	parcel = {}
+	bank()
 	active = Floor.notes(order, n, cfg)
 	var here := Floor.plan(map, n, active, rng)
 	kinds = here["dusmanlar"]
@@ -219,7 +222,7 @@ func bank() -> void:
 
 ## Konakta ya da köyde: bekleyen koliler çantaya. Sığmayan memurda kalır.
 func hand_over() -> void:
-	bank() # Dönüş kapısıyla gelen, biten katın kolisini de getirir.
+	bank() # Dönüş kapısıyla gelen de, kat bitince oyunu kapatan da biten katın kolisini alır.
 	var journey: RefCounted = main.hero.journey
 	if journey.emanet.is_empty() and journey.emanet_altin == 0:
 		return

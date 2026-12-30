@@ -11,10 +11,11 @@ var deneme := 0 ## Müdür'e kaç kez teslim denendi: kapıdaki kâğıt, saatin
 var kat := 0 ## Ölü Mektuplar Dairesi'nde bitirilen en derin kat (her denemede ayrı).
 var emanet: Array = [] ## Dairenin yukarı postaladığı, daha alınmamış eşyalar.
 var emanet_altin := 0
+var koli := {} ## Biten katın daha alınmamış kolisi (dead_office.gd parcel). Oyun o anda kapanırsa açılışta verilir.
 var hub := "" ## Son dinlenilen konak; "" Fenerli Köy.
 
 func pack() -> Dictionary:
-	return {"boss": bosses, "mektup": letters, "soz": heard, "ekran": seen, "konak": hub, "son": son, "deneme": deneme, "kat": kat, "emanet": emanet, "emanet_altin": emanet_altin}
+	return {"boss": bosses, "mektup": letters, "soz": heard, "ekran": seen, "konak": hub, "son": son, "deneme": deneme, "kat": kat, "emanet": emanet, "emanet_altin": emanet_altin, "koli": koli}
 
 func unpack(saved: Dictionary) -> void:
 	bosses = saved.get("boss", []).duplicate()
@@ -27,6 +28,7 @@ func unpack(saved: Dictionary) -> void:
 	kat = int(saved.get("kat", 0))
 	emanet = saved.get("emanet", []).duplicate(true)
 	emanet_altin = int(saved.get("emanet_altin", 0))
+	koli = saved.get("koli", {}).duplicate(true)
 
 ## Listeye bir kez ekler; ilk kezse doğru döner.
 static func mark(list: Array, what: String) -> bool:

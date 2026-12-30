@@ -222,6 +222,7 @@ func _step_5() -> void:
 	check(main.inventory.gold == gold + int(keep["altin"]) and main.inventory.bag.size() == bag + keep["esyalar"].size(), "düşünce yalnız o katın kolisi gitmeli: altın %d, eşya %d" % [main.inventory.gold - gold, main.inventory.bag.size() - bag])
 	check(main.hero.journey.kat == 4, "en derin kat 4 kalmalı")
 	main.save_game()
+	check((Save.read()["kahraman"]["yolculuk"]["koli"] as Dictionary).is_empty(), "ölünce kayıtta kat kolisi kalmamalı")
 	keep = {"mektup": main.hero.journey.letters.duplicate(), "altin": main.inventory.gold}
 	var saved: Dictionary = Save.read()["kahraman"]["yolculuk"]
 	check(int(saved["kat"]) == 4 and (saved["emanet"] as Array).is_empty(), "kayıtta en derin kat yok")
@@ -239,6 +240,33 @@ func _step_6() -> void:
 	check(j.kat == 4 and j.letters == keep["mektup"] and main.inventory.gold == keep["altin"], "kayıttan dönünce daire bilgisi değişti")
 	check(j.emanet.is_empty(), "bekleyen koli açılışta verilmeli")
 	check(main.hero.waypoints.has("MAP_020") and _office().waiting, "geçit taşı kayıtta kalmalı")
+	step = 60
+	main.town.travel("MAP_020")
+	_press(_office().screen, "%s 4   ·   %s" % [main.tr("UI_FLOOR"), main.tr("UI_OFFICE_NOTES") % 1])
+	wait = 3
+
+## Kat biter, koli alınmadan oyun kapanır: açılışta koli çantadadır.
+func _step_60() -> void:
+	_slay()
+	step = 61
+	wait = 3
+
+func _step_61() -> void:
+	keep = _office().parcel.duplicate(true)
+	check(not keep.is_empty(), "kat bitti, koli yok")
+	gold = main.inventory.gold
+	main.inventory.bag.clear()
+	main.save_game()
+	main.free()
+	step = 62
+	_boot()
+
+func _step_62() -> void:
+	main.road._cues.clear()
+	var j: RefCounted = main.hero.journey
+	check(main.inventory.gold == gold + int(keep["altin"]) and main.inventory.bag.size() + j.emanet.size() == keep["esyalar"].size(), "kapanınca alınmayan koli açılışta verilmeli: altın %d, eşya %d" % [main.inventory.gold - gold, main.inventory.bag.size()])
+	check(j.koli.is_empty() and j.letters.has(keep["mektup"]), "koli bir kez verilmeli, mektubu deftere girmeli")
+	check((Save.read()["kahraman"]["yolculuk"]["koli"] as Dictionary).is_empty(), "verilen koli kayıtta kalmamalı")
 	main.get_node("Ui/Karakter").toggle()
 	check(main.get_node("Ui/Karakter").find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text == main.tr("UI_OFFICE_DEEPEST") % 4), "kahraman ekranında en derin kat yok")
 	main.get_node("Ui/Karakter").toggle()

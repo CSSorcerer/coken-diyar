@@ -50,7 +50,7 @@ static func suits(host: RefCounted, spot: Vector3) -> bool:
 		return false
 	return land.ground(spot) and not land.room.is_blocked(spot) and land.room.solids.hit(spot).is_empty()
 
-## `kind` türü sağlam süslerden önü açık, düğmesi (`ahead` m önünde) rahat çıkan, yola en yakını; uygunu yoksa {}.
+## `kind` türü sağlam süslerden önü kapalı olmayan, düğmesi (`ahead` m önünde) rahat çıkan, yola en yakını; uygunu yoksa {}.
 static func pick(host: RefCounted, kind: String, ahead: float) -> Dictionary:
 	var land: Node3D = host.land
 	var way: Array = host.road()
@@ -58,9 +58,11 @@ static func pick(host: RefCounted, kind: String, ahead: float) -> Dictionary:
 	var cost := INF
 	for prop: Dictionary in host.props(kind):
 		var front: Vector3 = prop["at"] + Vector3(0, 0, 2.0)
-		if not land.ground(front) or not host._open_front(land.room.tile_at(front)) or not suits(host, prop["at"] + Vector3(0, 0, ahead)):
+		if not land.ground(front) or land.room.is_blocked(front + Vector3(0, 0, 2.0)) or not suits(host, prop["at"] + Vector3(0, 0, ahead)):
 			continue
 		var gap: float = way.reduce(func(low: float, at: Vector3) -> float: return minf(low, land.flat(at, front)), INF)
+		if not host._open_front(land.room.tile_at(front)): # Yan karoda sütun var: daha açığı varsa o seçilir, yoksa bu da olur.
+			gap += 14.0
 		if land.room.painted.lanterns.any(func(lamp: Dictionary) -> bool: return land.flat(lamp["yer"], front) < 2.2): # Fener direği hikâyeyi örtmesin.
 			gap += 8.0
 		if best.is_empty() or gap < cost:

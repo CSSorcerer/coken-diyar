@@ -17,6 +17,8 @@ func _near(where: Vector3, off: Vector3) -> void:
 	main.town._place(main.room.nearest_safe(where + off))
 
 func _open(what: String) -> void:
+	if OS.has_environment("HARITA_TOHUM"):
+		seed(int(OS.get_environment("HARITA_TOHUM")))
 	main.load_map(MAP.get(what, "MAP_001"))
 	main.town.return_at = Vector3.INF
 	main.town._set_zone(false)

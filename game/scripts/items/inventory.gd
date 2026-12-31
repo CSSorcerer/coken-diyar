@@ -6,6 +6,7 @@ signal changed
 const Sockets := preload("res://game/scripts/items/sockets.gd")
 const Growth := preload("res://game/scripts/items/growth.gd")
 const ClassGear := preload("res://game/scripts/items/class_gear.gd")
+const Parked := preload("res://game/scripts/items/parked.gd")
 const AFFIX_LEVEL := 0.75 ## Ekin istediği seviye, çıktığı seviyenin bu kadarıdır.
 const WIDTH := 10
 const HEIGHT := 4
@@ -16,6 +17,7 @@ var affixes := {}
 var sets := {} ## SET kimliği -> veri.
 var bag: Array[Dictionary] = [] ## {"esya": örnek, "x": int, "y": int}
 var equipped := {} ## yuva -> örnek
+var parked: Array = [] ## Kayıtta olup bu sürümün tanımadığı ya da sığmayan eşyalar (parked.gd); oyunda görünmez, kayda geri yazılır.
 var gold := 0
 var scrolls := 0
 var portals := 0 ## Dönüş tomarı.

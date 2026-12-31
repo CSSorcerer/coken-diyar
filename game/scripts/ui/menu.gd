@@ -80,7 +80,8 @@ func on_title() -> bool:
 
 func _quit() -> void:
 	get_tree().call_group("kayit", "save_game")
-	get_tree().quit()
+	if not preload("res://game/scripts/ui/save_notice.gd").hold_quit(): # Yazılamadıysa ilk basış uyarır.
+		get_tree().quit()
 
 func open(title: bool) -> void:
 	if _panel or get_tree().paused:

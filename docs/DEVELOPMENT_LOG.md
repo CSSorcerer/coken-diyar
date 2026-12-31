@@ -24,6 +24,13 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
+### 2026-12-30: Derlemeye dört tam yürüyüş, tam kimlik kilidi
+- Yapılan: `tests/yuruyus.sh` (boss2, eski, degis, durus) derlemeye eklendi. Kimlik kilidi 120'den 989'a çıktı (946 etkin, 43 kaldırılmış; 2 planlı dışarıda). Python kitaplıklarının sürümü `tools/requirements.txt`te.
+- Neden: bütün sahneyi açan yürüyüşlerin yalnız dördü (yol3, yol4, dokunus, maymun, `run.gd` içinden) otomatik koşuyordu; belge hiçbirinin koşmadığını yazıyordu, düzeltildi.
+- Dokunulan sistemler: derleme ve araçlar. Oyun değişmedi, sürüm numarası aynı.
+- Sınama ve sonucu: dört yürüyüş geçti; olmayan sınama adı betiği kırıyor (denendi). `requirements.txt` yalnız deneme kipinde (`--dry-run`) çözüldü, Blender kurulup model üretilmedi.
+- Açık kalan: boss3, boss4, son, sonrasi, dunya, olay, yetenek yürüyüşleri derlemede yok.
+
 ### 2026-12-30, 0.22.0: Yalnız İngilizce
 - Yapılan: 21 Türkçe kişi adı konuşma, görev, mektup, eşya, canavar ve web açılış yazılarında İngilizce oldu (liste: DECISIONS K-22). Dil düğmesi, `tr` sütunu ve `baslik_tr.webp` kaldırıldı. GDD'deki kişi adları da yenilendi.
 - Neden: kullanıcı istedi.

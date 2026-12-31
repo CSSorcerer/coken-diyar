@@ -23,6 +23,8 @@ jobs:
           godot --headless --script tests/run.gd 2>&1 | tee test.log
           ! grep -q "SCRIPT ERROR" test.log
           godot --headless --script tests/derle.gd
+      - name: Tam yürüyüşler (bütün sahne, boş kayıt)
+        run: bash tests/yuruyus.sh
       - uses: actions/cache@v4
         with:
           path: ~/.local/share/godot/export_templates

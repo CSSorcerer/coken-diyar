@@ -1,0 +1,24 @@
+{
+ "id": "MDL_130",
+ "ad": "Boyanmış Ayıklama Makinesi",
+ "sahip": "BOS_005",
+ "betik": "tools/blender/MDL_130.py",
+ "dosya": "assets/models/MDL_130.glb",
+ "ucgen_butce": 6000,
+ "klipler": [
+  "idle",
+  "run",
+  "fan",
+  "press",
+  "sort",
+  "belts",
+  "cast",
+  "gulp",
+  "jam",
+  "hurt",
+  "stage",
+  "die",
+  "stay"
+ ],
+ "kemik_en_cok": 32
+}

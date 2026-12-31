@@ -109,7 +109,6 @@ def makine():
         K(levha([(s * .885, y, z) for y, z in ((.38, .92), (.38, 2.14), (-.29, 2.14), (-.47, 1.20), (-.47, .92))], PANEL, (.008 * s, 0, 0), (-.012 * s, 0, 0)))
         for (y, z), (y2, z2) in (((-.375, 2.30), (-.615, 1.14)), ((-.615, 1.14), (-.615, .74))): K(cubuk((s * .85, y - .01, z), (s * .85, y2 - .01, z2), .09, .05, BRASS, (0, -1, .2)))
         K(cubuk((s * .85, .50, .74), (s * .85, .50, 2.32), .09, .05, BRASS, (0, 1, 0)))
-        for y, z in ((.30, .84), (-.52, .84), (.30, 2.22), (-.32, 2.22)): K(tr(lathe([(.030, 0), (.018, .022)], BRASS, 6, 0), yonel((s * .885, y, z), (s, 0, 0))))
     K(put(block((1.74, 1.18, .10), IRON, 0, 0, .02), (0, -.05, .70))); K(put(block((1.10, 1.30, .34), IRON, 0, 0, .04), (0, -.05, .46)), "kok"); K(put(block((1.64, .05, 1.52), PANEL, .0, 0, 0), (0, .485, 1.52)))
     K(put(block((1.80, .98, .07), WOODX, 0, 0, .02), (0, .055, 2.315))); K(put(block((1.62, .05, .42), WOODX, 0, 0, 0), (0, -.595, .93)))
     K(cubuk((-.90, -.435, 2.345), (.90, -.435, 2.345), .05, .05, BRASS)); K(cubuk((-.90, .545, 2.345), (.90, .545, 2.345), .05, .05, BRASS))
@@ -134,7 +133,7 @@ def makine():
     K(put(block((1.72, .17, .05), WOODX, 0, 0, .012), (0, -.675, 1.115))) # Tezgâh kenarı
     # Alın levhası: sayaç
     m = yonel(SC, SN_); K(tr(put(block((1.34, .40, .05), WOODX, 0, 0, .012), (0, 0, -.035)), m)); K(tr(put(block((1.24, .33, .02), BOARD, 0, 0, 0), (0, 0, -.005)), m))
-    for x in (-1, 1): K(tr(lathe([(.040, 0), (.026, .035), (.006, .045)], BRASS, 7, 0), m @ Matrix.Translation((x * .65, 0, -.01)))); K(cubuk((x * .5, -.42, 2.33), (x * .5, -.28, 2.52), .05, .05, IRON, (1, 0, 0)))
+    for x in (-1, 1): K(tr(lathe([(.040, 0), (.026, .035)], BRASS, 6, 0), m @ Matrix.Translation((x * .65, 0, -.01)))); K(cubuk((x * .5, -.42, 2.33), (x * .5, -.28, 2.52), .05, .05, IRON, (1, 0, 0)))
     # ---- Hazne: öne çıkan ağız; içinde iki dişli merdane, son mektup, dipte kor
     K(levha([(x, -1.04, 1.02) if k < 2 else (x, -.93, .58) for k, x in enumerate((-.54, .54, .50, -.50))], WOODX, (0, -.02, 0), (0, .02, 0))); K(put(block((1.0, .36, .04), IRON, 0, 0, 0), (0, -.76, .60)))
     for s in (-1, 1): K(levha([(s * .53, y, z) for y, z in ((-1.04, 1.02), (-.60, 1.12), (-.60, .58), (-.93, .58))], WOOD, (.025, 0, 0), (-.025, 0, 0))); K(cubuk((s * .53, -1.06, 1.03), (s * .53, -.62, 1.13), .075, .04, BRASS)); K(quad4([(s * .503, y, z) for y, z in (((-1.02, 1.01), (-.62, 1.10), (-.62, .62), (-.92, .62)) if s > 0 else ((-.92, .62), (-.62, .62), (-.62, 1.10), (-1.02, 1.01)))], DARK))
@@ -154,22 +153,21 @@ def makine():
     K(tube([(V((-.10, HK.y - .03, .96)), .014), (V((-.08, HK.y - .09, .90)), .016), (V((.08, HK.y - .09, .90)), .016), (V((.10, HK.y - .03, .96)), .014)], BRASS, 4), "kapak")
     # ---- Makaralar, kayış, yatakları
     for n, x, r, z in MK:
-        m = Matrix.Translation((x, MY, z)) @ Matrix.Rotation(math.pi / 2, 4, 'X'); K(tr(cember([(r - .07, -.055), (r, -.055), (r - .03, 0), (r, .055), (r - .07, .055)], BRASS, 16), m), n); K(tr(cember([(r - .07, .055), (r - .075, 0), (r - .07, -.055)], OLD, 16), m), n); K(tr(lathe([(.075, -.08), (.075, .07), (.035, .10)], OLD, 8, 0), m), n)
+        m = Matrix.Translation((x, MY, z)) @ Matrix.Rotation(math.pi / 2, 4, 'X'); K(tr(cember([(r - .07, -.055), (r, -.055), (r, .055), (r - .07, .055)], BRASS, 13), m), n); K(tr(cember([(r - .07, .055), (r - .07, -.055)], OLD, 13), m), n); K(tr(lathe([(.075, -.04), (.055, .10)], OLD, 7, 0), m), n)
         for k in range(5): a = math.tau * k / 5 + .3; d = V((math.cos(a), 0, math.sin(a))); K(cubuk(V((x, MY, z)) + d * .06, V((x, MY, z)) + d * (r - .05), .035, .05, COPPER if n == "makara_b" else BRASS, (0, 1, 0)), n)
         K(levha([(x - .11, MY + .11, 2.33), (x + .11, MY + .11, 2.33), (x + .05, MY + .11, z + .05), (x - .05, MY + .11, z + .05)], IRON, (0, .02, 0), (0, -.02, 0)))
-    pts = [(x + math.cos(a) * r, z + math.sin(a) * r) for _, x, r, z in MK for a in [math.tau * k / 16 for k in range(16)]]; K(band(zarfla(pts), .035, .022, BELT))
+    pts = [(x + math.cos(a) * r, z + math.sin(a) * r) for _, x, r, z in MK for a in [math.tau * k / 11 for k in range(11)]]; K(band(zarfla(pts), .035, .022, BELT))
     # ---- Çan: iki direk, boyunduruk; hiç çalmadı, o yüzden pırıl pırıl
     for s in (-1, 1): K(tube([(V((s * .36, .16, 2.33)), .035), (V((s * .30, .16, 2.95)), .028), (V((s * .27, .16, 3.50)), .030)], IRON, 5)); K(put(orb(.045, BRASS, 1, 0), (s * .27, .16, 3.55)))
-    K(cubuk((-.29, .16, 3.50), (.29, .16, 3.50), .05, .05, IRON)); K(put(lathe([(.205, 0), (.215, .025), (.165, .09), (.135, .20), (.115, .28), (.06, .325), (.03, .37)], BRASS, 14, 0), (0, .16, 3.10)), "can"); K(put(lathe([(.15, .02), (.19, .005)], DARK, 12, 0), (0, .16, 3.10)), "can"); K(tube([(V((0, .16, 3.25)), .015), (V((0, .16, 3.09)), .02), (V((0, .16, 3.05)), .045), (V((0, .16, 3.00)), .02)], IRON, 5), "can")
+    K(cubuk((-.29, .16, 3.50), (.29, .16, 3.50), .05, .05, IRON)); K(put(lathe([(.205, 0), (.215, .025), (.160, .10), (.125, .26), (.05, .34)], BRASS, 13, 0), (0, .16, 3.10)), "can"); K(put(kase([(.19, -.002), (0, -.003)], DARK, 9, True), (0, .16, 3.10), (math.pi, 0, 0)), "can"); K(tube([(V((0, .16, 3.12)), .018), (V((0, .16, 3.05)), .045), (V((0, .16, 3.00)), .02)], IRON, 5), "can")
     K(cubuk((0, .12, 3.52), (0, .20, 3.52), .10, .09, OLD), "can")
     # ---- Kuğu boyun: halka halka pirinç; ucunda okuma merceği
     N_ = [V(p) for p in ((0, -.20, 2.33), (0, -.11, 2.52), (0, -.075, 2.75), (0, -.12, 2.97), (0, -.27, 3.14), (0, -.48, 3.19), (0, -.66, 3.12), (0, -.74, 3.06))]; pt = []
-    for a, c_ in zip(N_, N_[1:]): pt += [(a, .058), (a.lerp(c_, .5), .082)]
-    K(tube(pt + [(N_[-1], .06)], BRASS, 7), chain(["boyun1", "boyun2", "mercek"], .16)); K(put(lathe([(.17, 0), (.17, .05), (.10, .09), (.085, .14)], OLD, 10, 0), (0, -.20, 2.345)), "boyun1")
-    m = yonel(LC, LN); K(tr(lathe([(.07, -.20), (.13, -.16), (.25, -.07), (.315, -.045), (.330, .0), (.330, .05), (.300, .075), (.268, .06)], BRASS, 16, 0), m), "mercek"); K(tr(lathe([(.27, .045), (.27, .052)], GLASS, 14, 0), m), "mercek")
+    for a, c_ in zip(N_, N_[1:]): pt += [(a, .060), (a.lerp(c_, .5), .084)]
+    K(tube(pt + [(N_[-1], .06)], BRASS, 6), chain(["boyun1", "boyun2", "mercek"], .16)); K(put(lathe([(.17, 0), (.17, .05), (.09, .12)], OLD, 9, 0), (0, -.20, 2.345)), "boyun1")
+    m = yonel(LC, LN); K(tr(lathe([(.07, -.20), (.25, -.07), (.328, -.03), (.330, .05), (.298, .078), (.265, .06)], BRASS, 15, 0), m), "mercek"); K(tr(kase([(.268, .061), (.0, .062)], GLASS, 14, True), m), "mercek")
     def cam(m1, m2, bn): b.isi(tr(kase([(.262, .054), (.215, .105), (.135, .138)], m1, 14, False), m), bn); b.isi(tr(kase([(.135, .138), (.085, .150)], m2, 14, False), m), bn); b.isi(tr(put(orb(.030, m2, 1, 0, scale=(1.5, .8, .4)), (-.12, .125, .128), (0, 0, .7)), m), bn)
     cam(EYE, EYE2, "goz"); cam(GL1, GL2, "altin"); K(tr(kase([(.088, .149), (.05, .158), (.0, .160)], DARK, 12, True), m), "mercek")
-    for k in range(8): a = math.tau * k / 8 + .2; K(tr(put(orb(.020, OLD, 0, 0), (math.cos(a) * .318, math.sin(a) * .318, .068)), m), "mercek")
     K(tr(tube([(V((0, -.32, .01)), .035), (V((0, -.37, .01)), .028)], BRASS, 6), m), "mercek"); K(tr(tube([(V((0, -.37, .01)), .034), (V((0, -.46, .01)), .044), (V((0, -.58, .01)), .036), (V((0, -.60, .01)), .016)], WOOD, 6), m), "mercek") # Sapı: bir zamanlar bir elin tuttuğu mercek
     K(tr(cember([(.085, -.012), (.110, -.012), (.110, .012), (.085, .012)], COPPER, 9), m @ Matrix.Translation((.36, .20, .06)) @ Matrix.Rotation(-.5, 4, 'Y')), "mercek"); K(tr(cubuk((.26, .14, .03), (.31, .17, .05), .03, .02, COPPER), m), "mercek")
     # ---- Tırmık (sağ): iki çubuklu üst kol, ceviz ön kol, altı pirinç parmak
@@ -177,7 +175,7 @@ def makine():
     d = (EL - SH).normalized()
     for y in (-.065, .065): K(tube([(SH + V((0, y, 0)), .034), (EL + V((0, y, 0)), .030)], IRON, 5), "tirmik_kol")
     K(cubuk(SH.lerp(EL, .30), SH.lerp(EL, .62), .10, .12, BRASS), "tirmik_kol")
-    for C, r, bn in ((EL, .125, "tirmik_on"), (WR, .085, "tirmik")): K(tr(lathe([(r * .7, -.11), (r, -.08), (r, .08), (r * .7, .11)], BRASS, 9, 0), yonel(C, (.2, 1, .2) if bn == "tirmik_on" else (1, 0, 0))), bn)
+    for C, r, bn in ((EL, .125, "tirmik_on"), (WR, .085, "tirmik")): K(tr(lathe([(r, -.10), (r, .10)], BRASS, 9, 0), yonel(C, (.2, 1, .2) if bn == "tirmik_on" else (1, 0, 0))), bn)
     fd = (WR - EL).normalized(); K(tube([(EL + fd * .08, .055), (EL.lerp(WR, .35), .070), (EL.lerp(WR, .85), .050), (WR, .045)], WOOD, 7), "tirmik_on")
     for t in (.16, .80): K(tube([(EL.lerp(WR, t), .078), (EL.lerp(WR, t + .06), .076)], BRASS, 7), "tirmik_on")
     TB = WR + TD * .30; K(tube([(WR, .035), (TB, .032)], IRON, 5), "tirmik"); K(cubuk(TB + V((-.27, 0, 0)), TB + V((.27, 0, 0)), .07, .06, BRASS), "tirmik"); back = V((0, .92, -.40)).normalized()
@@ -185,25 +183,25 @@ def makine():
     # ---- Pres (sol): iki kirişli kol, yatak, vidalı mil, el çarkı, "NOT FOUND" başlığı
     X, Y = PX_.x, PX_.y; K(tr(lathe([(.16, -.03), (.16, .06), (.10, .10)], OLD, 10, 0), yonel(PB - V((.0, 0, -.12)), (1, 0, 0))))
     for z in (1.44, 1.80): K(cubuk((PB.x - .02, Y, z), (X, Y, z), .12, .09, IRON), "pres_kol")
-    K(cubuk((PB.x + .02, Y, 1.46), (X - .16, Y, 1.78), .06, .06, OLD), "pres_kol"); K(put(lathe([(.19, 1.34), (.21, 1.38), (.17, 1.46), (.17, 1.78), (.21, 1.86), (.18, 1.90)], IRON, 11, 0), (X, Y, 0)), "pres_kol")
-    for z in (1.50, 1.74): K(put(cember([(.17, -.025), (.195, -.025), (.195, .025), (.17, .025)], BRASS, 11), (X, Y, z)), "pres_kol")
-    K(tube([(V((X, Y, z)), .066 if k % 2 else .082) for k, z in enumerate([.98 + q * .115 for q in range(15)])], IRON, 7), "pres")
-    K(put(cember([(.215, -.03), (.265, -.03), (.265, .03), (.215, .03)], BRASS, 14), (X, Y, 2.66)), "pres"); K(put(cember([(.215, .03), (.215, -.03)], OLD, 14), (X, Y, 2.66)), "pres"); K(put(lathe([(.09, -.05), (.09, .05), (.04, .11)], BRASS, 8, 0), (X, Y, 2.66)), "pres")
+    K(cubuk((PB.x + .02, Y, 1.46), (X - .16, Y, 1.78), .06, .06, OLD), "pres_kol"); K(put(lathe([(.21, 1.35), (.17, 1.45), (.17, 1.78), (.21, 1.88)], IRON, 10, 0), (X, Y, 0)), "pres_kol")
+    for z in (1.62,): K(put(cember([(.17, -.035), (.200, -.035), (.200, .035), (.17, .035)], BRASS, 10), (X, Y, z)), "pres_kol")
+    K(tube([(V((X, Y, z)), .062 if k % 2 else .082) for k, z in enumerate([.98 + q * .20 for q in range(9)])], IRON, 6), "pres")
+    K(put(cember([(.215, -.03), (.265, -.03), (.265, .03), (.215, .03)], BRASS, 12), (X, Y, 2.66)), "pres"); K(put(cember([(.215, .03), (.215, -.03)], OLD, 12), (X, Y, 2.66)), "pres"); K(put(lathe([(.09, -.05), (.06, .10)], BRASS, 7, 0), (X, Y, 2.66)), "pres")
     for k in range(4): a = math.tau * k / 4 + .4; e = V((math.cos(a), math.sin(a), 0)); K(cubuk(V((X, Y, 2.66)) + e * .06, V((X, Y, 2.66)) + e * .23, .045, .035, BRASS), "pres")
     K(put(orb(.045, WOOD, 1, 0), (X + math.cos(-2.0) * .24, Y + math.sin(-2.0) * .24, 2.74)), "pres")
-    K(put(lathe([(.33, .60), (.36, .64), (.36, .88), (.33, .92), (.17, .99), (.12, 1.08)], OLD, 16, 0), (X, Y, 0)), "pres"); K(put(lathe([(.33, .54), (.345, .60)], INK_, 16, 0), (X, Y, 0)), "pres")
-    for z in (.665, .875): K(put(cember([(.355, -.018), (.380, -.018), (.380, .018), (.355, .018)], BRASS, 16), (X, Y, z)), "pres")
+    K(put(lathe([(.35, .60), (.36, .89), (.31, .94), (.12, 1.05)], OLD, 14, 0), (X, Y, 0)), "pres"); K(put(lathe([(.33, .54), (.345, .60)], INK_, 14, 0), (X, Y, 0)), "pres")
+    for z in (.885,): K(put(cember([(.350, -.025), (.385, -.025), (.385, .025), (.350, .025)], BRASS, 14), (X, Y, z)), "pres")
     # ---- Paletler: kendi bandı; üst sıra kayar, ön ve arka teker döner
     for s in (-1, 1):
         x = s * .80; K(put(block((.30, TL, .46), BELT, 0, 0, 0), (x, TY + TL / 2, TZ_)), "kok")
         for bn, y, sg in (("teker_on", TY, -1), ("teker_ark", TY + TL, 1)):
-            m = Matrix.Translation((x, y, TZ_)) @ Matrix.Rotation(math.pi / 2, 4, 'Y'); K(tr(lathe([(.18, -.185), (.235, -.17), (.235, .17), (.18, .185)], BELT, 12, 0), m), bn); K(tr(lathe([(.17, .18), (.15, .20), (.06, .20), (.05, .235)] if s > 0 else [(.05, -.235), (.06, -.20), (.15, -.20), (.17, -.18)], BRASS, 9, 0), m), bn)
+            m = Matrix.Translation((x, y, TZ_)) @ Matrix.Rotation(math.pi / 2, 4, 'Y'); K(tr(lathe([(.23, -.18), (.23, .18)], BELT, 10, 0), m), bn); K(tr(lathe([(.16, .17), (.13, .22)] if s > 0 else [(.13, -.22), (.16, -.17)], BRASS, 7, 0), m), bn)
             for k in range(4): a = math.pi * (k + .5) / 4; q = V((0, math.sin(a) * sg, math.cos(a))); o = put(block((.40, .165, .055), PAD, 0, 0, 0), (0, 0, 0)); K(tr(o, Matrix.Translation(V((x, y, TZ_)) + q * (TR + .012)) @ Matrix.Rotation(-a * sg, 4, 'X')), bn)
         for k in range(6): K(put(block((.40, .165, .055), PAD, 0, 0, 0), (x, TY + (k + .5) * TP, TZ_ + TR + .012)), "palet")
-        for k in range(3): K(tr(lathe([(.12, .10), (.11, .185), (.04, .20)] if s > 0 else [(.04, -.20), (.11, -.185), (.12, -.10)], OLD, 9, 0), Matrix.Translation((x, TY + TL * (k + 1) / 4 , TZ_ - .08)) @ Matrix.Rotation(math.pi / 2, 4, 'Y')), "kok")
+        for k in range(2): K(tr(lathe([(.12, .14), (.10, .20)] if s > 0 else [(.10, -.20), (.12, -.14)], OLD, 7, 0), Matrix.Translation((x, TY + TL * (k + 1) / 3 , TZ_ - .08)) @ Matrix.Rotation(math.pi / 2, 4, 'Y')), "kok")
     # ---- Yanlar ve arka: açık/kapalı kolu ve not, hava boruları
     K(put(block((.03, .17, .34), IRON, 0, 0, .008), (.90, .24, 1.10))); K(tube([(V((.92, .24, 1.06)), .020), (V((1.02, .22, 1.22)), .018)], BRASS, 5)); K(put(orb(.040, INK_, 1, 0), (1.03, .22, 1.24))); K(put(levha([(0, -.15, -.15), (0, .15, -.15), (0, .15, .15), (0, -.15, .15)], PAPER, (.004, 0, 0), (-.004, 0, 0)), (.925, -.36, 1.06), (.0, -.12, 0)))
-    for x in (-.52, .52): K(tube([(V((x, .56, .78)), .075), (V((x, .58, 1.60)), .075), (V((x * .96, .56, 2.12)), .075), (V((x * .9, .44, 2.36)), .070)], COPPER, 7)); [K(tube([(V((x, .57, z)), .098), (V((x, .57, z + .06)), .098)], BRASS, 7)) for z in (1.02, 1.62)]
+    for x in (-.52, .52): K(tube([(V((x, .56, .78)), .075), (V((x, .58, 1.60)), .075), (V((x * .96, .56, 2.12)), .075), (V((x * .9, .44, 2.36)), .070)], COPPER, 6)); [K(tube([(V((x, .57, z)), .098), (V((x, .57, z + .06)), .098)], BRASS, 6)) for z in (1.62,)]
     K(put(block((.48, .03, .48), BOARD, 0, 0, .008), (0, .52, 1.95))); K(put(zarf_(PAPER, .22, .15), (-.52, .02, 2.36), (0, 0, .5))); K(put(zarf_(PAPER, .22, .15), (-.40, -.08, 2.368), (0, .05, -.4)))
     # ---- Saklılar: dokuz mektupluk yelpaze, tek ışıklı göz
     for k in range(9): a = -1.15 + 2.3 * k / 8; q = DC + V((math.sin(a) * .95, -.22 * math.cos(a), -.35 + .62 * math.cos(a))); m = yonel(q, (math.sin(a) * .5, -1, .55)) @ Matrix.Rotation(-a * .55, 4, "Z"); K(tr(zarf_(PAPER, .27, .18, .004), m), "deste"); b.isi(tr(kase([(.042, .006), (.030, .016), (0, .018)], SEAL, 6, True), m), "deste")

@@ -647,7 +647,7 @@ func test_her_guc_bilinir_ve_set_gucu() -> void:
 	var l: RefCounted = t._loot()
 	var inv: RefCounted = _bag(l)
 	var source := ""
-	for file: String in ["powers", "powers_late", "war"]:
+	for file: String in ["powers", "powers_late", "powers_final", "war"]:
 		source += FileAccess.get_file_as_string("res://game/scripts/combat/%s.gd" % file)
 	for id: String in l.items:
 		var effect: Dictionary = l.items[id].get("etki", {})

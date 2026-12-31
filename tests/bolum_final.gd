@@ -50,6 +50,7 @@ func test_final_dusme() -> void:
 	var l: RefCounted = t._loot()
 	l.class_id = "CHR_003"
 	var prices: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/denge.json"))["fiyat"]
+	prices["kumar_oran"] = {"benzersiz": 1.0} # Payı küçük: kural sınansın, şans değil.
 	var boss := {"evre_esikleri": [], "tecrube": 1, "sampiyon": true, "benzersiz": true}
 	for mode: String in ["normal", "kabus", "cehennem"]:
 		Difficulty.now = mode

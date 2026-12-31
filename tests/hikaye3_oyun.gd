@@ -34,14 +34,19 @@ func said(key: String, waits := false) -> void:
 		await frames(1)
 	check(told.has(main.tr(key)) and main.tr(key) != key, "söylenmedi: " + key)
 
-## Oraya kadar yürür; kare başına altı adım (hızlandırılmış ama aynı adım kuralı).
+## Oraya kadar yürür; kare başına altı adım (hızlandırılmış ama aynı adım kuralı; yolu mouse_control.gd _walk gibi 0,15 sn'de bir yeniler).
 func walk(to: Vector3, near: float, what: String) -> void:
 	var hero: Node3D = main.player
+	var next: Vector3 = hero.position
+	var wait := 0.0
 	for n in 1500:
 		if main.traps.land.flat(hero.position, to) <= near:
 			return
 		for k in 6:
-			var next: Vector3 = PathFinder.next_point(main.room, hero.position, to)
+			wait -= 1.0 / 60.0
+			if wait <= 0.0 or main.traps.land.flat(next, hero.position) < 0.2:
+				wait = 0.15
+				next = PathFinder.next_point(main.room, hero.position, to)
 			var way := Vector2(next.x - hero.position.x, next.z - hero.position.z)
 			var before := hero.position
 			hero.step(1.0 / 60.0, way.normalized(), false)

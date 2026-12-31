@@ -1,6 +1,7 @@
 extends "res://tools/vitrin_arayuz.gd"
-## Ekranların düzen sınaması: XDG_DATA_HOME=$(mktemp -d) godot --headless --fixed-fps 60 --script tests/ekran_duzen.gd -- <hepsi|ekran,ekran> <dokun|fare> [1560x720,960x720] (KAHRAMAN=CHR_005 olur)
+## Ekranların düzen sınaması: XDG_DATA_HOME=$(mktemp -d) godot --headless --fixed-fps 60 --script tests/ekran_duzen.gd -- <hepsi|ekran,ekran> <dokun|fare> [1560x720,960x720] [yazi=0..2] [renk=1] [olcu] (KAHRAMAN=CHR_005 olur)
 ## Her ekranı her en-boyda açar: düğme ve yazı ekranın içinde mi, birbirine biniyor mu, telefonda basılacak ve okunacak kadar büyük mü, yazı kesiliyor mu, ham kimlik ya da Türkçe kalmış mı?
+## yazi: yazı boyu ayarı, renk: renk körlüğü kipi, olcu: her ekranın ortalama yazı boyunu yazar (ayarın farkı ölçülsün).
 
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const MORE := ["bakim3", "bakim", "bakim2", "acilis3", "kapanis3", "gecit3", "konakgorev3", "soz3", "mektup3", "acilis4", "gecit4", "konakgorev4", "soz4", "memur4", "satici4", "defter4", "zorluk", "zorluk1", "zorluk3", "gecit_z", "kahraman_z", "karakter_z", "bekle", "bekle2", "emek_metin", "emek_parca", "emek_yazi", "baslik2"]
@@ -12,6 +13,7 @@ var size_at := 0
 var fails := {}
 var looked := 0
 var touching := false
+var sums := {} ## Ekran -> [boy x harf, harf].
 var raw := RegEx.create_from_string("\\b(UI|ITM|SKL|MAP|QST|NPC|CHR|ENM|BOS|SET|AFX|WPN|TRP|LETTER|ACT|END|SFX)_[A-Z0-9_]+\\b|%[ds]")
 
 func _note(text: String) -> void:
@@ -123,6 +125,9 @@ func _look(what: String, traced: Array) -> void:
 		if not view.encloses((t[1] as Rect2).grow(-2.0)):
 			_note("yazı ekran dışında: \"%s\" %s" % [t[0], t[1]])
 		_letters(t[0], t[2], not t[3] is Label)
+		var sum: Array = sums.get_or_add(what, [0.0, 0.0])
+		sum[0] += float(t[2]) * String(t[0]).length()
+		sum[1] += String(t[0]).length()
 	for i in texts.size():
 		for j in range(i + 1, texts.size()):
 			if texts[i][0] == texts[j][0]:
@@ -203,6 +208,13 @@ func _close(what: String) -> void:
 		main.get_node("Ui/Son")._root.queue_free()
 		paused = false
 
+## `ad=sayı` biçimli ek seçenek; yoksa 0.
+func _option(name_: String) -> float:
+	for a in args:
+		if a.begins_with(name_ + "="):
+			return float(a.get_slice("=", 1))
+	return 0.0
+
 func _process(_delta: float) -> bool:
 	if main == null:
 		args = OS.get_cmdline_user_args()
@@ -216,6 +228,9 @@ func _process(_delta: float) -> bool:
 			sizes = [Vector2i(1280, 720), Vector2i(1560, 720), Vector2i(1600, 720), Vector2i(960, 720)]
 		var settings: GDScript = load("res://game/scripts/core/settings.gd")
 		settings.as_phone = touching
+		settings.values["yazi"] = _option("yazi")
+		settings.values["renk_yardimi"] = _option("renk") > 0.0
+		settings.apply()
 		TranslationServer.set_locale(settings.LANGUAGE)
 		list = ALL + MORE if args[0] == "hepsi" else Array(args[0].split(","))
 		list = list.filter(func(w: String) -> bool: return not (touching and w in ["tus", "ipucu", "kol"]))
@@ -253,6 +268,8 @@ func _process(_delta: float) -> bool:
 			size_at += 1
 			at = 0
 			if size_at >= sizes.size():
+				for what: String in sums if args.has("olcu") else {}:
+					print("OLCU %s %.2f" % [what, sums[what][0] / sums[what][1]])
 				print("SONUC: %d kusur, %d parçaya bakıldı" % [fails.size(), looked])
 				quit(1 if fails.size() > 0 else 0)
 				return true

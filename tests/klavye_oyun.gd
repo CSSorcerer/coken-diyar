@@ -128,6 +128,7 @@ func _run() -> void:
 	await _hero()
 	await _screens()
 	await _keys()
+	await _reading()
 	await _leak()
 	await _pad()
 	await _ends()
@@ -324,6 +325,32 @@ func _keys() -> void:
 	keys._reset()
 	await key(KEY_ESCAPE)
 	check(not paused, "tuş ekranı kapanmadı")
+
+## Okunurluk sayfası: ayar mektubundan açılır, seçince çerçeve yerinde kalır, Esc menüye döner.
+func _reading() -> void:
+	var page: Node = main.menu._reading
+	main.menu.open(false)
+	await wait(14)
+	await press("Settings")
+	await wait(14)
+	await press("Readability")
+	await wait(14)
+	check(panel(page) and not panel(main.menu), "Okunurluk sayfası açılmadı")
+	await tour("okunurluk")
+	await press("Largest")
+	check(Settings.values["yazi"] == 2.0 and pad.valid() and pad.focus.text.ends_with("Largest"), "yazı boyu değişmedi ya da çerçeve kaydı: " + name_of(pad.focus))
+	await press("Colour-blind marks", KEY_SPACE)
+	check(Settings.values["renk_yardimi"] == true and pad.valid() and pad.focus.text.ends_with("On"), "renk körlüğü kipi açılmadı: " + name_of(pad.focus))
+	framed("okunurluk, en büyük yazı")
+	await press("Colour-blind marks", KEY_SPACE)
+	await press("Normal")
+	check(Settings.values["yazi"] == 0.0 and Settings.values["renk_yardimi"] == false, "ayarlar geri dönmedi")
+	await key(KEY_ESCAPE)
+	await wait(14)
+	check(not panel(page) and panel(main.menu), "Esc menüye döndürmeli")
+	await key(KEY_ESCAPE)
+	await wait(6)
+	check(not paused, "menü kapanmadı")
 
 ## Kapatan tuş oyuna sızmaz; oyunda basılmış tuş ekranda düğmeye basmaz.
 func _leak() -> void:

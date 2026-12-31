@@ -2,6 +2,7 @@ extends "res://game/scripts/ui/ui_text.gd"
 ## Arayüz derisi: tek atlas, tema, ortak parçalar ve açılış hareketi. Kullanımı: docs/gdd/10_arayuz.md "Deri".
 ## Atlas parçaları tools/arayuz/ ile üretilir; adları data/arayuz.json'dadır.
 
+const Grow := preload("res://game/scripts/ui/grow.gd")
 const ATLAS: Texture2D = preload("res://assets/arayuz/atlas.webp")
 const FRAMES: Texture2D = preload("res://assets/arayuz/cerceve.webp") ## Uzayan çerçeveler (kenarlı parçalar).
 const STAGE := Vector2(1280, 720) ## Ekranlar bu ölçüde kurulur, geniş ekranda ortalanır.
@@ -181,12 +182,18 @@ static func button(parent: Node, text: String, rect: Rect2, action: Callable, ki
 
 ## Düğmenin yazısı: telefonda okunacak kadar büyük, uzunsa kutuya sığacak kadar küçük.
 static func letter(b: Button, size: int) -> void:
-	size = px(size)
 	var skin := b.get_theme_stylebox("normal")
 	var room := b.size.x - skin.get_margin(SIDE_LEFT) - skin.get_margin(SIDE_RIGHT) - (b.size.y * 0.72 + 8.0 if b.icon else 0.0)
-	for line in b.text.split("\n"):
+	var lines := b.text.split("\n")
+	size = low(base(size), px(size), (b.size.y - skin.get_margin(SIDE_TOP) - skin.get_margin(SIDE_BOTTOM)) / lines.size())
+	for line in lines:
 		size = mini(size, fit(line, room, size))
 	b.add_theme_font_size_override("font_size", size)
+
+## Etiketin büyürken geçemeyeceği sağ ve alt sınır (simge, kâğıdın kenarı).
+static func bound(l: Label, right: float, bottom := INF) -> Label:
+	l.set_meta("oda", Vector2(right, bottom))
+	return l
 
 ## Sağ üstteki kapat mührü: iki çapraz sandık çivisi.
 static func closer(parent: Control, action: Callable, at := Vector2(1196, 8)) -> Button:
@@ -204,7 +211,7 @@ static func label(parent: Node, text: String, at: Vector2, size := 0, kind := ""
 	l.position = at
 	l.theme_type_variation = kind
 	if size > 0:
-		l.add_theme_font_size_override("font_size", px(size))
+		l.add_theme_font_size_override("font_size", px(size) if parent is Container else base(size))
 	if tint.a > 0.0:
 		l.add_theme_color_override("font_color", tint)
 	if width > 0.0:
@@ -213,4 +220,6 @@ static func label(parent: Node, text: String, at: Vector2, size := 0, kind := ""
 	parent.add_child(l)
 	if width > 0.0:
 		l.size = Vector2(width, 0)
+	if not parent is Container: # Kutudaki yazı kendi yerini açar; elle konan komşusuna değmeden büyür.
+		Grow.ask(l)
 	return l

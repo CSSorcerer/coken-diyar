@@ -11,6 +11,7 @@ const LEFT := [["portal", "kapi", "UI_PORTAL"], ["journal", "gorev", "UI_QUESTS"
 
 var main: Node
 var _desktop := false
+var _zoom := 1.0 ## Yazıların kurulduğu boy.
 var _tabs: Array[Dictionary] = [] ## {dugme, eylem, simge, ad, sag}
 
 func setup(main_node: Node, right: Array[Button], left: Array[Button]) -> void:
@@ -49,7 +50,8 @@ func _apply(desktop: bool) -> void:
 		b.offset_left = -20.0 - edge if tab["sag"] else 20.0
 		b.offset_right = b.offset_left + edge
 	var sign_: Label = main.get_node("Ui/Label")
-	sign_.add_theme_font_size_override("font_size", 13 if desktop else 24)
+	sign_.add_theme_font_size_override("font_size", Kit.px(13))
+	_zoom = Kit.Legible.zoom
 	sign_.offset_top = -44.0 if desktop else -68.0
 
 func _apply_talk() -> void:
@@ -57,8 +59,8 @@ func _apply_talk() -> void:
 	for n in 2:
 		var b := rows[n]
 		b.theme_type_variation = "" if n == 0 else "Satir"
-		b.add_theme_font_size_override("font_size", 18 if _desktop else 24)
-		var wide := Kit.font().get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 18 if _desktop else 24).x + 72.0
+		b.add_theme_font_size_override("font_size", Kit.px(18))
+		var wide := Kit.font().get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, Kit.px(18)).x + 72.0
 		b.custom_minimum_size = Vector2(maxf(wide, 220.0), 46) if _desktop else Vector2(maxf(wide, 300.0), Kit.TAP)
 		b.size = b.custom_minimum_size
 		b.position = Vector2(size.x * 0.5 - b.size.x * 0.5, (84.0 if _desktop else 60.0) + n * (54.0 if _desktop else 94.0))
@@ -66,7 +68,7 @@ func _apply_talk() -> void:
 func _process(_delta: float) -> void:
 	if main == null:
 		return
-	if _desktop == main.touch.visible:
+	if _desktop == main.touch.visible or _zoom != Kit.Legible.zoom:
 		_apply(not main.touch.visible)
 	_apply_talk()
 	# Bir ekran açıkken köşe düğmeleri ve kuşak onun üstüne binmesin.
@@ -115,7 +117,7 @@ func _draw() -> void:
 			notes.append([dot.position + Vector2(0, 19), str(n), dot.size.x, 13, Color(1, 0.9, 0.7) if tab["eylem"] != "portal" else Kit.INK])
 		if _desktop:
 			var key := HudBelt.key_name(tab["eylem"])
-			var w := maxf(22.0, 12.0 + Kit.font().get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x)
+			var w := maxf(22.0, 12.0 + Kit.font().get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, Kit.px(13)).x)
 			var tag := Rect2(b.position + Vector2((b.size.x - w) * 0.5, b.size.y - 9), Vector2(w, 19))
 			Kit.draw(self, "tus", tag)
 			notes.append([tag.position + Vector2(0, 14), key, w, 13, Kit.INK])

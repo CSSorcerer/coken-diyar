@@ -49,7 +49,11 @@ def _():
         tr.add(bar * 4 + 3, stamp(), .30, .15, .4)  # Her ölçünün sonunda damga.
         if bar % 4 == 3:  # Satır sonu: tek çan.
             tr.add(bar * 4 + 2, bell(hz(81), 1.8, 1.6, .5), .07, .55, .9)
-    tr.add(60, stamp(1.3), .5, 0, .9)  # Son ölçü: damga boşluğa iner, ezginin sesi gelmez.
+    tr.add(60, stamp(1.3), .5, 0, .9)  # Son ölçü: damga boşluğa iner, ezginin sesi gelmez; bant boş yürür.
+    for k in range(16):
+        tr.add(60 + k * .25, tooth(1050 if k % 4 == 0 else (1700 if k % 2 else 1350), 1.4), .11 * (1.5 if k % 4 == 0 else .9), .45 if k % 2 else -.45, .4)
+    for note in (50, 57):  # Körüğün son soluğu; notası yok, yalnız beşlisi.
+        tr.add(60, harmonium(note, 4 * tr.beat, .6, .4, .3), .06, 0, .7)
     return tr.master(2.2, 3000, -20)
 
 
@@ -69,6 +73,9 @@ def _():
         tr.add(beat, choir(note + 12, length * tr.beat * .9, "ı", .06, .4, 5), .10, .1, .9)
         if length >= 2:
             tr.add(beat, bell(hz(note), 1.8, 1.5, .5), .09, -.35, .8)
+    for k in range(16):  # Son ölçü: iki bant boş döner, aynı iki notada.
+        tr.add(60 + k * .25, harmonium((62, 69)[k % 2], .07, 1.2, .006, .05), .10, .6, .4)
+        tr.add(60 + k * .25, lute((69, 62)[k % 2], .45, .25), .10, -.6, .4)
     return tr.master(2.0, 3200, -22)
 
 
@@ -106,6 +113,10 @@ def _():
             tr.add(bar * 4 + 2, s.creak(1.3, 210, 380, "tahta", (14, 30)), .055, -.55, .7)
     tr.add(60, floor(1.4), .5, 0, .9)
     tr.add(61, doorbell(1.7, 880, 7, .08), .07, .3, .9)  # Son ölçü: zil çalar, kimse açmaz.
+    for k in range(8):
+        tr.add(60 + k * .5, lute((50, 57, 62, 57)[k % 4], 1.1, .45), .13, .3, .4)
+    for b, z in ((1.5, .9), (2, 1.1), (3, .8), (3.5, .9)):
+        tr.add(60 + b, floor(z), .16, -.2, .4)
     return tr.master(2.0, 2900, -20)
 
 
@@ -127,6 +138,8 @@ def _():
             tr.add(beat + k + .5, strings(note + 12, .3 * tr.beat, .012, .12, 1.4, 2, .8), .06, .4, .5)
         if length >= 3:
             tr.add(beat, doorbell(1.4, hz(note + 12), 5, .09), .055, -.5, .8)
+    for k in range(12):  # Son ölçü: kazıklar durmaz, kemençe susar.
+        tr.add(60 + k / 3, floor(.8 if k % 3 else 1.2), .15 if k % 3 == 0 else .08, .25 if k % 2 else -.25, .4)
     return tr.master(1.9, 3200, -22)
 
 

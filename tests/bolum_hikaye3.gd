@@ -66,3 +66,17 @@ func test_hikaye3_paketi() -> void:
 	var packs: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/paketler.json"))
 	for file: String in ["assets/models/MDL_161.glb", "assets/audio/SFX_377.ogg", "assets/audio/SFX_378.ogg"]:
 		t.check((packs["3"]["dosya"] as Array).has(file), file + " 3. perdenin paketinde değil")
+
+## Duvarın köşesine değerken aynı karodaki yere tıklanınca kahraman yerinde kalıyordu (MAP_003, posta vagonunun yanı).
+func test_hikaye3_ayni_karoda_yol() -> void:
+	var room: Node3D = (load("res://game/scripts/map/tile_room.gd") as GDScript).new()
+	room.build(["......", "......", "...#..", "......", "......"], t._karo_cfg(), 0.0, 3)
+	var wall := -1
+	for i: int in room.grid.state.size():
+		if room.grid.state[i] == room.grid.SUTUN:
+			wall = i
+	var from: Vector3 = room.tile_center(wall - 1) + Vector3(0.94, 0, 0.93) # Duvarın köşesine değiyor.
+	var to: Vector3 = room.tile_center(wall - 1) + Vector3(0.26, 0, -0.55)
+	var next: Vector3 = (load("res://game/scripts/map/path_finder.gd") as GDScript).next_point(room, from, to)
+	t.check(next.distance_to(from) > 0.2, "kahraman köşede kaldı: %s" % next)
+	room.free()

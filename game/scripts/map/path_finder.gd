@@ -33,7 +33,8 @@ static func _next_tile(ground: Object, from: Vector3, to: Vector3) -> Vector3:
 		var at: Vector3 = ground.tile_center(cells[n].y * ground.grid.width + cells[n].x)
 		if n == 1 or is_clear(ground, from, at, _shunned(ground, from, at) if wary else {}):
 			return at
-	return from
+	# Aynı karo: komşu duvarın köşesine değen gövde yerinde kalmasın, karonun içi düz yürünür.
+	return to if ground.tile_at(from) == ground.tile_at(to) else from
 
 ## Karo yolu; yol yoksa en yakına kadar.
 static func _cells(ground: Object, from: Vector3, to: Vector3) -> Array[Vector2i]:

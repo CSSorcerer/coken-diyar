@@ -94,6 +94,10 @@ func is_walkable(pos: Vector3) -> bool:
 		return false
 	return s == TileGrid.SAGLAM or s == TileGrid.UYARI
 
+## Odanın kalıcı deliği mi? Çöken karo sayılmaz: onu canavar önceden göremez.
+func is_pit(pos: Vector3) -> bool:
+	return not outside(pos) and grid.state[tile_at(pos)] == TileGrid.BOSLUK
+
 func is_solid(pos: Vector3) -> bool:
 	return grid.state[tile_at(pos)] == TileGrid.SAGLAM
 

@@ -31,6 +31,14 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 - İş sırasında düzeltilen: ayıklama hamlesindeki `kez` motorun dövüş boyu hakkıyla karışıyordu, asıl hamle dövüşte en çok 3 kez geliyordu (`dalga` oldu).
 - Açık kalan: insan oynamadı; sesler kulakla dinlenmedi; gerçek telefon ve zayıf bilgisayarda denenmedi. `boss4_oyun` ana dalda da düşüyor.
 
+### 2026-12-31, 0.23.2: Kalıcı delikler ve kesilen sözler
+- Yapılan: Toslayan'ın hücumu kalıcı delikleri tanır. Kendiliğinden gelen hikâye sözü okunanı kesmez, sırasını bekler. Çıkışın dibindeki hikâyeye dokunulabilir. `yol4_oyun.gd` tohumla tekrarlanabilir.
+- Neden: delik notu ROM_001'i suçluyordu; ölçüm sorunun odada değil Toslayan'da olduğunu gösterdi. yol4'ün düşmesinin bir kısmı oyunun hatasıydı.
+- Dokunulan sistemler: canavarlar, 4. perde hikâyeleri, kasaba ve çıkış düğmesi.
+- Ölçüm (sekiz oda, oda başına 5 tohum, 589 canavar, kahraman vurmuyor): kahraman dururken düşen 95'ten 0'a, yalnız yürürken 183'ten 64'e indi (61'i kahramanın çekildiği hücumlar; 3'ünün sebebine bakılmadı).
+- Sınama ve sonucu: `bolum_bosluk.gd` (4), `test_konak4_soz_sozu_kesmez`; yol4 eskiden düşen 8 tohumda 8, yeni 32 tohumda 32 geçti.
+- Açık kalan: Toslayan artık kendiliğinden ölmediği için MAP_001 ve MAP_009 biraz zorlaşmış olabilir, denge turunda bakılacak. Ender motor çökmesi SYSTEM_INVENTORY'de.
+
 ### 2026-12-31, 0.23.1: Bölgede takılma ve hız
 - Yapılan: açılış, oyunda gerçekten kullanılan gölgelendirici çeşitlerini ısıtır (ay ışığı, fenersiz yer, iskeletli ağ, toz). Küçültülmüş görüntünün çeşitleri menüde arkada ısınır. Ekran dışında uyuyan canavar seyrek işlenir. Yol ağı saklanır, yalnız değişen karosu yenilenir.
 - Neden: MAP_001'e girişten 3 sn sonraki 1,4 sn'lik takılma. Kare boyunca 3-4 gölgelendirici programı derleniyordu, betik payı 20-50 ms'ydi; ısıtma yanlış çeşitleri derliyordu.

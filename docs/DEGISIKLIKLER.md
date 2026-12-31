@@ -50,4 +50,5 @@
 - 0.22.2: Eşya kilidi, satılanı geri alma, yerde değerli eşya kalınca uyarı, menülerde klavye ve kolla kaydırma, emeği geçenler ve lisanslar ekranı.
 - 0.23.0: Kayıt güvenliği: yazılamayan kayıt söylenir, bozuk ya da daha yeni kayıt ayrı saklanır, kayıt dosyaya alınır ve geri yüklenir, tanınmayan eşya silinmez; ayarlarda "Saves & report" ve kopyalanan hata raporu.
 - 0.23.1: Bölgeye girince ve ilk saniyelerde görülen takılma giderildi; uyuyan canavarlar ve yol arama daha az işlem yer.
+- 0.23.2: Toslayan kendiliğinden deliğe atlamaz (kıyıda çekilen onu yine düşürür); hikâye sözü yarıda kesilmez; çıkışın dibindeki hikâyeye dokunulur.
 - 0.24.0: İki ek boss: The Sorting Engine (Dead Letter Office'in her 5. katı) ve No Fixed Address (Nightmare ve Hell, Edric'in görevi, The Street That Fell); Kaçak Sandalye, 2 görev, 6 benzersiz, 4 müzik, 40 ses.

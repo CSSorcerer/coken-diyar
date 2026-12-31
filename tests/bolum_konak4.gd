@@ -59,6 +59,47 @@ func test_konak4_sesleri() -> void:
 	for look: String in ["konak_gelgit", "batik_sehir", "kul_ocagi", "saat_kulesi"]:
 		t.check(regions.has(look) and regions[look]["muzik"]["sakin"][0] >= "MUS_018", look + " kendi müziğini çalmıyor")
 
+class FakeBox extends Node:
+	var left := 0.0
+	var said: Array = []
+	func busy() -> bool: return left > 0.0
+	func tell(text: String) -> void:
+		said.append(text)
+		left = 4.0
+
+class FakeMain extends Node:
+	var town := {"inside": false}
+	var hero := {"journey": load("res://game/scripts/core/journey.gd").new()}
+
+class FakeTale:
+	func tick(_delta: float) -> void: pass
+
+## Fiş alıp yürüyünce ayak izinin sözü makinenin sözünü yarıda kesiyordu (39 yürüyüşte 36): kendiliğinden gelen söz sırasını bekler.
+func test_konak4_soz_sozu_kesmez() -> void:
+	var main := FakeMain.new()
+	var box := FakeBox.new()
+	box.name = "Emanetler"
+	main.add_child(box)
+	var land: Node3D = (load("res://game/scripts/map/mechanics/mechanics.gd") as GDScript).new()
+	land.main = main
+	var tales: RefCounted = (load("res://game/scripts/map/mechanics/tales.gd") as GDScript).new()
+	tales.land = land
+	tales.cfg = {"yakin": 1.9, "saat_ara": [70, 110], "saat_soz": 1.0}
+	tales.tale = FakeTale.new()
+	tales._strike = 1e6
+	tales.tell("TALE_NUMARA_BOS")
+	for k in 3:
+		tales.tell("TALE_IZ", true)
+	tales.tick(0.1)
+	t.check(box.said == [land.tr("TALE_NUMARA_BOS")] and not main.hero["journey"].heard.has("TALE_IZ"), "söz kesildi: %s" % str(box.said))
+	box.left = 0.0
+	tales.tick(0.1)
+	box.left = 0.0
+	tales.tick(0.1)
+	t.check(box.said == [land.tr("TALE_NUMARA_BOS"), land.tr("TALE_IZ")] and main.hero["journey"].heard.has("TALE_IZ"), "bekleyen söz bir kez söylenmeli: %s" % str(box.said))
+	land.free()
+	main.free()
+
 ## Baştan sona oynanış ayrı süreçte; kaydı geçici klasördedir.
 func test_konak4_yuruyusu() -> void:
 	var home := OS.get_environment("XDG_DATA_HOME")

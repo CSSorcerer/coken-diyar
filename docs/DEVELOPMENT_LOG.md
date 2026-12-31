@@ -24,6 +24,13 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
+### 2026-12-31, 0.23.1: 1. ve 2. perdenin çevre hikâyeleri
+- Yapılan: GDD 16 tablosunun 1-6, 10-21, 45 ve 46. satırları süsü, tepkisi, izi ve sesiyle oyunda.
+- Neden: tabloda yazılıydı, çoğunun süsü ya da tepkisi yoktu.
+- Dokunulan sistemler: bölge mekaniği (`tales.gd`), 2. konak, yıkım (pul), mektup. Kayda yeni alan yok, `journey.heard` kullanılır. Yeni parça MDL_153, 154, 156; ses SFX_366, 367.
+- Sınama ve sonucu: `hikaye1_oyun`, `hikaye2_oyun` birkaç tohumla ve `tests/run.gd` 0 hata. Düşük kalitede girişte çizim 90-115 (sınır 150). Ekran resimlerine bakıldı.
+- Açık kalan: telefon ve zayıf bilgisayarda denenmedi, yeni sesler kulakla dinlenmedi.
+
 ### 2026-12-31, 0.23.1: Kâbus ve Cehennem ekleri, altınla puan sıfırlama
 - Yapılan: 30 yeni ek (AFX_070-099, seviye 32-49); 31. seviyenin üstünde eski basamaklar seyrelir. Puan sıfırlamanın ilki ücretsiz kaldı, sonrakiler altınla. GAME_DESIGN bölüm 16'daki eskimiş hata satırı düzeldi.
 - Neden: 25. seviyeden sonra yeni ek yoktu, Cehennem'de düşen nadir eşyanın eklerinin %71'i ilk bölgelerin ekiydi; şimdi %32, yarısı yeni.

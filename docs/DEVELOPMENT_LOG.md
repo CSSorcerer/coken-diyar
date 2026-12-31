@@ -24,6 +24,13 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
+### 2026-12-31, 0.23.0: Kayıt güvenliği ve hata raporu
+- Yapılan: yazma hatası yakalanır ve ekranda söylenir; açılamayan ve daha yeni sürümlü kayıt ayrı adla saklanır; ayarlarda "Saves & report" ekranı (kaydı dosyaya alma, denetleyip onayla yükleme, saklananlar); tanınmayan eşya, ek ve taş kenarda durur; hata günlüğü ve kopyalanan rapor.
+- Neden: kullanıcı eksik listesinin yapılmasını istedi. Bozuk kaydın üstüne yazılıyor, tanınmayan eşya siliniyordu.
+- Dokunulan sistemler: kayıt, çanta, Ölü Mektuplar Dairesi emaneti, menü, web sayfası, açılış (yeni ilk autoload `Report`).
+- Sınama ve sonucu: yeni `bolum_kayit`, `bolum_kenar`, `bolum_uyari`, `bolum_tasima`, `bolum_rapor`; tam yürüyüş `uyari_oyun`, `tasima_oyun` (derlemede de koşar). Birleşince içe aktarma denetiminin kenar biçimini yanlış bildiği ve hasarlı v1/v2 kaydın açılışta hataya düştüğü bulundu, ikisi sınamayla düzeltildi.
+- Açık kalan: gerçek telefon, Windows'un dosya penceresi, Safari ve gerçekten dolu disk denenmedi. Webde tarayıcı deposuna geç yazılırken çıkan hata yakalanamaz. Satılan eşyanın içindeki kenar parçaları da gider. Tanınmayan yetenek ve görev hâlâ atlanır.
+
 ### 2026-12-30, 0.22.1: Atılma ve dinlenme kare hızından bağımsız
 - Yapılan: atılmanın bir karedeki yolu 0,5 m'lik parçalarla denetlenir. Evine dönemeyen canavar her kare hızında 12,5 saniyede yerleşir (`denge.json: akil.donus_sn`).
 - Neden: 30 karede CHR_005 60 denemede 15, 15 karede 58 kez duvardan geçiyordu; 10 karede CHR_001 de 15 kez. `rests` sayacı her karede sabit 0,016 artıyordu.

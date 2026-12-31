@@ -95,8 +95,10 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 - **Dosyalar:** `S/core/save.gd`, `roster.gd`, `migrations.gd`, `attempts.gd`, `journey.gd`.
 - **Bağlı olduğu:** kahraman, eşya, yetenek, görev, yolculuk.
 - **Koru:** yedekli yazma, dönüşümler, `bind` ve `hold`.
-- **Borç:** yazma hatası oyuncuya söylenmez. Dosya ve yedeği bozuksa boş kayıt açılır ve üstüne yazılır. Tanınmayan eşya kalıcı silinir. Webde dışarı alma yok.
-- **Sınama:** `eski_oyun.gd`, `tests/kayitlar/`.
+- **Güvenlik (0.23.0):** `Roster.fault` son yazmanın sonucu, `Roster.keep` ve `kept` saklanan dosyalar. Uyarı `S/ui/save_notice.gd`; dosyaya alma ve yükleme `S/core/save_transfer.gd`, `S/ui/care_screen.gd`, `kabuk.html` `diyarDosya`; tanınmayan eşya `S/items/parked.gd` (`kenar`, `sandik_kenar`).
+- **Koru:** kayda yeni alan eklenince `save_transfer.gd` denetimi de bilmeli; yanlış denetim sağlam kaydı geri çevirir.
+- **Borç:** webde tarayıcı deposunun geç hatası yakalanmaz. Tanınmayan yetenek ve görev atlanır. Kenardaki eşya ekranda görünmez.
+- **Sınama:** `eski_oyun.gd`, `uyari_oyun.gd`, `tasima_oyun.gd`, `tests/kayitlar/`, `bolum_kayit`, `bolum_kenar`, `bolum_uyari`, `bolum_tasima`, `tools/web/dosya.mjs` (elle, Playwright ister).
 
 ## 12. Kasaba, görevler ve hikâye: çalışıyor
 - **Dosyalar:** `S/town/`, `S/quests/`, `S/core/road.gd`, `last_post.gd`, `S/endgame/letters_close.gd`, `data/quests`, `data/npcs`.
@@ -112,7 +114,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 - **Sınama:** `sonrasi_oyun.gd`.
 
 ## 14. Arayüz ve menüler: çalışıyor
-- **Dosyalar:** `S/ui/` (33 betik), `S/core/settings.gd`, `assets/arayuz/`, `localization/metin.csv`.
+- **Dosyalar:** `S/ui/` (36 betik), `S/core/settings.gd`, `assets/arayuz/`, `localization/metin.csv`.
 - **Bağlı olduğu:** neredeyse bütün sistemleri okur.
 - **Koru:** telefonda önce seçme, iki basışla silme, 2.058 yazının tam ve Türkçesiz olması (tek dil, K-22).
 - **Borç:** ekranları yöneten tek yer yok, 18 dosya oyunu durdurup başlatıyor. Kolla uzun yazı kaydırılamıyor. Menülerde klavye odağı yok.
@@ -131,10 +133,16 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 - **Koru:** ses yolu dosyası, ilk dokunuşta sesin açılması.
 - **Ölçüm:** canlı sayfada `?ses=1`, 22 ölçümün 22'si doğru (bulut tarayıcısı). Gerçek telefonda ölçülmedi.
 
+## 16b. Hata günlüğü ve rapor: çalışıyor
+- **Dosyalar:** `S/core/report.gd` (ilk autoload `Report`), `S/ui/report_screen.gd`, `kabuk.html` `diyarBildirim` ve `diyarKopya`.
+- **Koru:** rapor hiçbir yere gönderilmez; `scrub` kişisel izi siler; hata dinlerken yazdırılmaz.
+- **Borç:** yayın sürümünde hata satırı eksik kalabilir (tahmin, ölçülmedi).
+- **Sınama:** `tests/bolum_rapor.gd`.
+
 ## 17. Derleme, yayın ve araçlar: çalışıyor
 - **Dosyalar:** `.github/workflows/derle.yml`, `tools/`, `export_presets.cfg`.
 - **Koru:** sabit motor sürümü, boyut sınırları, kimlik denetimi.
-- **Otomatik yürüyüşler:** `run.gd` yol3, yol4, dokunus ve maymun'u; `tests/yuruyus.sh` boss2, eski, degis ve durus'u ayrı süreçte koşar. Ötekiler elle.
+- **Otomatik yürüyüşler:** `run.gd` yol3, yol4, dokunus ve maymun'u; `tests/yuruyus.sh` boss2, eski, degis, durus, uyari ve tasima'u ayrı süreçte koşar. Ötekiler elle.
 - **Kimlik kilidi:** `python3 tools/validate_ids.py --lock`, her yayında yenilenir (planlılar girmez). Python kitaplıkları: `tools/requirements.txt`.
 - **Borç:** `assets/KAYNAKLAR.md` eksik.
 
@@ -145,7 +153,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 | Hata günlüğü (`Log`) | Yok, planda var | gdd/11, gdd/13 |
 | Olay yolu (`Events`) | Yok, planda var | gdd/11 |
 | BOS_005, BOS_006 | Yok, kayıtta "planlı" | `data/id_registry.json` |
-| Kaydı dışarı alma, bulut kaydı | Yok, planda bulunamadı | kod ve belge araması |
+| Bulut kaydı (dosyaya alma 0.23.0'da var) | Yok, planda bulunamadı | kod ve belge araması |
 | Başarımlar, oynanış istatistiği | Yok, planda bulunamadı | kod ve belge araması |
 | Tarifle üretim, oyuncu takası | Yok, planda bulunamadı | kod ve belge araması |
 | Erişilebilirlik | Yarım: sarsıntı ve tuş ayarı var; yazı boyu ve renk körlüğü yok | `S/core/settings.gd` |

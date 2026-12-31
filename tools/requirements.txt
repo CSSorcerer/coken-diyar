@@ -1,0 +1,5 @@
+# Model, doku ve ses araçlarının Python kitaplıkları (oyunun kendisi bunları kullanmaz). Python 3.13.
+# Kurulum: bash tools/setup_blender.sh. Sürüm değişirse üretilen dosyalar da değişebilir.
+bpy==5.3.1
+numpy==2.5.3
+pillow==13.0.0

@@ -105,6 +105,11 @@ func _touch(tag: String) -> int:
 	for spot: Dictionary in land.spots.filter(func(s: Dictionary) -> bool: return s["ad"] == tag):
 		main.town._place(main.room.nearest_safe(spot["at"] + Vector3(0, 0, 0.7)))
 		land.tick(0.001)
+		for k in 8: # Önünde başka bir hikâye duruyorsa yanından yaklaşılır; orada gerçekten durulabilmeli.
+			var side: Vector3 = spot["at"] + Vector3(0, 0, 0.7).rotated(Vector3.UP, TAU * k / 8.0)
+			if not land.close.is_empty() and land.close["ad"] != tag and main.room.is_walkable(side) and main.room.solids.hit(side, 0.35).is_empty():
+				main.town._place(side)
+				land.tick(0.001)
 		if land.close.is_empty() or land.close["ad"] != tag:
 			continue
 		main.town._process(0.0)

@@ -21,6 +21,10 @@ Bütün sesler kodla sentezlenir (`tools/ses/`); hazır kayıt yoktur. Her ses d
 | SFX_059..078 | yıkım ve tuzak |
 | SFX_079..105 | yetenek, ganimet, eşya, geçit, görev |
 | SFX_106..120 | arayüz ve çevrenin tekil sesleri |
+| MUS_030 / 031 | BOS_005 ve 3. evre katmanı: kamış orgu, dişli, damga (112 vuruş) |
+| MUS_032 / 033 | BOS_006 ve 3. evre katmanı: tel, baca ıslığı, dörtnala kazık (112 vuruş) |
+| SFX_320..339 | BOS_005 The Sorting Engine (`ayiklama_*`, tools/ses/sesler_ekboss.py) |
+| SFX_340..359 | BOS_006 No Fixed Address (`ev_*`); 359 Runaway Chair (`sandalye_*`) |
 
 ## Çevrenin anlamı
 Uzak çan kayıp köyündür; ulak borusu yolda başka kuryeler olduğunu söyler; damla zindanın altındaki sudur; fener gıcırtısı gerçek ve yanan bir fenerin yerinden gelir. Canavar yakındayken baykuş ve karga susar. Uyuyan öbek homurdanır: görülmeden duyulur.

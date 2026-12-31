@@ -169,6 +169,10 @@ func _step_2() -> bool:
 	var office: Node = main.road.office
 	if n == since + 5:
 		check(main.exit_at == Vector3.INF and office.left() == 1 and not office.cleared, "makine durmadan kat bitmiş")
+	if main.player.stats.gear != worn: # Eşya olayı kuşamı çantadan yeniden hesapladı: zırhsız ölçülmesin, düşen azami can da darbe sayılmasın.
+		main.player.stats.gear = worn
+		main.hero.refresh()
+		last_hp = 0.0
 	if last_hp > hero.health.hp:
 		var share: float = (last_hp - hero.health.hp) / hero.health.max_hp
 		taken[stages.size() + 1] = taken.get(stages.size() + 1, 0.0) + share

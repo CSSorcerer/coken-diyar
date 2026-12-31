@@ -137,7 +137,7 @@ Etiket: Kodda doğrulandı (`data/items/`, `items/loot.gd`, `items/sockets.gd`, 
 **Nadirlikler:** sıradan (beyaz), büyülü (mavi, 1-2 ek), nadir (sarı, 3-4 ek), set (yeşil), benzersiz (altın).  
 **215 eşya:** 104 taban, 45 benzersiz, 36 set parçası (10 set), 18 taş (6 tür, 3 kademe), 12 rün.
 
-- **60 ek** (AFX). Büyülü ve üstü tanımsız düşer; tomar ya da köydeki bilge açar.
+- **90 ek** (AFX); 30'u yalnız Kâbus ve Cehennem'in eşya seviyelerinde (32-49) çıkar. Büyülü ve üstü tanımsız düşer; tomar ya da köydeki bilge açar.
 - 4 set bir kahramana özeldir (Courier dışındakiler). 45 benzersizin 27'sinde özel güç vardır.
 - **Yuva:** tezgâhta parayla açılır. Takılan taş çıkmaz. Üç aynı taş ya da rün bir üst kademe olur.
 - **8 rün sözü:** yalnız sıradan eşyada, rünler doğru sıradaysa ve bütün yuvalar doluysa uyanır.
@@ -216,13 +216,12 @@ Etiket: karar GDD'de, yokluğu veri ve kod taramasıyla uyumlu.
 - Oynama süresi ölçülmedi. GDD 19'daki 10 saat (Normal) tahmindir.
 - MAP_001 girişinde bir kez görülen 1,4 saniyelik takılmanın sebebi bulunmadı ([DURUM](DURUM.md)).
 
-**Kod okunurken görülen, düzeltilmemiş sınırlardan oynanışı en çok etkileyen ikisi** (oyunda denenmedi; altısının tamamı [SYSTEM_INVENTORY.md](SYSTEM_INVENTORY.md) "Bilinen hatalar"dadır):
-- Rün sözü uyanmış eşyaya yeni yuva açılamaz (`items/sockets.gd`, 0.21.3).
-- Kalkan ya da kaçınma darbeyi tutsa bile darbenin zehir, yavaşlatma gibi etkisi işler; Leeching canavar da can kazanır (`enemies/harm.gd: strike_hero`).
+**Düzelmiş eski sınırlar:** ilk analizde görülen altı hata (H1-H6) 0.21.3'te düzeldi; kaçınılan ya da bloklanan darbe artık zehir ve yavaşlatma bırakmaz, vampir canavarı beslemez. Liste [SYSTEM_INVENTORY.md](SYSTEM_INVENTORY.md) "Bilinen hatalar"dadır.
+- Kalan kural: rün sözü uyanmış eşyaya yeni yuva açılamaz (`items/sockets.gd`); bu bilerek böyledir.
 
 ## 17. GDD'nin eskiyen yerleri
 Fark varsa buradaki sayı koddandır; GDD dosyaları değiştirilmedi. Görülen farklar:
-- **04, 17:** ağaç başına 10 yetenek yalnız Courier'da; puan sıfırlama her zorlukta bir kez ve bütün güvenli yerlerde.
+- **04, 17:** ağaç başına 10 yetenek yalnız Courier'da; puan sıfırlama her zorlukta bir kez ücretsiz, sonra altınla, bütün güvenli yerlerde.
 - **05:** 72 taban, 25 benzersiz, 3 set yazar; bugün 104, 45 ve 10'dur.
 - **19:** başka sınıfın silahı hiç düşmez (%60 kuralı yok); Normal'de tekrar kesilen boss da benzersiz verir; kahraman setleri Normal'in son bölgelerinde de düşebilir.
 - **16-19:** `data_taslak/` içindeki taslak sayılara gönderme yapar; o klasörde yalnız iki ek dosya kaldı.

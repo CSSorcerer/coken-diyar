@@ -1,7 +1,7 @@
 # DURUM
 Aşama: TAM SÜRÜM, Aşama 1 (Diablo 2 tarzı ARPG; 2026-12-27'de GDD çevrildi)
 Sıradaki kart: yok, GDD tamam. Kullanıcı telefonda oynar; bulduğu hatalar ve istekleri sıradaki iştir.
-Son yapılan: oyun yalnız İngilizce oldu, Türkçe adlar ve dil seçeneği kalktı (0.22.0, liste DECISIONS K-22).
+Son yapılan: Kâbus ve Cehennem ekleri, altınla puan sıfırlama (0.22.1). Final Notice eşyaları ve çevre hikâyeleri sürüyor.
 Yarım kalan: yok
 Açık hatalar: yok
 Kararlar: Godot 4.7.2 + Blender. Hedef Windows (en zayıfında da akıcı), kontrol fare + klavye (kullanıcı, 2026-12-27). Kullanıcı telefondan web linkiyle dener; dokunmatik deneme için kalır.

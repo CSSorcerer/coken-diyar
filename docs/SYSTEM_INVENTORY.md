@@ -76,13 +76,13 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 - **Dosyalar:** `S/items/loot.gd`, `ground_loot.gd`, `S/fx/loot_fx.gd`, `denge.json: ganimet`.
 - **Bağlı olduğu:** canavar ölümü, zorluk, şans.
 - **Koru:** ilk boss ödülü, çöken karodaki eşyanın kurtarılması.
-- **Borç:** yerdeki eşya bölge değişince ve kapanınca uyarısız silinir. Eklerin en yükseği 25. seviyede.
+- **Borç:** yerdeki eşya bölge değişince ve kapanınca uyarısız silinir. Ekler 49. seviyeye kadar çıkar (`_fresh` eskileri seyreltir).
 
 ## 9. Gelişim ve nitelikler: çalışıyor
 - **Dosyalar:** `S/core/hero.gd`, `S/player/stats.gd`, `S/core/difficulty.gd`.
 - **Bağlı olduğu:** eşya, yetenek. Savaş, kuşanma koşulu ve kayıt ona bağlı.
 - **Koru:** eşya çıkarıp takarak can doldurmayı engelleyen kural.
-- **Borç:** yanlış yazılan nitelik adı sessizce sıfır sayılır. Sıfırlama her zorlukta bir kez.
+- **Borç:** yanlış yazılan nitelik adı sessizce sıfır sayılır. Sıfırlamanın ilki ücretsiz, sonrası altınla (`skill_book.gd reset_price`).
 
 ## 10. Yetenekler: çalışıyor
 - **Dosyalar:** `S/skills/`, `S/skills/kinds/`, `S/ui/skill_screen.gd`, `data/skills` (126 etkin, 9 kaldırılmış).

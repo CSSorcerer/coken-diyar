@@ -17,7 +17,7 @@ Hikâyesi 16: üç zorluk koliyi teslim etmenin üç denemesidir. Sayılar `data
 
 **Neden düz çarpan değil:** düz çarpan 1. perdeyi çok kolay, 4. perdeyi aşılmaz yapar. Üslü eğri her zorluğu düzgün bir yokuş yapar ve sonraki zorluk öncekinin sonundan bir adım yukarıda başlar.
 **Direnç:** oyuncu direnci en çok %75. Hell'de cezayı kapatmak eşyanın asıl işi olur; hiçbir bölge dirençsiz geçilmez değildir, yalnız yavaştır. Canavarda bağışıklık yok (%100 yazılan direnç motorda %75'te kesilir): her kahraman her yeri tek yetenek ağacıyla geçebilir.
-**Kurallar:** zorluk kahramana bağlıdır, konaklarda ya da ana menüde seçilir; görevler ve geçitler her zorlukta ayrı tutulur; eşya, altın, sandık ortaktır. Yetenek ve nitelik ödüllü görevler her zorlukta yeniden ödül verir. Nitelik sıfırlama zorluk başına bir kez.
+**Kurallar:** zorluk kahramana bağlıdır, konaklarda ya da ana menüde seçilir; görevler ve geçitler her zorlukta ayrı tutulur; eşya, altın, sandık ortaktır. Yetenek ve nitelik ödüllü görevler her zorlukta yeniden ödül verir. Puan sıfırlama zorluk başına bir kez ücretsizdir; sonrakiler altınladır: seviye x 60 / 180 / 420 (`denge.json: fiyat.sifirlama`).
 
 ## Hesaplanan yokuş (`python3 tools/denge_tam.py`; kaba hesap, oyunda ölçülmedi)
 | | Normal | Nightmare | Hell |

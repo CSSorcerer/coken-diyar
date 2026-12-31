@@ -157,7 +157,7 @@ Süreli hasar dokunulmazlığı aşar. Düşmek azami canın %20'sini götürür
 
 ## 13. Derleme ve yayın
 
-`.github/workflows/derle.yml` her gönderimde kimlik, doku ve paket denetimi, `tests/run.gd`, `tests/derle.gd`, üç derleme ve boyut sınırını koşar. Web sitesi yalnız ana daldan yayınlanır. `*_oyun.gd` tam yürüyüşleri orada koşmaz, elle çalıştırılır.
+`.github/workflows/derle.yml` her gönderimde kimlik, doku ve paket denetimi, `tests/run.gd`, `tests/derle.gd`, üç derleme ve boyut sınırını koşar. Web sitesi yalnız ana daldan yayınlanır. Tam yürüyüşlerden yol3, yol4, dokunus ve maymun `run.gd`nin, boss2, eski, degis ve durus `tests/yuruyus.sh`nin içinde orada koşar; öteki `*_oyun.gd`ler elle çalıştırılır.
 
 ## 14. Eski belgelerle farklar
 

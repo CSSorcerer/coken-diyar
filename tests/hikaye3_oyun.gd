@@ -85,7 +85,7 @@ func touch(tag: String) -> bool:
 	check(not spots.is_empty(), tag + " bölgede yok")
 	if spots.is_empty():
 		return false
-	await walk(spots[0]["at"], 1.6 if tag.begins_with("CUVAL") else 1.2, tag) # Vagonun kendisi yol kesmez: herhangi bir yanı yeter.
+	await walk(spots[0]["at"], 1.2, tag)
 	await frames(2)
 	check(tales().close.get("ad", "") == tag, "%s düğmesi çıkmadı: %s" % [tag, tales().close.get("ad", "yok")])
 	check(main.town.near == "hikaye" and main.town.reach.text() == main.tr("TALE_%s_DO" % tag), "%s yazısı: %s" % [tag, main.town.reach.text()])

@@ -302,7 +302,7 @@ func _reach(pair: Dictionary, delta: float) -> void:
 
 # --- 29: posta vagonu ---
 
-## Kopuk rayda kalmış vagonlardan yola en yakını (hangi yanından yaklaşılırsa düğmesi çıkar): yükü cevher değil, yukarı hiç çıkmayan mektuplar.
+## Kopuk rayda kalmış vagonlardan yola en yakını: düğmesi varılabilen yanındadır; yükü cevher değil, yukarı hiç çıkmayan mektuplar.
 func _mail() -> void:
 	var best := {}
 	var way: Array = t.road()
@@ -318,7 +318,7 @@ func _mail() -> void:
 	best["parca"] = put(CART, Transform3D(best["durus"], best["at"]), best["at"])
 	var cart := {"sus": best, "hal": "dik", "t": 0.0, "titrer": 0.0, "darbe": 0, "bekler": 0.0, "mektup": [], "yan": 1.0}
 	carts.append(cart)
-	t.add("CUVAL", best["at"], func(_s: Dictionary) -> void: _tip(cart), func() -> bool: return cart["hal"] == "dik")
+	t.add("CUVAL", Parts.stand_by(t.land, ways, best["at"], 1.45), func(_s: Dictionary) -> void: _tip(cart), func() -> bool: return cart["hal"] == "dik")
 
 func _off(way: Array, at: Vector3) -> float:
 	var best := INF

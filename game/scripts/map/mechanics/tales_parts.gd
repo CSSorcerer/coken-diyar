@@ -44,7 +44,8 @@ static func reachable(land: Node3D) -> Dictionary:
 static func stand_by(land: Node3D, ways: Dictionary, at: Vector3, gap: float) -> Vector3:
 	for n in 8: # Önce kameraya yakın yan.
 		var spot := at + Vector3(0, 0, gap).rotated(Vector3.UP, TAU * [0, 1, 7, 2, 6, 3, 5, 4][n] / 8.0)
-		if land.ground(spot) and ways.has(land.room.tile_at(spot)) and land.room.solids.hit(spot, 0.36).is_empty():
+		if land.ground(spot) and ways.has(land.room.tile_at(spot)) and land.room.solids.hit(spot, 0.36).is_empty() \
+				and [Vector3(0.45, 0, 0), Vector3(-0.45, 0, 0), Vector3(0, 0, 0.45), Vector3(0, 0, -0.45)].all(func(off_: Vector3) -> bool: return land.ground(spot + off_) and not land.room.is_blocked(spot + off_)): # Duvarın köşesine, uçurumun kıyısına değil.
 			return spot
 	return Vector3.INF
 

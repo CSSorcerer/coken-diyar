@@ -14,6 +14,7 @@ var cats: Array[Dictionary] = []
 var lines: Array[Dictionary] = []
 var statues: Array[Dictionary] = []
 var drawer := preload("res://game/scripts/map/mechanics/tales_drawer.gd").new()
+var wave := preload("res://game/scripts/map/mechanics/tales_wave.gd").new() ## 34: donmuş dalga.
 
 func begin(host: RefCounted) -> void:
 	t = host
@@ -25,6 +26,10 @@ func begin(host: RefCounted) -> void:
 		t.add("HEYKEL", prop["at"] + Vector3(0, 0, 0.9), _rub.bind(statues[-1]))
 	_hang_washing()
 	drawer.begin(t)
+	wave.begin(t)
+
+func blow(at: Vector3, radius: float) -> void:
+	wave.blow(at, radius)
 
 # --- 36: çamaşır ---
 
@@ -91,6 +96,7 @@ func _rub(_spot: Dictionary, statue: Dictionary) -> void:
 # --- Her kare ---
 
 func tick(delta: float) -> void:
+	wave.tick(delta)
 	for line in lines:
 		if line["t"] <= 0.0:
 			continue
@@ -134,6 +140,7 @@ func _eat(cat: Dictionary, delta: float) -> void:
 
 func draw(s: Node3D, delta: float) -> void:
 	drawer.draw(s)
+	wave.draw(s)
 	for statue in statues: # Okşandıkça parlayan burun: izi kalır.
 		statue["parla"] = move_toward(statue["parla"], 0.0, delta * 0.7)
 		var at: Vector3 = statue["sus"]["at"] + (statue["sus"]["durus"] as Basis) * NOSE

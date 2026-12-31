@@ -1,0 +1,22 @@
+{
+ "id": "MDL_161",
+ "ad": "3. perdenin küçük hikâye parçaları",
+ "sahip": "MAP_016",
+ "betik": "tools/blender/MDL_161.py",
+ "dosya": "assets/models/MDL_161.glb",
+ "ucgen_butce": 9000,
+ "parcalar": [
+  "lamba_direk",
+  "lamba_sarkac",
+  "kartopu",
+  "kar_siper",
+  "kar_cukur",
+  "kafes",
+  "kafes_aski",
+  "buz_cukur",
+  "el",
+  "safak_buzu",
+  "buz_cicegi"
+ ],
+ "not_": "Dokusu yok, maden atlasını kullanır. lamba_sarkac, kafes ve buz_cicegi tepesinden asılır."
+}

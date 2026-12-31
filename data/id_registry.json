@@ -3710,6 +3710,10 @@
   "ad": "Mezarlığın küçük hikâyeleri: çay, ölçü ipi, melek kutusu, kart",
   "status": "active"
  },
+ "MDL_161": {
+  "ad": "3. perdenin küçük hikâye parçaları",
+  "status": "active"
+ },
  "MUS_023": {
   "ad": "Gelgit Konağı: ezgi kayık gibi sallanır, son notası eksik",
   "status": "active"
@@ -3960,6 +3964,14 @@
  },
  "SFX_367": {
   "ad": "lahdin içinden tek vuruş: boğuk, ağır, tozlu",
+  "status": "active"
+ },
+ "SFX_377": {
+  "ad": "boş kafesten üç nota: şarkının kalan başı",
+  "status": "active"
+ },
+ "SFX_378": {
+  "ad": "kafes kırıldı: iki nota, daha kısa ve alçak",
   "status": "active"
  },
  "ITM_181": {

@@ -6,7 +6,8 @@ extends "res://game/scripts/map/mechanics/kind.gd"
 
 const SETS := {"mezarlik": "tales_road", "zindan": "tales_crypt",
 	"orman": "tales_forest", "kovuk": "tales_hollow", "okuma_halkasi": "tales_ring",
-	"sehir": "tales_city", "ocak": "tales_brass", "kule": "tales_brass", "kayip": "tales_lost"}
+	"maden": "tales_mine", "damar": "tales_vein",
+	"sehir": "tales_city", "ocak": "tales_brass", "kule": "tales_brass", "kayip": "tales_lost", "kadran_ustu": "tales_desk"}
 const Glow := preload("res://game/scripts/fx/glow.gd")
 
 var spots: Array[Dictionary] = [] ## {"ad", "at", "is": Callable, "hazir": Callable?}: dokunulacak yerler.

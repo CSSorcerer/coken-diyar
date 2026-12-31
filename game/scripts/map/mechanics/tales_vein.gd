@@ -31,7 +31,7 @@ func _dawn(at: Vector3) -> void:
 	put("safak_buzu", Transform3D(Basis.IDENTITY, at))
 	t.land.room.painted._light(at + SUN + Vector3(0, 0.1, 0.2), 1.5, t.land.room.painted.layers.cell_of(at)) # Fener gibi ışıtır: karanlıkta görünür, ayazda ısıtır.
 	dawn = {"at": at, "parla": 0.0, "guc": 0.0, "bekler": 0.0}
-	t.add("OTUS" if t.land.main.class_id == HEN else "SAFAK", at + Vector3(0, 0, 1.2), func(_s: Dictionary) -> void:
+	t.add("OTUS" if t.land.main.class_id == HEN else "SAFAK", at + Vector3(0, 0, 1.45), func(_s: Dictionary) -> void:
 		if t.land.main.class_id == HEN:
 			Audio.event(CROW + "_salinir", t.land.player.position)
 			_rise(1.0)

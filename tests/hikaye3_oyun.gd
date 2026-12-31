@@ -139,6 +139,8 @@ func _frost_road() -> void:
 		check(tale.hands[0]["catlak"] == 1, "buz çatlamadı")
 		await frames(40)
 		said("TALE_ELLER_1")
+		await walk(tales().spots.filter(func(s: Dictionary) -> bool: return s["ad"] == "ELLER")[0]["at"], 1.2, "ELLER") # Rüzgâr ve buz bu arada itmiş olabilir.
+		await frames(2)
 		main.town.interact()
 		await frames(120)
 		check(tale.hands[0]["catlak"] == 2 and tale.hands[0]["t"] == 1.0, "parmaklar değmedi")

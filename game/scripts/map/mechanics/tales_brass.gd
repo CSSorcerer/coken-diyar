@@ -3,6 +3,7 @@ extends RefCounted
 ## sökülmüş zilin yeri (42), yukarı çıkan ıslak ayak izleri (43).
 
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
+const Parts := preload("res://game/scripts/map/mechanics/tales_parts.gd")
 const PILES := 5
 const WALLS := ["duvar_0", "duvar_3", "duvar_1"]
 const DRAWINGS := 3
@@ -78,7 +79,7 @@ func _pictures() -> void:
 	for kind: String in WALLS:
 		pool.append_array(t.props(kind).filter(func(p: Dictionary) -> bool:
 			var front: int = t.land.room.tile_at(p["at"] + Vector3(0, 0, 2))
-			return t.land.inside(p["at"] + Vector3(0, 0, 2)) and t.land.free_tile(front) and t.land.room.solids.hit(p["at"] + Vector3(0, 0, 1.9), 0.0).is_empty()))
+			return t.land.inside(p["at"] + Vector3(0, 0, 2)) and t.land.free_tile(front) and t.land.room.solids.hit(p["at"] + Vector3(0, 0, 1.9), 0.0).is_empty() and Parts.clear_of(t, p["at"] + Vector3(0, 0, 1.75))))
 	for n in DRAWINGS: # Birbirinden uzak üç duvar.
 		var fresh := pool.filter(func(p: Dictionary) -> bool: return pictures.all(func(q: Dictionary) -> bool: return t.land.flat(q["sus"]["at"], p["at"]) > 9.0))
 		if fresh.is_empty():

@@ -2,6 +2,7 @@ extends SceneTree
 ## Baştan sona gerçek oyun ölçümü (T-F16): bot 1. seviyeden başlar, kendi düşürdüğü eşyayı kuşanır, kendi altınıyla iksir alır, ölünce kasabadan yürür.
 ## `XDG_DATA_HOME=$(mktemp -d) KAHRAMAN=CHR_002 SON=<klasör> godot --headless --fixed-fps 60 --script tools/denge_sefer.gd -- <ağaç> [ilk bölge sırası 0-15] [son sıra] [zorluk]`
 ## Her bölgenin sonunda kahraman SON klasörüne `<sınıf>_<ağaç>_<zorluk>_<bölge>.json` olarak yazılır; ortadan başlayan sefer bir öncekini okur (yoksa beklenen kuşamla kurulur).
+## HIZLI=1: savaşa karışmayan görünüş düğümleri (hava, harita, gösterge, ses olayları, köylüler) durur; üçte bir hızlanır. Bütün tur ve tablo: tools/denge_tur.sh.
 ## Bot haritayı bilir ve konuşmaz: süre insanınkinden kısadır (x1,5-2). `akil` tools/sefer_akil.gd'dedir.
 
 const ROUTE := ["MAP_009", "MAP_001", "MAP_007", "MAP_008", "MAP_012", "MAP_002", "MAP_013", "MAP_014", "MAP_016", "MAP_003", "MAP_017", "MAP_018", "MAP_004", "MAP_006", "MAP_005", "MAP_021"]
@@ -13,6 +14,8 @@ const Duel := preload("res://tools/denge_dovus.gd")
 const Wit := preload("res://tools/sefer_akil.gd")
 const Save := preload("res://game/scripts/core/save.gd")
 const Trade := preload("res://game/scripts/items/trade.gd")
+const Difficulty := preload("res://game/scripts/core/difficulty.gd")
+const SHOW := ["atmosphere", "auto_quality", "automap", "hud", "hud_belt", "damage_numbers", "sound_events", "villager", "life_koy", "banner", "office_strip"] ## HIZLI=1'de duran betikler.
 
 var main: Node
 var wit: RefCounted
@@ -102,25 +105,33 @@ func _file(k: int, of := tier) -> String:
 
 ## Kayıtsız başlangıç: beklenen seviye ve kuşam.
 func _make_up() -> void:
+	seed(hash([OS.get_environment("TOHUM"), stage, tier, "kuşam"]))
 	var hero: RefCounted = main.hero
 	hero.difficulty = tier
-	hero.level = LEVELS[stage] + {"normal": 0, "kabus": 23, "cehennem": 40}[tier]
+	hero.level = mini(LEVELS[stage] + {"normal": 0, "kabus": 23, "cehennem": 40}[tier], int(Difficulty.value("seviye_siniri", 30.0, tier)))
 	hero.points = (hero.level - 1) * 5
 	hero.skill_points = hero.level - 1
-	main.inventory.equipped = Outfit.bag(root.get_node("Db"), main.class_id, hero.level + 1).equipped
+	main.inventory.equipped = Outfit.bag(root.get_node("Db"), main.class_id, hero.level + 1, hero).equipped
 	main.inventory.gold = 1000 * stage
 	main.inventory.changed.emit()
 
 func _begin() -> void:
 	wit = Wit.new(main, tree)
+	_dice() # Harita ve sürü bu zarlarla kurulur; kurulurken yeniden karılanlar aşağıda bir daha bağlanır.
 	main.load_map(ROUTE[stage])
 	main.town.return_at = Vector3.INF
 	main.town._set_zone(false)
 	main.town._place(main.start_at)
 	main.mouse.set_process(false)
+	_dice()
 	_grow()
 	_shop()
 	main.player.health.hp = main.player.health.max_hp
+	if OS.get_environment("HIZLI") == "1":
+		for x: Node in main.find_children("*", "", true, false):
+			if x.get_script() and (x.get_script() as Script).resource_path.get_file().get_basename() in SHOW:
+				x.set_process(false)
+				x.set_physics_process(false)
 	t = 0
 	fight = 0
 	deaths = 0
@@ -136,6 +147,13 @@ func _begin() -> void:
 	_since = 0
 	_hp = main.player.health.hp
 	_entry = [main.hero.level, main.inventory.gold]
+
+## Oyunun kendi attığı zarlar da TOHUM'a bağlanır: aynı tohum aynı sürümde aynı koşuyu verir.
+func _dice() -> void:
+	seed(hash([OS.get_environment("TOHUM"), stage, tier]))
+	var war: Node = main.arsenal_view.get_node("Savas")
+	for part: RefCounted in [main.swarm_view.swarm, war.blows, war.powers, main.player.health, main.loot]:
+		part.rng.seed = randi()
 
 ## Seviye puanlarını harcar, yetenekleri dizer.
 func _grow() -> void:

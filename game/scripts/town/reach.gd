@@ -66,3 +66,27 @@ func text() -> String:
 		"hikaye":
 			return main.traps.land.by["hikaye"].offer()
 	return town.tr(town.near + "_NAME")
+
+# --- Sahada kalan ganimet ---
+
+## Oraya gidilince saha yeniden mi kurulur? (town.travel)
+func rebuilds(map: String) -> bool:
+	return map != main.map_id or main.road.office.waiting and map == main.road.office.MAP or main.quests.starved(map, Db.get_data(map).get("dusmanlar", []), main.swarm_view.swarm)
+
+func at_office_door() -> bool:
+	return not town.inside and main.road.office.n > 0 and main.road.office.cleared
+
+## Oraya gidilince sahada yatanlar geri alınmaz mı olur? Geçidi olmayan yerden (arena) konağa çıkmak da öyledir.
+func abandons(map: String) -> bool:
+	if not Acts.is_hub(map):
+		return rebuilds(map)
+	return not town._has_waypoint() and town.fallen != main.map_id and not _gate_back(map)
+
+## Sahaya hâlâ dönülebilir mi? Bırakılmış daire katına ve çıkılmış arenaya dönülmez.
+func reachable() -> bool:
+	if main.road.office.n > 0 and main.road.office.waiting:
+		return false
+	return not town.inside or town.return_at != Vector3.INF or town._has_waypoint() or town.fallen == main.map_id or _gate_back(town.settlement.place)
+
+func _gate_back(hub: String) -> bool:
+	return hub != "" and Db.get_data(hub).get("cikis", "") == main.map_id

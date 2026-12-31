@@ -6,6 +6,7 @@ const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 var t: SceneTree
 
 func test_dokunma_parmaklari() -> void:
+	load("res://game/scripts/core/input_setup.gd").ensure() # Tuşları başka sınamanın kurmuş olmasına güvenilmez: paylar dosya sayısıyla kayar.
 	var pad: Control = load("res://game/scripts/ui/touch_controls.gd").new()
 	pad.size = Vector2(1560, 720)
 	t.root.add_child(pad)
@@ -44,6 +45,11 @@ func test_duzen_fare() -> void:
 
 func test_maymun() -> void:
 	_walk("tests/maymun_oyun.gd", ["7", "160"])
+
+## Başka bölümün sahne yürüyüşü.
+func walk_for(tree: SceneTree, script: String, extra: Array) -> void:
+	t = tree
+	_walk(script, extra)
 
 func _walk(script: String, extra: Array) -> void:
 	var home := OS.get_environment("XDG_DATA_HOME")

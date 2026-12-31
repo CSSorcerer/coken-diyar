@@ -43,15 +43,15 @@ static func settle(s: RefCounted, i: int) -> void:
 			if s.defs[s.kind[i]].has("arkadan"):
 				m["arkadan"] = true
 
-## Uyuyan yerinde mi? Evine varınca yeniden kılığa girer.
-static func rests(s: RefCounted, i: int) -> bool:
+## Uyuyan yerinde mi? Evine varınca, varamazsa `donus_sn` sonra olduğu yerde, yeniden kılığa girer.
+static func rests(s: RefCounted, i: int, delta: float) -> bool:
 	var m: Dictionary = s.mind[i]
 	if m.has("gizli") or m.has("arkadan"):
 		return true
 	if not s.defs[s.kind[i]].get("davranis", "") in ["pusu", "dalgic", "nisan"] or m.has("yavru"):
 		return false
-	m["donus"] = float(m.get("donus", 0.0)) + 0.016
-	if s.pos[i].distance_to(s.home[i]) < 0.8 or m["donus"] > 12.0:
+	m["donus"] = float(m.get("donus", 0.0)) + delta
+	if s.pos[i].distance_to(s.home[i]) < 0.8 or m["donus"] > float(s.Mind.rules()["donus_sn"]):
 		m.erase("donus")
 		settle(s, i)
 		return true

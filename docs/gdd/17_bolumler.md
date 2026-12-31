@@ -219,6 +219,7 @@ Tasarım: geliştirme, 2026-12-30 (kullanıcı ikisinin yapılmasını istedi, a
 | 2 Return to Sender | %70-35 | + **bant** (`bant_akit`): şeritler 6 sn yürür, komşu şerit ters yöne; + 3 İmzasız | makaralar döner, oklar akar | zemindeki bantlar uyanır, duvardaki gözler boşalır |
 | 3 Final Sort | %35-0 | + **yutma** (`cekme`): haznesine çeker, ardından halka; ayıklama üç kez üst üste | hazne kapağı açılır, turuncu halka | iki dış şerit çöker, beşi kalır |
 **Karşılık:** bant durunca makine 2,5 sn **sıkışır**: kapağı açık, dişlileri takılı, 1,3 kat hasar alır. Baskı kendi İmzasızlarını da ezer. **Ölüm (~8 sn):** çan bir kez çalar, kırk göz sırayla kapanır, son mektup tırmığın ucunda havada kalır; mercek ona bakar, yeşilden altına döner, mektubu "Bulunamadı"dan alıp boş bir göze koyar. **İz:** sönmüş dolap salonda durur, tek gözünde ışık.
+**Salon (yapılan):** şeritler 4 m, 22 m; desende her şeridin yanında öbür renkten bir komşu vardır, uyarı 1,3 sn: en uzak yer 4 m yürüyüştür. Uyanış 2,5 sn (hasar almaz); makine 2,4 m'den fazla yaklaşmaz ve dövüşü bırakıp uyumaz. Yutarken bantlar durur. Kat makine durunca biter, merdiven son sahneden sonra (8,8 sn) açılır; çağrılan İmzasızlar sayılmaz. Şerhlerden Handle with Care (şeritler okunurken patlama kurmaz), zırh (makineye değil) ve Postage Due işler; ötekiler o katta kenara konur ama koliye eşyasını yine ekler. QST_030, dairede bir kat bitince verilir (`en_az_kat`).
 
 ### No Fixed Address (BOS_006)
 **Nerede:** yalnız Nightmare ve Hell: MAP_031 The Street That Fell. O denemede Mother Vellum yenilince Edric (NPC_005) QST_031'i verir; görev alınınca Act II kâğıdında geçit taşı uyanır. Yenildikten sonra da gidilir.
@@ -233,7 +234,7 @@ Tasarım: geliştirme, 2026-12-30 (kullanıcı ikisinin yapılmasını istedi, a
 **Kaçak Sandalye (ENM_045, Runaway Chair):** evle birlikte kalkıp gelen sofra sandalyesi; dört ayağıyla koşar, devrilerek vurur, ganimetsizdir.
 
 ## Bosslar: ortak dövüş sözleşmesi
-`beyin: hamle` olan boss, `hamleler` listesinden evresine açık ve bekleme süresi dolmuş hamleyi seçer (aynı hamle art arda gelmez; en uzun bekleyen önceliklidir), `hamle_ara` kadar dinlenir. `uyari` boyunca turuncu işaret yerdedir ve hedef kilitlidir. Hasar = boss hasarı x hamle `hasar` x bölge hasar gücü. Hamle türleri: yelpaze, alan (`desen`: kovala), halka, koni, cagir, spor_bulutu, oku, cekme, kok_vur, vagon, sarkit_yagmuru, hamle, isinlan_vur, ibre_supur, zaman_dur, geri_sar. Kod `boss_brain.gd`yi bölmez; `boss_moves.gd` yeni dosyadır ve BOS_001 eski yolunda kalır.
+`beyin: hamle` olan boss, `hamleler` listesinden evresine açık ve bekleme süresi dolmuş hamleyi seçer (aynı hamle art arda gelmez; en uzun bekleyen önceliklidir), `hamle_ara` kadar dinlenir. `uyari` boyunca turuncu işaret yerdedir ve hedef kilitlidir. Hasar = boss hasarı x hamle `hasar` x bölge hasar gücü. Hamle türleri: yelpaze, alan (`desen`: kovala), halka, koni, cagir, spor_bulutu, oku, cekme, kok_vur, vagon, sarkit_yagmuru, hamle, isinlan_vur, ibre_supur, zaman_dur, geri_sar, tasnif, bant_akit. Kod `boss_brain.gd`yi bölmez; `boss_moves.gd` yeni dosyadır ve BOS_001 eski yolunda kalır.
 
 ## Güç eğrisi
 `python3 tools/denge_tam.py` (kaba hesap; oyun denemesi değildir). Normal sonuçları:

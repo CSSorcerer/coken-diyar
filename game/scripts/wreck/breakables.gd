@@ -48,6 +48,7 @@ func gap(prop: Dictionary, at: Vector3) -> float:
 
 ## Alan darbesi. `from`: darbenin geldiği yer; süs ondan uzağa devrilir. `light`: büyük yapıyı yıkamaz.
 func strike(at: Vector3, radius: float, force: float, from := Vector3.INF, light := false) -> void:
+	w.stamps.poke(at, radius)
 	for prop in near(at, radius * NEARBY + 1.0):
 		var d := gap(prop, at)
 		if d <= radius:
@@ -165,6 +166,7 @@ func _die(prop: Dictionary) -> void:
 func bolt(shot: Dictionary) -> void:
 	if not w.alive:
 		return
+	w.stamps.poke(shot["pos"], 0.2)
 	for prop in near(shot["pos"], 0.5):
 		if gap(prop, shot["pos"]) < 0.3 and not is_same(shot.get("carpti"), prop):
 			shot["carpti"] = prop

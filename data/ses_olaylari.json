@@ -12464,6 +12464,13 @@
    "bekleme": 0.3,
    "onem": 2
   },
+  "cizme_devrilir": {"ses": ["SFX_093"], "ton": 0.8, "db": -2, "perde": 0.07, "en_cok": 2, "bekleme": 0.09, "uzaklik": 16, "onem": 3},
+  "cay_bardak": {"ses": ["SFX_085"], "ton": 1.35, "db": -4, "perde": 0.07, "en_cok": 2, "bekleme": 0.09, "uzaklik": 16, "onem": 3},
+  "ip_kopar": {"ses": ["SFX_115"], "ton": 1.5, "db": 3, "perde": 0.07, "en_cok": 2, "bekleme": 0.09, "uzaklik": 16, "onem": 3},
+  "lahde_vurulur": {"ses": ["SFX_366"], "perde": 0.07, "en_cok": 2, "bekleme": 0.09, "uzaklik": 16, "onem": 3},
+  "lahit_cevap": {"ses": ["SFX_367"], "perde": 0.07, "en_cok": 2, "bekleme": 0.09, "uzaklik": 16, "onem": 6},
+  "pul_doner": {"ses": ["SFX_084"], "ton": 1.5, "db": -3, "perde": 0.07, "en_cok": 2, "bekleme": 0.09, "uzaklik": 16, "onem": 3},
+  "mektup_varir": {"ses": ["SFX_089"], "ton": 1.4, "db": -5, "perde": 0.07, "en_cok": 2, "bekleme": 0.09, "uzaklik": 16, "onem": 3},
   "damga_iner": {
    "ses": [
     "SFX_276"

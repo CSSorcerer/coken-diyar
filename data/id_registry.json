@@ -3698,6 +3698,14 @@
   "ad": "Gelgit Konağı ve 4. perde eşyaları",
   "status": "active"
  },
+ "MDL_153": {
+  "ad": "Yol kenarı: on iki çift çizme ve zarf",
+  "status": "active"
+ },
+ "MDL_154": {
+  "ad": "Mezarlığın küçük hikâyeleri: çay, ölçü ipi, melek kutusu, kart",
+  "status": "active"
+ },
  "MUS_023": {
   "ad": "Gelgit Konağı: ezgi kayık gibi sallanır, son notası eksik",
   "status": "active"
@@ -3940,6 +3948,14 @@
  },
  "SFX_276": {
   "ad": "yeni deneme damgası: tok basış, ip gerilir, zil uzakta",
+  "status": "active"
+ },
+ "SFX_366": {
+  "ad": "taşa parmak boğumuyla vuruş",
+  "status": "active"
+ },
+ "SFX_367": {
+  "ad": "lahdin içinden tek vuruş: boğuk, ağır, tozlu",
   "status": "active"
  },
  "ITM_181": {

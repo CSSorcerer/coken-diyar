@@ -4,7 +4,7 @@ extends "res://game/scripts/map/mechanics/kind.gd"
 ## Yeni bölge: SETS'e satır, `begin(host) tick(delta) draw(s, delta)` taşıyan dosya; istenirse `blow heat chill clear`. `struck` yazan dosyada (4. perde) saat duyulur.
 ## Büyük Saat da buradan duyulur: vurmaya yeltenir, vuramaz. Kahraman tek cümle söyler, ipteki çamaşır bir an sallanır.
 
-const SETS := {"sehir": "tales_city", "ocak": "tales_brass", "kule": "tales_brass", "kayip": "tales_lost"}
+const SETS := {"mezarlik": "tales_road", "zindan": "tales_crypt", "sehir": "tales_city", "ocak": "tales_brass", "kule": "tales_brass", "kayip": "tales_lost"}
 const Glow := preload("res://game/scripts/fx/glow.gd")
 
 var spots: Array[Dictionary] = [] ## {"ad", "at", "is": Callable, "hazir": Callable?}: dokunulacak yerler.

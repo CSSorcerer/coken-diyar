@@ -2127,3 +2127,31 @@ UI_LEFT_TITLE,Left on the ground
 UI_LEFT_TEXT,"There is no coming back for this. Once you go, all that was left at %s is gone for good."
 UI_GO_BACK,Go back
 UI_LEAVE_IT,Leave it
+TALE_CIZME,"Twelve pairs of boots, side by side. A little dust runs out of one, as if somebody had only just stepped out of it."
+TALE_CIZME_DO,Stand in the thirteenth place
+TALE_CIZME_1,"Twelve pairs, and then a space. Your feet fit it. You decide to keep your boots on."
+TALE_CIZME_2,The space has kept your footprints. It seems to have been expecting them.
+TALE_CIZME_DEVRIK,They go over one after another. None of the twelve ever ran past here either.
+TALE_TAS_DO,Read what is scratched on the stone
+TALE_TAS_KIRIK,The stone breaks. There was never a grave under it. There is an envelope.
+TALE_TAS_ZARF_DO,Look in the envelope
+TALE_TAS_ZARF,Empty. The family kept it here for the letter that would say when.
+TALE_CAY_DO,Warm your hands on the tea
+TALE_CAY_1,"Still warm. Whoever was digging has only stepped away, and has been away for some time."
+TALE_CAY_2,Still warm. Half a grave and half a glass. He never could finish both.
+TALE_CAY_NINE,"His glass. Two sugars, the old fool. She puts it in her pocket, to wash at home."
+TALE_IP_DO,Read the knots
+TALE_IP,"A measuring rope. One knot for everybody in the village, at the height they stand. The red one is very low. The newest one is yours."
+TALE_IP_KESIK,The rope parts. The whole village lies down in order of height.
+TALE_IP_2,"Nine knots in a row, shortest first. Nobody was asked. Everybody was measured."
+TALE_MELEK_DO,Knock on the angel's post box
+TALE_MELEK,"The guild's offering box. These are copies: one of every letter it was sorry about."
+TALE_SURET_DO,Read the copy
+TALE_LAHIT_DO,Knock on the lid
+TALE_LAHIT_1,"You knock twice. A pause, for manners. Then, from inside, one knock."
+TALE_LAHIT_2,One knock again. It sounds pleased to be asked.
+TALE_LAHIT_3,One knock. You have the feeling the conversation is going well.
+TALE_LAHIT_BOS,"Empty. On the inside of the lid, a worn patch the size of a fist."
+TALE_PUL_1,"A stamp, from under the pillar. It lands face up. They always do."
+TALE_PUL_2,"Another stamp. Somebody lived at this wall, and the wall remembered."
+TALE_PUL_3,A stamp with a face on it. It looks relieved to be out.

@@ -14,6 +14,7 @@ const Fallers := preload("res://game/scripts/wreck/fallers.gd")
 const Topple := preload("res://game/scripts/wreck/topple.gd")
 const Breakables := preload("res://game/scripts/wreck/breakables.gd")
 const Links := preload("res://game/scripts/wreck/ruin_links.gd")
+const Stamps := preload("res://game/scripts/wreck/stamps.gd")
 const Settings := preload("res://game/scripts/core/settings.gd")
 const FADE := 1.6 ## Eski iz bu sürede yere batar.
 
@@ -31,6 +32,7 @@ var fallers := Fallers.new()
 var topple := Topple.new()
 var breakables := Breakables.new()
 var links := Links.new()
+var stamps := Stamps.new() ## Sütunun altından çıkan pul.
 var traces: Array[Dictionary] = [] ## Yerdeki çatlak, toz ve taşlar; dolunca en eskisi solar.
 var _fading: Array[Dictionary] = []
 var _leaks: Array[Dictionary] = [] ## Üstten sızan toz ve kum.
@@ -56,6 +58,7 @@ func setup(settings: Dictionary, tiles: Node3D, hero: Node3D, monsters: RefCount
 	fallers.lost.connect(func(piece: Dictionary) -> void: room.painted.layers.remove(piece["parca"]))
 	breakables.w = self
 	links.w = self
+	stamps.w = self
 	room.rebuilt.connect(reset)
 	add_to_group("goruntu")
 	reset(0)
@@ -70,6 +73,7 @@ func reset(seed_value: int) -> void:
 		list.clear()
 	breakables.clear()
 	links.clear()
+	stamps.clear(seed_value)
 	alive = room.painted != null and room.painted.theme.has("yikim")
 	if not alive:
 		return
@@ -114,6 +118,7 @@ func tick(delta: float) -> void:
 			room.painted.layers.move(piece["parca"], Transform3D(turn, piece["at"] + Vector3(0, piece["y"] + 0.4, 0)))
 	topple.tick(delta)
 	breakables.tick(delta)
+	stamps.tick(delta)
 	for n in range(_leaks.size() - 1, -1, -1):
 		var leak := _leaks[n]
 		leak["left"] -= delta

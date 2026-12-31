@@ -7,6 +7,7 @@ const Floor := preload("res://game/scripts/endgame/office_floor.gd")
 const Notes := preload("res://game/scripts/endgame/office_notes.gd")
 const Screen := preload("res://game/scripts/endgame/office_screen.gd")
 const Strip := preload("res://game/scripts/endgame/office_strip.gd")
+const Hall := preload("res://game/scripts/endgame/office_hall.gd")
 const LettersClose := preload("res://game/scripts/endgame/letters_close.gd")
 const MAP := "MAP_020"
 const LOST := "MAP_022"
@@ -31,6 +32,7 @@ var notes := Notes.new()
 var screen := Screen.new()
 var strip := Strip.new()
 var closing := LettersClose.new()
+var hall := Hall.new() ## Her beşinci kat.
 var rng := RandomNumberGenerator.new()
 var _settle := false ## Bölge yeni kuruldu, ilk karede düzenlenir.
 var _picked := false
@@ -47,9 +49,8 @@ func setup(main_node: Node3D) -> void:
 	ui.add_child(screen)
 	closing.setup(self)
 	ui.add_child(closing)
-	main.swarm_view.swarm.removed.connect(func(_at: Vector3, _data: Dictionary, _fell: bool) -> void:
-		if n > 0:
-			sent += 1)
+	main.swarm_view.swarm.removed.connect(func(_at: Vector3, data: Dictionary, _fell: bool) -> void:
+		sent += int(n > 0 and hall.counts(data)))
 	main.player.health.died.connect(func() -> void:
 		if n > 0: # Yalnız bu katın kolisi gider.
 			parcel = {}
@@ -78,12 +79,12 @@ func plan(map: Dictionary) -> Dictionary:
 	sent = 0
 	bank()
 	active = Floor.notes(order, n, cfg)
-	var here := Floor.plan(map, n, active, rng)
+	var here := Hall.plan(map, Db.get_data(cfg["salon"]["harita"]), n) if Hall.due(n, cfg) else Floor.plan(map, n, active, rng)
+	hall.enter(n, cfg, here)
 	kinds = here["dusmanlar"]
 	return here
 
-func deepest() -> int:
-	return main.hero.journey.kat
+func deepest() -> int: return main.hero.journey.kat
 
 # --- Yol ---
 
@@ -110,7 +111,7 @@ func start(at: int) -> void:
 
 ## town.descend: katın merdiveninde ekran açılır.
 func at_door() -> bool:
-	if n == 0 or not cleared:
+	if n == 0 or not cleared or hall.door >= 0.0:
 		return false
 	screen.floor_done()
 	return true
@@ -134,7 +135,7 @@ func open_drawer() -> void:
 func door_text() -> String: return tr("UI_OFFICE_DOOR")
 
 func suffix() -> String:
-	return " · %s %d" % [tr("UI_FLOOR"), n] if n > 0 and main.map_id == MAP else ""
+	return " · %s %d" % [tr("UI_FLOOR"), n] + (" · " + tr("MAP_030_NAME") if hall.here else "") if n > 0 and main.map_id == MAP else ""
 
 # --- Kat ---
 
@@ -154,6 +155,8 @@ func _process(delta: float) -> void:
 	if n == 0:
 		return
 	notes.tick(delta)
+	if hall.opens(delta):
+		_open_stairs()
 	if not cleared and total > 0 and sent >= Floor.quota(total, cfg):
 		clear_floor()
 
@@ -165,26 +168,13 @@ func _arrive() -> void:
 		notes.end()
 		if main.map_id == LOST:
 			main.get_node("Emanetler").tell(tr("SIGN_13"))
-			_rename()
+			Floor.lost_names(main.swarm_view.swarm)
 		return
 	total = main.swarm_view.swarm.count()
 	main.exit_at = Vector3.INF # Merdiven kat bitince açılır.
 	main.exit_marker.visible = false
-	notes.begin(active, cfg)
+	notes.begin(hall.working(active, cfg), cfg)
 	strip.show_slip(Floor.fresh(order, n, cfg))
-
-## Kayıp Eşya'nın benzersizleri kaybolmuş şeylerin adını taşır.
-func _rename() -> void:
-	var s: RefCounted = main.swarm_view.swarm
-	var names := {}
-	for i: int in s.count():
-		if s.title[i] != "":
-			if not names.has(s.pack[i]):
-				names[s.pack[i]] = tr("UI_LOST_%d" % (names.size() % 4 + 1))
-			s.title[i] = names[s.pack[i]]
-	for i: int in s.count():
-		if s.mind[i].has("efendi") and names.has(s.pack[i]):
-			s.mind[i]["efendi"] = names[s.pack[i]]
 
 func clear_floor() -> void:
 	cleared = true
@@ -194,11 +184,18 @@ func clear_floor() -> void:
 	var letter := missing_letter()
 	if letter != "":
 		parcel["mektup"] = letter
+	main.quests.depth = journey.kat
 	main.quests.on_clear(MAP)
+	main.save_game()
+	if hall.here: # Koli hazırdır; merdiven, makinenin son sahnesinden sonra açılır.
+		hall.door = float(cfg["salon"]["kapi_sn"])
+	else:
+		_open_stairs()
+
+func _open_stairs() -> void:
 	main.road._open_way()
 	Audio.event("damga_basilir", main.player.position)
 	main.town.say(tr("UI_OFFICE_CLEAR"), 4.0)
-	main.save_game()
 
 ## Dairenin rafında bekleyen ilk okunmamış mektup; hepsi okunduysa "".
 func missing_letter() -> String:

@@ -5,6 +5,7 @@ const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const Ink := preload("res://game/scripts/ui/road_ink.gd")
 const ItemText := preload("res://game/scripts/items/item_text.gd")
 const Floor := preload("res://game/scripts/endgame/office_floor.gd")
+const Hall := preload("res://game/scripts/endgame/office_hall.gd")
 const LEFT := Rect2(50, 110, 580, 470)
 const RIGHT := Rect2(650, 110, 580, 470)
 const ROWS := 7 ## Kâğıda sığan eşya satırı.
@@ -50,7 +51,7 @@ func floor_done() -> void:
 	Kit.label(stage, tr("UI_OFFICE_DONE") % office.n, Vector2(108, 34), 40, "Baslik")
 	Kit.closer(stage, close)
 	_head(stage, LEFT, tr("UI_OFFICE_PARCEL"))
-	_head(stage, RIGHT, "%s %d" % [tr("UI_FLOOR"), office.n + 1])
+	_head(stage, RIGHT, "%s %d" % [tr("UI_FLOOR"), office.n + 1] + (" · " + tr("MAP_030_NAME") if Hall.due(office.n + 1, office.cfg) else ""))
 	var y := LEFT.position.y + 66
 	if parcel.is_empty():
 		Kit.label(stage, tr("UI_OFFICE_POSTED"), Vector2(LEFT.position.x + 34, y), 21, "Murekkep", Color.TRANSPARENT, 510.0)
@@ -78,7 +79,7 @@ func _next_floor(stage: Control) -> void:
 	var x := RIGHT.position.x + 34
 	var y := RIGHT.position.y + 62
 	var more := roundi((Floor.strength(office.n + 1, office.cfg) - 1.0) * 100.0)
-	Kit.label(stage, tr("UI_OFFICE_STRONGER") % more, Vector2(x, y), 20, "Murekkep", Color.TRANSPARENT, 512.0)
+	Kit.label(stage, tr("UI_OFFICE_HALL" if Hall.due(office.n + 1, office.cfg) else "UI_OFFICE_STRONGER") % more, Vector2(x, y), 20, "Murekkep", Color.TRANSPARENT, 512.0)
 	y += 58
 	var notes := Floor.notes(office.order, office.n + 1, office.cfg)
 	var fresh := Floor.fresh(office.order, office.n + 1, office.cfg)
@@ -116,6 +117,8 @@ func choose(floors: Array) -> void:
 		var at: int = shown[shown.size() - 1 - k] # En derindeki üstte.
 		var count := Floor.notes(range(9), at, office.cfg).size()
 		var text := "%s %d" % [tr("UI_FLOOR"), at] + ("   ·   " + tr("UI_OFFICE_NOTES") % count if count > 0 else "")
+		if Hall.due(at, office.cfg):
+			text = "%s %d   ·   %s" % [tr("UI_FLOOR"), at, tr("MAP_030_NAME")]
 		Kit.button(stage, text, Rect2(400, 226 + k * 84, 480, 74), _act.bind(office.start.bind(at)), "Satir", 25)
 	Kit.enter(_panel, "SFX_007")
 

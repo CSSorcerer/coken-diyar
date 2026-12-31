@@ -29,7 +29,7 @@ static func step(main: Node, scene: String, n: int) -> void:
 	var cam: Camera3D = main.camera
 	if OS.has_environment("GENIS"):
 		cam.set_process(false)
-		var middle := Vector3(0, 0, -1.0)
+		var middle := Vector3(0, 0, -1.0) if float(OS.get_environment("GENIS")) > 14.0 else Vector3(0, 1.4, -3.0)
 		cam.global_position = middle + Vector3(0, 0.72, 0.70).normalized() * float(OS.get_environment("GENIS"))
 		cam.look_at(middle)
 	if swarm.boss_index() != 0:

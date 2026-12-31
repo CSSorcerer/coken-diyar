@@ -17,7 +17,7 @@ Veri: `data/enemies/`, `data/bosses/`. Koyu gövde, parlayan yeşil göz; tehlik
 **Bulut:** `s.Clouds.add(s, yer, yarıçap, süre, {"etki": ...})` (sayılar `denge.json: bulut`); ateş hasarı fitili yakar, zincirleme patlar. **Şapka:** bölge mekaniği `s.springs`e yer yazarsa kütük ondan da seker. **Arena:** `did("arena", yer, {tur, yerine/birakir, yerler})`.
 Görmek için: `bash tools/vitrin.sh MAP_012 perde2:<sahne>`, boss `MAP_014 perde2:ana:<hamle>`. Oyun içi dövüş: `tests/boss2_oyun.gd`.
 
-Perde 2-4 canavarları (ENM_010..037) ve bossları (BOS_002..004): 17. Yeşil göz "yolda kalmış" demektir (16).
+Perde 2-4 canavarları (ENM_010..037) ve bossları (BOS_002..004), ek bosslar (BOS_005, BOS_006) ve ENM_045 Kaçak Sandalye: 17. Yeşil göz "yolda kalmış" demektir (16).
 
 ## Kurallar
 - Sonsuz dalga YOK. Canavarlar bölgeye tohumla öbek öbek yerleştirilir (3-8 tane); öldürülen geri gelmez, yeni girişte harita ve öbekler yenilenir.

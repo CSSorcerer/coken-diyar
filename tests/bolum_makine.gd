@@ -229,3 +229,19 @@ func test_kendi_ganimeti() -> void:
 			share[k] += loot.drops(beast, 0.0).filter(func(e: Dictionary) -> bool: return e["tur"] == "esya" and loot.items[e["esya"]["item"]].get("yalniz_boss", "") == "BOS_005").size()
 	t.check(share[0] == 200 and share[1] > 40 and share[1] < 100, "ilk kesişte hep, yeniden kesişte üçte bir: %s" % str(share))
 	data.free()
+
+## Asıl hamlesi dövüş boyunca tükenmez: `dalga` bir ayıklamadaki baskı sayısıdır, `kez` motorda bütün dövüşün hakkıdır.
+func test_ayiklama_tukenmez() -> void:
+	var data: Node = t._db()
+	var moves: Array = data.get_data("BOS_005")["hamleler"]
+	data.free()
+	var choose: Callable = (load("res://game/scripts/enemies/boss_moves.gd") as GDScript).choose
+	for stage: int in [1, 3]:
+		var at := -1
+		for k in moves.size():
+			if moves[k]["tur"] == "tasnif" and stage >= int(moves[k]["evre"]) and stage <= int(moves[k].get("son_evre", 9)):
+				at = k
+		var m := {"son": -1, "bek": moves.map(func(_v: Dictionary) -> float: return 1.0), "kez_%d" % at: 12}
+		m["bek"][at] = -5.0
+		t.check(choose.call(m, moves, stage, 5.0) == at, "%d. evrede ayıklama on ikinci kezden sonra da gelmeli" % stage)
+	t.check(moves.filter(func(v: Dictionary) -> bool: return v["tur"] == "tasnif").map(func(v: Dictionary) -> int: return int(v.get("dalga", 0))) == [2, 3], "baskı sayısı 2, son evrede 3")

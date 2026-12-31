@@ -90,7 +90,10 @@ func _dress() -> void:
 			gear[key] *= GEAR
 		main.player.stats.gear = gear
 	else:
-		main.player.stats.gear = (load("res://tools/kusam.gd") as GDScript).sums(root.get_node("Db"), who, {"kabus": 45, "cehennem": 61}[tier])
+		var bag: RefCounted = (load("res://tools/kusam.gd") as GDScript).bag(root.get_node("Db"), who, {"kabus": 45, "cehennem": 61}[tier])
+		main.inventory.equipped = bag.equipped # Silahı da takılır: yakın dövüşenin gücü odur.
+		main.inventory.changed.emit()
+		main.player.stats.gear = bag.totals() # Bot puanını eşit dağıtır; koşulu tutmayan eşya da sayılır.
 	worn = main.player.stats.gear
 	main.hero.refresh()
 	var plan: Dictionary = (load("res://tools/denge_dovus.gd") as GDScript).get_script_constant_map()

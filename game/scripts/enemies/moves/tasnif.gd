@@ -1,5 +1,5 @@
 extends RefCounted
-## Ayıklama (BOS_005): salon boyuna yedi şerittir. Turuncu şeritlere baskı iner, altın şerit güvenlidir; ardından tersi okunur. `kez` ikiden çoksa
+## Ayıklama (BOS_005): salon boyuna yedi şerittir. Turuncu şeritlere baskı iner, altın şerit güvenlidir; ardından tersi okunur. `dalga` ikiden çoksa
 ## üçüncüde yeni desen gelir. Desenin kuralı enemies/sorting_engine.gd'dedir: altına hiç atılmadan yürünerek yetişilir.
 
 const GOLD := Color(1.0, 0.78, 0.38)
@@ -42,7 +42,7 @@ static func _press(s: RefCounted, i: int, now: Dictionary, hero: Vector3) -> voi
 	now["ara"] = float(now["veri"].get("ara_sn", 0.3))
 
 static func run(s: RefCounted, i: int, now: Dictionary, delta: float, hero: Vector3) -> bool:
-	if now["sira"] >= int(now["veri"].get("kez", 2)):
+	if now["sira"] >= int(now["veri"].get("dalga", 2)):
 		return false
 	if now["ara"] > 0.0:
 		now["ara"] -= delta

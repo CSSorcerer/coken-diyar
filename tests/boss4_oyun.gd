@@ -174,6 +174,8 @@ func _deliver(hero: Node3D, swarm: RefCounted, boss: int) -> void:
 	main.arsenal_view.mouse_attack = false
 	var screen: Control = post.screen
 	if screen._panel:
+		if screen._shut >= 0: # Son sayfa bir kare sonra kapanır (0.22.2): ikinci kez okunmuş sayılmasın.
+			return
 		if screen._choosing and screen._t > 1.0:
 			screen.pick(ending)
 		elif screen.done():

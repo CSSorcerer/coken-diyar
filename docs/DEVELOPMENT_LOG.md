@@ -24,6 +24,13 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
+### 2026-12-31, 0.24.1: Baştan sona denge ölçümü
+- Yapılan: MAP_006 canavarlarının dayanıklılığı (4,3 → 3,0) ve Cehennem'de BOS_001'in canı ile hasarı düşürüldü. Sayılar ve ölçüm `gdd/19`da. Ölçüm araçları: `tools/denge_tur.sh`, `denge_tablo.py`; `denge_sefer.gd` tohumla tekrarlanabilir oldu, beklenen kuşam giyilemeyen eşyayı saymaz.
+- Neden: beş kahraman üç zorlukta botla yürütüldü. MAP_006 komşularının iki katından çok öldürüyordu; BOS_001 Cehennem'de iki kahramanda 3 dakikalık hedefi aşıyordu.
+- Dokunulan sistemler: yalnız `data/`; sınamalar ve araçlar.
+- Sınama düzeltmeleri (üçü de sınamadaydı): `boss4_oyun.gd` son sayfayı iki kez sayıyordu; `test_yazi_farki_gorunur` her koşuda başka tezgâhı ölçüyordu; `dunya_oyun.gd` `DUNYA` seçilmeden düşüyordu. boss4, son ve dunya yürüyüşleri derlemeye girdi.
+- Açık kalan: bölge turu tek tohumlu ve 0.23.2'den önceki kodla koştu, yalnız MAP_004-006 çok tohumla yinelendi. Toslayan'ın deliğe düşmemesinin MAP_001 ve MAP_009'a etkisi ölçülmedi. BOS_005 Normal'de Saatçi'yi 3. evrede canının 2-9 katı kadar yaralıyor (ötekiler en çok 1,1; dört koşu), ayarlanmadı. Yüksek seviye ekleri (PR 56) ölçüme girmedi. Dengeyi insan denemedi.
+
 ### 2026-12-31, 0.24.0: İki ek boss
 - Ne: BOS_005 The Sorting Engine (Dead Letter Office, her 5. kat; MAP_030, QST_030, ITM_230-232) ve BOS_006 No Fixed Address (Nightmare/Hell; MAP_031, QST_031, ENM_045, ITM_233-235). Kendi modelleri (MDL_130-132), 40 ses, 4 müzik, ölüm sahneleri, paket 6.
 - Neden: kullanıcı planlı iki boss'un yapılmasını istedi; tasarım geliştirmenindir (K-25).

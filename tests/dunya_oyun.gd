@@ -1,5 +1,5 @@
 extends SceneTree
-## Dünyanın hâli, oyunun içinde (ayrı süreç, temiz kayıt): `DUNYA=<1|1b|2|teslim|iade>[:boss] godot --headless --fixed-fps 60 --script tests/dunya_oyun.gd`.
+## Dünyanın hâli, oyunun içinde (ayrı süreç, temiz kayıt): `DUNYA=<1|1b|2|teslim|iade>[:boss] (yoksa 1) godot --headless --fixed-fps 60 --script tests/dunya_oyun.gd`.
 ## Köy, dört konak, deneme sayfası, menü manzarası, Elif'in dokunuşu, boss sonrası nüfus ve arenadaki iz gerçek sahnede denenir.
 
 var main: Node
@@ -20,6 +20,8 @@ func _people() -> Array:
 
 func _process(_d: float) -> bool:
 	if main == null:
+		if OS.get_environment("DUNYA") == "":
+			OS.set_environment("DUNYA", "1") # Seçilmemişse ikinci deneme: ilkinde kurtarılan yoktur, köyün tabelası haklı olarak eskisidir.
 		(load("res://game/scripts/ui/menu.gd") as GDScript).skip = true
 		(load("res://tools/kahraman.gd") as GDScript).pick()
 		main = (load("res://game/scenes/main.tscn") as PackedScene).instantiate()

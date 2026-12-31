@@ -83,7 +83,7 @@ static func _open(s: RefCounted, i: int, at: Vector3) -> bool:
 static func _solid(s: RefCounted, at: Vector3) -> bool:
 	if not s.ground.is_walkable(at) or s.ground.is_blocked(at):
 		return false
-	if not s.ground.has_method("is_solid"): # Sınamanın düz avlusu.
+	if not "grid" in s.ground: # Sınamanın düz avlusu.
 		return true
 	return s.ground.is_solid(at) and not s.ground.grid.gone.has(s.ground.tile_at(at)) # Titreyen ya da sırası gelmiş karoya ışık düşmez.
 

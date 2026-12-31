@@ -55,7 +55,7 @@ static func look(main: Node, scene: String) -> void:
 		return
 	var cam: Camera3D = main.camera
 	cam.set_process(false)
-	var wide := 32.0 if scene.begins_with("evre") else (23.0 if scene != "sandalye" else 13.0)
+	var wide := 32.0 if scene.begins_with("evre") else (16.0 if scene != "sandalye" else 11.0)
 	var middle := Vector3(0, 0.9, -1.2)
 	cam.global_position = middle + Vector3(0, 0.62, 0.78).normalized() * wide
 	cam.look_at(middle)

@@ -65,10 +65,10 @@ func _breath(at: Vector3, data: Dictionary) -> void:
 	var way: Vector3 = data["yon"]
 	var half := deg_to_rad(float(data["aci"])) * 0.5
 	var far := float(data["menzil"])
-	for n in 16: # Alev eşikten dışarı yelpaze açar.
-		s.later(n * 0.03, func() -> void:
+	for n in 26: # Alev eşikten dışarı, koninin ucuna kadar yelpaze açar.
+		s.later(n * 0.02, func() -> void:
 			var ray := way.rotated(Vector3.UP, s.rng.randf_range(-half, half))
-			out.fly(Sprites.TONGUE + n % 2, Sprites.FACE, _spot(DOOR) + ray * 0.4, ray * far * 1.5 + Vector3(0, -1.0, 0), 0.6, 0.7, 2.0, Color(1.0, 0.62, 0.22, 0.95), 1.0, 0.0, 1.2))
+			out.fly(Sprites.TONGUE + n % 2, Sprites.FACE, _spot(DOOR) + ray * 0.4, ray * far * s.rng.randf_range(1.5, 2.5) + Vector3(0, -1.1, 0), 0.62, 0.8, 2.6, Color(1.0, 0.6, 0.2, 0.95), 1.0, 0.0, 1.0))
 	for n in 6: # Yanık izi; ucunda kor bir an kalır.
 		var ray := way.rotated(Vector3.UP, lerpf(-half, half, (n + 0.5) / 6.0) * 0.85)
 		var spot := at + ray * far * (0.45 + 0.4 * float(n % 2))

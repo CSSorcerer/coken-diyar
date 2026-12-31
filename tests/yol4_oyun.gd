@@ -105,9 +105,10 @@ func _touch(tag: String) -> int:
 	for spot: Dictionary in land.spots.filter(func(s: Dictionary) -> bool: return s["ad"] == tag):
 		main.town._place(main.room.nearest_safe(spot["at"] + Vector3(0, 0, 0.7)))
 		land.tick(0.001)
-		for k in 8: # Önünde başka bir hikâye duruyorsa yanından yaklaşılır; orada gerçekten durulabilmeli.
+		for k in 8: # Önünde başka bir hikâye ya da çıkış duruyorsa yanından yaklaşılır; orada gerçekten durulabilmeli.
 			var side: Vector3 = spot["at"] + Vector3(0, 0, 0.7).rotated(Vector3.UP, TAU * k / 8.0)
-			if not land.close.is_empty() and land.close["ad"] != tag and main.room.is_walkable(side) and main.room.solids.hit(side, 0.35).is_empty():
+			var lost: bool = not land.close.is_empty() and (land.close["ad"] != tag or main.player.position.distance_to(main.exit_at) < main.player.position.distance_to(spot["at"]))
+			if lost and main.room.is_walkable(side) and main.room.solids.hit(side, 0.35).is_empty():
 				main.town._place(side)
 				land.tick(0.001)
 		if land.close.is_empty() or land.close["ad"] != tag:
@@ -115,6 +116,7 @@ func _touch(tag: String) -> int:
 		main.town._process(0.0)
 		check(main.town.near == "hikaye" and main.town.reach.text() != "TALE_%s_DO" % tag, tag + " düğmesi: " + main.town.near)
 		main.town.interact()
+		_hear() # Aynı karede başka söz (saat, kahraman) üstüne yazmadan.
 		used += 1
 	return used
 
@@ -146,6 +148,9 @@ func _listen() -> void:
 	if screen._panel:
 		shown.append(screen._key)
 		screen.close()
+	_hear()
+
+func _hear() -> void:
 	var text: String = main.get_node("Emanetler").caption.text
 	if text != "" and (told.is_empty() or told[-1] != text):
 		told.append(text)
@@ -233,7 +238,7 @@ func _process(_delta: float) -> bool:
 			wait = 60 * 40
 		7:
 			var tale: RefCounted = main.traps.land.by["hikaye"].tale
-			check(order["t"] == 1.0 and tale.pictures[0]["hal"] == "asili", "emir dönmedi ya da resim asılmadı")
+			check(order["t"] == 1.0 and tale.pictures[0]["hal"] == "asili", "emir dönmedi ya da resim asılmadı: %s %s, uzaklık %.1f, kırık %s" % [order["t"], tale.pictures[0]["hal"], Vector2(order["sus"]["at"].x - main.player.position.x, order["sus"]["at"].z - main.player.position.z).length(), order["sus"].has("kirik")])
 			order["sus"]["kirik"] = true
 			tale._ash = false
 			main.traps.land.by["kul_yagmuru"]._left = 3.0

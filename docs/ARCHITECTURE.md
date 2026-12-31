@@ -38,7 +38,7 @@ data/ (JSON)  ->  Db (autoload)
    arayüz: S/ui
 ```
 
-- **Autoload üç tane:** `Db` (veri), `Audio` (ses), `Packs` (web içerik paketleri).
+- **Autoload dört tane:** `Report` (hata günlüğü, ilk sırada), `Db` (veri), `Audio` (ses), `Packs` (web içerik paketleri).
 - **`main` ortak bağlamdır.** `S/core/main.gd` bütün sistemleri kurar; öteki betikler ona `main.` ile ulaşır (92 dosyada yaklaşık 1.100 kullanım). En çok kullanılan üyeler: `player`, `town`, `hero`, `quests`, `inventory`, `swarm_view`.
 - Ortak bir olay yolu (`Events`) yoktur. Yaklaşık 60 sinyal ve doğrudan çağrılar kullanılır.
 - Kural ile görüntü ayrıdır, iki istisna dışında (bölüm 11).
@@ -112,7 +112,7 @@ Süreli hasar dokunulmazlığı aşar. Düşmek azami canın %20'sini götürür
 ## 9. Kayıt
 
 - Tek dosya: `user://save.json`, sürüm 3. En çok 8 kahraman ve ortak sandık.
-- Yazma sırası: `.tmp`, eski dosya `.bak`, ad değiştirme. Okunamazsa `.bak` denenir.
+- Yazma sırası: `.tmp`, eski dosya `.bak`, ad değiştirme. Okunamazsa `.bak` denenir; açılamayan dosya önce `save_kept_*` adıyla saklanır (0.23.0).
 - `S/core/save.gd` dönüştürür, `roster.gd` dosyayı tutar, `migrations.gd` eski sürümü çevirir, `attempts.gd` zorluğa özel alanları ayırır, `journey.gd` hikâye ilerlemesini tutar.
 - Kayıt anları: 10 saniyede bir, seviye atlama, ölüm, bölge değişimi, bazı ekranların kapanması, oyunun arkaya atılması.
 - Yerdeki eşya kayda girmez.
@@ -157,7 +157,7 @@ Süreli hasar dokunulmazlığı aşar. Düşmek azami canın %20'sini götürür
 
 ## 13. Derleme ve yayın
 
-`.github/workflows/derle.yml` her gönderimde kimlik, doku ve paket denetimi, `tests/run.gd`, `tests/derle.gd`, üç derleme ve boyut sınırını koşar. Web sitesi yalnız ana daldan yayınlanır. Tam yürüyüşlerden yol3, yol4, dokunus ve maymun `run.gd`nin, boss2, eski, degis ve durus `tests/yuruyus.sh`nin içinde orada koşar; öteki `*_oyun.gd`ler elle çalıştırılır.
+`.github/workflows/derle.yml` her gönderimde kimlik, doku ve paket denetimi, `tests/run.gd`, `tests/derle.gd`, üç derleme ve boyut sınırını koşar. Web sitesi yalnız ana daldan yayınlanır. Tam yürüyüşlerden yol3, yol4, dokunus ve maymun `run.gd`nin, boss2, eski, degis, durus, uyari ve tasima `tests/yuruyus.sh`nin içinde orada koşar; öteki `*_oyun.gd`ler elle çalıştırılır.
 
 ## 14. Eski belgelerle farklar
 

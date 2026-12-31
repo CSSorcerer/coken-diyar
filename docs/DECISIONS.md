@@ -6,6 +6,12 @@ Kalıcı kararlar ve sebepleri. En yeni üstte. Bir karar değişirse eskisi sil
 
 **Yeni kayıt biçimi:** numara ve başlık, tarih, kim, karar, sebep, etkilediği sistemler.
 
+## K-24 Oyuncunun kaydı hiçbir durumda sessizce kaybolmaz
+- **Tarih:** 2026-12-31, 0.23.0. **Kim:** Kullanıcı istedi (eksik listesi), ayrıntıyı geliştirme seçti.
+- **Karar:** Açılamayan ya da daha yeni sürümlü dosya `save_kept_<neden>_<özet>.json` adıyla saklanır; saklanamazsa üstüne yazılmaz. Tanınmayan eşya kayıtta kenarda durur. Yazma hatası oyuncuya söylenir. Saklanan dosyalar kendiliğinden silinmez.
+- **Kayıt biçimi:** sürüm 3 kaldı. Yalnız isteğe bağlı alan eklendi: kahramanda `kenar`, üst düzeyde `sandik_kenar`, eşyada `kenar`.
+- **Hata raporu:** hiçbir yere gönderilmez, yalnız oyuncu kopyalar. Klasör, kullanıcı, bilgisayar ve kahraman adları silinir.
+
 ## K-23 Atılma sütundan ve duvardan geçmez
 - **Tarih:** 2026-12-30, 0.22.1. **Kim:** Geliştirme.
 - **Karar:** Beş kahramanın atılması da her kare hızında sütunda ve duvarda durur; Saatçi (CHR_005) ayrıcalıklı değildir. Boşluk aşılmaya devam eder. Işınlanma yetenekleri (SKL_224 gibi) bu kuralın dışındadır.

@@ -53,5 +53,4 @@ static func _new_hero(main: Node3D) -> void:
 	if main.hero.title != "":
 		return
 	main.hero.title = Save.active_name()
-	if main.stash.bag.is_empty():
-		Save._fill(main.stash, Save.Roster.open(Save.PATH)["sandik"].duplicate(true))
+	Save.fill_stash(main.stash, Save.Roster.open(Save.PATH))

@@ -6,7 +6,7 @@ extends SceneTree
 
 const House := preload("res://game/scripts/enemies/stray_house.gd")
 const Outfit := preload("res://tools/kusam.gd")
-const TREES := {"CHR_001": "teslimat", "CHR_002": "safak", "CHR_003": "kapak", "CHR_004": "kurek", "CHR_005": "saniye"}
+const TREES := {"CHR_001": "teslimat", "CHR_002": "safak", "CHR_003": "soguk", "CHR_004": "kurek", "CHR_005": "saniye"}
 const LEVELS := {"kabus": 32, "cehennem": 51} ## Parşömen Ana'yı yenen kahraman (GDD 19).
 const HERE := "MAP_031"
 const HUB := "MAP_011"
@@ -209,7 +209,7 @@ func _fight(hero: Node3D, swarm: RefCounted, boss: int) -> void:
 		Input.action_press("dash")
 	main.arsenal_view.arsenal.aim = swarm.pos[boss]
 	main.arsenal_view.mouse_attack = true
-	if n % 36 == 0:
+	if n % 36 == 0 and not called: # Işığa yürürken yetenek kullanmaz: kalkanın ardında duran yürüyemez.
 		book.aim = swarm.pos[boss]
 		for slot in 4:
 			if book.use(slot, hero.position, to.normalized()):

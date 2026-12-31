@@ -7,7 +7,7 @@ const Status := preload("res://game/scripts/skills/status.gd")
 const COLD := Color(0.5, 0.78, 1.0)
 const GRIEF := Color(0.62, 0.55, 1.0) ## Yasçının çanı.
 const GHOST := Color(0.35, 1.0, 0.65)
-const TOP := {"ENM_005": 2.5, "BOS_001": 3.4, "BOS_002": 4.4, "ENM_011": 2.1, "ENM_013": 2.2, "ENM_015": 2.6, "ENM_020": 2.1, "ENM_022": 2.4, "ENM_024": 2.0, "ENM_025": 3.0, "BOS_003": 4.2, "BOS_006": 4.8} ## Baş üstü işaretinin yüksekliği.
+const TOP := {"ENM_005": 2.5, "BOS_001": 3.4, "BOS_002": 4.4, "ENM_011": 2.1, "ENM_013": 2.2, "ENM_015": 2.6, "ENM_020": 2.1, "ENM_022": 2.4, "ENM_024": 2.0, "ENM_025": 3.0, "BOS_003": 4.2, "BOS_005": 3.9, "BOS_006": 4.8} ## Baş üstü işaretinin yüksekliği.
 const GRAVITY := 7.0
 const HALF_DRAG := 1.8
 

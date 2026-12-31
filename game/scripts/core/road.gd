@@ -70,6 +70,7 @@ func _setup_quests() -> void:
 	quests.defs = quests.ready(Db.all("QST_"), Db.has_id)
 	quests.beaten = main.hero.journey.bosses
 	quests.tier = main.Hero.World.tier
+	quests.depth = main.hero.journey.kat
 	quests.restore(Save.read().get("kahraman", {}).get("gorevler", {}))
 	main.swarm_view.swarm.removed.connect(func(_at: Vector3, data: Dictionary, _dropped: bool) -> void:
 		quests.on_kill(data["id"], data.get("sampiyon", false)))

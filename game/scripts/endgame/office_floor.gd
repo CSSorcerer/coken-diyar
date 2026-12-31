@@ -89,3 +89,15 @@ static func reward(loot: RefCounted, n: int, active: Array, cfg: Dictionary, coi
 
 static func has_rule(active: Array, rule: String, cfg: Dictionary) -> bool:
 	return active.any(func(id: String) -> bool: return cfg["serhler"][id].get("kural", "") == rule)
+
+## Kayıp Eşya'nın (MAP_022) benzersizleri kaybolmuş şeylerin adını taşır.
+static func lost_names(s: RefCounted) -> void:
+	var names := {}
+	for i: int in s.count():
+		if s.title[i] != "":
+			if not names.has(s.pack[i]):
+				names[s.pack[i]] = TranslationServer.translate("UI_LOST_%d" % (names.size() % 4 + 1))
+			s.title[i] = names[s.pack[i]]
+	for i: int in s.count():
+		if s.mind[i].has("efendi") and names.has(s.pack[i]):
+			s.mind[i]["efendi"] = names[s.pack[i]]

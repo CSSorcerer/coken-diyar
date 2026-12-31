@@ -21,6 +21,8 @@ const BODIES := {"memur": [1.0, 1.1], "sahte_fener": [0.7, 0.9], "hamal": [0.2, 
 
 ## Gövdenin perdesi: hits.gd, steps.gd ve deaths.gd bununla seçer.
 static func kit(body: String) -> GDScript:
+	if body == "makine":
+		return load("res://game/scripts/fx/deaths_engine.gd")
 	if BODIES.has(body):
 		return load("res://game/scripts/fx/deaths_act4.gd")
 	if House.BODIES.has(body):

@@ -31,7 +31,7 @@ static func place(f: RefCounted) -> void:
 			_fallen(f, 0.07)
 		"arena":
 			_ritual(f)
-		"okuma_halkasi", "lamba_golu":
+		"okuma_halkasi", "lamba_golu", "tasnif":
 			Arena.place(f)
 		"dusen_sokak":
 			f.Street.place(f)

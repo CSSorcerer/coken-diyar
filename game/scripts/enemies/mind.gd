@@ -163,7 +163,7 @@ static func _spite(s: RefCounted, i: int, delta: float, hero: Vector3) -> bool:
 
 ## Uzaklaşan kahramanın peşini bırakır mı? Yardıma çağrılan öbek bir süre bırakmaz.
 static func forgets(s: RefCounted, i: int) -> bool:
-	return not s.mind[i].has("gizli") and not s.mind[i].has("kac") and not s.mind[i].has("heykel") and not s.mind[i].has("sicrar") and pack_of(s, s.pack[i]).get("ofke", 0.0) <= 0.0
+	return not s.defs[s.kind[i]].has("unutmaz") and not s.mind[i].has("gizli") and not s.mind[i].has("kac") and not s.mind[i].has("heykel") and not s.mind[i].has("sicrar") and pack_of(s, s.pack[i]).get("ofke", 0.0) <= 0.0
 
 static func sleep(s: RefCounted, i: int, delta: float, distance: float) -> void:
 	var data: Dictionary = s.defs[s.kind[i]]

@@ -1,0 +1,153 @@
+{
+ "id": "BOS_005",
+ "ad": "Ayıklama Makinesi",
+ "can": 750,
+ "hiz": 1.7,
+ "durus_m": 2.4,
+ "hasar": 21,
+ "evre_esikleri": [
+  0.7,
+  0.35
+ ],
+ "model": "MDL_130",
+ "tecrube": 260,
+ "yaricap": 1.3,
+ "olcek": 1.0,
+ "dusmez": true,
+ "sampiyon": true,
+ "benzersiz": true,
+ "beyin": "hamle",
+ "hamle_ara": [
+  1.9,
+  1.6,
+  1.3
+ ],
+ "direnc": {
+  "zehir": 0.6,
+  "ates": 0.1,
+  "buz": 0.2
+ },
+ "etki_direnc": {
+  "kanama": 0.8,
+  "donma": 1.0,
+  "sersem": 0.6
+ },
+ "cagri_sinir": 4,
+ "sikisma": {
+  "sn": 2.5,
+  "hasar": 1.3
+ },
+ "hamleler": [
+  {
+   "tur": "yelpaze",
+   "evre": 1,
+   "uyari": 0.7,
+   "bekleme": 3.4,
+   "hasar": 0.6,
+   "klip": "fan",
+   "adet": 7,
+   "aci": 84,
+   "mermi_hizi": 7.0,
+   "cizim": "muhurlu"
+  },
+  {
+   "tur": "alan",
+   "evre": 1,
+   "uyari": 0.9,
+   "bekleme": 3.8,
+   "hasar": 1.0,
+   "klip": "press",
+   "yaricap": 2.3,
+   "adet": 1,
+   "olay": "pres",
+   "vurus": {
+    "tur": "fiziksel",
+    "etki": {
+     "isaret": [
+      0.2,
+      5.0
+     ]
+    }
+   }
+  },
+  {
+   "tur": "tasnif",
+   "evre": 1,
+   "son_evre": 2,
+   "uyari": 1.3,
+   "bekleme": 9.0,
+   "hasar": 1.2,
+   "klip": "sort",
+   "kez": 2,
+   "ara_sn": 0.35
+  },
+  {
+   "tur": "bant_akit",
+   "evre": 2,
+   "uyari": 1.0,
+   "bekleme": 15.0,
+   "hasar": 0.0,
+   "klip": "belts",
+   "sure": 6.0,
+   "hiz": 2.0
+  },
+  {
+   "tur": "cagir",
+   "evre": 2,
+   "son_evre": 2,
+   "uyari": 1.0,
+   "bekleme": 16.0,
+   "hasar": 0.0,
+   "klip": "cast",
+   "kim": "ENM_037",
+   "adet": 3
+  },
+  {
+   "tur": "cekme",
+   "evre": 3,
+   "uyari": 1.2,
+   "bekleme": 13.0,
+   "hasar": 0.0,
+   "klip": "gulp",
+   "klip_sn": 3.2,
+   "menzil": 11.0,
+   "guc": 2.6,
+   "sure": 2.0,
+   "ardindan": {
+    "tur": "halka",
+    "uyari": 1.0,
+    "hasar": 1.1,
+    "klip": "press",
+    "yaricap": 4.4,
+    "olay": "halka",
+    "hasar_turu": "fiziksel"
+   }
+  },
+  {
+   "tur": "tasnif",
+   "evre": 3,
+   "uyari": 1.3,
+   "bekleme": 10.0,
+   "hasar": 1.2,
+   "klip": "sort",
+   "kez": 3,
+   "ara_sn": 0.35
+  }
+ ],
+ "arena": [
+  {
+   "evre": 2,
+   "tur": "tasnif",
+   "an": "uyan"
+  },
+  {
+   "evre": 3,
+   "tur": "tasnif",
+   "an": "coker"
+  }
+ ],
+ "gecis_sn": 2.0,
+ "uyanma_m": 16,
+ "unutmaz": true,
+ "uyanis_sn": 2.5
+}

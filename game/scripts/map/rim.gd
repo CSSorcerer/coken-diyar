@@ -7,12 +7,12 @@ const TALL := {"mezarlik": ["agac", "melek", "sutun", "sutun_kirik", "sutun_kiri
 	"orman": ["mantar_dev_0", "mantar_dev_1", "agac", "sutun", "sutun_kirik"], "maden": ["buz_sutun", "sutun", "kristal_1", "buz_sutun", "sutun_kirik"],
 	"okuma_halkasi": ["mantar_dev_0", "mantar_dev_1", "mantar_dev_0", "sutun", "sutun_kirik"], "lamba_golu": ["buz_sutun", "kristal_1", "sutun", "buz_sutun", "sutun_kirik"],
 	"sehir": ["sutun", "sutun_kirik", "gemi_direk", "duvar_0", "duvar_2"],
-	"ocak": ["sutun", "boru_dikey", "sutun_kirik", "boru_dikey"], "kule": ["sutun", "disli_orta", "sutun_kirik", "disli_orta"], "kadran_ustu": ["disli_orta", "sutun_kirik", "ibre_buyuk", "sutun"]}
+	"ocak": ["sutun", "boru_dikey", "sutun_kirik", "boru_dikey"], "kule": ["sutun", "disli_orta", "sutun_kirik", "disli_orta"], "kadran_ustu": ["disli_orta", "sutun_kirik", "ibre_buyuk", "sutun"], "tasnif": ["sutun", "boru_dikey", "disli_orta", "sutun_kirik"]}
 const LOW := {"mezarlik": ["mezar_1", "mezar_2", "mezar_3", "mezar_4"], "arena": ["kemikler", "mezar_4", "sutun_kirik"], "zindan": ["lahit_kirik", "vazo_kirik", "moloz_2"],
 	"kasaba": ["cit", "moloz_1", "odun", "moloz_2"], "orman": ["mantar_0", "mantar_2", "egrelti", "kutuk", "moloz_2"], "maden": ["kristal_1", "sarkit", "moloz_1", "moloz_4"],
 	"okuma_halkasi": ["mantar_0", "mantar_2", "kutuk", "egrelti"], "lamba_golu": ["kristal_1", "sarkit", "vagon_devrik", "moloz_1"], "sehir": ["midye_kume", "moloz_2", "moloz_3", "zincir_capa", "moloz_0"],
-	"ocak": ["mektup_yigini_1", "moloz_0", "moloz_3", "boru_kose"], "kule": ["disli_kucuk", "sarkac_agirlik", "moloz_2", "moloz_4"], "kadran_ustu": ["disli_kucuk", "moloz_4", "sarkac_agirlik"]}
-const WALLED := ["zindan", "kovuk", "ocak", "kule"] ## Kapalı yer: arkasında duvar vardır.
+	"ocak": ["mektup_yigini_1", "moloz_0", "moloz_3", "boru_kose"], "kule": ["disli_kucuk", "sarkac_agirlik", "moloz_2", "moloz_4"], "kadran_ustu": ["disli_kucuk", "moloz_4", "sarkac_agirlik"], "tasnif": ["mektup_yigini_0", "disli_kucuk", "moloz_4", "moloz_0"]}
+const WALLED := ["zindan", "kovuk", "ocak", "kule", "tasnif"] ## Kapalı yer: arkasında duvar vardır.
 const GATE := {"orman": "kok_kemer", "okuma_halkasi": "kok_kemer", "kovuk": "kapi", "sehir": "posta_sarayi_kapi"} ## Bölgeye giren eski kapı; öbürlerinde `kemer`.
 
 static func place(f: RefCounted) -> void:
@@ -23,7 +23,7 @@ static func place(f: RefCounted) -> void:
 	for y in range(-3, h + 3):
 		for x in range(-3, w + 3):
 			var ring := maxi(maxi(-x, x - w + 1), maxi(-y, y - h + 1))
-			if ring > 0 and f.chance([0.5, 0.3, 0.16][ring - 1]):
+			if ring > 0 and not f.solid.has(Vector2i(x, y)) and f.chance([0.5, 0.3, 0.16][ring - 1]):
 				_chunk(f, Vector2i(x, y), ring, y >= h)
 	if f.style != "kasaba":
 		_gate(f)

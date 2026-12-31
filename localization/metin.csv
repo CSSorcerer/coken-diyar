@@ -2060,3 +2060,33 @@ UI_SELL,Sell
 UI_BELT_FULL,Belt is full
 UI_STASH_FULL,Stash is full
 UI_DROP_TOWN,Not in town
+BOS_005_NAME,The Sorting Engine
+BOS_005_SAY_1,Item received. Address illegible. Kindly stand in a lane.
+BOS_005_SAY_2,Return to sender. Return to sender. There is no sender.
+BOS_005_SAY_3,One item remains. One item has always remained.
+BOS_005_DIE,...Sorted.
+BOS_005_CHR_001,Courier. One letter was never collected. I have kept the bin open.
+BOS_005_CHR_002,"Livestock, one, live. Forgive me, Magister. The form has no other box."
+BOS_005_CHR_003,Perishable. Keep upright. I have kept mine upright too. It has not spoiled.
+BOS_005_CHR_004,Madam. What you are handed goes down and stays. What I am handed only goes round.
+BOS_005_CHR_005,These hands are on file. They oiled me once. No one has since.
+CHR_005_BOS_005_1,I stopped the clock and went home. Nobody told you the shift was over. I am sorry.
+CHR_005_BOS_005_2,Your second roller always caught. I meant to come back and file it down.
+CHR_005_BOS_005_3,That was the last of them. Rest now. I'll sign for the lamp.
+NPC_012_BOS_005,"The Engine reports the count complete. We checked it twice. It is, for the first time, correct."
+MAP_030_NAME,The Sorting Hall
+QST_030_NAME,One Letter Short
+QST_030_DESC,Stop the Sorting Engine. It holds every fifth floor of the Dead Letter Office.
+QST_030_TALK,Every fifth floor belongs to the Sorting Engine. It was never switched off. Kindly see to it.
+QST_030_WAIT,"The fifth floor, the tenth, and so on. When the lanes light up, the gold one is correct."
+QST_030_BACK,Switched off. The receipt is dated the night the clock stopped. We have left the date as it is.
+ITM_230_NAME,The Reading Lens
+ITM_230_LORE,Ground to read addresses in the rain. It still turns toward anyone who looks lost.
+ITM_231_NAME,The Stamping Hand
+ITM_231_LORE,The knuckles are worn flat from stamping. Nobody ever told it what the stamp said.
+ITM_232_NAME,To Whom
+ITM_232_LORE,"An envelope, addressed as far as these two words. The paper is thin where someone kept starting again."
+UI_OFFICE_ENGINE,Stop the Sorting Engine
+UI_OFFICE_HUSH,The Engine has stopped.
+UI_OFFICE_HALL,%d%% stronger than the first floor. Only the Engine counts here.
+UI_OFFICE_ASIDE,Set aside on this floor.

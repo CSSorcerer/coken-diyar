@@ -1,0 +1,30 @@
+{
+ "id": "ITM_231",
+ "ad": "Damgacı Eli",
+ "yuva": "eldiven",
+ "seviye": 32,
+ "gerekli_seviye": 24,
+ "temel": {
+  "stat": "bekleme",
+  "artis": -0.14
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "simge": {
+  "tur": "gloves",
+  "renk": "b86a3a",
+  "malzeme": "iron,leather"
+ },
+ "sabit": {
+  "savunma": 9,
+  "hasar": 0.08
+ },
+ "resim": "ESYA",
+ "etki": {
+  "tur": "her_ucuncu",
+  "kat": 2.2
+ },
+ "yalniz_boss": "BOS_005"
+}

@@ -256,8 +256,8 @@
   "status": "active"
  },
  "BOS_005": {
-  "ad": "Boss 5",
-  "status": "planned"
+  "ad": "Ayıklama Makinesi",
+  "status": "active"
  },
  "BOS_006": {
   "ad": "Boss 6",
@@ -1163,6 +1163,10 @@
   "ad": "Kayıp Eşya",
   "status": "active"
  },
+ "MAP_030": {
+  "ad": "Ayıklama Salonu",
+  "status": "active"
+ },
  "MDL_001": {
   "ad": "Kurye",
   "status": "deprecated",
@@ -1724,6 +1728,10 @@
  },
  "QST_026": {
   "ad": "Ölü Mektuplar",
+  "status": "active"
+ },
+ "QST_030": {
+  "ad": "Eksik Mektup",
   "status": "active"
  },
  "ROM_001": {
@@ -3960,6 +3968,18 @@
  },
  "ITM_215": {
   "ad": "Yedek Zemberek",
+  "status": "active"
+ },
+ "ITM_230": {
+  "ad": "Yeşil Mercek",
+  "status": "active"
+ },
+ "ITM_231": {
+  "ad": "Damgacı Eli",
+  "status": "active"
+ },
+ "ITM_232": {
+  "ad": "Boş Adres",
   "status": "active"
  },
  "SET_005": {

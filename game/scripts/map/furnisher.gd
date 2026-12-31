@@ -9,7 +9,8 @@ const Forest := preload("res://game/scripts/map/forest_groups.gd")
 const Mine := preload("res://game/scripts/map/mine_groups.gd")
 const City := preload("res://game/scripts/map/groups_city.gd")
 const Brass := preload("res://game/scripts/map/groups_brass.gd")
-const LANDMARKS := {"orman": Forest, "maden": Mine, "sehir": City, "ocak": Brass, "kule": Brass}
+const Arena := preload("res://game/scripts/map/arena_groups.gd")
+const LANDMARKS := {"orman": Forest, "maden": Mine, "sehir": City, "ocak": Brass, "kule": Brass, "tasnif": Arena}
 const SOLID := ["melek", "agac", "sutun", "sutun_kirik", "lahit", "lahit_kirik", "duvar_0", "duvar_1", "duvar_2", "duvar_3",
 	"kervan", "ev_yikik", "buz_sutun", "asansor", "makara", "kulube", "vagon_devrik", "kutsal_buz",
 	"ev_cephe_0", "ev_cephe_1", "dalga_duvari_0", "dalga_duvari_1", "pazar_tezgahi", "heykel_ulak", "gemi_direk", "kayik_asili", "merdiven_mermer", "zincir_capa",

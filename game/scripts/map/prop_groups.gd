@@ -31,7 +31,7 @@ static func place(f: RefCounted) -> void:
 			_fallen(f, 0.07)
 		"arena":
 			_ritual(f)
-		"okuma_halkasi", "lamba_golu":
+		"okuma_halkasi", "lamba_golu", "tasnif":
 			Arena.place(f)
 
 ## Meleğin ve sağlam ağacın dibinde mum yakılmıştır; bazılarında dua edenin kemikleri durur.

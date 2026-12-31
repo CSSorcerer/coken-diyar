@@ -175,6 +175,6 @@
   "kasnak_m": 9.6,
   "gobek_m": 5.8
  },
- "tasnif": {},
+ "tasnif": {"cokme_ara_sn": 0.13},
  "sokak": {}
 }

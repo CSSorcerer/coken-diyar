@@ -72,6 +72,12 @@ func _meet() -> void:
 			_layers[id] = _layer(null)
 			_dress(id)
 
+## Birazdan doğacak olanın çizimi şimdiden kurulur.
+func expect(id: String) -> void:
+	if swarm.defs.has(id) and not _layers.has(id):
+		_layers[id] = _layer(null)
+		_dress(id)
+
 ## İleri perdelerin canavarı bölgesinden çıkınca bellekten düşer.
 func _part() -> void:
 	for id: String in _layers.keys():

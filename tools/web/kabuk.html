@@ -331,6 +331,114 @@ window.diyarHazir = () => {
  el('canvas').focus();
 };
 </script>
+<!-- Hata bildirimi (game/scripts/core/report.gd, ui/report_screen.gd): sayfanın hataları, tarayıcının adı, kopyalama. Hiçbir şey yollanmaz. -->
+<style>
+#kopya{display:none;position:fixed;inset:0;z-index:12;background:rgba(5,6,12,.9);flex-direction:column;align-items:center;gap:10px;box-sizing:border-box;padding:max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));font:17px/1.4 Georgia,"Noto Serif",serif;color:#ffd894;text-align:center;touch-action:manipulation}
+#kopya textarea{flex:1;width:min(100%,760px);box-sizing:border-box;padding:12px;resize:none;font:14px/1.45 monospace;color:#2b1a12;background:#d9c79c;border:1px solid #6b4a2a;border-radius:4px;touch-action:pan-y;-webkit-user-select:text;user-select:text}
+#kopya button{height:46px;min-width:120px;margin:0 6px;font:inherit;color:#ffe9c4;background:#5a2412;border:1px solid #c98a45;border-radius:4px}
+</style>
+<div id="kopya"><div>Your browser did not let the game copy. Press Copy here, or select the text yourself.</div><textarea readonly spellcheck="false" aria-label="Report"></textarea><div><button>Copy</button><button>Close</button></div></div>
+<script id="bildirim">
+(() => {
+ // En çok on ayrı hata; oyun çökerse sonraki açılışta okunsun diye tarayıcıda da durur, üç açılış sonra düşer.
+ const YER = 'crumbling-realm-errors', EN_COK = 10;
+ let liste = [];
+ try { const e = JSON.parse(localStorage.getItem(YER)); if (Array.isArray(e)) liste = e.slice(-EN_COK).filter((h) => h && typeof h.yazi === 'string' && h.yas < 3).map((h) => ({ yer: String(h.yer), yazi: h.yazi, sayi: +h.sayi || 1, an: +h.an || 0, yas: h.yas + 1 })); } catch (e) { /* gizli pencere ya da bozuk kayıt */ }
+ const sakla = () => { try { if (liste.length) localStorage.setItem(YER, JSON.stringify(liste)); else localStorage.removeItem(YER); } catch (e) { /* yer yok */ } };
+ sakla();
+ const not = (yazi, yer) => {
+  yazi = String(yazi).replace(/(https?:\/\/[^\s?#]*)[?#]\S*/g, '$1').slice(0, 240);
+  if (/^ResizeObserver loop/.test(yazi)) return; // Zararsız tarayıcı uyarısı.
+  const ayni = liste.find((h) => !h.yas && h.yazi === yazi && h.yer === yer);
+  if (ayni) { ayni.sayi++; return; }
+  liste.push({ yer, yazi, sayi: 1, an: Math.round(performance.now()), yas: 0 });
+  if (liste.length > EN_COK) liste.splice(liste[0].yas ? 0 : 3, 1); // İlk hatalar kalır: asıl neden onlardır.
+  sakla();
+ };
+ const dosya = (u) => String(u || '').split(/[?#]/)[0].split('/').pop() || 'page';
+ window.addEventListener('error', (e) => { if (e.message) not(e.message, `${dosya(e.filename)}:${e.lineno || 0}`); });
+ window.addEventListener('unhandledrejection', (e) => { const n = e.reason; not(n && n.message ? `${n.name}: ${n.message}` : n, 'promise'); });
+ // Açılamayan oyun: `coktu` hatayı yakalayıp ekrana yazar, buraya da düşsün.
+ const eskiCoktu = window.coktu;
+ if (eskiCoktu) window.coktu = (e) => { not(e && e.message ? e.message : e, 'startup'); eskiCoktu(e); };
+
+ // Kimlik dizisinin tamamı değil, yalnız ad ve ana sürüm.
+ const bul = (tablo) => { for (const [ad, kalip] of tablo) { const m = kalip.exec(navigator.userAgent); if (m) return m[1] ? `${ad} ${m[1].replace(/_/g, '.')}` : ad; } return ''; };
+ window.diyarBildirim = () => {
+  let kart = '';
+  try { const g = el('canvas').getContext('webgl2'), k = g.getExtension('WEBGL_debug_renderer_info'); kart = String(g.getParameter(k ? k.UNMASKED_RENDERER_WEBGL : g.RENDERER)); } catch (e) { /* kart söylenmiyor */ }
+  return JSON.stringify({
+   tarayici: bul([['Samsung Internet', /SamsungBrowser\/(\d+)/], ['Edge', /Edg(?:A|iOS)?\/(\d+)/], ['Opera', /OPR\/(\d+)/], ['Firefox', /(?:Firefox|FxiOS)\/(\d+)/], ['Chrome', /(?:Chrome|CriOS)\/(\d+)/], ['Safari', /Version\/(\d+(?:\.\d+)?).*Safari/]]),
+   sistem: bul([['Android', /Android (\d+)/], ['Android', /Android/], ['iOS', /(?:iPhone|iPad).*? OS (\d+(?:_\d+)?)/], ['Windows', /Windows/], ['ChromeOS', /CrOS/], ['macOS', /Mac OS X/], ['Linux', /Linux/]]),
+   kart, bellek: navigator.deviceMemory || 0,
+   hatalar: liste.map(({ yas, ...h }) => ({ ...h, eski: yas > 0 }))
+  });
+ };
+
+ // Kopyalama: tarayıcının panosu, olmazsa eski yol, o da olmazsa seçilebilir metin. `geri`: 'tamam' ya da 'olmadi'.
+ const perde = el('kopya'), kutu = perde.querySelector('textarea'), [kopyala, kapat] = perde.querySelectorAll('button');
+ let bitince = null;
+ const acik = () => perde.style.display === 'flex';
+ const bitir = (sonuc) => { perde.style.display = 'none'; kutu.blur(); el('canvas').focus(); const f = bitince; bitince = null; if (f) f(sonuc); };
+ const eskiYol = () => { kutu.focus({ preventScroll: true }); kutu.setSelectionRange(0, kutu.value.length); try { return document.execCommand('copy'); } catch (e) { return false; } };
+ const dene = async () => {
+  try { await navigator.clipboard.writeText(kutu.value); return true; } catch (e) { return eskiYol(); }
+ };
+ window.diyarKopya = (metin, geri) => {
+  bitince = geri;
+  kutu.value = metin;
+  perde.style.display = 'flex'; // Eski yol yalnız görünen kutudan kopyalar.
+  perde.style.opacity = 0;
+  dene().then((oldu) => { perde.style.opacity = 1; if (oldu) bitir('tamam'); else kutu.scrollTop = 0; });
+ };
+ kopyala.addEventListener('click', () => dene().then((oldu) => { if (oldu) bitir('tamam'); }));
+ kapat.addEventListener('click', () => bitir('olmadi'));
+ kutu.addEventListener('copy', () => { if (perde.style.opacity === '1') setTimeout(() => acik() && bitir('tamam'), 0); }); // Elle seçip kopyaladı.
+ // Geri tuşu yalnız bu kutuyu kapatır (aşağıdaki "telefon" parçasından önce dinler).
+ window.addEventListener('popstate', (e) => { if (!acik()) return; e.stopImmediatePropagation(); history.pushState({ diyar: 1 }, ''); bitir('olmadi'); });
+})();
+</script>
+<!-- Kayıt dosyası seçme (game/scripts/ui/care_screen.gd). Dosya aygıttan çıkmaz: burada okunur, metni oyuna verilir. -->
+<style>
+#dosya{display:none;position:fixed;inset:0;z-index:12;background:rgba(5,6,12,.88);align-items:center;justify-content:center;box-sizing:border-box;padding:16px;font:20px/1.4 Georgia,"Noto Serif",serif;color:#ffd894;text-align:center;touch-action:manipulation}
+#dosya div{padding:22px 26px;background:#161019;border:1px solid #8a5a2c;border-radius:6px}
+#dosya p{margin:0 0 18px;font-size:24px}
+#dosya button{height:56px;min-width:150px;margin:0 8px;padding:0 20px;font:inherit;color:#ffe9c4;background:#5a2412;border:1px solid #c98a45;border-radius:4px}
+#dosya button+button{background:#241a1e;border-color:#6b4a2a}
+#dosya input{display:none}
+</style>
+<div id="dosya" role="dialog" aria-labelledby="dosyaAd"><div><p id="dosyaAd"></p><button></button><button></button><input type="file"></div></div>
+<script id="dosyaSec">
+(() => {
+ const perde = document.getElementById('dosya'), secici = perde.querySelector('input'), [sec, vazgec] = perde.querySelectorAll('button');
+ let bitince = null, sinir = 0, sira = 0;
+ const acik = () => perde.style.display === 'flex';
+ // `geri(ne, metin)`: 'tamam', 'vazgecti', 'buyuk', 'okunmadi'; her açılışta bir kez çağrılır.
+ const bitir = (ne, metin = '') => { sira++; perde.style.display = 'none'; secici.value = ''; document.getElementById('canvas').focus(); const f = bitince; bitince = null; if (f) f(ne, metin); };
+ window.diyarDosya = (baslik, dugme, iptal, enCok, geri) => {
+  perde.querySelector('p').textContent = baslik;
+  sec.textContent = dugme; vazgec.textContent = iptal;
+  sinir = enCok; bitince = geri; sira++; secici.value = '';
+  perde.style.display = 'flex';
+  sec.focus();
+ };
+ // Tür süzgeci (accept) yok: Android, türünü tanımadığı .json dosyasını seçtirmez. İçine oyun bakar.
+ sec.addEventListener('click', () => secici.click());
+ vazgec.addEventListener('click', () => bitir('vazgecti'));
+ secici.addEventListener('change', () => {
+  const d = secici.files[0];
+  if (!d || !acik()) return; // Pencereyi boş kapattı: perde durur, yeniden seçebilir.
+  if (d.size > sinir) { bitir('buyuk'); return; }
+  const bu = sira, oku = new FileReader(); // Buluttaki dosya geç gelebilir: arada vazgeçilirse sonucu atılır.
+  oku.onload = () => { if (bu === sira) bitir('tamam', oku.result); };
+  oku.onerror = () => { if (bu === sira) bitir('okunmadi'); };
+  oku.readAsText(d);
+ });
+ perde.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Escape') bitir('vazgecti'); });
+ // Geri tuşu yalnız bu kutuyu kapatır (aşağıdaki "telefon" parçasından önce dinler).
+ window.addEventListener('popstate', (e) => { if (!acik()) return; e.stopImmediatePropagation(); history.pushState({ diyar: 1 }, ''); bitir('vazgecti'); });
+})();
+</script>
 <script id="telefon">
 // --- Telefon: tam ekran, geri tuşu, arka plan, ad yazma. Oyun tarafı: game/scripts/core/settings.gd ve ui/web_page.gd.
 (() => {

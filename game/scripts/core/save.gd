@@ -20,18 +20,21 @@ static func _mark(hero: Dictionary) -> String:
 	return "%d:%s" % [int(hero.get("no", 0)), hero.get("zorluk", "normal")]
 
 static func snapshot(hero: RefCounted, inventory: RefCounted, book: RefCounted, game_version: String, stash: RefCounted = null, quests: Dictionary = {}) -> Dictionary:
-	return {"save_version": VERSION, "game_version": game_version, "kahraman": {
+	var out := {"save_version": VERSION, "game_version": game_version, "kahraman": {
 		"sinif": hero.base["id"], "seviye": hero.level, "tecrube": hero.xp,
 		"puan": hero.points, "yetenek_puani": hero.skill_points, "nitelik": hero.spent,
 		"yetenekler": book.ranks, "yuvalar": book.slots,
-		"canta": inventory.bag, "kusanilan": inventory.equipped,
+		"canta": inventory.bag, "kusanilan": inventory.equipped, "kenar": inventory.parked,
 		"altin": inventory.gold, "tomar": inventory.scrolls, "kemer": inventory.belt,
 		"donus": inventory.portals, "sandik": stash.bag if stash else [], "gorevler": quests,
 		"gecitler": hero.waypoints, "sifirlandi": hero.reset_used,
 		"yolculuk": hero.journey.pack(), "zorluk": hero.difficulty, "denemeler": hero.attempts,
 	}}
+	if stash:
+		out["kahraman"]["sandik_kenar"] = stash.parked
+	return out
 
-## Kaydı yeni kurulmuş nesnelere uygular. Bilinmeyen kimlik atlanır.
+## Kaydı yeni kurulmuş nesnelere uygular. Bilinmeyen yetenek atlanır, bilinmeyen eşya kenarda saklanır (parked.gd).
 static func apply(data: Dictionary, hero: RefCounted, inventory: RefCounted, book: RefCounted, stash: RefCounted = null) -> void:
 	var k: Dictionary = data["kahraman"]
 	hero.title = k.get("ad", "")
@@ -61,13 +64,10 @@ static func apply(data: Dictionary, hero: RefCounted, inventory: RefCounted, boo
 	for slot in mini(book.slots.size(), (k["yuvalar"] as Array).size()):
 		var id: String = k["yuvalar"][slot]
 		book.slots[slot] = id if book.ranks.has(id) else ""
-	_fill(inventory, k["canta"])
+	inventory.Parked.fill(inventory, k["canta"], k["kusanilan"], k.get("kenar", []))
 	if stash:
-		_fill(stash, k.get("sandik", []))
+		fill_stash(stash, k)
 	inventory.portals = int(k.get("donus", inventory.portals))
-	for slot: String in k["kusanilan"]:
-		if _known(k["kusanilan"][slot], inventory):
-			inventory.equipped[slot] = k["kusanilan"][slot]
 	inventory.gold = int(k["altin"])
 	inventory.scrolls = int(k["tomar"])
 	inventory.belt.assign(k["kemer"])
@@ -76,21 +76,10 @@ static func apply(data: Dictionary, hero: RefCounted, inventory: RefCounted, boo
 	hero.health.hp = hero.health.max_hp
 	hero.health.mana = hero.health.max_mana
 
-static func _fill(inventory: RefCounted, entries: Array) -> void:
-	for entry: Dictionary in entries:
-		if _known(entry["esya"], inventory):
-			inventory.bag.append({"esya": entry["esya"], "x": int(entry["x"]), "y": int(entry["y"])})
-
-static func _known(item: Dictionary, inventory: RefCounted) -> bool:
-	if not inventory.items.has(item.get("item", "")):
-		push_warning("Kayıtta bilinmeyen eşya: %s" % str(item))
-		return false
-	item["ekler"] = (item["ekler"] as Array).filter(func(e: Array) -> bool: return inventory.affixes.has(e[0]))
-	if item.has("yuvalar"):
-		item["yuvalar"] = (item["yuvalar"] as Array).map(func(id: String) -> String: return id if inventory.items.has(id) else "")
-	if item.has("seviye"):
-		item["seviye"] = int(item["seviye"])
-	return true
+## Ortak sandık: dosyanın üst düzeyindeki `sandik` ve `sandik_kenar`. Yeni kahraman da buradan bulur; dolu sandığa ikinci kez konmaz.
+static func fill_stash(stash: RefCounted, all: Dictionary) -> void:
+	if stash.bag.is_empty() and stash.parked.is_empty():
+		stash.Parked.fill(stash, (all.get("sandik", []) as Array).duplicate(true), {}, (all.get("sandik_kenar", []) as Array).duplicate(true))
 
 ## Seçili kahramanı dosyadaki yerine yazar; kahraman yoksa açar. Sandık bütün kahramanların ortak malıdır.
 static func write(data: Dictionary, path := PATH) -> bool:
@@ -107,6 +96,9 @@ static func write(data: Dictionary, path := PATH) -> bool:
 	hero.merge(Attempts.fold(data["kahraman"], hero), true)
 	all["sandik"] = hero.get("sandik", [])
 	hero.erase("sandik")
+	if hero.has("sandik_kenar"): # Sandıksız kayıt (sınama) kenardakine dokunmaz.
+		all["sandik_kenar"] = hero["sandik_kenar"]
+		hero.erase("sandik_kenar")
 	var now := Time.get_unix_time_from_system()
 	var gap: float = now - _clock
 	hero["oynama_sn"] = float(hero.get("oynama_sn", 0.0)) + (gap if gap > 0.0 and gap < 30.0 else 0.0)
@@ -130,6 +122,7 @@ static func read(path := PATH) -> Dictionary:
 		return {}
 	var copy := Attempts.unfold(hero)
 	copy["sandik"] = (all["sandik"] as Array).duplicate(true)
+	copy["sandik_kenar"] = (all.get("sandik_kenar", []) as Array).duplicate(true)
 	return {"save_version": VERSION, "game_version": all["game_version"], "kahraman": copy}
 
 ## Seçili kahramanın sınıfı; verisi henüz olmayan sınıf Kurye olarak açılır.

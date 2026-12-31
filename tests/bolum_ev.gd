@@ -117,6 +117,7 @@ func test_davet_isikta_korur_disarida_usutur() -> void:
 		var w := _street()
 		var s: RefCounted = w["s"]
 		_house(s)
+		s.defs["ENM_045"] = s.defs["ENM_045"].merged({"hasar": 0.0}, true) # Yalnız davetin darbesi ölçülsün.
 		s.spawn("ENM_045", Vector3(8, 0, 2), 0.0)
 		var hero := Vector3(0, 0, 3)
 		s.tick(STEP, hero, 0.0)

@@ -25,7 +25,7 @@ func test_paket_listesi_tam() -> void:
 	# Listeyi ayrı yoldan sına: ileri perdenin haritalarının takımı ve canavarı ya pakettedir ya ilk bölgede (paket 0) de geçer.
 	var db: Node = t._db()
 	var looks: Dictionary = (load("res://game/scripts/map/theme.gd") as GDScript).all()
-	var used := {0: {}, 1: {}, 2: {}, 3: {}, 4: {}, 5: {}, 6: {}}
+	var used := {0: {"MDL_031": true}, 1: {}, 2: {}, 3: {}, 4: {}, 5: {}, 6: {}}
 	for id: String in db.registry:
 		if not id.begins_with("MAP_") or not db.has_id(id):
 			continue

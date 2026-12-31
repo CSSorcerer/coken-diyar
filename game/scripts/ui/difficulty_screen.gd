@@ -17,6 +17,7 @@ var _hero := {} ## {"zorluk", "denemeler"}
 var _pick := Callable() ## (kimlik): seçilen denemeyle yola çıkar.
 var _at := 0
 var _t := 0.0
+var _doors: Array[Button] = [] ## Fişlerin düğmeleri.
 var _back: Control
 var _front: Control
 
@@ -50,6 +51,7 @@ func _slip(n: int) -> Rect2:
 func _build() -> void:
 	_panel = Kit.screen(self, 0.86)
 	var stage := Kit.stage(_panel)
+	_doors.clear()
 	_back = Kit.layer(stage, _glow)
 	_front = Kit.layer(stage, _paint)
 	Kit.label(stage, tr("UI_DIFF"), Vector2(96, 18), 38, "Baslik")
@@ -61,6 +63,7 @@ func _build() -> void:
 		var b := Kit.button(stage, tr("UI_DIFF_HERE" if here else ("UI_DIFF_GO" if is_open(n) else "UI_DIFF_CLOSED")), Rect2(box.position + Vector2(36, SLIP.y - 92.0 - (14.0 if Kit.phone else 0.0)), Vector2(312, Kit.tall(74))), _go.bind(n), "", 24)
 		b.disabled = here or not is_open(n)
 		b.mouse_entered.connect(func() -> void: _look(n))
+		_doors.append(b)
 	var note := Kit.label(stage, tr("UI_DIFF_NOTE"), Vector2(470, 14) if Kit.phone else Vector2(140, 634), 20, "", Color(Kit.CREAM, 0.85), 700.0 if Kit.phone else 1000.0)
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if Kit.phone else HORIZONTAL_ALIGNMENT_CENTER
 
@@ -80,12 +83,12 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if _panel == null or not event.is_pressed() or event.is_echo():
 		return
 	var key: int = event.keycode
-	match key:
-		KEY_LEFT, KEY_A: _look(posmod(_at - 1, 3))
-		KEY_RIGHT, KEY_D: _look(posmod(_at + 1, 3))
+	match key: # Oklar ve Enter: menünün çerçevesi (menu_keys.gd).
+		KEY_A: _look(posmod(_at - 1, 3))
+		KEY_D: _look(posmod(_at + 1, 3))
 		KEY_1, KEY_2, KEY_3: _look(key - KEY_1)
-		KEY_ENTER, KEY_KP_ENTER, KEY_SPACE: _go(_at)
 		_: return
+	get_tree().call_group("odak", "show_on", _doors[_at]) # Enter bakılan fişe basar.
 	get_viewport().set_input_as_handled()
 
 func _process(delta: float) -> void:

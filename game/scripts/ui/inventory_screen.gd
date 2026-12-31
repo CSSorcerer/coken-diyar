@@ -6,7 +6,8 @@ const ItemText := preload("res://game/scripts/items/item_text.gd")
 const ItemTip := preload("res://game/scripts/ui/item_tip.gd")
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const ItemBoard := preload("res://game/scripts/ui/item_board.gd")
-const List := preload("res://game/scripts/ui/ui_list.gd")
+const Lock := preload("res://game/scripts/items/item_lock.gd")
+const Detail := preload("res://game/scripts/ui/bag_detail.gd")
 const DRAG_START := 10.0 ## Parmakta üç katı: dokunan parmak birkaç birim kayar.
 const CELL := 68.0
 const BAG_AT := Vector2(522, 96)
@@ -25,6 +26,7 @@ var _slot_rects := {} ## yuva -> Rect2
 var _press := Vector2.INF
 var _drag := {} ## Sürüklenen: {"yuva"} ya da {"sira"}
 var _ghost: Button
+var _over := {} ## Farenin üstünde durduğu; L onu kilitler.
 var _selected := {} ## {"yuva": ad} ya da {"sira": i}
 
 func _ready() -> void:
@@ -37,6 +39,8 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory"):
 		toggle()
+	elif _panel and event is InputEventKey and event.keycode == KEY_L and event.pressed and not event.echo:
+		_lock(_over if not _over.is_empty() else _selected)
 
 ## Sürüklerken uygulamadan çıkılırsa bırakma gelmez: eşya yerine döner.
 func _notification(what: int) -> void:
@@ -70,6 +74,7 @@ func _rebuild() -> void:
 	if _panel == null:
 		return
 	_panel.queue_free()
+	_over = {}
 	_build()
 
 func _build() -> void:
@@ -102,7 +107,7 @@ func _build() -> void:
 	for k in 3:
 		Kit.label(stage, str(purse[k]), Vector2(98 + k * 142, 592), 24)
 		Kit.label(stage, tr(["UI_GOLD", "UI_SCROLL_ID", "UI_SCROLL_TP"][k]), Vector2(42 + k * 142, 636), 18, "Soluk", Kit.FADED, 134.0)
-	_build_detail()
+	Detail.build(self, stage, _item_of(_selected), _selected.has("yuva"))
 
 func _mark(b: Button, what: Dictionary) -> void:
 	if what == _selected:
@@ -120,12 +125,15 @@ func _paint(ci: Control) -> void:
 		Kit.draw_fit(ci, ["altin", "tomar", "tomar_donus"][k], Rect2(42 + k * 142, 578, 54, 54))
 	Kit.draw(ci, "damga", Rect2(1084, 404, 116, 116), Color(Kit.WAX, 0.35))
 
-## Fare: üstüne gelince bilgi, sağ tık kuşan / tanımla / çıkar, sürükle taşı.
+## Fare: üstüne gelince bilgi, sağ tık kuşan / tanımla / çıkar, orta tık (ya da L) kilitle, sürükle taşı.
 func _hook(b: Button, item: Dictionary, what: Dictionary) -> void:
 	b.mouse_entered.connect(func() -> void:
+		_over = what
 		if _drag.is_empty():
 			_tip.open(item, inventory, "", what.has("sira")))
-	b.mouse_exited.connect(_tip.close)
+	b.mouse_exited.connect(func() -> void:
+		_over = {}
+		_tip.close())
 	b.gui_input.connect(_on_item_input.bind(b, what))
 
 func _on_item_input(event: InputEvent, b: Button, what: Dictionary) -> void:
@@ -135,6 +143,8 @@ func _on_item_input(event: InputEvent, b: Button, what: Dictionary) -> void:
 			_act("cikar")
 		else:
 			_act("kusan" if inventory.bag[what["sira"]]["esya"]["tanimli"] else "tanimla")
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_MIDDLE and event.pressed and _drag.is_empty():
+		_lock(what)
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			_press = event.global_position
@@ -182,33 +192,16 @@ func _finish_drag() -> void:
 				inventory.equip(what["sira"], slot)
 	_rebuild()
 
-func _build_detail() -> void:
-	var stage := Kit.stage(_panel)
-	var item: Dictionary = {}
-	if _selected.has("yuva"):
-		item = inventory.equipped.get(_selected["yuva"], {})
-	elif _selected.has("sira") and _selected["sira"] < inventory.bag.size():
-		item = inventory.bag[_selected["sira"]]["esya"]
-	if item.is_empty():
-		Kit.label(stage, tr("UI_BAG_HINT" if ItemTip.enabled else "UI_BAG_HINT_TOUCH"), Vector2(560, 500), 20, "Murekkep", Color.TRANSPARENT, 500.0)
-		return
-	var worn: Dictionary = inventory.equipped.get(inventory.slot_for(item), {}) if not _selected.has("yuva") else {}
-	if Kit.phone:
-		var acts := [[tr("UI_UNEQUIP"), _act.bind("cikar"), false]]
-		if not _selected.has("yuva"):
-			acts = [[tr("UI_EQUIP" if item["tanimli"] else "UI_IDENTIFY"), _act.bind("kusan" if item["tanimli"] else "tanimla"), not _able(item)], [tr("UI_DROP" if can_drop.call() else "UI_DROP_TOWN"), _act.bind("at"), not can_drop.call()]]
-		List.card(stage, Rect2(524, 406, 676, 280), item, inventory, worn, acts)
-		return
-	List.describe(stage, item, inventory, Vector2(530, 404), 336.0 if not worn.is_empty() else 665.0)
-	if _selected.has("yuva"):
-		Kit.button(stage, tr("UI_UNEQUIP"), Rect2(530, 622, 210, 72), _act.bind("cikar"))
-		return
-	if not worn.is_empty():
-		List.versus(stage, item, worn, inventory, Vector2(880, 408))
-	var known: bool = item["tanimli"]
-	var b := Kit.button(stage, tr("UI_EQUIP" if known else "UI_IDENTIFY"), Rect2(530, 622, 210, 72), _act.bind("kusan" if known else "tanimla"))
-	b.disabled = not _able(item)
-	Kit.button(stage, tr("UI_DROP" if can_drop.call() else "UI_DROP_TOWN"), Rect2(756, 622, 210, 72), _act.bind("at")).disabled = not can_drop.call()
+func _item_of(what: Dictionary) -> Dictionary:
+	if what.has("yuva"):
+		return inventory.equipped.get(what["yuva"], {})
+	return inventory.bag[what["sira"]]["esya"] if what.has("sira") and what["sira"] < inventory.bag.size() else {}
+
+## Kilitler ya da açar; eşya seçili kalır ki sonucu kâğıtta okunsun.
+func _lock(what: Dictionary) -> void:
+	if not _item_of(what).is_empty() and _drag.is_empty():
+		Lock.toggle(_item_of(what))
+		select(what)
 
 ## Kuşanılabilir mi; tanınmamışsa tomar var mı?
 func _able(item: Dictionary) -> bool:
@@ -229,6 +222,8 @@ func _act(what: String) -> void:
 			_selected = {}
 		"tanimla":
 			inventory.identify(inventory.bag[_selected["sira"]]["esya"])
+		"at" when Lock.on(_item_of(_selected)): # Dışarı sürüklenen kilitli eşya yerinde kalır, sebebi kâğıtta yazar.
+			get_node("/root/Audio").event("ui_hata")
 		"at":
 			var item: Dictionary = inventory.take(_selected["sira"])
 			_selected = {}

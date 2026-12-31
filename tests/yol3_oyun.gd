@@ -53,6 +53,19 @@ func _descend(to: String) -> void:
 func _things(id: String) -> Array:
 	return main.get_node("Emanetler").things.filter(func(t: Dictionary) -> bool: return t["id"] == id)
 
+## Haritaların ~%2'sinde makas çıkışın dibine düşer: başında durulunca düğme onundur, merdivene geçilince çıkışın.
+func _beside_exit(id: String) -> void:
+	var real: Vector3 = main.exit_at
+	var at: Vector3 = _things(id)[0]["at"]
+	main.exit_at = at + Vector3(1.35, 0, 0)
+	main.town._place(at)
+	main.get_node("Emanetler")._process(0.02)
+	check(main.town.reach.find() == "nesne", id + ": çıkışın dibinde düğmesi çıkmadı")
+	main.town._place(main.exit_at)
+	main.get_node("Emanetler")._process(0.02)
+	check(main.town.reach.find() == "cikis", "merdivenin başında çıkış düğmesi çıkmadı")
+	main.exit_at = real
+
 ## Sahadaki parçaları toplar ya da kullanır.
 func _gather(id: String) -> void:
 	for thing: Dictionary in _things(id):
@@ -141,6 +154,7 @@ func _process(_delta: float) -> bool:
 			check(main.hero.waypoints.has("MAP_003"), "Buz Madeni taşı")
 			var rails: Array = main.get_node("Emanetler").spots.rails()
 			check(_things("QST_016").size() == 3 and not rails.is_empty(), "makaslar: %d, hat %d" % [_things("QST_016").size(), rails.size()])
+			_beside_exit("QST_016")
 			_gather("QST_016")
 			check(q.status("QST_016") == "hazir" and rails.all(func(r: Dictionary) -> bool: return r.has("kapali")), "makaslar vagonu durdurmadı")
 			wait = 5

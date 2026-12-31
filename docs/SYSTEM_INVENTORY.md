@@ -34,6 +34,8 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 
 **Sınama notu:** `dunya_oyun.gd` bir hata verir (`köyün yazıları: ["SIGN_01"]`); 0.22.0'da da aynı. Oyunun mu sınamanın mı yanlış olduğu bilinmiyor, düzeltilmedi.
 
+**Düzeltildi (0.24.0):** Ice Mine makası haritaların ~%2'sinde çıkışın 1,35 m dibine düşüyordu ve kullanılamıyordu (`S/town/reach.gd find`); artık yakın olanın düğmesi çıkar. Sınama: `yol3_oyun.gd`.
+
 **Sınama notu:** `boss4_oyun.gd` 0.23.0 ana dalında da "okunan sayfa: 5" diye düşüyor (2026-12-31, 2 koşuda 2). Sınama 4 sayfa bekliyor; sebebi araştırılmadı, düzeltilmedi.
 
 ## 1. Açılış ve sahneler: çalışıyor

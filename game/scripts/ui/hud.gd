@@ -5,6 +5,7 @@ extends Control
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const Save := preload("res://game/scripts/core/save.gd")
 const HudBelt := preload("res://game/scripts/ui/hud_belt.gd")
+const RankMark := preload("res://game/scripts/ui/rank_mark.gd")
 const ORB_SHADER := preload("res://game/scripts/ui/kure.gdshader")
 const GLASS := preload("res://assets/arayuz/cam.webp")
 const HOLD := 3.0 ## Tutucu resminin eni / küre yarıçapı.
@@ -94,6 +95,8 @@ func _draw_front() -> void:
 		_boss_shown = lerpf(_boss_shown, clampf(swarm.hp[boss] / full, 0.0, 1.0), 0.12)
 		Kit.draw(_front, "cubuk_dolgu", Rect2(bar.position + Vector2(39, 12), Vector2((bar.size.x - 78) * _boss_shown, 16)))
 		Kit.draw(_front, "kurukafa", Rect2(bar.position + Vector2(6, -2), Vector2(42, 42)))
+	for k in 2:
+		RankMark.vital(_front, "can" if k == 0 else "mana", _center(k * 2 - 1) - Vector2(0, _radius() * 0.56), 18.0)
 	_draw_exit_arrow()
 	var h: RefCounted = player.health
 	for k in 2:

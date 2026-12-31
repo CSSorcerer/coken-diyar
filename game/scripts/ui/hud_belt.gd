@@ -6,6 +6,7 @@ const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const InputSetup := preload("res://game/scripts/core/input_setup.gd")
 const Pad := preload("res://game/scripts/ui/pad.gd")
 const PAD_NAMES := {"character": "◀", "inventory": "▶", "skills": "▲", "journal": "▼", "map": "Back", "portal": "R3", "menu": "Start", "dash": "A", "interact": "A", "quest": "X", "potion_hp": "LB", "potion_mp": "RB", "skill_1": "B", "skill_2": "Y", "skill_3": "L3", "skill_4": "LT"}
+const RankMark := preload("res://game/scripts/ui/rank_mark.gd")
 const SLOT := 52.0
 const PITCH := 55.0
 const HALF := 330.0 ## Kemerin yarı boyu.
@@ -108,6 +109,7 @@ func _draw_slots() -> void:
 		Kit.draw(self, "hucre", box, Color(1, 1, 1, 0.75))
 		if k < belt.size():
 			Kit.draw_fit(self, "iksir_can" if belt[k] == "can" else "iksir_mana", box.grow(-1))
+			RankMark.vital(self, belt[k], box.position + Vector2(LOOP * 0.5, LOOP * 0.62), 16.0)
 	for r: Rect2 in waits:
 		Kit.draw(self, "beyaz", r, Color(0.02, 0.01, 0.04, 0.72))
 	for row: Array in _tags():
@@ -124,7 +126,7 @@ func _tags() -> Array:
 		if k >= 0:
 			out.append([_loop(k).position + Vector2(LOOP * 0.5, LOOP + 7), key_name(pair[1])])
 	for row: Array in out:
-		var w := maxf(22.0, 12.0 + Kit.font().get_string_size(row[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x)
+		var w := maxf(22.0, 12.0 + Kit.font().get_string_size(row[1], HORIZONTAL_ALIGNMENT_LEFT, -1, Kit.px(13)).x)
 		row[0] = Rect2(row[0] - Vector2(w * 0.5, 9), Vector2(w, 20))
 	return out
 

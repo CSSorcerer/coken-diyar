@@ -75,8 +75,8 @@ func _build() -> void:
 		Kit.layer(b, func(ci: Control) -> void:
 			var face := Kit.figure("portre", hero["sinif"])
 			Kit.draw_fit(ci, face if face != "portre" else "karakter", Rect2(14, 8, 50, high - 20))
-			Kit.write(ci, Vector2(76, high * 0.5 - 4), hero["ad"], 290, 22, Kit.INK, HORIZONTAL_ALIGNMENT_LEFT, true, false)
-			Kit.write(ci, Vector2(76, high * 0.5 + (24 if Kit.phone else 18)), "%s · %s %d" % [tr(String(hero["sinif"]) + "_NAME"), tr("UI_LEVEL"), int(hero.get("seviye", 1))], 290, 17, DIM, HORIZONTAL_ALIGNMENT_LEFT, false, false))
+			Kit.write(ci, Vector2(76, high * 0.5 - 4 - (Kit.Legible.zoom - 1.0) * 10.0), hero["ad"], 290, 22, Kit.INK, HORIZONTAL_ALIGNMENT_LEFT, true, false, 42.0 if Kit.phone else 37.0)
+			Kit.write(ci, Vector2(76, high * 0.5 + (24 if Kit.phone else 18) + (Kit.Legible.zoom - 1.0) * 8.0), "%s · %s %d" % [tr(String(hero["sinif"]) + "_NAME"), tr("UI_LEVEL"), int(hero.get("seviye", 1))], 290, 17, DIM, HORIZONTAL_ALIGNMENT_LEFT, false, false, 31.0 if Kit.phone else 23.0))
 	if heroes.size() < Roster.LIMIT:
 		List.pass_(Kit.button(left, "+ " + tr("UI_NEW_HERO"), Rect2(2, 2 + heroes.size() * high, 388 if high * Roster.LIMIT < 600.0 else 376, high - 3.0), _start_making, "", 23)).disabled = _making
 	if _making:
@@ -180,7 +180,7 @@ func _build_maker() -> void:
 			if not is_ready(id):
 				words.append("(%s)" % tr("UI_NOT_YET"))
 			for k in words.size():
-				Kit.write(ci, Vector2(456 + n * 154, top + foot + 24 + k * (22 if Kit.phone else 19)), words[k], 148, 17, tint, HORIZONTAL_ALIGNMENT_CENTER, false, false))
+				Kit.write(ci, Vector2(456 + n * 154, top + foot + 24 + k * (22 if Kit.phone else 19)), words[k], 148, 17, tint, HORIZONTAL_ALIGNMENT_CENTER, false, false, 24.0))
 	for n in CLASSES.size():
 		_button("", Rect2(456 + n * 154, top, 148, foot + (50 if Kit.phone else 70)), _choose.bind(CLASSES[n]), "Duz").disabled = not is_ready(CLASSES[n])
 	var told := tr(_class + "_INTRO") if tr(_class + "_INTRO") != _class + "_INTRO" else "" # Neden yola çıktığı (GDD 18).
@@ -200,7 +200,7 @@ func _build_maker() -> void:
 	edit.max_length = Roster.NAME_LIMIT
 	edit.position = Vector2(556, 484 if Kit.phone else 488)
 	edit.custom_minimum_size = Vector2(330, Kit.tall(60))
-	edit.add_theme_font_size_override("font_size", 24)
+	edit.add_theme_font_size_override("font_size", Kit.px(24))
 	edit.text_changed.connect(func(text: String) -> void: _name = text)
 	edit.text_submitted.connect(func(_text: String) -> void: _create())
 	WebPage.type_into(edit, tr("UI_NAME"))

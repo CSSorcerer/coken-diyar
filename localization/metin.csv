@@ -200,6 +200,21 @@ UI_QUALITY_0,Low
 UI_QUALITY_1,Medium
 UI_QUALITY_2,High
 UI_RESOLUTION,Resolution
+UI_READING,Readability
+UI_TEXT_SIZE,Text size
+UI_TEXT_SIZE_0,Normal
+UI_TEXT_SIZE_1,Large
+UI_TEXT_SIZE_2,Largest
+UI_AID,Colour-blind marks
+UI_AID_NOTE,"Adds shapes and words wherever colour carries a meaning, and marks danger on the ground with a pale edge and stripes."
+UI_READING_SAMPLE,"This is how letters, item notes and spoken lines will look. Where a page has no spare room, the words stay at their usual size."
+UI_READING_ITEMS,Item ranks
+UI_READING_DANGER,Danger on the ground
+UI_RANK_SIRADAN,Common
+UI_RANK_BUYULU,Magic
+UI_RANK_NADIR,Rare
+UI_RANK_SET,Set
+UI_RANK_BENZERSIZ,Unique
 ITM_014_NAME,The Last Delivery
 ITM_015_NAME,Warden's Shovel
 ITM_016_NAME,Everdry Cloak
@@ -1905,6 +1920,25 @@ UI_POWER_EMIR,Weapon damage +{hasar} against marked monsters. Every blow of the 
 UI_POWER_SU_PERDESI,"A curtain of water turns aside one shot that comes within {yaricap} m, every {bekleme} s"
 UI_POWER_CEYREK_KALA,Every {her} s your next skill has no cooldown
 UI_POWER_KARA_ZARF,"Every {her} kills in a region: damage +{basamak}, maximum health -{can}, up to {en_cok} times"
+ITM_240_NAME,Final Demand
+ITM_240_LORE,"The date wheel stopped on a day nobody wrote down. It still leaves ink, and the ink still means it."
+ITM_241_NAME,The Unsigned Greatcoat
+ITM_241_LORE,"A dotted line is sewn across the chest. Whoever wore it last kept saying later."
+ITM_242_NAME,No Such Address
+ITM_242_LORE,"Someone filed the engraving smooth from the inside. Letters for the owner still go out, and still come home."
+ITM_243_NAME,The Third Attempt
+ITM_243_LORE,"Worn through at the toe, from knocking with both arms full. Nobody was in, twice."
+ITM_244_NAME,Returned Unopened
+ITM_244_LORE,"One letter, sent back nine times. The handwriting on the front gets shorter each time."
+ITM_245_NAME,The Last Collection
+ITM_245_LORE,"A counter clerk's cap. He shut the window on time every night, even the night there was still a queue."
+UI_FINAL_NOTICE,Final Notice: delivered only in Hell
+UI_POWER_SON_IHTAR,"Your first strike on a monster serves notice. {sure} s later it loses again {oran} of the health it lost since. If it wounds you first, the notice is void. If it dies first, the notice passes to a neighbour"
+UI_POWER_IMZA_BEKLER,"{oran} of every wound waits {sure} s for your signature. Each kill strikes out {silinen} of it. Stand still for {dur} s to sign, and pay only {pay}. Let it lapse, and it falls due at once, {ceza} heavier"
+UI_POWER_ADRESSIZ,"Dashing strikes you off the register: for {sure} s monsters look for you where you stood. Damage +{oran} until your first blow gives you away. Once every {her} s. Your dash returns {ceza} slower"
+UI_POWER_UC_KAPI,"Dash past the same monster three times. The first two calls make it hit {basamak} harder each. The third opens its door, and every door you have called at within {menzil} m: {hasar} damage, a {sersem} s stun, and your dash is ready again"
+UI_POWER_GERI_DONER,"Every {her}th kill is returned to sender. It rises again as a champion, and leaves what champions leave"
+UI_POWER_SON_SEFER,"Your first blow starts a round of {sure} s: damage +{oran}, speed +{hiz}. Then the window shuts: damage -{ceza} for {gecikme} s before another round can start"
 UI_WHISPER_1,I will write tomorrow.
 UI_WHISPER_2,I wanted to say this in person.
 UI_WHISPER_3,I still wear the scarf.
@@ -2076,6 +2110,29 @@ LETTER_21_FATE,The neighbours say they miss it.
 LETTER_22_FATE,On his desk. It is open.
 LETTER_23_FATE,Someone took it.
 LETTER_24_FATE,The thirteenth signature is yours.
+TALE_KARTOPU_DO,Touch the snowball
+TALE_KARTOPU,It finishes the throw. Nobody ducks. The spares are still stacked behind the wall.
+TALE_LAMBA,"The lamp finishes its swing. One drop of oil falls, and remembers that it was on fire."
+TALE_KAFES,"Three notes, from an empty cage. Somebody opened the door so that the song could leave as well. It stayed."
+TALE_KAFES_SON,"Two notes this time, and lower. After that the cage has nothing left to keep."
+TALE_ELLER_DO,Knock on the ice
+TALE_ELLER_1,A crack runs between two hands. One was reaching down. The other was reaching back.
+TALE_ELLER,"The ice gives by a finger's width. It is enough. Where they touch it clouds over, for privacy."
+TALE_CUVAL_DO,Lean on the cart
+TALE_CUVAL,"Not ore. Post. All of it addressed up, and none of it ever sent."
+TALE_CUVAL_OKU_DO,Read one of them
+TALE_CUVAL_OKU,Dear Ma. They say we go deeper tomorrow. Keep my plate. I will want it hot.
+TALE_SAFAK_DO,Warm your hands at the ice
+TALE_SAFAK,"Tomorrow, cut to size. It is warm. The flowers have already decided that it is morning."
+TALE_OTUS_DO,Crow at the ice
+TALE_OTUS,You crow. The light inside stands up. It was only waiting for somebody to say it first.
+TALE_KASIK_DO,Count the spoons
+TALE_KASIK,"Twenty-three spoons, all ice. Nobody has started. They are waiting for the soup."
+TALE_KASIK_SON,"Twenty-three spoons. One has been put down the other way round, as you do when you have finished."
+TALE_CICEK,"The steam finds the roof and opens there, petal by petal. The night shift has flowers on the table. Nearly."
+TALE_DALGA,"The whole wave hums, like the rim of a glass. One drop lets go."
+TALE_DALGA_AYNA,In the little mirror the street lamp is lit. Up there it is only ice.
+TALE_ZARF,Everything on the desk jumps. The envelope does not.
 TALE_CORAP_DO,Pick up the sock
 TALE_CORAP,"One sock. Bone dry, in a city with the sea hung over it. Its pair is not on the line."
 TALE_DOLAP_DO,Read the label on the drawer

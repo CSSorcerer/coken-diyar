@@ -169,6 +169,5 @@ Süreli hasar dokunulmazlığı aşar. Düşmek azami canın %20'sini götürür
 ## 15. Bilinmeyenler
 
 - Gerçek telefonda ve zayıf bilgisayarda kare hızı.
-- `MAP_001`e girişte bir kez görülen 1,4 saniyelik takılmanın sebebi.
 - 150 canavarda telefondaki işlem yükü.
 - Yetenek hasarının kritik almamasının bilerek olup olmadığı.

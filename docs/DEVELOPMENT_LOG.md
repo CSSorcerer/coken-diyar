@@ -24,20 +24,45 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
-### 2026-12-31, 0.23.1: 1. ve 2. perdenin çevre hikâyeleri
+### 2026-12-31, 0.23.4: 1. ve 2. perdenin çevre hikâyeleri
 - Yapılan: GDD 16 tablosunun 1-6, 10-21, 45 ve 46. satırları süsü, tepkisi, izi ve sesiyle oyunda.
 - Neden: tabloda yazılıydı, çoğunun süsü ya da tepkisi yoktu.
 - Dokunulan sistemler: bölge mekaniği (`tales.gd`), 2. konak, yıkım (pul), mektup. Kayda yeni alan yok, `journey.heard` kullanılır. Yeni parça MDL_153, 154, 156; ses SFX_366, 367.
 - Sınama ve sonucu: `hikaye1_oyun`, `hikaye2_oyun` birkaç tohumla ve `tests/run.gd` 0 hata. Düşük kalitede girişte çizim 90-115 (sınır 150). Ekran resimlerine bakıldı.
 - Açık kalan: telefon ve zayıf bilgisayarda denenmedi, yeni sesler kulakla dinlenmedi.
 
-### 2026-12-31, 0.23.1: Kâbus ve Cehennem ekleri, altınla puan sıfırlama
+### 2026-12-31, 0.23.4: Kâbus ve Cehennem ekleri, altınla puan sıfırlama
 - Yapılan: 30 yeni ek (AFX_070-099, seviye 32-49); 31. seviyenin üstünde eski basamaklar seyrelir. Puan sıfırlamanın ilki ücretsiz kaldı, sonrakiler altınla. GAME_DESIGN bölüm 16'daki eskimiş hata satırı düzeldi.
 - Neden: 25. seviyeden sonra yeni ek yoktu, Cehennem'de düşen nadir eşyanın eklerinin %71'i ilk bölgelerin ekiydi; şimdi %32, yarısı yeni.
 - Dokunulan sistemler: ganimet, yetenek ekranı, denge verisi. Kayıt biçimi değişmedi.
 - Sınama ve sonucu: `tests/run.gd` üç pay 0 hata; yeni `tests/bolum_ekler.gd`. Benzetimle (insan denemesi değil) `tools/denge_dovus.gd`: Cehennem 1. perdede sıradan canavarın ölümü aynı, boss Kurye fenerle 92 → 77 sn, Tavuk Büyücüsü 127 → 104, Şövalye 183 → 110; 4. perde bossu 40 → 32; Kâbus 3. perde bossu 74 → 61.
 - Ayrıca: `yol4_oyun.gd` kahramanı artık hikâyenin tam yanına koyar (0.23.0 düzeltmesine ek; benzer düzeltmeyle 24 koşuda 0 hata).
 - Açık kalan: bosslar benzetimde %15-40 hızlı ölüyor, boss çarpanlarına dokunulmadı. İnsan denemesi yok.
+
+### 2026-12-31, 0.23.3: Yazı boyu ve renk körlüğü işaretleri
+- Yapılan: Ayarlar'a Readability sayfası: üç yazı boyu ve renk körlüğü işaretleri (nadirlik baklavaları ve sözcüğü, ▲▼ karşılaştırma, can artı / mana baklava, taralı ve çift konturlu tehlike).
+- Neden: kademe ve tehlike yalnız renkle anlatılıyordu, yazı boyu ayarı yoktu.
+- Dokunulan sistemler: arayüz yazısı, ayarlar, eşya tahtası, yerdeki ad ve tehlike işareti (`leke.gdshader`).
+- Sınama ve sonucu: birim sınamaları ve kilit, klavye, eski, degis, durus, boss2 yürüyüşleri hatasız. `ekran_duzen` dört en-boyda, üç boyda: fare 0 kusur, dokunma 1 (haritada iki ad birbirine değer).
+- Ayrıca: 0.22.2'nin yayınını `yol4_oyun.gd`nin rastlantısı durdurdu; düzeltmesi 0.23.0'da.
+- Açık kalan: gerçek telefon ve ekran kartında ölçülmedi. Bir düzen koşusunda motor bir kez çöktü (signal 11), 20 tekrarda dönmedi, sebebi bulunmadı.
+
+### 2026-12-31, 0.23.2: Kalıcı delikler ve kesilen sözler
+- Yapılan: Toslayan'ın hücumu kalıcı delikleri tanır. Kendiliğinden gelen hikâye sözü okunanı kesmez, sırasını bekler. Çıkışın dibindeki hikâyeye dokunulabilir. `yol4_oyun.gd` tohumla tekrarlanabilir.
+- Neden: delik notu ROM_001'i suçluyordu; ölçüm sorunun odada değil Toslayan'da olduğunu gösterdi. yol4'ün düşmesinin bir kısmı oyunun hatasıydı.
+- Dokunulan sistemler: canavarlar, 4. perde hikâyeleri, kasaba ve çıkış düğmesi.
+- Ölçüm (sekiz oda, oda başına 5 tohum, 589 canavar, kahraman vurmuyor): kahraman dururken düşen 95'ten 0'a, yalnız yürürken 183'ten 64'e indi (61'i kahramanın çekildiği hücumlar; 3'ünün sebebine bakılmadı).
+- Sınama ve sonucu: `bolum_bosluk.gd` (4), `test_konak4_soz_sozu_kesmez`; yol4 eskiden düşen 8 tohumda 8, yeni 32 tohumda 32 geçti.
+- Açık kalan: Toslayan artık kendiliğinden ölmediği için MAP_001 ve MAP_009 biraz zorlaşmış olabilir, denge turunda bakılacak. Ender motor çökmesi SYSTEM_INVENTORY'de.
+
+### 2026-12-31, 0.23.1: Bölgede takılma ve hız
+- Yapılan: açılış, oyunda gerçekten kullanılan gölgelendirici çeşitlerini ısıtır (ay ışığı, fenersiz yer, iskeletli ağ, toz). Küçültülmüş görüntünün çeşitleri menüde arkada ısınır. Ekran dışında uyuyan canavar seyrek işlenir. Yol ağı saklanır, yalnız değişen karosu yenilenir.
+- Neden: MAP_001'e girişten 3 sn sonraki 1,4 sn'lik takılma. Kare boyunca 3-4 gölgelendirici programı derleniyordu, betik payı 20-50 ms'ydi; ısıtma yanlış çeşitleri derliyordu.
+- Dokunulan sistemler: açılış, otomatik kalite, canavarlar, yol bulma.
+- Ölçüm (bulut, yazılım çizici, boş önbellek `MESA_SHADER_CACHE_DISABLE=true`, kalite 0, üçer koşu; gerçek aygıtın süresi değildir): MAP_009'un en uzun karesi 1,97-2,35 sn'den 0,36-0,46 sn'ye, MAP_001'inki 0,70-1,35 sn'den 0,44-0,65 sn'ye indi (kalan, giriş karesidir; ondan sonraki en uzunu 0,19 sn). Oynanan ilk kare 25-27 sn, değişmedi. 150 uyuyan canavarın kare başına işi 4,8 ms'den 2,1 ms'ye, karo yolu araması 1,3 ms'den 0,05 ms'nin altına indi (başsız, 3 koşunun ortancası).
+- Bedeli: ısıtma sürerken menüde ya da kasabada 0,5-0,9 sn'lik tek tek kareler (önce en çok 0,2 sn).
+- Sınama ve sonucu: `bolum_hiz.gd`, `hizli.sh`, boss2, eski, degis, durus geçti.
+- Açık kalan: web, telefon, gerçek ekran kartı ve kalite 2'de ölçülmedi.
 
 ### 2026-12-31, 0.23.0: Kayıt güvenliği ve hata raporu
 - Yapılan: yazma hatası yakalanır ve ekranda söylenir; açılamayan ve daha yeni sürümlü kayıt ayrı adla saklanır; ayarlarda "Saves & report" ekranı (kaydı dosyaya alma, denetleyip onayla yükleme, saklananlar); tanınmayan eşya, ek ve taş kenarda durur; hata günlüğü ve kopyalanan rapor.

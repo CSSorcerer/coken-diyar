@@ -1,0 +1,31 @@
+{
+ "id": "ITM_244",
+ "ad": "Açılmadan Dönen",
+ "yuva": "muska",
+ "seviye": 54,
+ "gerekli_seviye": 45,
+ "zorluk": "cehennem",
+ "siklik": 0.3,
+ "temel": {
+  "stat": "yetenek_hasar",
+  "artis": 0.2
+ },
+ "boyut": [
+  1,
+  1
+ ],
+ "simge": {
+  "tur": "amulet",
+  "renk": "b8a888",
+  "malzeme": "paper,string"
+ },
+ "sabit": {
+  "direnc_hepsi": 0.1,
+  "sans": 0.12
+ },
+ "resim": "SON",
+ "etki": {
+  "tur": "geri_doner",
+  "her": 12
+ }
+}

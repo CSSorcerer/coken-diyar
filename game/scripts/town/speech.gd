@@ -30,8 +30,11 @@ func say(id: String, title: String, text: String, head: Vector3) -> void:
 	_at = head
 	_t = 0.0
 	_life = 2.6 + text.length() * 0.06
-	_tall = Kit.font().get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, WIDE - PAD.x * 2.0, Kit.px(20)).y
+	_measure()
 	visible = true
+
+func _measure() -> void:
+	_tall = Kit.font().get_multiline_string_size(_text, HORIZONTAL_ALIGNMENT_LEFT, WIDE - PAD.x * 2.0, Kit.px(20)).y
 
 func hush() -> void:
 	_life = minf(_life, _t + 0.25)
@@ -50,6 +53,7 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	var a := clampf(minf(_t / 0.16, (_life - _t) / 0.25), 0.0, 1.0)
+	_measure() # Yazı boyu söz sürerken değişebilir.
 	var box := Vector2(WIDE, _tall + 76.0)
 	var tip := _camera.unproject_position(_at)
 	var free := dodge.get_global_rect()

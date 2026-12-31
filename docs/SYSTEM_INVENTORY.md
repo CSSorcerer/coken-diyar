@@ -24,7 +24,13 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 | H5 | Saatçi'nin "basılı tut" yeteneği (SKL_236) sağ tıkla erken bırakılamaz | `S/player/mouse_control.gd`, `S/skills/kinds/saatci.gd` | Sağ tuş da izlenir; kısa tık zayıf vurur |
 | H6 | Web: sayfa açıkken yeni sürüm yayınlanır ve kahraman paketi inmemişse açılış beklemede kalır | `S/core/boot.gd _hero_here`, `S/core/packs.gd` | Yenileme düğmesi çıkar; yeni dosya daha kısaysa da (416) hemen anlaşılır |
 
-**Sınama notu:** `yol4_oyun.gd` (`test_konak4_yuruyusu`) rastlantıyla düşüyordu. İki sebebi vardı, ikisi de sınamadaydı ve 0.23.0'da düzeldi: söz karede bir kez okunuyordu, aynı karede gelen başka söz onu eziyordu; seçilen mektup yığınını dibindeki tuzak kırabiliyordu. Düzeltmeden sonra 36 koşuda 0 hata.
+**Sınama notu:** `yol4_oyun.gd` (`test_konak4_yuruyusu`) rastlantıyla düşüyordu; hem sınamada (0.23.0) hem oyunda (0.23.2) hata vardı. Oyundaki ikisi: kendiliğinden gelen söz, okunan hikâye sözünü siliyordu; çıkışın dibindeki hikâyede yalnız çıkış düğmesi çıkıyordu. Tohum her koşuda değişir ve düşen satırda yazar, `-- <tohum>` aynı haritaları kurar.
+
+**Ender motor çökmesi:** yol4 yaklaşık 200 koşuda bir kez signal 11 ile çöktü (tohum 233, tekrarlamadı). Öncesinde `The caller thread can't call propagate_notification()` yazdı. Tahmin: `S/core/ahead.gd`nin arka plan yüklemesi. Düzeltilmedi.
+
+**Kesilebilen sözler:** `LETTER_20` ve `traces.gd`nin iz sözleri hâlâ okunan sözün üstüne yazabilir.
+
+**Sınama notu:** `maymun_oyun.gd` 8. tohumda "ekrandan çıkılamıyor" der: parmak dosya seçmeye basınca motorun kendi `FileDialog` penceresi açılır (`S/ui/care_screen.gd _ask_path`), ekransız sınamanın tuşu ona ulaşmaz. Windows ve web bu pencereyi kullanmaz. Derlemedeki 7. tohum 240 dokunuşla koşar.
 
 **Sınama notu:** `dunya_oyun.gd` bir hata verir (`köyün yazıları: ["SIGN_01"]`); 0.22.0'da da aynı. Oyunun mu sınamanın mı yanlış olduğu bilinmiyor, düzeltilmedi.
 
@@ -32,7 +38,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 - **Dosyalar:** `S/core/boot.gd`, `main.gd`, `warm.gd`, `packs.gd`, `tools/web/kabuk.html`.
 - **Bağlı olduğu:** paketler, kayıt, modeller, bütün sistemler.
 - **Koru:** kare kare açılış, yarım indirmenin sürmesi, kahraman kaydı koruması.
-- **Borç:** `_ready` sırası elle dizili. Ön ısıtma yalnız ilk açılışta çalışır.
+- **Borç:** `_ready` sırası elle dizili. Ön ısıtma yalnız ilk açılışta çalışır. Düşük kalitenin küçültülmüş görüntüsü menüde (yavaş aygıtta kasabada da) arkada ısınır, orada kısa duraklama yapar; oyun ortasında kalite inerse yine toplu derleme olur.
 - **Sınama:** `eski_oyun.gd`, `degis_oyun.gd`, `bayat_oyun.gd`, `tools/web/dene.mjs`.
 
 ## 2. Hareket ve kontrol: çalışıyor
@@ -52,7 +58,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 - **Dosyalar:** `S/map/`, `S/map/mechanics/`, `data/maps`, `data/rooms`.
 - **Bağlı olduğu:** veri, model paketleri. Hareket, canavar ve yetenek ona bağlı.
 - **Koru:** tek parça sağlam zemin, yolu tıkayan süsün kaldırılması, tohumla üretim.
-- **Borç:** yol ağı her aramada yeniden kurulur (`path_finder.gd`).
+- **Koru:** saklanan yol ağı her aramada karo durumuyla karşılaştırılır (`path_finder.gd _net`), bayatlamaz; sınaması `bolum_hiz.gd`.
 - **Sınama:** birim sınamaları harita betiklerinin hepsine ulaşır; `yol3_oyun.gd`, `yol4_oyun.gd`.
 
 ## 5. Savaş ve hasar: çalışıyor
@@ -65,6 +71,8 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 - **Dosyalar:** `S/enemies/`, `S/enemies/moves/`, `data/enemies`, `data/bosses`.
 - **Bağlı olduğu:** karo, etki, zorluk. Savaş, ganimet, görev, ses ve oyun sonu ona bağlı.
 - **Koru:** saldırı sırası, önceden gösterilen darbeler, özellik çakışma tablosu, çağrılanın ganimet vermemesi.
+- **Koru:** Toslayan (ENM_003) arada kalıcı delik varken hücum etmez, yerinde duran kahramanın önünde kıyıda frenler, arkadaşını deliğe savurmaz; kıyıda çekilen kahraman onu yine düşürür (`bolum_bosluk.gd`). 2-4. perdenin hücumcuları ölçülmedi.
+- **Hız:** ekran dışında uyuyan canavar 4 karede bir yürür ve canlandırılmaz, uyanması her karede sınanır (`denge.json: akil.uyku_aralik, uyku_adim_sn`).
 - **Borç:** yol bulma yok. Durum anahtarları düz yazı. `s.packs`ta gizli sayılar. Canavar hücumları (`brain.gd`, `act2_log.gd`, `act3_beast.gd`, `act4_brass.gd`, `moves/hamle.gd`) yalnız varılan noktaya bakar; düşük karede sütundan geçip geçmedikleri denenmedi. BOS_001 ayrı beyin kullanır.
 - **Sınama:** `boss2_oyun.gd`, `boss3_oyun.gd`, `boss4_oyun.gd`.
 
@@ -78,6 +86,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 ## 8. Ganimet: çalışıyor
 - **Dosyalar:** `S/items/loot.gd`, `ground_loot.gd`, `S/fx/loot_fx.gd`, `denge.json: ganimet`.
 - **Bağlı olduğu:** canavar ölümü, zorluk, şans.
+- **Final Notice (ITM_240-245):** güçler `S/combat/powers_final.gd`, görüntü `S/fx/final_fx.gd`, sınama `tests/bolum_final.gd`, resim `tools/vitrin_final.sh`, düşme payı `tools/ganimet_final.gd`. Koru: `swarm.decoy` doluyken kahramana darbe ulaşmaz; ödünç artışlar `late.lend` ile yazılır.
 - **Koru:** ilk boss ödülü, çöken karodaki eşyanın kurtarılması.
 - **Uyarı (0.22.2):** değerli eşya yerde kaldıysa ve bölge silinecekse `S/ui/leave_screen.gd` bir kez sorar (`denge.json: geride`, karar `S/town/reach.gd abandons`). Ekransız sınamada kapalıdır, `kilit_oyun.gd` açar.
 - **Borç:** oyun kapanınca yerdeki eşya hâlâ uyarısız silinir. Ekler 49. seviyeye kadar çıkar (`_fresh` eskileri seyreltir).
@@ -126,7 +135,9 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 - **Borç:** ekranları yöneten tek yer yok, 18 dosya oyunu durdurup başlatıyor. Bekleme ekranında klavye çerçevesi çizilmez.
 - **Odak ve kaydırma (0.22.2):** çerçeve `menu_focus.gd`, komşular `focus_map.gd`, klavye `menu_keys.gd`, kaydırma `menu_scroll.gd`; kol `pad.gd`. İlk basış yalnız çerçeveyi gösterir.
 - **Emeği geçenler (0.22.2):** `credits_screen.gd`; lisanslar motorun kendi işlevlerinden ve `assets/arayuz/*_OFL.txt`ten okunur.
-- **Sınama:** `durus_oyun.gd`, `klavye_oyun.gd`, `kilit_oyun.gd`, `tests/ekran_duzen.gd`.
+- **Okunurluk (0.23.3):** `legible.gd` (boy katsayısı, renkler, yer işareti), `grow.gd` (elle konan yazıyı komşusuna değmeden büyütür), `rank_mark.gd` (nadirlik baklavaları), `reading_screen.gd` (Ayarlar > Readability). Yeri dar yazı normal boyunda kalır.
+- **Bilinen küçük kusur:** 1560x720 dokunmatikte büyük haritada "Please wait." tabelası ara sıra "Wren" adına değer (7-12 birim).
+- **Sınama:** `durus_oyun.gd`, `klavye_oyun.gd`, `kilit_oyun.gd`, `tests/ekran_duzen.gd` (`yazi=0..2 renk=1` olur).
 
 ## 15. Efekt ve yıkım: çalışıyor
 - **Dosyalar:** `S/fx/`, `S/wreck/`, `game/shaders/`.
@@ -164,7 +175,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 | Bulut kaydı (dosyaya alma 0.23.0'da var) | Yok, planda bulunamadı | kod ve belge araması |
 | Başarımlar, oynanış istatistiği | Yok, planda bulunamadı | kod ve belge araması |
 | Tarifle üretim, oyuncu takası | Yok, planda bulunamadı | kod ve belge araması |
-| Erişilebilirlik | Yarım: sarsıntı ve tuş ayarı var; yazı boyu ve renk körlüğü yok | `S/core/settings.gd` |
+| Erişilebilirlik | Çalışıyor (0.23.3): sarsıntı, tuş, yazı boyu, renk körlüğü işaretleri. Spor bulutu ve kıpırdayan tuzak parçaları kendi rengiyle kalır | `S/core/settings.gd`, `S/ui/legible.gd` |
 | Çok oyunculu | Bilerek dışarıda | gdd/00 |
 | Eşya yıpranması | Bilerek dışarıda | gdd/05 |
 

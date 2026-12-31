@@ -6,6 +6,7 @@ extends Node3D
 const Models := preload("res://game/scripts/map/models.gd")
 const Spots := preload("res://game/scripts/quests/keepsake_spots.gd")
 const Props := preload("res://game/scripts/town/town_props.gd")
+const Legible := preload("res://game/scripts/ui/legible.gd")
 const Glow := preload("res://game/scripts/fx/glow.gd")
 const REACH := 1.35
 const NOTICE := 6.0 ## Bu kadar yakında ışığı kabarmaya başlar.
@@ -46,11 +47,15 @@ func setup(main_node: Node3D) -> void:
 ## Ekranın altında, okunacak kadar duran hikâye satırı.
 func tell(text: String) -> void:
 	var phone: bool = main.touch.visible # Telefonda büyük yazı, başparmak düğmelerinin arasında.
-	caption.add_theme_font_size_override("font_size", 24 if phone else 21)
+	caption.add_theme_font_size_override("font_size", roundi((24 if phone else 21) * Legible.zoom))
 	caption.custom_minimum_size.x = main.touch.size.x - 660.0 if phone else 760.0
 	caption.offset_bottom = -236.0 if phone else -190.0
 	caption.text = text
 	_told = 2.5 + text.length() * 0.055
+
+## Ekrandaki söz hâlâ okunuyor mu? Kendiliğinden gelen söz bitmesini bekler.
+func busy() -> bool:
+	return _told > 0.0
 
 func _process(delta: float) -> void:
 	caption.visible = not get_tree().paused

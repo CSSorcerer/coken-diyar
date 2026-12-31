@@ -31,6 +31,8 @@ var _dash := "glide"
 var _flames: Array[int] = []
 var _heads := {} ## WPN kimliği -> silah başının kemiği.
 var _weapon := ""
+var seal := "" ## Eldeki silahın ITM kimliği (combat/war.gd): damganın hangisi olduğu.
+var _seal := ""
 var _stamp := Stamp.new() ## Her sınıfın taşıyabildiği damga çekicinin başı.
 var marks: Node3D ## Kolinin damgaları (parcel_marks.gd); ilk denemede null.
 var _warm := 1.0
@@ -94,9 +96,10 @@ func body_word(key: String) -> String:
 	return _body.get(key, "")
 
 func arm(weapon: String) -> void:
-	if weapon != _weapon and Stamp.ID in [weapon, _weapon]:
-		_stamp.show(_bones, _heads.values()[0][0] if not _heads.is_empty() else _lantern, weapon == Stamp.ID)
+	if (weapon != _weapon or seal != _seal) and Stamp.ID in [weapon, _weapon]:
+		_stamp.show(_bones, _heads.values()[0][0] if not _heads.is_empty() else _lantern, weapon == Stamp.ID, seal == Stamp.LAST)
 	_weapon = weapon
+	_seal = seal
 
 func _once(id: String, speed := 1.0) -> void:
 	_still = 0.0

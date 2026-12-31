@@ -1,8 +1,8 @@
 extends SceneTree
-## Arayüz ekranlarının oyun içi resimleri: `bash tools/vitrin_arayuz.sh <ekran,ekran|hepsi> <klasör> [dokun] [MAP_xxx]`.
-## Ekranlar: baslik ayar emek emek_metin (KLAVYE=1: klavye çerçevesiyle) hud borc (KAHRAMAN=CHR_005) canta canta2 karakter yetenek yetenek2 gorev gorev2 satici sandik gecit tus ipucu kol yok (arayüzsüz: çizim farkı için) harita harita2 acilis kapanis gecit2 mektup (4. perde: acilis4 gecit4 konakgorev4 konak4 soz4 memur4 yusuf4 elif4 satici4 defter4) (3. perde: acilis3 kapanis3 gecit3 konakgorev3 soz3 mektup3 corba) konakgorev soz olum seviye bolge boss. Her resimde o andaki çizim çağrısını da yazar.
+## Arayüz ekranlarının oyun içi resimleri: `bash tools/vitrin_arayuz.sh <ekran,ekran|hepsi> <klasör> [dokun] [MAP_xxx] [yazi=2] [renk=1]`.
+## Ekranlar: baslik ayar okunur tehlike emek emek_metin (KLAVYE=1: klavye çerçevesiyle) hud borc (KAHRAMAN=CHR_005) canta canta2 karakter yetenek yetenek2 gorev gorev2 satici sandik gecit tus ipucu kol yok (arayüzsüz: çizim farkı için) harita harita2 acilis kapanis gecit2 mektup (4. perde: acilis4 gecit4 konakgorev4 konak4 soz4 memur4 yusuf4 elif4 satici4 defter4) (3. perde: acilis3 kapanis3 gecit3 konakgorev3 soz3 mektup3 corba) konakgorev soz olum seviye bolge boss. Her resimde o andaki çizim çağrısını da yazar.
 
-const ALL := ["satici2", "sandik2", "raf2", "hud", "bolge", "seviye", "canta", "canta2", "karakter", "yetenek", "yetenek2", "gorev", "gorev2", "satici", "sandik", "gecit", "dustu", "tus", "ayar", "emek", "harita", "harita2", "tezgah", "kumar", "kahraman", "yeni", "yetenek3", "boss", "ipucu", "kol", "acilis", "kapanis", "gecit2", "mektup", "konakgorev", "soz", "olum", "canta_kilit", "satici_kilit", "satici_geri", "geride"]
+const ALL := ["satici2", "sandik2", "raf2", "hud", "bolge", "seviye", "canta", "canta2", "karakter", "yetenek", "yetenek2", "gorev", "gorev2", "satici", "sandik", "gecit", "dustu", "tus", "ayar", "okunur", "emek", "harita", "harita2", "tezgah", "kumar", "kahraman", "yeni", "yetenek3", "boss", "ipucu", "kol", "acilis", "kapanis", "gecit2", "mektup", "konakgorev", "soz", "olum", "canta_kilit", "satici_kilit", "satici_geri", "geride"]
 
 var main: Node
 var n := 0
@@ -127,6 +127,7 @@ func _open(what: String) -> void:
 				main.menu._heroes._class = main.class_id
 				main.menu._heroes._start_making()
 		"tus": main.menu._keys.open()
+		"okunur": main.menu._reading.open()
 		"ayar":
 			main.menu.open(false)
 			main.menu._toggle_letter()
@@ -270,6 +271,18 @@ func _open(what: String) -> void:
 			main.inventory.changed.emit()
 			ui.get_node("Envanter").toggle()
 			ui.get_node("Envanter").select({"yuva": main.inventory.slot_for(fresh.call(worn[0]))} if page % 2 == 0 else {"sira": 0})
+		"tehlike": # Yerdeki uyarılar ve her nadirlikten bir eşya: renk körlüğü kipi açık ve kapalıyken bakılır.
+			main.load_map("MAP_009")
+			main.town.return_at = Vector3.INF
+			main.town._set_zone(false)
+			main.town._place(main.start_at)
+			var s: RefCounted = main.swarm_view.swarm
+			var here: Vector3 = main.player.position
+			s.Moves.warn(s, s.Moves.AREA, here + Vector3(-4.2, 0, -1.2), Vector2.ONE * 3.4, 0.0, 1.4)
+			s.Moves.warn(s, s.Moves.CONE, here + Vector3(4.6, 0, 0.4), Vector2.ONE * 5.0, 0.6, 1.4, {}, Color(0.2, 0, 0))
+			s.Moves.path(s, here + Vector3(-2.6, 0, -3.6), Vector3.RIGHT, 5.5, 1.3, 1.4)
+			for k in 5:
+				main.ground_loot.drop({"tur": "esya", "esya": {"item": ["ITM_001", "ITM_007", "ITM_004", "ITM_020", "ITM_014"][k], "nadirlik": ["siradan", "buyulu", "nadir", "set", "benzersiz"][k], "ekler": [], "tanimli": true}}, here + Vector3(-4.8 + k * 2.4, 0, 2.6 + (k % 2) * 0.9))
 		"olum": ui.get_node("Son").open()
 		"seviye": main.hero.leveled.emit()
 		"boss":
@@ -300,6 +313,9 @@ func _process(_delta: float) -> bool:
 		var settings: GDScript = load("res://game/scripts/core/settings.gd")
 		settings.values["kalite"] = 0.0
 		settings.as_phone = args.has("dokun")
+		settings.values["yazi"] = 2.0 if args.has("yazi=2") else (1.0 if args.has("yazi=1") else 0.0)
+		settings.values["renk_yardimi"] = args.has("renk=1")
+		settings.apply()
 		TranslationServer.set_locale(settings.LANGUAGE)
 		list = ALL if args[0] == "hepsi" else Array(args[0].split(","))
 		(load("res://game/scripts/ui/menu.gd") as GDScript).skip = args[0] != "baslik"

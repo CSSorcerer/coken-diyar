@@ -1,0 +1,34 @@
+{
+ "id": "ITM_242",
+ "ad": "Böyle Bir Adres Yok",
+ "yuva": "yuzuk",
+ "seviye": 52,
+ "gerekli_seviye": 45,
+ "zorluk": "cehennem",
+ "siklik": 0.3,
+ "temel": {
+  "stat": "hasar",
+  "artis": 0.14
+ },
+ "boyut": [
+  1,
+  1
+ ],
+ "simge": {
+  "tur": "ring",
+  "renk": "8a8c94",
+  "malzeme": "filed silver"
+ },
+ "sabit": {
+  "kacinma": 0.05,
+  "mana": 0.1
+ },
+ "resim": "SON",
+ "etki": {
+  "tur": "adressiz",
+  "sure": 2.0,
+  "her": 8,
+  "oran": 0.8,
+  "ceza": 0.35
+ }
+}

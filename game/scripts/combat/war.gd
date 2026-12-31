@@ -39,7 +39,7 @@ func setup(main_node: Node3D, denge: Dictionary) -> void:
 	vitals.hurt.connect(func(_amount: float) -> void: blows.thorns(main.player.position, swarm.TOUCH + 0.25))
 	swarm.removed.connect(powers.on_kill)
 	swarm.removed.connect(_died)
-	main.player.dashed.connect(func() -> void: powers.on_dash(main.player.position))
+	main.player.dashed.connect(func() -> void: powers.on_dash(main.player.position, main.player.position + Vector3(main.player.facing.x, 0, main.player.facing.y) * main.player.dash_distance))
 	main.room.rebuilt.connect(func(_seed: int) -> void: powers.clear())
 	blows.landed.connect(_landed)
 	powers.wave.connect(_wave)
@@ -49,6 +49,11 @@ func setup(main_node: Node3D, denge: Dictionary) -> void:
 	powers.saved.connect(_saved)
 	powers.late.wake_health = main.hero.refresh
 	main.skill_view.book.cast.connect(func(_kind: String) -> void: powers.late.on_cast(main.skill_view.book.cooldowns, main.skill_view.book.casting))
+	var final: RefCounted = powers.final
+	final.again = func() -> void: main.player.cooldown_left = 0.0
+	vitals.hurt.connect(func(_amount: float) -> void: final.on_hurt())
+	swarm.struck.connect(func(at: Vector3, _amount: float) -> void: final.on_struck(at))
+	main.skill_view.book.cast.connect(func(_kind: String) -> void: final.on_act(main.player.position))
 	powers.late.whispered.connect(_whispered)
 	powers.late.parted.connect(func(at: Vector3) -> void:
 		Audio.event("kalkan_tutar", at)
@@ -74,6 +79,9 @@ func refresh() -> void:
 	main.loot.gold_find = stats.total("altin_bulma")
 	powers.active = main.inventory.effects()
 	powers.late.refresh()
+	powers.final.refresh()
+	main.player.dash_cooldown *= 1.0 + float(powers.active.get("adressiz", {}).get("ceza", 0.0))
+	main.player.get_node("Model").seal = main.inventory.equipped.get("silah", {}).get("item", "")
 	main.inventory.belt_size = int(main.potion_rules["kemer"]) + int(powers.active.get("on_ikinci", {}).get("adet", 0))
 	var stage: Node3D = main.get_node_or_null("Olaylar")
 	if stage and stage.lamp: # Yirmi dördüncü lamba: kahramanın feneri daha uzağı aydınlatır (karanlıkta dark.gd).
@@ -89,7 +97,7 @@ func _process(delta: float) -> void:
 	var fired: int = main.arsenal_view.arsenal.fired
 	if fired != _fired:
 		_fired = fired
-		powers.on_volley()
+		powers.on_volley(at)
 
 # --- Göz ve kulak ---
 

@@ -50,7 +50,7 @@ func fixed_items(rarity: String) -> Array:
 
 ## Yalnız bu boss'un bıraktığı adlı eşyalar (`yalniz_boss`).
 func own_items(boss: String) -> Array:
-	return items.keys().filter(func(id: String) -> bool: return items[id].get("yalniz_boss", "") == boss and _ours(id))
+	return items.keys().filter(func(id: String) -> bool: return boss != "" and items[id].get("yalniz_boss", "") == boss and _ours(id))
 
 ## Taban olabilecekler: adlı değil, taş ya da rün değil.
 func base_items(slot := "") -> Array:

@@ -24,12 +24,19 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
-### 2026-12-31, 0.22.1: Kâbus ve Cehennem ekleri, altınla puan sıfırlama
+### 2026-12-31, 0.22.2: Kâbus ve Cehennem ekleri, altınla puan sıfırlama
 - Yapılan: 30 yeni ek (AFX_070-099, seviye 32-49); 31. seviyenin üstünde eski basamaklar seyrelir. Puan sıfırlamanın ilki ücretsiz kaldı, sonrakiler altınla. GAME_DESIGN bölüm 16'daki eskimiş hata satırı düzeldi.
 - Neden: 25. seviyeden sonra yeni ek yoktu, Cehennem'de düşen nadir eşyanın eklerinin %71'i ilk bölgelerin ekiydi; şimdi %32, yarısı yeni.
 - Dokunulan sistemler: ganimet, yetenek ekranı, denge verisi. Kayıt biçimi değişmedi.
 - Sınama ve sonucu: `tests/run.gd` üç pay 0 hata; yeni `tests/bolum_ekler.gd`. Benzetimle (insan denemesi değil) `tools/denge_dovus.gd`: Cehennem 1. perdede sıradan canavarın ölümü aynı, boss Kurye fenerle 92 → 77 sn, Tavuk Büyücüsü 127 → 104, Şövalye 183 → 110; 4. perde bossu 40 → 32; Kâbus 3. perde bossu 74 → 61.
 - Açık kalan: bosslar benzetimde %15-40 hızlı ölüyor, boss çarpanlarına dokunulmadı. İnsan denemesi yok.
+
+### 2026-12-30, 0.22.1: Atılma ve dinlenme kare hızından bağımsız
+- Yapılan: atılmanın bir karedeki yolu 0,5 m'lik parçalarla denetlenir. Evine dönemeyen canavar her kare hızında 12,5 saniyede yerleşir (`denge.json: akil.donus_sn`).
+- Neden: 30 karede CHR_005 60 denemede 15, 15 karede 58 kez duvardan geçiyordu; 10 karede CHR_001 de 15 kez. `rests` sayacı her karede sabit 0,016 artıyordu.
+- Dokunulan sistemler: hareket, canavar aklı.
+- Sınama ve sonucu: `bolum_atilma.gd` ve `bolum_dinlenme.gd` (düzeltmeden önce düştü, sonra geçti); dokunus, maymun, boss2, yetenek (CHR_001, CHR_005) yürüyüşleri 0 hata.
+- Açık kalan: canavar hücumlarında aynı hata olabilir, denenmedi. Gerçek aygıtta denenmedi.
 
 ### 2026-12-30: Derlemeye dört tam yürüyüş, tam kimlik kilidi
 - Yapılan: `tests/yuruyus.sh` (boss2, eski, degis, durus) derlemeye eklendi. Kimlik kilidi 120'den 989'a çıktı (946 etkin, 43 kaldırılmış; 2 planlı dışarıda). Python kitaplıklarının sürümü `tools/requirements.txt`te.

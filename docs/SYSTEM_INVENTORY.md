@@ -36,8 +36,8 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 ## 2. Hareket ve kontrol: çalışıyor
 - **Dosyalar:** `S/player/player.gd`, `mouse_control.gd`, `S/core/input_setup.gd`, `S/ui/touch_controls.gd`, `pad.gd`.
 - **Bağlı olduğu:** karolar, zemin, nitelikler, etkiler.
-- **Koru:** boşluk aşan atılma, duvarda kayma, sahte fare koruması, parmakların odak kaybında bırakılması, tuş değiştirme.
-- **Borç:** Atılma yalnız varılan noktayı denetler; hesapla, düşük kare hızında CHR_005 sütundan geçebilir (oyunda denenmedi). Tuşlar birkaç dosyada okunur.
+- **Koru:** boşluk aşan atılma, her kare hızında duvarda duran atılma (yol en çok `carpisma.json: adim` kadar parçalarla denetlenir, K-23), duvarda kayma, sahte fare koruması, parmakların odak kaybında bırakılması, tuş değiştirme.
+- **Borç:** Tuşlar birkaç dosyada okunur.
 - **Sınama:** `dokunus_oyun.gd`, `maymun_oyun.gd`.
 
 ## 3. Kamera: çalışıyor
@@ -63,7 +63,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 - **Dosyalar:** `S/enemies/`, `S/enemies/moves/`, `data/enemies`, `data/bosses`.
 - **Bağlı olduğu:** karo, etki, zorluk. Savaş, ganimet, görev, ses ve oyun sonu ona bağlı.
 - **Koru:** saldırı sırası, önceden gösterilen darbeler, özellik çakışma tablosu, çağrılanın ganimet vermemesi.
-- **Borç:** yol bulma yok. Durum anahtarları düz yazı. `s.packs`ta gizli sayılar. `S/enemies/act2.gd rests` kare hızına bağlı. BOS_001 ayrı beyin kullanır.
+- **Borç:** yol bulma yok. Durum anahtarları düz yazı. `s.packs`ta gizli sayılar. Canavar hücumları (`brain.gd`, `act2_log.gd`, `act3_beast.gd`, `act4_brass.gd`, `moves/hamle.gd`) yalnız varılan noktaya bakar; düşük karede sütundan geçip geçmedikleri denenmedi. BOS_001 ayrı beyin kullanır.
 - **Sınama:** `boss2_oyun.gd`, `boss3_oyun.gd`, `boss4_oyun.gd`.
 
 ## 7. Envanter ve eşya: çalışıyor

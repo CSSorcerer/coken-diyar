@@ -239,6 +239,9 @@ func _process(_delta: float) -> bool:
 		root.size = sizes[0]
 		main = (load("res://game/scenes/main.tscn") as PackedScene).instantiate()
 		root.add_child(main)
+		if args.has("olcu"): # Ganimetin kendi zarı var, seed(5) onu bağlamaz: iki ölçüm aynı tezgâha baksın.
+			main.loot.rng.seed = 5
+			main.town.screen.stock = (load("res://game/scripts/items/trade.gd") as GDScript).restock(main.loot, JSON.parse_string(FileAccess.get_file_as_string("res://data/denge.json"))["fiyat"], main.hero.level)
 		current_scene = main
 		return false
 	n += 1

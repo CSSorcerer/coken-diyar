@@ -32,7 +32,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 
 **Sınama notu:** `maymun_oyun.gd` 8. tohumda "ekrandan çıkılamıyor" der: parmak dosya seçmeye basınca motorun kendi `FileDialog` penceresi açılır (`S/ui/care_screen.gd _ask_path`), ekransız sınamanın tuşu ona ulaşmaz. Windows ve web bu pencereyi kullanmaz. Derlemedeki 7. tohum 240 dokunuşla koşar.
 
-**Sınama notu:** `dunya_oyun.gd` bir hata verir (`köyün yazıları: ["SIGN_01"]`); 0.22.0'da da aynı. Oyunun mu sınamanın mı yanlış olduğu bilinmiyor, düzeltilmedi.
+**Sınama notu:** `dunya_oyun.gd`nin `SIGN_01` hatası sınamadaydı: `DUNYA` seçilmeden koşulunca ilk denemenin haklı tabelasını yanlış sayıyordu. Artık seçilmezse `1` sayılır; altı biçimi de geçer.
 
 **Düzeltildi (0.24.0):** Ice Mine makası haritaların ~%2'sinde çıkışın 1,35 m dibine düşüyordu ve kullanılamıyordu (`S/town/reach.gd find`); artık yakın olanın düğmesi çıkar. Sınama: `yol3_oyun.gd`.
 
@@ -163,7 +163,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 ## 17. Derleme, yayın ve araçlar: çalışıyor
 - **Dosyalar:** `.github/workflows/derle.yml`, `tools/`, `export_presets.cfg`.
 - **Koru:** sabit motor sürümü, boyut sınırları, kimlik denetimi.
-- **Otomatik yürüyüşler:** `run.gd` yol3, yol4, dokunus ve maymun'u; `tests/yuruyus.sh` boss2, boss4, son, eski, degis, durus, uyari ve tasima'yı ayrı süreçte koşar. Ötekiler elle.
+- **Otomatik yürüyüşler:** `run.gd` yol3, yol4, dokunus ve maymun'u; `tests/yuruyus.sh` boss2, boss4, son, dunya, eski, degis, durus, uyari ve tasima'yı ayrı süreçte koşar. Ötekiler elle.
 - **Kimlik kilidi:** `python3 tools/validate_ids.py --lock`, her yayında yenilenir (planlılar girmez). Python kitaplıkları: `tools/requirements.txt`.
 - **Borç:** `tools/kaynak_denetle.py` (kaynak listesi tam mı) derlemede koşmuyor.
 

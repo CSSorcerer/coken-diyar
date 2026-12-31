@@ -24,6 +24,15 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
+### 2026-12-31, 0.23.1: Bölgede takılma ve hız
+- Yapılan: açılış, oyunda gerçekten kullanılan gölgelendirici çeşitlerini ısıtır (ay ışığı, fenersiz yer, iskeletli ağ, toz). Küçültülmüş görüntünün çeşitleri menüde arkada ısınır. Ekran dışında uyuyan canavar seyrek işlenir. Yol ağı saklanır, yalnız değişen karosu yenilenir.
+- Neden: MAP_001'e girişten 3 sn sonraki 1,4 sn'lik takılma. Kare boyunca 3-4 gölgelendirici programı derleniyordu, betik payı 20-50 ms'ydi; ısıtma yanlış çeşitleri derliyordu.
+- Dokunulan sistemler: açılış, otomatik kalite, canavarlar, yol bulma.
+- Ölçüm (bulut, yazılım çizici, boş önbellek `MESA_SHADER_CACHE_DISABLE=true`, kalite 0, üçer koşu; gerçek aygıtın süresi değildir): MAP_009'un en uzun karesi 1,97-2,35 sn'den 0,36-0,46 sn'ye, MAP_001'inki 0,70-1,35 sn'den 0,44-0,65 sn'ye indi (kalan, giriş karesidir; ondan sonraki en uzunu 0,19 sn). Oynanan ilk kare 25-27 sn, değişmedi. 150 uyuyan canavarın kare başına işi 4,8 ms'den 2,1 ms'ye, karo yolu araması 1,3 ms'den 0,05 ms'nin altına indi (başsız, 3 koşunun ortancası).
+- Bedeli: ısıtma sürerken menüde ya da kasabada 0,5-0,9 sn'lik tek tek kareler (önce en çok 0,2 sn).
+- Sınama ve sonucu: `bolum_hiz.gd`, `hizli.sh`, boss2, eski, degis, durus geçti.
+- Açık kalan: web, telefon, gerçek ekran kartı ve kalite 2'de ölçülmedi.
+
 ### 2026-12-31, 0.23.0: Kayıt güvenliği ve hata raporu
 - Yapılan: yazma hatası yakalanır ve ekranda söylenir; açılamayan ve daha yeni sürümlü kayıt ayrı adla saklanır; ayarlarda "Saves & report" ekranı (kaydı dosyaya alma, denetleyip onayla yükleme, saklananlar); tanınmayan eşya, ek ve taş kenarda durur; hata günlüğü ve kopyalanan rapor.
 - Neden: kullanıcı eksik listesinin yapılmasını istedi. Bozuk kaydın üstüne yazılıyor, tanınmayan eşya siliniyordu.

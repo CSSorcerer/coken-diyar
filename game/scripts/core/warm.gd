@@ -1,11 +1,17 @@
 extends RefCounted
 ## Perde arkası ısıtma (boot.gd): ekran kartı bir gölgelendiriciyi ilk çizimde derler, oyun o anda takılırdı.
 ## Sahnede kurulu her ayrı çizim türünden (saklı ya da boş olanlar dahil: yetenek, toz, leke, hayalet, ganimet) bir tane,
-## bir kez kahramanın ışığında, bir kez ışıksız yerde çizdirilir. Yeni efekt sahnede kuruluysa kendiliğinden ısınır.
+## bir kez kahramanın ışığında, bir kez fenersiz çizdirilir. Yeni efekt sahnede kuruluysa kendiliğinden ısınır.
+## Derleme ışığa ve çözünürlüğe göre ayrılır: ay ısınırken de yanmalı, küçültülmüş görüntü ayrıca ısınmalı (oyunda gerekenin aynısı olsun).
 
 const SMALL := 0.2
 const LAYER := 1 << 19 ## Yalnız ısınanların katmanı.
-const DARK := Vector3(-9, 0, -6) ## Işıkların erişmediği, kameranın gördüğü yer: ışıksız çeşit ayrıca derlenir.
+const DARK := 1 << 18 ## Fenerlerin aydınlatmadığı ısınanlar: fenersiz çeşit ayrıca derlenir.
+const SHRUNK := 0.85 ## Küçültülmüş görüntünün denendiği oran.
+const GAP := 0.1 ## Arka planda iki ısıtma arası (sn).
+
+static var busy := false ## Küçültülmüş görüntü daha ısınmadı: çözünürlük inmeden bitmesi beklenir (fx/auto_quality.gd).
+static var wanted := false ## Aygıt yavaş, çözünürlük inecek: kasabada oynanırken de ısıtılır.
 
 static func run(main: Node, tell := Callable()) -> void:
 	var tree := main.get_tree()
@@ -21,64 +27,108 @@ static func run(main: Node, tell := Callable()) -> void:
 				kinds[key] = [source, mesh]
 				for part: String in parts:
 					known[part] = true
+	# Isınanlar küçük bir yan görüntünün içinde durur: aynı dünyadadırlar, ama asıl kamera onları yalnız şimdi görür.
+	var side := SubViewport.new()
+	side.size = Vector2i(64, 64)
+	side.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	main.add_child(side)
+	var all: Array[Node3D] = []
+	for kind: Array in kinds.values():
+		for layer: int in [LAYER, DARK]:
+			var node := Node3D.new()
+			var shape := _copy(kind[0], kind[1], Transform3D(Basis.from_scale(Vector3.ONE * SMALL), Vector3.ZERO))
+			shape.layers = layer
+			node.add_child(shape)
+			node.visible = false
+			side.add_child(node)
+			all.append(node)
+	for lamp: Light3D in main.find_children("*", "Light3D", true, false):
+		lamp.layers |= LAYER
+		if not lamp is DirectionalLight3D: # Ay ikisini de aydınlatır.
+			lamp.light_cull_mask &= ~DARK
 	# Kamera bu sırada yalnız ısınanları görür: sahnenin kendisi derlemeyi tek kareye yığmaz.
 	var camera := main.get_viewport().get_camera_3d()
-	var lamps := main.find_children("*", "OmniLight3D", true, false) + main.find_children("*", "SpotLight3D", true, false)
-	for lamp: Light3D in lamps:
-		lamp.layers |= LAYER
-	var sight := camera.cull_mask
-	camera.cull_mask = LAYER
-	for n in kinds.size():
-		var source: Node = kinds.values()[n][0]
-		var pair: Array[Node3D] = []
-		for offset: Vector3 in [Vector3.ZERO, DARK]:
-			var node := _copy(source, kinds.values()[n][1], Transform3D(Basis.from_scale(Vector3.ONE * SMALL), hero.global_position + offset))
-			node.layers = LAYER
-			main.add_child(node)
-			pair.append(node)
+	var sight := camera.cull_mask & ~(LAYER | DARK)
+	camera.cull_mask = LAYER | DARK
+	for n in all.size():
+		all[n].global_position = hero.global_position
+		all[n].visible = true
 		await tree.process_frame
-		for node in pair:
-			node.queue_free()
+		all[n].visible = false
 		if tell.is_valid():
-			tell.call(float(n + 1) / kinds.size())
-	camera.cull_mask = sight
-	for lamp: Light3D in lamps:
-		if is_instance_valid(lamp):
-			lamp.layers &= ~LAYER
+			tell.call(float(n + 1) / all.size())
 	# Yavaş aygıtta çözünürlük kendiliğinden iner (fx/auto_quality.gd): küçük görüntünün büyütülmesi de ilk kez burada olsun.
 	var view := main.get_viewport()
 	var size := view.scaling_3d_scale
-	view.scaling_3d_scale = size * 0.85
+	view.scaling_3d_scale = size * SHRUNK
 	await tree.process_frame
 	await tree.process_frame
 	view.scaling_3d_scale = size
+	camera.cull_mask = sight
 	await tree.process_frame
+	if size == 1.0 and not camera.get_world_3d().environment.glow_enabled:
+		_shrunk(main, side, all, hero)
+	else:
+		side.queue_free()
+
+## Parlama kapalıyken küçültülmüş görüntü bütün çizimlerin başka derlemesidir. Açılış uzamasın diye oyun
+## duruyorken (menü) yan görüntüde birer birer ısınır; oynanırken yalnız gerekiyorsa ve kasabada. Bölgede hiç.
+static func _shrunk(main: Node, side: SubViewport, all: Array[Node3D], hero: Node3D) -> void:
+	busy = true
+	wanted = false
+	var tree := main.get_tree()
+	side.scaling_3d_scale = SHRUNK
+	var eye := Camera3D.new()
+	eye.cull_mask = LAYER | DARK
+	side.add_child(eye)
+	for node in all:
+		await tree.create_timer(GAP).timeout
+		while is_instance_valid(main) and not tree.paused and not (wanted and main.town.inside):
+			await tree.process_frame
+		if not is_instance_valid(side): # Sahne yeniden kuruldu.
+			busy = false
+			return
+		eye.global_position = hero.global_position + Vector3(0, 6, 6)
+		eye.look_at(hero.global_position)
+		node.global_position = hero.global_position
+		node.visible = true
+		side.render_target_update_mode = SubViewport.UPDATE_ONCE
+		await tree.process_frame
+		if not is_instance_valid(side):
+			busy = false
+			return
+		node.visible = false
+	side.queue_free()
+	busy = false
 
 static func _mesh_of(source: Node) -> Mesh:
 	if source is MultiMeshInstance3D:
 		return source.multimesh.mesh if source.multimesh else null
-	return source.mesh if source is MeshInstance3D and source.skin == null else null
+	return source.mesh if source is MeshInstance3D or source is CPUParticles3D else null # İskeletli ağ da aynı derlemeyle çizilir.
 
 ## Aynı anahtar aynı derlemedir: çizim yolu + yüzeylerin gölgelendiricisi (hazır malzemede kendisi).
 static func _key(source: Node, mesh: Mesh) -> String:
 	var out := "m"
 	if source is MultiMeshInstance3D:
 		out = "c%d%d" % [int(source.multimesh.use_colors), int(source.multimesh.use_custom_data)]
+	elif source is CPUParticles3D:
+		out = "c11"
 	for s in mesh.get_surface_count():
 		var mat: Material = source.material_override if source.material_override else (source.get_surface_override_material(s) if source is MeshInstance3D and source.get_surface_override_material(s) else mesh.surface_get_material(s))
 		if mat is ShaderMaterial and mat.shader:
 			out += "|" + str(mat.shader.get_rid().get_id())
 		elif mat is BaseMaterial3D:
-			out += "|%d.%d.%d.%d.%d" % [mat.transparency, mat.blend_mode, mat.shading_mode, int(mat.vertex_color_use_as_albedo), mat.billboard_mode]
+			out += "|%d.%d.%d.%d.%d.%d.%d" % [mat.transparency, mat.blend_mode, mat.shading_mode, int(mat.vertex_color_use_as_albedo), mat.billboard_mode, mat.cull_mode, int(mat.disable_fog)]
 	return out if out.contains("|") else ""
 
 static func _copy(source: Node, mesh: Mesh, at: Transform3D) -> Node3D:
 	var node: GeometryInstance3D
-	if source is MultiMeshInstance3D:
+	if not source is MeshInstance3D: # Toz zerreleri de çoğul çizilir.
+		var many: MultiMesh = source.multimesh if source is MultiMeshInstance3D else null
 		var one := MultiMesh.new()
-		one.transform_format = source.multimesh.transform_format
-		one.use_colors = source.multimesh.use_colors
-		one.use_custom_data = source.multimesh.use_custom_data
+		one.transform_format = many.transform_format if many else MultiMesh.TRANSFORM_3D
+		one.use_colors = many == null or many.use_colors
+		one.use_custom_data = many == null or many.use_custom_data
 		one.mesh = mesh
 		one.instance_count = 1
 		one.set_instance_transform(0, at)

@@ -146,11 +146,18 @@ func _draw_swarm(delta: float) -> void:
 		var def: Dictionary = swarm.defs[id]
 		var size: float = def.get("olcek", [1.25, 1.7, 2.2][swarm.champion[i]])
 		var d := swarm.look[i]
+		var seen := _seen(p)
+		d["gorunmez"] = not seen
+		if not seen and swarm.awake[i] == 0 and d.has("size"): # Ekran dışında uyuyan canlandırılmaz.
+			d["at"] = p
+			d["speed"] = 0.0
+			_shade.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ZERO), p))
+			continue
 		Anim.advance(d, swarm, i, delta, player.position)
 		d["tint"] = _tint(i)
 		size *= float(swarm.mind[i].get("boy", 1.0))
 		d["size"] = size * float(def.get("model_olcek", 1.0))
-		if not _seen(p):
+		if not seen:
 			_shade.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ZERO), p))
 			continue
 		_shade.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * size * 0.8), p + Vector3(0, 0.05, 0)))

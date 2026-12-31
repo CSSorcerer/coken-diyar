@@ -2,6 +2,7 @@ extends Node
 ## Kare hızı düşükse görüntüyü adım adım hafifletir (GDD 11): önce çözünürlük, sonra kalite.
 
 const Settings := preload("res://game/scripts/core/settings.gd")
+const Warm := preload("res://game/scripts/core/warm.gd")
 const WINDOW := 2.0 ## Ölçüm süresi (sn).
 const SLOW := 1.0 / 45.0
 const CRAWL := 1.0 / 25.0 ## Bu kadar yavaşsa adım adım beklenmez, kalite hemen iner.
@@ -31,7 +32,9 @@ func _process(delta: float) -> void:
 	_bad = _bad + 1 if mean > SLOW else 0
 	_time = 0.0
 	_frames = 0
-	if _bad >= 2:
+	if _bad >= 2 and Warm.busy: # Isınmadan inerse her çizim dövüşün ortasında yeniden derlenir.
+		Warm.wanted = true
+	elif _bad >= 2:
 		_bad = 0
 		_rest = 1.5
 		var before := level

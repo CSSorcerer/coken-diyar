@@ -13,6 +13,7 @@ const KINDS := {
 	"cagir_uyandir": preload("res://game/scripts/enemies/moves/cagir_uyandir.gd"),
 	"ibre_supur": preload("res://game/scripts/enemies/moves/ibre_supur.gd"), "zaman_dur": preload("res://game/scripts/enemies/moves/zaman_dur.gd"),
 	"geri_sar": preload("res://game/scripts/enemies/moves/geri_sar.gd"), "isinlan_vur": preload("res://game/scripts/enemies/moves/isinlan_vur.gd"),
+	"tasnif": preload("res://game/scripts/enemies/moves/tasnif.gd"), "bant_akit": preload("res://game/scripts/enemies/moves/bant_akit.gd"),
 }
 const Last := preload("res://game/scripts/enemies/last_master.gd")
 const OWN := {"BOS_005": preload("res://game/scripts/enemies/sorting_engine.gd"), "BOS_006": preload("res://game/scripts/enemies/stray_house.gd")} ## Ek bossların hamleden bağımsız kuralı: tick, holds, open.

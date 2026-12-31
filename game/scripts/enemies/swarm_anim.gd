@@ -4,7 +4,7 @@ extends RefCounted
 const PoseBank := preload("res://game/scripts/enemies/pose_bank.gd")
 const BLEND := 0.12 ## Klipler arası geçiş (sn).
 const SHOT_LEAD := 0.5 ## Gözcü'nün patlatma anı, klibin başından (sn).
-const LOOPS := ["idle", "run", "ready", "charge", "yer", "pervane", "circle", "stunned", "crawl", "rush", "wait", "stay", "bare", "bare_run"]
+const LOOPS := ["idle", "run", "ready", "charge", "yer", "pervane", "circle", "stunned", "crawl", "rush", "wait", "stay", "bare", "bare_run", "jam"]
 const HOLDS := ["hide", "freeze"] ## Karşılığı yoksa durulan klipler; ötekiler saldırıya döner.
 
 ## `d`: canavarın görünüm hafızası; ilk çağrıda dolar.

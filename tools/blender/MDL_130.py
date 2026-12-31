@@ -205,9 +205,9 @@ def makine():
     # ---- Saklılar: dokuz mektupluk yelpaze, tek ışıklı göz
     for k in range(9): a = -1.15 + 2.3 * k / 8; q = DC + V((math.sin(a) * 1.12, -.10 * math.cos(a), -.55 + 1.05 * math.cos(a))); m = yonel(q, (math.sin(a) * .5, -1, .55)) @ Matrix.Rotation(-a * .80, 4, "Z"); K(tr(zarf_(YENI, .29, .20, .004), m), "deste"); b.isi(tr(kase([(.042, .006), (.030, .016), (0, .018)], SEAL, 6, True), m), "deste")
     c = goz_yer(BOS_R, BOS_C, -.18); w, h_ = CP / 2 - .014, RP / 2 - .015; b.isi(quad4([goz_yer(BOS_R, BOS_C, -.18, x, y) for x, y in ((-w, -h_), (w, -h_), (w, h_), (-w, h_))], NUR_), "isik")
-    for s in (-1, 1): b.isi(quad4([goz_yer(BOS_R, BOS_C, d_, s * w * .99, y) for d_, y in (((-.18, -h_), (-.02, -h_), (-.02, h_), (-.18, h_)) if s < 0 else ((-.02, -h_), (-.18, -h_), (-.18, h_), (-.02, h_)))], GL1), "isik")
+    for s in (-1, 1): b.isi(quad4([goz_yer(BOS_R, BOS_C, d_, s * w * .99, y) for d_, y in (((-.18, -h_), (-.02, -h_), (-.02, h_), (-.18, h_)) if s > 0 else ((-.02, -h_), (-.18, -h_), (-.18, h_), (-.02, h_)))], GL1), "isik")
     b.isi(quad4([goz_yer(BOS_R, BOS_C, d_, x, -h_ * .99) for x, d_ in ((-w, -.02), (w, -.02), (w, -.18), (-w, -.18))], GL1), "isik")
-    for x0, x1, y0, y1 in ((-w - .02, w + .02, h_, h_ + .022), (-w - .02, w + .02, -h_ - .022, -h_), (-w - .022, -w, -h_, h_), (w, w + .022, -h_, h_)): b.isi(quad4([goz_yer(BOS_R, BOS_C, .036, x, y) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))], NUR_), "isik")
+    for x0, x1, y0, y1 in ((-w - .028, w + .028, h_, h_ + .028), (-w - .028, w + .028, -h_ - .028, -h_), (-w - .028, -w, -h_, h_), (w, w + .028, -h_, h_)): b.isi(quad4([goz_yer(BOS_R, BOS_C, .046, x, y) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))], NUR_), "isik")
     klipler(b); return b.kapat()
 
 def quad4(pts, mat):
@@ -313,7 +313,7 @@ def klipler(b):
         p = ekle(soluk(t, 1, .4), BAS, BO(.30 * c - .30 * r, .18 * wave(t, 3) * r, .55 * c - .36 * r, 0, .50 * c + .02 * r, 0, .16 * wave(t, 5) * r), {"govde": (.08 * c - .08 * r + .10 * d, .012 * wave(t, 11) * r, 0), "govde.p": (sh, .04 * r - .08 * d, -.05 * c + .05 * r - .05 * d), "can": (.16 * wave(t, 10) * r, .40 * wave(t, 7) * r, 0), "pres.p": (0, 0, -.12 * c + .52 * r - .70 * d), "pres": (0, 0, 2.4 * r), "pres_kol": (0, 0, .30 * r), "kapak": ac(.35 * r * (.6 + .4 * wave(t, 6)))["kapak"], "goz.s": (1 - .1 * c + .16 * r,) * 2 + (1 - .7 * c + .16 * r,)})
         k = max(.02, .7 * r); p["kor.s"] = (k, k, k); donen(p, 14 * key(t, (.40, 0), (1, 1)), m=8 * key(t, (.40, 0), (1, 1))); return kur(p, yol(t, (0, WR), (.20, (-1.15, -.85, 1.40)), (.44, (-1.15, -.85, 1.38)), (.56, (-1.70, -.30, 2.70)), (.80, (-1.72, -.30, 2.75)), (1, WR)) + V((sh, 0, 0)), yol(t, (0, TD), (.44, TD), (.56, (-.5, -.4, .8)), (.80, (-.5, -.4, .8)), (1, TD)), goz=[key(t, (.02 + .02 * k_, 1), (.12 + .02 * k_, 0), (.45, 0), (.50, 1)) for k_ in range(6)])
     # ---- Son
-    YOK_ON, BOS_ON, BOS_IC = goz_yer(YOK_R, YOK_C, .52, 0, .04), goz_yer(BOS_R, BOS_C, .30), goz_yer(BOS_R, BOS_C, -.13, 0, -.030)
+    YOK_ON, BOS_ON, BOS_IC = goz_yer(YOK_R, YOK_C, .52, 0, .04), goz_yer(BOS_R, BOS_C, .30), goz_yer(BOS_R, BOS_C, -.045, 0, -.034)
     TUT = V((-.03, .12, .66)) # Mektuptan bileğe: parmaklar zarfın üstünden kavrar
     def son(q):
         """Ölümün q'uncu saniyesi (0-8)."""

@@ -168,6 +168,10 @@ Etiket: Kodda doğrulandı (`endgame/`, `data/maps/MAP_020.json`, `map/mechanics
 - Ölünce yalnız o katın kolisi gider, altın kaybolmaz. Biten katın alınmamış kolisi kayıtta saklanır.
 - Her üç katta bir kural eklenir. Altı kural vardır, en çok üçü birden geçerlidir: Handle with Care, Do Not Bend, Postage Due, Overdue, Registered Post, Burn After Reading.
 
+**Ek bosslar (0.24.0, K-25), ana yolu kapatmazlar:**
+- **The Sorting Engine (BOS_005):** dairenin her beşinci katı onun salonudur (MAP_030). Zemin yedi şerittir: turuncuya baskı iner, altın güvenlidir. Bant durunca makine sıkışır ve daha çok hasar alır. Görev QST_030.
+- **No Fixed Address (BOS_006):** adresini unutmuş, yürüyen ev. Yalnız Nightmare ve Hell; o denemede Mother Vellum yenilince Edric QST_031'i verir, MAP_031 The Street That Fell'in taşı Act II kâğıdında uyanır. Pencere ışığı güvenli yerdir, kapısı açıkken zayıftır.
+
 **MAP_022 Lost Property:** gizli bölge. Sunken City'de ipten düşen çorabı bulunca dolabı kalıcı açılır.
 
 ## 12. Sanat ve ses
@@ -198,7 +202,6 @@ Etiket: Kodda doğrulandı.
 ## 14. Planlı ama yapılmamış
 Etiket: Yalnız GDD'de (kodda yok ya da yarım).
 
-- **BOS_005 ve BOS_006:** kayıtta `planned`; adları bile geçicidir, veri dosyaları yoktur, oyunda geçmezler.
 - **Yalnız Hell'den düşen "Final Notice" benzersizleri:** GDD 19'da altı tane yazılı, eşya verisinde yok.
 - **Çevre hikâyelerinin bir kısmı:** GDD 16'daki 46 satırdan bazılarının tepkisi yazılmamış ya da süsü hiç yok. Listesi o dosyadadır.
 - Eski seviye kartları (UPG, 9 kayıt), dalga sistemi (WAV_001) ve 9 eski yetenek `deprecated` durumundadır. Oyunun parçası değildir.

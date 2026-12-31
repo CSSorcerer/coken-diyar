@@ -13,6 +13,8 @@ const Ahead := preload("res://game/scripts/core/ahead.gd")
 const LOOK_EVERY := 2.0 ## Oyuncunun hangi perdede olduğuna bu aralıkla bakılır (sn).
 const REST := [3.0, 8.0, 20.0, 60.0] ## Başarısız indirmeden sonra bekleme (sn).
 
+const LAST := 5 ## Ana yolun son paketi; 6 ek boss'undur, yalnız taşı uyanınca iner.
+
 enum { IDLE, COMING, BROKEN, STALE } ## STALE: yayın yenilendi, sayfa tazelenmeli.
 
 var folder := "" ## Doluysa paketler buradan okunur (sınama; web dışında).
@@ -159,7 +161,7 @@ func _foresee() -> void:
 	var acts: Array[int] = []
 	for map: String in main.hero.waypoints:
 		acts.append(act_of(map))
-	acts.append_array([here, here + 1])
+	acts.append_array([here, here + 1] if here < LAST else [here])
 	acts.sort()
 	for act in acts:
 		if is_open(act):

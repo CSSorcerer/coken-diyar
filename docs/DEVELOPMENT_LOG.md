@@ -24,20 +24,27 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
-### 2026-12-31, 0.23.4: 1. ve 2. perdenin çevre hikâyeleri
+### 2026-12-31, 0.24.1: 1. ve 2. perdenin çevre hikâyeleri
 - Yapılan: GDD 16 tablosunun 1-6, 10-21, 45 ve 46. satırları süsü, tepkisi, izi ve sesiyle oyunda.
 - Neden: tabloda yazılıydı, çoğunun süsü ya da tepkisi yoktu.
 - Dokunulan sistemler: bölge mekaniği (`tales.gd`), 2. konak, yıkım (pul), mektup. Kayda yeni alan yok, `journey.heard` kullanılır. Yeni parça MDL_153, 154, 156; ses SFX_366, 367.
 - Sınama ve sonucu: `hikaye1_oyun`, `hikaye2_oyun` birkaç tohumla ve `tests/run.gd` 0 hata. Düşük kalitede girişte çizim 90-115 (sınır 150). Ekran resimlerine bakıldı.
 - Açık kalan: telefon ve zayıf bilgisayarda denenmedi, yeni sesler kulakla dinlenmedi.
 
-### 2026-12-31, 0.23.4: Kâbus ve Cehennem ekleri, altınla puan sıfırlama
+### 2026-12-31, 0.24.1: Kâbus ve Cehennem ekleri, altınla puan sıfırlama
 - Yapılan: 30 yeni ek (AFX_070-099, seviye 32-49); 31. seviyenin üstünde eski basamaklar seyrelir. Puan sıfırlamanın ilki ücretsiz kaldı, sonrakiler altınla. GAME_DESIGN bölüm 16'daki eskimiş hata satırı düzeldi.
 - Neden: 25. seviyeden sonra yeni ek yoktu, Cehennem'de düşen nadir eşyanın eklerinin %71'i ilk bölgelerin ekiydi; şimdi %32, yarısı yeni.
 - Dokunulan sistemler: ganimet, yetenek ekranı, denge verisi. Kayıt biçimi değişmedi.
 - Sınama ve sonucu: `tests/run.gd` üç pay 0 hata; yeni `tests/bolum_ekler.gd`. Benzetimle (insan denemesi değil) `tools/denge_dovus.gd`: Cehennem 1. perdede sıradan canavarın ölümü aynı, boss Kurye fenerle 92 → 77 sn, Tavuk Büyücüsü 127 → 104, Şövalye 183 → 110; 4. perde bossu 40 → 32; Kâbus 3. perde bossu 74 → 61.
 - Ayrıca: `yol4_oyun.gd` kahramanı artık hikâyenin tam yanına koyar (0.23.0 düzeltmesine ek; benzer düzeltmeyle 24 koşuda 0 hata).
 - Açık kalan: bosslar benzetimde %15-40 hızlı ölüyor, boss çarpanlarına dokunulmadı. İnsan denemesi yok.
+
+### 2026-12-31, 0.24.0: İki ek boss
+- Ne: BOS_005 The Sorting Engine (Dead Letter Office, her 5. kat; MAP_030, QST_030, ITM_230-232) ve BOS_006 No Fixed Address (Nightmare/Hell; MAP_031, QST_031, ENM_045, ITM_233-235). Kendi modelleri (MDL_130-132), 40 ses, 4 müzik, ölüm sahneleri, paket 6.
+- Neden: kullanıcı planlı iki boss'un yapılmasını istedi; tasarım geliştirmenindir (K-25).
+- Sınama: `hizli.sh`, `boss5_oyun` (beş kahraman, üç zorluk), `boss6_oyun` (beş kahraman Nightmare ve Hell; birleştirmeden sonra beşi), `boss2`, `boss3`, `sonrasi`, `son`, `eski`, `degis`. Bot süreleri: makine Normal 106-144, Nightmare 59-170, Hell 50-107 sn; ev Nightmare 59-158, Hell 57-189 sn. En ağır tek darbe canın %34'ü.
+- İş sırasında düzeltilen: ayıklama hamlesindeki `kez` motorun dövüş boyu hakkıyla karışıyordu, asıl hamle dövüşte en çok 3 kez geliyordu (`dalga` oldu).
+- Açık kalan: insan oynamadı; sesler kulakla dinlenmedi; gerçek telefon ve zayıf bilgisayarda denenmedi. `boss4_oyun` ana dalda da düşüyor.
 
 ### 2026-12-31, 0.23.3: Yazı boyu ve renk körlüğü işaretleri
 - Yapılan: Ayarlar'a Readability sayfası: üç yazı boyu ve renk körlüğü işaretleri (nadirlik baklavaları ve sözcüğü, ▲▼ karşılaştırma, can artı / mana baklava, taralı ve çift konturlu tehlike).

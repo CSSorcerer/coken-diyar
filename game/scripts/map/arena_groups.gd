@@ -1,9 +1,17 @@
 extends RefCounted
 ## 2. ve 3. perde boss arenaları (GDD 17): dövüş alanı açık kalır, hikâye halkada ve kıyıdadır. Mezarlık arenası prop_groups.gd'dedir.
 
+## Ayıklama salonunda arka sıra göz duvarınındır (map/sorting_hall.gd): oraya başka parça dikilmez.
+static func landmarks(f: RefCounted) -> void:
+	for x: int in f.grid.width:
+		f.solid[Vector2i(x, 0)] = "goz_duvari"
+
 static func place(f: RefCounted) -> void:
 	if f.style == "okuma_halkasi":
 		_reading(f)
+	elif f.style == "tasnif":
+		_hall(f)
+		return
 	else:
 		_lake(f)
 	_edge(f)
@@ -83,3 +91,37 @@ static func _edge(f: RefCounted) -> void:
 				f.put(holds if f.chance(0.45) else f.rubble(), at, side.x * 0.6 + f.rng.randf_range(-0.3, 0.3), side.y * 0.6 + f.rng.randf_range(-0.3, 0.3))
 				f.open_tiles.erase(at)
 				break
+
+## Ayıklama salonu: şeritlerin üstü boştur, çünkü baskı oraya iner. Bandın başında sırasını bekleyen desteler, ortadaki "bulunamadı" şeridinde
+## dökülmüş dağ. İki yandaki galeri bekleme yeridir: banko, numara makinesi, fener; kimse çağrılmamış, bekleyenlerin mektupları bankoda kalmış.
+static func _hall(f: RefCounted) -> void:
+	for lane in 7:
+		var at := Vector2i(lane * 2 + int(lane > 3), 1)
+		f.put("mektup_yigini_1" if lane == 3 else ("mektup_yigini_0" if lane % 2 else "mektup_yigini_2"), at, 0.35 if lane != 3 else 1.0, -0.35, f.rng.randf_range(-20, 20), 1.15 if lane == 3 else 0.9)
+		f.open_tiles.erase(at)
+		if lane % 2: # Levhanın altındaki lamba.
+			f.out.append(["isik", (lane - 3) * 4.0, -9.75, 0.0, 0.62, 3.25])
+	var high: int = f.grid.height
+	for side: int in [-1, 1]:
+		for y in range(0, high + 1): # Kopuk parça galerinin üstüne düşmez.
+			for far in range(1, 4):
+				f.solid[_gallery(f, side, far, y)] = "galeri"
+		for y in range(1, high):
+			for far in [2, 3]:
+				f.put("zemin_%d" % f.rng.randi_range(0, 15), _gallery(f, side, far, y), 0, 0, 90.0 * f.rng.randi_range(0, 3), 1.0, -0.3)
+			var at := _gallery(f, side, 2, y)
+			match y % 5:
+				1:
+					f.put("fener", at, side * 0.5, 0.0, 90.0 + side * 90.0, 1.0, -0.3)
+				2, 4:
+					f.put("bekleme_bankosu", at, side * 0.4, 0.0, -90.0 * side, 1.0, -0.3)
+					if y % 5 == 4:
+						f.put("mektup_yigini_0", at, side * 0.5, 0.95, f.rng.randf_range(-30, 30), 0.7, -0.3)
+				3:
+					f.put("numara_makinesi" if y < 5 else "regulator", at, side * 0.5, 0.0, -90.0 * side, 1.0, -0.3)
+	for x: int in [2, 5, 8, 11]: # Salonun ağzı: kopmuş döşeme.
+		if f.chance(0.7):
+			f.put(f.rubble(), Vector2i(x, high), 0.0, -0.4, INF, 0.9, -0.2)
+
+static func _gallery(f: RefCounted, side: int, far: int, y: int) -> Vector2i:
+	return Vector2i(-far if side < 0 else int(f.grid.width) - 1 + far, y)

@@ -1,0 +1,31 @@
+{
+ "id": "ITM_232",
+ "ad": "Boş Adres",
+ "yuva": "muska",
+ "seviye": 33,
+ "gerekli_seviye": 25,
+ "temel": {
+  "stat": "can",
+  "artis": 0.12
+ },
+ "boyut": [
+  1,
+  1
+ ],
+ "simge": {
+  "tur": "amulet",
+  "renk": "e8dcc0",
+  "malzeme": "paper"
+ },
+ "sabit": {
+  "direnc_hepsi": 0.1,
+  "yetenek_bekleme": -0.06
+ },
+ "resim": "ESYA",
+ "etki": {
+  "tur": "son_nefes",
+  "bekleme": 80,
+  "can": 0.35
+ },
+ "yalniz_boss": "BOS_005"
+}

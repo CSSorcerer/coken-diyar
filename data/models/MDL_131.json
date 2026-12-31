@@ -1,0 +1,25 @@
+{
+ "id": "MDL_131",
+ "ad": "Boyanmış Adressiz Ev",
+ "sahip": "BOS_006",
+ "betik": "tools/blender/MDL_131.py",
+ "dosya": "assets/models/MDL_131.glb",
+ "ucgen_butce": 6000,
+ "klipler": [
+  "idle",
+  "run",
+  "stomp",
+  "breath",
+  "tiles",
+  "invite",
+  "cast",
+  "stamp",
+  "rush",
+  "daze",
+  "hurt",
+  "stage",
+  "die",
+  "stay"
+ ],
+ "kemik_en_cok": 32
+}

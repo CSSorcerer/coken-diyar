@@ -34,7 +34,7 @@ static func learn(id: String, road: Variant) -> void:
 	var end: Variant = road.get("son")
 	son = end if end != null else ""
 	var fell: Variant = road.get("boss" if road is Dictionary else "bosses")
-	bosses = (fell as Array).size() if fell is Array else 0
+	bosses = (load("res://game/scripts/core/acts.gd") as GDScript).all().filter(func(plan: Dictionary) -> bool: return fell.has(plan["boss"])).size() if fell is Array else 0 # Ek boss köyü büyütmez.
 	RenderingServer.global_shader_parameter_set("goz_altin", gold())
 
 ## Dünyanın adı: "" ilk deneme, "1", "1b", "2", "teslim", "iade".

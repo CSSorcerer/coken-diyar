@@ -69,6 +69,8 @@ func _setup_quests() -> void:
 	var quests: RefCounted = main.quests
 	quests.defs = quests.ready(Db.all("QST_"), Db.has_id)
 	quests.beaten = main.hero.journey.bosses
+	quests.tier = main.Hero.World.tier
+	quests.depth = main.hero.journey.kat
 	quests.restore(Save.read().get("kahraman", {}).get("gorevler", {}))
 	main.swarm_view.swarm.removed.connect(func(_at: Vector3, data: Dictionary, _dropped: bool) -> void:
 		quests.on_kill(data["id"], data.get("sampiyon", false)))
@@ -82,7 +84,7 @@ func _fell(at: Vector3, data: Dictionary, _dropped: bool) -> void:
 	_check_clear.call_deferred()
 	_leave_part(at, data["id"])
 	if data.has("evre_esikleri"):
-		_boss_fell()
+		_boss_fell(data["id"])
 	elif randf() < float(_post["sampiyon_sans" if data.get("sampiyon", false) else "sans"]):
 		_leave_letter(at)
 
@@ -102,9 +104,10 @@ func _check_clear() -> void:
 		main.quests.on_clear(main.map_id)
 
 ## Arenadaki boss öldü: önce sessizlik, sonra perde sözü, sonra ileri yol.
-func _boss_fell() -> void:
+func _boss_fell(id: String) -> void:
 	var act := Acts.arena_of(main.map_id)
 	if act == 0:
+		_extra_fell(id)
 		return
 	var journey: RefCounted = main.hero.journey
 	var boss: String = Acts.act(act)["boss"]
@@ -117,8 +120,30 @@ func _boss_fell() -> void:
 	if way_on() != "":
 		_open_at = hush
 
+## Ek boss (GDD 17): perdeyi kapatmaz; yenildiği yazılır, görevi sayar, kendi yerindeyse konağın yolu açılır.
+func _extra_fell(id: String) -> void:
+	if not Acts.extras(Db).any(func(e: Dictionary) -> bool: return e["boss"] == id):
+		return
+	var journey: RefCounted = main.hero.journey
+	journey.mark(journey.bosses, id)
+	main.quests.on_boss(id)
+	main.save_game.call_deferred()
+	var here := Acts.extra_of(Db, main.map_id)
+	if not here.is_empty():
+		_open_at = float(here.get("sessizlik_sn", HUSH))
+
+## Görevi alınan ek boss'un taşı uyanır (GDD 17 "Ek bosslar").
+func _wake_stones() -> void:
+	for e: Dictionary in Acts.extras(Db):
+		if e.has("konak") and main.quests.status(e["gorev"]) != "yok" and not main.hero.waypoints.has(e["harita"]):
+			main.hero.waypoints.append(e["harita"])
+			main.town.say(tr("UI_EXTRA_OPEN") % tr(String(e["harita"]) + "_NAME"), 5.0)
+
 ## Arenadan ileriye giden yol; sıradaki perde açık değilse "".
 func way_on() -> String:
+	var extra := Acts.extra_of(Db, main.map_id)
+	if not extra.is_empty():
+		return extra["konak"] if extra.has("konak") and main.hero.journey.bosses.has(extra["boss"]) else ""
 	var act := Acts.arena_of(main.map_id)
 	if act == Acts.all().size() and main.hero.journey.bosses.has(Acts.act(act)["boss"]) and Db.has_id(Acts.act(act)["konak"]):
 		return Acts.act(act)["konak"] # Son perde: yol eve döner.
@@ -128,6 +153,8 @@ func way_on() -> String:
 
 func _open_way() -> void:
 	main.exit_at = main.room.farthest(main.start_at)
+	if main.traps.land.by.has("sokak"): # Oturan ev yolun üstünde kalmasın.
+		main.exit_at = main.traps.land.by["sokak"].way_out(main.exit_at)
 	main.room.protect(main.exit_at)
 	main.exit_marker.position = main.exit_at
 	main.exit_marker.visible = not main.town.inside
@@ -194,6 +221,7 @@ func _process(delta: float) -> void:
 	if not main.town.inside:
 		speech.hush()
 		return
+	_wake_stones()
 	_listen()
 
 ## Yanına varılan kişi konuşur; uzaklaşınca susar. Tabela da böyle okunur.

@@ -1,0 +1,29 @@
+{
+ "id": "ENM_045",
+ "ad": "Kaçak Sandalye",
+ "can": 16,
+ "hiz": 3.3,
+ "hasar": 11,
+ "tecrube": 0.8,
+ "model": "MDL_132",
+ "model_klip": {
+  "ready": "windup",
+  "charge": "rush"
+ },
+ "hucum_hizi": 9.0,
+ "hazirlik": 0.7,
+ "hucum_sure": 0.55,
+ "hucum_bekleme": 3.0,
+ "hucum_menzil": 5,
+ "carpma_sersem": 1.6,
+ "ganimetsiz": true,
+ "direnc": {
+  "ates": -0.25
+ },
+ "olum": {
+  "tur": "yikil",
+  "parca": 4,
+  "iz": "tahta"
+ },
+ "taktik": "kusat"
+}

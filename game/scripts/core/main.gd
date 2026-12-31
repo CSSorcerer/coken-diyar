@@ -193,9 +193,9 @@ func _setup_loot(denge: Dictionary) -> void:
 		ground_loot.radius = player.stats.value("toplama", Db.get_data(class_id)["toplama_yaricap"])
 		hero.refresh())
 	swarm_view.swarm.removed.connect(func(at: Vector3, data: Dictionary, fell: bool) -> void:
+		at += Vector3(0, 0, float(data.get("ganimet_m", 0.0))) # Oturan evin altında kalmasın.
 		var where: Vector3 = room.nearest_safe(at) if fell or not room.is_walkable(at) else at
-		# Arenada geçit yok: boss her zaman dönüş tomarı bırakır.
-		if data.has("evre_esikleri"):
+		if data.has("evre_esikleri"): # Arenada geçit yok: boss her zaman dönüş tomarı bırakır.
 			ground_loot.drop({"tur": "donus"}, where)
 		for entry in loot.drops(data, player.stats.total("sans")):
 			ground_loot.drop(entry, where))

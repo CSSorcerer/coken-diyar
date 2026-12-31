@@ -10,7 +10,10 @@ const Act3 := preload("res://game/scripts/fx/deaths_act3.gd")
 const Act4 := preload("res://game/scripts/fx/deaths_act4.gd")
 const Foreman := preload("res://game/scripts/fx/deaths_foreman.gd")
 const Vellum := preload("res://game/scripts/fx/deaths_vellum.gd")
+const Engine_ := preload("res://game/scripts/fx/deaths_engine.gd")
 const Keeper := preload("res://game/scripts/fx/deaths_keeper.gd")
+const StreetView := preload("res://game/scripts/enemies/stray_house_view.gd")
+const House := preload("res://game/scripts/fx/deaths_house.gd")
 const Act2View := preload("res://game/scripts/enemies/act2_view.gd")
 const Act3View := preload("res://game/scripts/enemies/act3_view.gd")
 const Act4View := preload("res://game/scripts/enemies/act4_view.gd")
@@ -28,8 +31,11 @@ var _cooling: Array[Dictionary] = [] ## Rengi sönen parçalar: göz, fener.
 var _boss := {} ## Bekçi'nin ölüm sahnesi.
 var vellum := Vellum.new()
 var foreman := Foreman.new()
+var engine := Engine_.new() ## Ayıklama Makinesi: yaptıkları ve ölümü.
 var deeds3 := Act3View.new() ## 3. bölüm canavarlarının yaptıkları.
 var deeds4 := Act4View.new() ## 4. bölüm canavarlarının yaptıkları.
+var street := StreetView.new() ## Adressiz Ev'nin yaptıkları.
+var house := House.new()
 var deeds := Act2View.new() ## 2. bölüm canavarlarının yaptıkları.
 
 func start() -> void:
@@ -39,6 +45,9 @@ func start() -> void:
 	deeds3.start(s)
 	deeds4.start(s)
 	foreman.start(s)
+	street.start(s)
+	house.start(s)
+	engine.start(s)
 	_gather()
 
 func enter() -> void:
@@ -47,6 +56,9 @@ func enter() -> void:
 	vellum.clear()
 	deeds.enter()
 	foreman.clear()
+	street.enter()
+	house.clear()
+	engine.enter()
 	deeds3.enter()
 	deeds4.enter()
 	_gather()
@@ -78,6 +90,9 @@ func tick(delta: float) -> void:
 	deeds3.tick(delta)
 	deeds4.tick(delta)
 	foreman.tick(delta)
+	street.tick(delta)
+	house.tick(delta)
+	engine.tick(delta)
 	for n in range(_cooling.size() - 1, -1, -1):
 		var c := _cooling[n]
 		c["t"] += delta
@@ -104,7 +119,7 @@ func _died(at: Vector3, data: Dictionary, fell: bool) -> void:
 		s.puff(at + Vector3(0, -0.3, 0), 3, 0.9, 0.4)
 		return
 	var d: Dictionary = data["look"]
-	if not d.has("size") or not s.seen(at, 17.0):
+	if not d.has("size") or not s.seen(at, 17.0 if not data.has("evre_esikleri") else 40.0):
 		return
 	d["sicak"] = 1.0
 	d["yara"] = 1.0
@@ -140,6 +155,10 @@ func _died(at: Vector3, data: Dictionary, fell: bool) -> void:
 			vellum.begin(at, d)
 		"asansor":
 			foreman.begin(at, d)
+		"ev":
+			house.begin(at, d)
+		"makine":
+			engine.begin(at, d)
 		_:
 			Act4.kit(body).died(self, body, at, d)
 	if d.has("kor"):

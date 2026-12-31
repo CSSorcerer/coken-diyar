@@ -46,7 +46,11 @@ func _pick(weights: Dictionary) -> String:
 ## Sabit özellikli eşyalar: benzersiz (altın) ya da set (yeşil). `zorluk` yazan yalnız o denemede düşer (Final Notice).
 func fixed_items(rarity: String) -> Array:
 	return items.keys().filter(func(id: String) -> bool:
-		return items[id].has("sabit") and items[id].has("set") == (rarity == "set") and items[id].get("zorluk", Difficulty.now) == Difficulty.now and _ours(id))
+		return items[id].has("sabit") and items[id].has("set") == (rarity == "set") and items[id].get("zorluk", Difficulty.now) == Difficulty.now and not items[id].has("yalniz_boss") and _ours(id)) # Ek boss'un eşyası yalnız ondan düşer.
+
+## Yalnız bu boss'un bıraktığı adlı eşyalar (`yalniz_boss`).
+func own_items(boss: String) -> Array:
+	return items.keys().filter(func(id: String) -> bool: return items[id].get("yalniz_boss", "") == boss and _ours(id))
 
 ## Taban olabilecekler: adlı değil, taş ya da rün değil.
 func base_items(slot := "") -> Array:
@@ -179,6 +183,10 @@ func drops(monster: Dictionary, luck: float) -> Array[Dictionary]:
 		# Boss her zaman adlı bir eşya bırakır.
 		if n == 0 and boss:
 			rarity = "benzersiz" if boss_sure >= 1.0 or rng.randf() < boss_sure else "nadir"
+		if n == 0 and boss and rarity == "benzersiz" and not own_items(monster.get("id", "")).is_empty():
+			var mine := own_items(monster.get("id", ""))
+			out.append(_entry({"item": mine[rng.randi_range(0, mine.size() - 1)], "nadirlik": "benzersiz", "ekler": [], "tanimli": true, "seviye": at}))
+			continue
 		out.append(_entry(make_item(rarity, at)))
 	if due:
 		out = out.filter(func(e: Dictionary) -> bool: return e["tur"] != "altin")

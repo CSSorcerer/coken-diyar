@@ -9,7 +9,7 @@ Hikâyesi 16'da. Sayıların tek yeri veri dosyalarıdır (taslak: `data_taslak/
 | 4 The Minute Before | MAP_019 Low Tide Relay | MAP_004 → MAP_006 → MAP_005 → MAP_021 | BOS_004 The Last Postmaster | 19-25 |
 | oyun sonu | (konak 4) | MAP_020 Dead Letter Office, gizli MAP_022 Lost Property | - | 25-60 |
 
-**Karar:** planlı üç tema (Batık Şehir, Kül Ocağı, Saat Kulesi) tek perdede birleşti. Kıyı → mektupların yakıldığı ocak → ocağın döndürdüğü saat: aynı makinenin üç katı. Finalin adı MAP_021. BOS_005 ve BOS_006 planlı kalır; oyunda sözleri geçmez.
+**Karar:** planlı üç tema (Batık Şehir, Kül Ocağı, Saat Kulesi) tek perdede birleşti. Kıyı → mektupların yakıldığı ocak → ocağın döndürdüğü saat: aynı makinenin üç katı. Finalin adı MAP_021. BOS_005 ve BOS_006 perde boss'u değildir: ana yolu kapatmayan ek bosslardır (aşağıda "Ek bosslar").
 
 **Fenerli Köy ana ev olarak kalır:** nitelik sıfırlama, büyük sandık ve bilge yalnız oradadır. Her perdede küçük bir **konak** (relay) vardır: 12x12, savaşsız, satıcı + şifacı + sandık + geçit taşı + Wren. Konağın planı haritasının kendi dosyasındadır (`data/maps/MAP_011.json`: `izgara, sus, kisiler, sandik, gecit, kapi, tabela`; taslaktan `taslak_tasi.py` birleştirir); köyle aynı yoldan kurulur (`town/settlement.gd`). Perdelerin sırası `data/perdeler.json`da: konak, ilk bölge, geçitler, arena, boss. Boss ölünce sonraki konağın geçidi açılır: `ACT_n_CLOSE` → `ACT_n+1_OPEN` → konak.
 
@@ -205,8 +205,37 @@ Oyunda: saat vurunca ipten bir çorap düşer (`mechanics/tales_drawer.gd`), al�
 
 ---
 
+## Ek bosslar (BOS_005, BOS_006)
+Tasarım: geliştirme, 2026-12-30 (kullanıcı ikisinin yapılmasını istedi, ayrıntı vermedi; DECISIONS K-25). İkisi de ana yolu, perdeleri ve sonları değiştirmez; yenilmeden oyun biter. `data/perdeler.json: ek_bosslar`.
+**Ortak kural:** her darbe önce turuncu, güvenli yer **altın** yanar. Güvenli yere kahraman hiç atılmadan yürüyerek yetişir (uyarı süresi x 4 m/sn). Tek darbe tam canın yarısından çoğunu almaz (beklenen kuşamla).
+
+### The Sorting Engine (BOS_005)
+**Nerede:** Dead Letter Office'in her beşinci katı (5, 10, 15...) rastgele oda değil onun salonudur: MAP_030 The Sorting Hall. Kat aynı güç kuralıyla büyür; o yenilince kat biter, koli hazırdır. Görev QST_030 (Night Clerk, QST_026 bir kez bitince).
+**Kimdi:** loncanın büyük ayıklama makinesi. Saat durduğunda haznesinde tek mektup kaldı: zarfın adres yeri boştu. "Bulunamadı" gözü o gece doldu, makine kapatılmadı. **Ne istiyor:** o mektuba bir göz. **Son sözü:** *...Sorted.*
+**Silüet:** 3,6 m; pirinç ve ceviz dolap, önü kırk mektup gözü; kuğu boynunda **yeşil** okuma merceği (gözü), solunda damga presi, sağında mektup tırmığı, tepesinde çan ve üç makara; yürümez, paletli bantta kayar.
+| Evre | Can | Ne yapar | Nasıl belli olur | Arena |
+|---|---|---|---|---|
+| 1 First Sort | %100-70 | mektup yelpazesi; damga presi (alan); **ayıklama** (`tasnif`): salon boyuna yedi şerittir, turuncu şeritlere baskı iner, altın şerit güvenlidir; ardından tersi | mercek o yana döner, şeridin başındaki gözler yanar, 1,3 sn | düzgün salon |
+| 2 Return to Sender | %70-35 | + **bant** (`bant_akit`): şeritler 6 sn yürür, komşu şerit ters yöne; + 3 İmzasız | makaralar döner, oklar akar | zemindeki bantlar uyanır, duvardaki gözler boşalır |
+| 3 Final Sort | %35-0 | + **yutma** (`cekme`): haznesine çeker, ardından halka; ayıklama üç kez üst üste | hazne kapağı açılır, turuncu halka | iki dış şerit çöker, beşi kalır |
+**Karşılık:** bant durunca makine 2,5 sn **sıkışır**: kapağı açık, dişlileri takılı, 1,3 kat hasar alır. Baskı kendi İmzasızlarını da ezer. **Ölüm (~8 sn):** çan bir kez çalar, kırk göz sırayla kapanır, son mektup tırmığın ucunda havada kalır; mercek ona bakar, yeşilden altına döner, mektubu "Bulunamadı"dan alıp boş bir göze koyar. **İz:** sönmüş dolap salonda durur, tek gözünde ışık.
+**Salon (yapılan):** şeritler 4 m, 22 m; desende her şeridin yanında öbür renkten bir komşu vardır, uyarı 1,3 sn: en uzak yer 4 m yürüyüştür. Uyanış 2,5 sn (hasar almaz); makine 2,4 m'den fazla yaklaşmaz ve dövüşü bırakıp uyumaz. Yutarken bantlar durur. Kat makine durunca biter, merdiven son sahneden sonra (8,8 sn) açılır; çağrılan İmzasızlar sayılmaz. Şerhlerden Handle with Care (şeritler okunurken patlama kurmaz), zırh (makineye değil) ve Postage Due işler; ötekiler o katta kenara konur ama koliye eşyasını yine ekler. QST_030, dairede bir kat bitince verilir (`en_az_kat`).
+
+### No Fixed Address (BOS_006)
+**Nerede:** yalnız Nightmare ve Hell: MAP_031 The Street That Fell. O denemede Mother Vellum yenilince Edric (NPC_005) QST_031'i verir; görev alınınca Act II kâğıdında geçit taşı uyanır. Yenildikten sonra da gidilir.
+**Kimdi:** düşen bir köyün evi. Ona kimse yazmayınca nerede olduğunu unuttu; temelinden kalktı, adresini arıyor. İçinde hâlâ sofra kurulu. **Ne istiyor:** kapısını çalan biri. **Son sözü:** *...Wipe your feet.*
+**Silüet:** 4 m; iki katlı, eğri çatılı ahşap ev; dört temel kazığı bacak, bacası eğik, kapısı ağız, iki üst penceresi **yeşil** göz, kapı numarasının yeri boş, posta kutusu sallanır.
+| Evre | Can | Ne yapar | Nasıl belli olur | Arena |
+|---|---|---|---|---|
+| 1 Knock First | %100-70 | temel vuruşu (alan); kapıdan ocak nefesi (koni, ateş); kiremit yağmuru | kazık kalkar; kapı aralanır, içeriden turuncu ışık; çatı titrer | sessiz sokak, fenerler yanar |
+| 2 Anyone Home | %70-35 | + **davet** (`davet`): sokak kararır, üç pencere ışığı yere **altın** düşer; çan çalınca ışığın dışında kalan ayaz alır; + 3 Kaçak Sandalye | pencereler tek tek yanar, 2,4 sn | fenerlerin yarısı söner |
+| 3 Moving Day | %35-0 | + **taşınma** (hücum, 10 m): çite ya da kenara çarparsa 2,5 sn sersemler; davette iki ışık | dört ayağını yere vurur | sokağın dış halkası düşer |
+**Karşılık:** kapısı açıkken (nefes ve ardından 1,5 sn) önden vurana 1,3 kat hasar alır. **Ölüm (~8 sn):** yerine çömelir, kazıkları toprağa girer, pencereler yeşilden altına tek tek döner, baca tüter, kapı aralanır, eşikte fener. **İz:** ev sokakta kalır, pencereleri yanar.
+**Kaçak Sandalye (ENM_045, Runaway Chair):** evle birlikte kalkıp gelen sofra sandalyesi; dört ayağıyla koşar, devrilerek vurur, ganimetsizdir.
+**Kodda:** `enemies/stray_house.gd` (uyanış, kapı, pencere, sersemlik), `moves/davet.gd`, `map/mechanics/lost_street.gd`, `map/street_groups.gd`, `fx/deaths_house.gd`; sınama `tests/bolum_ev.gd`, `tests/boss6_oyun.gd`. Yaklaşınca 2,4 sn uyanır, bu sürede vurmaz. Arena 15x13: iki karoluk dış halka parsel parsel düşer, orta 11x9 kalır; çit yalnız dört köşededir. Sönen fener yanında durunca yeniden yanar. Işığın dışında kalan sandalye donar. Kapı uyarıdan başlayarak zayıftır. Ev yetenekle sersemlemez; gövdesine sürtünme hasarı darbesinin %30'udur (`degme`). Bölgenin taşı vardır (arenalar içinde tek). Bot süresi `denge.json: boss_perde` ile ayarlıdır, insan denemedi.
+
 ## Bosslar: ortak dövüş sözleşmesi
-`beyin: hamle` olan boss, `hamleler` listesinden evresine açık ve bekleme süresi dolmuş hamleyi seçer (aynı hamle art arda gelmez; en uzun bekleyen önceliklidir), `hamle_ara` kadar dinlenir. `uyari` boyunca turuncu işaret yerdedir ve hedef kilitlidir. Hasar = boss hasarı x hamle `hasar` x bölge hasar gücü. Hamle türleri: yelpaze, alan (`desen`: kovala), halka, koni, cagir, spor_bulutu, oku, cekme, kok_vur, vagon, sarkit_yagmuru, hamle, isinlan_vur, ibre_supur, zaman_dur, geri_sar. Kod `boss_brain.gd`yi bölmez; `boss_moves.gd` yeni dosyadır ve BOS_001 eski yolunda kalır.
+`beyin: hamle` olan boss, `hamleler` listesinden evresine açık ve bekleme süresi dolmuş hamleyi seçer (aynı hamle art arda gelmez; en uzun bekleyen önceliklidir), `hamle_ara` kadar dinlenir. `uyari` boyunca turuncu işaret yerdedir ve hedef kilitlidir. Hasar = boss hasarı x hamle `hasar` x bölge hasar gücü. Hamle türleri: yelpaze, alan (`desen`: kovala), halka, koni, cagir, spor_bulutu, oku, cekme, kok_vur, vagon, sarkit_yagmuru, hamle, isinlan_vur, ibre_supur, zaman_dur, geri_sar, davet, tasnif, bant_akit. Kod `boss_brain.gd`yi bölmez; `boss_moves.gd` yeni dosyadır ve BOS_001 eski yolunda kalır.
 
 ## Güç eğrisi
 `python3 tools/denge_tam.py` (kaba hesap; oyun denemesi değildir). Normal sonuçları:

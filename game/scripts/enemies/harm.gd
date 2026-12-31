@@ -32,6 +32,8 @@ static func dealt(s: RefCounted, i: int, amount: float, type: String) -> float:
 		amount = s.Act3.Act4.shell(s, i, amount)
 	if s.mind[i].has("okur") and s.packs.has(-9) and (s.mind[i]["yon"] as Vector3).dot(s.packs[-9]["yer"] - s.pos[i]) < 0.0: # Okuyan boss arkasını görmez.
 		amount *= float(s.defs[s.kind[i]].get("arkadan", 1.0))
+	if s.Moves.OWN.has(s.kind[i]): # Sıkışan makine, kapısı açık ev.
+		amount *= s.Moves.OWN[s.kind[i]].open(s, i)
 	return amount * (1.0 - resist(s, i, type)) * Status.weakness(s.fx[i])
 
 static func afflict(s: RefCounted, i: int, kind: String, power: float, time: float) -> bool:
@@ -72,12 +74,12 @@ static func heavier(s: RefCounted, best: float, amount: float, how: Dictionary, 
 	s.blow = {"tur": how.get("tur", "fiziksel"), "etki": how.get("etki", {}), "kim": who}
 	return amount
 
-## Değme hasarı.
+## Değme hasarı. `degme`: ağır vuran boss'un gövdesine sürtünmenin payı.
 static func touch(s: RefCounted, i: int, best: float) -> float:
 	if s.mind[i].has("gizli") or s.mind[i].has("heykel") or s.mind[i].has("durur") or Status.stopped(s.fx[i]):
 		return best
 	s.mind[i]["degdi"] = true
-	return heavier(s, best, s.damage_of(i), s.Late.bite(s, i, s.defs[s.kind[i]].get("vurus", {})), s.mind[i])
+	return heavier(s, best, s.damage_of(i) * float(s.defs[s.kind[i]].get("degme", 1.0)), s.Late.bite(s, i, s.defs[s.kind[i]].get("vurus", {})), s.mind[i])
 
 ## Darbe kahramana işler: hasar türüyle, etki torbasına, vampir geri beslenir.
 static func strike_hero(player: Node3D, s: RefCounted, amount: float, invuln: float) -> void:

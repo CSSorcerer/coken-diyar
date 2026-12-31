@@ -19,9 +19,9 @@ import sys
 
 K = pathlib.Path(__file__).resolve().parent.parent
 LISTE = K / "data/paketler.json"
-PERDELER = (1, 2, 3, 4, 5)  # 1: 1. perdenin ikinci yarısı (mezarlık, zindan, ilk arena). Ana paket 0: kasaba ve Mezarlık Yolu (MAP_009 `paket`: 0). 5: 4. perdenin ikinci yarısı (ocak, kule, son arena); haritanın `paket` alanı perdesinden ayırır
+PERDELER = (1, 2, 3, 4, 5, 6)  # 1: 1. perdenin ikinci yarısı (mezarlık, zindan, ilk arena). Ana paket 0: kasaba ve Mezarlık Yolu (MAP_009 `paket`: 0). 5: 4. perdenin ikinci yarısı (ocak, kule, son arena); haritanın `paket` alanı perdesinden ayırır. 6: ek boss BOS_006 (MAP_031)
 # Yalnız ileri perdenin mekaniği ve canavarı çalan sesler (data/ses_olaylari.json olayla bağlar, haritadan ulaşılmaz).
-SES_PERDE = {n: 1 for n in (11, 366, 367, *range(42, 46), 47, 48, *range(52, 56))} | {n: 2 for n in (*range(121, 127), *range(136, 148),)} | {n: 3 for n in (*range(127, 136), *range(171, 183), 377, 378)} | {n: 4 for n in (*range(195, 203), *range(223, 237), *range(251, 257),)} | {n: 5 for n in (*range(203, 211), *range(237, 251))}
+SES_PERDE = {n: 1 for n in (11, 366, 367, *range(42, 46), 47, 48, *range(52, 56))} | {n: 2 for n in (*range(121, 127), *range(136, 148),)} | {n: 3 for n in (*range(127, 136), *range(171, 183), 377, 378)} | {n: 4 for n in (*range(195, 203), *range(223, 237), *range(251, 257),)} | {n: 5 for n in (*range(203, 211), *range(237, 251), *range(320, 340))} | {n: 6 for n in range(340, 360)}  # 320-339 Ayıklama Makinesi, 340-359 Adressiz Ev
 # Yalnız bir kahramanın olaylarında çalan sesler (tests/bolum_paket.gd denetler).
 SES_KAHRAMAN = {2: range(156, 171), 3: range(183, 195), 4: range(211, 223), 5: range(257, 269)}
 KAHRAMAN = 100  # Paket numarası: bu + sınıfın sırası
@@ -49,8 +49,8 @@ def cikar() -> dict:
             if i in gorulen:
                 continue
             gorulen.add(i)
-            # Bilgi alanları (sahip) ve kahramanın gelecekteki işi bağ sayılmaz.
-            d = {a: b for a, b in veri.get(i, {}).items() if a not in ("sahip", "id")}
+            # Bilgi alanları (sahip, eşyayı bırakan boss) ve kahramanın gelecekteki işi bağ sayılmaz.
+            d = {a: b for a, b in veri.get(i, {}).items() if a not in ("sahip", "id", "yalniz_boss")}
             sira += KIMLIK.findall(json.dumps(d))
         return gorulen
 

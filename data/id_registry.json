@@ -239,126 +239,6 @@
   "ad": "Dikenliğin",
   "status": "active"
  },
- "AFX_070": {
-  "ad": "Kapı Kıran",
-  "status": "active"
- },
- "AFX_071": {
-  "ad": "Cevapsız",
-  "status": "active"
- },
- "AFX_072": {
-  "ad": "Israrcı",
-  "status": "active"
- },
- "AFX_073": {
-  "ad": "Demir Ökçeli",
-  "status": "active"
- },
- "AFX_074": {
-  "ad": "Taş Yaran",
-  "status": "active"
- },
- "AFX_075": {
-  "ad": "Tonozlu",
-  "status": "active"
- },
- "AFX_076": {
-  "ad": "Mühürlü Kapı",
-  "status": "active"
- },
- "AFX_077": {
-  "ad": "Kuyu Dibi",
-  "status": "active"
- },
- "AFX_078": {
-  "ad": "Ocak Beslemesi",
-  "status": "active"
- },
- "AFX_079": {
-  "ad": "Gök Buzu",
-  "status": "active"
- },
- "AFX_080": {
-  "ad": "Şafak Değmiş",
-  "status": "active"
- },
- "AFX_081": {
-  "ad": "Mezar Rutubeti",
-  "status": "active"
- },
- "AFX_082": {
-  "ad": "Çok Okunmuş",
-  "status": "active"
- },
- "AFX_083": {
-  "ad": "Son Sözlü",
-  "status": "active"
- },
- "AFX_084": {
-  "ad": "Eski Yolun",
-  "status": "active"
- },
- "AFX_085": {
-  "ad": "On Üçüncünün",
-  "status": "active"
- },
- "AFX_086": {
-  "ad": "Ateşçinin",
-  "status": "active"
- },
- "AFX_087": {
-  "ad": "Gece Vardiyasının",
-  "status": "active"
- },
- "AFX_088": {
-  "ad": "Lamba Hemşiresinin",
-  "status": "active"
- },
- "AFX_089": {
-  "ad": "Toplayıcının",
-  "status": "active"
- },
- "AFX_090": {
-  "ad": "Sağ Salim Varışın",
-  "status": "active"
- },
- "AFX_091": {
-  "ad": "Titremeyen Elin",
-  "status": "active"
- },
- "AFX_092": {
-  "ad": "Son Vuruşun",
-  "status": "active"
- },
- "AFX_093": {
-  "ad": "Cenazecinin",
-  "status": "active"
- },
- "AFX_094": {
-  "ad": "Kısa Dakikanın",
-  "status": "active"
- },
- "AFX_095": {
-  "ad": "Açılmamış",
-  "status": "active"
- },
- "AFX_096": {
-  "ad": "Sıcak Tabağın",
-  "status": "active"
- },
- "AFX_097": {
-  "ad": "Ölü Mektubun",
-  "status": "active"
- },
- "AFX_098": {
-  "ad": "Tıka Basa",
-  "status": "active"
- },
- "AFX_099": {
-  "ad": "Son Kilometrenin",
-  "status": "active"
- },
  "BOS_001": {
   "ad": "Mezar Bekçisi",
   "status": "active"
@@ -376,12 +256,12 @@
   "status": "active"
  },
  "BOS_005": {
-  "ad": "Boss 5",
-  "status": "planned"
+  "ad": "Ayıklama Makinesi",
+  "status": "active"
  },
  "BOS_006": {
-  "ad": "Boss 6",
-  "status": "planned"
+  "ad": "Adressiz Ev",
+  "status": "active"
  },
  "CHR_001": {
   "ad": "Kurye",
@@ -513,6 +393,10 @@
  },
  "ENM_037": {
   "ad": "İmzasız",
+  "status": "active"
+ },
+ "ENM_045": {
+  "ad": "Kaçak Sandalye",
   "status": "active"
  },
  "ITM_001": {
@@ -1283,6 +1167,14 @@
   "ad": "Kayıp Eşya",
   "status": "active"
  },
+ "MAP_030": {
+  "ad": "Ayıklama Salonu",
+  "status": "active"
+ },
+ "MAP_031": {
+  "ad": "Düşen Sokak",
+  "status": "active"
+ },
  "MDL_001": {
   "ad": "Kurye",
   "status": "deprecated",
@@ -1650,8 +1542,16 @@
   "ad": "Şövalye'nin kileri: yetenek eşyaları",
   "status": "active"
  },
- "MDL_156": {
-  "ad": "2. perde çevre hikâyeleri",
+ "MDL_130": {
+  "ad": "Boyanmış Ayıklama Makinesi",
+  "status": "active"
+ },
+ "MDL_131": {
+  "ad": "Boyanmış Adressiz Ev",
+  "status": "active"
+ },
+ "MDL_132": {
+  "ad": "Boyanmış Kaçak Sandalye",
   "status": "active"
  },
  "MUS_001": {
@@ -1848,6 +1748,14 @@
  },
  "QST_026": {
   "ad": "Ölü Mektuplar",
+  "status": "active"
+ },
+ "QST_030": {
+  "ad": "Eksik Mektup",
+  "status": "active"
+ },
+ "QST_031": {
+  "ad": "Adressiz Ev",
   "status": "active"
  },
  "ROM_001": {
@@ -3702,18 +3610,6 @@
   "ad": "Gelgit Konağı ve 4. perde eşyaları",
   "status": "active"
  },
- "MDL_153": {
-  "ad": "Yol kenarı: on iki çift çizme ve zarf",
-  "status": "active"
- },
- "MDL_154": {
-  "ad": "Mezarlığın küçük hikâyeleri: çay, ölçü ipi, melek kutusu, kart",
-  "status": "active"
- },
- "MDL_161": {
-  "ad": "3. perdenin küçük hikâye parçaları",
-  "status": "active"
- },
  "MUS_023": {
   "ad": "Gelgit Konağı: ezgi kayık gibi sallanır, son notası eksik",
   "status": "active"
@@ -3780,6 +3676,22 @@
  },
  "MUS_017": {
   "ad": "son: ezgi ilk kez tamamlanır",
+  "status": "active"
+ },
+ "MUS_030": {
+  "ad": "Ayıklama Makinesi: kamış orgu ve dişli, ezgi son mektubu bulamaz",
+  "status": "active"
+ },
+ "MUS_031": {
+  "ad": "Ayıklama Makinesi 3. evre katmanı: iki bant ters yönde, çanlar",
+  "status": "active"
+ },
+ "MUS_032": {
+  "ad": "Adressiz Ev: tel ve baca ıslığı, ezgi eşikte kalır",
+  "status": "active"
+ },
+ "MUS_033": {
+  "ad": "Adressiz Ev 3. evre katmanı: taşınma günü, dörtnala kazıklar",
   "status": "active"
  },
  "SFX_237": {
@@ -3958,20 +3870,164 @@
   "ad": "yeni deneme damgası: tok basış, ip gerilir, zil uzakta",
   "status": "active"
  },
- "SFX_366": {
-  "ad": "taşa parmak boğumuyla vuruş",
+ "SFX_320": {
+  "ad": "Makine konuşur: harf çarkı döner, kamış üzgün öter",
   "status": "active"
  },
- "SFX_367": {
-  "ad": "lahdin içinden tek vuruş: boğuk, ağır, tozlu",
+ "SFX_321": {
+  "ad": "Makine yaralanır: diş atlar, pirinç inler",
   "status": "active"
  },
- "SFX_377": {
-  "ad": "boş kafesten üç nota: şarkının kalan başı",
+ "SFX_322": {
+  "ad": "Makineye vuruş: ceviz dolap, pirinç kapak, içeride mektuplar",
   "status": "active"
  },
- "SFX_378": {
-  "ad": "kafes kırıldı: iki nota, daha kısa ve alçak",
+ "SFX_323": {
+  "ad": "Makine kayar: palet, makara",
+  "status": "active"
+ },
+ "SFX_324": {
+  "ad": "Uyarı, yelpaze: tırmık mektupları tarar, hızlanır, fırlatır",
+  "status": "active"
+ },
+ "SFX_325": {
+  "ad": "Uyarı, pres: kol mandal mandal kalkar, yay gerilir",
+  "status": "active"
+ },
+ "SFX_326": {
+  "ad": "Damga presi iner: ağır pirinç, ıslak mürekkep, sıçrayan kâğıt",
+  "status": "active"
+ },
+ "SFX_327": {
+  "ad": "Uyarı, ayıklama: mercek döner, gözler sırayla açılır, çan sesleri yürür",
+  "status": "active"
+ },
+ "SFX_328": {
+  "ad": "Baskı bir şeride iner: boydan boya merdane, ezilen kâğıt",
+  "status": "active"
+ },
+ "SFX_329": {
+  "ad": "Uyarı, bant: makaralar kalkar, kayış gerilir",
+  "status": "active"
+ },
+ "SFX_330": {
+  "ad": "Bant uyanır: kayış şaklar, zincir akar, mektuplar kayar",
+  "status": "active"
+ },
+ "SFX_331": {
+  "ad": "Bant durur: dönen her şey ağırlaşır, son diş geçmez",
+  "status": "active"
+ },
+ "SFX_332": {
+  "ad": "Makinenin çanı: bir kez çalar, kâğıtlar ayaklanır",
+  "status": "active"
+ },
+ "SFX_333": {
+  "ad": "Uyarı, yutma: hazne kapağı kalkar, salonun havası çekilir",
+  "status": "active"
+ },
+ "SFX_334": {
+  "ad": "Makine sıkışır: dişliler birbirini yer, kapak açık titrer",
+  "status": "active"
+ },
+ "SFX_335": {
+  "ad": "Sıkışma biter: diş kurtulur, buhar kaçar, kapak çarpar",
+  "status": "active"
+ },
+ "SFX_336": {
+  "ad": "Uyarı, halka: yay sonuna dek kurulur, bütün gözler titrer",
+  "status": "active"
+ },
+ "SFX_337": {
+  "ad": "Şerit çöker: merdaneler kopar, döşeme boşluğa gider",
+  "status": "active"
+ },
+ "SFX_338": {
+  "ad": "Bir göz kapanır: küçük pirinç kapak, içi boş ceviz",
+  "status": "active"
+ },
+ "SFX_339": {
+  "ad": "Son mektup göze konur: kâğıt kayar, çan ezginin eksik sesini fısıldar",
+  "status": "active"
+ },
+ "SFX_340": {
+  "ad": "Ev konuşur: baca uğuldar, döşeme kelimeyi gıcırdatır",
+  "status": "active"
+ },
+ "SFX_341": {
+  "ad": "Ev sersemler: kepenkler çarpar, sofra şangırdar, zil kendi kendine sallanır",
+  "status": "active"
+ },
+ "SFX_342": {
+  "ad": "Eve vuruş: kaplama tahtası, içeride tabak, camda tıngırtı",
+  "status": "active"
+ },
+ "SFX_343": {
+  "ad": "Evin adımı: kazık toprağa oturur, kat gıcırdar",
+  "status": "active"
+ },
+ "SFX_344": {
+  "ad": "Uyarı, temel vuruşu: kazık topraktan sökülür, ev geriye yaslanır",
+  "status": "active"
+ },
+ "SFX_345": {
+  "ad": "Kazık iner: dört duvar birden yere vurur",
+  "status": "active"
+ },
+ "SFX_346": {
+  "ad": "Uyarı, ocak nefesi: ev soluğunu içine çeker, korlar canlanır",
+  "status": "active"
+ },
+ "SFX_347": {
+  "ad": "Kapıdan ocak boşalır: alev dili, kül",
+  "status": "active"
+ },
+ "SFX_348": {
+  "ad": "Kapı açılır: sürgü, uzun menteşe",
+  "status": "active"
+ },
+ "SFX_349": {
+  "ad": "Kapı çarpar: çerçeve titrer, posta kutusu tıkırdar",
+  "status": "active"
+ },
+ "SFX_350": {
+  "ad": "Uyarı, kiremit yağmuru: çatı silkelenir, kiremitler yerinden oynar",
+  "status": "active"
+ },
+ "SFX_351": {
+  "ad": "Kiremit yere düşer: kırılır, parçaları seker",
+  "status": "active"
+ },
+ "SFX_352": {
+  "ad": "Uyarı, davet: sokak susar, ayaz iner, zilin teli ağır ağır gerilir",
+  "status": "active"
+ },
+ "SFX_353": {
+  "ad": "Pencere yanar: fitil tutuşur, cam ısınır, tek sıcak nota",
+  "status": "active"
+ },
+ "SFX_354": {
+  "ad": "Kapı zili çalar, ayaz iner: ışığın dışında her şey donar",
+  "status": "active"
+ },
+ "SFX_355": {
+  "ad": "Uyarı, çağrı: sofra devrilir, sandalyeler ayaklanır",
+  "status": "active"
+ },
+ "SFX_356": {
+  "ad": "Uyarı, taşınma: ev dört ayağını sırayla vurur, hızlanır",
+  "status": "active"
+ },
+ "SFX_357": {
+  "ad": "Ev çite toslar: tahta yarılır, camlar iner, zil bir kez öter",
+  "status": "active"
+ },
+ "SFX_358": {
+  "ad": "Sokak çöker: kaldırım yarılır, taşlar boşluğa yuvarlanır",
+  "status": "active"
+ },
+ "SFX_359": {
+  "ad": "Kaçak Sandalye: dört ayak tıkırdar, sırtlık gıcırdar",
   "status": "active"
  },
  "ITM_181": {
@@ -4114,28 +4170,28 @@
   "ad": "Yedek Zemberek",
   "status": "active"
  },
- "ITM_240": {
-  "ad": "Son İhtar",
+ "ITM_230": {
+  "ad": "Yeşil Mercek",
   "status": "active"
  },
- "ITM_241": {
-  "ad": "İmzasız Kaput",
+ "ITM_231": {
+  "ad": "Damgacı Eli",
   "status": "active"
  },
- "ITM_242": {
-  "ad": "Böyle Bir Adres Yok",
+ "ITM_232": {
+  "ad": "Boş Adres",
   "status": "active"
  },
- "ITM_243": {
-  "ad": "Üçüncü Deneme",
+ "ITM_233": {
+  "ad": "Boş Kapı Numarası",
   "status": "active"
  },
- "ITM_244": {
-  "ad": "Açılmadan Dönen",
+ "ITM_234": {
+  "ad": "Paspas",
   "status": "active"
  },
- "ITM_245": {
-  "ad": "Son Toplama",
+ "ITM_235": {
+  "ad": "Pencere Lambası",
   "status": "active"
  },
  "SET_005": {
@@ -4160,6 +4216,182 @@
  },
  "SET_010": {
   "ad": "Ayarcı Çırağı",
+  "status": "active"
+ },
+ "AFX_070": {
+  "ad": "Kapı Kıran",
+  "status": "active"
+ },
+ "AFX_071": {
+  "ad": "Cevapsız",
+  "status": "active"
+ },
+ "AFX_072": {
+  "ad": "Israrcı",
+  "status": "active"
+ },
+ "AFX_073": {
+  "ad": "Demir Ökçeli",
+  "status": "active"
+ },
+ "AFX_074": {
+  "ad": "Taş Yaran",
+  "status": "active"
+ },
+ "AFX_075": {
+  "ad": "Tonozlu",
+  "status": "active"
+ },
+ "AFX_076": {
+  "ad": "Mühürlü Kapı",
+  "status": "active"
+ },
+ "AFX_077": {
+  "ad": "Kuyu Dibi",
+  "status": "active"
+ },
+ "AFX_078": {
+  "ad": "Ocak Beslemesi",
+  "status": "active"
+ },
+ "AFX_079": {
+  "ad": "Gök Buzu",
+  "status": "active"
+ },
+ "AFX_080": {
+  "ad": "Şafak Değmiş",
+  "status": "active"
+ },
+ "AFX_081": {
+  "ad": "Mezar Rutubeti",
+  "status": "active"
+ },
+ "AFX_082": {
+  "ad": "Çok Okunmuş",
+  "status": "active"
+ },
+ "AFX_083": {
+  "ad": "Son Sözlü",
+  "status": "active"
+ },
+ "AFX_084": {
+  "ad": "Eski Yolun",
+  "status": "active"
+ },
+ "AFX_085": {
+  "ad": "On Üçüncünün",
+  "status": "active"
+ },
+ "AFX_086": {
+  "ad": "Ateşçinin",
+  "status": "active"
+ },
+ "AFX_087": {
+  "ad": "Gece Vardiyasının",
+  "status": "active"
+ },
+ "AFX_088": {
+  "ad": "Lamba Hemşiresinin",
+  "status": "active"
+ },
+ "AFX_089": {
+  "ad": "Toplayıcının",
+  "status": "active"
+ },
+ "AFX_090": {
+  "ad": "Sağ Salim Varışın",
+  "status": "active"
+ },
+ "AFX_091": {
+  "ad": "Titremeyen Elin",
+  "status": "active"
+ },
+ "AFX_092": {
+  "ad": "Son Vuruşun",
+  "status": "active"
+ },
+ "AFX_093": {
+  "ad": "Cenazecinin",
+  "status": "active"
+ },
+ "AFX_094": {
+  "ad": "Kısa Dakikanın",
+  "status": "active"
+ },
+ "AFX_095": {
+  "ad": "Açılmamış",
+  "status": "active"
+ },
+ "AFX_096": {
+  "ad": "Sıcak Tabağın",
+  "status": "active"
+ },
+ "AFX_097": {
+  "ad": "Ölü Mektubun",
+  "status": "active"
+ },
+ "AFX_098": {
+  "ad": "Tıka Basa",
+  "status": "active"
+ },
+ "AFX_099": {
+  "ad": "Son Kilometrenin",
+  "status": "active"
+ },
+ "MDL_156": {
+  "ad": "2. perde çevre hikâyeleri",
+  "status": "active"
+ },
+ "MDL_153": {
+  "ad": "Yol kenarı: on iki çift çizme ve zarf",
+  "status": "active"
+ },
+ "MDL_154": {
+  "ad": "Mezarlığın küçük hikâyeleri: çay, ölçü ipi, melek kutusu, kart",
+  "status": "active"
+ },
+ "MDL_161": {
+  "ad": "3. perdenin küçük hikâye parçaları",
+  "status": "active"
+ },
+ "SFX_366": {
+  "ad": "taşa parmak boğumuyla vuruş",
+  "status": "active"
+ },
+ "SFX_367": {
+  "ad": "lahdin içinden tek vuruş: boğuk, ağır, tozlu",
+  "status": "active"
+ },
+ "SFX_377": {
+  "ad": "boş kafesten üç nota: şarkının kalan başı",
+  "status": "active"
+ },
+ "SFX_378": {
+  "ad": "kafes kırıldı: iki nota, daha kısa ve alçak",
+  "status": "active"
+ },
+ "ITM_240": {
+  "ad": "Son İhtar",
+  "status": "active"
+ },
+ "ITM_241": {
+  "ad": "İmzasız Kaput",
+  "status": "active"
+ },
+ "ITM_242": {
+  "ad": "Böyle Bir Adres Yok",
+  "status": "active"
+ },
+ "ITM_243": {
+  "ad": "Üçüncü Deneme",
+  "status": "active"
+ },
+ "ITM_244": {
+  "ad": "Açılmadan Dönen",
+  "status": "active"
+ },
+ "ITM_245": {
+  "ad": "Son Toplama",
   "status": "active"
  }
 }

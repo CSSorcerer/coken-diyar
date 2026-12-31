@@ -84,7 +84,7 @@ Birlikte gelmez: `yansitan + atesli`, `isinlanan + ikiz`, `kalkanli + tas` (haks
    | Overdue | zemin üç kata yakın sık çöker |
    | Registered Post | her öbeğin başında bir şampiyon |
    | Burn After Reading | durmadan kül yağar, Kül Kâtibi hep vardır |
-2. **Mektuplar:** her kat okunmamış bir `LETTER_nn` verir. Defterde (`ui/letters_screen.gd`) her mektubun altında Gece Memuru'nun notu durur: ona ne oldu (`LETTER_nn_FATE`). Yirmi dördü okununca bir kez kapanış açılır (`endgame/letters_close.gd`): zarflar sırayla mühürlenir, defterin son sütunu dolar, 2 yetenek puanı ve altın verilir. Boss çağrılmaz; BOS_005 yalnız kayıtta planlıdır, oyunda sözü geçmez.
+2. **Mektuplar:** her kat okunmamış bir `LETTER_nn` verir. Defterde (`ui/letters_screen.gd`) her mektubun altında Gece Memuru'nun notu durur: ona ne oldu (`LETTER_nn_FATE`). Yirmi dördü okununca bir kez kapanış açılır (`endgame/letters_close.gd`): zarflar sırayla mühürlenir, defterin son sütunu dolar, 2 yetenek puanı ve altın verilir. Kapanışta boss çağrılmaz. **Her beşinci kat** The Sorting Engine'in salonudur (BOS_005, 17 "Ek bosslar").
 3. **Bölge tekrarı:** temizlenen bölgeler yeni tohumla kurulur, günde değil istendiğinde.
 4. **Beş kahraman, tek sandık:** ikinci kahraman yarı sürede büyür (sandıktaki eşya). Son sahneler her kahramanda farklı bir cümle taşır.
 Süre, seri ya da "her gün gir" zorlaması yok.

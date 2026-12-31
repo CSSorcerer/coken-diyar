@@ -26,7 +26,8 @@
  "resim": "SON",
  "etki": {
   "tur": "uc_kapi",
-  "hasar": 110,
+  "hasar": 130,
+  "menzil": 6.0,
   "yaricap": 2.0,
   "basamak": 0.15,
   "sersem": 1.2

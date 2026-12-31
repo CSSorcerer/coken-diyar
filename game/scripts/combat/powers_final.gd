@@ -238,12 +238,18 @@ func _knock(from: Vector3, to: Vector3) -> void:
 			m["kapi_kat"] = 1.0 + calls * _num("uc_kapi", "basamak") # Kapısı çalınan huysuzlanır (swarm.gd: damage_of).
 			did.emit("calinir", at, {"kez": calls})
 		else:
-			m.erase("kapi")
-			m.erase("kapi_kat")
 			opened.append(m)
-			did.emit("acilir", at, {})
+			did.emit("acilir", at, {"ilk": opened.size() == 1})
 	if opened.is_empty():
 		return
+	for i: int in p.swarm.count(): # Açılan kapı, yakında çalınmış öbür kapıları da açar.
+		var m: Dictionary = p.swarm.mind[i]
+		if m.has("kapi") and not opened.any(func(o: Dictionary) -> bool: return is_same(o, m)) and p.swarm.pos[i].distance_to(to) <= _num("uc_kapi", "menzil"):
+			opened.append(m)
+			did.emit("acilir", p.swarm.pos[i], {"ilk": false})
+	for m in opened:
+		m.erase("kapi")
+		m.erase("kapi_kat")
 	p._later(0.16, _enter.bind(opened))
 	if again.is_valid():
 		again.call()

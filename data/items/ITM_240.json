@@ -28,7 +28,7 @@
  "silah": "WPN_018",
  "etki": {
   "tur": "son_ihtar",
-  "sure": 3.0,
-  "oran": 0.5
+  "sure": 2.5,
+  "oran": 0.6
  }
 }

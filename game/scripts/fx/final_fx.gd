@@ -85,7 +85,7 @@ func _ledger() -> void:
 	if done > 0.0:
 		out.now(Sprites.FEATHER, Sprites.FACE, at + Vector3(-0.9 + done * 1.8, 0.4 + absf(sin(out.clock * 22.0)) * 0.08, 1.15), 0.62, 0.62, Color.WHITE, 0.6, 0.6)
 
-## Eski adres: yön levhası, kahramanın solgun gölgesi ve süre halkası.
+## Eski adres: siyah kenarlı zarf, kahramanın solgun gölgesi ve süre halkası.
 func _address() -> void:
 	if swarm.decoy == Vector3.INF:
 		return
@@ -93,7 +93,10 @@ func _address() -> void:
 	var at: Vector3 = swarm.decoy
 	var full := clampf(final.hidden / maxf(final._num("adressiz", "sure"), 0.1), 0.0, 1.0)
 	out.now(Sprites.GHOST, Sprites.FACE, at + Vector3(0, 0.95, 0), 1.9, 1.9, Color(COLD, 0.5 + 0.15 * sin(out.clock * 9.0)), 1.0)
-	out.now(Sprites.BOARD, Sprites.FACE, at + Vector3(0, 1.95, 0), 0.8, 0.8, Color(0.85, 0.75, 0.6), 0.6, sin(out.clock * 3.0) * 0.12)
+	var sway := sin(out.clock * 3.0) * 0.12
+	out.now(Sprites.BEAM, Sprites.STAND, at, 0.7, 4.4, Color(COLD, 0.85), 1.0) # Kalabalığın üstünden de görünsün.
+	out.now(Sprites.ENVELOPE, Sprites.FACE, at + Vector3(0, 2.75, 0), 1.0, 1.0, INK, 0.0, sway)
+	out.now(Sprites.ENVELOPE, Sprites.FACE, at + Vector3(0, 2.77, 0.05), 0.78, 0.78, COLD.lightened(0.4), 0.8, sway)
 	_clock(at + Vector3(0, 0.12, 0), 2.6, full, COLD)
 	out.now(Sprites.RING, Sprites.FLAT, s.hero() + Vector3(0, 0.12, 0), 1.5, 1.5, Color(COLD, 0.45), 1.0, out.clock)
 
@@ -217,8 +220,11 @@ func _did(what: String, at: Vector3, data: Dictionary) -> void:
 			s.puff(at, 2, 0.6, 0.4)
 		"acilir": # Kapı içeri açılır: ışık yere dik dörtgen düşer.
 			_say("son_acilir", at)
-			out.fly(Sprites.PORTAL, Sprites.FACE, at + Vector3(0, 1.1, 0), Vector3.ZERO, 0.55, 1.2, 3.0, Color(LAMP, 1.0), 1.0, 0.0, 0.0, 0.0, 0.0)
-			_stamp(at, LAMP, 3.2, 3)
+			out.fly(Sprites.PORTAL, Sprites.FACE, at + Vector3(0, 1.1, 0), Vector3.ZERO, 0.5, 1.0, 2.5, Color(LAMP, 0.6), 1.0, 0.0, 0.0, 0.0, 0.0)
+			if not data["ilk"]: # Parıltı ve sarsıntı bir kez: kalabalıkta ekran ağarmasın.
+				out.mark(Sprites.SIGIL, at, 2.0, 6.0, Color(INK, 0.85))
+				return
+			_stamp(at, LAMP, 2.8, 3)
 			out.burst(Sprites.CHIP, Sprites.TUMBLE, at + Vector3(0, 0.9, 0), 6, 4.0, 0.9, 0.24, Color(0.5, 0.34, 0.2), 0.0, 10.0)
 			s.gust(at, 3.6, 0.9)
 			s.shaken.emit(0.18)

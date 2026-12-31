@@ -104,12 +104,12 @@ func test_final_son_ihtar() -> void:
 	p.swarm.hp[1] = 1000.0
 	p.final.on_blow(0)
 	p.swarm.wound(0, 40.0)
-	for n in 28:
+	for n in 23:
 		p.tick(0.1, Vector3(9, 0, 9), true)
 	t.check(is_equal_approx(p.swarm.hp[0], 60.0), "süre dolmadan alınmaz: %.0f" % p.swarm.hp[0])
 	for n in 4:
 		p.tick(0.1, Vector3(9, 0, 9), true)
-	t.check(is_equal_approx(p.swarm.hp[0], 40.0) and said.get("tahsil", 0) == 1, "kaybedilenin yarısı: %.0f" % p.swarm.hp[0])
+	t.check(is_equal_approx(p.swarm.hp[0], 36.0) and said.get("tahsil", 0) == 1, "kaybedilenin %%60'ı: %.0f" % p.swarm.hp[0])
 	p.final.on_blow(0) # Yaralayanınki hükümsüz.
 	p.vitals.raw = 5.0
 	p.swarm.blow = {"kim": p.swarm.mind[0]}
@@ -186,6 +186,14 @@ func test_final_uc_kapi() -> void:
 	p.tick(0.3, Vector3.ZERO, true)
 	t.check(p.swarm.hp[0] < 5000.0 and p.swarm.fx[0].has("sersem") and is_equal_approx(p.swarm.damage_of(0), before) and free[0] == 1, "üçüncüde kapı açılır: %.0f" % p.swarm.hp[0])
 	t.check(p.swarm.mind[1].get("kapi", 0) == 0, "uzaktakinin kapısı çalınmaz")
+	p.swarm.hp[1] = 5000.0
+	p.swarm.mind[0]["kapi"] = 2 # Açılan kapı, bir kez çalınmış komşununkini de açar.
+	p.swarm.mind[1]["kapi"] = 1
+	p.swarm.pos[1] = Vector3(4, 0, 4)
+	p.on_dash(Vector3.ZERO, Vector3(5, 0, 0))
+	p.tick(0.3, Vector3.ZERO, true)
+	p.tick(0.3, Vector3.ZERO, true)
+	t.check(p.swarm.hp[1] < 5000.0 and not p.swarm.mind[1].has("kapi"), "komşu kapı da açılır")
 	p.on_dash(Vector3.ZERO, Vector3(5, 0, 0))
 	_drop(p)
 	_clean(p, "çizme")

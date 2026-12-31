@@ -3,7 +3,7 @@ extends SceneTree
 ## Sahne: canta | ihtar | imza | adressiz | kapi | iade | sefer | yer (yerdeki ışık) | el (damga elde).
 
 const POWER := {"ihtar": "ITM_240", "imza": "ITM_241", "adressiz": "ITM_242", "kapi": "ITM_243", "iade": "ITM_244", "sefer": "ITM_245", "el": "ITM_240"}
-const AT := {"canta": [40], "ihtar": [50, 165, 192], "imza": [40, 90, 108], "adressiz": [30, 75, 100], "kapi": [60, 100, 142], "iade": [40, 90, 110], "sefer": [20, 400, 760], "yer": [110], "el": [40]}
+const AT := {"canta": [40], "ihtar": [50, 165, 192], "imza": [40, 90, 108], "adressiz": [30, 75, 100], "kapi": [60, 100, 142], "iade": [40, 90, 110], "sefer": [372, 800, 1150], "yer": [110], "el": [40]}
 
 var main: Node
 var n := 0
@@ -70,6 +70,7 @@ func _start() -> void:
 		return
 	for layer in main.find_children("*", "CanvasLayer", true, false):
 		(layer as CanvasLayer).visible = false
+	main.town._place(main.room.nearest_safe(main.player.position + Vector3(0, 0, -6)))
 	home = main.player.position
 	if scene == "yer":
 		main.ground_loot.radius = 0.0
@@ -78,6 +79,7 @@ func _start() -> void:
 		return
 	main.inventory.equipped[main.inventory.slot_for(_item(POWER[scene]))] = _item(POWER[scene])
 	main.inventory.changed.emit()
+	main.player.health.setup(9000.0)
 	if scene != "el":
 		for k in 4:
 			swarm.spawn("ENM_001", main.room.nearest_safe(home + Vector3(1.6 + k * 0.9, 0, -1.6 + (k % 2) * 1.5)), 0.0, 3, 0)
@@ -129,7 +131,7 @@ func _step(k: int) -> void:
 				swarm.pos[i] = swarm.pos[i].move_toward(swarm.home[i], 1.0)
 		"sefer":
 			p.face(Vector2(1, -0.4))
-			main.arsenal_view.mouse_attack = k > 4 and k < 300 or k > 700
+			main.arsenal_view.mouse_attack = true
 		"yer": pass
 	if scene == "el":
 		var cam: Camera3D = main.camera

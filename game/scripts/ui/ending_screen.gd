@@ -43,6 +43,7 @@ var _text: Label
 var _buttons: Array[Button] = []
 var _t := 0.0
 var _choosing := false
+var _shut := -1 ## Son sayfayı kapatan basışın fizik adımı: aynı tuş oyunda atılma olmasın.
 var _hero := ""
 var _now: Texture2D
 var _old: Texture2D
@@ -81,6 +82,7 @@ func _open() -> void:
 		_text.add_theme_color_override("font_outline_color", Color(0.02, 0.015, 0.03, 0.92))
 		Kit.enter(_panel, "SFX_007")
 	page = -1
+	_shut = -1
 	_next()
 
 func _next() -> void:
@@ -112,7 +114,7 @@ func _next() -> void:
 func done() -> bool:
 	return _t > WRITE_AT + _text.text.length() * LETTER_TIME
 
-## Seçim düğmesi, 1 / 2 tuşu ya da sol / sağ ok.
+## Seçim düğmesi ya da 1 / 2 tuşu; oklar ve kol çerçeveyi gezdirir (pad.gd): geri dönüşü yok, tek okla seçilmez.
 func pick(what: String) -> void:
 	if not _choosing or _t < GUARD:
 		return
@@ -128,9 +130,8 @@ func skip() -> void:
 		_t = WRITE_AT + _text.text.length() * LETTER_TIME + 0.01
 	elif page + 1 < pages.size():
 		_next()
-	else:
-		_close()
-		finished.emit()
+	elif _shut < 0:
+		_shut = Engine.get_physics_frames()
 
 func _close() -> void:
 	Kit.leave(_panel)
@@ -143,6 +144,10 @@ func _close() -> void:
 func _process(delta: float) -> void:
 	if _panel == null:
 		return
+	if _shut >= 0 and Engine.get_physics_frames() > _shut:
+		_close()
+		finished.emit()
+		return
 	_t += delta
 	_text.visible_characters = int(maxf(_t - WRITE_AT, 0.0) / LETTER_TIME)
 	_art.queue_redraw()
@@ -154,12 +159,10 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	if _choosing:
-		if event is InputEventKey or event is InputEventJoypadButton:
-			var left: bool = event.is_action("ui_left") or (event is InputEventKey and event.keycode in [KEY_1, KEY_KP_1])
-			if left or event.is_action("ui_right") or (event is InputEventKey and event.keycode in [KEY_2, KEY_KP_2]):
-				pick("teslim" if left else "iade")
+		if event is InputEventKey and event.keycode in [KEY_1, KEY_KP_1, KEY_2, KEY_KP_2]:
+			pick("teslim" if event.keycode in [KEY_1, KEY_KP_1] else "iade")
 			get_viewport().set_input_as_handled()
-		return # Fare ve dokunuş düğmelere gider.
+		return # Fare, dokunuş, kol ve oklar düğmelere gider.
 	if event is InputEventKey or event is InputEventMouseButton or event is InputEventScreenTouch or event is InputEventJoypadButton:
 		get_viewport().set_input_as_handled()
 		skip()

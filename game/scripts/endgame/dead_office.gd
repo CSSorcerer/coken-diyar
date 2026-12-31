@@ -129,7 +129,7 @@ func leave() -> void:
 ## Gizli bölgenin dolabı (map/mechanics/tales_city.gd).
 func open_drawer() -> void:
 	if Packs.open_road(LOST, open_drawer):
-		main.town.pass_to(LOST)
+		main.town.travel_screen.leaving.ask(main.town.pass_to.bind(LOST))
 
 func door_text() -> String: return tr("UI_OFFICE_DOOR")
 

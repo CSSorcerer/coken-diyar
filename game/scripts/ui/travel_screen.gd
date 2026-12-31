@@ -4,6 +4,7 @@ extends Control
 
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const Ink := preload("res://game/scripts/ui/road_ink.gd")
+const LeaveScreen := preload("res://game/scripts/ui/leave_screen.gd")
 const Acts := preload("res://game/scripts/core/acts.gd")
 const SHEET := Rect2(120, 96, 1040, 590)
 const PLACES := {"MAP_011": "yer_konak", "MAP_012": "yer_patika", "MAP_002": "yer_orman", "MAP_013": "yer_kovuk", "MAP_014": "yer_halka",
@@ -13,6 +14,7 @@ const PLACES := {"MAP_011": "yer_konak", "MAP_012": "yer_patika", "MAP_002": "ye
 var main: Node
 var db: Node ## Boşsa oyunun Db'si (sınamada elle verilir).
 var act := 1 ## Açık kâğıt.
+var leaving := LeaveScreen.new() ## "Yerde ganimet kaldı" sorusu.
 var _panel: Control
 var _stops: Array[Dictionary] = [] ## {harita, yer, acik, burada}
 
@@ -22,6 +24,8 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if db == null:
 		db = get_node("/root/Db")
+	leaving.main = main
+	get_parent().add_child.call_deferred(leaving)
 
 ## Kahramanın bulunduğu yer: "" köy, konak ya da bölge.
 func _here() -> String:
@@ -121,11 +125,13 @@ func _open_tiers() -> void:
 	close()
 	var tiers: Control = main.menu.tiers
 	tiers.on_close = open
-	tiers.open({"zorluk": main.hero.difficulty, "denemeler": main.hero.attempts}, func(id: String) -> void:
-		main.save_game()
-		main.Save.change_tier(id)
-		get_tree().paused = false
-		get_tree().reload_current_scene())
+	tiers.open({"zorluk": main.hero.difficulty, "denemeler": main.hero.attempts}, func(id: String) -> void: leaving.ask(_change_tier.bind(id)))
+
+func _change_tier(id: String) -> void:
+	main.save_game()
+	main.Save.change_tier(id)
+	get_tree().paused = false
+	get_tree().reload_current_scene()
 
 func _paint(ci: Control) -> void:
 	Kit.nine(ci, "panel", SHEET.grow(16))
@@ -164,5 +170,8 @@ func close() -> void:
 
 func go(map: String) -> void:
 	close()
+	leaving.ask(_set_out.bind(map), main.town.reach.abandons(map))
+
+func _set_out(map: String) -> void:
 	main.town.travel(map)
 	main.save_game()

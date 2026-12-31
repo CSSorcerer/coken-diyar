@@ -44,7 +44,7 @@ H1-H6 0.21.3'te düzeltildi ([DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md)).
 
 ## Aşama 4: oynanış iyileştirmeleri
 
-- Eşya kilidi ve satılanı geri alma.
+- Eşya kilidi ve satılanı geri alma. (Yapıldı, 0.22.2)
 - Bölgeden çıkarken yerde değerli eşya kaldı uyarısı.
 - 25. seviyenin üstünde yeni ekler.
 - Altınla tekrar yetenek sıfırlama.
@@ -58,7 +58,7 @@ Baştan yazmayı gerektiren bir şey görülmedi. Her iş tek başına ve sınam
 2. Yetenek tuşlarını görüntü betiğinden çıkar.
 3. `s.packs`taki gizli sayıları ayrı bir yere taşı, `mind` anahtarlarına ad ver.
 4. Ekranları açıp kapatan küçük bir yönetici.
-5. Atılmayı kısa adımlarla denetle. Önce Saatçi'nin sütundan geçip geçmemesi gerektiğine karar verilmeli.
+5. (Yapıldı, 0.22.1, K-23) Atılmayı kısa adımlarla denetle.
 6. Harita kurmayı `main.gd`den ayır.
 7. Uzaktaki uyuyan canavarları seyrek işle. Önce ölçüm yapılmalı.
 

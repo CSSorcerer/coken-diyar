@@ -4,6 +4,7 @@ extends Node3D
 const Health := preload("res://game/scripts/player/health.gd")
 
 const Status := preload("res://game/scripts/skills/status.gd")
+const Solids := preload("res://game/scripts/map/solids.gd")
 
 signal dashed
 signal afflicted(kind: String) ## Kahramana yeni bir durum etkisi bulaştı.
@@ -112,8 +113,11 @@ func step(delta: float, input: Vector2, dash: bool) -> void:
 	move += Vector2(push.x, push.z) * delta
 	push = push.move_toward(Vector3.ZERO, delta * 18.0)
 	# Eksenler ayrı denenir: sütuna sürtünürken kayılabilsin.
-	_try_move(Vector3(move.x, 0, 0))
-	_try_move(Vector3(0, 0, move.y))
+	# Uzun adım bölünür: düşük karede sütunun üstünden atlanmasın.
+	var parts := maxi(ceili(move.length() / float(Solids.table()["adim"])), 1)
+	for n in parts:
+		_try_move(Vector3(move.x / parts, 0, 0))
+		_try_move(Vector3(0, 0, move.y / parts))
 	if solids and not is_dashing():
 		position = solids.slide(position, Vector3(move.x, 0, move.y))
 	rotation.y = atan2(facing.x, facing.y)

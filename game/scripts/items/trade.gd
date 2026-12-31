@@ -1,6 +1,8 @@
 extends RefCounted
 ## Satıcı, sandık ve bilge işlemleri. Fiyatlar denge.json: fiyat.
 
+const Lock := preload("res://game/scripts/items/item_lock.gd")
+
 static func buy_price(item: Dictionary, prices: Dictionary) -> int:
 	var worth := float(prices["esya"].get(item["nadirlik"], 0)) * (1.0 + float(prices["seviye_artisi"]) * float(item.get("seviye", 0)))
 	for gem: String in item.get("yuvalar", []):
@@ -36,10 +38,14 @@ static func buy_item(inventory: RefCounted, stock: Array[Dictionary], i: int, pr
 	inventory.changed.emit()
 	return true
 
-static func sell(inventory: RefCounted, index: int, prices: Dictionary) -> void:
+## Kilitli eşya satılmaz: false.
+static func sell(inventory: RefCounted, index: int, prices: Dictionary) -> bool:
+	if Lock.on(inventory.bag[index]["esya"]):
+		return false
 	var item: Dictionary = inventory.take(index)
 	inventory.gold += sell_price(item, prices)
 	inventory.changed.emit()
+	return true
 
 ## Bir çantadan diğerine; sığmazsa yerinde kalır.
 static func move(from: RefCounted, index: int, to: RefCounted) -> bool:

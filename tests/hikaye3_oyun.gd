@@ -57,6 +57,22 @@ func enter(id: String) -> void:
 	main.swarm_view.swarm.clear()
 	await frames(4)
 	row = "%s tohum %d" % [id, main.map_seed]
+	_apart()
+
+## Hiçbir hikâyenin düğmesi geçide, çıkışa, görev nesnesine ya da öteki hikâyeye karışmaz.
+func _apart() -> void:
+	var flat: Callable = main.traps.land.flat
+	var spots: Array = tales().spots
+	for n in spots.size():
+		var at: Vector3 = spots[n]["at"]
+		check(flat.call(at, main.start_at) > 3.5, "%s girişe %.1f m" % [spots[n]["ad"], flat.call(at, main.start_at)])
+		check(flat.call(at, main.exit_at) > 3.9 or main.exit_at == Vector3.INF, "%s çıkışa %.1f m" % [spots[n]["ad"], flat.call(at, main.exit_at)])
+		for thing: Dictionary in main.get_node("Emanetler").things:
+			check(not thing["kullan"] or flat.call(at, thing["at"]) > 3.0, "%s görev nesnesine (%s) %.1f m" % [spots[n]["ad"], thing["id"], flat.call(at, thing["at"])])
+		for k in n: # Aynı yerin sırayla çıkan iki düğmesi (kayıp eşya dolabı) karışmaz.
+			if [spots[n], spots[k]].any(func(s: Dictionary) -> bool: return (s["hazir"] as Callable).is_valid() and not s["hazir"].call()):
+				continue
+			check(flat.call(at, spots[k]["at"]) > 2.0, "%s ile %s %.1f m" % [spots[n]["ad"], spots[k]["ad"], flat.call(at, spots[k]["at"])])
 
 ## Yanına yürür, düğmesine basar.
 func touch(tag: String) -> bool:
@@ -71,6 +87,18 @@ func touch(tag: String) -> bool:
 	main.town.interact()
 	await frames(2)
 	return true
+
+## Lambanın yanında, girişten varılan en yakın yer.
+func beside(lamp: Dictionary) -> Vector3:
+	var land: Node3D = main.traps.land
+	var ways: Dictionary = (load("res://game/scripts/map/mechanics/tales_parts.gd") as GDScript).reachable(land)
+	var best := Vector3.INF
+	for tile: int in ways:
+		var at: Vector3 = main.room.tile_center(tile)
+		if main.room.solids.hit(at, 0.36).is_empty() and (best == Vector3.INF or land.flat(at, lamp["sus"]["at"]) < land.flat(best, lamp["sus"]["at"])):
+			best = at
+	check(land.flat(best, lamp["sus"]["at"]) < 7.5, "lamba yürünen yerden %.1f m uzak: çözülmesi görülmez" % land.flat(best, lamp["sus"]["at"]))
+	return best
 
 func _run() -> void:
 	await process_frame
@@ -92,6 +120,7 @@ func _run() -> void:
 		await _mine()
 		await _vein()
 		await _city()
+		await _forge()
 		print("TOHUM %d bitti, %d hata, %d m yürüdü" % [n, fails, walked])
 	await _summit()
 	print("SONUC: %d hata" % fails)
@@ -115,12 +144,14 @@ func _frost_road() -> void:
 		check(tale.hands[0]["catlak"] == 2 and tale.hands[0]["t"] == 1.0, "parmaklar değmedi")
 		said("TALE_ELLER")
 	for lamp: Dictionary in tale.lamps.slice(0, 1): # Makas çevrilmeden lamba buz bırakmaz.
-		await walk(main.room.nearest_safe(lamp["sus"]["at"] + Vector3(0, 0, 1.6)), 2.0, "donmuş lamba")
+		await walk(beside(lamp), 0.8, "donmuş lamba")
 		main.traps.land.blow(lamp["sus"]["at"], 0.5)
 		await frames(5)
 		check(lamp["hal"] == "donuk", "lamba makassız salındı")
 
 func _mine() -> void:
+	for id: String in (["QST_015", "QST_016", "QST_017"] if main.quests.state.is_empty() else []): # Oyuncu madene görevleriyle gelir: nesneleri de bölgededir.
+		main.quests.accept(id)
 	await enter("MAP_003")
 	var tale: RefCounted = tales().tale
 	check(tale.cages.size() == 1, "kafes yok")
@@ -148,8 +179,6 @@ func _mine() -> void:
 		check(not rails.is_empty(), "raylı maden raysız")
 	check(tale.lamps.size() >= 1, "sallanan lamba yok")
 	if not tale.lamps.is_empty(): # Makas gerçekten çevrilir: görev nesnesi.
-		main.quests.accept("QST_016")
-		await frames(3)
 		var things: Node3D = main.get_node("Emanetler")
 		var switch_: Dictionary = things.things.filter(func(x: Dictionary) -> bool: return x["id"] == "QST_016")[0]
 		await walk(switch_["at"] + Vector3(0, 0, 0.4), 1.3, "makas")
@@ -160,7 +189,7 @@ func _mine() -> void:
 		var lamp: Dictionary = tale.lamps[0]
 		var frozen: Vector3 = lamp["isik"]["yer"] if lamp.has("isik") else Vector3.ZERO
 		check(lamp.has("isik") and lamp.has("hale"), "lambanın ışığı bulunamadı")
-		await walk(main.room.nearest_safe(lamp["sus"]["at"] + Vector3(0.6, 0, 1.8)), 2.0, "lamba")
+		await walk(beside(lamp), 0.8, "lamba")
 		await frames(10)
 		check(lamp["hal"] != "donuk", "makas lambayı çözmedi")
 		await frames(60 * 9)
@@ -212,6 +241,7 @@ func _vein() -> void:
 	main.class_id = was
 
 func _city() -> void:
+	main.quests.accept("QST_020")
 	await enter("MAP_004")
 	var wave: RefCounted = tales().tale.wave
 	check(not wave.waves.is_empty(), "dalga duvarı yok")
@@ -227,6 +257,20 @@ func _city() -> void:
 		check((one["sus"]["parca"]["yer"] as Transform3D).basis.is_equal_approx(one["sus"]["durus"]), "dalga yamuk kaldı")
 		said("TALE_DALGA")
 		said("TALE_DALGA_AYNA")
+
+func _forge() -> void:
+	main.quests.accept("QST_022")
+	await enter("MAP_006")
+	var shovels: RefCounted = tales().tale.shovels
+	check(not shovels.pair.is_empty(), "kürekler için duvar bulunamadı")
+	if await touch("KUREK"):
+		await frames(250)
+		check(shovels.pair["hal"] == "bitti" and shovels.pair.has("tahta") and shovels.pair["adim"].size() >= 8, "küçük kürek yatmadı ya da seksek çıkmadı")
+		var up: Vector3 = (shovels.pair["kucuk"]["yer"] as Transform3D).basis.y.normalized()
+		check(up.y < 0.4, "küçük kürek hâlâ ayakta: %s" % up)
+		check((shovels.pair["buyuk"]["yer"] as Transform3D).basis.y.normalized().y > 0.7, "büyük kürek saplanmadı")
+		said("TALE_KUREK")
+		said("TALE_SEKSEK")
 
 func _summit() -> void:
 	await enter("MAP_021")

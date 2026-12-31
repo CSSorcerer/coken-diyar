@@ -1,5 +1,5 @@
 extends RefCounted
-## Kül Ocağı ve Saat Kulesi'nin dokunulan hikâyeleri (GDD 16): ters dönen emir (38), külde düşen çocuk resimleri (39), hep iki veren numaratör (41),
+## Kül Ocağı ve Saat Kulesi'nin dokunulan hikâyeleri (GDD 16): ters dönen emir (38), külde düşen çocuk resimleri (39), iki kürek (40: tales_shovels.gd), hep iki veren numaratör (41),
 ## sökülmüş zilin yeri (42), yukarı çıkan ıslak ayak izleri (43).
 
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
@@ -17,6 +17,7 @@ var pictures: Array[Dictionary] = []
 var machines: Array[Dictionary] = []
 var bell := {}
 var prints: Array[Dictionary] = []
+var shovels := preload("res://game/scripts/map/mechanics/tales_shovels.gd").new()
 var _ash := false
 
 func begin(host: RefCounted) -> void:
@@ -24,6 +25,7 @@ func begin(host: RefCounted) -> void:
 	if t.land.room.painted.theme["duzen"] == "ocak":
 		_orders()
 		_pictures()
+		shovels.begin(t, WALLS, pictures.map(func(p: Dictionary) -> Vector3: return p["sus"]["at"]))
 		return
 	for prop: Dictionary in t.props("numara_makinesi"):
 		machines.append({"sus": prop, "sayi": 0, "fis": []})
@@ -33,6 +35,9 @@ func begin(host: RefCounted) -> void:
 
 func struck() -> void:
 	pass
+
+func blow(at: Vector3, radius: float) -> void:
+	shovels.blow(at, radius)
 
 # --- 38: emir ---
 
@@ -200,6 +205,7 @@ func _prints() -> void:
 				prints.append({"at": at, "yon": atan2(dir.x, -dir.z), "nem": 1.0, "yan": left})
 
 func tick(delta: float) -> void:
+	shovels.tick(delta)
 	for order in orders:
 		_turn(order, delta)
 	if not pictures.is_empty():
@@ -217,6 +223,7 @@ func tick(delta: float) -> void:
 			step["nem"] = maxf(step["nem"] - delta / DRY, 0.0)
 
 func draw(s: Node3D, delta: float) -> void:
+	shovels.draw(s)
 	var here: Vector3 = t.land.player.position
 	var budget := int(t.cfg["iz_en_cok"])
 	for step in prints:

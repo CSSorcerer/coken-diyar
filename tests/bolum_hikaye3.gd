@@ -4,8 +4,8 @@ extends RefCounted
 const Tales := preload("res://game/scripts/map/mechanics/tales.gd")
 const Parts := preload("res://game/scripts/map/mechanics/tales_parts.gd")
 const Models := preload("res://game/scripts/map/models.gd")
-const FILES := ["tales_mine", "tales_vein", "tales_wave", "tales_desk"]
-const TOUCHED := ["KARTOPU", "ELLER", "CUVAL", "CUVAL_OKU", "SAFAK", "OTUS", "KASIK"]
+const FILES := ["tales_mine", "tales_vein", "tales_wave", "tales_desk", "tales_shovels"]
+const TOUCHED := ["KARTOPU", "ELLER", "CUVAL", "CUVAL_OKU", "SAFAK", "OTUS", "KASIK", "KUREK"]
 
 var t: SceneTree ## tests/run.gd
 
@@ -43,6 +43,12 @@ func test_hikaye3_yirmi_uc_kasik() -> void:
 		return
 	t.check(count.call(half[0]) + count.call(half[1]) == count.call(table), "sofradan üçgen eksildi")
 	t.check(count.call(half[1]) >= 24 and count.call(half[1]) <= 120, "tek kaşık değil: %d üçgen" % count.call(half[1]))
+
+func test_hikaye3_iki_kurek() -> void:
+	var source := FileAccess.get_file_as_string("res://game/scripts/map/mechanics/tales_shovels.gd")
+	t.check(source.contains("AABB(Vector3(-1.09, -0.04, -0.6), Vector3(0.26, 1.02, 0.32))"), "kutu değişti: sınamayı da güncelle")
+	var one: Mesh = Parts.split(Models.lit("MDL_105:sifa_kose"), AABB(Vector3(-1.09, -0.04, -0.6), Vector3(0.26, 1.02, 0.32)))[1]
+	t.check(one.get_surface_count() == 1 and (one.surface_get_arrays(0)[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3 == 60, "sap, tutamak ve ağız tam ayrılmadı")
 
 func test_hikaye3_metin_ve_ses() -> void:
 	var text := FileAccess.get_file_as_string("res://localization/metin.csv")

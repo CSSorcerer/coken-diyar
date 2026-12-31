@@ -19,7 +19,7 @@ func begin(host: RefCounted) -> void:
 	t = host
 	_lamps()
 	_mail()
-	_dawn(place(0.45, 1.0, true))
+	_dawn(place(0.45, 1.0, true, [[Vector3(0, 0, -0.15), 0.75]], true))
 	if not t.land.main.quests.status(SOUP) == "aktif":
 		_lay_table()
 
@@ -29,7 +29,6 @@ func _dawn(at: Vector3) -> void:
 	if at == Vector3.INF:
 		return
 	put("safak_buzu", Transform3D(Basis.IDENTITY, at))
-	t.land.room.solids.add(at + Vector3(0, 0, -0.15), 0.75)
 	t.land.room.painted._light(at + SUN + Vector3(0, 0.1, 0.2), 1.5, t.land.room.painted.layers.cell_of(at)) # Fener gibi ışıtır: karanlıkta görünür, ayazda ısıtır.
 	dawn = {"at": at, "parla": 0.0, "guc": 0.0, "bekler": 0.0}
 	t.add("OTUS" if t.land.main.class_id == HEN else "SAFAK", at + Vector3(0, 0, 1.2), func(_s: Dictionary) -> void:

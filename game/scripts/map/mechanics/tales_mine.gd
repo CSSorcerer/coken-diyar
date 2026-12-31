@@ -34,35 +34,51 @@ func begin(host: RefCounted) -> void:
 	_lamps()
 	_mail()
 	if t.land.by.has("ray"):
-		_cage(place(0.35, 0.5))
+		_cage(place(0.35, 0.5, false, [[Vector3.ZERO, 0.3]]))
 	else:
-		_snowball(place(0.3, 0.9, true))
-		_hands(place(0.62, 1.0, true))
+		_snowball(place(0.3, 0.9, true, [[Vector3(-0.35, 0, 0), 0.7]], true))
+		_hands(place(0.62, 1.0, true, [[Vector3(-0.7, 0, 0), 0.62], [Vector3(0.7, 0, 0), 0.62]], true))
 
 # --- Yer ---
 
-## Yola yakın, yolun dışında, çevresi boş karo. `wide`: çevresinde süs istemediği yarıçap; `flanks`: iki yanındaki karo da boş olmalı. Karo hiç çökmez; bulunmazsa INF.
-func place(share: float, wide: float, flanks := false) -> Vector3:
+## Yola yakın, yolun dışında, çevresi boş karo. `wide`: çevresinde süs istemediği yarıçap; `flanks`: iki yanındaki karo da boş olmalı.
+## `rounds`: çarpma daireleri [yer farkı, yarıçap]; `shut`: karo sütun gibi kapanır (yol bulucu içinden geçirmez). Karo hiç çökmez; bulunmazsa INF.
+func place(share: float, wide: float, flanks := false, rounds: Array = [], shut := false) -> Vector3:
 	var land: Node3D = t.land
 	var way: Array = t.road()
-	var best := Vector3.INF
 	if way.is_empty():
-		return best
+		return Vector3.INF
 	var aim: Vector3 = way[int((way.size() - 1) * share)]
+	var ways := Parts.reachable(land)
+	var pool: Array = ways.keys().filter(func(tile: int) -> bool: return ways.has(tile + land.room.grid.width)) # Önünde de durulur.
+	pool.sort_custom(func(a: int, b: int) -> bool: return land.flat(land.room.tile_center(a), aim) < land.flat(land.room.tile_center(b), aim))
 	for strict: bool in [true, false]:
-		var cost := INF
-		for tile: int in land.room.grid.state.size():
+		for tile: int in pool:
 			var at: Vector3 = land.room.tile_center(tile)
-			if land.flat(at, aim) >= cost or not _fits(tile, at, wide if strict else wide * 0.6, flanks, strict):
-				continue
-			cost = land.flat(at, aim)
-			best = at
-		if best != Vector3.INF:
-			break
-	if best != Vector3.INF:
-		_spots.append(best)
-		land.keep(land.room.tile_at(best), true)
-	return best
+			if _fits(tile, at, wide if strict else wide * 0.6, flanks, strict) and _seat(tile, at, rounds, shut):
+				_spots.append(at)
+				land.keep(tile, true)
+				return at
+	return Vector3.INF
+
+## Daireleri koyar; komşu karolardan biri geçilmez olursa geri alır. Yol bulucu her açık karonun içinden geçilebildiğine güvenir (solids.gd _open_ways).
+func _seat(tile: int, at: Vector3, rounds: Array, shut: bool) -> bool:
+	var grid: RefCounted = t.land.room.grid
+	var solids: RefCounted = t.land.room.solids
+	var before: int = grid.state[tile]
+	for one: Array in rounds:
+		solids.add(at + one[0], one[1])
+	if shut:
+		grid.state[tile] = t.land.TileGrid.SUTUN
+	for y in [-1, 0, 1]:
+		for x in [-1, 0, 1]:
+			var near: int = tile + x + y * grid.width
+			if near >= 0 and near < grid.state.size() and solids._floor(near) and not solids.passable(near):
+				grid.state[tile] = before
+				for one: Array in rounds:
+					solids._erase(solids.hit(at + one[0]))
+				return false
+	return true
 
 func _fits(tile: int, at: Vector3, wide: float, flanks: bool, strict: bool) -> bool:
 	var land: Node3D = t.land
@@ -103,7 +119,6 @@ func _snowball(at: Vector3) -> void:
 	if at == Vector3.INF:
 		return
 	put("kar_siper", Transform3D(Basis.IDENTITY, at + Vector3(-0.35, 0, 0)))
-	t.land.room.solids.add(at + Vector3(-0.35, 0, 0), 0.7)
 	var ball := {"at": at + THROW, "hal": "asili", "t": 0.0, "parca": put("kartopu", Transform3D(Basis.IDENTITY, at + THROW), at)}
 	balls.append(ball)
 	t.add("KARTOPU", (ball["at"] as Vector3) * Vector3(1, 0, 1), func(_s: Dictionary) -> void: _drop(ball), func() -> bool: return ball["hal"] == "asili")
@@ -212,7 +227,6 @@ func _cage(at: Vector3) -> void:
 		return
 	var pose := Transform3D(Basis(Vector3.UP, t.rng.randf_range(-0.25, 0.25)), at)
 	put("kafes_aski", pose)
-	t.land.room.solids.add(at, 0.3)
 	var hook := pose * HOOK
 	cages.append({"at": hook, "yaw": pose.basis, "hal": "asili", "t": 0.0, "bekler": 0.0, "hazir": true, "parca": put("kafes", Transform3D(pose.basis, hook), at)})
 
@@ -268,8 +282,6 @@ func _hands(at: Vector3) -> void:
 	if at == Vector3.INF:
 		return
 	put("buz_cukur", Transform3D(Basis.IDENTITY, at))
-	for side: float in [-0.7, 0.7]:
-		t.land.room.solids.add(at + Vector3(side, 0, 0), 0.62)
 	var pair := {"at": at, "catlak": 0, "t": 0.0, "bekler": 0.0, "sol": put("el", _arm(at, -1.0, GAP), at), "sag": put("el", _arm(at, 1.0, GAP), at)}
 	hands.append(pair)
 	t.add("ELLER", at + Vector3(0, 0, 1.0), func(_s: Dictionary) -> void: _knock(pair), func() -> bool: return pair["catlak"] < 2)
@@ -312,7 +324,10 @@ func _reach(pair: Dictionary, delta: float) -> void:
 func _mail() -> void:
 	var best := {}
 	var way: Array = t.road()
+	var ways := Parts.reachable(t.land)
 	for prop: Dictionary in t.props("vagon"):
+		if Parts.stand_by(t.land, ways, prop["at"], 1.45) == Vector3.INF or not Parts.clear_of(t, prop["at"]): # Yanına varılmayan ya da başka düğmeye değen vagon cevherli kalır.
+			continue
 		if best.is_empty() or _off(way, prop["at"]) < _off(way, best["at"]):
 			best = prop
 	if best.is_empty():
@@ -371,7 +386,13 @@ func _topple(cart: Dictionary, delta: float) -> void:
 		var at: Vector3 = prop["at"] + out * (1.5 + 0.28 * (n % 3)) + along * (0.36 * (n - 3.5))
 		if t.land.ground(at):
 			cart["mektup"].append([Vector3(at.x, 0.13, at.z), 0.46 + 0.06 * (n % 3), n * 1.9, Sprites.LETTER if n % 3 == 1 else Sprites.ENVELOPE])
-	var read: Vector3 = cart["mektup"][cart["mektup"].size() / 2][0] if not cart["mektup"].is_empty() else prop["at"]
+	var ways := Parts.reachable(t.land)
+	var read: Vector3 = prop["at"] # Hiçbirinin yanında durulmuyorsa vagonun yanından okunur.
+	for one: Array in cart["mektup"]:
+		if t.land.room.solids.hit(one[0], 0.36).is_empty() and ways.has(t.land.room.tile_at(one[0])):
+			read = one[0]
+			if cart["mektup"].find(one) >= cart["mektup"].size() / 2:
+				break
 	t.add("CUVAL_OKU", read * Vector3(1, 0, 1), func(_s: Dictionary) -> void:
 		Audio.event("kagit_doner", read)
 		t.tell("TALE_CUVAL_OKU"))

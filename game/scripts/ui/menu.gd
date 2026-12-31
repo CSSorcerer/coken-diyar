@@ -3,6 +3,7 @@ extends Control
 
 const Settings := preload("res://game/scripts/core/settings.gd")
 const KeysScreen := preload("res://game/scripts/ui/keys_screen.gd")
+const ReadingScreen := preload("res://game/scripts/ui/reading_screen.gd")
 const HeroSelect := preload("res://game/scripts/ui/hero_select.gd")
 const DifficultyScreen := preload("res://game/scripts/ui/difficulty_screen.gd")
 const Save := preload("res://game/scripts/core/save.gd")
@@ -19,6 +20,7 @@ var _title := false ## Açılış menüsü mü, duraklatma mı.
 var _letter := false ## Ayar mektubu açık mı.
 var _row := 0
 var _keys := KeysScreen.new()
+var _reading := ReadingScreen.new()
 var _heroes := HeroSelect.new()
 var _scene := MenuScene.new()
 var tiers := DifficultyScreen.new() ## Zorluk seçimi; geçit haritası da bunu açar.
@@ -29,6 +31,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	open_button = Kit.button(self, "", Rect2(24, 192, 72, 72), open.bind(false), "Duz")
 	get_parent().add_child.call_deferred(_keys)
+	get_parent().add_child.call_deferred(_reading)
 	get_parent().add_child.call_deferred(_heroes)
 	_heroes.tiers = tiers
 	tiers.name = "Zorluk"
@@ -168,13 +171,15 @@ func _build_letter(stage: Control) -> void:
 	if Settings.has_window() or Settings.on_phone():
 		_option(stage, "UI_FULLSCREEN", tr("UI_ON" if Settings.is_full() else "UI_OFF"), func() -> void:
 			Settings.change("tam_ekran", not Settings.is_full()))
+	Kit.button(stage, tr("UI_READING"), _next_row(), _open_page.bind(_reading), "Satir", 22)
 	if Settings.has_window():
-		Kit.button(stage, tr("UI_KEYS"), _next_row(), _open_keys, "Satir", 22)
+		Kit.button(stage, tr("UI_KEYS"), _next_row(), _open_page.bind(_keys), "Satir", 22)
 
-func _open_keys() -> void:
+## Ayarın kendi sayfası (tuşlar, okunurluk); kapanınca menüye döner.
+func _open_page(page: Control) -> void:
 	close()
-	_keys.on_close = open.bind(_title)
-	_keys.open()
+	page.on_close = open.bind(_title)
+	page.open()
 
 ## Ayar satırının yeri; dokunmatikte satırlar daha yüksek.
 func _next_row() -> Rect2:

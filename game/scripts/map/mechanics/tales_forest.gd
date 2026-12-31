@@ -13,6 +13,8 @@ const WHEEL := AABB(Vector3(-1.2, -0.2, 0.62), Vector3(1.05, 1.05, 0.24)) ## Ara
 const HUB := Vector3(-0.67, 0.33, 0.74)
 const TILT := -0.3 ## Araba arkaya yatmış: ön tekeri boşta.
 const BOXES := 3
+const FRONT := {"LEVHA": 0.9, "ASIK": 0.7, "UYUYAN": 0.5, "CAN": 1.3, "CESME": 1.3} ## Düğmenin hikâyeye uzaklığı.
+const SOLID := {"LEVHA": [[Vector3.ZERO, 0.42]], "ASIK": [[Vector3(-0.72, 0, 0), 0.3], [Vector3(0.72, 0, 0), 0.3]], "UYUYAN": []} ## Küçüklerin engelleri; burada olmayan karosunu doldurur.
 const WAX := Color(2.4, 0.45, 0.35) ## Mühür balmumu: 1'in üstü boyayı bu renge çeker (boya.gdshaderinc).
 
 var t: RefCounted ## tales.gd
@@ -39,16 +41,43 @@ func begin(host: RefCounted) -> void:
 		part.t = t
 		parts.append(part)
 	for n in plan.size():
-		var share := (n + 0.75) / (plan.size() + 0.5)
-		var name_: String = plan[n]
-		var part: RefCounted = chapel if name_ in ["CAN", "CESME"] else grove
-		for room_: float in [1.5, 1.05, 0.7]: # Kalabalık tohumda daha dar yere razı olunur.
-			var at: Vector3 = t.corner(way, share, room_)
-			if at != Vector3.INF:
-				t.land.keep(t.land.room.tile_at(at))
-				part.raise(name_, at)
-				told.append(name_)
-				break
+		_raise(plan[n], (n + 0.75) / (plan.size() + 0.5), way)
+	for spare: String in ["LEVHA", "ASIK", "UYUYAN"]: # Dar tohumda en az üç hikâye.
+		if told.size() < 3 and not told.has(spare):
+			_raise(spare, t.rng.randf_range(0.2, 0.8), way)
+
+func _raise(name_: String, share: float, way: Array) -> void:
+	var at := _site(name_, share, way)
+	if at != Vector3.INF:
+		t.land.keep(t.land.room.tile_at(at))
+		(parts[1] if name_ in ["CAN", "CESME"] else parts[0]).raise(name_, at)
+		told.append(name_)
+
+## Hikâyenin yeri: yolun o payına en yakın boş karo. Çan ve çeşme karosunu doldurur, karo sütun sayılır (yol bulma da öyle bilir) ve bölgeyi bölmez;
+## küçüklerin engeli ancak geçit kapatmıyorsa konur (solids.gd place). Önündeki karoya girişten varılır.
+func _site(name_: String, share: float, way: Array) -> Vector3:
+	var land: Node3D = t.land
+	var room: Node3D = land.room
+	var aim: Vector3 = way[int((way.size() - 1) * share)]
+	var pool: Array = []
+	for tile: int in room.grid.state.size():
+		var at: Vector3 = room.tile_center(tile)
+		if land.free_tile(tile) and not way.has(at) and land.flat(at, land.main.start_at) > 8.0 and land.flat(at, land.main.exit_at) > 6.0 and t._open_front(tile):
+			pool.append(at)
+	pool.sort_custom(func(a: Vector3, b: Vector3) -> bool: return land.flat(a, aim) < land.flat(b, aim))
+	for wide: float in [1.5, 1.05, 0.7]: # Kalabalık tohumda daha dar yere razı olunur.
+		for at: Vector3 in pool:
+			if not room.solids.hit(at, wide).is_empty() or _open_spot(at, [Vector3(0, 0, FRONT[name_])]) == Vector3.INF:
+				continue
+			var tile: int = room.tile_at(at)
+			if not SOLID.has(name_):
+				if land.main.swarm_view.swarm.pos.all(func(p: Vector3) -> bool: return land.flat(p, at) > 2.2) and room.grid.is_connected_without([tile] as Array[int]):
+					room.grid.state[tile] = land.TileGrid.SUTUN
+					_way.erase(tile)
+					return at
+			elif room.solids.place((SOLID[name_] as Array).map(func(row: Array) -> Array: return [at + row[0], row[1]])):
+				return at
+	return Vector3.INF
 
 func clear() -> void:
 	for part in parts:
@@ -242,10 +271,9 @@ func _horse(prop: Dictionary) -> void:
 	for off: Vector3 in [Vector3(3.4, 0, 0.7), Vector3(3.4, 0, 1.6), Vector3(3.0, 0, 2.2), Vector3(-3.0, 0, 1.6), Vector3(-2.8, 0, 2.4)]:
 		var at: Vector3 = prop["at"] + off
 		var tile: int = t.land.room.tile_at(at) if t.land.inside(at) else -1
-		if tile < 0 or not t.land.free_tile(tile) or t.road().has(t.land.room.tile_center(tile)) or not t.land.room.solids.hit(at, 0.45).is_empty():
+		if tile < 0 or not t.land.free_tile(tile) or t.road().has(t.land.room.tile_center(tile)) or not t.land.room.solids.hit(at, 0.45).is_empty() or not t.land.room.solids.place([[at, 0.5]]):
 			continue
 		t.land.prop("MDL_156:at_mantar", at, (PI if off.x > 0.0 else 0.0) + t.rng.randf_range(-0.25, 0.25), 1.15)
-		t.land.room.solids.add(at, 0.6)
 		return
 
 func _push(_spot: Dictionary, one: Dictionary) -> void:

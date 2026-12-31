@@ -1,0 +1,26 @@
+{
+ "id": "MDL_156",
+ "ad": "2. perde çevre hikâyeleri",
+ "sahip": "MAP_002",
+ "betik": "tools/blender/MDL_156.py",
+ "dosya": "assets/models/MDL_156.glb",
+ "ucgen_butce": 16000,
+ "parcalar": [
+  "muhur_mantar",
+  "at_mantar",
+  "levha",
+  "levha_agaci",
+  "can_yosun",
+  "yosun_yama",
+  "cesme",
+  "asik",
+  "asik_ip",
+  "uyuyan",
+  "kalkan",
+  "boy_tahtasi",
+  "centik",
+  "perde",
+  "tabure"
+ ],
+ "not_": "Kendi dokusu yoktur: MDL_070'in atlasını (orman) kullanır (tools/blender/devsirme.py). mechanics/tales_forest.gd ve komşularının."
+}

@@ -18,6 +18,7 @@ const SETS := {"MDL_024": "mezarlik", "MDL_025": "kurye", "MDL_026": "tumsek", "
 	"MDL_102": "mudur",
 	"MDL_094": "damgali", "MDL_095": "damgali",
 	"MDL_080": "maden", "MDL_081": "kirik_maden", "MDL_103": "yol_kisi", "MDL_104": "konak", "MDL_105": "gelgit",
+	"MDL_156": "orman",
 	"MDL_090": "sehir",
 	"MDL_091": "pirinc", "MDL_092": "kirik_saat", "MDL_093": "tuzak_saat",
 	"MDL_110": "tavuk", "MDL_114": "kulucka",

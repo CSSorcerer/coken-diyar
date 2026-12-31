@@ -2061,3 +2061,33 @@ UI_SELL,Sell
 UI_BELT_FULL,Belt is full
 UI_STASH_FULL,Stash is full
 UI_DROP_TOWN,Not in town
+TALE_KUTU_DO,Pick the sealed mushroom
+TALE_KUTU_1,"It breaks like wax. A whisper: ""P.S. I have left the lamp on for you."""
+TALE_KUTU_2,"It breaks like wax. A whisper: ""You were right about the dog. I should have said so."""
+TALE_KUTU_3,"It breaks like wax. A whisper: ""If this is late, pretend it isn't."""
+TALE_GOLGE,A shadow crosses the amber window. Blue light is a letter. Amber light is somebody.
+TALE_PENCERE_DO,Knock on the shutter
+TALE_PENCERE,"The curtain is drawn. A pause, and then, very politely, the lamp is turned down."
+TALE_ARABA_DO,Give the wheel a push
+TALE_ARABA,"The wheel is willing. The horse became a garden some years ago, and looks happier."
+TALE_LEVHA_DO,Turn a signpost
+TALE_LEVHA_1,"Forty signs, forty villages. This one spins, thinks about it, and points somewhere else."
+TALE_LEVHA_2,That was the way to Lower Marrow. Now it is the way to a tree.
+TALE_LEVHA_3,The signs have stopped trusting you. One of them is pointing at you.
+TALE_LEVHA_DUSTU,"A sign turns itself upside down. Somewhere, a village has just fallen."
+TALE_ASIK_DO,Send an envelope along the string
+TALE_ASIK_1,Two sets of love letters were buried in one hole. They have been answering each other ever since.
+TALE_ASIK_2,"The reply comes back at once. It says ""Yes."" It always says ""Yes."""
+TALE_ASIK_3,"They have started to lean a little closer, so the post is quicker."
+TALE_ASIK_KES,The string goes slack.
+TALE_ASIK_SON,"The other one waits a moment, in case there has been a mistake. Then it goes out too."
+TALE_UYUYAN_DO,Wake the sleeper
+TALE_UYUYAN_NEFES,"Under the moss, somebody has just stopped breathing, so as not to be noticed."
+TALE_UYUYAN_1,"A courier gets up, straightens a hat and remembers the round."
+TALE_UYUYAN_2,One step. There was nobody under the moss. There was only the moss.
+TALE_CAN_DO,Knock on the bell
+TALE_CAN_1,"No sound at all. The ground ripples like a pond, and your teeth hum."
+TALE_CAN_2,"Still no sound. Something out in the trees, wearing a bell just like it, turns round."
+TALE_CESME_DO,Lean over the water
+TALE_CESME,"The fountain murmurs, half a beat late: ""%s"""
+TALE_CESME_BOS,"You haven't promised anything to anyone yet. I can wait."

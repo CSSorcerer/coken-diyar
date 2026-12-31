@@ -42,12 +42,16 @@ func _start(map: String, tag: String) -> void:
 		at = Vector3(-2.6, 0, -6.6)
 		main.town._place(Vector3(-0.6, 0, -4.6))
 	else:
-		main.load_map(map)
-		main.town.return_at = Vector3.INF
-		main.town._set_zone(false)
-		main.swarm_view.swarm.clear()
-		main.get_node("Emanetler")._process(0.01)
-		main.traps.land.tick(0.01)
+		for turn in 14: # Hikâye bu tohumda yoksa sonrakine bakılır.
+			main.load_map(map)
+			main.town.return_at = Vector3.INF
+			main.town._set_zone(false)
+			if map != "MAP_014":
+				main.swarm_view.swarm.clear()
+			main.get_node("Emanetler")._process(0.01)
+			main.traps.land.tick(0.01)
+			if main.traps.land.by["hikaye"].tale.told.has(tag):
+				break
 		var land: RefCounted = main.traps.land.by["hikaye"]
 		print("HIKAYE ", land.tale.told, " boss" if main.swarm_view.swarm.count() else "")
 		for spot: Dictionary in land.spots:
@@ -77,6 +81,8 @@ func _step(tag: String) -> void:
 						break
 	var cam: Camera3D = main.camera
 	cam.set_process(false)
+	if tag == "ARABA" and OS.has_environment("AT"):
+		at = main.traps.land.by["hikaye"].props("at_mantar")[0]["at"]
 	var far := float(OS.get_environment("YAKIN")) if OS.has_environment("YAKIN") else 7.5
 	cam.global_position = at + Vector3(0, 0.6, 0) + Vector3(0.0, 0.74, 0.67) * far
 	cam.look_at(at + Vector3(0, 0.6, 0))

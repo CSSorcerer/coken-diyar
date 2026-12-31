@@ -4,10 +4,12 @@ extends Node3D
 ## burada ikiye ayrılır (yeni model inmez).
 
 const Models := preload("res://game/scripts/map/models.gd")
+const Cut := preload("res://game/scripts/map/cut.gd")
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
 const DOOR := "MDL_104:konak_kapi"
 const BARE := DOOR + "_bos"
-const REACH := AABB(Vector3(-1.62, -0.1, 0.38), Vector3(0.62, 0.62, 0.62)) ## Çizmelerin kapı modelindeki yeri.
+const LEFT := AABB(Vector3(-1.62, -0.05, 0.38), Vector3(0.33, 0.6, 0.62)) ## Çizmelerin kapı modelindeki yeri (eşik taşı ikisinden de geniştir, kalır).
+const RIGHT := AABB(Vector3(-1.33, -0.05, 0.38), Vector3(0.33, 0.6, 0.62))
 const SPOT := Vector3(-3.05, 0.02, -7.72) ## Duvar dibi: tezgâhın tentesi eski yerlerini örtüyordu.
 const WAY := [Vector3(-3.0, 0, -6.6), Vector3(-2.2, 0, -5.4), Vector3(-1.2, 0, -3.8), Vector3(-0.4, 0, -2.0)] ## Yürüdükleri yol.
 const PACE := 0.42 ## Bir adım (sn).
@@ -26,7 +28,9 @@ func _ready() -> void:
 	_main = home.get_parent().main
 	var layers: Node3D = home.floor_room.painted.layers
 	if _cut.is_empty():
-		_cut = split(Models.mesh(DOOR))
+		var left: Dictionary = Cut.out(Models.mesh(DOOR), LEFT, Vector3(-1.42, 0.01, 0.68))
+		var right: Dictionary = Cut.out(left["kalan"], RIGHT, Vector3(-1.2, 0.01, 0.68))
+		_cut = {"kapi": right["kalan"], "cizme": [left["parca"], right["parca"]]}
 	for list: Array in home.floor_room.painted.props.values():
 		for prop: Dictionary in list:
 			if prop["tur"] == "konak_kapi":
@@ -128,59 +132,3 @@ func _shade() -> MeshInstance3D:
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	node.position = Vector3(SPOT.x, 0.02, -8.17)
 	return node
-
-## Kapıyı çizmesiz kapı ve iki çizme diye ayırır: birbirine değen üçgenler bir parçadır; bütünüyle REACH'in içinde kalan ve eşik taşı olmayan parça çizmedir.
-static func split(source: Mesh) -> Dictionary:
-	var bare := ArrayMesh.new()
-	var boots := [SurfaceTool.new(), SurfaceTool.new()]
-	var paint: Material
-	for s in source.get_surface_count():
-		var arrays := source.surface_get_arrays(s)
-		var spots: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-		var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
-		var root := {} # Aynı yerdeki köşeler tek düğüm.
-		var up: PackedInt32Array = range(spots.size())
-		for i in spots.size():
-			var key := Vector3i((spots[i] * 2000.0).round())
-			up[i] = root.get_or_add(key, i)
-		var find := func(i: int) -> int:
-			while up[i] != i:
-				up[i] = up[up[i]]
-				i = up[i]
-			return i
-		for n in range(0, index.size(), 3):
-			var a: int = find.call(index[n])
-			up[find.call(index[n + 1])] = a
-			up[find.call(index[n + 2])] = a
-		var box := {}
-		for i in spots.size():
-			var r: int = find.call(i)
-			box[r] = (box[r] as AABB).expand(spots[i]) if box.has(r) else AABB(spots[i], Vector3.ZERO)
-		var keep := PackedInt32Array()
-		var moved: Array[PackedInt32Array] = [PackedInt32Array(), PackedInt32Array()]
-		for n in range(0, index.size(), 3):
-			var body: AABB = box[find.call(index[n])]
-			if REACH.encloses(body) and body.end.y > 0.1:
-				moved[0 if body.get_center().x < -1.31 else 1].append_array(index.slice(n, n + 3))
-			else:
-				keep.append_array(index.slice(n, n + 3))
-		arrays[Mesh.ARRAY_INDEX] = keep
-		bare.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-		bare.surface_set_material(s, source.surface_get_material(s))
-		for side in 2:
-			if moved[side].is_empty():
-				continue
-			var part := arrays.duplicate()
-			var shifted := spots.duplicate()
-			for i in shifted.size():
-				shifted[i] -= Vector3(-1.42 + 0.22 * side, 0.01, 0.68)
-			part[Mesh.ARRAY_VERTEX] = shifted
-			part[Mesh.ARRAY_INDEX] = moved[side]
-			var one := ArrayMesh.new()
-			one.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, part)
-			paint = source.surface_get_material(s)
-			boots[side].create_from(one, 0) # Kullanılmayan köşeler atılır.
-			boots[side].optimize_indices_for_cache()
-	return {"kapi": bare, "cizme": boots.map(func(st: SurfaceTool) -> Mesh:
-		st.set_material(paint)
-		return st.commit())}

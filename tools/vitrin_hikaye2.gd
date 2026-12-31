@@ -1,5 +1,5 @@
 extends SceneTree
-## 2. perdenin çevre hikâyelerinin resmi: tools/vitrin_hikaye2.sh <harita> <ad> <resim öneki> [kareler]. Ortam: TOHUM, YAKIN (kamera, m), KALITE.
+## 2. perdenin çevre hikâyelerinin resmi: tools/vitrin_hikaye2.sh <harita> <ad> <resim öneki> [kareler]. Ortam: TOHUM, YAKIN (kamera, m), KALITE, YAN, DUR, VUR, AT.
 ## Ad: cizme (MAP_011) ya da tales_forest/hollow/ring dosyasındaki hikâye adı (LEVHA, CAN...). 30. karede dokunulur, `VUR=1` ise vurulur.
 
 const Act2 := preload("res://tools/vitrin_perde2.gd")
@@ -42,6 +42,8 @@ func _start(map: String, tag: String) -> void:
 		at = Vector3(-2.6, 0, -6.6)
 		main.town._place(Vector3(-0.6, 0, -4.6))
 	else:
+		if tag == "ULAK":
+			main.quests.state["QST_013"] = {"durum": "bitti", "sayi": 1}
 		for turn in 14: # Hikâye bu tohumda yoksa sonrakine bakılır.
 			main.load_map(map)
 			main.town.return_at = Vector3.INF
@@ -65,9 +67,17 @@ func _start(map: String, tag: String) -> void:
 func _step(tag: String) -> void:
 	if main.road.act_screen._panel: # Perde ekranı oyunu durdurur.
 		main.road.act_screen.close()
+	if tag == "TABURE" and n >= 30: # Boss okur (ya da VUR ile ölür).
+		var swarm: RefCounted = main.swarm_view.swarm
+		at = Vector3(0, 0, -1.0)
+		if swarm.boss_index() >= 0:
+			if OS.has_environment("VUR"):
+				swarm.hit(swarm.boss_index(), 1e9)
+			else:
+				swarm.mind[swarm.boss_index()]["okur"] = true
 	if n == 12:
 		main.get_node("Olaylar").sprites.clear() # Geliş ışığı resme karışmasın.
-	if n == 30:
+	if n == 30 and tag != "TABURE":
 		if tag == "cizme":
 			main.quests.state["QST_013"] = {"durum": "bitti", "sayi": 1}
 		else:

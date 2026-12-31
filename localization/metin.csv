@@ -2059,3 +2059,35 @@ UI_SELL,Sell
 UI_BELT_FULL,Belt is full
 UI_STASH_FULL,Stash is full
 UI_DROP_TOWN,Not in town
+UI_CARE,Saves & report
+UI_CARE_EXPORT,Save to a file
+UI_CARE_EXPORT_NOTE,Every hero and the shared stash in one small file.
+UI_CARE_IMPORT,Load from a file
+UI_CARE_IMPORT_NOTE,You see who is inside before anything changes.
+UI_CARE_REPORT,Bug report
+UI_CARE_REPORT_NOTE,Tell us what went wrong on the road.
+UI_CARE_KEPT,Set aside
+UI_CARE_KEPT_NONE,"Nothing here. When a save is damaged, or you load another one over it, the old file is kept in this list."
+UI_CARE_WHY_BROKEN,Damaged
+UI_CARE_WHY_NEWER,Newer version
+UI_CARE_WHY_IMPORT,Before loading
+UI_CARE_UNREADABLE,This version cannot open it. Keep the file safe.
+UI_CARE_RESTORE,Restore
+UI_CARE_ASK,Load these heroes?
+UI_CARE_ASK_NOTE,The save on this device is replaced. A copy of it is set aside first.
+UI_CARE_INSIDE,In the file
+UI_CARE_NOW,On this device now
+UI_CARE_NO_HERO,No heroes
+UI_CARE_STASH,Items in the stash: %d
+UI_CARE_REPLACE,Replace my save
+UI_CARE_CANCEL,Cancel
+UI_CARE_CHOOSE,Choose a file
+UI_CARE_SAVED,The file is written. Keep it somewhere safe.
+UI_CARE_SENT,Your browser is saving the file.
+UI_CARE_ERR_BIG,That file is too large to be a save. Nothing was changed.
+UI_CARE_ERR_BROKEN,"That file is not a save, or it is damaged. Nothing was changed."
+UI_CARE_ERR_NEWER,That save comes from a newer version of the game. Nothing was changed.
+UI_CARE_ERR_READ,The file could not be read. Nothing was changed.
+UI_CARE_ERR_BACKUP,"Your save could not be set aside first, so nothing was changed. Free some space and try again."
+UI_CARE_ERR_WRITE,The new save could not be written. Your old save is still here.
+UI_CARE_ERR_FILE,The file could not be written there. Try another folder.

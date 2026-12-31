@@ -68,7 +68,7 @@ func _drink(delta: float) -> void:
 	if tea["hal"] == "kalkar":
 		tea["t"] = minf(tea["t"] + delta / 1.5, 1.0)
 		var k: float = tea["t"]
-		var shift := Vector3(0.24 if tea["iz"].size() % 2 == 0 else -0.24, 0, 0.0)
+		var shift := Vector3(0.42 if tea["iz"].size() % 2 == 0 else -0.42, 0, 0.0)
 		t.move(tea["parca"], Transform3D(pose.basis, pose.origin + shift * smoothstep(0.3, 1.0, k) + Vector3(0, 0.75 * sin(PI * clampf(k * 1.02, 0.0, 1.0)), 0)))
 		if k >= 1.0:
 			if tea["iz"].size() < 2:
@@ -229,7 +229,7 @@ func tick(delta: float) -> void:
 func draw(s: Node3D, delta: float) -> void:
 	if not tea.is_empty() and s.seen(tea["at"], 14.0):
 		for ring: Vector3 in tea["iz"]: # Bardağın ıslak halkası.
-			s.sprites.now(Sprites.RING, Sprites.FLAT, ring + Vector3(0, 0.03, 0), 0.5, 0.0, Color(1.0, 0.72, 0.42, 0.75), 0.45, 0.0)
+			s.sprites.now(Sprites.RING, Sprites.FLAT, ring + Vector3(0, 0.07, 0), 0.44, 0.0, Color(1.0, 0.78, 0.5, 1.0), 0.9, 0.0)
 		if tea["hal"] == "durur":
 			s.sprites.now(Sprites.GLOW, Sprites.FACE, tea["at"] + Vector3(0, 0.3, 0.05), 0.95 + 0.06 * sin(t.clock * 2.0), 0.0, Color(1.0, 0.6, 0.26, 0.2), 1.0, 0.0)
 			if s.rng.randf() < delta * 3.0:

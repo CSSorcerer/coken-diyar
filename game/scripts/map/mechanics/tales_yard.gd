@@ -231,7 +231,7 @@ func draw(s: Node3D, delta: float) -> void:
 		for ring: Vector3 in tea["iz"]: # Bardağın ıslak halkası.
 			s.sprites.now(Sprites.RING, Sprites.FLAT, ring + Vector3(0, 0.03, 0), 0.5, 0.0, Color(1.0, 0.72, 0.42, 0.75), 0.45, 0.0)
 		if tea["hal"] == "durur":
-			s.sprites.now(Sprites.GLOW, Sprites.FACE, tea["at"] + Vector3(0, 0.3, 0.05), 0.95 + 0.06 * sin(t.clock * 2.0), 0.0, Color(1.0, 0.62, 0.28, 0.45), 1.0, 0.0)
+			s.sprites.now(Sprites.GLOW, Sprites.FACE, tea["at"] + Vector3(0, 0.3, 0.05), 0.95 + 0.06 * sin(t.clock * 2.0), 0.0, Color(1.0, 0.6, 0.26, 0.2), 1.0, 0.0)
 			if s.rng.randf() < delta * 3.0:
 				s.sprites.fly(Sprites.GHOST, Sprites.FACE, tea["at"] + Vector3(s.rng.randf_range(-0.05, 0.05), 0.5, 0), Vector3(s.rng.randf_range(-0.08, 0.08), 0.42, 0), 1.7, 0.2, 0.5, Color(0.95, 0.95, 1.0, 0.4), 0.5, 0.0, 0.0, s.rng.randf_range(-0.5, 0.5), s.rng.randf_range(-0.3, 0.3))
 	if not angel.is_empty() and angel["hal"] == "dolu" and s.seen(angel["sus"]["at"], 14.0): # Ağzı dolu kutu, içinden solgun ışık.

@@ -51,7 +51,7 @@ func _step(what: String) -> void:
 		"cay2": _near(tale.tea["at"], Vector3(1.3, 0, 1.5) if main.class_id != "CHR_004" else Vector3(0.6, 0, 2.6))
 		"cay90":
 			if main.class_id != "CHR_004": tale._warm({})
-			else: _near(tale.tea["at"], Vector3(0.7, 0, 1.4))
+			else: main.town._place(tale.tea["at"] + Vector3(0.5, 0, 1.5))
 		"ip2": _near(tale.rope["at"] + Vector3(0.4, 0, 0), Vector3(1.9, 0, 0.9))
 		"ip90": tale.blow(tale.rope["at"] + Vector3(0.69, 0, 0), 0.4)
 		"melek2": _near(tale.angel["sus"]["at"], Vector3(1.6, 0, 2.1))
@@ -65,12 +65,16 @@ func _step(what: String) -> void:
 			ruin.breakables.hit(p, 999.0, Vector3(-1, 0, 0.2))
 		"pul205": ruin.stamps.poke(ruin.stamps.list[0]["at"], 1.0)
 		"mektup2":
-			_near(main.start_at, Vector3.ZERO)
+			_near(main.start_at + Vector3(6, 0, 0), Vector3.ZERO)
 			main.get_node("Emanetler").drop_letter("LETTER_01", main.room.nearest_safe(main.player.position + Vector3(1.8, 0, 0.2)))
-		"mektup100": _near(main.player.position, Vector3(0.7, 0, 0.1))
+		"mektup100":
+			at = main.get_node("Emanetler").things[0]["at"]
+			main.town._place(at)
 
 func _shots(what: String) -> Array:
-	return {"lahit": [48, 178], "pul": [200, 260], "mektup": [90, 124], "melek": [85, 190]}.get(what, [85, 185])
+	if what == "cay" and main.class_id == "CHR_004":
+		return [118, 185]
+	return {"lahit": [48, 178], "pul": [200, 260], "mektup": [122, 168], "melek": [85, 190]}.get(what, [85, 185])
 
 func _process(_delta: float) -> bool:
 	if main == null:
@@ -91,6 +95,7 @@ func _process(_delta: float) -> bool:
 		return false
 	_step(what)
 	main.player.visible = true
+	paused = false # Yeni kahramanın açılış sayfası sahneyi durdurmasın.
 	var far := float(OS.get_environment("YAKIN")) if OS.has_environment("YAKIN") else 0.0
 	var cam: Camera3D = main.camera
 	cam.set_process(far == 0.0)

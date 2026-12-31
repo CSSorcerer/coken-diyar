@@ -80,7 +80,7 @@ func _land() -> Node3D:
 
 func _process(_delta: float) -> bool:
 	if main == null:
-		seed(11)
+		seed(int(OS.get_environment("TOHUM")) if OS.has_environment("TOHUM") else 11)
 		(load("res://game/scripts/core/settings.gd") as GDScript).values["kalite"] = 0.0
 		(load("res://game/scripts/ui/menu.gd") as GDScript).skip = true
 		main = (load("res://game/scenes/main.tscn") as PackedScene).instantiate()
@@ -232,7 +232,7 @@ func _process(_delta: float) -> bool:
 			main.class_id = "CHR_001"
 			main.save_game()
 			var saved: Dictionary = JSON.parse_string(JSON.stringify(Save.read()))
-			check((saved["kahraman"]["yolculuk"]["mektuplar"] as Array).size() == ROUNDS if saved["kahraman"]["yolculuk"].has("mektuplar") else true, "kayıttaki mektup sayısı")
+			check((saved["kahraman"]["yolculuk"]["mektup"] as Array).size() == ROUNDS and (saved["kahraman"]["yolculuk"]["soz"] as Array).has("TALE_CAY_NINE"), "kayıt")
 			print("SONUC: %d hata" % fails)
 			quit(1 if fails else 0)
 			return true

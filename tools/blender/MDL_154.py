@@ -7,7 +7,7 @@ from parca import *
 from esya_boya import *
 reset(154)
 M = boya()
-CAY = light("cay", "ff9a3c")
+CAY = light("cay", "a8480f")
 
 def bardak():
     o = [renk(lathe([(.10, 0), (.17, .012), (.2, .035), (.185, .04), (.08, .02)], M, 12, .0), "keten")]
@@ -66,12 +66,13 @@ def kart():
         while x < l / 2: w = random.uniform(.03, .05); o.append(renk(put(solid((w, .05, .006), M, 0), (x + w / 2, y, .019), (0, 0, random.uniform(-.1, .1))), "koyu")); x += w + .014
     return join(o, "kart")
 
-def cukur(): # Yarım mezar: yalnız baş ucu kazılmış; içi karanlık, toprağı iki yana atılmış.
-    w, d = .62, .5; o = [renk(plate([(-w, -d), (w, -d), (w, d), (-w, d)], .015, M), "koyu")]
-    for (x, y, l, a) in ((0, d, 1.3, 0), (0, -d, 1.3, 0), (w, 0, 1.05, 1.57), (-w, 0, 1.05, 1.57)):
-        o.append(renk(put(orb(1, M, 2, .16, 2.5, scale=(l * .56, .13, .1 if y < 0 else .17)), (x, y, .02), (0, 0, a)), "deri"))
-    for k in range(9): a = random.uniform(-.7, .7); o.append(renk(put(orb(random.uniform(.05, .11), M, 1, .03), (a, random.choice((-1, 1)) * random.uniform(.55, .75), .04)), "deri_koyu"))
-    o.append(renk(put(orb(1, M, 2, .22, 2.2, scale=(.42, .34, .3)), (.95, .25, .02)), "deri"))
+def cukur(): # Yarım mezar: yalnız baş ucu kazılmış; içi karanlık, toprağı kesek kesek iki yana atılmış.
+    w, d = .66, .46; o = [renk(plate([(-w, -d), (w, -d + .05), (w - .04, d), (-w + .05, d - .03)], .015, M), "kara")]
+    for k in range(34): # Kenar keseklerden örülür: düz çizgi yok.
+        t = k / 34 * 4; s_ = int(t); f = (t - s_) * 2 - 1; x, y = [(f * w, -d), (w, f * d), (-f * w, d), (-w, -f * d)][s_]
+        r = random.uniform(.06, .12) * (1.25 if s_ == 2 else .8)
+        o.append(renk(put(orb(1, M, 1, .22, 2.0, scale=(r * 1.25, r, r * .75)), (x + random.uniform(-.04, .04), y + random.uniform(-.04, .04), .02), (0, 0, random.uniform(0, 3))), ("deri_koyu", "keten", "deri_koyu")[k % 3]))
+    for k in range(12): r = random.uniform(.1, .2); a = random.uniform(0, 6.28); q = random.uniform(0, .26); o.append(renk(put(orb(1, M, 1, .25, 2.0, scale=(r * 1.2, r, r * .8)), (.98 + math.cos(a) * q, .12 + math.sin(a) * q, .05 + (.26 - q) * .6), (0, 0, a)), "deri_koyu" if k % 4 else "keten"))
     o.append(renk(put(solid((.5, .3, .05), M, .006, .01), (-.18, -.02, .05), (0, 0, .12)), "tahta")) # Bardağın altındaki tahta
     return join(o, "cukur")
 

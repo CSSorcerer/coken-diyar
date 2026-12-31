@@ -95,5 +95,5 @@ def boyalar():
         KURU=P("e_kuru", "2a2214", "6e6034", "b4a05c", scale=3.0, edge=.7),
         OT=P("e_ot", "16281a", "44683a", "92a860", scale=2.5, edge=.6),
         IP=P("e_ip", "3c3022", "8a724e", "c8ae7c", scale=4, edge=.5),
-        IC=isikli(P("e_ic", "1a1210", "4e3626", "8a6444", scale=1.8, stroke=(.5, 2, 2), edge=.7, bump=.5)),
-        SOFRA=isikli(P("e_sofra", "8a7a5c", "d4c49a", "f6ecca", scale=2.4, edge=.6, bump=.3)))
+        IC=isikli(golgesiz(P("e_ic", "1a1210", "4e3626", "8a6444", scale=1.8, stroke=(.5, 2, 2), edge=.7, bump=.5))),
+        SOFRA=isikli(golgesiz(P("e_sofra", "6a5c44", "b0a07a", "dcd0a8", scale=2.4, edge=.6, bump=.3))))

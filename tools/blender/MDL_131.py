@@ -25,6 +25,7 @@ ATES = V((.12, .02, 1.16)); GX, GZ = .47, 2.50
 def ev():
     M = boyalar(); SIVA, KIRIS, KAPLAMA, ACIK, KAYRAK, TAS, BACA, DEMIR, PIRINC, KUTU, KARA, KOK, TOPRAK, PASPASI, KURU, IP, IC, SOFRA = (M[k] for k in ("SIVA", "KIRIS", "KAPLAMA", "ACIK", "KAYRAK", "TAS", "BACA", "DEMIR", "PIRINC", "KUTU", "KARA", "KOK", "TOPRAK", "PASPAS", "KURU", "IP", "IC", "SOFRA"))
     ALT = paint("e_alt", "14100f", "3a2a20", "6c5038", scale=1.8, stroke=(2, .6, 2), bump=.6, edge=.6)
+    KAPI_IC = golgesiz(paint("e_kapi_ic", "4a2614", "a8642c", "e8ac5c", scale=2.0, stroke=(3, 1, .4), edge=.5, bump=.6)) # Ocağın ışığını almış arka yüz
     NUM = paint("e_numara", "5a4226", "c09a62", "ecd09c", scale=2.4, edge=.9, bump=.3); LEVHA_ = paint("e_levha", "101c34", "2c4a78", "7a98bc", scale=2.2, edge=1.0, stain="a0582c")
     YESIL, YESIL2, ALTIN, ALTIN2, ALEV, KOR_, OZ = light("goz", "17a862"), light("goz2", "4cec8e"), light("altin", "e8921e"), light("altin2", "ffcf70"), light("alev", "f0641a"), light("kor", "ffa62e"), light("oz", "ffe8a8")
     g = lambda *a: W(a)
@@ -77,7 +78,7 @@ def ev():
     for k in range(4): x = -.255 + k * .165; kutu((.158, .05, .86 + .02 * (k % 2)), (x, -.795, 1.55), ACIK, "kapi", (0, .004 * (k - 1.5), 0), .004)
     for z in (1.28, 1.72): kutu((.58, .025, .055), (-.03, -.832, z), DEMIR, "kapi", rough=0)
     K(put(orb(.034, PIRINC, 1, 0), (.24, -.85, 1.52)), "kapi")
-    kutu((.62, .02, .80), (-.01, -.762, 1.55), IC, "kapi", rough=0)
+    kutu((.62, .02, .80), (-.01, -.762, 1.55), KAPI_IC, "kapi", rough=0)
     # Kapı camı ve kapının altı: ocak kapalı ağızdan da sızar
     kutu((.24, .035, .17), (-.03, -.825, 1.885), KIRIS, "kapi", rough=0)
     for x0, x1, m in ((-.115, -.035, KOR_), (-.022, .058, ALTIN2)): I(cam(m, x0, x1, 1.82, 1.95, -.846), "kapi")
@@ -124,7 +125,7 @@ def ev():
         K(put(orb(.035, KUTU, 0, 0), (s * GX + .1, -1.225, 2.16)), "kat")
     # ---- Çatı: eğri, çökük, ucu öne kıvrık
     def yuzey(u, v, s, kalk=0.0):
-        y = -1.30 + 2.44 * u; zr = 3.99 - .17 * math.sin(math.pi * min(1, u * 1.05)) + .26 * (1 - u) ** 4; zs = 2.62 + .07 * math.sin(u * 5 + s) + .05 * (1 - u) ** 3; xs = 1.47 + .05 * math.sin(u * 4 - s)
+        y = -1.17 + 2.31 * u; zr = 3.99 - .17 * math.sin(math.pi * min(1, u * 1.05)) + .26 * (1 - u) ** 4; zs = 2.62 + .07 * math.sin(u * 5 + s) + .05 * (1 - u) ** 3; xs = 1.47 + .05 * math.sin(u * 4 - s)
         p = V((0, y - .10 * (1 - u) ** 3 * (1 - v), zr)).lerp(V((s * xs, y, zs)), v); n = V((s * .69, 0, .72)); return p + n * (kalk - .13 * math.sin(math.pi * min(v * .95, 1)) + .07 * v ** 4)
     for s in (-1, 1): K(yaprak([[yuzey(u, v, s, -.045) for v in ((0, .3, .65, 1) if s > 0 else (1, .65, .3, 0))] for u in (0, .33, .66, 1)], ALT, .028), "cati")
     SUT, SIR = 8, 8; eksik = {(1, 2, 5), (1, 3, 5), (1, 3, 4), (-1, 6, 3), (-1, 1, 6), (1, 7, 2)}; oynak = {(1, 1, 3): 1, (1, 5, 6): 1, (-1, 2, 2): 1, (-1, 4, 5): 1, (-1, 7, 6): 1, (1, 6, 3): 1, (1, 4, 1): 2, (1, 0, 6): 2, (1, 7, 5): 2, (-1, 0, 4): 2, (-1, 5, 1): 2, (-1, 3, 6): 2, (-1, 6, 5): 2}
@@ -231,7 +232,7 @@ def klipler(b):
     def breath(t):
         """2.5 sn; 1.0'da (%40) açılır: kapıyı içeri çekip soluk alır, pencereleri büyür, çatısı kabarır; kapı savrulur, ocağı eşiğe dek kükrer. 2.35'e dek ağzı açık kalır (vur!), sonra yavaşça örter."""
         u = key(t, (0, 0), (.26, 1), (.36, 1.08), (.40, 0)); d = key(t, (.36, 0), (.41, 1), (.58, .9), (.94, .35), (1, 0)); a = key(t, (.36, 0), (.405, 1), (.93, 1), (1, .14)); pf = key(t, (.37, 0), (.42, 1), (.60, .85), (.76, .22), (.95, 0)); fl = 1 + .10 * wave(t, 19) + .06 * wave(t, 31); sh = .012 * wave(t, 26) * (u * (t > .2) + pf); so = key(t, (.62, 0), (.72, 1), (.82, -.6), (.92, .4), (1, 0))
-        p = ekle(nefes(t, 2, .4), {"govde.p": (sh, .18 * u - .20 * d, .07 * u - .10 * d + .03 * so), "govde": (-.13 * u + .13 * d, 0, 0), "kat": (-.07 * u + .10 * d, sh, 0), "kat.s": (1 + .025 * u, 1 + .025 * u, 1 + .04 * u - .02 * d), "cati": (-.05 * u + .10 * d + .02 * so, 0, 0), "cati.p": (0, 0, .05 * u), "kir1.p": (0, 0, .05 * u + .03 * pf), "kir2.p": (0, 0, .03 * u + .05 * pf), "baca": (0, -.05 * u + .05 * so, 0), "yon": (0, 0, ara(t)), "kapi": (0, 0, -.30 * (1 - u) * (t < .4) - 2.15 * a + .10 * so * a), "kas.p": (0, 0, .06 * u + .02 * d), "posta": (.25 * u - .45 * d, .1 * so, 0), "zil": (.2 * u - .35 * d + .1 * so, 0, 0), "esik": (-.15 * u + .22 * d + .06 * so, 0, 0), "ates.p": (-.10 * pf, -.50 * pf, .02 * pf)}, isiklar(1.05 + .1 * u - .3 * pf, 1.05 + .1 * u - .3 * pf)); k = 1 + .35 * u + .85 * pf
+        p = ekle(nefes(t, 2, .4), {"govde.p": (sh, .18 * u - .20 * d, .07 * u - .10 * d + .03 * so), "govde": (-.13 * u + .06 * d, 0, 0), "kat": (-.07 * u + .04 * d, sh, 0), "kat.s": (1 + .025 * u, 1 + .025 * u, 1 + .04 * u - .02 * d), "cati": (-.05 * u + .02 * d + .02 * so, 0, 0), "cati.p": (0, 0, .05 * u), "kir1.p": (0, 0, .05 * u + .03 * pf), "kir2.p": (0, 0, .03 * u + .05 * pf), "baca": (0, -.05 * u + .05 * so, 0), "yon": (0, 0, ara(t)), "kapi": (0, 0, -.30 * (1 - u) * (t < .4) - 2.15 * a + .10 * so * a), "kas.p": (0, 0, .06 * u + .02 * d), "posta": (.25 * u - .45 * d, .1 * so, 0), "zil": (.2 * u - .35 * d + .1 * so, 0, 0), "esik": (-.15 * u + .22 * d + .06 * so, 0, 0), "ates.p": (-.10 * pf, -.50 * pf, .02 * pf)}, isiklar(1.05 + .1 * u - .3 * pf, 1.05 + .1 * u - .3 * pf)); k = 1 + .35 * u + .85 * pf
         p["ates.s"] = (k, k * (1 + .5 * pf), (1 + .30 * u + .75 * pf) * fl); return bas(p, {1: (.04 * d, -.12 * d, 0), 2: (-.04 * d, -.12 * d, 0)})
     def tiles(t):
         """1.429 sn, 1.0'da: silkelenen ıslak köpek gibi; çatısı omuz omuza çalkalanır, sonunda kiremitlerini havaya atar."""
@@ -240,7 +241,7 @@ def klipler(b):
     def invite(t):
         """3.429 sn, zil 2.4'te: toparlanır, kendine çeki düzen verir; gözleri tek tek altına döner, çatı penceresi yanar, kapı aralanır. Eğilir ve zilini kendi çalar: "Kimse var mı?" Kimse yok; pencereler söner."""
         k = key(t, (0, 0), (.12, 1), (.80, 1), (1, 0)); a = [key(t, (x, 0), (x + .035, 1.12), (x + .07, 1), (.86 + .02 * i, 1), (.94 + .02 * i, .02)) for i, x in enumerate((.12, .28, .44))]; hop = sum(math.sin(math.pi * max(0, min(1, (t - x) / .09))) for x in (.12, .28, .44)); z = sars(t, .68, 3.4, 2.2) + .25 * wave(t, 40) * key(t, (.60, 0), (.64, 1), (.68, 0)); bow = key(t, (.54, 0), (.68, 1), (.82, .8), (.95, 0)); g1 = 1 - key(t, (.10, 0), (.13, 1), (.90, 1), (.96, 0)); g2 = 1 - key(t, (.26, 0), (.29, 1), (.92, 1), (.98, 0))
-        return bas(ekle(nefes(t, 2, .5), {"govde.p": (0, .03 * k - .10 * bow, .05 * k + .02 * hop - .07 * bow), "govde": (-.04 * k + .11 * bow, .02 * (a[0] - a[1]) * k, 0), "kat": (-.03 * k + .08 * bow, .02 * (a[0] - a[1]) * k, .05 * (a[0] - a[1])), "cati": (.05 * bow, 0, 0), "yon": (0, 0, ara(t)), "kapi": (0, 0, -.20 - .55 * key(t, (.46, 0), (.60, 1), (.84, 1), (.97, .1))), "kas.p": (0, 0, .055 * k + .02 * hop), "zil": (.35 * z, .95 * z, 0), "posta": (0, .10 * hop + .15 * z, 0), "ates.s": 1 + .25 * bow, "esik": (.1 * bow, 0, 0)}, isiklar(g1, g2, *a)))
+        return bas(ekle(nefes(t, 2, .5), {"govde.p": (0, .03 * k - .10 * bow, .05 * k + .02 * hop - .07 * bow), "govde": (-.05 * k + .08 * bow, .02 * (a[0] - a[1]) * k, 0), "kat": (-.03 * k + .05 * bow, .02 * (a[0] - a[1]) * k, .05 * (a[0] - a[1])), "cati": (.05 * bow, 0, 0), "yon": (0, 0, ara(t)), "kapi": (0, 0, -.20 - .55 * key(t, (.46, 0), (.60, 1), (.84, 1), (.97, .1))), "kas.p": (0, 0, .055 * k + .02 * hop), "zil": (.35 * z, .95 * z, 0), "posta": (0, .10 * hop + .15 * z, 0), "ates.s": 1 + .25 * bow, "esik": (.1 * bow, 0, 0)}, isiklar(g1, g2, *a)))
     def cast(t):
         """1.429 sn, 1.0'da: içinde bir şey takırdar, iki kez hıçkırır, kapı açılır; sofra sandalyeleri eşikten fırlar."""
         h = [math.sin(math.pi * max(0, min(1, (t - x) / .13))) for x in (.10, .30)]; hs = h[0] + 1.3 * h[1]; u = key(t, (.44, 0), (.60, 1), (.70, 0)); d = key(t, (.62, 0), (.70, 1), (.84, .7), (1, 0)); j = sars(t, .7)
@@ -276,7 +277,7 @@ def klipler(b):
         dn = .13 * (G[1] + G[4] + G[2]) + .61 * key(q, (2.55, 0), (3.35, 1)) ** 1.6; ot = q > 3.35; j = yay(q - 3.35, 1.6, 2.6) if ot else 0; eg = 1 - key(q, (2.6, 0), (3.35, 1)); sn = 1 - key(q, (3.3, 0), (4.2, 1)); ic = key(q, (7.0, 0), (7.45, 1), (7.95, 0))
         a = [key(q, (x, .02), (x + .22, 1.15), (x + .45, 1)) for x in (3.9, 4.6, 5.2)]; g1 = 1 - key(q, (.9, 0), (2.4, .45), (3.6, .5), (3.86, 1)); g2 = 1 - key(q, (.9, 0), (2.4, .45), (4.3, .5), (4.56, 1)); kp = key(q, (6.2, 0), (6.9, 1)) + .08 * math.sin(math.pi * key(q, (6.9, 0), (7.3, 1))); fn = key(q, (6.85, .02), (7.15, 1.1), (7.35, 1)); bc = key(q, (5.6, 0), (6.0, 1)); bh = math.sin(math.pi * key(q, (5.6, 0), (6.05, 1))); hf = 1 + .06 * wave(q, 2.5) + .05 * wave(q, 4.1, .2)
         ok = (1 - key(q, (6.4, 0), (7.6, 1))); yn = (.95 * wave(q, .28) + .55 * wave(q, .8, .2)) * ok
-        p = ekle(kat(nefes(t, 5), sn), {"govde.p": (.05 * (G[4] - G[1] + G[2] * 0) * eg, 0, IN * dn + .035 * j), "govde": ((.07 * (G[1] - .3 * G[4])) * eg, (.05 * (G[1] - G[2])) * eg, .02 * lk), "kat": (.05 * eg * G[1] - .02 * ic, .03 * j, .15 * lk), "cati": (.03 * eg * G[1] + .03 * j, .04 * j, .03 * lk), "cati.p": (0, 0, .05 * max(0, -j) + .012 * ic), "kir1.p": (0, 0, .10 * max(0, j)), "kir2.p": (0, 0, .07 * max(0, -j)), "baca": (0, .10 * j - .13 * bc, 0), "baca.s": (1 + .04 * bh, 1 + .04 * bh, 1 - .06 * bh), "yon": (0, 0, yn), "kapi": (0, 0, -.30 * (1 - key(q, (2.4, 0), (3.4, 1))) - .20 * max(0, j) - 1.70 * kp), "posta": (.1 * j, .40 * j, 0), "zil": (.1 * j, .5 * j, 0), "kas.p": (0, 0, -.045 * key(q, (1, 0), (2.4, 1), (3.8, 1), (4.7, 0)) + .03 * bc)}, isiklar(g1, g2, *a))
+        p = ekle(kat(nefes(t, 5), sn), {"govde.p": (.05 * (G[4] - G[1] + G[2] * 0) * eg, 0, IN * dn + .035 * j), "govde": ((.07 * (G[1] - .3 * G[4])) * eg, (.05 * (G[1] - G[2])) * eg, .02 * lk), "kat": (.05 * eg * G[1] - .02 * ic, .03 * j, .15 * lk), "cati": (.03 * eg * G[1] + .03 * j, .04 * j, .03 * lk), "cati.p": (0, 0, .05 * max(0, -j) + .012 * ic), "kir1.p": (0, 0, .10 * max(0, j)), "kir2.p": (0, 0, .07 * max(0, -j)), "baca": (0, .10 * j - .13 * bc, 0), "baca.s": (1 + .04 * bh, 1 + .04 * bh, 1 - .06 * bh), "yon": (0, 0, yn), "kapi": (0, 0, -.30 * (1 - key(q, (2.4, 0), (3.4, 1))) - .20 * max(0, j) - 2.05 * kp), "posta": (.1 * j, .40 * j, 0), "zil": (.1 * j, .5 * j, 0), "esik": (.07 * dn, 0, 0), "kas.p": (0, 0, -.045 * key(q, (1, 0), (2.4, 1), (3.8, 1), (4.7, 0)) + .03 * bc)}, isiklar(g1, g2, *a))
         p["ates.s"] = (hf * (1 - .25 * sn * 0), 1, (1 - .35 * key(q, (1, 0), (3, 1), (5.5, 1), (6.4, 0))) * hf); p["fener.s"] = max(.02, fn); p["fener.p"] = (0, .30 * (1 - key(q, (6.85, 0), (7.3, 1))), 0)
         return bas(p, {n: tuple(V(GOMULU[n]) * G[n] + V((0, 0, .16)) * L[n] * (1 - G[n])) for n in YON})
     def stay(t):
@@ -288,6 +289,7 @@ def klipler(b):
 def uret():
     from MDL_132 import sandalye
     reset(131); pisir("adressiz", [ev(), sandalye()], budget=6000, yogun={"e_numara": 1.5, "e_paspas": 1.5, "e_kutu": 1.5, "e_levha": 1.3, "e_sofra": 1.2, "e_alt": .45, "e_kayrak": 1.15, "e_kara": .3, "e_ic": .75, "e_toprak": .7, "s_agac": 1.5, "s_minder": 1.8, "s_bez": 1.6, "s_kara": .5})
+    f = ROOT / "assets/textures/adressiz_kabartma.png"; Image.open(f).convert("RGB").save(f, optimize=True) # Kayıpsız, dosya küçülür
 if __name__ == "__main__":
     if "--say" in sys.argv: reset(131); ev()
     else: uret()

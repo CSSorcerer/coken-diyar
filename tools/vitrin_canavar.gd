@@ -20,7 +20,7 @@ static func show(main: Node, scene: String) -> void:
 		mm.instance_count = 1
 		var size: float = SIZE.get(ids[k], 1.25)
 		var side := (k - (ids.size() - 1) / 2.0) * 3.2 / maxf(ids.size() / 2.0, 1.0)
-		var spot: Vector3 = main.player.position + (Vector3(side, 0, -0.1 - (1.7 - minf(absf(side), 1.7)) * 1.3) if ids.size() > 1 else (Vector3(2.3, 0, -0.9) if ids[k] in ["MDL_079", "MDL_089", "MDL_102"] else (Vector3(2.5, 0, -1.6) if ids[k] == "MDL_131" else Vector3(1.6, 0, 0))))
+		var spot: Vector3 = main.player.position + (Vector3(side, 0, -0.1 - (1.7 - minf(absf(side), 1.7)) * 1.3) if ids.size() > 1 else (Vector3(2.3, 0, -0.9) if ids[k] in ["MDL_079", "MDL_089", "MDL_102"] else (Vector3(2.1, 0, -2.4) if ids[k] == "MDL_131" else Vector3(1.6, 0, 0))))
 		mm.set_instance_transform(0, Transform3D(Basis(Vector3.UP, (float(OS.get_environment("DON")) if OS.has_environment("DON") else 0.3 - side * 0.12)).scaled(Vector3.ONE * size), spot))
 		var info: Dictionary = bank["clips"].get(clip.trim_suffix(".sade"), bank["clips"]["idle"])
 		var row: float = info["row"] + at * info["length"] * PoseBank.FPS

@@ -243,6 +243,8 @@ func _read(id: String, thing: Dictionary) -> void:
 	var props: Object = main.arsenal_view.arsenal.props
 	if props and props.w.alive:
 		props.w.puffs.embers(thing["at"] + Vector3(0, 0.5, 0), 6, 1.2)
+	if main.has_node("Olaylar"):
+		main.get_node("Olaylar").parts["found"].arrive(thing["at"])
 	main.road.read_letter(id)
 	tell("%s: %s" % [tr("UI_LETTER_FOUND"), tr(id)])
 	get_tree().call_group("kayit", "save_game")

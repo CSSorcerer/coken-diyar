@@ -1,0 +1,16 @@
+{
+ "id": "MDL_153",
+ "ad": "Yol kenarı: on iki çift çizme ve zarf",
+ "sahip": "MAP_009",
+ "betik": "tools/blender/MDL_153.py",
+ "dosya": "assets/models/MDL_153.glb",
+ "ucgen_butce": 3200,
+ "parcalar": [
+  "cizme_0",
+  "cizme_1",
+  "cizme_2",
+  "zarf_bos",
+  "zarf"
+ ],
+ "not_": "Atlas esya (MDL_035); kendi dokusu yok. Hikâyeler: map/mechanics/tales_road.gd, tales_crypt.gd."
+}

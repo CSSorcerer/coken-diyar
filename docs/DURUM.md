@@ -17,4 +17,3 @@ Notlar:
 - Denge botla ölçüldü, insan denemedi. Gerçek telefonda ve zayıf bilgisayarda ölçüm yok. BOS_005 yalnız planlıdır.
 - MAP_001'e girişten 3 sn sonra bir kez 1,4 sn'lik takılma görüldü, sebebi bulunmadı (tools/takilma.sh).
 - Web sesi: yollar `default_bus_layout.tres`te durur, kodda `add_bus` çağrılmaz (motor hatası sesi keser). Ölçüm: yayın adresi + `?ses=1`.
-- `yol4_oyun.gd` ara sıra rastlantıyla düşer (0.21.2 kodunda 14 koşuda 3): yeniden koş, sebebi bulunmadı.

@@ -79,17 +79,32 @@ func _talk(npc: String) -> void:
 		else:
 			check(main.quests.turn_in(id, main.hero, main.inventory, main.loot), id + " teslim edilmedi")
 
+## Oyuncunun yürüyüp durabileceği noktalar, yakından uzağa. Karo ortası yetmez: yerleşime göre 2,8 m uzakta kalabilir.
+func _beside(at: Vector3) -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	for far: float in [0.7, 1.1, 1.5]:
+		for k in 8:
+			var spot := at + Vector3(0, 0, far).rotated(Vector3.UP, k * TAU / 8.0)
+			spot.y = 0.0
+			if main.room.is_walkable(spot) and not main.room.is_blocked(spot):
+				out.append(spot)
+	return out if not out.is_empty() else [main.room.nearest_safe(at)] as Array[Vector3]
+
 func _touch(tag: String) -> int:
 	var land: RefCounted = main.traps.land.by["hikaye"]
 	var used := 0
 	for spot: Dictionary in land.spots.filter(func(s: Dictionary) -> bool: return s["ad"] == tag):
-		main.town._place(main.room.nearest_safe(spot["at"] + Vector3(0, 0, 0.7)))
-		land.tick(0.001)
+		for at: Vector3 in _beside(spot["at"]):
+			main.town._place(at)
+			land.tick(0.001)
+			if land.close.get("ad", "") == tag:
+				break
 		if land.close.is_empty() or land.close["ad"] != tag:
 			continue
 		main.town._process(0.0)
 		check(main.town.near == "hikaye" and main.town.reach.text() != "TALE_%s_DO" % tag, tag + " düğmesi: " + main.town.near)
 		main.town.interact()
+		_hear() # Aynı karede başka söz (saat, kahraman) üstüne yazmadan.
 		used += 1
 	return used
 
@@ -119,6 +134,9 @@ func _listen() -> void:
 	if screen._panel:
 		shown.append(screen._key)
 		screen.close()
+	_hear()
+
+func _hear() -> void:
 	var text: String = main.get_node("Emanetler").caption.text
 	if text != "" and (told.is_empty() or told[-1] != text):
 		told.append(text)
@@ -194,11 +212,11 @@ func _process(_delta: float) -> bool:
 			var tale: RefCounted = main.traps.land.by["hikaye"].tale
 			check(tale.orders.size() >= 1 and tale.pictures.size() == 3, "emir %d, resim %d" % [tale.orders.size(), tale.pictures.size()])
 			check(_touch("RESIM") == 1, "düşmüş resim asılmadı")
-			main.town._place(main.room.nearest_safe(tale.orders[0]["sus"]["at"] + Vector3(0, 0, 1.4)))
+			main.town._place(_beside(tale.orders[0]["sus"]["at"])[-1])
 			wait = 90
 		7:
 			var tale: RefCounted = main.traps.land.by["hikaye"].tale
-			check(tale.orders[0]["t"] == 1.0 and tale.pictures[0]["hal"] == "asili", "emir dönmedi ya da resim asılmadı")
+			check(tale.orders[0]["t"] == 1.0 and tale.pictures[0]["hal"] == "asili", "emir dönmedi ya da resim asılmadı: %s %s, uzaklık %.1f, durdu %s, köyde %s" % [tale.orders[0]["t"], tale.pictures[0]["hal"], Vector2(tale.orders[0]["sus"]["at"].x - main.player.position.x, tale.orders[0]["sus"]["at"].z - main.player.position.z).length(), paused, main.town.inside])
 			tale.orders[0]["sus"]["kirik"] = true
 			tale._ash = false
 			main.traps.land.by["kul_yagmuru"]._left = 3.0

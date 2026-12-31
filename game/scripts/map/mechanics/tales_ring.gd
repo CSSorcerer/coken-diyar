@@ -24,7 +24,7 @@ func begin(host: RefCounted) -> void:
 			var far := Vector2(prop["at"].x, prop["at"].z).length()
 			if far < NEAR * 2.0 or far > FAR or not prop.has("parca"):
 				continue
-			var stool := Transform3D(Basis(Vector3.UP, t.rng.randf() * TAU).scaled(Vector3.ONE * 1.1), prop["at"] + Vector3(0, -0.12, 0))
+			var stool := Transform3D(Basis(Vector3.UP, t.rng.randf() * TAU).scaled(Vector3.ONE * 1.35), prop["at"] + Vector3(0, -0.22, 0))
 			seats.append({"sus": prop, "at": prop["at"], "poz": stool, "tabure": t.lay("MDL_156:tabure", stool, prop["at"]), "ayar": t.rng.randf_range(0.75, 1.15), "gec": t.rng.randf() * 0.25, "devrik": t.rng.randf_range(-PI, PI), "git": -1.0})
 			_sit(seats[-1], 0.0, Vector3.ZERO)
 	seats.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return (a["at"] as Vector3).length() > (b["at"] as Vector3).length()) # En arkadakiler önce kalkar.
@@ -92,7 +92,7 @@ func _leave(seat: Dictionary, delta: float) -> void:
 	var fall := smoothstep(0.3, 0.9, k)
 	var pose: Transform3D = seat["poz"]
 	var axis := Vector3.RIGHT.rotated(Vector3.UP, seat["devrik"])
-	t.move(seat["tabure"], Transform3D(Basis(axis, 1.5 * fall) * pose.basis, (seat["at"] as Vector3) + Vector3(0, lerpf(-0.12, 0.2, fall), 0)))
+	t.move(seat["tabure"], Transform3D(Basis(axis, 1.5 * fall) * pose.basis, (seat["at"] as Vector3) + Vector3(0, lerpf(-0.22, 0.26, fall), 0)))
 	if k >= 1.0:
 		if not prop.has("kirik"): # Kalkanın yerinde vurulacak bir şey kalmaz.
 			t.land.room.painted.layers.remove(prop["parca"])

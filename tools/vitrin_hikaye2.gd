@@ -1,5 +1,5 @@
 extends SceneTree
-## 2. perdenin çevre hikâyelerinin resmi: tools/vitrin_hikaye2.sh <harita> <ad> <resim öneki> [kareler]. Ortam: TOHUM, YAKIN (kamera, m), KALITE, YAN, DUR, VUR, AT.
+## 2. perdenin çevre hikâyelerinin resmi: tools/vitrin_hikaye2.sh <harita> <ad> <resim öneki> [kareler]. Ortam: TOHUM, YAKIN (kamera, m), KALITE, YAN, DUR, VUR, AT, OYUN (oyun kamerası), GIZLE (hikâye parçaları çizilmez).
 ## Ad: cizme (MAP_011) ya da tales_forest/hollow/ring dosyasındaki hikâye adı (LEVHA, CAN...). 30. karede dokunulur, `VUR=1` ise vurulur.
 
 const Act2 := preload("res://tools/vitrin_perde2.gd")
@@ -28,7 +28,7 @@ func _process(_delta: float) -> bool:
 	_step(args[1])
 	if n >= int(shots[done]):
 		root.get_texture().get_image().save_png("%s_%s.png" % [args[2], shots[done]])
-		print("RESIM %s_%s.png %s" % [args[2], shots[done], main.get_node("Emanetler").caption.text])
+		print("RESIM %s_%s.png çizim %d · %s" % [args[2], shots[done], RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), main.get_node("Emanetler").caption.text])
 		done += 1
 		if done >= shots.size():
 			quit()
@@ -89,6 +89,12 @@ func _step(tag: String) -> void:
 					if spot["ad"] == tag:
 						spot["is"].call(spot)
 						break
+	if OS.has_environment("GIZLE") and not main.town.inside: # Ölçüm: hikâye parçaları olmasa kaç çizim olurdu?
+		for node: Node in main.room.painted.layers.get_children():
+			if String(node.get_meta("parca", "")).begins_with("MDL_156"):
+				(node as MultiMeshInstance3D).multimesh.visible_instance_count = 0
+	if OS.has_environment("OYUN"): # Oyunun kendi kamerası.
+		return
 	var cam: Camera3D = main.camera
 	cam.set_process(false)
 	if tag == "ARABA" and OS.has_environment("AT"):

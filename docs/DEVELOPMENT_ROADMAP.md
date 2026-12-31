@@ -58,7 +58,7 @@ Baştan yazmayı gerektiren bir şey görülmedi. Her iş tek başına ve sınam
 2. Yetenek tuşlarını görüntü betiğinden çıkar.
 3. `s.packs`taki gizli sayıları ayrı bir yere taşı, `mind` anahtarlarına ad ver.
 4. Ekranları açıp kapatan küçük bir yönetici.
-5. Atılmayı kısa adımlarla denetle. Önce Saatçi'nin sütundan geçip geçmemesi gerektiğine karar verilmeli.
+5. (Yapıldı, 0.22.1, K-23) Atılmayı kısa adımlarla denetle.
 6. Harita kurmayı `main.gd`den ayır.
 7. Uzaktaki uyuyan canavarları seyrek işle. Önce ölçüm yapılmalı.
 

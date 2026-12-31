@@ -398,6 +398,47 @@ window.diyarHazir = () => {
  window.addEventListener('popstate', (e) => { if (!acik()) return; e.stopImmediatePropagation(); history.pushState({ diyar: 1 }, ''); bitir('olmadi'); });
 })();
 </script>
+<!-- Kayıt dosyası seçme (game/scripts/ui/care_screen.gd). Dosya aygıttan çıkmaz: burada okunur, metni oyuna verilir. -->
+<style>
+#dosya{display:none;position:fixed;inset:0;z-index:12;background:rgba(5,6,12,.88);align-items:center;justify-content:center;box-sizing:border-box;padding:16px;font:20px/1.4 Georgia,"Noto Serif",serif;color:#ffd894;text-align:center;touch-action:manipulation}
+#dosya div{padding:22px 26px;background:#161019;border:1px solid #8a5a2c;border-radius:6px}
+#dosya p{margin:0 0 18px;font-size:24px}
+#dosya button{height:56px;min-width:150px;margin:0 8px;padding:0 20px;font:inherit;color:#ffe9c4;background:#5a2412;border:1px solid #c98a45;border-radius:4px}
+#dosya button+button{background:#241a1e;border-color:#6b4a2a}
+#dosya input{display:none}
+</style>
+<div id="dosya" role="dialog" aria-labelledby="dosyaAd"><div><p id="dosyaAd"></p><button></button><button></button><input type="file"></div></div>
+<script id="dosyaSec">
+(() => {
+ const perde = document.getElementById('dosya'), secici = perde.querySelector('input'), [sec, vazgec] = perde.querySelectorAll('button');
+ let bitince = null, sinir = 0, sira = 0;
+ const acik = () => perde.style.display === 'flex';
+ // `geri(ne, metin)`: 'tamam', 'vazgecti', 'buyuk', 'okunmadi'; her açılışta bir kez çağrılır.
+ const bitir = (ne, metin = '') => { sira++; perde.style.display = 'none'; secici.value = ''; document.getElementById('canvas').focus(); const f = bitince; bitince = null; if (f) f(ne, metin); };
+ window.diyarDosya = (baslik, dugme, iptal, enCok, geri) => {
+  perde.querySelector('p').textContent = baslik;
+  sec.textContent = dugme; vazgec.textContent = iptal;
+  sinir = enCok; bitince = geri; sira++; secici.value = '';
+  perde.style.display = 'flex';
+  sec.focus();
+ };
+ // Tür süzgeci (accept) yok: Android, türünü tanımadığı .json dosyasını seçtirmez. İçine oyun bakar.
+ sec.addEventListener('click', () => secici.click());
+ vazgec.addEventListener('click', () => bitir('vazgecti'));
+ secici.addEventListener('change', () => {
+  const d = secici.files[0];
+  if (!d || !acik()) return; // Pencereyi boş kapattı: perde durur, yeniden seçebilir.
+  if (d.size > sinir) { bitir('buyuk'); return; }
+  const bu = sira, oku = new FileReader(); // Buluttaki dosya geç gelebilir: arada vazgeçilirse sonucu atılır.
+  oku.onload = () => { if (bu === sira) bitir('tamam', oku.result); };
+  oku.onerror = () => { if (bu === sira) bitir('okunmadi'); };
+  oku.readAsText(d);
+ });
+ perde.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Escape') bitir('vazgecti'); });
+ // Geri tuşu yalnız bu kutuyu kapatır (aşağıdaki "telefon" parçasından önce dinler).
+ window.addEventListener('popstate', (e) => { if (!acik()) return; e.stopImmediatePropagation(); history.pushState({ diyar: 1 }, ''); bitir('vazgecti'); });
+})();
+</script>
 <script id="telefon">
 // --- Telefon: tam ekran, geri tuşu, arka plan, ad yazma. Oyun tarafı: game/scripts/core/settings.gd ve ui/web_page.gd.
 (() => {

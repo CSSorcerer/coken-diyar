@@ -78,6 +78,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 ## 8. Ganimet: çalışıyor
 - **Dosyalar:** `S/items/loot.gd`, `ground_loot.gd`, `S/fx/loot_fx.gd`, `denge.json: ganimet`.
 - **Bağlı olduğu:** canavar ölümü, zorluk, şans.
+- **Final Notice (ITM_240-245):** güçler `S/combat/powers_final.gd`, görüntü `S/fx/final_fx.gd`, sınama `tests/bolum_final.gd`, resim `tools/vitrin_final.sh`, düşme payı `tools/ganimet_final.gd`. Koru: `swarm.decoy` doluyken kahramana darbe ulaşmaz; ödünç artışlar `late.lend` ile yazılır.
 - **Koru:** ilk boss ödülü, çöken karodaki eşyanın kurtarılması.
 - **Uyarı (0.22.2):** değerli eşya yerde kaldıysa ve bölge silinecekse `S/ui/leave_screen.gd` bir kez sorar (`denge.json: geride`, karar `S/town/reach.gd abandons`). Ekransız sınamada kapalıdır, `kilit_oyun.gd` açar.
 - **Borç:** oyun kapanınca yerdeki eşya hâlâ uyarısız silinir. Ekler 49. seviyeye kadar çıkar (`_fresh` eskileri seyreltir).

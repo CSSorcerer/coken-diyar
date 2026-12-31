@@ -1905,6 +1905,25 @@ UI_POWER_EMIR,Weapon damage +{hasar} against marked monsters. Every blow of the 
 UI_POWER_SU_PERDESI,"A curtain of water turns aside one shot that comes within {yaricap} m, every {bekleme} s"
 UI_POWER_CEYREK_KALA,Every {her} s your next skill has no cooldown
 UI_POWER_KARA_ZARF,"Every {her} kills in a region: damage +{basamak}, maximum health -{can}, up to {en_cok} times"
+ITM_240_NAME,Final Demand
+ITM_240_LORE,"The date wheel stopped on a day nobody wrote down. It still leaves ink, and the ink still means it."
+ITM_241_NAME,The Unsigned Greatcoat
+ITM_241_LORE,"A dotted line is sewn across the chest. Whoever wore it last kept saying later."
+ITM_242_NAME,No Such Address
+ITM_242_LORE,"Someone filed the engraving smooth from the inside. Letters for the owner still go out, and still come home."
+ITM_243_NAME,The Third Attempt
+ITM_243_LORE,"Worn through at the toe, from knocking with both arms full. Nobody was in, twice."
+ITM_244_NAME,Returned Unopened
+ITM_244_LORE,"One letter, sent back nine times. The handwriting on the front gets shorter each time."
+ITM_245_NAME,The Last Collection
+ITM_245_LORE,"A counter clerk's cap. He shut the window on time every night, even the night there was still a queue."
+UI_FINAL_NOTICE,Final Notice: delivered only in Hell
+UI_POWER_SON_IHTAR,"Your first strike on a monster serves notice. {sure} s later it loses again {oran} of the health it lost since. If it wounds you first, the notice is void. If it dies first, the notice passes to a neighbour"
+UI_POWER_IMZA_BEKLER,"{oran} of every wound waits {sure} s for your signature. Each kill strikes out {silinen} of it. Stand still for {dur} s to sign, and pay only {pay}. Let it lapse, and it falls due at once, {ceza} heavier"
+UI_POWER_ADRESSIZ,"Dashing strikes you off the register: for {sure} s monsters look for you where you stood. Damage +{oran} until your first blow gives you away. Once every {her} s. Your dash returns {ceza} slower"
+UI_POWER_UC_KAPI,"Dash past the same monster three times. The first two calls make it hit {basamak} harder each. The third opens its door, and every door you have called at within {menzil} m: {hasar} damage, a {sersem} s stun, and your dash is ready again"
+UI_POWER_GERI_DONER,"Every {her}th kill is returned to sender. It rises again as a champion, and leaves what champions leave"
+UI_POWER_SON_SEFER,"Your first blow starts a round of {sure} s: damage +{oran}, speed +{hiz}. Then the window shuts: damage -{ceza} for {gecikme} s before another round can start"
 UI_WHISPER_1,I will write tomorrow.
 UI_WHISPER_2,I wanted to say this in person.
 UI_WHISPER_3,I still wear the scarf.

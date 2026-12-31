@@ -71,7 +71,7 @@ Birlikte gelmez: `yansitan + atesli`, `isinlanan + ikiz`, `kalkanli + tas` (haks
 - **Akıllı düşüş:** silahların %60'ı oynanan sınıfın silahıdır.
 - Boss ilk kesişte zorluk başına bir garanti benzersiz; tekrar kesişte %35.
 - Üst sürüm benzersizler yok: her benzersiz her zorlukta düşebilir, seviyesi düştüğü yere göre atılır; böylece sevilen eşya eskimez.
-- Kahraman setleri (17) Nightmare'tan, "Final Notice" adlı 6 benzersiz yalnız Hell'den.
+- Kahraman setleri (17) Nightmare'tan, "Final Notice" adlı 6 benzersiz (ITM_240-245) yalnız Hell'den: eşyada `zorluk` yazan yalnız o denemede düşer, `siklik` 0,3 ile seyrektir. Hesapla bir Hell turunda ortalama 2,3 tane (`tools/ganimet_final.gd`).
 
 ## Oyun sonu
 1. **Dead Letter Office (MAP_020):** son boss'tan sonra Night Clerk'ten görev (QST_026, tekrarlı); alınınca 4. perdenin haritasında geçit taşı uyanır. Ocak ve kule odalarından rastgele katlar, tek görünüm (`olu_mektuplar`). Her kat bir öncekinden %12 güçlü (can ve tecrübe; hasar güç^0,66). Canavarların %75'i kesilince merdiven açılır: ya inilir ya koli alınıp çıkılır. İnilen katların kolisi yukarı postalanmıştır; **ölünce yalnız o katınki gider** (altın da düşmez, çünkü kata dönülmez). Yeniden girişte 1. kat ya da bitirilen her üç katın sonrası seçilir. En derin kat denemeye özel kaydedilir (`yolculuk.kat`), kahraman ekranında durur; verilmeyi bekleyen koli `yolculuk.emanet`tedir. Biten katın alınmamış kolisi `yolculuk.koli`de saklanır: oyun o anda kapanırsa açılışta verilir (kullanıcı, 2026-12-30). Sayıların hepsi `MAP_020.json: kademe`, kod `game/scripts/endgame/`.

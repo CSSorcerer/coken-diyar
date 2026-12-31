@@ -1,0 +1,35 @@
+{
+ "id": "ITM_243",
+ "ad": "Üçüncü Deneme",
+ "yuva": "ayakkabi",
+ "seviye": 48,
+ "gerekli_seviye": 45,
+ "zorluk": "cehennem",
+ "siklik": 0.3,
+ "temel": {
+  "stat": "hiz",
+  "artis": 0.16
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "simge": {
+  "tur": "boots",
+  "renk": "5a3a24",
+  "malzeme": "worn leather"
+ },
+ "sabit": {
+  "savunma": 7,
+  "can": 0.08
+ },
+ "resim": "SON",
+ "etki": {
+  "tur": "uc_kapi",
+  "hasar": 130,
+  "menzil": 6.0,
+  "yaricap": 2.0,
+  "basamak": 0.15,
+  "sersem": 1.2
+ }
+}

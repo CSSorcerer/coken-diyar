@@ -17,6 +17,7 @@ var gap := Vector3.INF ## Boş kalan on üçüncü yer.
 var stone := {} ## {"tas", "mum", "at", "egim", "zarf"}
 var yard: RefCounted
 var stood := false
+var shed := 0 ## Kaç kez toz döküldü; sözü beklese de tozu beklemez.
 var _dust := 0.4
 var _was := Vector3.ZERO
 
@@ -178,6 +179,7 @@ func _shed(delta: float) -> void:
 	up.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return t.land.flat(a["at"], t.land.player.position) < t.land.flat(b["at"], t.land.player.position))
 	var boot: Dictionary = up[t.rng.randi_range(0, mini(5, up.size() - 1))]
 	boot["titre"] = 0.7
+	shed += 1
 	t.tell("TALE_CIZME", true)
 	t.land.say("kum_sizar", boot["at"])
 	var s: Node3D = t.land.stage()

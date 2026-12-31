@@ -16,6 +16,7 @@ var fails := 0
 var told := {}
 var gold := 0
 var held := {}
+var patience := 0
 var reach := {} ## Yürünen noktalar.
 var skipped: Array = [] ## Uygun yeri olmayan hikâyeler.
 
@@ -150,7 +151,13 @@ func _process(_delta: float) -> bool:
 			wait = 60
 		2:
 			var tale := _tale()
-			check(main.hero.journey.heard.has("TALE_CIZME"), "çizmeden toz dökülmedi")
+			check(tale.shed > 0, "çizmeden toz dökülmedi")
+			if not main.hero.journey.heard.has("TALE_CIZME") and patience < 900: # Kendiliğinden söz ekrandakinin bitmesini bekler.
+				patience += 1
+				step -= 1
+				return false
+			patience = 0
+			check(main.hero.journey.heard.has("TALE_CIZME"), "çizmenin sözü bekledikten sonra da gelmedi")
 			main.town._place(tale.boots[0]["at"] + Vector3(-0.8, 0, 0.5))
 			main.player.step(1.0 / 60.0, Vector2.RIGHT, true) # Yanlarından koşar.
 			check(main.player.is_dashing(), "atılmadı")

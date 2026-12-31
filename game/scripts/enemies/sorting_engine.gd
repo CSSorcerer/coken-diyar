@@ -60,15 +60,16 @@ static func flow(s: RefCounted, at: Vector3) -> Vector3:
 
 ## Her kare, boss olsun olmasın (boss_moves.gd tick_signs).
 static func tick(s: RefCounted, delta: float) -> void:
-	if not s.packs.has(KEY):
+	var i: int = s.kind.find(ID)
+	if i < 0 and not s.packs.has(KEY):
 		return
 	var b := book(s)
-	var i: int = s.kind.find(ID)
 	if i < 0: # Makine sustu: bant da durur.
 		b.merge({"bant": {}, "altin": [], "ez": []}, true)
 		return
 	_crush(s, b)
 	var m: Dictionary = s.mind[i]
+	_wake(s, i, delta)
 	if m.has("gecis"): # Evre değişirken bant boşta kalır; sıkışma sayılmaz.
 		b.merge({"bant": {}, "altin": []}, true)
 	if not m.has("hamle") or m["hamle"]["veri"]["tur"] != "tasnif":
@@ -81,6 +82,20 @@ static func tick(s: RefCounted, delta: float) -> void:
 				m.erase(key)
 			m["dinlen"] = 0.6
 			s.did.emit("sikisma_biter", s.pos[i], {"id": ID})
+
+## Uyanış: iki buçuk saniye kurulur; bu sırada ne vurur ne hasar alır.
+static func _wake(s: RefCounted, i: int, delta: float) -> void:
+	var m: Dictionary = s.mind[i]
+	if s.awake[i] == 0 or m.get("uyanis", 1.0) <= 0.0:
+		return
+	if not m.has("uyanis"):
+		m["uyanis"] = float(s.defs[ID]["uyanis_sn"])
+		m["dokunulmaz"] = true
+		s.Moves.play(m, "stage", INF)
+	m["uyanis"] -= delta
+	if m["uyanis"] <= 0.0:
+		for key: String in ["dokunulmaz", "klip", "klip_sn"]:
+			m.erase(key)
 
 static func _run_belt(s: RefCounted, b: Dictionary, i: int, delta: float) -> void:
 	var belt: Dictionary = b["bant"]
@@ -123,7 +138,7 @@ static func _crush(s: RefCounted, b: Dictionary) -> void:
 ## Sıkışmışken aklını kullanmaz. Yutmanın ardından halka gelir (hamlenin `ardindan` alanı).
 static func holds(s: RefCounted, i: int, _delta: float) -> bool:
 	var m: Dictionary = s.mind[i]
-	if m.has("sikis"):
+	if m.has("sikis") or m.get("uyanis", 0.0) > 0.0:
 		return true
 	if m.has("hamle"):
 		if m["hamle"]["veri"].has("ardindan"):

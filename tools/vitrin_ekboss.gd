@@ -1,6 +1,6 @@
 extends RefCounted
 ## Ek bosslar iş başında (vitrin.gd): `bash tools/vitrin.sh MAP_030 ek5:<sahne> resim.png 60,120`. Sahneler: bos | dur | hamle:<sıra>:<evre>
-## (data/bosses `hamleler` sırası) | evre:<2|3> | bant | sikis | olum | daire (HUD ile 5. kat). HUD=1: arayüz görünür; GENIS=<m>: uzaktan.
+## (data/bosses `hamleler` sırası) | evre:<2|3> | bant | sikis | olum | uyan. HUD=1: arayüz görünür; GENIS=<m>: uzaktan.
 
 const Engine_ := preload("res://game/scripts/enemies/sorting_engine.gd")
 
@@ -37,6 +37,8 @@ static func step(main: Node, scene: String, n: int) -> void:
 	var m: Dictionary = swarm.mind[0]
 	if n == 6:
 		swarm.wake(0)
+	if n == 8 and scene != "uyan":
+		m["uyanis"] = 0.001
 	if n < 14 or scene.get_slice(":", 0) in ["hamle", "dur", "bant", "sikis"]:
 		m["dinlen"] = 99.0
 	if n != 14:

@@ -18,7 +18,7 @@ void fragment() {
 	float ic = smoothstep(0.90, 0.88, yan);
 	float lata = smoothstep(0.42, 0.49, abs(fract(z * 2.0 - d.y * 2.0) - 0.5)) * ic;
 	float ok_z = fract((z - d.y) * 0.5) - 0.5;
-	float ok = smoothstep(0.075, 0.045, abs(ok_z + (yan * 0.32 - 0.1) * d.w)) * smoothstep(0.62, 0.56, yan) * abs(d.w) * d.x;
+	float ok = smoothstep(0.10, 0.07, abs(ok_z + (yan * 0.32 - 0.1) * d.w)) * smoothstep(0.62, 0.56, yan) * abs(d.w) * d.x;
 	vec3 renk = mix(vec3(0.012, 0.012, 0.018), vec3(0.16, 0.10, 0.035), ray);
 	renk = mix(renk, vec3(0.42, 0.29, 0.10), civi);
 	renk = mix(renk, vec3(0.42, 0.58, 0.62), ok);

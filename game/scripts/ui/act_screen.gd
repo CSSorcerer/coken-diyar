@@ -15,6 +15,7 @@ var _text: Label
 var _t := 0.0
 var _key := ""
 var _act := 1
+var _shut := -1 ## Kapatan basışın fizik adımı: aynı tuş oyunda atılma olmasın diye o adım bitince kapanır.
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -25,6 +26,7 @@ func open(key: String) -> void:
 	_key = key
 	_act = int(key.get_slice("_", 1))
 	_t = 0.0
+	_shut = -1
 	get_tree().paused = true
 	_panel = Kit.screen(self, 0.985)
 	var stage := Kit.stage(_panel)
@@ -40,6 +42,9 @@ func _done() -> bool:
 func _process(delta: float) -> void:
 	if _panel == null:
 		return
+	if _shut >= 0 and Engine.get_physics_frames() > _shut:
+		close()
+		return
 	_t += delta
 	_text.visible_characters = int(maxf(_t - 0.9, 0.0) / LETTER_TIME)
 	_art.queue_redraw()
@@ -53,7 +58,7 @@ func _input(event: InputEvent) -> void:
 		if _t < GUARD or event.device == InputEvent.DEVICE_ID_EMULATION: # Parmağın yankısı fare ikinci basış sayılmaz.
 			return
 		if _done():
-			close()
+			_shut = Engine.get_physics_frames() if _shut < 0 else _shut
 		else:
 			_t = 1.0 + _text.text.length() * LETTER_TIME
 

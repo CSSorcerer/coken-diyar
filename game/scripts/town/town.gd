@@ -140,7 +140,7 @@ func travel(map: String) -> void:
 		enter(Vector3.INF, map)
 		return
 	return_at = Vector3.INF
-	if map != main.map_id or main.road.office.waiting and map == main.road.office.MAP or main.quests.starved(map, Db.get_data(map).get("dusmanlar", []), main.swarm_view.swarm):
+	if reach.rebuilds(map):
 		main.load_map(map)
 	leave()
 
@@ -193,7 +193,7 @@ func use_portal() -> void:
 
 func interact() -> void:
 	if near == "cikis":
-		descend()
+		travel_screen.leaving.ask(descend, not reach.at_office_door() and reach.abandons(next_place())) # Kat kapısı kendi ekranında sorar.
 		return
 	if near == "gecit":
 		travel_screen.open()

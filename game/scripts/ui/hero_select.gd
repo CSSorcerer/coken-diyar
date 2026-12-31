@@ -116,7 +116,14 @@ func _build_hero() -> void:
 		_button(tr("UI_DELETE_SURE" if _sure else "UI_DELETE"), Rect2(744, 576, 440, Kit.tall(72)), _delete, "Satir")
 		return
 
+## Kahraman değişince saha silinir: yerde değerli kaldıysa önce sorulur (leave_screen.gd).
+func _warn(go: Callable) -> bool:
+	var leaving := get_parent().get_node_or_null("Geride")
+	return not _lost and leaving != null and leaving.stop(go)
+
 func _play(no: int, tier := "") -> void:
+	if _warn(_play.bind(no, tier)):
+		return
 	var hero: Array = (Roster.open(Save.PATH)["kahramanlar"] as Array).filter(func(h: Dictionary) -> bool: return int(h["no"]) == no)
 	Packs.open_hero(hero[0]["sinif"], func() -> void: # Dosyaları gelmeden seçim yazılmaz: vazgeçen eski kahramanıyla sürer.
 		Save.hold = false
@@ -214,6 +221,8 @@ func _create() -> void:
 	if clean == "":
 		_name = NAMES.pick_random()
 		_rebuild()
+		return
+	if _warn(_create):
 		return
 	Packs.open_hero(_class, func() -> void:
 		Save.hold = false

@@ -5,6 +5,7 @@ const Settings := preload("res://game/scripts/core/settings.gd")
 const KeysScreen := preload("res://game/scripts/ui/keys_screen.gd")
 const HeroSelect := preload("res://game/scripts/ui/hero_select.gd")
 const CareScreen := preload("res://game/scripts/ui/care_screen.gd")
+const CreditsScreen := preload("res://game/scripts/ui/credits_screen.gd")
 const DifficultyScreen := preload("res://game/scripts/ui/difficulty_screen.gd")
 const Save := preload("res://game/scripts/core/save.gd")
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
@@ -22,6 +23,7 @@ var _row := 0
 var _keys := KeysScreen.new()
 var _heroes := HeroSelect.new()
 var _care := CareScreen.new() ## Kaydı dosyaya verme, dosyadan alma, hata bildirimi.
+var _credits := CreditsScreen.new()
 var _scene := MenuScene.new()
 var tiers := DifficultyScreen.new() ## Zorluk seçimi; geçit haritası da bunu açar.
 
@@ -33,6 +35,7 @@ func _ready() -> void:
 	get_parent().add_child.call_deferred(_keys)
 	get_parent().add_child.call_deferred(_heroes)
 	get_parent().add_child.call_deferred(_care)
+	get_parent().add_child.call_deferred(_credits)
 	_heroes.tiers = tiers
 	tiers.name = "Zorluk"
 	get_parent().add_child.call_deferred(tiers)
@@ -142,6 +145,8 @@ func _build() -> void:
 		Kit.button(stage, rows[n][0], Rect2(88, y, 380, high), rows[n][1], "", 30 if n == 0 else 23, rows[n][2])
 		y += high + 10.0
 	Kit.label(stage, "v" + FileAccess.get_file_as_string("res://version.txt").strip_edges(), Vector2(24, 688), 15, "Soluk")
+	if _title: # Sürüm satırının ucunda, mektubun soluna kadar.
+		Kit.button(stage, tr("UI_CREDITS_OPEN"), Rect2(484, 706 - Kit.tall(48), 186, Kit.tall(48)), _open_credits, "Satir", 18)
 	if _letter:
 		_build_letter(stage)
 
@@ -188,6 +193,11 @@ func _open_keys() -> void:
 	close()
 	_keys.on_close = open.bind(_title)
 	_keys.open()
+
+func _open_credits() -> void:
+	close()
+	_credits.on_close = open.bind(_title)
+	_credits.open()
 
 ## Ayar satırının yeri; dokunmatikte satırlar daha yüksek.
 func _next_row() -> Rect2:

@@ -30,6 +30,8 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 
 **Kesilebilen sözler:** `LETTER_20` ve `traces.gd`nin iz sözleri hâlâ okunan sözün üstüne yazabilir.
 
+**Sınama notu:** `maymun_oyun.gd` 8. tohumda "ekrandan çıkılamıyor" der: parmak dosya seçmeye basınca motorun kendi `FileDialog` penceresi açılır (`S/ui/care_screen.gd _ask_path`), ekransız sınamanın tuşu ona ulaşmaz. Windows ve web bu pencereyi kullanmaz. Derlemedeki 7. tohum 240 dokunuşla koşar.
+
 **Sınama notu:** `dunya_oyun.gd` bir hata verir (`köyün yazıları: ["SIGN_01"]`); 0.22.0'da da aynı. Oyunun mu sınamanın mı yanlış olduğu bilinmiyor, düzeltilmedi.
 
 ## 1. Açılış ve sahneler: çalışıyor
@@ -130,7 +132,9 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 - **Borç:** ekranları yöneten tek yer yok, 18 dosya oyunu durdurup başlatıyor. Bekleme ekranında klavye çerçevesi çizilmez.
 - **Odak ve kaydırma (0.22.2):** çerçeve `menu_focus.gd`, komşular `focus_map.gd`, klavye `menu_keys.gd`, kaydırma `menu_scroll.gd`; kol `pad.gd`. İlk basış yalnız çerçeveyi gösterir.
 - **Emeği geçenler (0.22.2):** `credits_screen.gd`; lisanslar motorun kendi işlevlerinden ve `assets/arayuz/*_OFL.txt`ten okunur.
-- **Sınama:** `durus_oyun.gd`, `klavye_oyun.gd`, `kilit_oyun.gd`, `tests/ekran_duzen.gd`.
+- **Okunurluk (0.23.3):** `legible.gd` (boy katsayısı, renkler, yer işareti), `grow.gd` (elle konan yazıyı komşusuna değmeden büyütür), `rank_mark.gd` (nadirlik baklavaları), `reading_screen.gd` (Ayarlar > Readability). Yeri dar yazı normal boyunda kalır.
+- **Bilinen küçük kusur:** 1560x720 dokunmatikte büyük haritada "Please wait." tabelası ara sıra "Wren" adına değer (7-12 birim).
+- **Sınama:** `durus_oyun.gd`, `klavye_oyun.gd`, `kilit_oyun.gd`, `tests/ekran_duzen.gd` (`yazi=0..2 renk=1` olur).
 
 ## 15. Efekt ve yıkım: çalışıyor
 - **Dosyalar:** `S/fx/`, `S/wreck/`, `game/shaders/`.
@@ -168,7 +172,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 | Bulut kaydı (dosyaya alma 0.23.0'da var) | Yok, planda bulunamadı | kod ve belge araması |
 | Başarımlar, oynanış istatistiği | Yok, planda bulunamadı | kod ve belge araması |
 | Tarifle üretim, oyuncu takası | Yok, planda bulunamadı | kod ve belge araması |
-| Erişilebilirlik | Yarım: sarsıntı ve tuş ayarı var; yazı boyu ve renk körlüğü yok | `S/core/settings.gd` |
+| Erişilebilirlik | Çalışıyor (0.23.3): sarsıntı, tuş, yazı boyu, renk körlüğü işaretleri. Spor bulutu ve kıpırdayan tuzak parçaları kendi rengiyle kalır | `S/core/settings.gd`, `S/ui/legible.gd` |
 | Çok oyunculu | Bilerek dışarıda | gdd/00 |
 | Eşya yıpranması | Bilerek dışarıda | gdd/05 |
 

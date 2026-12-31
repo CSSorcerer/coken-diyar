@@ -67,7 +67,7 @@ func _build() -> void:
 	for k in 4:
 		var at := Vector2(266 + (k % 2) * 160, (500 if Kit.phone else 506) + (k / 2) * (66 if Kit.phone else 76))
 		Kit.label(stage, str(values[k]), at, 24, "Murekkep")
-		Kit.label(stage, tr(VALUES[k][1] if k < 3 else hero.base.get("kaynak", {}).get("ad", VALUES[k][1])), at + Vector2(0, 28), 18, "Murekkep", Color(Kit.INK, 0.7))
+		Kit.bound(Kit.label(stage, tr(VALUES[k][1] if k < 3 else hero.base.get("kaynak", {}).get("ad", VALUES[k][1])), at + Vector2(0, 28), 18, "Murekkep", Color(Kit.INK, 0.7)), at.x + 100.0)
 	if hero.difficulty != "normal": # Kaçıncı deneme olduğu ve dirence bindirdiği ceza.
 		var line := "%s · %s %+d%%" % [tr(hero.Difficulty.rules()[hero.difficulty]["ad"]), tr("UI_DIFF_ROW_RESIST"), roundi(hero.Difficulty.value("direnc_cezasi", 0.0, hero.difficulty) * 100.0)]
 		Kit.label(stage, line, Vector2(200, 644 if Kit.phone else 650), 17, "Murekkep", Kit.WAX, 324.0).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

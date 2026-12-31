@@ -63,7 +63,7 @@ SH, EL, WR = V((-.90, -.05, 1.95)), V((-1.55, .15, 2.46)), V((-1.30, -.78, 1.50)
 PB, PX_ = V((.86, -.30, 1.62)), V((1.40, -.44, 0)) # Pres kolu ve ekseni
 DC = V((0, -2.0, 1.75)) # Yelpaze destesinin yayı
 
-def derin(m, taban=.10, y0=-.17, y1=.03):
+def derin(m, taban=.05, y0=-.11, y1=.028):
     """Gözün dibi karanlık, ağzı aydınlık: yatık düzleme olan derinlik boyaya işlenir."""
     golgesiz(m); d = Dugum(m); c, h = d.boya(); geo = d.nt.nodes.new("ShaderNodeNewGeometry"); rel = d.n("ShaderNodeVectorMath", "SUBTRACT", i0=geo.outputs["Position"], i1=P0).outputs[0]
     q = d.n("ShaderNodeVectorMath", "DOT_PRODUCT", i0=rel, i1=EN).outputs["Value"]; k = d.M("ADD", taban, d.M("MULTIPLY", d.S(q, y0, y1), 1 - taban)); return d.bitir(d.X(k, (0.004, .003, .006), c), h)
@@ -86,12 +86,12 @@ def makine():
     BELT = paint("a_kayis", "140c0a", "48332a", "8e6e58", scale=2.6, stroke=(1, 1, 1), edge=1.0, bump=.6, crack=.3); PAD = paint("a_palet", "120d0c", "3e3230", "8c7870", scale=2.0, edge=1.0, bump=.7, crack=.3); DARK = paint("a_kara", "020204", "07070c", "12121a", edge=.1); GLASS = paint("a_cam", "04100e", "0c2824", "3c7468", scale=1.4, edge=.6, bump=.1)
     RAF = derin(paint("a_raf", "2a140a", "6a3a20", "c08048", scale=1.8, stroke=(1.6, 1.6, .5), edge=1.0, bump=.5)); DIP = derin(paint("a_dip", "0c0708", "241614", "3c2620", scale=1.6, edge=.2, bump=.4), .12)
     ENV = derin(paint("a_zarf", "9a8a68", "e2d4ac", "fdf4d6", scale=2.2, edge=.7, bump=.25), .42); DESTE = derin(cizgili(paint("a_deste", "8a7a58", "d8c89c", "f8ecc8", scale=3, edge=.4, bump=.6), "4a3a28", .021, 2, .30, .85), .38); PAPER = paint("a_kagit", "a8987a", "ece0ba", "fff8e0", scale=2, edge=.5, bump=.2); SON = golgesiz(paint("a_son", "e8dcb8", "fbf3d6", "fffdf0", scale=2, edge=.2, bump=.1))
-    LID = paint("a_kepenk", "5a3812", "b8842e", "f4cc78", scale=2.2, edge=.7, bump=.25); YENI = golgesiz(paint("a_tasan", "a89878", "f0e4bc", "fffbe6", scale=2, edge=.8, bump=.2)); INK_ = paint("a_murekkep", "3a0e12", "963a34", "e08a78", scale=2.4, edge=.9, bump=.3); BOARD = paint("a_tahta", "0a0c10", "1a1e26", "4a5260", scale=1.6, edge=.8, bump=.2); ROL = golgesiz(paint("a_merdane", "1a1008", "7a5426", "e0b060", scale=2.4, edge=1.0, bump=.5))
+    LID = paint("a_kepenk", "5a3812", "b8842e", "f4cc78", scale=2.2, edge=.7, bump=.25); YENI = golgesiz(paint("a_tasan", "a89878", "f0e4bc", "fffbe6", scale=2, edge=.8, bump=.2)); PLAKA_ = golgesiz(paint("a_levha", "8a5c20", "dca044", "ffe6a0", scale=2, edge=1.0, bump=.2)); CANP = paint("a_can", "6a3e10", "d09a3a", "ffe9a4", scale=1.3, edge=1.0, bump=.2); INK_ = paint("a_murekkep", "3a0e12", "963a34", "e08a78", scale=2.4, edge=.9, bump=.3); BOARD = paint("a_tahta", "0a0c10", "1a1e26", "4a5260", scale=1.6, edge=.8, bump=.2); ROL = golgesiz(paint("a_merdane", "1a1008", "7a5426", "e0b060", scale=2.4, edge=1.0, bump=.5))
     EYE, EYE2, GL1, GL2, FIRE, CORE, SEAL, NUR_ = light("goz", "3dff9a"), light("goz_ic", "b4ffd6"), light("altin", "ffc04a"), light("altin_ic", "fff0b8"), light("kor", "ff7a2e"), light("oz", "ffc860"), light("muhur", "ff8a34"), light("nur", "ffd672")
     # Yazılar
-    SC, SN_ = V((0, -.46, 2.42)), V((0, -.80, .60)).normalized(); damga(BOARD, SAYAC, SC, SN_, (0, 0, 1), 1.24, .33, .1, yuz=.6); nf = goz_yer(YOK_R, YOK_C, .085, .0, -.155); damga(BRASS, YOK, nf, EN, EU, .42, .125, .03, yuz=.7, don=.06)
+    SC, SN_ = V((0, -.46, 2.42)), V((0, -.80, .60)).normalized(); damga(BOARD, SAYAC, SC, SN_, (0, 0, 1), 1.24, .33, .1, yuz=.6); nf = goz_yer(YOK_R, YOK_C, .085, .0, -.155); damga(PLAKA_, YOK, nf, EN, EU, .42, .125, .03, yuz=.7, don=.06)
     damga(LID, KIRPIK, goz_yer(0, 0), EN, EU, CP * 8, RP * 8, .06, tekrar=8, yuz=.7, guc=.8); damga(SON, SON_ZARF, MM, MN, (0, 1, 0), .46, .31, .05, yuz=.5); damga(PAPER, ZARF_, DC, (0, -1, 0), (0, 0, 1), .30, .20, .01)
-    damga(OLD, YOK, (PX_.x - .10, PX_.y - .33, .92), (-.3, -1, .75), (0, 0, 1), .50, .20, .26, yuz=.35); damga(INK_, YUZU, (PX_.x, PX_.y, .55), (0, 0, -1), (0, -1, 0), .60, .60, .06); damga(BRASS, CAN_, (0, .02, 3.20), (0, -1, 0), (0, 0, 1), .30, .22, .14, yuz=.35)
+    damga(OLD, YOK, (PX_.x - .10, PX_.y - .33, .92), (-.3, -1, .75), (0, 0, 1), .50, .20, .26, yuz=.35); damga(INK_, YUZU, (PX_.x, PX_.y, .55), (0, 0, -1), (0, -1, 0), .60, .60, .06); damga(CANP, CAN_, (0, .02, 3.20), (0, -1, 0), (0, 0, 1), .30, .22, .14, yuz=.35)
     damga(PANEL, ARMA_, (.89, .02, 1.72), (1, 0, 0), (0, 0, 1), .56, .56, .12); damga(PANEL, ARMA_, (-.89, .02, 1.36), (-1, 0, 0), (0, 0, 1), .50, .50, .12); damga(PAPER, NOT_, (.93, -.36, 1.06), (1, 0, 0), (0, 0, 1), .30, .30, .05); damga(BOARD, BAKIM, (0, .55, 1.95), (0, 1, 0), (0, 0, 1), .44, .44, .08, yuz=.6)
     for r in (0, 4): damga(RAF, YONLER, YUZ_ @ V((0, V0 + (r + (0 if r == 0 else 1)) * RP + (-.012 if r == 0 else .012), .03)), EN, EU, CP * 8, .06, .02, yuz=.8)
     bones = {"kok": (None, (0, 0, 0)), "govde": ("kok", (0, 0, .66)), "teker_on": ("kok", (0, TY, TZ_)), "teker_ark": ("kok", (0, TY + TL, TZ_)), "palet": ("kok", (0, 0, TZ_ + TR)),
@@ -127,7 +127,7 @@ def makine():
         if n != 2: K(tr(zarf_(ENV, .145, .115, .003), Matrix.Translation(goz_yer(r, c, -.05, R(-.01, .01), -.03)) @ YUZ_.to_3x3().to_4x4() @ Euler((-.35, 0, R(-.2, .2))).to_matrix().to_4x4()))
     # "Not Found": taşmış göz, eğri çakılmış levhası, altına dökülenler
     for k in range(7): a = R(-.35, .35); K(tr(zarf_(YENI, .19, .13, .004), Matrix.Translation(goz_yer(YOK_R, YOK_C, .01 + k * .014, R(-.03, .03), -.030 + k * .024)) @ YUZ_.to_3x3().to_4x4() @ Euler((-.95 + k * .10, R(-.15, .15), a)).to_matrix().to_4x4()))
-    K(tr(put(block((.43, .135, .018), BRASS, 0, 0, 0), (0, 0, 0)), Matrix.Translation(nf - EN * .008) @ YUZ_.to_3x3().to_4x4() @ Matrix.Rotation(.06, 4, 'Z')))
+    K(tr(put(block((.43, .135, .018), PLAKA_, 0, 0, 0), (0, 0, 0)), Matrix.Translation(nf - EN * .008) @ YUZ_.to_3x3().to_4x4() @ Matrix.Rotation(.06, 4, 'Z')))
     for x, y, z, a in ((.30, -.66, 1.155, .4), (.52, -.665, 1.15, -.5), (.62, -.67, 1.16, 1.2)): K(put(zarf_(YENI, .20, .14), (x, y - .02, z), (.25, R(-.1, .1), a)))
     K(put(block((1.72, .17, .05), WOODX, 0, 0, .012), (0, -.675, 1.115))) # Tezgâh kenarı
     # Alın levhası: sayaç
@@ -142,14 +142,14 @@ def makine():
         for k in range(16): bm.faces.new((S[0][k], S[0][(k + 1) % 16], S[1][(k + 1) % 16], S[1][k]))
         K(make(bm, ROL, 0, sharp=30), bn)
     K(tr(zarf_(SON, .46, .31, .006), yonel(MM, MN, (0, 1, 0))), "mektup")
-    b.isi(quad4([(-.46, -.90, .68), (.46, -.90, .68), (.46, -.64, .68), (-.46, -.64, .68)], FIRE), "kor"); b.isi(quad4([(-.48, -.632, .80), (.48, -.632, .80), (.48, -.632, 1.00), (-.48, -.632, 1.00)], FIRE), "kor"); b.isi(quad4([(-.40, -.636, .80), (.40, -.636, .80), (.34, -.636, .94), (-.34, -.636, .94)], CORE), "kor")
-    for k in range(5): x = -.36 + k * .18; b.isi(diken((x, -.80 + .11 * (-1) ** k, .86), (x + .02, -.80 + .11 * (-1) ** k, 1.10 + .07 * (k % 2)), .075, FIRE if k % 2 else CORE, 4), "kor")
+    b.isi(quad4([(-.46, -.90, .68), (.46, -.90, .68), (.46, -.64, .68), (-.46, -.64, .68)], FIRE), "kor"); b.isi(quad4([(-.48, -.632, .80), (.48, -.632, .80), (.48, -.632, 1.08), (-.48, -.632, 1.08)], FIRE), "kor"); b.isi(quad4([(-.40, -.636, .80), (.40, -.636, .80), (.34, -.636, .94), (-.34, -.636, .94)], CORE), "kor")
+    for k, (x, y, z) in enumerate(((-.38, -.90, 1.20), (-.33, -.72, 1.34), (-.12, -.68, 1.28), (.12, -.67, 1.36), (.33, -.72, 1.26), (.39, -.88, 1.30))): b.isi(diken((x, y, .84), (x * .93, y, z), .115, FIRE, 5, .3), "kor"); b.isi(diken((x, y - .05, .84), (x * .93, y - .04, z - .13), .075, CORE, 4, .3), "kor")
     # Parmaklık kapak: alt çene; dişleri arkada tezgâha değer
     KE = V((0, -.625, 1.125)); kd = KE - HK
     for x in (-.45, -.225, 0, .225, .45): K(tube([(V((x, HK.y, HK.z + .03)), .016), (V((x, HK.y, HK.z + .03)) + kd * .5 + V((0, 0, .035)), .017), (V((x, KE.y, KE.z + .02)), .016)], BRASS, 4), "kapak")
     K(cubuk((-.49, HK.y, HK.z + .035), (.49, HK.y, HK.z + .035), .05, .045, OLD), "kapak"); K(cubuk((-.49, KE.y, KE.z + .025), (.49, KE.y, KE.z + .025), .045, .04, BRASS), "kapak")
     for k in range(8): x = -.42 + k * .12; K(diken((x, KE.y - .01, KE.z + .02), (x, KE.y + .035, KE.z + .11), .028, BRASS, 4), "kapak")
-    K(tube([(V((-.10, HK.y - .03, .96)), .014), (V((-.08, HK.y - .09, .90)), .016), (V((.08, HK.y - .09, .90)), .016), (V((.10, HK.y - .03, .96)), .014)], BRASS, 4), "kapak")
+    K(tube([(V((-.10, HK.y - .03, .96)), .014), (V((-.08, HK.y - .09, .90)), .016), (V((.08, HK.y - .09, .90)), .016), (V((.10, HK.y - .03, .96)), .014)], BRASS, 4))
     # ---- Makaralar, kayış, yatakları
     for n, x, r, z in MK:
         m = Matrix.Translation((x, MY, z)) @ Matrix.Rotation(math.pi / 2, 4, 'X'); K(tr(cember([(r - .07, -.055), (r, -.055), (r, .055), (r - .07, .055)], BRASS, 13), m), n); K(tr(cember([(r - .07, .055), (r - .07, -.055)], OLD, 13), m), n); K(tr(lathe([(.075, -.04), (.055, .10)], OLD, 7, 0), m), n)
@@ -158,7 +158,7 @@ def makine():
     pts = [(x + math.cos(a) * r, z + math.sin(a) * r) for _, x, r, z in MK for a in [math.tau * k / 11 for k in range(11)]]; K(band(zarfla(pts), .035, .022, BELT))
     # ---- Çan: iki direk, boyunduruk; hiç çalmadı, o yüzden pırıl pırıl
     for s in (-1, 1): K(tube([(V((s * .36, .16, 2.33)), .035), (V((s * .30, .16, 2.95)), .028), (V((s * .27, .16, 3.50)), .030)], IRON, 5)); K(put(orb(.045, BRASS, 1, 0), (s * .27, .16, 3.55)))
-    K(cubuk((-.29, .16, 3.50), (.29, .16, 3.50), .05, .05, IRON)); K(put(lathe([(.205, 0), (.215, .025), (.160, .10), (.125, .26), (.05, .34)], BRASS, 13, 0), (0, .16, 3.10)), "can"); K(put(kase([(.19, -.002), (0, -.003)], DARK, 9, True), (0, .16, 3.10), (math.pi, 0, 0)), "can"); K(tube([(V((0, .16, 3.12)), .018), (V((0, .16, 3.05)), .045), (V((0, .16, 3.00)), .02)], IRON, 5), "can")
+    K(cubuk((-.29, .16, 3.50), (.29, .16, 3.50), .05, .05, IRON)); K(put(lathe([(.205, 0), (.215, .025), (.160, .10), (.125, .26), (.05, .34)], CANP, 13, 0), (0, .16, 3.10)), "can"); K(put(kase([(.19, -.002), (0, -.003)], DARK, 9, True), (0, .16, 3.10), (math.pi, 0, 0)), "can"); K(tube([(V((0, .16, 3.12)), .018), (V((0, .16, 3.05)), .045), (V((0, .16, 3.00)), .02)], IRON, 5), "can")
     K(cubuk((0, .12, 3.52), (0, .20, 3.52), .10, .09, OLD), "can")
     # ---- Kuğu boyun: halka halka pirinç; ucunda okuma merceği
     N_ = [V(p) for p in ((0, -.20, 2.33), (0, -.11, 2.52), (0, -.075, 2.75), (0, -.12, 2.97), (0, -.27, 3.14), (0, -.48, 3.19), (0, -.66, 3.12), (0, -.74, 3.06))]; pt = []
@@ -301,7 +301,7 @@ def klipler(b):
         """Döngü: son mektup dişlilere sıkışmış; çene açık sarkar, merdaneler bir diş ileri bir diş geri zorlar, makaralar kasılır, kayış kaydırır. Mercek telaşla mektuba bakar: ezilmesin."""
         k = wave(t, 3); s = wave(t, 9); g = .5 + .5 * wave(t); z = .010 * s
         p = ekle(BAS, BO(.30 + .03 * k, .10 * wave(t), .42 + .04 * wave(t, 2), 0, .34 + .05 * wave(t, 3, .2), .10 * wave(t, 2), .10 * wave(t, 1, .3)), {"govde": (.05 + .008 * k, .018 * wave(t, 1), .010 * s), "govde.p": (z, -.04, .010 * wave(t, 12)), "can": (.08 * wave(t, 6), .06 * wave(t, 4), 0), "kapak": ac(.96, .05 * wave(t, 6))["kapak"], "pres_kol": (0, 0, .16 + .02 * k), "pres.p": (0, 0, -.18 + .03 * wave(t, 3)), "goz.s": (1 - .12 * g,) * 3, "mektup": (1.12 + .05 * k, .13 + .03 * s, .22), "mektup.p": (.03, .0, .17 + .012 * s)})
-        p["kor.s"] = (.7, .7, .35 + .08 * wave(t, 5)); u = T / 5
+        p["kor.s"] = (.95, .95, .52 + .10 * wave(t, 5)); u = T / 5
         p |= {"makara_a": (0, .10 * k, 0), "makara_b": (0, .08 * k + .02 * s, 0), "makara_c": (0, .10 * wave(t, 3, .05), 0), "disli_a": (.20 * k, 0, 0), "disli_b": (-.20 * k, 0, 0)}
         return kur(p, V((-1.62, -.62, 1.28)) + V((.02 * s, .03 * k, .05 * wave(t))), (-.25, -.10, -1), goz=[.55 + .35 * wave(t, 2, i * .37) for i in range(6)])
     def hurt(t):
@@ -333,6 +333,6 @@ def klipler(b):
     for n, sec, f in (("idle", 6.0, idle), ("run", 1.2, run), ("fan", 1.0, fan), ("press", 1.286, press), ("sort", 1.857, sort), ("belts", 1.43, belts), ("cast", 1.43, cast), ("gulp", 3.2, gulp), ("jam", 1.2, jam), ("hurt", .4, hurt), ("stage", 2.0, stage), ("die", 8.0, die), ("stay", 3.2, stay)): b.klip(n, sec, f)
 
 if __name__ == "__main__":
-    reset(130); pisir("ayiklama", [makine()], budget=6000, yogun={"a_tahta": 2.2, "a_son": 1.8, "a_kepenk": 1.2, "a_dip": .5, "a_kara": .3, "a_demir": .85, "a_kagit": 1.1})
+    reset(130); pisir("ayiklama", [makine()], budget=6000, yogun={"a_tahta": 2.2, "a_son": 1.8, "a_kepenk": 1.2, "a_dip": .5, "a_kara": .3, "a_demir": .85, "a_kagit": 1.0, "a_levha": 3.0, "a_can": 1.5, "a_raf": .85})
     if not FAST: # Kabartma yarı boyda saklanır: oyun kamerasında fark görünmez, dosya dörtte bire iner
         p = ROOT / "assets/textures/ayiklama_kabartma.png"; Image.open(p).convert("RGB").resize((512, 512), Image.BOX).save(p, optimize=True)

@@ -24,7 +24,11 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 | H5 | Saatçi'nin "basılı tut" yeteneği (SKL_236) sağ tıkla erken bırakılamaz | `S/player/mouse_control.gd`, `S/skills/kinds/saatci.gd` | Sağ tuş da izlenir; kısa tık zayıf vurur |
 | H6 | Web: sayfa açıkken yeni sürüm yayınlanır ve kahraman paketi inmemişse açılış beklemede kalır | `S/core/boot.gd _hero_here`, `S/core/packs.gd` | Yenileme düğmesi çıkar; yeni dosya daha kısaysa da (416) hemen anlaşılır |
 
-**Sınama notu:** `yol4_oyun.gd` (`test_konak4_yuruyusu`) rastlantıyla düşüyordu. İki sebebi vardı, ikisi de sınamadaydı ve 0.23.0'da düzeldi: söz karede bir kez okunuyordu, aynı karede gelen başka söz onu eziyordu; seçilen mektup yığınını dibindeki tuzak kırabiliyordu. Düzeltmeden sonra 36 koşuda 0 hata.
+**Sınama notu:** `yol4_oyun.gd` (`test_konak4_yuruyusu`) rastlantıyla düşüyordu; hem sınamada (0.23.0) hem oyunda (0.23.2) hata vardı. Oyundaki ikisi: kendiliğinden gelen söz, okunan hikâye sözünü siliyordu; çıkışın dibindeki hikâyede yalnız çıkış düğmesi çıkıyordu. Tohum her koşuda değişir ve düşen satırda yazar, `-- <tohum>` aynı haritaları kurar.
+
+**Ender motor çökmesi:** yol4 yaklaşık 200 koşuda bir kez signal 11 ile çöktü (tohum 233, tekrarlamadı). Öncesinde `The caller thread can't call propagate_notification()` yazdı. Tahmin: `S/core/ahead.gd`nin arka plan yüklemesi. Düzeltilmedi.
+
+**Kesilebilen sözler:** `LETTER_20` ve `traces.gd`nin iz sözleri hâlâ okunan sözün üstüne yazabilir.
 
 **Sınama notu:** `maymun_oyun.gd` 8. tohumda "ekrandan çıkılamıyor" der: parmak dosya seçmeye basınca motorun kendi `FileDialog` penceresi açılır (`S/ui/care_screen.gd _ask_path`), ekransız sınamanın tuşu ona ulaşmaz. Windows ve web bu pencereyi kullanmaz. Derlemedeki 7. tohum 240 dokunuşla koşar.
 
@@ -67,6 +71,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 - **Dosyalar:** `S/enemies/`, `S/enemies/moves/`, `data/enemies`, `data/bosses`.
 - **Bağlı olduğu:** karo, etki, zorluk. Savaş, ganimet, görev, ses ve oyun sonu ona bağlı.
 - **Koru:** saldırı sırası, önceden gösterilen darbeler, özellik çakışma tablosu, çağrılanın ganimet vermemesi.
+- **Koru:** Toslayan (ENM_003) arada kalıcı delik varken hücum etmez, yerinde duran kahramanın önünde kıyıda frenler, arkadaşını deliğe savurmaz; kıyıda çekilen kahraman onu yine düşürür (`bolum_bosluk.gd`). 2-4. perdenin hücumcuları ölçülmedi.
 - **Hız:** ekran dışında uyuyan canavar 4 karede bir yürür ve canlandırılmaz, uyanması her karede sınanır (`denge.json: akil.uyku_aralik, uyku_adim_sn`).
 - **Borç:** yol bulma yok. Durum anahtarları düz yazı. `s.packs`ta gizli sayılar. Canavar hücumları (`brain.gd`, `act2_log.gd`, `act3_beast.gd`, `act4_brass.gd`, `moves/hamle.gd`) yalnız varılan noktaya bakar; düşük karede sütundan geçip geçmedikleri denenmedi. BOS_001 ayrı beyin kullanır.
 - **Sınama:** `boss2_oyun.gd`, `boss3_oyun.gd`, `boss4_oyun.gd`.
@@ -127,7 +132,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 - **Borç:** ekranları yöneten tek yer yok, 18 dosya oyunu durdurup başlatıyor. Bekleme ekranında klavye çerçevesi çizilmez.
 - **Odak ve kaydırma (0.22.2):** çerçeve `menu_focus.gd`, komşular `focus_map.gd`, klavye `menu_keys.gd`, kaydırma `menu_scroll.gd`; kol `pad.gd`. İlk basış yalnız çerçeveyi gösterir.
 - **Emeği geçenler (0.22.2):** `credits_screen.gd`; lisanslar motorun kendi işlevlerinden ve `assets/arayuz/*_OFL.txt`ten okunur.
-- **Okunurluk (0.23.1):** `legible.gd` (boy katsayısı, renkler, yer işareti), `grow.gd` (elle konan yazıyı komşusuna değmeden büyütür), `rank_mark.gd` (nadirlik baklavaları), `reading_screen.gd` (Ayarlar > Readability). Yeri dar yazı normal boyunda kalır.
+- **Okunurluk (0.23.3):** `legible.gd` (boy katsayısı, renkler, yer işareti), `grow.gd` (elle konan yazıyı komşusuna değmeden büyütür), `rank_mark.gd` (nadirlik baklavaları), `reading_screen.gd` (Ayarlar > Readability). Yeri dar yazı normal boyunda kalır.
 - **Bilinen küçük kusur:** 1560x720 dokunmatikte büyük haritada "Please wait." tabelası ara sıra "Wren" adına değer (7-12 birim).
 - **Sınama:** `durus_oyun.gd`, `klavye_oyun.gd`, `kilit_oyun.gd`, `tests/ekran_duzen.gd` (`yazi=0..2 renk=1` olur).
 
@@ -167,7 +172,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 | Bulut kaydı (dosyaya alma 0.23.0'da var) | Yok, planda bulunamadı | kod ve belge araması |
 | Başarımlar, oynanış istatistiği | Yok, planda bulunamadı | kod ve belge araması |
 | Tarifle üretim, oyuncu takası | Yok, planda bulunamadı | kod ve belge araması |
-| Erişilebilirlik | Çalışıyor (0.23.1): sarsıntı, tuş, yazı boyu, renk körlüğü işaretleri. Spor bulutu ve kıpırdayan tuzak parçaları kendi rengiyle kalır | `S/core/settings.gd`, `S/ui/legible.gd` |
+| Erişilebilirlik | Çalışıyor (0.23.3): sarsıntı, tuş, yazı boyu, renk körlüğü işaretleri. Spor bulutu ve kıpırdayan tuzak parçaları kendi rengiyle kalır | `S/core/settings.gd`, `S/ui/legible.gd` |
 | Çok oyunculu | Bilerek dışarıda | gdd/00 |
 | Eşya yıpranması | Bilerek dışarıda | gdd/05 |
 

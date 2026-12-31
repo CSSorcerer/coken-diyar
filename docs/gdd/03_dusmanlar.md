@@ -35,7 +35,7 @@ Perde 2-4 canavarları (ENM_010..037) ve bossları (BOS_002..004): 17. Yeşil g�
 | Kaçış | 3 ve üstü öbekten tek kalan, en yakın öbeğe koşar, onu uyandırıp geri getirir. Kaçarken vurulmalı |
 | Uyanma zinciri | uyanan öbeğin sesi 7.5 m'deki öbeği yaklaşık 1 sn sonra uyandırır; zincir bir halkada biter |
 | Gözcü | sütun arkasından ateş etmez, görüş arar; her atıştan sonra kayar; ikinci atışı koşulan yeredir; öbek yaylım ateşi açar; canı azalınca bir kez siper alıp toparlanır |
-| Toslayan | yönü kilitlidir: sütuna çarparsa 2 sn sersemler (o sırada %50 fazla hasar alır), boşluğa düşer, tuzağa girer, yolundaki arkadaşını savurur |
+| Toslayan | yönü kilitlidir: sütuna çarparsa 2 sn sersemler (o sırada %50 fazla hasar alır), kıyıda çekilen kahraman onu boşluğa düşürür, tuzağa girer, yolundaki arkadaşını savurur; arada kalıcı delik varken hücum etmez, arkadaşını deliğe atmaz |
 | Fener | ışığı sevmeyen Tümsek, uyanınca bazen yakındaki feneri devirir |
 | Tuzak | bir tuzağın çalıştığını gören öbek o karoya basmaz; kendi ayağıyla boşluğa da girmez. Çöken karo yine düşürür |
 

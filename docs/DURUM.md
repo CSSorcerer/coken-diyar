@@ -1,14 +1,13 @@
 # DURUM
 Aşama: TAM SÜRÜM, Aşama 1 (Diablo 2 tarzı ARPG; 2026-12-27'de GDD çevrildi)
 Sıradaki kart: yok, GDD tamam. Kullanıcı telefonda oynar; bulduğu hatalar ve istekleri sıradaki iştir.
-Son yapılan: arayüz kolaylığı (0.22.2, 0.23.1): eşya kilidi, geri alma, yerde ganimet uyarısı, klavye odağı, lisans ekranı, yazı boyu, renk körlüğü işaretleri.
+Son yapılan: arayüz kolaylığı (0.22.2, 0.23.3): eşya kilidi, geri alma, yerde ganimet uyarısı, klavye odağı, lisans ekranı, yazı boyu, renk körlüğü işaretleri.
 Önceki: kayıt güvenliği ve hata raporu (0.23.0, K-24): kaydedilemedi uyarısı, bozuk kaydı saklama, kaydı dosyaya alma ve yükleme, tanınmayan eşyayı saklama, raporu kopyala.
 Önceki: oyun yalnız İngilizce oldu, Türkçe adlar ve dil seçeneği kalktı (0.22.0, liste DECISIONS K-22).
 Yarım kalan: yok
 Açık hatalar: yok
 Kararlar: Godot 4.7.2 + Blender. Hedef Windows (en zayıfında da akıcı), kontrol fare + klavye (kullanıcı, 2026-12-27). Kullanıcı telefondan web linkiyle dener; dokunmatik deneme için kalır.
 Notlar:
-- ROM_001'in kalıcı delikleri canavarları çok yutuyor (R05'te bak).
 - İş bölümü (kullanıcı, 2026-12-27): her kart alt ajanlara bölünür, her ajan kendi kopyasında çalışır.
 - Birleştirme: kullanıcı 2026-12-28'de "Sormadan ekle" dedi; testleri geçen kart sorulmadan ana dala eklenir ve yayınlanır.
 - Model resmi: `bash tools/vitrin.sh MAP_009 sira /tmp/a.png`.

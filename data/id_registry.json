@@ -1530,6 +1530,14 @@
   "ad": "Şövalye'nin kileri: yetenek eşyaları",
   "status": "active"
  },
+ "MDL_131": {
+  "ad": "Boyanmış Adressiz Ev",
+  "status": "active"
+ },
+ "MDL_132": {
+  "ad": "Boyanmış Kaçak Sandalye",
+  "status": "active"
+ },
  "MUS_001": {
   "ad": "sakin: mezarlık ağıdı",
   "status": "active"

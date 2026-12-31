@@ -3,7 +3,7 @@ extends "res://tools/vitrin_arayuz.gd"
 ## Her ekranı her en-boyda açar: düğme ve yazı ekranın içinde mi, birbirine biniyor mu, telefonda basılacak ve okunacak kadar büyük mü, yazı kesiliyor mu, ham kimlik ya da Türkçe kalmış mı?
 
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
-const MORE := ["acilis3", "kapanis3", "gecit3", "konakgorev3", "soz3", "mektup3", "acilis4", "gecit4", "konakgorev4", "soz4", "memur4", "satici4", "defter4", "zorluk", "zorluk1", "zorluk3", "gecit_z", "kahraman_z", "karakter_z", "bekle", "bekle2", "emek_metin", "emek_parca", "emek_yazi", "baslik2"]
+const MORE := ["bakim3", "bakim", "bakim2", "acilis3", "kapanis3", "gecit3", "konakgorev3", "soz3", "mektup3", "acilis4", "gecit4", "konakgorev4", "soz4", "memur4", "satici4", "defter4", "zorluk", "zorluk1", "zorluk3", "gecit_z", "kahraman_z", "karakter_z", "bekle", "bekle2", "emek_metin", "emek_parca", "emek_yazi", "baslik2"]
 const WAITS := 26 ## Açılış hareketi bitsin (kare).
 const HUD := ["hud", "bolge", "seviye", "soz", "soz3", "soz4", "memur4", "harita", "harita2", "boss"]
 

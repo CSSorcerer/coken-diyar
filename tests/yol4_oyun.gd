@@ -136,6 +136,12 @@ func _listen() -> void:
 		screen.close()
 	_hear()
 
+## Tuzaklardan en uzak yığın başa gelir: kâğıt dönerken yanındaki tuzak yığını kırabilir, o zaman kâğıt haklı olarak dönmez.
+func _calm(orders: Array) -> void:
+	var gap := func(order: Dictionary) -> float:
+		return main.traps.list.filter(func(trap: Dictionary) -> bool: return trap.has("node")).map(func(trap: Dictionary) -> float: return trap["node"].position.distance_to(order["sus"]["at"])).reduce(func(a: float, b: float) -> float: return minf(a, b), INF)
+	orders.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return gap.call(a) > gap.call(b))
+
 func _hear() -> void:
 	var text: String = main.get_node("Emanetler").caption.text
 	if text != "" and (told.is_empty() or told[-1] != text):
@@ -212,11 +218,12 @@ func _process(_delta: float) -> bool:
 			var tale: RefCounted = main.traps.land.by["hikaye"].tale
 			check(tale.orders.size() >= 1 and tale.pictures.size() == 3, "emir %d, resim %d" % [tale.orders.size(), tale.pictures.size()])
 			check(_touch("RESIM") == 1, "düşmüş resim asılmadı")
+			_calm(tale.orders)
 			main.town._place(_beside(tale.orders[0]["sus"]["at"])[-1])
 			wait = 90
 		7:
 			var tale: RefCounted = main.traps.land.by["hikaye"].tale
-			check(tale.orders[0]["t"] == 1.0 and tale.pictures[0]["hal"] == "asili", "emir dönmedi ya da resim asılmadı: %s %s, uzaklık %.1f, durdu %s, köyde %s" % [tale.orders[0]["t"], tale.pictures[0]["hal"], Vector2(tale.orders[0]["sus"]["at"].x - main.player.position.x, tale.orders[0]["sus"]["at"].z - main.player.position.z).length(), paused, main.town.inside])
+			check(tale.orders[0]["t"] == 1.0 and tale.pictures[0]["hal"] == "asili", "emir dönmedi ya da resim asılmadı: %s %s, uzaklık %.1f, kırık %s" % [tale.orders[0]["t"], tale.pictures[0]["hal"], Vector2(tale.orders[0]["sus"]["at"].x - main.player.position.x, tale.orders[0]["sus"]["at"].z - main.player.position.z).length(), tale.orders[0]["sus"].has("kirik")])
 			tale.orders[0]["sus"]["kirik"] = true
 			tale._ash = false
 			main.traps.land.by["kul_yagmuru"]._left = 3.0

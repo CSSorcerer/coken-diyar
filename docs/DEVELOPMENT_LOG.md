@@ -24,13 +24,20 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
-### 2026-12-31, 0.22.3: Kâbus ve Cehennem ekleri, altınla puan sıfırlama
+### 2026-12-31, 0.23.1: Kâbus ve Cehennem ekleri, altınla puan sıfırlama
 - Yapılan: 30 yeni ek (AFX_070-099, seviye 32-49); 31. seviyenin üstünde eski basamaklar seyrelir. Puan sıfırlamanın ilki ücretsiz kaldı, sonrakiler altınla. GAME_DESIGN bölüm 16'daki eskimiş hata satırı düzeldi.
 - Neden: 25. seviyeden sonra yeni ek yoktu, Cehennem'de düşen nadir eşyanın eklerinin %71'i ilk bölgelerin ekiydi; şimdi %32, yarısı yeni.
 - Dokunulan sistemler: ganimet, yetenek ekranı, denge verisi. Kayıt biçimi değişmedi.
 - Sınama ve sonucu: `tests/run.gd` üç pay 0 hata; yeni `tests/bolum_ekler.gd`. Benzetimle (insan denemesi değil) `tools/denge_dovus.gd`: Cehennem 1. perdede sıradan canavarın ölümü aynı, boss Kurye fenerle 92 → 77 sn, Tavuk Büyücüsü 127 → 104, Şövalye 183 → 110; 4. perde bossu 40 → 32; Kâbus 3. perde bossu 74 → 61.
-- Ayrıca: ara sıra düşen `yol4_oyun.gd` sınaması düzeldi (kahraman artık hikâyenin yanına konur; 24 koşuda 0 hata).
+- Ayrıca: `yol4_oyun.gd` kahramanı artık hikâyenin tam yanına koyar (0.23.0 düzeltmesine ek; benzer düzeltmeyle 24 koşuda 0 hata).
 - Açık kalan: bosslar benzetimde %15-40 hızlı ölüyor, boss çarpanlarına dokunulmadı. İnsan denemesi yok.
+
+### 2026-12-31, 0.23.0: Kayıt güvenliği ve hata raporu
+- Yapılan: yazma hatası yakalanır ve ekranda söylenir; açılamayan ve daha yeni sürümlü kayıt ayrı adla saklanır; ayarlarda "Saves & report" ekranı (kaydı dosyaya alma, denetleyip onayla yükleme, saklananlar); tanınmayan eşya, ek ve taş kenarda durur; hata günlüğü ve kopyalanan rapor.
+- Neden: kullanıcı eksik listesinin yapılmasını istedi. Bozuk kaydın üstüne yazılıyor, tanınmayan eşya siliniyordu.
+- Dokunulan sistemler: kayıt, çanta, Ölü Mektuplar Dairesi emaneti, menü, web sayfası, açılış (yeni ilk autoload `Report`).
+- Sınama ve sonucu: yeni `bolum_kayit`, `bolum_kenar`, `bolum_uyari`, `bolum_tasima`, `bolum_rapor`; tam yürüyüş `uyari_oyun`, `tasima_oyun` (derlemede de koşar). Birleşince içe aktarma denetiminin kenar biçimini yanlış bildiği ve hasarlı v1/v2 kaydın açılışta hataya düştüğü bulundu, ikisi sınamayla düzeltildi.
+- Açık kalan: gerçek telefon, Windows'un dosya penceresi, Safari ve gerçekten dolu disk denenmedi. Webde tarayıcı deposuna geç yazılırken çıkan hata yakalanamaz. Satılan eşyanın içindeki kenar parçaları da gider. Tanınmayan yetenek ve görev hâlâ atlanır.
 
 ### 2026-12-31, 0.22.2: Eşya kilidi, geri alma, klavye odağı, lisans ekranı
 - Yapılan: eşya kilidi; satıcıda son sekiz satışı geri alma; değerli eşya yerde kalınca bölge silinmeden önce soru; menülerde klavye odağı ve kolla kaydırma; emeği geçenler ve lisanslar ekranı; `assets/KAYNAKLAR.md` tamamlandı, denetimi `tools/kaynak_denetle.py`.

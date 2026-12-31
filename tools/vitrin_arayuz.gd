@@ -130,6 +130,21 @@ func _open(what: String) -> void:
 		"ayar":
 			main.menu.open(false)
 			main.menu._toggle_letter()
+		"bakim", "bakim2", "bakim3": # Kayıtlar ve bildirim: kenarda dosyalar, onay sorusu, boş liste.
+			var save: GDScript = load("res://game/scripts/core/save.gd")
+			main.save_game()
+			for row: Array in [["broken", "yarım"], ["newer", "{\"save_version\": 99}"], ["import", FileAccess.get_file_as_string("res://tests/kayitlar/v2.json")]] if what != "bakim3" else []:
+				var file := FileAccess.open(save.Roster.kept_name(save.PATH, row[0], String(row[1]).md5_text()), FileAccess.WRITE)
+				file.store_string(row[1])
+				file.close()
+			main.menu._care.open()
+			if what == "bakim2":
+				var data: Dictionary = save.Roster.open(save.PATH).duplicate(true)
+				for k in range(data["kahramanlar"].size(), 8):
+					data["kahramanlar"].append({"no": 20 + k, "ad": "Wilhelmina Wex", "sinif": "CHR_00%d" % (k % 5 + 1), "yeni": true})
+				main.menu._care._look_in(JSON.stringify(data))
+			else:
+				main.menu._care._say("UI_CARE_ERR_BACKUP")
 		"emek", "emek_metin", "emek_parca", "emek_yazi":
 			main.menu._credits.on_close = Callable()
 			main.menu._credits.open()
@@ -275,6 +290,8 @@ func _close(what: String) -> void:
 		main.menu._letter = false
 		main.menu._title = false
 		main.menu.back()
+		if what == "bakim2": # İlk geri yalnız sorudan çıkar.
+			main.menu.back()
 
 func _process(_delta: float) -> bool:
 	if main == null:

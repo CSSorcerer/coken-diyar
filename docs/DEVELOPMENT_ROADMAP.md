@@ -29,7 +29,7 @@ Oynanışı değiştirmez, sonraki bütün işleri güvenli yapar.
 
 H1-H6 0.21.3'te düzeltildi ([DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md)).
 
-## Aşama 2: kayıt güvenliği
+## Aşama 2: kayıt güvenliği (yapıldı, 0.23.0, K-24)
 
 - "Kaydedilemedi" uyarısı.
 - Okunamayan ya da daha yeni sürümlü dosyayı silmeyip ayrı saklama.
@@ -38,7 +38,7 @@ H1-H6 0.21.3'te düzeltildi ([DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md)).
 
 ## Aşama 3: deneme kolaylığı
 
-- Hata günlüğü ve "raporu kopyala" düğmesi. Denemeler telefondan yapıldığı için en çok işe yarayacak iş olabilir (tahmin).
+- (Yapıldı, 0.23.0) Hata günlüğü ve "raporu kopyala" düğmesi. Denemeler telefondan yapıldığı için en çok işe yarayacak iş olabilir (tahmin).
 - Gerçek telefonda ve zayıf bir bilgisayarda kare hızı ölçümü.
 - Bir insanın baştan sona oynayıp zorluğu değerlendirmesi. Denge bugüne dek botla ölçüldü.
 

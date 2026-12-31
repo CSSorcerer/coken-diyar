@@ -2117,6 +2117,55 @@ UI_SELL,Sell
 UI_BELT_FULL,Belt is full
 UI_STASH_FULL,Stash is full
 UI_DROP_TOWN,Not in town
+UI_CARE,Saves & report
+UI_CARE_EXPORT,Save to a file
+UI_CARE_EXPORT_NOTE,Every hero and the shared stash in one small file.
+UI_CARE_IMPORT,Load from a file
+UI_CARE_IMPORT_NOTE,You see who is inside before anything changes.
+UI_CARE_REPORT,Bug report
+UI_CARE_REPORT_NOTE,Tell us what went wrong on the road.
+UI_CARE_KEPT,Set aside
+UI_CARE_KEPT_NONE,"Nothing here. When a save is damaged, or you load another one over it, the old file is kept in this list."
+UI_CARE_WHY_BROKEN,Damaged
+UI_CARE_WHY_NEWER,Newer version
+UI_CARE_WHY_IMPORT,Before loading
+UI_CARE_UNREADABLE,This version cannot open it. Keep the file safe.
+UI_CARE_RESTORE,Restore
+UI_CARE_ASK,Load these heroes?
+UI_CARE_ASK_NOTE,The save on this device is replaced. A copy of it is set aside first.
+UI_CARE_INSIDE,In the file
+UI_CARE_NOW,On this device now
+UI_CARE_NO_HERO,No heroes
+UI_CARE_STASH,Items in the stash: %d
+UI_CARE_REPLACE,Replace my save
+UI_CARE_CANCEL,Cancel
+UI_CARE_CHOOSE,Choose a file
+UI_CARE_SAVED,The file is written. Keep it somewhere safe.
+UI_CARE_SENT,Your browser is saving the file.
+UI_CARE_ERR_BIG,That file is too large to be a save. Nothing was changed.
+UI_CARE_ERR_BROKEN,"That file is not a save, or it is damaged. Nothing was changed."
+UI_CARE_ERR_NEWER,That save comes from a newer version of the game. Nothing was changed.
+UI_CARE_ERR_READ,The file could not be read. Nothing was changed.
+UI_CARE_ERR_BACKUP,"Your save could not be set aside first, so nothing was changed. Free some space and try again."
+UI_CARE_ERR_WRITE,The new save could not be written. Your old save is still here.
+UI_CARE_ERR_FILE,The file could not be written there. Try another folder.
+UI_REPORT_TITLE,Problem Report
+UI_REPORT_NOTE,Nothing is sent. The text is only copied.
+UI_REPORT_COPY,Copy report
+UI_REPORT_COPIED,Copied. Paste it into your message.
+UI_REPORT_FAILED,"Not copied. Try again, or take a screenshot."
+UI_SAVE_FAILED,"The game could not be saved. Free some disk space; do not close the game yet. It keeps trying by itself."
+UI_SAVE_HELD,"The game is not being saved: an old save file could not be opened, and there was no room to keep a copy of it. Free some disk space; do not close the game yet."
+UI_SAVE_QUIT,Quit again to leave without saving.
+UI_SAVE_AGAIN,Saved again.
+UI_SAVE_BADGE,Not saved
+UI_SAVE_BROKEN,Your save file was damaged. It was kept aside as it is.
+UI_SAVE_NEWER,This save was made by a newer version of the game. It was kept aside untouched.
+UI_SAVE_BACKUP,Your last backup was opened instead.
+UI_SAVE_FRESH,A new road starts here.
+UI_SAVE_SPARE,"An old save file could not be opened. It was kept aside; the road you are walking now is safe."
+UI_SAVE_KEPT,Kept files are listed in Settings > Saves & report.
+UI_SAVE_BROWSER,"This browser will not keep your saves; this may be a private window. Your road is lost when the page closes. Open the game in a normal window to keep it."
 UI_LOCK,Lock
 UI_UNLOCK,Unlock
 UI_LOCKED,Locked

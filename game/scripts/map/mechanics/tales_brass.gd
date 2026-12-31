@@ -6,7 +6,6 @@ const Sprites := preload("res://game/scripts/fx/sprites.gd")
 const PILES := 5
 const WALLS := ["duvar_0", "duvar_3", "duvar_1"]
 const DRAWINGS := 3
-const EXIT := 4.0 ## Resim çıkıştan en az bu kadar uzağa düşer (m): çıkışın düğmesi resminkini bastırmasın.
 const PIN := Vector3(0, 1.12, 1.07) ## Resmin duvardaki yeri.
 const SLOT := Vector3(0, 0.98, 0.26) ## Numaratörün ağzı.
 const STEP := 0.62 ## Küçük adım (m).
@@ -74,7 +73,7 @@ func _pictures() -> void:
 	for kind: String in WALLS:
 		pool.append_array(t.props(kind).filter(func(p: Dictionary) -> bool:
 			var front: int = t.land.room.tile_at(p["at"] + Vector3(0, 0, 2))
-			return (t.land.main == null or t.land.flat(p["at"] + Vector3(0, 0, 1.75), t.land.main.exit_at) > EXIT) and t.land.inside(p["at"] + Vector3(0, 0, 2)) and t.land.free_tile(front) and t.land.room.solids.hit(p["at"] + Vector3(0, 0, 1.9), 0.0).is_empty()))
+			return t.land.inside(p["at"] + Vector3(0, 0, 2)) and t.land.free_tile(front) and t.land.room.solids.hit(p["at"] + Vector3(0, 0, 1.9), 0.0).is_empty()))
 	for n in DRAWINGS: # Birbirinden uzak üç duvar.
 		var fresh := pool.filter(func(p: Dictionary) -> bool: return pictures.all(func(q: Dictionary) -> bool: return t.land.flat(q["sus"]["at"], p["at"]) > 9.0))
 		if fresh.is_empty():

@@ -2059,3 +2059,15 @@ UI_SELL,Sell
 UI_BELT_FULL,Belt is full
 UI_STASH_FULL,Stash is full
 UI_DROP_TOWN,Not in town
+UI_SAVE_FAILED,"The game could not be saved. Free some disk space; do not close the game yet. It keeps trying by itself."
+UI_SAVE_HELD,"The game is not being saved: an old save file could not be opened, and there was no room to keep a copy of it. Free some disk space; do not close the game yet."
+UI_SAVE_QUIT,Quit again to leave without saving.
+UI_SAVE_AGAIN,Saved again.
+UI_SAVE_BADGE,Not saved
+UI_SAVE_BROKEN,Your save file was damaged. It was kept aside as it is.
+UI_SAVE_NEWER,This save was made by a newer version of the game. It was kept aside untouched.
+UI_SAVE_BACKUP,Your last backup was opened instead.
+UI_SAVE_FRESH,A new road starts here.
+UI_SAVE_SPARE,"An old save file could not be opened. It was kept aside; the road you are walking now is safe."
+UI_SAVE_KEPT,Kept files are listed in Settings > Saves & report.
+UI_SAVE_BROWSER,"This browser will not keep your saves; this may be a private window. Your road is lost when the page closes. Open the game in a normal window to keep it."

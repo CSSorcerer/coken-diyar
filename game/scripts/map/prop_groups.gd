@@ -33,6 +33,8 @@ static func place(f: RefCounted) -> void:
 			_ritual(f)
 		"okuma_halkasi", "lamba_golu":
 			Arena.place(f)
+		"dusen_sokak":
+			f.Street.place(f)
 
 ## Meleğin ve sağlam ağacın dibinde mum yakılmıştır; bazılarında dua edenin kemikleri durur.
 static func _mourning(f: RefCounted) -> void:

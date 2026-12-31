@@ -1,0 +1,168 @@
+{
+ "id": "BOS_006",
+ "ad": "Adressiz Ev",
+ "can": 3400,
+ "hiz": 1.5,
+ "hasar": 21,
+ "evre_esikleri": [
+  0.7,
+  0.35
+ ],
+ "model": "MDL_089",
+ "tecrube": 150,
+ "yaricap": 1.7,
+ "olcek": 1.0,
+ "dusmez": true,
+ "tas_dusmez": true,
+ "sampiyon": true,
+ "benzersiz": true,
+ "beyin": "hamle",
+ "hamle_ara": [
+  2.3,
+  2.0,
+  1.7
+ ],
+ "direnc": {
+  "buz": 0.3,
+  "ates": -0.15,
+  "zehir": 0.5
+ },
+ "etki_direnc": {
+  "donma": 1.0,
+  "kanama": 0.5
+ },
+ "cagri_sinir": 7,
+ "kapi": {
+  "kat": 1.3,
+  "aci": 75.0,
+  "acik_sn": 1.5
+ },
+ "hamleler": [
+  {
+   "tur": "alan",
+   "evre": 1,
+   "uyari": 0.95,
+   "bekleme": 3.0,
+   "hasar": 1.0,
+   "klip": "stomp",
+   "yaricap": 2.4,
+   "adet": 1,
+   "olay": "kazik"
+  },
+  {
+   "tur": "koni",
+   "evre": 1,
+   "uyari": 1.0,
+   "bekleme": 5.0,
+   "hasar": 0.9,
+   "klip": "breath",
+   "klip_sn": 2.5,
+   "aci": 64,
+   "menzil": 7.0,
+   "olay": "kapi_acilir",
+   "vurus": {
+    "tur": "ates",
+    "etki": {
+     "yanik": [
+      2.0,
+      2.5
+     ]
+    }
+   }
+  },
+  {
+   "tur": "sarkit_yagmuru",
+   "evre": 1,
+   "uyari": 1.0,
+   "bekleme": 7.5,
+   "hasar": 0.75,
+   "klip": "tiles",
+   "yaricap": 1.25,
+   "adet": 6,
+   "ara_sn": 0.14,
+   "olay": "kiremit",
+   "vurus": {
+    "tur": "fiziksel"
+   }
+  },
+  {
+   "tur": "davet",
+   "evre": 2,
+   "son_evre": 2,
+   "uyari": 2.4,
+   "bekleme": 12.0,
+   "hasar": 1.1,
+   "klip": "invite",
+   "adet": 3,
+   "yaricap": 1.6,
+   "menzil": 15.0,
+   "vurus": {
+    "tur": "buz",
+    "etki": {
+     "yavas": [
+      0.35,
+      2.0
+     ]
+    }
+   }
+  },
+  {
+   "tur": "cagir",
+   "evre": 2,
+   "uyari": 1.0,
+   "bekleme": 14.0,
+   "hasar": 0.0,
+   "klip": "cast",
+   "kim": "ENM_045",
+   "adet": 3
+  },
+  {
+   "tur": "hamle",
+   "evre": 3,
+   "uyari": 1.1,
+   "bekleme": 6.0,
+   "hasar": 1.2,
+   "klip": "stamp",
+   "mesafe": 10.0,
+   "hiz": 13,
+   "duvarda_sersem": 2.5,
+   "serit": 3.2,
+   "savurma": 8.0
+  },
+  {
+   "tur": "davet",
+   "evre": 3,
+   "uyari": 2.4,
+   "bekleme": 11.0,
+   "hasar": 1.1,
+   "klip": "invite",
+   "adet": 2,
+   "yaricap": 1.6,
+   "menzil": 15.0,
+   "vurus": {
+    "tur": "buz",
+    "etki": {
+     "yavas": [
+      0.35,
+      2.0
+     ]
+    }
+   }
+  }
+ ],
+ "arena": [
+  {
+   "evre": 2,
+   "tur": "sokak",
+   "an": "fener"
+  },
+  {
+   "evre": 3,
+   "tur": "sokak",
+   "an": "halka"
+  }
+ ],
+ "uyanis_sn": 2.4,
+ "gecis_sn": 2.2,
+ "uyanma_m": 9.5
+}

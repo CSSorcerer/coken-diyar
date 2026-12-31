@@ -1,0 +1,15 @@
+{
+ "id": "QST_031",
+ "ad": "Adressiz Ev",
+ "veren": "NPC_005",
+ "tur": "oldur",
+ "hedef": "BOS_006",
+ "sayi": 1,
+ "sonra_boss": "BOS_002",
+ "en_az_deneme": 1,
+ "odul": {
+  "altin": 1200,
+  "yetenek_puani": 1,
+  "esya": "nadir"
+ }
+}

@@ -1,5 +1,5 @@
 extends RefCounted
-## Sarkıt yağmuru: ilki kahramanın üstüne, ötekiler çevresine altı gölge. Sırayla iner; arada hep basılacak yer kalır. Düştüğü yer kısa süre kaygandır.
+## Sarkıt yağmuru (`olay: kiremit`: evin çatısından kiremit): ilki kahramanın üstüne, ötekiler çevresine altı gölge. Sırayla iner; arada hep basılacak yer kalır. `kaygan`: düştüğü yer o kadar saniye kayar.
 
 const APART := 0.7 ## İki gölgenin kenarları arasındaki en az boşluk (m).
 
@@ -15,7 +15,7 @@ static func begin(s: RefCounted, i: int, now: Dictionary, hero: Vector3) -> void
 			spots.append(at)
 	now["yer"] = spots
 	for n in spots.size():
-		s.Moves.area(s, i, now, "sarkit_duser", spots[n], wide, float(now["left"]) + n * float(move["ara_sn"]), float(move["hasar"]), move["vurus"])
+		s.Moves.area(s, i, now, String(move.get("olay", "sarkit")) + "_duser", spots[n], wide, float(now["left"]) + n * float(move["ara_sn"]), float(move["hasar"]), move["vurus"])
 
 static func strike(_s: RefCounted, _i: int, _now: Dictionary, _hero: Vector3) -> void:
 	pass
@@ -25,6 +25,7 @@ static func run(s: RefCounted, _i: int, now: Dictionary, _delta: float, _hero: V
 	var move: Dictionary = now["veri"]
 	var down := clampi(floori((float(now["gecen"]) - float(move["uyari"])) / float(move["ara_sn"])) + 1, 0, (now["yer"] as Array).size())
 	for n in range(int(now.get("indi", 0)), down):
-		s.Act3.slick(s, now["yer"][n], float(move["yaricap"]) * 0.8, float(move["kaygan"]))
+		if move.has("kaygan"):
+			s.Act3.slick(s, now["yer"][n], float(move["yaricap"]) * 0.8, float(move["kaygan"]))
 	now["indi"] = down
 	return down < (now["yer"] as Array).size()

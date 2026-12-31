@@ -260,8 +260,8 @@
   "status": "planned"
  },
  "BOS_006": {
-  "ad": "Boss 6",
-  "status": "planned"
+  "ad": "Adressiz Ev",
+  "status": "active"
  },
  "CHR_001": {
   "ad": "Kurye",
@@ -393,6 +393,10 @@
  },
  "ENM_037": {
   "ad": "İmzasız",
+  "status": "active"
+ },
+ "ENM_045": {
+  "ad": "Kaçak Sandalye",
   "status": "active"
  },
  "ITM_001": {
@@ -1163,6 +1167,10 @@
   "ad": "Kayıp Eşya",
   "status": "active"
  },
+ "MAP_031": {
+  "ad": "Düşen Sokak",
+  "status": "active"
+ },
  "MDL_001": {
   "ad": "Kurye",
   "status": "deprecated",
@@ -1724,6 +1732,10 @@
  },
  "QST_026": {
   "ad": "Ölü Mektuplar",
+  "status": "active"
+ },
+ "QST_031": {
+  "ad": "Adressiz Ev",
   "status": "active"
  },
  "ROM_001": {
@@ -3960,6 +3972,18 @@
  },
  "ITM_215": {
   "ad": "Yedek Zemberek",
+  "status": "active"
+ },
+ "ITM_233": {
+  "ad": "Boş Kapı Numarası",
+  "status": "active"
+ },
+ "ITM_234": {
+  "ad": "Paspas",
+  "status": "active"
+ },
+ "ITM_235": {
+  "ad": "Pencere Lambası",
   "status": "active"
  },
  "SET_005": {

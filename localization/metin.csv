@@ -844,6 +844,7 @@ MAP_016_NAME,Frostbite Road
 MAP_002_NAME,Mushroom Forest
 MAP_013_NAME,The Hollow
 MAP_014_NAME,The Reading Ring
+MAP_031_NAME,The Street That Fell
 QST_010_NAME,The Road Remembers
 QST_010_DESC,Relight the five dead road lanterns along the Sporewood Path.
 QST_011_NAME,Careful What You Read
@@ -1021,6 +1022,11 @@ QST_012_WAIT,"My teeth are still ringing. The mossy ones, that sway as they walk
 QST_013_DO,Set a lantern down
 QST_013_WAIT,I'm keeping the soup on a low flame. Enough for two.
 QST_014_WAIT,"When it starts to read, get behind it. A book can't see its own back."
+QST_031_NAME,No Fixed Address
+QST_031_DESC,Knock at the house on the Street That Fell.
+QST_031_TALK,"A house went past my window last night. On its own feet, with the table laid. See if anybody's in."
+QST_031_BACK,"Sat down, has it? Good. Nobody should have to lay a table standing up."
+QST_031_WAIT,"When its windows light up, stand where the light falls. It only wants somebody at the door."
 QST_025_WAIT,"Any luck? The blue one's the hardest. I stuck it up high, and then the ground went down."
 QST_025_FOUND_1,"A stamp. There is a little house on it, its window filled in with yellow crayon."
 QST_025_FOUND_2,The second stamp is wet. It hasn't rained.
@@ -1030,6 +1036,7 @@ NPC_001_BOS_001,Someone came for their slippers this morning. I'd thought them b
 NPC_002_BOS_001,I changed the number on the board. Up by one. My hand shook. Never mind that.
 NPC_003_BOS_001,The first stone of the road has settled. I heard it. The way to the forest is open.
 NPC_005_BOS_002,Nobody called my name last night. The table went quiet. A good kind of quiet.
+NPC_005_BOS_006,"There's smoke over the old street. One chimney. I've put a cup out for it."
 NPC_006_BOS_002,"So you closed the book. The mushrooms are looking for their own voice today. A small one, a sweet one."
 NPC_011_BOS_002,"I read to the book once. I think it liked that. It's asleep now, isn't it?"
 NPC_005_ACT_2,"Twelve have crossed that sill, and I waved off all twelve. You sit down first."
@@ -1065,6 +1072,17 @@ BOS_002_SAY_1,Dear traveller. I hope these lines find you well.
 BOS_002_SAY_2,Come. Closer. You know my voice.
 BOS_002_SAY_3,I have read them all. Not one of them was for me.
 BOS_002_DIE,I await... your reply.
+ENM_045_NAME,Runaway Chair
+BOS_006_NAME,No Fixed Address
+BOS_006_SAY_1,Is somebody there? Forgive the state of me. I had a number once.
+BOS_006_SAY_2,"Come in, come in. I left the light on. Nobody has to stand out there."
+BOS_006_SAY_3,"Nobody wrote, so I got up to look."
+BOS_006_DIE,...Wipe your feet.
+BOS_006_CHR_001,A courier. Don't look in the bag. Just say there might be something.
+BOS_006_CHR_002,"There is a beam above my stove, Magister. Something used to wake us all from it."
+BOS_006_CHR_003,You keep a supper too. Mine has been on the table since the street went.
+BOS_006_CHR_004,"You came for the old couple, madam. They left from my front room. You wiped your feet."
+BOS_006_CHR_005,There is a clock on my stair. It says one minute to. I have been meaning to ask somebody.
 ENM_013_TITLE_1,Illegible
 ENM_011_TITLE_1,Lady Mildew
 ENM_010_TITLE_1,The Third Letter
@@ -1701,6 +1719,9 @@ CHR_005_BOS_001_3,There. That one arrived. I heard it.
 CHR_005_BOS_002_1,Madam. No one has read mine either. I never sent them.
 CHR_005_BOS_002_2,"Read slowly, please. I have time. More or less."
 CHR_005_BOS_002_3,I owe you one line. This time I shall post it.
+CHR_005_BOS_006_1,Good evening. I am the reason your post is late.
+CHR_005_BOS_006_2,"I do not sleep where I was put, either. I know the walk."
+CHR_005_BOS_006_3,There. That is an address now. I have written it down.
 CHR_005_BOS_003_1,"Your whistle ran off my clock, foreman. If it never blew, that was not your doing."
 CHR_005_BOS_003_2,Twenty-three. I have counted them too. I do it most nights.
 CHR_005_BOS_003_3,"Shift's over. It was late, but it rang true."
@@ -1832,6 +1853,12 @@ ITM_214_NAME,The Tool Roll
 ITM_214_LORE,Every tool has its outline. One outline is always empty.
 ITM_215_NAME,The Spare Mainspring
 ITM_215_LORE,In case one of us stops.
+ITM_233_NAME,Blank House Number
+ITM_233_LORE,Four screw holes and no number. Somebody has polished it all the same.
+ITM_234_NAME,The Mat by the Door
+ITM_234_LORE,"The welcome is worn off it, all but the W. Nobody came in. It must have been the house, pacing."
+ITM_235_NAME,The Window Lamp
+ITM_235_LORE,"Lit for somebody who was only going to be a little late. The glass is clean on the outside, too."
 SET_010_NAME,Regulator's Apprentice
 UI_POWER_FISILTI,{sans} chance for the slain to whisper an unsent line and give {mana} mana
 UI_POWER_SPOR_ADIMI,Speed +{hiz} inside a spore cloud

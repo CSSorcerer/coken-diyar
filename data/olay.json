@@ -61,7 +61,9 @@
   "ENM_035": "tazi",
   "ENM_036": "saniye",
   "ENM_037": "imzasiz",
-  "BOS_004": "mudur"
+  "BOS_004": "mudur",
+  "BOS_006": "ev",
+  "ENM_045": "sandalye"
  },
  "mermi": {
   "ITM_014": "posta",

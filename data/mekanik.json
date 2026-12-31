@@ -176,5 +176,12 @@
   "gobek_m": 5.8
  },
  "tasnif": {},
- "sokak": {}
+ "sokak": {
+  "kalan_fener": 4,
+  "yakma_sn": 1.0,
+  "fener_ara_sn": 0.3,
+  "halka": 2,
+  "parsel_sn": 0.32,
+  "karart": 0.68
+ }
 }

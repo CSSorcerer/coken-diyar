@@ -103,7 +103,8 @@ func _watch(i: int, d: Dictionary, step: float) -> void:
 	if data.has("hucum_hizi") and swarm.phase[i] != d["ses_evre"]:
 		if swarm.phase[i] > 0:
 			if not data.has("sekme"): # Kütüğün kendi sesi `did`ten gelir.
-				audio.event("toslayan_hazirlanir" if swarm.phase[i] == 1 else "toslayan_hucum", at, 0.0, _size(i))
+				var act := "hazirlanir" if swarm.phase[i] == 1 else "hucum" # Kendi sesi yoksa Toslayan'ınki.
+				audio.event("%s_%s" % [rule["ad"] if audio.rules.has("%s_%s" % [rule["ad"], act]) else "toslayan", act], at, 0.0, _size(i))
 	d["ses_evre"] = swarm.phase[i]
 	if d["clip"] != d["ses_klip"]:
 		d["ses_klip"] = d["clip"]

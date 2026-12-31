@@ -1,5 +1,5 @@
 extends SceneTree
-## Modellerin oyun içi resmini çeker: `tools/vitrin.sh <harita> <sahne> <resim> [kareler]`. Harita `kasaba` olabilir. Sahne: sira | dovus | olum | boss | kurye:<klip>:<0-1> | gez:<x>:<z> (oyun kamerası; `gez:yol:0.5` giriş-çıkış yolunun ortası, `gez:parca:kamp` o süsün önü) | ganimet | tuzak:<TRP kimliği> | yikim:<sutun|melek|agac|tavan|fener|tuzak|karo|boss|boss3> (vitrin_yikim.gd) | olay:<ad> (vitrin_olay.gd) | perde2:<sahne> (vitrin_perde2.gd) | perde4:<sahne> (vitrin_canavar4.gd) | mekanik:<ad> (vitrin_mekanik.gd) | gorev:<QST kimliği>[:bul] | canavar:<MDL+MDL>:<klip>:<0-1> (vitrin_canavar.gd). Birden çok kare virgülle: resim_1.png ...
+## Modellerin oyun içi resmini çeker: `tools/vitrin.sh <harita> <sahne> <resim> [kareler]`. Harita `kasaba` olabilir. Sahne: sira | dovus | olum | boss | kurye:<klip>:<0-1> | gez:<x>:<z> (oyun kamerası; `gez:yol:0.5` giriş-çıkış yolunun ortası, `gez:parca:kamp` o süsün önü) | ganimet | tuzak:<TRP kimliği> | yikim:<sutun|melek|agac|tavan|fener|tuzak|karo|boss|boss3> (vitrin_yikim.gd) | olay:<ad> (vitrin_olay.gd) | perde2:<sahne> (vitrin_perde2.gd) | perde4:<sahne> (vitrin_canavar4.gd) | mekanik:<ad> (vitrin_mekanik.gd) | ek6:<sahne> (vitrin_ekboss6.gd) | gorev:<QST kimliği>[:bul] | canavar:<MDL+MDL>:<klip>:<0-1> (vitrin_canavar.gd). Birden çok kare virgülle: resim_1.png ...
 
 const LINE := {"ENM_001": Vector3(-2.6, 0, 0.6), "ENM_002": Vector3(1.9, 0, -1.7), "ENM_003": Vector3(3.0, 0, 0.9)}
 
@@ -8,6 +8,7 @@ const Events := preload("res://tools/vitrin_olay.gd")
 const Land := preload("res://tools/vitrin_mekanik.gd")
 const Act2 := preload("res://tools/vitrin_perde2.gd")
 const Act3 := preload("res://tools/vitrin_perde3.gd")
+const House := preload("res://tools/vitrin_ekboss6.gd")
 const Act4 := preload("res://tools/vitrin_canavar4.gd")
 const Hub4 := preload("res://tools/vitrin_konak4.gd")
 const Last := preload("res://tools/vitrin_son.gd")
@@ -95,6 +96,8 @@ func _process(_delta: float) -> bool:
 			Land.start(main, args[1].get_slice(":", 1))
 		if args[1].begins_with("perde2:"):
 			Act2.start(main, args[1].trim_prefix("perde2:"))
+		if args[1].begins_with("ek6:"):
+			House.start(main, args[1].trim_prefix("ek6:"))
 		if args[1].begins_with("perde3:"):
 			Act3.start(main, args[1].trim_prefix("perde3:"))
 		if args[1].begins_with("perde4:"):
@@ -136,6 +139,9 @@ func _process(_delta: float) -> bool:
 	if args[1].begins_with("perde2:"):
 		Act2.step(main, args[1].trim_prefix("perde2:"), n)
 		Act2.look(main, args[1].trim_prefix("perde2:"))
+	if args[1].begins_with("ek6:"):
+		House.step(main, args[1].trim_prefix("ek6:"), n)
+		House.look(main, args[1].trim_prefix("ek6:"))
 	if args[1].begins_with("perde3:"):
 		Act3.step(main, args[1].trim_prefix("perde3:"), n)
 		Act3.look(main, args[1].trim_prefix("perde3:"))
@@ -168,7 +174,7 @@ func _process(_delta: float) -> bool:
 		rig.anim.play(args[1].get_slice(":", 1), 0.0)
 		rig.anim.seek(rig.anim.current_animation_length * float(args[1].get_slice(":", 2)), true)
 	var cam: Camera3D = main.camera
-	if not args[1] in ["dovus", "olum"] and not args[1].begins_with("gez") and not args[1].begins_with("yikim") and not args[1].begins_with("olay") and not args[1].begins_with("mekanik") and not args[1].begins_with("perde2") and not args[1].begins_with("son:") and not args[1].begins_with("ozellik"):
+	if not args[1] in ["dovus", "olum"] and not args[1].begins_with("gez") and not args[1].begins_with("yikim") and not args[1].begins_with("olay") and not args[1].begins_with("mekanik") and not args[1].begins_with("perde2") and not args[1].begins_with("son:") and not args[1].begins_with("ek6:") and not args[1].begins_with("ozellik"):
 		var back := 7.4 if args[1] == "boss" else (4.4 if args[1].begins_with("kurye") else 6.6)
 		if OS.has_environment("UZAK"): # UZAK=10: kamera uzaklığı (m), büyük boss kareye sığsın.
 			back = float(OS.get_environment("UZAK"))

@@ -420,9 +420,16 @@
  },
  "6": {
   "gerek": [
+   1,
    6
   ],
   "dosya": [
+   "assets/models/MDL_131.glb",
+   "assets/textures/adressiz_renk.jpg",
+   "assets/textures/adressiz_kabartma.png",
+   "assets/models/MDL_132.glb",
+   "assets/audio/MUS_032.ogg",
+   "assets/audio/MUS_033.ogg",
    "assets/audio/SFX_340.ogg",
    "assets/audio/SFX_340_2.ogg",
    "assets/audio/SFX_340_3.ogg",

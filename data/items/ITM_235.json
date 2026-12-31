@@ -1,0 +1,32 @@
+{
+ "id": "ITM_235",
+ "ad": "Pencere Lambası",
+ "yuva": "yan_el",
+ "seviye": 33,
+ "gerekli_seviye": 24,
+ "temel": {
+  "stat": "ates_hasar",
+  "artis": 12
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "simge": {
+  "tur": "lamp",
+  "renk": "ff9a48",
+  "malzeme": "iron"
+ },
+ "sabit": {
+  "yetenek_hasar": 0.18,
+  "direnc_ates": 0.15,
+  "can_dolum": 1.0
+ },
+ "resim": "ESYA",
+ "yalniz_boss": "BOS_006",
+ "etki": {
+  "tur": "solgun_cevre",
+  "yaricap": 3.4,
+  "yavas": 0.3
+ }
+}

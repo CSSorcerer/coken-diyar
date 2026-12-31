@@ -244,7 +244,7 @@ static func move_omens(s: RefCounted, delta: float, hero: Vector3, best: float) 
 			s.omens.remove_at(n)
 			if Vector2(o["pos"].x - hero.x, o["pos"].z - hero.z).length() <= o["yari"]:
 				best = Harm.heavier(s, best, o["hasar"], o["nasil"])
-			if o["ad"] in ["kok_darbe", "balyoz"]: # Boss darbesi: yıkım ve sarsıntı da duyar.
+			if o["ad"] in ["kok_darbe", "balyoz", "kazik"]: # Boss darbesi: yıkım ve sarsıntı da duyar.
 				s.slammed.emit(o["pos"], o["yari"])
 			s.did.emit(o["ad"], o["pos"], {"yari": o["yari"], "id": o.get("id", "")})
 	return best

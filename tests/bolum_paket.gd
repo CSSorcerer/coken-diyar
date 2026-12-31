@@ -25,7 +25,7 @@ func test_paket_listesi_tam() -> void:
 	# Listeyi ayrı yoldan sına: ileri perdenin haritalarının takımı ve canavarı ya pakettedir ya ilk bölgede (paket 0) de geçer.
 	var db: Node = t._db()
 	var looks: Dictionary = (load("res://game/scripts/map/theme.gd") as GDScript).all()
-	var used := {0: {}, 1: {}, 2: {}, 3: {}, 4: {}, 5: {}}
+	var used := {0: {"MDL_031": true}, 1: {}, 2: {}, 3: {}, 4: {}, 5: {}, 6: {}}
 	for id: String in db.registry:
 		if not id.begins_with("MAP_") or not db.has_id(id):
 			continue
@@ -36,7 +36,7 @@ func test_paket_listesi_tam() -> void:
 		for beast: String in map.get("dusmanlar", []) + ([map["boss"]] if map.has("boss") else []):
 			if db.has_id(beast): # Verisi henüz gelmeyen canavar: core/acts.gd living.
 				used[act][db.get_data(beast)["model"]] = true
-	for act in [1, 2, 3, 4, 5]:
+	for act in [1, 2, 3, 4, 5, 6]:
 		for model: String in used[act]:
 			if model != "" and not used[0].has(model):
 				t.check(PackList.is_late(model), "%s yalnız %d. pakette geçiyor ama ana pakette" % [model, act])

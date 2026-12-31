@@ -3,15 +3,16 @@ extends RefCounted
 ## Oyuncu buraya çıkamaz; ön kenara yalnız alçak parça konur ki görüşü kapatmasın.
 
 const TALL := {"mezarlik": ["agac", "melek", "sutun", "sutun_kirik", "sutun_kirik"], "arena": ["melek", "melek", "sutun_kirik", "sutun", "agac"],
-	"zindan": ["sutun", "sutun_kirik", "sutun"], "kasaba": ["agac", "agac", "sutun"],
+	"zindan": ["sutun", "sutun_kirik", "sutun"], "kasaba": ["agac", "agac", "sutun"], "dusen_sokak": ["agac", "agac", "posta_direk"],
 	"orman": ["mantar_dev_0", "mantar_dev_1", "agac", "sutun", "sutun_kirik"], "maden": ["buz_sutun", "sutun", "kristal_1", "buz_sutun", "sutun_kirik"],
 	"okuma_halkasi": ["mantar_dev_0", "mantar_dev_1", "mantar_dev_0", "sutun", "sutun_kirik"], "lamba_golu": ["buz_sutun", "kristal_1", "sutun", "buz_sutun", "sutun_kirik"],
 	"sehir": ["sutun", "sutun_kirik", "gemi_direk", "duvar_0", "duvar_2"],
 	"ocak": ["sutun", "boru_dikey", "sutun_kirik", "boru_dikey"], "kule": ["sutun", "disli_orta", "sutun_kirik", "disli_orta"], "kadran_ustu": ["disli_orta", "sutun_kirik", "ibre_buyuk", "sutun"]}
 const LOW := {"mezarlik": ["mezar_1", "mezar_2", "mezar_3", "mezar_4"], "arena": ["kemikler", "mezar_4", "sutun_kirik"], "zindan": ["lahit_kirik", "vazo_kirik", "moloz_2"],
-	"kasaba": ["cit", "moloz_1", "odun", "moloz_2"], "orman": ["mantar_0", "mantar_2", "egrelti", "kutuk", "moloz_2"], "maden": ["kristal_1", "sarkit", "moloz_1", "moloz_4"],
+	"kasaba": ["cit", "moloz_1", "odun", "moloz_2"], "dusen_sokak": ["cit", "moloz_1", "cit", "fici", "moloz_2"], "orman": ["mantar_0", "mantar_2", "egrelti", "kutuk", "moloz_2"], "maden": ["kristal_1", "sarkit", "moloz_1", "moloz_4"],
 	"okuma_halkasi": ["mantar_0", "mantar_2", "kutuk", "egrelti"], "lamba_golu": ["kristal_1", "sarkit", "vagon_devrik", "moloz_1"], "sehir": ["midye_kume", "moloz_2", "moloz_3", "zincir_capa", "moloz_0"],
 	"ocak": ["mektup_yigini_1", "moloz_0", "moloz_3", "boru_kose"], "kule": ["disli_kucuk", "sarkac_agirlik", "moloz_2", "moloz_4"], "kadran_ustu": ["disli_kucuk", "moloz_4", "sarkac_agirlik"]}
+const VILLAGE := ["kasaba", "dusen_sokak"] ## Köyün takımıyla kurulan: kapı kemeri ve kırık sütunu yoktur.
 const WALLED := ["zindan", "kovuk", "ocak", "kule"] ## Kapalı yer: arkasında duvar vardır.
 const GATE := {"orman": "kok_kemer", "okuma_halkasi": "kok_kemer", "kovuk": "kapi", "sehir": "posta_sarayi_kapi"} ## Bölgeye giren eski kapı; öbürlerinde `kemer`.
 
@@ -25,7 +26,7 @@ static func place(f: RefCounted) -> void:
 			var ring := maxi(maxi(-x, x - w + 1), maxi(-y, y - h + 1))
 			if ring > 0 and f.chance([0.5, 0.3, 0.16][ring - 1]):
 				_chunk(f, Vector2i(x, y), ring, y >= h)
-	if f.style != "kasaba":
+	if not f.style in VILLAGE:
 		_gate(f)
 	_islands(f)
 
@@ -81,4 +82,4 @@ static func _islands(f: RefCounted) -> void:
 		var turn: float = f.rng.randf_range(0, 360)
 		f.out.append(["zemin_%d" % (n % 5 * 3), spot.x, spot.y, turn, f.rng.randf_range(1.0, 1.5), y, f.rng.randf_range(-6, 6)])
 		if n % 4 == 0:
-			f.out.append(["agac" if f.style == "kasaba" else "sutun_kirik", spot.x, spot.y, turn, 1.0, y, f.rng.randf_range(-6, 6)])
+			f.out.append(["agac" if f.style in VILLAGE else "sutun_kirik", spot.x, spot.y, turn, 1.0, y, f.rng.randf_range(-6, 6)])

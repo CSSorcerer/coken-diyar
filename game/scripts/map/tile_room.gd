@@ -39,7 +39,7 @@ func build(rows: Array, karo_cfg: Dictionary, collapse_every: float, seed_value:
 	solids.build(self, {})
 	if look != "":
 		var theme: Dictionary = Theme_.of(look)
-		if theme["takim"] != Models.TOWN_KIT: # Kasaba kurulurken bölge ayaktadır.
+		if look != "kasaba": # Kasaba kurulurken bölge ayaktadır. Düşen sokak da kasabanın takımıyla kurulur ama bölgedir: öncekinin takımı düşmeli.
 			Models.hold([theme["takim"], theme.get("yikim", {}).get("takim", "")])
 		painted = Painted.new()
 		add_child(painted)

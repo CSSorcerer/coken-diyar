@@ -5,6 +5,7 @@ extends RefCounted
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
 const Act2 := preload("res://game/scripts/fx/deaths_act2.gd")
 const Act3 := preload("res://game/scripts/fx/deaths_act3.gd")
+const House := preload("res://game/scripts/fx/deaths_house.gd")
 const Clock := preload("res://game/scripts/fx/deaths_clock.gd")
 const SEA := Color(0.42, 0.86, 0.84)
 const FOAM := Color(0.86, 0.98, 0.95)
@@ -22,6 +23,8 @@ const BODIES := {"memur": [1.0, 1.1], "sahte_fener": [0.7, 0.9], "hamal": [0.2, 
 static func kit(body: String) -> GDScript:
 	if BODIES.has(body):
 		return load("res://game/scripts/fx/deaths_act4.gd")
+	if House.BODIES.has(body):
+		return House
 	return Act3 if Act3.BODIES.has(body) else Act2
 
 static func impact(s: Node3D, body: String, at: Vector3, way: Vector3, share: float) -> void:

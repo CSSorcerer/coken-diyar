@@ -49,8 +49,8 @@ def cikar() -> dict:
             if i in gorulen:
                 continue
             gorulen.add(i)
-            # Bilgi alanları (sahip) ve kahramanın gelecekteki işi bağ sayılmaz.
-            d = {a: b for a, b in veri.get(i, {}).items() if a not in ("sahip", "id")}
+            # Bilgi alanları (sahip, eşyayı bırakan boss) ve kahramanın gelecekteki işi bağ sayılmaz.
+            d = {a: b for a, b in veri.get(i, {}).items() if a not in ("sahip", "id", "yalniz_boss")}
             sira += KIMLIK.findall(json.dumps(d))
         return gorulen
 

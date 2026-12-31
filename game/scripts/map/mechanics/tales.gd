@@ -15,6 +15,7 @@ var close := {} ## Yanında durulan; yoksa {}.
 var tale: RefCounted ## Bölgenin hikâye dosyası.
 var clock := 0.0
 var _strike := 0.0
+var _later: Array[String] = [] ## Ekrandaki söz bitince söylenecekler.
 
 static func tells(look: Dictionary) -> bool:
 	return SETS.has(look.get("duzen", ""))
@@ -32,6 +33,7 @@ func clear() -> void:
 	spots.clear()
 	close = {}
 	tale = null
+	_later.clear()
 
 ## Darbe, ateş ve soğuk hikâyeye de değer.
 func blow(at: Vector3, radius: float) -> void:
@@ -65,6 +67,8 @@ func tick(delta: float) -> void:
 		_strike = rng.randf_range(cfg["saat_ara"][0], cfg["saat_ara"][1])
 		strike()
 	tale.tick(delta)
+	if not _later.is_empty() and not _busy():
+		tell(_later.pop_front(), true)
 
 func draw(s: Node3D, delta: float) -> void:
 	if tale:
@@ -84,12 +88,19 @@ func strike() -> void:
 	if s:
 		s.shaken.emit(0.1)
 	tale.struck()
-	if land.main and rng.randf() < float(cfg["saat_soz"]):
+	if land.main and not _busy() and rng.randf() < float(cfg["saat_soz"]):
 		tell("%s_CHIME" % land.main.class_id)
 
-## Ekranın altındaki hikâye satırı; `once`: kahramanın yolunda bir kez söylenir.
+func _busy() -> bool:
+	return land.main != null and land.main.has_node("Emanetler") and land.main.get_node("Emanetler").busy()
+
+## Ekranın altındaki hikâye satırı. `once`: kahramanın yolunda bir kez, kendiliğinden söylenir; dokunuşun sözünü kesmez, bitmesini bekler.
 func tell(key: String, once := false) -> void:
 	if land.main == null or not land.main.has_node("Emanetler"):
+		return
+	if once and _busy():
+		if not _later.has(key) and not land.main.hero.journey.heard.has(key):
+			_later.append(key)
 		return
 	if once and not land.main.hero.journey.mark(land.main.hero.journey.heard, key):
 		return

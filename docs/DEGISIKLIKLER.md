@@ -49,4 +49,7 @@
 - 0.22.1: Atılma düşük kare hızında da sütunda ve duvarda durur; evine dönemeyen canavarın yerleşme süresi kare hızına bağlı değil.
 - 0.22.2: Eşya kilidi, satılanı geri alma, yerde değerli eşya kalınca uyarı, menülerde klavye ve kolla kaydırma, emeği geçenler ve lisanslar ekranı.
 - 0.23.0: Kayıt güvenliği: yazılamayan kayıt söylenir, bozuk ya da daha yeni kayıt ayrı saklanır, kayıt dosyaya alınır ve geri yüklenir, tanınmayan eşya silinmez; ayarlarda "Saves & report" ve kopyalanan hata raporu.
-- 0.23.1: Kâbus ve Cehennem'e 30 yeni eşya eki; yetenek ve nitelik puanları ilk ücretsiz haktan sonra altınla yeniden sıfırlanır. Yolda, ormanda ve mezarlıkta dokunulan yirmi yeni küçük hikâye.
+- 0.23.1: Bölgeye girince ve ilk saniyelerde görülen takılma giderildi; uyuyan canavarlar ve yol arama daha az işlem yer.
+- 0.23.2: Toslayan kendiliğinden deliğe atlamaz (kıyıda çekilen onu yine düşürür); hikâye sözü yarıda kesilmez; çıkışın dibindeki hikâyeye dokunulur.
+- 0.23.3: Ayarlar'da Readability sayfası: üç yazı boyu ve renk körlüğü işaretleri.
+- 0.23.4: Kâbus ve Cehennem'e 30 yeni eşya eki; yetenek ve nitelik puanları ilk ücretsiz haktan sonra altınla yeniden sıfırlanır. Yolda, ormanda ve mezarlıkta dokunulan yirmi yeni küçük hikâye.

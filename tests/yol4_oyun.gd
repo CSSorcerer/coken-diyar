@@ -2,6 +2,7 @@ extends SceneTree
 ## Gelgit Konağı ve 4. perdenin beş görevi baştan sona: godot --headless --fixed-fps 60 --script tests/yol4_oyun.gd
 ## Görevler konakta alınır; şehir, ocak ve kule gezilir (haritaları henüz kapalıysa taslaktan), nesneler bulunur, küçük hikâyelere dokunulur, hepsi teslim edilir, kayıt yeniden okunur.
 ## Canavar ve boss'un kendisi başka işindir: 021'in canavarı ve 024'ün boss'u olayla bildirilir.
+## Tohum her koşuda değişir ve düşen satırda yazar; aynı haritalarla yeniden koşmak için sonuna `-- <tohum>` eklenir.
 ## Kahraman yürütülmez, varacağı yere konur; ama varacağı her yer önce karo karo aranır: yol yoksa sınama kalır.
 
 const Save := preload("res://game/scripts/core/save.gd")
@@ -14,11 +15,15 @@ var step := 0
 var fails := 0
 var shown: Array = [] ## Açılan perde ekranları.
 var told: Array = []
+var pick := 0 ## Bu koşunun tohumu.
+var entered := 0
+var until := "" ## Bu söz söylenene dek beklenir (en çok `wait` kare); sonda söylenmiş mi diye yine bakılır.
+var order := {} ## Önünde durulan ters dönen emir.
 
 func check(ok: bool, text: String) -> void:
 	if not ok:
 		fails += 1
-		print("  - " + text)
+		print("  - [tohum %d, %s #%d] %s" % [pick, main.map_id, main.map_seed, text])
 
 ## Girişten o yere yürünür mü?
 func _way_to(goal: Vector3, what: String) -> void:
@@ -79,26 +84,33 @@ func _talk(npc: String) -> void:
 		else:
 			check(main.quests.turn_in(id, main.hero, main.inventory, main.loot), id + " teslim edilmedi")
 
-## Oyuncunun yürüyüp durabileceği noktalar, yakından uzağa. Karo ortası yetmez: yerleşime göre 2,8 m uzakta kalabilir.
-func _beside(at: Vector3) -> Array[Vector3]:
-	var out: Array[Vector3] = []
-	for far: float in [0.7, 1.1, 1.5]:
-		for k in 8:
-			var spot := at + Vector3(0, 0, far).rotated(Vector3.UP, k * TAU / 8.0)
-			spot.y = 0.0
-			if main.room.is_walkable(spot) and not main.room.is_blocked(spot):
-				out.append(spot)
-	return out if not out.is_empty() else [main.room.nearest_safe(at)] as Array[Vector3]
+## Tuzaktan uzak, bandın üstünde durulmayan yığın: ocak yığını kırarsa kâğıt yarıda yanar, bant kahramanı götürür.
+func _calm_order(orders: Array) -> Dictionary:
+	var best := {}
+	var most := 0.0
+	for one: Dictionary in orders:
+		var stand: Vector3 = main.room.nearest_safe(one["sus"]["at"] + Vector3(0, 0, 1.4))
+		var far := 99.0
+		for trap: Dictionary in main.traps.list:
+			far = minf(far, minf(trap["node"].position.distance_to(stand), trap["node"].position.distance_to(one["sus"]["at"])))
+		if far > most and not one["sus"].has("kirik") and not main.room.grid.reserved.has(main.room.tile_at(stand)):
+			best = one
+			most = far
+	print("EMIR tuzağa %.1f m, %d yığın" % [most, orders.size()])
+	return best if not best.is_empty() else orders[0]
 
 func _touch(tag: String) -> int:
 	var land: RefCounted = main.traps.land.by["hikaye"]
 	var used := 0
 	for spot: Dictionary in land.spots.filter(func(s: Dictionary) -> bool: return s["ad"] == tag):
-		for at: Vector3 in _beside(spot["at"]):
-			main.town._place(at)
-			land.tick(0.001)
-			if land.close.get("ad", "") == tag:
-				break
+		main.town._place(main.room.nearest_safe(spot["at"] + Vector3(0, 0, 0.7)))
+		land.tick(0.001)
+		for k in 8: # Önünde başka bir hikâye ya da çıkış duruyorsa yanından yaklaşılır; orada gerçekten durulabilmeli.
+			var side: Vector3 = spot["at"] + Vector3(0, 0, 0.7).rotated(Vector3.UP, TAU * k / 8.0)
+			var lost: bool = not land.close.is_empty() and (land.close["ad"] != tag or main.player.position.distance_to(main.exit_at) < main.player.position.distance_to(spot["at"]))
+			if lost and main.room.is_walkable(side) and main.room.solids.hit(side, 0.35).is_empty():
+				main.town._place(side)
+				land.tick(0.001)
 		if land.close.is_empty() or land.close["ad"] != tag:
 			continue
 		main.town._process(0.0)
@@ -114,6 +126,8 @@ func _draft(id: String) -> void:
 		(load("res://tools/vitrin_mekanik.gd") as GDScript).draft(id, db)
 
 func _enter(id: String) -> void:
+	entered += 1
+	seed(pick * 1000 + entered) # Aradaki kareler rastlantı harcar: her haritanın tohumu ayrıca sabitlenir.
 	main.load_map(id)
 	main.town.return_at = Vector3.INF
 	main.town._set_zone(false)
@@ -136,12 +150,6 @@ func _listen() -> void:
 		screen.close()
 	_hear()
 
-## Tuzaklardan en uzak yığın başa gelir: kâğıt dönerken yanındaki tuzak yığını kırabilir, o zaman kâğıt haklı olarak dönmez.
-func _calm(orders: Array) -> void:
-	var gap := func(order: Dictionary) -> float:
-		return main.traps.list.filter(func(trap: Dictionary) -> bool: return trap.has("node")).map(func(trap: Dictionary) -> float: return trap["node"].position.distance_to(order["sus"]["at"])).reduce(func(a: float, b: float) -> float: return minf(a, b), INF)
-	orders.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return gap.call(a) > gap.call(b))
-
 func _hear() -> void:
 	var text: String = main.get_node("Emanetler").caption.text
 	if text != "" and (told.is_empty() or told[-1] != text):
@@ -149,7 +157,10 @@ func _hear() -> void:
 
 func _process(_delta: float) -> bool:
 	if main == null:
-		seed(5)
+		var args := OS.get_cmdline_user_args()
+		pick = int(args[0]) if not args.is_empty() else int(Time.get_unix_time_from_system() * 1000.0) % 1000000
+		print("TOHUM %d" % pick)
+		seed(pick)
 		(load("res://game/scripts/core/settings.gd") as GDScript).values["kalite"] = 0.0
 		(load("res://game/scripts/ui/menu.gd") as GDScript).skip = true
 		main = (load("res://game/scenes/main.tscn") as PackedScene).instantiate()
@@ -157,6 +168,9 @@ func _process(_delta: float) -> bool:
 		return false
 	n += 1
 	_listen()
+	if until != "" and told.has(tr(until)):
+		until = ""
+		wait = mini(wait, 150)
 	if n < 4 or wait > 0:
 		wait -= 1
 		return false
@@ -218,13 +232,14 @@ func _process(_delta: float) -> bool:
 			var tale: RefCounted = main.traps.land.by["hikaye"].tale
 			check(tale.orders.size() >= 1 and tale.pictures.size() == 3, "emir %d, resim %d" % [tale.orders.size(), tale.pictures.size()])
 			check(_touch("RESIM") == 1, "düşmüş resim asılmadı")
-			_calm(tale.orders)
-			main.town._place(_beside(tale.orders[0]["sus"]["at"])[-1])
-			wait = 90
+			order = _calm_order(tale.orders)
+			main.town._place(main.room.nearest_safe(order["sus"]["at"] + Vector3(0, 0, 1.4)))
+			until = "TALE_EMIR" # Resmin sözü biter, emrinki ondan sonra gelir.
+			wait = 60 * 40
 		7:
 			var tale: RefCounted = main.traps.land.by["hikaye"].tale
-			check(tale.orders[0]["t"] == 1.0 and tale.pictures[0]["hal"] == "asili", "emir dönmedi ya da resim asılmadı: %s %s, uzaklık %.1f, kırık %s" % [tale.orders[0]["t"], tale.pictures[0]["hal"], Vector2(tale.orders[0]["sus"]["at"].x - main.player.position.x, tale.orders[0]["sus"]["at"].z - main.player.position.z).length(), tale.orders[0]["sus"].has("kirik")])
-			tale.orders[0]["sus"]["kirik"] = true
+			check(order["t"] == 1.0 and tale.pictures[0]["hal"] == "asili", "emir dönmedi ya da resim asılmadı: %s %s, uzaklık %.1f, kırık %s" % [order["t"], tale.pictures[0]["hal"], Vector2(order["sus"]["at"].x - main.player.position.x, order["sus"]["at"].z - main.player.position.z).length(), order["sus"].has("kirik")])
+			order["sus"]["kirik"] = true
 			tale._ash = false
 			main.traps.land.by["kul_yagmuru"]._left = 3.0
 			wait = 150
@@ -255,7 +270,8 @@ func _process(_delta: float) -> bool:
 				_touch("NUMARA")
 			check(tale.machines.all(func(m: Dictionary) -> bool: return m["sayi"] == 6 and m["fis"].size() == 6), "numaratör rulosu")
 			main.town._place(main.room.nearest_safe(tale.prints[tale.prints.size() / 2]["at"]))
-			wait = 150
+			until = "TALE_IZ" # Makinenin sözü biter, ayak izininki ondan sonra gelir.
+			wait = 60 * 40
 		11:
 			var tale: RefCounted = main.traps.land.by["hikaye"].tale
 			check(tale.prints.any(func(p: Dictionary) -> bool: return p["nem"] == 0.0) and tale.prints.any(func(p: Dictionary) -> bool: return p["nem"] == 1.0), "ayak izleri kurumadı")
@@ -279,7 +295,7 @@ func _process(_delta: float) -> bool:
 			main.save_game()
 			var saved: Dictionary = JSON.parse_string(JSON.stringify(Save.read()))
 			check(saved["kahraman"]["gorevler"]["QST_023"]["durum"] == "bitti" and saved["kahraman"]["yolculuk"]["konak"] == "MAP_019", "kayıt")
-			for key: String in ["QST_020_FOUND_5", "QST_022_FOUND_6", "QST_023_FOUND_3", "TALE_KEDI", "TALE_KEDI_SON", "TALE_EMIR", "LETTER_20", "TALE_RESIM_1", "TALE_NUMARA_BOS"]:
+			for key: String in ["QST_020_FOUND_5", "QST_022_FOUND_6", "QST_023_FOUND_3", "TALE_KEDI", "TALE_KEDI_SON", "TALE_EMIR", "LETTER_20", "TALE_RESIM_1", "TALE_NUMARA_BOS", "TALE_IZ"]:
 				check(told.has(tr(key)), "söylenmedi: " + key)
 			check(main.hero.journey.heard.has("TALE_IZ"), "ayak izinin sözü")
 		14:

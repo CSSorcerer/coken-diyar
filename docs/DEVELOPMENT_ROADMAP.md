@@ -60,7 +60,7 @@ Baştan yazmayı gerektiren bir şey görülmedi. Her iş tek başına ve sınam
 4. Ekranları açıp kapatan küçük bir yönetici.
 5. (Yapıldı, 0.22.1, K-23) Atılmayı kısa adımlarla denetle.
 6. Harita kurmayı `main.gd`den ayır.
-7. Uzaktaki uyuyan canavarları seyrek işle. Önce ölçüm yapılmalı.
+7. (Yapıldı, 0.23.1, ölçülerek) Uzaktaki uyuyan canavarları seyrek işle.
 
 ## Kullanıcının kararını bekleyenler
 

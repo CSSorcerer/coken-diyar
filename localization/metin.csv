@@ -200,6 +200,21 @@ UI_QUALITY_0,Low
 UI_QUALITY_1,Medium
 UI_QUALITY_2,High
 UI_RESOLUTION,Resolution
+UI_READING,Readability
+UI_TEXT_SIZE,Text size
+UI_TEXT_SIZE_0,Normal
+UI_TEXT_SIZE_1,Large
+UI_TEXT_SIZE_2,Largest
+UI_AID,Colour-blind marks
+UI_AID_NOTE,"Adds shapes and words wherever colour carries a meaning, and marks danger on the ground with a pale edge and stripes."
+UI_READING_SAMPLE,"This is how letters, item notes and spoken lines will look. Where a page has no spare room, the words stay at their usual size."
+UI_READING_ITEMS,Item ranks
+UI_READING_DANGER,Danger on the ground
+UI_RANK_SIRADAN,Common
+UI_RANK_BUYULU,Magic
+UI_RANK_NADIR,Rare
+UI_RANK_SET,Set
+UI_RANK_BENZERSIZ,Unique
 ITM_014_NAME,The Last Delivery
 ITM_015_NAME,Warden's Shovel
 ITM_016_NAME,Everdry Cloak

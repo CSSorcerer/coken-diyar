@@ -2,6 +2,7 @@ extends RefCounted
 ## Arayüzün yazısı: boy, sığdırma, çizim. ui_kit.gd bunun üstüne kurulur; dışarıdan `Kit.write` diye çağrılır.
 
 const THEME: Theme = preload("res://assets/arayuz/tema.tres")
+const Legible := preload("res://game/scripts/ui/legible.gd")
 const CREAM := Color("eadfc4")
 const INK := Color("2b1a12")
 
@@ -15,8 +16,12 @@ static func font(title := false) -> Font:
 const READ := 24
 const TAP := 88.0
 
-static func px(n: int) -> int:
+## Yazının ayarsız boyu; `px` oyuncunun yazı boyu ayarını da katar.
+static func base(n: int) -> int:
 	return maxi(n, READ) if phone else n
+
+static func px(n: int) -> int:
+	return Legible.big(base(n))
 
 static func tall(n: float) -> float:
 	return maxf(n, TAP) if phone else n
@@ -28,9 +33,16 @@ static func fit(text: String, width: float, size: int, title := false) -> int:
 		size -= 1
 	return size
 
-static func write(ci: CanvasItem, at: Vector2, text: String, width: float, size: int, tint := CREAM, align := HORIZONTAL_ALIGNMENT_CENTER, title := false, shadow := true) -> void:
+## Satırın boyu `high` pikseli aşmasın (0: sınır yok); normal boyunun altına inmez.
+static func low(least: int, size: int, high: float, title := false) -> int:
+	while high > 0.0 and size > least and font(title).get_height(size) > high:
+		size -= 1
+	return size
+
+## `high`: üst üste iki satırlı yerde büyük yazının tavanı.
+static func write(ci: CanvasItem, at: Vector2, text: String, width: float, size: int, tint := CREAM, align := HORIZONTAL_ALIGNMENT_CENTER, title := false, shadow := true, high := 0.0) -> void:
 	var f := font(title)
-	size = fit(text, width, px(size), title)
+	size = fit(text, width, low(base(size), px(size), high, title), title)
 	var whole := text
 	while width > 0.0 and text.length() > 2 and f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > width:
 		text = text.trim_suffix("…").left(-1).strip_edges(false) + "…"
@@ -41,8 +53,11 @@ static func write(ci: CanvasItem, at: Vector2, text: String, width: float, size:
 		trace.append({"ci": ci, "at": at, "yazi": text, "tam": whole, "en": width, "boy": size, "hiza": align, "baslik": title, "a": tint.a, "satir": 1})
 
 ## Çok satırlı yazı; `lines` satırdan uzunsa küçülür.
-static func write_lines(ci: CanvasItem, at: Vector2, text: String, width: float, size: int, lines: int, tint := INK, shown := "") -> void:
+static func write_lines(ci: CanvasItem, at: Vector2, text: String, width: float, size: int, lines: int, tint := INK, shown := "", high := 0.0) -> void:
+	var least := base(size)
 	size = px(size)
+	while size > least and high > 0.0 and rows(text, width, size) * font().get_height(size) > high:
+		size -= 1
 	while lines > 0 and size > (20 if phone else 13) and rows(text, width, size) > lines:
 		size -= 1
 	ci.draw_multiline_string(font(), at, shown if shown != "" else text, HORIZONTAL_ALIGNMENT_LEFT, width, size, lines, tint)

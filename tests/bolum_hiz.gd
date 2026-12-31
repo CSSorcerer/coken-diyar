@@ -1,0 +1,115 @@
+extends RefCounted
+## Hız işlerinin sınamaları: saklanan yol ağı her an yenisiyle aynı yolu verir; ekran dışında uyuyanlar seyrek işlenince davranış değişmez.
+
+const PathFinder := preload("res://game/scripts/map/path_finder.gd")
+const TileGrid := preload("res://game/scripts/map/tile_grid.gd")
+const STEP := 1.0 / 60.0
+
+var t: SceneTree
+
+func _room(rows: Array) -> Node3D:
+	var room: Node3D = (load("res://game/scripts/map/tile_room.gd") as GDScript).new()
+	room.build(rows, t._karo_cfg(), 0.0, 1)
+	return room
+
+## Ağı sıfırdan kuran arama: saklananın doğrusu.
+func _fresh(room: Node3D, from: Vector3, to: Vector3) -> Array[Vector2i]:
+	var grid: RefCounted = room.grid
+	var star := AStarGrid2D.new()
+	star.region = Rect2i(0, 0, grid.width, grid.height)
+	star.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	star.update()
+	for i: int in grid.state.size():
+		if not room.is_walkable(room.tile_center(i)):
+			star.set_point_solid(Vector2i(i % grid.width, i / grid.width))
+	for tile: int in room.costly:
+		star.set_point_weight_scale(Vector2i(tile % grid.width, tile / grid.width), 1.0 + float(room.costly[tile]))
+	var a: int = room.tile_at(from)
+	var b: int = room.tile_at(to)
+	star.set_point_solid(Vector2i(a % grid.width, a / grid.width), false)
+	return star.get_id_path(Vector2i(a % grid.width, a / grid.width), Vector2i(b % grid.width, b / grid.width), true)
+
+## Karolar rastgele çöker, döner, pahalanır; arada başka zemine (kasaba) geçilir.
+func test_saklanan_yol_agi_dogru() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	var rooms: Array[Node3D] = []
+	for size: Vector2i in [Vector2i(14, 14), Vector2i(14, 14), Vector2i(9, 17)]:
+		var rows: Array = []
+		for y in size.y:
+			var row := ""
+			for x in size.x:
+				row += "...._.#."[rng.randi_range(0, 7)]
+			rows.append(row)
+		rooms.append(_room(rows))
+	var wrong := 0
+	for n in 400:
+		var room := rooms[n / 7 % rooms.size()]
+		var cells: int = room.grid.state.size()
+		for k in rng.randi_range(0, 3):
+			room.grid.state[rng.randi_range(0, cells - 1)] = rng.randi_range(0, TileGrid.SUTUN)
+		if n % 5 == 0:
+			room.costly.clear()
+		elif n % 5 == 2:
+			room.costly[rng.randi_range(0, cells - 1)] = rng.randf_range(1.0, 9.0)
+		var from: Vector3 = room.tile_center(rng.randi_range(0, cells - 1)) # Kimi zaman çökmüş karoda durur.
+		var to: Vector3 = room.tile_center(rng.randi_range(0, cells - 1))
+		wrong += int(PathFinder._cells(room, from, to) != _fresh(room, from, to))
+	t.check(wrong == 0, "saklanan yol ağı %d aramada yenisinden ayrıldı" % wrong)
+	for room in rooms:
+		room.free()
+
+## Gerçek çökme döngüsü: karo düşünce yol onu bırakır, geri gelince yine kullanır.
+func test_karo_cokunce_yol_degisir() -> void:
+	var room := _room([".....", ".###.", "....."])
+	var from: Vector3 = room.tile_center(5)
+	var to: Vector3 = room.tile_center(9)
+	var gate := Vector2i(2, 0)
+	room.costly[12] = 5.0 # Alt yol pahalı: önce üstten gidilir.
+	t.check(PathFinder._cells(room, from, to).has(gate), "ucuz yol seçilmeli")
+	t.check(not room.grid.crack([2] as Array[int]).is_empty(), "karo çatlamalı")
+	t.check(PathFinder._cells(room, from, to).has(gate), "çatlayan karoda hâlâ yürünür")
+	var fell := false
+	var back := false
+	for n in 60 * 30:
+		room.grid.tick(STEP)
+		var open: bool = room.is_walkable(room.tile_center(2))
+		if PathFinder._cells(room, from, to).has(gate) != open:
+			t.check(false, "yol karonun durumuna uymadı (durum %d)" % room.grid.state[2])
+			break
+		fell = fell or not open
+		back = back or fell and open
+	t.check(fell and back, "karo düşüp geri gelmeliydi")
+	room.free()
+
+## Ekran dışındaki (`gorunmez`) uyuyan ile görünen uyuyan: aynı karede uyanır, evine döner, rahat durur.
+func test_seyrek_uyuyan_ayni_davranir() -> void:
+	var woke: Array[int] = []
+	var rest: Array[float] = []
+	for hidden: bool in [false, true]:
+		var s: RefCounted = t._swarm()
+		s.rng.seed = 3
+		s.spawn("ENM_001", Vector3(-20, 0, 0), 0.0, 0)
+		s.home[0] = Vector3(-23, 0, 0) # Peşinden dönmüş: evi üç metre ötede.
+		for n in 4:
+			s.spawn("ENM_001", Vector3(-23.0 + n * 0.3, 0, 0.2), 0.0, 0)
+		for look: Dictionary in s.look:
+			look["gorunmez"] = hidden
+		for n in 60 * 6:
+			s.tick(STEP, Vector3.ZERO, 0.0)
+		t.check(s.pos[0].distance_to(s.home[0]) < 1.6, "uyuyan evine dönmeli: %s" % s.pos[0])
+		var least := INF
+		for a in s.count():
+			for b in a:
+				least = minf(least, s.pos[a].distance_to(s.pos[b]))
+		rest.append(least)
+		var hero := Vector3.ZERO
+		var n := 0
+		while s.awake[0] == 0 and n < 900:
+			hero.x -= 0.05
+			s.tick(STEP, hero, 0.0)
+			n += 1
+		woke.append(n)
+		t.check(s.awake.count(1) == s.count(), "öbek birlikte uyanmalı")
+	t.check(absi(woke[0] - woke[1]) <= 3, "uyanma anı kaydı: %s" % str(woke))
+	t.check(rest[1] > 0.5 and absf(rest[0] - rest[1]) < 0.15, "uyuyanların aralığı değişti: %s" % str(rest))

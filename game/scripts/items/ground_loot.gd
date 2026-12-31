@@ -43,29 +43,33 @@ func drop(entry: Dictionary, at: Vector3) -> void:
 func _free_spot(at: Vector3) -> Vector3:
 	var best := at
 	var best_gap := -1.0
+	var wide := 1.1 * ItemText.Legible.zoom # Büyük ad daha çok yer ister.
 	for n in 8:
 		var spot := at + Vector3(randf_range(-0.6, 0.6), 0, randf_range(-0.6, 0.6)) * (1.0 + n * 0.12)
-		var gap := 1.1
+		var gap := wide
 		for other in drops:
 			gap = minf(gap, (other["node"].position as Vector3).distance_to(spot))
 		if gap > best_gap:
 			best = spot
 			best_gap = gap
-		if gap >= 1.1:
+		if gap >= wide:
 			break
 	return best
 
 ## Adı, yere değince görünür.
 func _label(item: Dictionary, tint: Color) -> Label3D:
 	var label := Label3D.new()
-	label.text = ItemText.title(item)
+	label.text = ItemText.title(item) + ("\n" + ItemText.rank_word(item)).trim_suffix("\n") # Sözcük altta: yan yana düşenlerin adları birbirine girmesin.
+	label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	label.line_spacing = -6.0
 	label.modulate = tint
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.no_depth_test = true
 	label.font_size = 56
 	label.outline_size = 16
 	label.pixel_size = 0.006
-	label.position.y = 0.95
+	ItemText.Legible.plate(label)
+	label.position.y = 0.88
 	label.visible = false
 	return label
 

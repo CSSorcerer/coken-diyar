@@ -71,8 +71,8 @@ func tick(delta: float) -> void:
 			s.later(n * 0.2, func() -> void: out.mark(Sprites.RIPPLE, _at, 2.0, 1.6, Color(BRASS, 0.8 - n * 0.2), 0.0, 1.0, 12.0))
 		out.burst(Sprites.COIN, Sprites.TUMBLE, _side(0, 2.0, 0.8), 8, 3.6, 2.6, 0.2, BRASS, 0.2, 12.0)
 	if _t < PUT: # Kırk göz: her biri kendi küçük ışığıyla, sırayla kapanır.
-		var shut := int((_t - SHUT) / EACH)
-		var was := int((before - SHUT) / EACH)
+		var shut := floori((_t - SHUT) / EACH)
+		var was := floori((before - SHUT) / EACH)
 		for n in 40:
 			if n > shut or _t < SHUT:
 				out.now(Sprites.GLOW, Sprites.FACE, _hole(n), 0.26, 0.0, Color(World.eye(), 0.75), 1.0)

@@ -161,7 +161,8 @@ static func act(s: RefCounted, i: int, delta: float, hero: Vector3, data: Dictio
 		s.pos[i] = s.pos[i].move_toward(s.ground.nearest_safe(s.pos[i]), delta * 3.0)
 	if step(s, i, delta, hero):
 		return
-	s.walk(i, delta, hero, 1.0)
+	if s.pos[i].distance_to(hero) > float(data.get("durus_m", 0.0)): # Makine üstüne yürümez: yakın dövüşenin yeri kalır.
+		s.walk(i, delta, hero, 1.0)
 	m["dinlen"] -= delta
 	if m["dinlen"] > 0.0:
 		return

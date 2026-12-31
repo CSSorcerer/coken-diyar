@@ -1,0 +1,19 @@
+{
+ "id": "AFX_077",
+ "ad": "Kuyu Dibi",
+ "tur": "on",
+ "grup": "mana",
+ "stat": "mana",
+ "min": 0.33,
+ "max": 0.45,
+ "seviye": 36,
+ "yuvalar": [
+  "yan_el",
+  "baslik",
+  "kemer",
+  "yuzuk",
+  "muska",
+  "silah"
+ ],
+ "siklik": 6
+}

@@ -1,0 +1,17 @@
+{
+ "id": "AFX_078",
+ "ad": "Ocak Beslemesi",
+ "tur": "on",
+ "grup": "element",
+ "stat": "ates_hasar",
+ "min": 7,
+ "max": 11,
+ "seviye": 34,
+ "yuvalar": [
+  "silah",
+  "eldiven",
+  "yuzuk",
+  "muska"
+ ],
+ "siklik": 6
+}

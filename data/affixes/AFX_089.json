@@ -1,0 +1,21 @@
+{
+ "id": "AFX_089",
+ "ad": "Toplayıcının",
+ "tur": "son",
+ "grup": "direnc_zehir",
+ "stat": "direnc_zehir",
+ "min": 0.21,
+ "max": 0.32,
+ "seviye": 32,
+ "yuvalar": [
+  "zirh",
+  "baslik",
+  "yan_el",
+  "eldiven",
+  "kemer",
+  "ayakkabi",
+  "yuzuk",
+  "muska"
+ ],
+ "siklik": 6
+}

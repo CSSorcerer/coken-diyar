@@ -216,8 +216,12 @@ UI_SELL_FOR,Sells for
 MAP_009_NAME,Graveyard Road
 UI_MAP,Map
 UI_UNKNOWN_PLACE,Undiscovered place
-UI_RESET,Reset points (once)
+UI_RESET,Reset all points (free once)
+UI_RESET_PAID,Reset all points: {altin} gold
+UI_RESET_POOR,Reset costs {altin} gold (you have {var})
 UI_RESET_SURE,Sure? Press again
+UI_RESET_SURE_PAID,Pay {altin} gold? Press again
+UI_RESET_DONE,"The red steps lift off the paper. {puan} points come back. The road does not mind being asked twice, but it charges."
 UI_RESET_TOWN,Points can only be reset in town
 UI_ACT_MOVE_UP,Move up
 UI_ACT_MOVE_DOWN,Move down
@@ -294,6 +298,36 @@ AFX_057_NAME,of the Leap
 AFX_058_NAME,of Mending
 AFX_059_NAME,of the Town Crier
 AFX_060_NAME,of the Briar
+AFX_070_NAME,Door-Breaking
+AFX_071_NAME,Unanswerable
+AFX_072_NAME,Insistent
+AFX_073_NAME,Iron-Shod
+AFX_074_NAME,Stone-Splitting
+AFX_075_NAME,Vaulted
+AFX_076_NAME,Twice-Sealed
+AFX_077_NAME,Well-Bottomed
+AFX_078_NAME,Furnace-Fed
+AFX_079_NAME,Sky-Ice
+AFX_080_NAME,Dawn-Struck
+AFX_081_NAME,Grave-Damp
+AFX_082_NAME,Well-Read
+AFX_083_NAME,Last-Word
+AFX_084_NAME,of the Old Road
+AFX_085_NAME,of the Thirteenth
+AFX_086_NAME,of the Stoker
+AFX_087_NAME,of the Night Shift
+AFX_088_NAME,of the Lamp Nurse
+AFX_089_NAME,of the Forager
+AFX_090_NAME,of Safe Arrival
+AFX_091_NAME,of the Steady Hand
+AFX_092_NAME,of the Final Stroke
+AFX_093_NAME,of the Undertaker
+AFX_094_NAME,of the Short Minute
+AFX_095_NAME,Unopened
+AFX_096_NAME,of the Warm Plate
+AFX_097_NAME,of the Dead Letter
+AFX_098_NAME,Overstuffed
+AFX_099_NAME,of the Last Mile
 ITM_001_LORE,The clasp is worn thin where someone held it on every dark road.
 ITM_002_LORE,It belonged to a watchman. It still looks toward what is worth taking.
 ITM_003_LORE,Sixty winters of rain and it has not let one drop through.

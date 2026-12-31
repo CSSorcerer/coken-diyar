@@ -1,0 +1,19 @@
+{
+ "id": "AFX_075",
+ "ad": "Tonozlu",
+ "tur": "on",
+ "grup": "savunma",
+ "stat": "savunma",
+ "min": 9,
+ "max": 12,
+ "seviye": 35,
+ "yuvalar": [
+  "zirh",
+  "baslik",
+  "yan_el",
+  "eldiven",
+  "kemer",
+  "ayakkabi"
+ ],
+ "siklik": 7
+}

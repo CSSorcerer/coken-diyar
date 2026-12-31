@@ -1,0 +1,17 @@
+{
+ "id": "AFX_090",
+ "ad": "Sağ Salim Varışın",
+ "tur": "son",
+ "grup": "direnc_hepsi",
+ "stat": "direnc_hepsi",
+ "min": 0.11,
+ "max": 0.16,
+ "seviye": 40,
+ "yuvalar": [
+  "zirh",
+  "yan_el",
+  "yuzuk",
+  "muska"
+ ],
+ "siklik": 5
+}

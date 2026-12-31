@@ -15,7 +15,12 @@ var trees: Array = Db.get_data(Save.active_class())["agaclar"] ## Sınıfın ü�
 var _panel: Control
 var _selected := ""
 var in_town := func() -> bool: return true ## Sıfırlama yalnız kasabada.
+var purse: RefCounted ## Sıfırlama buradan ödenir (inventory.gd).
 var _sure := false
+var _lifting := {} ## Sıfırlanınca kâğıttan kalkan izler: kimlik -> true.
+var _lift := 0.0 ## 1'den 0'a: eski mürekkep.
+var _ground: Control
+var _note := "" ## Sıfırlamadan sonra kâğıtta kalan tek cümle.
 var _routes: Routes
 var _nodes := {} ## Kimlik -> düğme.
 
@@ -39,11 +44,16 @@ func toggle() -> void:
 		get_tree().paused = true
 		_selected = ""
 		_sure = false
+		_note = ""
+		_lift = 0.0
 		_build()
 		Kit.enter(_panel)
 
 func select(id: String) -> void:
 	_selected = id
+	if id != "":
+		_sure = false
+		_note = ""
 	_panel.queue_free()
 	_build()
 
@@ -52,7 +62,7 @@ func _build() -> void:
 	var stage := Kit.stage(_panel)
 	_routes = Routes.new(book.skills, trees)
 	_nodes = {}
-	Kit.layer(stage, _paint_ground)
+	_ground = Kit.layer(stage, _paint_ground)
 	var map := Kit.layer(stage, _paint_nodes)
 	for id: String in _routes.spots:
 		var edge := Vector2.ONE * maxf(_routes.node_size, Kit.tall(72.0))
@@ -69,13 +79,26 @@ func _build() -> void:
 	if _selected != "":
 		_build_detail(stage)
 	else:
-		Kit.label(stage, tr("UI_SKILL_HINT"), CARD + Vector2(26, 250), 20, "Murekkep", Color(Kit.INK, 0.85), 280.0)
-	if not book.hero.reset_used and (not Kit.phone or _selected == ""):
-		var reset := Kit.button(stage, tr("UI_RESET_SURE" if _sure else "UI_RESET"), Rect2(CARD.x - 8, 622 if Kit.phone else 634, 340, Kit.tall(68)), _reset, "", 19)
-		reset.disabled = not in_town.call()
+		Kit.label(stage, tr("UI_SKILL_HINT") if _note == "" else _note, CARD + Vector2(26, 250), 20, "Murekkep", Color(Kit.INK, 0.85), 280.0)
+	if book.spent_any() and (not Kit.phone or _selected == ""):
+		var reset := Kit.button(stage, _reset_text(), Rect2(CARD.x - 8, 622 if Kit.phone else 634, 340, Kit.tall(68)), _reset, "", 19)
+		reset.disabled = not in_town.call() or not _affords()
 		if reset.disabled:
-			reset.text = tr("UI_RESET_TOWN")
 			Kit.letter(reset, 18)
+
+func _affords() -> bool:
+	return book.reset_price() <= (int(purse.gold) if purse else 0)
+
+## İlki ücretsizdir; sonrakinin bedeli basmadan önce yazar.
+func _reset_text() -> String:
+	var price: int = book.reset_price()
+	if not in_town.call():
+		return tr("UI_RESET_TOWN")
+	if not _affords():
+		return tr("UI_RESET_POOR").format({"altin": price, "var": int(purse.gold) if purse else 0})
+	if _sure:
+		return tr("UI_RESET_SURE") if price == 0 else tr("UI_RESET_SURE_PAID").format({"altin": price})
+	return tr("UI_RESET") if price == 0 else tr("UI_RESET_PAID").format({"altin": price})
 
 func _paint_ground(ci: Control) -> void:
 	Kit.nine(ci, "panel", Rect2(10, 16, 1262, 696))
@@ -88,6 +111,8 @@ func _paint_ground(ci: Control) -> void:
 		var learned: bool = book.rank(link["kimlik"]) > 0
 		for step: Array in _routes.steps_of(link):
 			Kit.draw_turned(ci, "adim", step[0], Vector2(22, 22), step[1], Color(Kit.WAX, 0.95) if learned else Color(Kit.INK, 0.34))
+			if _lift > 0.0 and _lifting.has(link["kimlik"]): # Geri alınan adım kâğıttan kalkar, solarak yukarı süzülür.
+				Kit.draw_turned(ci, "adim", step[0] - Vector2(0, (1.0 - _lift) * 26.0), Vector2(22, 22) * (2.0 - _lift), step[1], Color(Kit.WAX, 0.95 * _lift))
 	for k in 3:
 		Kit.draw_fit(ci, "yer_koy", Rect2(Routes.LEFT + k * Routes.LANE - 34, Routes.START_Y - 26, 68, 62), Color(Kit.INK, 0.85))
 		if k < 2:
@@ -182,10 +207,26 @@ func _row(box: VBoxContainer, text: String, px: int, kind: String, tint := Color
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-## İki kez basınca sıfırlar.
+## İki kez basınca sıfırlar: altın sayılır, adımlar kâğıttan kalkar, dönen puan yazılır.
 func _reset() -> void:
 	if _sure:
-		book.reset()
+		var walked: Array = book.ranks.keys().filter(func(id: String) -> bool: return book.rank(id) > 0)
+		var before: int = book.hero.skill_points + book.hero.points
+		var price: int = book.reset_price()
+		if book.reset(purse):
+			_lifting.clear()
+			for id: String in walked:
+				_lifting[id] = true
+			_note = tr("UI_RESET_DONE").format({"puan": book.hero.skill_points + book.hero.points - before})
+			if price > 0:
+				get_node("/root/Audio").play("SFX_090", 0.8)
+			get_node("/root/Audio").play("SFX_006", 0.7)
+			_lift = 1.0
+			var fade := create_tween()
+			fade.tween_method(func(left: float) -> void:
+				_lift = left
+				if is_instance_valid(_ground):
+					_ground.queue_redraw(), 1.0, 0.0, 1.1)
 	_sure = not _sure
 	select("")
 

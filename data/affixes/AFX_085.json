@@ -1,0 +1,16 @@
+{
+ "id": "AFX_085",
+ "ad": "On Üçüncünün",
+ "tur": "son",
+ "grup": "can",
+ "stat": "can",
+ "min": 0.51,
+ "max": 0.66,
+ "seviye": 49,
+ "yuvalar": [
+  "zirh",
+  "kemer",
+  "baslik"
+ ],
+ "siklik": 5
+}

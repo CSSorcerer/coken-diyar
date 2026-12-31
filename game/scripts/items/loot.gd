@@ -8,6 +8,7 @@ var affixes := {} ## AFX kimliği -> veri.
 var rules := {} ## denge.json: ganimet.
 const Difficulty := preload("res://game/scripts/core/difficulty.gd")
 const ClassGear := preload("res://game/scripts/items/class_gear.gd")
+const Growth := preload("res://game/scripts/items/growth.gd")
 
 var class_id := "" ## Yalnız bu sınıfın silahı düşer; boşsa hepsi.
 var level := 12 ## Bölgenin eşya seviyesi; canavarın rütbesi üstüne eklenir.
@@ -16,6 +17,7 @@ var gold_scale := 1.0 ## Bölgenin altın payı (difficulty.gd: enter).
 var due := false ## "Postage Due" şerhi: altın düşmez, eşya iki kat.
 var boss_sure := 1.0 ## Boss'un adlı eşya bırakma şansı.
 var rng := RandomNumberGenerator.new()
+var _better := {} ## Ek -> aynı işi yapan daha yüksek ekler.
 
 ## Bölge verisinden eşya seviyesi; yazılmamışsa bölge gücünden.
 static func level_of(map: Dictionary) -> int:
@@ -105,7 +107,7 @@ func roll_affixes(slot: String, rarity: String, ilvl: int) -> Array:
 			var a: Dictionary = affixes[id]
 			if int(a["seviye"]) > ilvl or groups.has(a["grup"]) or sides[a["tur"]] >= side_limit or not (a["yuvalar"] as Array).has(slot) or (rules["kapali_ekler"] as Array).has(id):
 				continue
-			pool[id] = float(a["siklik"])
+			pool[id] = float(a["siklik"]) * _fresh(id, slot, ilvl)
 		if pool.is_empty():
 			break
 		var picked := _pick(pool)
@@ -113,6 +115,19 @@ func roll_affixes(slot: String, rarity: String, ilvl: int) -> Array:
 		groups[a["grup"]] = true
 		sides[a["tur"]] += 1
 		out.append([picked, roll_value(a)])
+	return out
+
+## Normal'in ötesinde, daha iyisi çıkabilen ek seyrekleşir: Cehennem'in eşyası ilk bölgenin ekleriyle dolmaz.
+func _fresh(id: String, slot: String, ilvl: int) -> float:
+	if ilvl <= int(Growth.rules()["seviye"]):
+		return 1.0
+	if not _better.has(id):
+		var a: Dictionary = affixes[id]
+		_better[id] = affixes.values().filter(func(b: Dictionary) -> bool: return b["stat"] == a["stat"] and b["tur"] == a["tur"] and int(b["seviye"]) > int(a["seviye"]))
+	var out := 1.0
+	for b: Dictionary in _better[id]:
+		if int(b["seviye"]) <= ilvl and (b["yuvalar"] as Array).has(slot):
+			out *= float(rules.get("ek_eskime", 1.0))
 	return out
 
 func roll_value(a: Dictionary) -> float:

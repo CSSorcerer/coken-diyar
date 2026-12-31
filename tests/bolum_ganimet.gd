@@ -288,7 +288,7 @@ func test_sartlar() -> void:
 func test_ek_cekme_kurallari() -> void:
 	var l: RefCounted = t._loot()
 	var seen := {}
-	for ilvl: int in [1, 3, 6, 10, 16, 25, 34]:
+	for ilvl: int in [1, 3, 6, 10, 16, 25, 34, 50]:
 		for rarity: String in ["buyulu", "nadir"]:
 			for n in 150:
 				var item: Dictionary = l.make_item(rarity, ilvl)
@@ -308,7 +308,7 @@ func test_ek_cekme_kurallari() -> void:
 				t.check(sides["on"] <= limit and sides["son"] <= limit and item["ekler"].size() >= 1, "ön/son ek sayısı")
 				if item.has("yuvalar"):
 					t.check(item["yuvalar"].size() <= int(data["yuva_sayisi"]), "yuva sayısı")
-	t.check(seen.size() == 60, "hiç çıkmayan ek var: %d" % seen.size())
+	t.check(seen.size() == l.affixes.size(), "hiç çıkmayan ek var: %d" % seen.size())
 
 func test_her_esyanin_yazisi_tam() -> void:
 	var l: RefCounted = t._loot()

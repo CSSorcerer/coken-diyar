@@ -1,0 +1,14 @@
+{
+ "id": "AFX_074",
+ "ad": "Taş Yaran",
+ "tur": "on",
+ "grup": "silah",
+ "stat": "silah_hasari",
+ "min": 14,
+ "max": 18,
+ "seviye": 48,
+ "yuvalar": [
+  "silah"
+ ],
+ "siklik": 5
+}

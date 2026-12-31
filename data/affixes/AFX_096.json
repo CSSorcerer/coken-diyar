@@ -1,0 +1,17 @@
+{
+ "id": "AFX_096",
+ "ad": "Sıcak Tabağın",
+ "tur": "son",
+ "grup": "can_dolum",
+ "stat": "can_dolum",
+ "min": 0.7,
+ "max": 1.2,
+ "seviye": 33,
+ "yuvalar": [
+  "zirh",
+  "kemer",
+  "yuzuk",
+  "muska"
+ ],
+ "siklik": 5
+}

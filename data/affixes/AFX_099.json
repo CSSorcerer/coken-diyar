@@ -1,0 +1,14 @@
+{
+ "id": "AFX_099",
+ "ad": "Son Kilometrenin",
+ "tur": "son",
+ "grup": "hiz",
+ "stat": "hiz",
+ "min": 0.15,
+ "max": 0.18,
+ "seviye": 45,
+ "yuvalar": [
+  "ayakkabi"
+ ],
+ "siklik": 5
+}

@@ -31,6 +31,11 @@
   "tomar": 40,
   "donus": 50,
   "satis_orani": 0.25,
+  "sifirlama": {
+   "normal": 60,
+   "kabus": 180,
+   "cehennem": 420
+  },
   "esya": {
    "siradan": 60,
    "buyulu": 180,
@@ -129,6 +134,7 @@
    ]
   },
   "kapali_ekler": [],
+  "ek_eskime": 0.35,
   "benzersiz_sans": 0.1,
   "taban_yayilim": 4,
   "adli_pay": 2,

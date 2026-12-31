@@ -1,0 +1,17 @@
+{
+ "id": "AFX_079",
+ "ad": "Gök Buzu",
+ "tur": "on",
+ "grup": "element",
+ "stat": "buz_hasar",
+ "min": 6,
+ "max": 9,
+ "seviye": 35,
+ "yuvalar": [
+  "silah",
+  "eldiven",
+  "yuzuk",
+  "muska"
+ ],
+ "siklik": 6
+}

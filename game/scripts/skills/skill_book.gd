@@ -76,10 +76,24 @@ func raise(id: String, by: int) -> void:
 	if s.get("davranis", "") == "aura" and rank(id) > 0:
 		auras[id] = 0.5
 
-## Bütün yetenek ve nitelik puanlarını geri verir; kahraman başına bir kez.
-func reset() -> bool:
-	if hero.reset_used:
+## Puan sıfırlamanın bedeli: her denemede ilki ücretsiz, sonrakiler seviye x denemenin payı (denge.json: fiyat.sifirlama).
+func reset_price() -> int:
+	if not hero.reset_used:
+		return 0
+	return int(hero.rules["fiyat"]["sifirlama"][hero.difficulty]) * int(hero.level)
+
+## Geri alınacak bir şey var mı: boşuna altın gitmesin.
+func spent_any() -> bool:
+	return not ranks.values().filter(func(r: int) -> bool: return r > 0).is_empty() or not hero.spent.values().filter(func(v: int) -> bool: return v > 0).is_empty()
+
+## Bütün yetenek ve nitelik puanlarını geri verir. Bedeli `purse`tan (inventory.gd) ödenir; altın yetmezse hiçbir şey değişmez.
+func reset(purse: RefCounted = null) -> bool:
+	var price := reset_price()
+	if not spent_any() or price > (int(purse.gold) if purse else 0):
 		return false
+	if price > 0:
+		purse.gold -= price
+		purse.changed.emit()
 	hero.reset_used = true
 	for id: String in ranks.keys():
 		hero.skill_points += rank(id)

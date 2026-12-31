@@ -1,0 +1,18 @@
+{
+ "id": "AFX_084",
+ "ad": "Eski Yolun",
+ "tur": "son",
+ "grup": "can",
+ "stat": "can",
+ "min": 0.37,
+ "max": 0.48,
+ "seviye": 35,
+ "yuvalar": [
+  "yan_el",
+  "eldiven",
+  "ayakkabi",
+  "yuzuk",
+  "muska"
+ ],
+ "siklik": 6
+}

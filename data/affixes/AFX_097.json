@@ -1,0 +1,17 @@
+{
+ "id": "AFX_097",
+ "ad": "Ölü Mektubun",
+ "tur": "son",
+ "grup": "sans",
+ "stat": "sans",
+ "min": 0.29,
+ "max": 0.4,
+ "seviye": 37,
+ "yuvalar": [
+  "baslik",
+  "ayakkabi",
+  "yuzuk",
+  "muska"
+ ],
+ "siklik": 5
+}

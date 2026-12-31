@@ -1,0 +1,14 @@
+{
+ "id": "AFX_095",
+ "ad": "Açılmamış",
+ "tur": "on",
+ "grup": "blok",
+ "stat": "blok",
+ "min": 0.13,
+ "max": 0.17,
+ "seviye": 38,
+ "yuvalar": [
+  "yan_el"
+ ],
+ "siklik": 8
+}

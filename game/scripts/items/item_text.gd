@@ -1,6 +1,7 @@
 extends RefCounted
 ## Eşya adı, rengi, özellik satırları ve karşılaştırma. Ekranlar yazıyı yalnız buradan alır.
 
+const Legible := preload("res://game/scripts/ui/legible.gd")
 const Sockets := preload("res://game/scripts/items/sockets.gd")
 const COLORS := {"siradan": Color(0.92, 0.92, 0.92), "buyulu": Color(0.45, 0.62, 1.0), "nadir": Color(1.0, 0.88, 0.3), "set": Color(0.35, 0.9, 0.45), "benzersiz": Color(0.9, 0.62, 0.2),
 	"tas": Color(0.78, 0.55, 0.95), "run": Color(0.95, 0.72, 0.5)}
@@ -42,13 +43,39 @@ static func title(item: Dictionary) -> String:
 static func short(item: Dictionary) -> String:
 	return _t(String(item["item"]) + "_NAME")
 
+static func rank(item: Dictionary) -> String:
+	return "benzersiz" if item.get("soz", "") != "" else item["nadirlik"]
+
+## Nadirliğin rengi (karanlıkta) ve mürekkebi (kâğıtta); renk körlüğü kipinde ayrılan renkler.
+static func tone(of: String) -> Color:
+	return Legible.COLORS[of] if Legible.marks else COLORS[of]
+
+static func stain(of: String) -> Color:
+	return Legible.INKS[of] if Legible.marks else INKS[of]
+
+## Kazanç ve kayıp: kâğıtta (`paper`) koyusu.
+static func verdict(good: bool, paper := false) -> Color:
+	if paper:
+		return (Legible.GOOD_INK if good else Legible.BAD_INK) if Legible.marks else (GOOD_INK if good else BAD_INK)
+	return (Legible.GOOD if good else Legible.BAD) if Legible.marks else (GOOD if good else BAD)
+
+## Renk körlüğü kipinde nadirliğin sözcüğü; kapalıyken ve sıradan eşyada boş.
+static func rank_word(item: Dictionary) -> String:
+	return _t("UI_RANK_" + rank(item).to_upper()) if Legible.marks and rank(item) not in ["siradan", "tas", "run"] else ""
+
+## Yanında başka yazı olmayan yerde ad: "Grim Band · Rare".
+static func named(item: Dictionary) -> String:
+	return title(item) if rank_word(item) == "" else "%s · %s" % [title(item), rank_word(item)]
+
 static func color(item: Dictionary) -> Color:
-	return COLORS["benzersiz" if item.get("soz", "") != "" else item["nadirlik"]]
+	return tone(rank(item))
 
 ## Taban türü, kalite ve yuva: "Exceptional · Weapon". Adı değişen eşyada taban adı da yazar.
 static func kind_line(item: Dictionary, inventory: RefCounted) -> String:
 	var data: Dictionary = inventory.items[item["item"]]
 	var out := PackedStringArray()
+	if rank_word(item) != "":
+		out.append(rank_word(item))
 	if data.get("kalite", "normal") != "normal":
 		out.append(_t("UI_QUALITY_" + String(data["kalite"]).to_upper()))
 	out.append(_t("UI_SLOT_" + String(data["yuva"]).to_upper()))
@@ -63,7 +90,7 @@ static func lore(item: Dictionary) -> String:
 
 ## Kâğıt üstünde okunan koyu hâli.
 static func ink(item: Dictionary) -> Color:
-	return INKS["benzersiz" if item.get("soz", "") != "" else item["nadirlik"]]
+	return stain(rank(item))
 
 static func lines(item: Dictionary, inventory: RefCounted) -> String:
 	if not item["tanimli"]:
@@ -143,6 +170,10 @@ static func rows(values: Dictionary) -> PackedStringArray:
 		out.append("%s %s" % [_t("UI_STAT_" + stat.to_upper()), value_text(stat, values[stat])])
 	return out
 
+## Artı eksi yön söyler, iyi mi kötü mü söylemez (kısalan bekleme iyidir): renk körlüğü kipinde ok da çıkar.
+static func change_text(stat: String, gap: float, good: bool) -> String:
+	return "%s%s %s" % [("▲ " if good else "▼ ") if Legible.marks else "", _t("UI_STAT_" + stat.to_upper()), value_text(stat, gap)]
+
 ## Kuşanılana göre fark: [{"stat", "fark", "iyi", "yazi", "renk"}]. Kuşanılan yoksa hepsi kazançtır.
 static func compare(item: Dictionary, worn: Dictionary, inventory: RefCounted) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
@@ -157,6 +188,6 @@ static func compare(item: Dictionary, worn: Dictionary, inventory: RefCounted) -
 		if absf(gap) < 0.005:
 			continue
 		var good := (gap < 0.0) == LOWER_IS_BETTER.has(stat)
-		out.append({"stat": stat, "fark": gap, "iyi": good, "renk": GOOD if good else BAD, "yazi": "%s %s" % [_t("UI_STAT_" + stat.to_upper()), value_text(stat, gap)]})
+		out.append({"stat": stat, "fark": gap, "iyi": good, "renk": verdict(good), "yazi": change_text(stat, gap, good)})
 	return out
 

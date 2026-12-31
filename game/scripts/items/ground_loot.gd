@@ -57,14 +57,17 @@ func _free_spot(at: Vector3) -> Vector3:
 ## Adı, yere değince görünür.
 func _label(item: Dictionary, tint: Color) -> Label3D:
 	var label := Label3D.new()
-	label.text = ItemText.title(item)
+	label.text = ItemText.title(item) + ("\n" + ItemText.rank_word(item)).trim_suffix("\n") # Sözcük altta: yan yana düşenlerin adları birbirine girmesin.
+	label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	label.line_spacing = -14.0
 	label.modulate = tint
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.no_depth_test = true
 	label.font_size = 56
 	label.outline_size = 16
 	label.pixel_size = 0.006
-	label.position.y = 0.95
+	ItemText.Legible.plate(label)
+	label.position.y = 0.78
 	label.visible = false
 	return label
 

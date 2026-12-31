@@ -3,6 +3,7 @@ extends Control
 ## Eşyalar görünmez düğmedir (`add`); sürüklenirken düğmenin yeri izlenir.
 
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
+const RankMark := preload("res://game/scripts/ui/rank_mark.gd")
 const SLOP := 26.0
 const EMPTY := {"yuzuk1": "yuzuk", "yuzuk2": "yuzuk"}
 
@@ -80,5 +81,7 @@ func _draw() -> void:
 		Kit.draw_fit(self, Kit.item_icon(item["item"], inventory.items[item["item"]]["yuva"]), b.get_rect().grow(-3), tint)
 		if not known:
 			unknown.append(b)
+	for row in _items:
+		RankMark.draw(self, row["esya"], row["dugme"].get_rect(), row["dugme"].modulate.a)
 	for b: Button in unknown:
 		Kit.write(self, b.position + Vector2(0, b.size.y * 0.5 + 12), "?", b.size.x, 34, Kit.GOLD, HORIZONTAL_ALIGNMENT_CENTER, true)

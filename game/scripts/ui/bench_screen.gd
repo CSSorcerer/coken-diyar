@@ -95,7 +95,7 @@ func _workable() -> Array:
 
 func _build_bench() -> void:
 	var items := _workable()
-	_label(tr("UI_BENCH_HINT"), LEFT.position + Vector2(28, 22), 17, DIM)
+	Kit.bound(Kit.label(_stage, tr("UI_BENCH_HINT"), LEFT.position + Vector2(28, 22), 17, "Murekkep", DIM), LEFT.end.x - 24.0)
 	if items.is_empty():
 		_label(tr("UI_BENCH_EMPTY"), LEFT.position + Vector2(28, 60), 20, Kit.INK, "Murekkep", 350.0)
 	var high := Kit.tall(60.0) + 2.0
@@ -120,7 +120,7 @@ func _goods(b: Button, item: Dictionary, title: String, note: String, extra := "
 	if not _goods_on.has(leaf):
 		_goods_on[leaf] = []
 		Kit.layer(leaf, _paint_goods.bind(leaf)).z_index = 1 # Sonradan eklenen satırların da üstünde.
-	_goods_on[leaf].append([b, Kit.item_icon(item["item"], main.inventory.items[item["item"]]["yuva"]), ItemText.ink(item), title, note, extra])
+	_goods_on[leaf].append([b, Kit.item_icon(item["item"], main.inventory.items[item["item"]]["yuva"]), ItemText.ink(item), title, " · ".join(PackedStringArray([ItemText.rank_word(item), note]).slice(0 if ItemText.rank_word(item) != "" else 1)).trim_suffix(" · "), extra])
 
 func _paint_goods(ci: Control, leaf: Node) -> void:
 	List.goods(ci, _goods_on.get(leaf, []))
@@ -184,7 +184,7 @@ func _build_combine() -> void:
 		var slots := PackedStringArray()
 		for slot: String in word["yuvalar"]:
 			slots.append(tr("UI_SLOT_" + slot.to_upper()))
-		List.row(words, "%s — %s" % [tr(word["anahtar"]), " + ".join(names)], 17, "Murekkep", ItemText.INKS["benzersiz"])
+		List.row(words, "%s — %s" % [tr(word["anahtar"]), " + ".join(names)], 17, "Murekkep", ItemText.stain("benzersiz"))
 		List.row(words, ", ".join(slots), 15, "Murekkep", DIM)
 	if words.get_child_count() == 0:
 		_label(tr("UI_RUNE_WORDS_HINT"), Vector2(x, 394), 17, DIM, "Murekkep", 336.0)
@@ -208,7 +208,7 @@ func _insert(i: int) -> void:
 		else:
 			# Söz uyanınca eşya adını ondan alır.
 			_picked["soz"] = word["anahtar"]
-			_say("%s: %s" % [tr("UI_WORD_WAKES"), tr(word["anahtar"])], ItemText.COLORS["benzersiz"])
+			_say("%s: %s" % [tr("UI_WORD_WAKES"), tr(word["anahtar"])], ItemText.tone("benzersiz"))
 			Audio.play("SFX_008")
 	_rebuild()
 
@@ -239,7 +239,7 @@ func _build_gamble() -> void:
 func _gamble(slot: String) -> void:
 	var item: Dictionary = Trade.gamble(main.inventory, main.loot, slot, prices, main.hero.level)
 	if item.is_empty():
-		_say(tr("UI_BAG_FULL"), ItemText.BAD)
+		_say(tr("UI_BAG_FULL"), ItemText.verdict(false))
 	else:
 		_say("%s: %s" % [tr("UI_GAMBLE_GOT"), ItemText.title(item)], ItemText.color(item))
 		Audio.play("SFX_008" if item["nadirlik"] in ["benzersiz", "set"] else "SFX_012")

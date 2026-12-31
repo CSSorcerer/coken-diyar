@@ -68,7 +68,7 @@ static func card(stage: Control, rect: Rect2, item: Dictionary, inventory: RefCo
 		if not rows.is_empty():
 			row(body, body.tr("UI_IF_WORN"), 24, "Murekkep", Color(Kit.INK, 0.7))
 		for change in rows:
-			row(body, change["yazi"], 24, "Murekkep", ItemText.GOOD_INK if change["iyi"] else ItemText.BAD_INK)
+			row(body, change["yazi"], 24, "Murekkep", ItemText.verdict(change["iyi"], true))
 	row(body, ItemText.lore(item), 24, "Murekkep", Color(Kit.INK, 0.62))
 
 ## Eşya satırları tek katmanda: simgeler, adlar, küçük yazılar. Satır: [düğme, simge, mürekkep, ad, not, fiyat].
@@ -121,4 +121,4 @@ static func versus(stage: Control, item: Dictionary, worn: Dictionary, inventory
 	Kit.label(stage, stage.tr("UI_IF_WORN"), at + Vector2(0, 54), 17, "Murekkep", Color(Kit.INK, 0.7))
 	var size := 18 if rows.size() <= 9 else 15
 	for n in mini(rows.size(), 12):
-		Kit.label(stage, rows[n]["yazi"], at + Vector2(0, 78 + n * (size + 5)), size, "Murekkep", ItemText.GOOD_INK if rows[n]["iyi"] else ItemText.BAD_INK)
+		Kit.label(stage, rows[n]["yazi"], at + Vector2(0, 78 + n * (size + 5)), size, "Murekkep", ItemText.verdict(rows[n]["iyi"], true))

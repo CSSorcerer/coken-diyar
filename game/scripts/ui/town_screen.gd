@@ -65,7 +65,7 @@ func _build() -> void:
 	else:
 		_build_stash(stage)
 	if _said != "":
-		Kit.label(stage, _said, Vector2(860, 66) if mode == "satici" else Vector2(300, 46), 24, "MurekkepBaslik" if mode == "satici" else "Baslik", Kit.WAX if mode == "satici" else ItemText.BAD)
+		Kit.label(stage, _said, Vector2(860, 66) if mode == "satici" else Vector2(300, 46), 24, "MurekkepBaslik" if mode == "satici" else "Baslik", Kit.WAX if mode == "satici" else ItemText.verdict(false))
 
 ## Telefonda seçilen eşyanın kaydı ve tek işi; ikinci dokunuş da aynı işi yapar.
 func _card(stage: Control, rect: Rect2) -> void:
@@ -120,7 +120,7 @@ func _build_shop(stage: Control) -> void:
 		y += pitch
 	for i in stock.size():
 		var item := stock[i]
-		var b := _line(left, Rect2(x, y, 548, pitch - 1.0), Kit.item_icon(item["item"], inventory.items[item["item"]]["yuva"]), ItemText.title(item), ItemText.kind_line(item, inventory) if Kit.phone else ItemText.lines(item, inventory).replace("\n", ", "), Trade.buy_price(item, prices), ItemText.ink(item), _pick.bind(i, "raf", _buy_item), Kit.phone)
+		var b := _line(left, Rect2(x, y, 548, pitch - 1.0), Kit.item_icon(item["item"], inventory.items[item["item"]]["yuva"]), ItemText.title(item), ItemText.kind_line(item, inventory) if Kit.phone else ((ItemText.rank_word(item) + "\n").lstrip("\n") + ItemText.lines(item, inventory)).replace("\n", ", "), Trade.buy_price(item, prices), ItemText.ink(item), _pick.bind(i, "raf", _buy_item), Kit.phone)
 		_hook(b, item, "")
 		y += pitch
 	Kit.label(stage, str(inventory.gold), Vector2(708, 60), 34, "MurekkepBaslik")
@@ -151,7 +151,7 @@ func _line(stage: Control, rect: Rect2, icon: String, title: String, note: Strin
 		Kit.write(ci, Vector2(84, mid), title, rect.size.x - 232, 21, Color(tint, fade), HORIZONTAL_ALIGNMENT_LEFT, false, false)
 		Kit.write(ci, Vector2(rect.size.x - 160, rect.size.y * 0.5 + 7), str(price), 100, 21, Color(Kit.INK if inventory.gold >= price else Kit.WAX, 1), HORIZONTAL_ALIGNMENT_RIGHT, false, false)
 		if note != "":
-			Kit.write(ci, Vector2(84, mid + 21), note, rect.size.x - 216, 18, Color(Kit.INK, 0.72 * fade), HORIZONTAL_ALIGNMENT_LEFT, false, false))
+			Kit.write(ci, Vector2(84, mid + (21.0 * Kit.Legible.zoom if Kit.phone else 21.0)), note, rect.size.x - 216, 18, Color(Kit.INK, 0.72 * fade), HORIZONTAL_ALIGNMENT_LEFT, false, false))
 	return b
 
 ## Açık sandık: sol yanda çanta, sağda demir kuşaklı sandığın içi.

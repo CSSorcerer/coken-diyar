@@ -49,10 +49,11 @@ static func stand_by(land: Node3D, ways: Dictionary, at: Vector3, gap: float) ->
 			return spot
 	return Vector3.INF
 
-## Başka bir düğmeden uzak mı: geçit, çıkış, görev nesnesi, öteki hikâye.
+## Başka bir düğmeden uzak mı: geçit, çıkış, görev nesnesi, ray makası (görevi sonra gelebilir), öteki hikâye.
 static func clear_of(host: RefCounted, at: Vector3) -> bool:
 	var land: Node3D = host.land
 	return land.flat(at, land.main.start_at) > 5.0 and land.flat(at, land.main.exit_at) > 5.0 \
+		and land.traps.list.all(func(trap: Dictionary) -> bool: return not trap.has("hat") or land.flat(trap["node"].position, at) > 3.6) \
 		and host.spots.all(func(s: Dictionary) -> bool: return land.flat(s["at"], at) > 3.6) \
 		and land.main.get_node("Emanetler").things.all(func(thing: Dictionary) -> bool: return land.flat(thing["at"], at) > 3.6)
 

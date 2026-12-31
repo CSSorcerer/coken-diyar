@@ -308,7 +308,8 @@ func _mail() -> void:
 	var way: Array = t.road()
 	var ways := Parts.reachable(t.land)
 	for prop: Dictionary in t.props("vagon"):
-		if Parts.stand_by(t.land, ways, prop["at"], 1.45) == Vector3.INF or not Parts.clear_of(t, prop["at"]) or maxi(_room_for(prop, 1.0), _room_for(prop, -1.0)) < 4: # Yanına varılmayan, başka düğmeye değen ya da iki yanı uçurum olan vagon cevherli kalır.
+		var hand := Parts.stand_by(t.land, ways, prop["at"], 1.45)
+		if hand == Vector3.INF or not Parts.clear_of(t, prop["at"]) or not Parts.clear_of(t, hand) or maxi(_room_for(prop, 1.0), _room_for(prop, -1.0)) < 4: # Yanına varılmayan, başka düğmeye değen ya da iki yanı uçurum olan vagon cevherli kalır.
 			continue
 		if best.is_empty() or _off(way, prop["at"]) < _off(way, best["at"]):
 			best = prop
@@ -318,6 +319,10 @@ func _mail() -> void:
 	best["parca"] = put(CART, Transform3D(best["durus"], best["at"]), best["at"])
 	var cart := {"sus": best, "hal": "dik", "t": 0.0, "titrer": 0.0, "darbe": 0, "bekler": 0.0, "mektup": [], "yan": 1.0}
 	carts.append(cart)
+	cart["yan"] = _side_of(best)
+	for n in 8: # Mektupların düşeceği karolar çökmez.
+		if t.land.ground(_letter(best, cart["yan"], n)):
+			t.land.room.protect(_letter(best, cart["yan"], n))
 	t.add("CUVAL", Parts.stand_by(t.land, ways, best["at"], 1.45), func(_s: Dictionary) -> void: _tip(cart), func() -> bool: return cart["hal"] == "dik")
 
 func _off(way: Array, at: Vector3) -> float:
@@ -331,15 +336,16 @@ func _tip(cart: Dictionary) -> void:
 		return
 	cart["hal"] = "devrilir"
 	cart["t"] = 0.0
-	var side: Vector3 = (cart["sus"]["durus"] as Basis).z
-	# Kameraya yakın yana devrilir; orası boşluksa öbür yana.
-	cart["yan"] = 1.0 if side.z + side.x * 0.1 >= 0.0 else -1.0
-	var here := _room_for(cart["sus"], cart["yan"])
-	var there := _room_for(cart["sus"], -cart["yan"])
-	var crowd := absf(side.x) > absf(side.z) and _crowded(cart["sus"]["at"] + side * cart["yan"] * 1.7) and not _crowded(cart["sus"]["at"] - side * cart["yan"] * 1.7)
-	if there > here + 2 or (crowd and there >= 4): # Mektuplar boşluğa saçılmasın; dikey hatta yanındaki cevherin üstüne değil, boş yana.
-		cart["yan"] *= -1.0
 	Audio.event("ray_titrer", cart["sus"]["at"], -4.0)
+
+## Devrileceği yan: kameraya yakın olan; orası boşluksa ya da dikey hatta cevher yığılıysa öbürü.
+func _side_of(prop: Dictionary) -> float:
+	var side: Vector3 = (prop["durus"] as Basis).z
+	var yan := 1.0 if side.z + side.x * 0.1 >= 0.0 else -1.0
+	var here := _room_for(prop, yan)
+	var there := _room_for(prop, -yan)
+	var crowd := absf(side.x) > absf(side.z) and _crowded(prop["at"] + side * yan * 1.7) and not _crowded(prop["at"] - side * yan * 1.7)
+	return -yan if there > here + 2 or (crowd and there >= 4) else yan
 
 ## O yana devrilirse saçılan mektupların kaçı yerde kalır?
 func _room_for(prop: Dictionary, yan: float) -> int:

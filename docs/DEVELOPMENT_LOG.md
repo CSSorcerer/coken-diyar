@@ -24,20 +24,28 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
-### 2026-12-31, 0.24.1: 1. ve 2. perdenin çevre hikâyeleri
+### 2026-12-31, 0.25.0: 1. ve 2. perdenin çevre hikâyeleri
 - Yapılan: GDD 16 tablosunun 1-6, 10-21, 45 ve 46. satırları süsü, tepkisi, izi ve sesiyle oyunda.
 - Neden: tabloda yazılıydı, çoğunun süsü ya da tepkisi yoktu.
 - Dokunulan sistemler: bölge mekaniği (`tales.gd`), 2. konak, yıkım (pul), mektup. Kayda yeni alan yok, `journey.heard` kullanılır. Yeni parça MDL_153, 154, 156; ses SFX_366, 367.
 - Sınama ve sonucu: `hikaye1_oyun`, `hikaye2_oyun` birkaç tohumla ve `tests/run.gd` 0 hata. Düşük kalitede girişte çizim 90-115 (sınır 150). Ekran resimlerine bakıldı.
 - Açık kalan: telefon ve zayıf bilgisayarda denenmedi, yeni sesler kulakla dinlenmedi.
 
-### 2026-12-31, 0.24.1: Kâbus ve Cehennem ekleri, altınla puan sıfırlama
+### 2026-12-31, 0.25.0: Kâbus ve Cehennem ekleri, altınla puan sıfırlama
 - Yapılan: 30 yeni ek (AFX_070-099, seviye 32-49); 31. seviyenin üstünde eski basamaklar seyrelir. Puan sıfırlamanın ilki ücretsiz kaldı, sonrakiler altınla. GAME_DESIGN bölüm 16'daki eskimiş hata satırı düzeldi.
 - Neden: 25. seviyeden sonra yeni ek yoktu, Cehennem'de düşen nadir eşyanın eklerinin %71'i ilk bölgelerin ekiydi; şimdi %32, yarısı yeni.
 - Dokunulan sistemler: ganimet, yetenek ekranı, denge verisi. Kayıt biçimi değişmedi.
 - Sınama ve sonucu: `tests/run.gd` üç pay 0 hata; yeni `tests/bolum_ekler.gd`. Benzetimle (insan denemesi değil) `tools/denge_dovus.gd`: Cehennem 1. perdede sıradan canavarın ölümü aynı, boss Kurye fenerle 92 → 77 sn, Tavuk Büyücüsü 127 → 104, Şövalye 183 → 110; 4. perde bossu 40 → 32; Kâbus 3. perde bossu 74 → 61.
 - Ayrıca: `yol4_oyun.gd` kahramanı artık hikâyenin tam yanına koyar (0.23.0 düzeltmesine ek; benzer düzeltmeyle 24 koşuda 0 hata).
 - Açık kalan: bosslar benzetimde %15-40 hızlı ölüyor, boss çarpanlarına dokunulmadı. İnsan denemesi yok.
+
+### 2026-12-31, 0.24.1: Baştan sona denge ölçümü
+- Yapılan: MAP_006 canavarlarının dayanıklılığı (4,3 → 3,0) ve Cehennem'de BOS_001'in canı ile hasarı düşürüldü. Sayılar ve ölçüm `gdd/19`da. Ölçüm araçları: `tools/denge_tur.sh`, `denge_tablo.py`; `denge_sefer.gd` tohumla tekrarlanabilir oldu, beklenen kuşam giyilemeyen eşyayı saymaz.
+- Neden: beş kahraman üç zorlukta botla yürütüldü. MAP_006 komşularının iki katından çok öldürüyordu; BOS_001 Cehennem'de iki kahramanda 3 dakikalık hedefi aşıyordu.
+- Dokunulan sistemler: yalnız `data/`; sınamalar ve araçlar.
+- Sınama düzeltmeleri (üçü de sınamadaydı): `boss4_oyun.gd` son sayfayı iki kez sayıyordu; `test_yazi_farki_gorunur` her koşuda başka tezgâhı ölçüyordu; `dunya_oyun.gd` `DUNYA` seçilmeden düşüyordu. boss4, son ve dunya yürüyüşleri derlemeye girdi.
+- Toslayan (0.23.2) ilk bölgeleri zorlaştırmadı: Normal'de MAP_009 0,8 dk, MAP_001 2,0 dk, ölüm 0; önce ve sonra aynı (30'ar koşu). BOS_006: 58-193 sn, 10 koşunun 10'u bitti.
+- Açık kalan: bölge turu tek tohumlu ve 0.23.2'den önceki kodla koştu, yalnız MAP_004-006 çok tohumla yinelendi. BOS_005 Normal'de Saatçi'yi 3. evrede canının 2-9 katı kadar yaralıyor (ötekiler en çok 1,1; dört koşu), ayarlanmadı. Yüksek seviye ekleri (PR 56) ölçüme girmedi. Dengeyi insan denemedi.
 
 ### 2026-12-31, 0.24.0: İki ek boss
 - Ne: BOS_005 The Sorting Engine (Dead Letter Office, her 5. kat; MAP_030, QST_030, ITM_230-232) ve BOS_006 No Fixed Address (Nightmare/Hell; MAP_031, QST_031, ENM_045, ITM_233-235). Kendi modelleri (MDL_130-132), 40 ses, 4 müzik, ölüm sahneleri, paket 6.

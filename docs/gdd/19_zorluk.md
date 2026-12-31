@@ -40,6 +40,17 @@ Bot 1. seviyeden başlar, kendi düşürdüğü eşyayı kuşanır, iksirini ken
 | 4. perde | 2,0-5,1 dk | 0-1 | 1,0-2,0 dk | 0-3 | 23-24 |
 Zor denemeler (beklenen kuşamla; Kurye, Şövalye, Saatçi): Kâbus boss 1,6-2,7 dk ve 1-6 ölüm; Cehennem boss 1,6-3,5 dk ve 0-4 ölüm. Cehennem'in 3. ve 4. perde bölgeleri bot için hâlâ serttir (1-18 ölüm; en kötüsü Kurye, MAP_004): bot direnç toplamaz.
 
+**0.24.1 ölçümü** (`bash tools/denge_tur.sh`, tablo `tools/denge_tablo.py`; beklenen kuşam, beş kahramanın ortalaması, bot):
+| Yer | Önce | Sonra | Koşu |
+|---|---|---|---|
+| MAP_006 Normal, dövüş / ölüm | 5,6 dk / 2,1 | 5,2 dk / 2,1 | 10 |
+| MAP_006 Kâbus | 3,4 dk / 3,0 | 2,7 dk / 1,4 | 10 |
+| MAP_006 Cehennem | 3,3 dk / 5,3 | 2,5 dk / 3,5 | 15 |
+| BOS_001 Cehennem, Şövalye (ortanca süre, ortalama ölüm) | 3,8 dk / 3,3 | 2,7 dk / 2,0 | 7 |
+| BOS_001 Cehennem, ötekiler (ortalama süre) | 1,1-3,5 dk | 0,7-2,0 dk | 3'er |
+
+Değişen: `MAP_006.dayanim` 4,3 → 3,0; Cehennem `boss_perde.BOS_001` can 0,6 ve hasar 0,6 (önce 1 ve 0,75). 0.21.3'te dokunulmaz boss'un süreli hasardan can vermemesi BOS_002-004'ün süresini değiştirmedi (45'er koşu, önce ve sonra aynı); BOS_001'in eski hâli ölçülmedi. Bot Hamal'ın yanından dolanmaz: Normal'de özel Hamal'a 90 saniyeden çok vurduğu oldu.
+
 ## Dünyada ne değişir (sayı değil görüntü)
 | | Nightmare | Hell |
 |---|---|---|

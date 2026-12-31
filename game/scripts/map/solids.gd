@@ -53,6 +53,26 @@ func build(room: Node3D, props: Dictionary) -> void:
 func add(at: Vector3, radius: float) -> void:
 	_insert({"x": at.x, "z": at.z, "r": radius, "prop": {}})
 
+## Sonradan konan süsün engelleri: [[yer, yarıçap], ...]. Karoların boş yeri bölünür ya da komşuya geçit kapanırsa hiçbiri konmaz, false döner:
+## yol bulma karo düzeyinde geçilir sandığı yere kahramanı sokup bırakırdı.
+func place(list: Array) -> bool:
+	var made: Array[Dictionary] = []
+	var tiles := {}
+	for row: Array in list:
+		var at: Vector3 = row[0]
+		made.append({"x": at.x, "z": at.z, "r": float(row[1]), "prop": {}})
+		_insert(made[-1])
+		for z in range(-2, 3):
+			for x in range(-2, 3):
+				var near: Vector3 = at + Vector3(x, 0, z) * _room.tile_size * 0.5
+				if not _room.outside(near) and _floor(_room.tile_at(near)):
+					tiles[_room.tile_at(near)] = true
+	if tiles.keys().all(func(tile: int) -> bool: return passable(tile)):
+		return true
+	for circle in made:
+		_erase(circle)
+	return false
+
 func _insert(circle: Dictionary) -> void:
 	_count += 1
 	var reach: float = circle["r"] + 0.5

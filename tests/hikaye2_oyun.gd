@@ -16,6 +16,15 @@ func check(ok: bool, text: String) -> void:
 		fails += 1
 		print("  - %s #%d: %s" % [main.map_id, main.map_seed, text])
 
+## Bir haritayı bildirilen tohumuyla yeniden kurar: `-- MAP_002 974472 [MAP_012 652804 ...]`.
+func _again(id: String, wanted: int) -> void:
+	for k in 20000000:
+		seed(k)
+		if randi() % 1000000 == wanted:
+			seed(k)
+			break
+	_region(id)
+
 func _open(id: String) -> void:
 	main.load_map(id)
 	main.town.return_at = Vector3.INF
@@ -162,6 +171,14 @@ func _process(_delta: float) -> bool:
 	if main.road.act_screen._panel:
 		main.road.act_screen.close()
 	main.player.health.setup(1e7)
+	var args := OS.get_cmdline_user_args()
+	if args.size() > 1:
+		if n == 3:
+			for k in range(0, args.size(), 2):
+				_again(args[k], int(args[k + 1]))
+			print("SONUC: %d hata" % fails)
+			quit(1 if fails else 0)
+		return false
 	if n >= 3 and n < 3 + ROUNDS * 2:
 		_region("MAP_012" if n % 2 else "MAP_002")
 	elif n == 3 + ROUNDS * 2:

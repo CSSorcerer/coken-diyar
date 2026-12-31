@@ -44,3 +44,21 @@ func test_hikaye2_kesme() -> void:
 		var high: float = made["parca"].get_aabb().size.y
 		t.check(_faces(made["kalan"]) + _faces(made["parca"]) == _faces(row[0]), "kesimde üçgen kayboldu")
 		t.check(high > row[2] and high < row[3], "kesilen parçanın boyu %.2f" % high)
+
+func _room(rows: Array) -> Node3D:
+	var room: Node3D = (load("res://game/scripts/map/tile_room.gd") as GDScript).new()
+	room.build(rows, t._karo_cfg(), 0.0, 1)
+	room.solids.build(room, {})
+	return room
+
+## Duvara yaslı kahraman aynı karonun öbür ucuna yürür; geçidi kapatan engel konmaz, kapatmayan konur.
+func test_hikaye2_yol_acik_kalir() -> void:
+	var room := _room([".....", ".###.", ".....", "....."])
+	var from: Vector3 = room.tile_center(12) + Vector3(0.9, 0, -0.86)
+	var to: Vector3 = room.tile_center(12) + Vector3(-0.9, 0, -0.3)
+	var next: Vector3 = (load("res://game/scripts/map/path_finder.gd") as GDScript).next_point(room, from, to)
+	t.check(next.distance_to(to) < 0.1, "duvara yaslıyken yerinde sayıyor: %s" % next)
+	var at: Vector3 = room.tile_center(17)
+	t.check(not room.solids.place([[at, 1.0]]) and room.solids.hit(at).is_empty(), "geçidi kapatan engel kondu")
+	t.check(room.solids.place([[at, 0.42]]) and not room.solids.hit(at).is_empty(), "küçük engel konmadı")
+	room.free()

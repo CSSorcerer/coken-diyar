@@ -27,7 +27,6 @@ func clear() -> void:
 func _bell(at: Vector3) -> void:
 	var body: Dictionary = t.land.prop("MDL_156:can_yosun", at, t.rng.randf_range(-0.3, 0.3), 1.15)
 	t.tale.dim(t, body["parca"], 0.75) # Tunç yosunun içinde donuk durur.
-	t.land.room.solids.add(at, 0.68)
 	var one := {"at": at, "yama": [], "t": -1.0, "sayi": 0}
 	for n in 10:
 		var spot: Vector3 = at + Vector3.RIGHT.rotated(Vector3.UP, TAU * (n + t.rng.randf() * 0.6) / 10.0) * t.rng.randf_range(1.15, 3.0)
@@ -75,7 +74,6 @@ func _ring(one: Dictionary, delta: float) -> void:
 
 func _well(at: Vector3) -> void:
 	t.land.prop("MDL_156:cesme", at, t.rng.randf_range(-0.15, 0.15), 1.05)
-	t.land.room.solids.add(at, 1.0)
 	var mark := Label3D.new() # Suda adın baş harfi: yalnız dinlerken görünür.
 	var hero: RefCounted = t.land.main.hero
 	var name_: String = hero.title if hero.title != "" else t.land.tr(t.land.main.class_id + "_NAME")
@@ -90,7 +88,7 @@ func _well(at: Vector3) -> void:
 	t.land.add_child(mark)
 	var one := {"at": at, "harf": mark, "durus": 0.0, "goster": -1.0, "sus": 0.0}
 	wells.append(one)
-	t.add("CESME", at + Vector3(0, 0, 1.25), func(_s: Dictionary) -> void: _lean(one), func() -> bool: return one["goster"] < 0.0)
+	t.add("CESME", at + Vector3(0, 0, 1.3), func(_s: Dictionary) -> void: _lean(one), func() -> bool: return one["goster"] < 0.0)
 
 func _lean(one: Dictionary) -> void:
 	one["goster"] = 0.0

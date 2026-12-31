@@ -32,7 +32,6 @@ func dim(item: Dictionary, share: float) -> void:
 
 func _tree(at: Vector3) -> void:
 	t.land.prop("MDL_156:levha_agaci", at, t.rng.randf_range(-0.3, 0.3))
-	t.land.room.solids.add(at, 0.42)
 	var one := {"at": at, "levha": [], "sayi": 0, "sira": t.rng.randf_range(4.0, 7.0), "dustu": 0}
 	for n in LIVE:
 		var yaw: float = t.rng.randf_range(-0.55, 0.55)
@@ -91,7 +90,6 @@ func _lovers(at: Vector3) -> void:
 	for side in 2:
 		var pose := Transform3D(Basis(Vector3.UP, PI * side), at + Vector3(-HALF + 2.0 * HALF * side, 0, 0))
 		one["es"].append({"poz": pose, "parca": t.lay("MDL_156:asik", pose, at), "yazilan": 1.0})
-		t.land.room.solids.add(pose.origin, 0.3)
 	lovers.append(one)
 	t.add("ASIK", at + Vector3(0, 0, 0.7), func(_s: Dictionary) -> void: _send(one), func() -> bool: return one["kesik"] < 0.0 and one["kosu"] < 0.0)
 

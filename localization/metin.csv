@@ -2091,3 +2091,8 @@ UI_CARE_ERR_READ,The file could not be read. Nothing was changed.
 UI_CARE_ERR_BACKUP,"Your save could not be set aside first, so nothing was changed. Free some space and try again."
 UI_CARE_ERR_WRITE,The new save could not be written. Your old save is still here.
 UI_CARE_ERR_FILE,The file could not be written there. Try another folder.
+UI_REPORT_TITLE,Problem Report
+UI_REPORT_NOTE,Nothing is sent. The text is only copied.
+UI_REPORT_COPY,Copy report
+UI_REPORT_COPIED,Copied. Paste it into your message.
+UI_REPORT_FAILED,"Not copied. Try again, or take a screenshot."

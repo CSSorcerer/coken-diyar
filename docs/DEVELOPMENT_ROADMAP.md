@@ -65,6 +65,6 @@ Baştan yazmayı gerektiren bir şey görülmedi. Her iş tek başına ve sınam
 ## Kullanıcının kararını bekleyenler
 
 - Başarımlar ve bulut kaydı istenir mi?
-- BOS_005 ve BOS_006 yapılacak mı?
+- (Yapıldı, 0.24.0, K-25) BOS_005 ve BOS_006.
 - Yeni bölüm ya da altıncı kahraman olacak mı? Arayüz bugün beş kahraman ve dört bölüme göre dizili.
 - Eskimiş satırlar düzeltilsin mi? `BASLA.md`, `DURUM.md`deki "Açık hatalar: yok", `gdd/11_teknik.md` ([ARCHITECTURE.md](ARCHITECTURE.md) bölüm 14) ve öteki GDD dosyaları ([GAME_DESIGN.md](GAME_DESIGN.md) bölüm 17).

@@ -38,6 +38,9 @@ func _once(npc: String, hero_class: String, journey: RefCounted, quests: RefCoun
 	for plan: Dictionary in Acts.all():
 		if journey.bosses.has(plan["boss"]):
 			out.append("%s_%s" % [npc, plan["boss"]])
+	for boss: String in journey.bosses: # Ek bosslar (GDD 17): perdelerin ardından.
+		if not out.has("%s_%s" % [npc, boss]):
+			out.append("%s_%s" % [npc, boss])
 	var offer: String = quests.offer_of(npc)
 	if offer != "" and quests.status(offer) == "yok":
 		out.append(offer + "_TALK")

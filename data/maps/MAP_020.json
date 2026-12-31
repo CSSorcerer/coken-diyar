@@ -67,6 +67,16 @@
   "serh_her": 3,
   "serh_en_cok": 3,
   "pay": 0.75,
+  "salon": {
+   "her": 5,
+   "harita": "MAP_030",
+   "kapi_sn": 8.8,
+   "serh": [
+    "SERH_BAKIM",
+    "SERH_KATLAMA",
+    "SERH_TAKSA"
+   ]
+  },
   "tur": 3,
   "boyut": [
    [

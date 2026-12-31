@@ -163,6 +163,7 @@ func _speak(at: Vector3) -> void:
 		_line.font_size = 60
 		_line.outline_size = 12
 		_line.pixel_size = 0.0072
+		preload("res://game/scripts/ui/legible.gd").plate(_line)
 		s.add_child(_line)
 	_said = (_said + 1) % 4
 	_line.text = TranslationServer.translate("ENM_015_CALL_%d" % (_said + 1))

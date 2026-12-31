@@ -181,7 +181,9 @@ func _done_floor() -> void:
 		_office().hand_over()
 		check(main.hero.journey.emanet.is_empty() and main.inventory.bag.size() == held, "memurun sakladığı verilmedi")
 		main.inventory.bag.clear()
-		check(main.quests.turn_in("QST_026", main.hero, main.inventory, main.loot) and main.quests.offer_of("NPC_012") == "QST_026", "görev yinelenmiyor")
+		check(main.quests.turn_in("QST_026", main.hero, main.inventory, main.loot) and main.quests.offer_of("NPC_012") == "QST_030", "bir kat bitince memur makineyi söylemeli")
+		main.quests.accept("QST_030")
+		check(main.quests.offer_of("NPC_012") == "QST_026", "görev yinelenmiyor")
 		step = 2
 
 # --- Yeniden iniş, düşüş ---

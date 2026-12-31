@@ -78,7 +78,7 @@ func _paint(ci: Control, shown: Array) -> void:
 		var id: String = shown[n]["item"]
 		Kit.draw_fit(ci, Kit.item_icon(id, main.inventory.items[id]["yuva"]), Rect2(SHEET.position + Vector2(44, 164 + n * 54), Vector2(54, 50)))
 	for n in shown.size():
-		Kit.write(ci, SHEET.position + Vector2(112, 197 + n * 54), ItemText.title(shown[n]), 540, 24, ItemText.ink(shown[n]), HORIZONTAL_ALIGNMENT_LEFT, false, false)
+		Kit.write(ci, SHEET.position + Vector2(112, 197 + n * 54), ItemText.named(shown[n]), 540, 24, ItemText.ink(shown[n]), HORIZONTAL_ALIGNMENT_LEFT, false, false)
 
 ## Geri dön: hiçbir şey olmaz, oyun kaldığı yerden sürer.
 func close() -> void:

@@ -1,0 +1,33 @@
+{
+ "id": "ITM_230",
+ "ad": "Yeşil Mercek",
+ "yuva": "yan_el",
+ "seviye": 32,
+ "gerekli_seviye": 24,
+ "temel": {
+  "stat": "yetenek_hasar",
+  "artis": 0.22
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "simge": {
+  "tur": "lamp",
+  "renk": "4ad890",
+  "malzeme": "brass,glass"
+ },
+ "sabit": {
+  "kritik": 0.05,
+  "mana": 0.12
+ },
+ "resim": "ESYA",
+ "etki": {
+  "tur": "zincir",
+  "sans": 0.25,
+  "adet": 2,
+  "oran": 0.6,
+  "menzil": 4.5
+ },
+ "yalniz_boss": "BOS_005"
+}

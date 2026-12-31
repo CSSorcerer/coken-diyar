@@ -6,6 +6,7 @@ const Moves := preload("res://game/scripts/enemies/boss_moves.gd")
 const Traits := preload("res://game/scripts/enemies/traits.gd")
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
 const Floor := preload("res://game/scripts/endgame/office_floor.gd")
+const Hall := preload("res://game/scripts/endgame/office_hall.gd")
 const BLAST := "bakim_patlar"
 const MOST := 6 ## Aynı anda bekleyen patlama: sütun dizisi ekranı doldurmasın.
 
@@ -50,7 +51,7 @@ func _dress() -> void:
 	var s: RefCounted = main.swarm_view.swarm
 	for i: int in s.count():
 		var gifts: Array = s.traits[i]
-		if gifts.has("zirhli"):
+		if gifts.has("zirhli") or s.defs[s.kind[i]].has("evre_esikleri"): # Makinenin zırhı kendinindir: dövüşü uzamaz.
 			continue
 		for ban: String in Traits.CLASH["zirhli"] + ["isinlanan"]:
 			gifts.erase(ban)
@@ -58,7 +59,7 @@ func _dress() -> void:
 
 func arm(at: Vector3) -> void:
 	var s: RefCounted = main.swarm_view.swarm
-	if s.omens.filter(func(o: Dictionary) -> bool: return o["ad"] == BLAST).size() >= MOST:
+	if not Hall.quiet(s) or s.omens.filter(func(o: Dictionary) -> bool: return o["ad"] == BLAST).size() >= MOST:
 		return
 	var rule: Dictionary = cfg["serhler"]["SERH_BAKIM"]
 	Moves.warn(s, Moves.AREA, at, Vector2.ONE * float(rule["yari"]) * 2.0, 0.0, rule["sure"])

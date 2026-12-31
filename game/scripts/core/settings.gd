@@ -1,10 +1,11 @@
 extends RefCounted
-## Oyuncu ayarları (user://settings.json): ses, sarsıntı, tam ekran, görüntü, tuşlar.
+## Oyuncu ayarları (user://settings.json): ses, sarsıntı, tam ekran, görüntü, tuşlar, okunurluk.
 
+const Legible := preload("res://game/scripts/ui/legible.gd")
 const PATH := "user://settings.json"
 const LANGUAGE := "en" ## Oyunun tek dili (K-22); aygıtın diline bakılmaz, eski kayıttaki `language` ve `dil` ayarı okunmaz.
 
-static var values := {"muzik": 0.7, "efekt": 0.8, "sarsinti": true, "tam_ekran": true, "kalite": -1.0, "oto_kalite": -1.0, "cozunurluk": 1.0, "tuslar": {}}
+static var values := {"muzik": 0.7, "efekt": 0.8, "sarsinti": true, "tam_ekran": true, "kalite": -1.0, "oto_kalite": -1.0, "cozunurluk": 1.0, "tuslar": {}, "yazi": 0.0, "renk_yardimi": false}
 
 static var as_phone := false ## Sınama: telefon tarayıcısı gibi davran.
 
@@ -64,4 +65,5 @@ static func apply() -> void:
 		if bus >= 0:
 			AudioServer.set_bus_volume_db(bus, linear_to_db(maxf(values[pair[1]], 0.0001)))
 			AudioServer.set_bus_mute(bus, values[pair[1]] <= 0.0)
+	Legible.apply(values["yazi"], values["renk_yardimi"])
 	TranslationServer.set_locale(LANGUAGE)

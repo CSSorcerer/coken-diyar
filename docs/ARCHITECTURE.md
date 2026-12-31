@@ -93,7 +93,7 @@ Süreli hasar dokunulmazlığı aşar. Düşmek azami canın %20'sini götürür
 - Davranış seçimi `brain.gd`dedir, veri alanına göre. Uyanma, sürü sırası ve kaçma `mind.gd`dedir.
 - `s.mind[i]` canavarın durum sözlüğüdür; anahtarları düz yazıdır.
 - **`s.packs` içinde ayrılmış sayılar var:** -7 ve -9 (4. bölüm), -11 (son boss), -19 (geç özellikler). Gerçek sürüler 0 ve üstüdür.
-- Bosslar: `BOS_001` kendi beynini (`boss_brain.gd`), `BOS_002`, `BOS_003` ve `BOS_004` veriyle tanımlı hamle motorunu (`boss_moves.gd`, `moves/`) kullanır.
+- Bosslar: `BOS_001` kendi beynini (`boss_brain.gd`), `BOS_002`-`BOS_006` veriyle tanımlı hamle motorunu (`boss_moves.gd`, `moves/`) kullanır.
 - Zorluk tek yerden gelir: `S/core/difficulty.gd` ve `denge.json: zorluk`.
 
 ## 7. Yetenekler

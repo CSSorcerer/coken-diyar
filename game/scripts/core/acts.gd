@@ -6,12 +6,26 @@ const Models := preload("res://game/scripts/map/models.gd")
 const Rim := preload("res://game/scripts/map/rim.gd")
 
 static var _acts: Array = []
+static var _extras: Array = []
 static var _exponent := 0.0
 
 static func all() -> Array:
 	if _acts.is_empty():
 		_acts = JSON.parse_string(FileAccess.get_file_as_string(PATH))["perdeler"]
 	return _acts
+
+## Ana yolun dışındaki bosslar (GDD 17 "Ek bosslar"); verisi gelmemiş olan listede yoktur.
+static func extras(db: Node) -> Array:
+	if _extras.is_empty():
+		_extras = JSON.parse_string(FileAccess.get_file_as_string(PATH))["ek_bosslar"]
+	return _extras.filter(func(e: Dictionary) -> bool: return db.has_id(e["boss"]) and db.has_id(e["harita"]))
+
+## Bu bölge bir ek boss'un kendi yeriyse kaydı; değilse {}. Dairenin katı burada değildir (endgame/dead_office.gd yürütür).
+static func extra_of(db: Node, map: String) -> Dictionary:
+	for e: Dictionary in extras(db):
+		if e["harita"] == map:
+			return e
+	return {}
 
 static func act(n: int) -> Dictionary:
 	return all()[clampi(n, 1, all().size()) - 1]

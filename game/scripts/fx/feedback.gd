@@ -62,7 +62,7 @@ static func connect_all(main: Node) -> void:
 	main.swarm_view.swarm.boss_stage.connect(func(stage: int) -> void:
 		main.camera.shake(0.8)
 		Audio.play("SFX_004")
-		if stage == 3 and not main.traps.land.by.has("kadran"): # Kadran saat saat dökülür (map/mechanics/dial_fall.gd).
+		if stage == 3 and not ["kadran", "tasnif", "sokak"].any(func(kind: String) -> bool: return main.traps.land.by.has(kind)): # Bunlar kendi kenarını kendi döker (map/mechanics/).
 			main.room.grid.shrink(2))
 	main.swarm_view.swarm.removed.connect(func(_at: Vector3, data: Dictionary, _fell: bool) -> void:
 		if data.has("evre_esikleri"):

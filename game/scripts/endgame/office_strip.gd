@@ -31,32 +31,43 @@ func _draw() -> void:
 	if office.main == null or office.n == 0:
 		return
 	var mid := size.x * 0.5
-	Kit.draw(self, "serit", Rect2(mid - 230, -12, 460, 52))
+	Kit.draw(self, "serit", Rect2(mid - 230, _top() - 12, 460, 52))
 	for k in office.active.size():
 		var box := _stamp_box(k)
-		Kit.draw(self, "damga_kare", box, Color(Kit.WAX.lightened(0.25 if office.active[k] == _fresh and _slip > 0.0 and fmod(_slip, 0.8) > 0.4 else 0.08), 0.95))
+		Kit.draw(self, "damga_kare", box, Color(Kit.WAX.lightened(0.25 if office.active[k] == _fresh and _slip > 0.0 and fmod(_slip, 0.8) > 0.4 else 0.08), 0.95 if _works(k) else 0.45))
 	var slip := _slip_box()
 	var a := Banner.fade(_slip, SLIP_TIME) if _slip < SLIP_TIME else 0.0
 	if a > 0.0:
 		Kit.nine(self, "kagit", slip, Color(1, 1, 1, a))
 		Kit.draw(self, "fiyonk", Rect2(slip.position + Vector2(slip.size.x * 0.5 - 32, -20), Vector2(64, 42)), Color(1, 1, 1, a))
 	# Yazılar en son: hepsi tek çizim.
-	var text := tr("UI_OFFICE_LEFT") % office.left() if not office.cleared else tr("UI_OFFICE_STAIRS")
-	Kit.write(self, Vector2(mid - 200, 25), "%s %d   ·   %s" % [tr("UI_FLOOR"), office.n, text], 400, 22, Kit.GOLD, HORIZONTAL_ALIGNMENT_CENTER, true)
+	var text := tr("UI_OFFICE_STAIRS")
+	if office.hall.here and (not office.cleared or office.hall.door >= 0.0):
+		text = tr("UI_OFFICE_HUSH" if office.cleared else "UI_OFFICE_ENGINE")
+	elif not office.cleared:
+		text = tr("UI_OFFICE_LEFT") % office.left()
+	Kit.write(self, Vector2(mid - 200, _top() + 25), "%s %d   ·   %s" % [tr("UI_FLOOR"), office.n, text], 400, 22, Kit.GOLD, HORIZONTAL_ALIGNMENT_CENTER, true)
 	for k in office.active.size():
 		var box := _stamp_box(k)
-		Kit.write(self, box.position + Vector2(4, 20), tr(office.active[k]), box.size.x - 8, 16, Color("ffd9c8"), HORIZONTAL_ALIGNMENT_CENTER, true)
+		Kit.write(self, box.position + Vector2(4, 20), tr(office.active[k]), box.size.x - 8, 16, Color(Color("ffd9c8"), 1.0 if _works(k) else 0.55), HORIZONTAL_ALIGNMENT_CENTER, true)
 	if a > 0.0:
 		for k in office.active.size():
 			var id: String = office.active[k]
 			var at := slip.position + Vector2(26, 38 + k * 54)
 			var title := tr(id) + ("   ·   " + tr("UI_OFFICE_NEW") if id == _fresh else "")
 			Kit.write(self, at, title, slip.size.x - 52, 24, Color(Kit.WAX, a), HORIZONTAL_ALIGNMENT_CENTER, true, false)
-			Kit.write(self, at + Vector2(0, 21), tr(id + "_NE"), slip.size.x - 52, 18, Color(Kit.INK, a), HORIZONTAL_ALIGNMENT_CENTER, false, false)
+			Kit.write(self, at + Vector2(0, 21), tr(id + "_NE" if _works(k) else "UI_OFFICE_ASIDE"), slip.size.x - 52, 18, Color(Kit.INK, a), HORIZONTAL_ALIGNMENT_CENTER, false, false)
+
+func _top() -> float:
+	return office.hall.shift(office.main.swarm_view.swarm)
+
+## Şerh bu katta işliyor mu? Salonda bazıları kenara konur.
+func _works(k: int) -> bool:
+	return office.hall.working(office.active, office.cfg).has(office.active[k])
 
 func _stamp_box(k: int) -> Rect2:
 	var all: int = office.active.size()
-	return Rect2(size.x * 0.5 + (k - all * 0.5) * (WIDE + 8.0) + 4.0, 37, WIDE, 28)
+	return Rect2(size.x * 0.5 + (k - all * 0.5) * (WIDE + 8.0) + 4.0, _top() + 37, WIDE, 28)
 
 func _slip_box() -> Rect2:
-	return Rect2(size.x * 0.5 - 300, 148, 600, 34 + office.active.size() * 54)
+	return Rect2(size.x * 0.5 - 300, 148.0 if _top() == 0.0 else _top() + 82.0, 600, 34 + office.active.size() * 54)

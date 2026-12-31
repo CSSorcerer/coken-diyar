@@ -5,7 +5,7 @@ import numpy as np
 import sentez as s
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-LOOPED = {f"MUS_{n:03d}" for n in (1, 2, 3, 4, 5, 8, 9, 10, 11, 12)}
+LOOPED = {f"MUS_{n:03d}" for n in (1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 30, 31, 32, 33)}
 
 
 def spectrum(x, rate, win=1024):

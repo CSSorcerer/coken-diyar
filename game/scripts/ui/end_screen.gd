@@ -42,7 +42,7 @@ func _paint(ci: Control) -> void:
 	Kit.write(ci, Vector2(0, 142), tr("UI_GAME_OVER"), 1280, 72, Color("d8543c"), HORIZONTAL_ALIGNMENT_CENTER, true)
 	if t > 0.0:
 		ci.draw_set_transform(Vector2(752, 338), -0.3)
-		Kit.write(ci, Vector2(-110, 12), tr("UI_UNDELIVERED"), 220, 34, Color(Kit.WAX, t), HORIZONTAL_ALIGNMENT_CENTER, true, false)
+		Kit.write(ci, Vector2(-110, 12), tr("UI_UNDELIVERED"), 220, 34, Color(Kit.WAX, t), HORIZONTAL_ALIGNMENT_CENTER, true, false, 1.0)
 		ci.draw_set_transform(Vector2.ZERO)
 	Kit.write(ci, Vector2(384, 502), tr("UI_DEATH_NOTE"), 512, 20, Kit.INK, HORIZONTAL_ALIGNMENT_CENTER, false, false)
 

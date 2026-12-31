@@ -33,6 +33,7 @@ var dead_at := 0
 var gold_since := 0
 var gold_was: Array = []
 var kept := {}
+var worn := {} ## Sınamanın kuşamı: yerden eşya alınınca oyun onu çantadan yeniden hesaplar, salonda geri konur.
 
 func check(ok: bool, text: String) -> void:
 	if not ok:
@@ -90,6 +91,7 @@ func _dress() -> void:
 		main.player.stats.gear = gear
 	else:
 		main.player.stats.gear = (load("res://tools/kusam.gd") as GDScript).sums(root.get_node("Db"), who, {"kabus": 45, "cehennem": 61}[tier])
+	worn = main.player.stats.gear
 	main.hero.refresh()
 	var plan: Dictionary = (load("res://tools/denge_dovus.gd") as GDScript).get_script_constant_map()
 	var book: RefCounted = main.skill_view.book
@@ -148,6 +150,8 @@ func _step_1() -> bool:
 		at_stage[k] = (n - since) / 60)
 	main.ground_loot.set_process(false)
 	main.mouse.set_process(false)
+	main.player.stats.gear = worn
+	main.hero.refresh()
 	main.player.health.hp = main.player.health.max_hp
 	last_hp = main.player.health.hp
 	since = n

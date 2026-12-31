@@ -24,7 +24,9 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 | H5 | Saatçi'nin "basılı tut" yeteneği (SKL_236) sağ tıkla erken bırakılamaz | `S/player/mouse_control.gd`, `S/skills/kinds/saatci.gd` | Sağ tuş da izlenir; kısa tık zayıf vurur |
 | H6 | Web: sayfa açıkken yeni sürüm yayınlanır ve kahraman paketi inmemişse açılış beklemede kalır | `S/core/boot.gd _hero_here`, `S/core/packs.gd` | Yenileme düğmesi çıkar; yeni dosya daha kısaysa da (416) hemen anlaşılır |
 
-**Sınama notu:** `yol4_oyun.gd` rastlantıyla düşüyordu, sebebi sınamaydı ve 0.22.3'te düzeldi: bazı haritada közler emir yığınını kâğıt dönmeden yakıyordu, bir de aynı karede gelen ikinci söz ilkini siliyordu. Düşüren haritada eski sınama 6/6 düştü, yenisi 6/6 geçti; rastgele 60 koşu temiz.
+**Sınama notu:** `yol4_oyun.gd` (`test_konak4_yuruyusu`) rastlantıyla düşüyordu. İki sebebi vardı, ikisi de sınamadaydı ve 0.23.0'da düzeldi: söz karede bir kez okunuyordu, aynı karede gelen başka söz onu eziyordu; seçilen mektup yığınını dibindeki tuzak kırabiliyordu. Düzeltmeden sonra 36 koşuda 0 hata.
+
+**Sınama notu:** `maymun_oyun.gd` 8. tohumda "ekrandan çıkılamıyor" der: parmak dosya seçmeye basınca motorun kendi `FileDialog` penceresi açılır (`S/ui/care_screen.gd _ask_path`), ekransız sınamanın tuşu ona ulaşmaz. Windows ve web bu pencereyi kullanmaz. Derlemedeki 7. tohum 240 dokunuşla koşar.
 
 **Sınama notu:** `dunya_oyun.gd` bir hata verir (`köyün yazıları: ["SIGN_01"]`); 0.22.0'da da aynı. Oyunun mu sınamanın mı yanlış olduğu bilinmiyor, düzeltilmedi.
 
@@ -99,8 +101,10 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 - **Dosyalar:** `S/core/save.gd`, `roster.gd`, `migrations.gd`, `attempts.gd`, `journey.gd`.
 - **Bağlı olduğu:** kahraman, eşya, yetenek, görev, yolculuk.
 - **Koru:** yedekli yazma, dönüşümler, `bind` ve `hold`.
-- **Borç:** yazma hatası oyuncuya söylenmez. Dosya ve yedeği bozuksa boş kayıt açılır ve üstüne yazılır. Tanınmayan eşya kalıcı silinir. Webde dışarı alma yok.
-- **Sınama:** `eski_oyun.gd`, `tests/kayitlar/`.
+- **Güvenlik (0.23.0):** `Roster.fault` son yazmanın sonucu, `Roster.keep` ve `kept` saklanan dosyalar. Uyarı `S/ui/save_notice.gd`; dosyaya alma ve yükleme `S/core/save_transfer.gd`, `S/ui/care_screen.gd`, `kabuk.html` `diyarDosya`; tanınmayan eşya `S/items/parked.gd` (`kenar`, `sandik_kenar`).
+- **Koru:** kayda yeni alan eklenince `save_transfer.gd` denetimi de bilmeli; yanlış denetim sağlam kaydı geri çevirir.
+- **Borç:** webde tarayıcı deposunun geç hatası yakalanmaz. Tanınmayan yetenek ve görev atlanır. Kenardaki eşya ekranda görünmez.
+- **Sınama:** `eski_oyun.gd`, `uyari_oyun.gd`, `tasima_oyun.gd`, `tests/kayitlar/`, `bolum_kayit`, `bolum_kenar`, `bolum_uyari`, `bolum_tasima`, `tools/web/dosya.mjs` (elle, Playwright ister).
 
 ## 12. Kasaba, görevler ve hikâye: çalışıyor
 - **Dosyalar:** `S/town/`, `S/quests/`, `S/core/road.gd`, `last_post.gd`, `S/endgame/letters_close.gd`, `data/quests`, `data/npcs`.
@@ -116,13 +120,13 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 - **Sınama:** `sonrasi_oyun.gd`.
 
 ## 14. Arayüz ve menüler: çalışıyor
-- **Dosyalar:** `S/ui/` (33 betik), `S/core/settings.gd`, `assets/arayuz/`, `localization/metin.csv`.
+- **Dosyalar:** `S/ui/` (44 betik), `S/core/settings.gd`, `assets/arayuz/`, `localization/metin.csv`.
 - **Bağlı olduğu:** neredeyse bütün sistemleri okur.
 - **Koru:** telefonda önce seçme, iki basışla silme, 2.058 yazının tam ve Türkçesiz olması (tek dil, K-22).
 - **Borç:** ekranları yöneten tek yer yok, 18 dosya oyunu durdurup başlatıyor. Bekleme ekranında klavye çerçevesi çizilmez.
 - **Odak ve kaydırma (0.22.2):** çerçeve `menu_focus.gd`, komşular `focus_map.gd`, klavye `menu_keys.gd`, kaydırma `menu_scroll.gd`; kol `pad.gd`. İlk basış yalnız çerçeveyi gösterir.
 - **Emeği geçenler (0.22.2):** `credits_screen.gd`; lisanslar motorun kendi işlevlerinden ve `assets/arayuz/*_OFL.txt`ten okunur.
-- **Okunurluk (0.22.3):** `legible.gd` (boy katsayısı, renkler, yer işareti), `grow.gd` (elle konan yazıyı komşusuna değmeden büyütür), `rank_mark.gd` (nadirlik baklavaları), `reading_screen.gd` (Ayarlar > Readability). Yeri dar yazı normal boyunda kalır.
+- **Okunurluk (0.23.1):** `legible.gd` (boy katsayısı, renkler, yer işareti), `grow.gd` (elle konan yazıyı komşusuna değmeden büyütür), `rank_mark.gd` (nadirlik baklavaları), `reading_screen.gd` (Ayarlar > Readability). Yeri dar yazı normal boyunda kalır.
 - **Bilinen küçük kusur:** 1560x720 dokunmatikte büyük haritada "Please wait." tabelası ara sıra "Wren" adına değer (7-12 birim).
 - **Sınama:** `durus_oyun.gd`, `klavye_oyun.gd`, `kilit_oyun.gd`, `tests/ekran_duzen.gd` (`yazi=0..2 renk=1` olur).
 
@@ -139,10 +143,16 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 - **Koru:** ses yolu dosyası, ilk dokunuşta sesin açılması.
 - **Ölçüm:** canlı sayfada `?ses=1`, 22 ölçümün 22'si doğru (bulut tarayıcısı). Gerçek telefonda ölçülmedi.
 
+## 16b. Hata günlüğü ve rapor: çalışıyor
+- **Dosyalar:** `S/core/report.gd` (ilk autoload `Report`), `S/ui/report_screen.gd`, `kabuk.html` `diyarBildirim` ve `diyarKopya`.
+- **Koru:** rapor hiçbir yere gönderilmez; `scrub` kişisel izi siler; hata dinlerken yazdırılmaz.
+- **Borç:** yayın sürümünde hata satırı eksik kalabilir (tahmin, ölçülmedi).
+- **Sınama:** `tests/bolum_rapor.gd`.
+
 ## 17. Derleme, yayın ve araçlar: çalışıyor
 - **Dosyalar:** `.github/workflows/derle.yml`, `tools/`, `export_presets.cfg`.
 - **Koru:** sabit motor sürümü, boyut sınırları, kimlik denetimi.
-- **Otomatik yürüyüşler:** `run.gd` yol3, yol4, dokunus ve maymun'u; `tests/yuruyus.sh` boss2, eski, degis ve durus'u ayrı süreçte koşar. Ötekiler elle.
+- **Otomatik yürüyüşler:** `run.gd` yol3, yol4, dokunus ve maymun'u; `tests/yuruyus.sh` boss2, eski, degis, durus, uyari ve tasima'u ayrı süreçte koşar. Ötekiler elle.
 - **Kimlik kilidi:** `python3 tools/validate_ids.py --lock`, her yayında yenilenir (planlılar girmez). Python kitaplıkları: `tools/requirements.txt`.
 - **Borç:** `tools/kaynak_denetle.py` (kaynak listesi tam mı) derlemede koşmuyor.
 
@@ -153,10 +163,10 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 | Hata günlüğü (`Log`) | Yok, planda var | gdd/11, gdd/13 |
 | Olay yolu (`Events`) | Yok, planda var | gdd/11 |
 | BOS_005, BOS_006 | Yok, kayıtta "planlı" | `data/id_registry.json` |
-| Kaydı dışarı alma, bulut kaydı | Yok, planda bulunamadı | kod ve belge araması |
+| Bulut kaydı (dosyaya alma 0.23.0'da var) | Yok, planda bulunamadı | kod ve belge araması |
 | Başarımlar, oynanış istatistiği | Yok, planda bulunamadı | kod ve belge araması |
 | Tarifle üretim, oyuncu takası | Yok, planda bulunamadı | kod ve belge araması |
-| Erişilebilirlik | Çalışıyor (0.22.3): sarsıntı, tuş, yazı boyu, renk körlüğü işaretleri. Spor bulutu ve kıpırdayan tuzak parçaları kendi rengiyle kalır | `S/core/settings.gd`, `S/ui/legible.gd` |
+| Erişilebilirlik | Çalışıyor (0.23.1): sarsıntı, tuş, yazı boyu, renk körlüğü işaretleri. Spor bulutu ve kıpırdayan tuzak parçaları kendi rengiyle kalır | `S/core/settings.gd`, `S/ui/legible.gd` |
 | Çok oyunculu | Bilerek dışarıda | gdd/00 |
 | Eşya yıpranması | Bilerek dışarıda | gdd/05 |
 

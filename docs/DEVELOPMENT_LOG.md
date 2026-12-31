@@ -24,13 +24,20 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
-### 2026-12-31, 0.22.3: Yazı boyu ve renk körlüğü işaretleri
+### 2026-12-31, 0.23.1: Yazı boyu ve renk körlüğü işaretleri
 - Yapılan: Ayarlar'a Readability sayfası: üç yazı boyu ve renk körlüğü işaretleri (nadirlik baklavaları ve sözcüğü, ▲▼ karşılaştırma, can artı / mana baklava, taralı ve çift konturlu tehlike).
 - Neden: kademe ve tehlike yalnız renkle anlatılıyordu, yazı boyu ayarı yoktu.
 - Dokunulan sistemler: arayüz yazısı, ayarlar, eşya tahtası, yerdeki ad ve tehlike işareti (`leke.gdshader`).
 - Sınama ve sonucu: birim sınamaları ve kilit, klavye, eski, degis, durus, boss2 yürüyüşleri hatasız. `ekran_duzen` dört en-boyda, üç boyda: fare 0 kusur, dokunma 1 (haritada iki ad birbirine değer).
-- Ayrıca: `yol4_oyun.gd` rastlantıyla düşüp 0.22.2'nin yayınını durdurdu; sınama düzeltildi (sebebi SYSTEM_INVENTORY'de). 0.22.2 bu sürümle birlikte yayınlandı.
+- Ayrıca: 0.22.2'nin yayınını `yol4_oyun.gd`nin rastlantısı durdurdu; düzeltmesi 0.23.0'da.
 - Açık kalan: gerçek telefon ve ekran kartında ölçülmedi. Bir düzen koşusunda motor bir kez çöktü (signal 11), 20 tekrarda dönmedi, sebebi bulunmadı.
+
+### 2026-12-31, 0.23.0: Kayıt güvenliği ve hata raporu
+- Yapılan: yazma hatası yakalanır ve ekranda söylenir; açılamayan ve daha yeni sürümlü kayıt ayrı adla saklanır; ayarlarda "Saves & report" ekranı (kaydı dosyaya alma, denetleyip onayla yükleme, saklananlar); tanınmayan eşya, ek ve taş kenarda durur; hata günlüğü ve kopyalanan rapor.
+- Neden: kullanıcı eksik listesinin yapılmasını istedi. Bozuk kaydın üstüne yazılıyor, tanınmayan eşya siliniyordu.
+- Dokunulan sistemler: kayıt, çanta, Ölü Mektuplar Dairesi emaneti, menü, web sayfası, açılış (yeni ilk autoload `Report`).
+- Sınama ve sonucu: yeni `bolum_kayit`, `bolum_kenar`, `bolum_uyari`, `bolum_tasima`, `bolum_rapor`; tam yürüyüş `uyari_oyun`, `tasima_oyun` (derlemede de koşar). Birleşince içe aktarma denetiminin kenar biçimini yanlış bildiği ve hasarlı v1/v2 kaydın açılışta hataya düştüğü bulundu, ikisi sınamayla düzeltildi.
+- Açık kalan: gerçek telefon, Windows'un dosya penceresi, Safari ve gerçekten dolu disk denenmedi. Webde tarayıcı deposuna geç yazılırken çıkan hata yakalanamaz. Satılan eşyanın içindeki kenar parçaları da gider. Tanınmayan yetenek ve görev hâlâ atlanır.
 
 ### 2026-12-31, 0.22.2: Eşya kilidi, geri alma, klavye odağı, lisans ekranı
 - Yapılan: eşya kilidi; satıcıda son sekiz satışı geri alma; değerli eşya yerde kalınca bölge silinmeden önce soru; menülerde klavye odağı ve kolla kaydırma; emeği geçenler ve lisanslar ekranı; `assets/KAYNAKLAR.md` tamamlandı, denetimi `tools/kaynak_denetle.py`.

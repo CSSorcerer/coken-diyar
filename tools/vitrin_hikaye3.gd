@@ -99,6 +99,7 @@ func _shoot(what: String) -> void:
 	main.town._place(spot)
 	await wait(12)
 	main.get_node("Olaylar").sprites.clear()
+	main.get_node("Ui").visible = false
 	if not OS.has_environment("OYUN"):
 		var cam: Camera3D = main.camera
 		cam.set_process(false)

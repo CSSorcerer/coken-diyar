@@ -74,6 +74,9 @@ func _fits(tile: int, at: Vector3, wide: float, flanks: bool, strict: bool) -> b
 	for side: float in ([-2.0, 2.0] if flanks else []):
 		if not land.ground(at + Vector3(side, 0, 0)) or not land.free_tile(land.room.tile_at(at + Vector3(side, 0, 0))):
 			return false
+	var ice: Dictionary = land.by["kaygan_buz"].tiles if land.by.has("kaygan_buz") else {}
+	if strict and [Vector3.ZERO, Vector3(2, 0, 0), Vector3(-2, 0, 0)].any(func(off: Vector3) -> bool: return land.inside(at + off) and ice.has(land.room.tile_at(at + off))):
+		return false # Kaygan buzun parlak yüzü üstüne çizilmesin.
 	if not land.ground(at + Vector3(0, 0, 2.0)):
 		return false
 	if strict: # Yerdeki taşın, sarkıtın üstüne kurulmaz.
@@ -272,7 +275,7 @@ func _hands(at: Vector3) -> void:
 
 ## Kolun duruşu: parmak ucu ortadan `gap` kadar uzakta.
 func _arm(at: Vector3, side: float, gap: float) -> Transform3D:
-	return Transform3D(Basis(Vector3.UP, side * PI * 0.5) * Basis(Vector3.BACK, 0.25 * side), at + Vector3(side * (0.24 + gap), 0.17, 0.03 * side))
+	return Transform3D(Basis(Vector3.UP, side * PI * 0.5) * Basis(Vector3.BACK, 0.25 * side), at + Vector3(side * (0.24 + gap), 0.23, 0.03 * side))
 
 func _knock(pair: Dictionary) -> void:
 	if pair["catlak"] >= 2 or pair["bekler"] > 0.0:
@@ -474,11 +477,11 @@ func draw(s: Node3D, _delta: float) -> void:
 	for pair in hands:
 		if not s.seen(pair["at"], 14.0):
 			continue
-		var top: Vector3 = pair["at"] + Vector3(0, 0.33, 0)
+		var top: Vector3 = pair["at"] + Vector3(0, 0.4, 0)
 		for x: float in [-0.62, 0.62]: # Üstlerindeki buz.
 			out.now(Sprites.FROST, Sprites.FLAT, top + Vector3(x, 0, 0), 1.5, 0.0, Color(0.6, 0.86, 1.0, 0.3), 0.5, x)
 		for n: int in pair["catlak"]:
-			out.now(Sprites.CRACK, Sprites.FLAT, top + Vector3(0.12 - 0.3 * n, 0.02, 0.05), 1.2 + 0.5 * n, 0.0, Color(0.9, 0.98, 1.0, 0.85), 0.6, 0.7 + n * 2.1)
+			out.now(Sprites.CRACK, Sprites.FLAT, top + Vector3(0.55 - 1.05 * n, 0.02, 0.12), 1.1 + 0.3 * n, 0.0, Color(0.85, 0.95, 1.0, 0.5), 0.3, 0.7 + n * 2.1)
 		if pair["t"] >= 1.0: # Parmakların değdiği yerde buz bulanıktır.
 			out.now(Sprites.MIST, Sprites.FLAT, top + Vector3(0, 0.03, 0), 0.75, 0.0, Color(0.95, 0.97, 1.0, 0.5), 0.5)
 			out.now(Sprites.GLOW, Sprites.FLAT, top + Vector3(0, 0.04, 0), 0.9, 0.0, Color(GOLD, 0.3 + 0.06 * sin(t.clock * 1.6)), 1.0)

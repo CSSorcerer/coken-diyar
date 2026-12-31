@@ -13,7 +13,7 @@ bpy.ops.import_scene.gltf(filepath=str(ROOT / "assets/models/MDL_080.glb"))
 KIT = {o.name: o for o in bpy.data.objects if o.type == 'MESH'}
 BOYA = KIT["moloz_0"].data.materials[0]
 # Atlas yamaları (1024 üstünden, y yukarıdan): x0, y0, x1, y1
-BUZ, KAR, KOYU, TAHTA, PAS, DERI, BEZ = (534, 790, 600, 848), (533, 704, 601, 756), (676, 897, 716, 930), (412, 848, 470, 926), (613, 513, 662, 528), (727, 306, 772, 356), (222, 578, 292, 658)
+BUZ, KAR, KOYU, TAHTA, PAS, DERI, BEZ = (534, 790, 600, 848), (390, 312, 426, 350), (676, 897, 716, 930), (412, 848, 470, 926), (613, 513, 662, 528), (727, 306, 772, 356), (222, 578, 292, 658)
 TAS = (532, 634, 600, 692)
 GUNES, SAFAK, YAPRAK, TAC = light("gunes", "ffd27a"), light("safak", "ff8a32"), light("yaprak", "3f6a38"), light("tac", "ffb45a")
 
@@ -123,7 +123,7 @@ birles("kafes", o)
 birles("kafes_aski", [boru([((0, 0, -.05), .09), ((.02, 0, 1.2), .075), ((0, 0, 2.3), .07)], TAHTA, 7), boru([((0, 0, 2.15), .055), ((.6, 0, 2.2), .045)], TAHTA, 5), boru([((0, 0, 1.75), .035), ((.38, 0, 2.17), .035)], TAHTA, 5), boru([((.55, 0, 2.18), .014), ((.55, 0, 2.08), .014)], PAS, 4), yigin((.05, 0, 0), .9, 1), yigin((-.1, .25, 0), .7)])
 
 # 28: iki işçi. Kar altından açılmış buz penceresi; içindeki iki kol ayrı parçadır, buz çatlayınca birbirine kayar.
-o = [kutu((2.7, 1.5, .06), KOYU, (0, 0, .02))]
+o = [kutu((2.7, 1.5, .1), KOYU, (0, 0, .05))]
 for k in range(16):
     a = math.tau * k / 16; w = R(.9, 1.15); o.append(top(R(.2, .3), KAR if k % 3 else BUZ, (math.cos(a) * 1.42 * w, math.sin(a) * .84 * w, .04), (1.25, 1, .7), 1, .3))
 birles("buz_cukur", o)

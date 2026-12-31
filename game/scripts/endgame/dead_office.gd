@@ -230,20 +230,16 @@ func hand_over() -> void:
 	var gold: int = journey.emanet_altin
 	bag.gold += gold
 	journey.emanet_altin = 0
-	var given := 0
-	var kept: Array = []
-	for item: Dictionary in journey.emanet:
-		if bag.add(item):
-			given += 1
-		elif bag.items.has(item.get("item", "")):
-			kept.append(item)
-	journey.emanet = kept
+	var out: Dictionary = bag.Parked.hand(journey.emanet, bag)
+	var given: int = out["verilen"]
+	var full: int = out["bekleyen"]
+	journey.emanet = out["kalan"] # Bu sürümün tanımadığı da postada kalır, söylenmez.
 	bag.changed.emit()
 	if given > 0 or gold > 0:
-		main.get_node("Emanetler").tell(tr("UI_OFFICE_HANDED") % [given, gold] + ("" if kept.is_empty() else " " + tr("UI_OFFICE_KEPT") % kept.size()))
+		main.get_node("Emanetler").tell(tr("UI_OFFICE_HANDED") % [given, gold] + ("" if full == 0 else " " + tr("UI_OFFICE_KEPT") % full))
 		Audio.event("al_esya", main.player.position)
-	elif not kept.is_empty():
-		main.get_node("Emanetler").tell(tr("UI_OFFICE_KEPT") % kept.size())
+	elif full > 0:
+		main.get_node("Emanetler").tell(tr("UI_OFFICE_KEPT") % full)
 	main.save_game()
 
 ## Görev alınınca dairenin geçit taşı uyanır.

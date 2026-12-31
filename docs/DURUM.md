@@ -1,7 +1,8 @@
 # DURUM
 Aşama: TAM SÜRÜM, Aşama 1 (Diablo 2 tarzı ARPG; 2026-12-27'de GDD çevrildi)
 Sıradaki kart: yok, GDD tamam. Kullanıcı telefonda oynar; bulduğu hatalar ve istekleri sıradaki iştir.
-Son yapılan: oyun yalnız İngilizce oldu, Türkçe adlar ve dil seçeneği kalktı (0.22.0, liste DECISIONS K-22).
+Son yapılan: kayıt güvenliği ve hata raporu (0.23.0, K-24): kaydedilemedi uyarısı, bozuk kaydı saklama, kaydı dosyaya alma ve yükleme, tanınmayan eşyayı saklama, raporu kopyala.
+Önceki: oyun yalnız İngilizce oldu, Türkçe adlar ve dil seçeneği kalktı (0.22.0, liste DECISIONS K-22).
 Yarım kalan: yok
 Açık hatalar: yok
 Kararlar: Godot 4.7.2 + Blender. Hedef Windows (en zayıfında da akıcı), kontrol fare + klavye (kullanıcı, 2026-12-27). Kullanıcı telefondan web linkiyle dener; dokunmatik deneme için kalır.
@@ -17,4 +18,4 @@ Notlar:
 - Denge botla ölçüldü, insan denemedi. Gerçek telefonda ve zayıf bilgisayarda ölçüm yok. BOS_005 yalnız planlıdır.
 - MAP_001'e girişten 3 sn sonra bir kez 1,4 sn'lik takılma görüldü, sebebi bulunmadı (tools/takilma.sh).
 - Web sesi: yollar `default_bus_layout.tres`te durur, kodda `add_bus` çağrılmaz (motor hatası sesi keser). Ölçüm: yayın adresi + `?ses=1`.
-- `yol4_oyun.gd` ara sıra rastlantıyla düşer (0.21.2 kodunda 14 koşuda 3): yeniden koş, sebebi bulunmadı.
+- `yol4_oyun.gd`nin ara sıra düşmesi 0.23.0'da çözüldü (sınamanın hatasıydı, bak SYSTEM_INVENTORY "Sınama notu").

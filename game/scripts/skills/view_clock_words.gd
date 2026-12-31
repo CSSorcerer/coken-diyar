@@ -1,11 +1,11 @@
 extends RefCounted
-## Saatçi'nin sözleri (GDD 16, 18). Dört boss'un dördü de onun durdurduğu dakikada kalmıştır; hepsinden sırayla özür diler, son sözü Halim'e söyler.
+## Saatçi'nin sözleri (GDD 16, 18). Dört boss'un dördü de (ve yürüyen ev) onun durdurduğu dakikada kalmıştır; hepsinden sırayla özür diler, son sözü Halim'e söyler.
 ## Sözler town.say ile görünür (view_nine_words.gd'nin yolu); Müdür'ün kendi cümlesini boss'un dosyaları söyler, burada yalnız cevabı vardır.
 
 const LOW := 0.25
 const LOW_WAIT := 90.0
 const TALK := { ## Boss -> [ilk söze kadar bekleme, orta sözün can oranı].
-	"BOS_001": [1.6, 0.5], "BOS_002": [5.0, 0.5], "BOS_003": [5.0, 0.5], "BOS_004": [6.5, 0.45]}
+	"BOS_001": [1.6, 0.5], "BOS_002": [5.0, 0.5], "BOS_003": [5.0, 0.5], "BOS_004": [6.5, 0.45], "BOS_006": [9.8, 0.5]}
 
 var main: Node
 var said := {} ## Bu karşılaşmada söylenenler.

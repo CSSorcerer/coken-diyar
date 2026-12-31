@@ -152,6 +152,8 @@ func way_on() -> String:
 
 func _open_way() -> void:
 	main.exit_at = main.room.farthest(main.start_at)
+	if main.traps.land.by.has("sokak"): # Oturan ev yolun üstünde kalmasın.
+		main.exit_at = main.traps.land.by["sokak"].way_out(main.exit_at)
 	main.room.protect(main.exit_at)
 	main.exit_marker.position = main.exit_at
 	main.exit_marker.visible = not main.town.inside

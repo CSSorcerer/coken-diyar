@@ -11,6 +11,8 @@ const Act4 := preload("res://game/scripts/fx/deaths_act4.gd")
 const Foreman := preload("res://game/scripts/fx/deaths_foreman.gd")
 const Vellum := preload("res://game/scripts/fx/deaths_vellum.gd")
 const Keeper := preload("res://game/scripts/fx/deaths_keeper.gd")
+const StreetView := preload("res://game/scripts/enemies/stray_house_view.gd")
+const House := preload("res://game/scripts/fx/deaths_house.gd")
 const Act2View := preload("res://game/scripts/enemies/act2_view.gd")
 const Act3View := preload("res://game/scripts/enemies/act3_view.gd")
 const Act4View := preload("res://game/scripts/enemies/act4_view.gd")
@@ -30,6 +32,8 @@ var vellum := Vellum.new()
 var foreman := Foreman.new()
 var deeds3 := Act3View.new() ## 3. bölüm canavarlarının yaptıkları.
 var deeds4 := Act4View.new() ## 4. bölüm canavarlarının yaptıkları.
+var street := StreetView.new() ## Adressiz Ev'nin yaptıkları.
+var house := House.new()
 var deeds := Act2View.new() ## 2. bölüm canavarlarının yaptıkları.
 
 func start() -> void:
@@ -39,6 +43,8 @@ func start() -> void:
 	deeds3.start(s)
 	deeds4.start(s)
 	foreman.start(s)
+	street.start(s)
+	house.start(s)
 	_gather()
 
 func enter() -> void:
@@ -47,6 +53,8 @@ func enter() -> void:
 	vellum.clear()
 	deeds.enter()
 	foreman.clear()
+	street.enter()
+	house.clear()
 	deeds3.enter()
 	deeds4.enter()
 	_gather()
@@ -78,6 +86,8 @@ func tick(delta: float) -> void:
 	deeds3.tick(delta)
 	deeds4.tick(delta)
 	foreman.tick(delta)
+	street.tick(delta)
+	house.tick(delta)
 	for n in range(_cooling.size() - 1, -1, -1):
 		var c := _cooling[n]
 		c["t"] += delta
@@ -140,6 +150,8 @@ func _died(at: Vector3, data: Dictionary, fell: bool) -> void:
 			vellum.begin(at, d)
 		"asansor":
 			foreman.begin(at, d)
+		"ev":
+			house.begin(at, d)
 		_:
 			Act4.kit(body).died(self, body, at, d)
 	if d.has("kor"):

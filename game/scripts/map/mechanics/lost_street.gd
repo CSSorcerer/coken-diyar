@@ -5,12 +5,14 @@ extends "res://game/scripts/map/mechanics/kind.gd"
 const House := preload("res://game/scripts/enemies/stray_house.gd")
 
 var plots := 0 ## Düşen parsel (sınama).
+var seat := Vector3.INF ## Evin oturduğu yer (fx/deaths_house.gd).
 var gloom := 0.0 ## Davetin kararması, 0-1.
 var _queue: Array[Dictionary] = [] ## Sırası gelince olacak: {"t", "fener"} ya da {"t", "karo"}.
 
 func clear() -> void:
 	_queue.clear()
 	gloom = 0.0
+	seat = Vector3.INF
 
 func turn(what: String) -> void:
 	match what:
@@ -90,20 +92,21 @@ func tick(delta: float) -> void:
 				_fall(job)
 
 ## Ölen evin ağırlığı üstündeki karodan kalkmaz: çöküş durur, kalan sokak kalır (fx/deaths_house.gd).
-func rest() -> void:
+func rest(house: Vector3) -> void:
+	seat = house
 	for job in _queue:
 		for tile: int in job.get("karo", []):
 			land.room.grid.gone.erase(tile)
 	_queue.clear()
 
 ## Yol, evin oturduğu yerde açılmaz: ona en uzak köşelerden biri (core/road.gd).
-func way_out(wanted: Vector3, house: Vector3) -> Vector3:
-	if land.flat(wanted, house) > 4.5:
+func way_out(wanted: Vector3) -> Vector3:
+	if seat == Vector3.INF or land.flat(wanted, seat) > 4.5:
 		return wanted
 	var best := wanted
 	for tile: int in land.room.grid.state.size():
 		var at: Vector3 = land.room.tile_center(tile)
-		if land.room.grid.state[tile] == land.TileGrid.SAGLAM and not land.room.grid.gone.has(tile) and land.flat(at, land.main.start_at) > 5.0 and land.flat(at, house) > land.flat(best, house):
+		if land.room.grid.state[tile] == land.TileGrid.SAGLAM and not land.room.grid.gone.has(tile) and land.flat(at, land.main.start_at) > 5.0 and land.flat(at, seat) > land.flat(best, seat):
 			best = at
 	return best
 

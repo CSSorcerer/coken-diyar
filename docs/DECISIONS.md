@@ -6,6 +6,11 @@ Kalıcı kararlar ve sebepleri. En yeni üstte. Bir karar değişirse eskisi sil
 
 **Yeni kayıt biçimi:** numara ve başlık, tarih, kim, karar, sebep, etkilediği sistemler.
 
+## K-23 Atılma sütundan ve duvardan geçmez
+- **Tarih:** 2026-12-30, 0.22.1. **Kim:** Geliştirme.
+- **Karar:** Beş kahramanın atılması da her kare hızında sütunda ve duvarda durur; Saatçi (CHR_005) ayrıcalıklı değildir. Boşluk aşılmaya devam eder. Işınlanma yetenekleri (SKL_224 gibi) bu kuralın dışındadır.
+- **Sebep:** `gdd/18` Saatçi için yalnız "anında atlar" der, sütundan söz etmez. 60 karede zaten geçmiyordu; 30 karede 60 denemenin 15'inde geçiyordu.
+
 ## K-22 Oyun yalnız İngilizcedir
 - **Tarih:** 2026-12-30, 0.22.0. **Kim:** Kullanıcı ("herhangi Türkçe herhangi bir ad varsa hepsini İngilizceye çevir. Hatta Türkçeyi tamamen sil. Türkçe dilini kaldır.").
 - **Karar:** Türkçe dil seçeneği, `tr` yazı sütunu ve Türkçe başlık resmi kaldırıldı. Ekrandaki kişi adları da İngilizcedir; yeni içerikte Türkçe kişi ya da yer adı kullanılmaz. K-12'nin yerini alır.

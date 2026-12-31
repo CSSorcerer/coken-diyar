@@ -44,7 +44,7 @@ H1-H6 0.21.3'te düzeltildi ([DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md)).
 
 ## Aşama 4: oynanış iyileştirmeleri
 
-- Eşya kilidi ve satılanı geri alma.
+- Eşya kilidi ve satılanı geri alma. (Yapıldı, 0.22.1)
 - Bölgeden çıkarken yerde değerli eşya kaldı uyarısı.
 - 25. seviyenin üstünde yeni ekler.
 - Altınla tekrar yetenek sıfırlama.

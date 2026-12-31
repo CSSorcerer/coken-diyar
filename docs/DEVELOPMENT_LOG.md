@@ -24,6 +24,13 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
+### 2026-12-31, 0.22.1: Eşya kilidi, geri alma, klavye odağı, lisans ekranı
+- Yapılan: eşya kilidi; satıcıda son sekiz satışı geri alma; değerli eşya yerde kalınca bölge silinmeden önce soru; menülerde klavye odağı ve kolla kaydırma; emeği geçenler ve lisanslar ekranı; `assets/KAYNAKLAR.md` tamamlandı, denetimi `tools/kaynak_denetle.py`.
+- Neden: kullanıcı oyundaki eksiklerin hepsinin yapılmasını istedi.
+- Dokunulan sistemler: eşya, tezgâh, satıcı, geçit, menüler. Kayda yalnız isteğe bağlı `kilit` anahtarı eklendi. Son seçimde oklar artık hemen seçmez, Enter onaylar.
+- Sınama ve sonucu: 389 birim sınaması, `kilit_oyun`, `klavye_oyun`, `dokunus`, `durus`, `eski`, `degis`, `boss2`, `son` hatasız. `dunya_oyun` 1 hata verir, 0.22.0'da da aynı.
+- Açık kalan: gerçek kol ve telefonda denenmedi. Oyunu kapatırken yerdeki eşya için uyarı yok.
+
 ### 2026-12-30: Derlemeye dört tam yürüyüş, tam kimlik kilidi
 - Yapılan: `tests/yuruyus.sh` (boss2, eski, degis, durus) derlemeye eklendi. Kimlik kilidi 120'den 989'a çıktı (946 etkin, 43 kaldırılmış; 2 planlı dışarıda). Python kitaplıklarının sürümü `tools/requirements.txt`te.
 - Neden: bütün sahneyi açan yürüyüşlerin yalnız dördü (yol3, yol4, dokunus, maymun, `run.gd` içinden) otomatik koşuyordu; belge hiçbirinin koşmadığını yazıyordu, düzeltildi.

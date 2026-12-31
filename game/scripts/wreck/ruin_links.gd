@@ -90,9 +90,7 @@ func _slam(at: Vector3, radius: float) -> void:
 	w.debris.scatter(at + Vector3(0, 0.2, 0), 14, 5.4, Vector3.ZERO, 1.1, 0.8)
 	w.puffs.dust(at, 7, radius * 0.9, Vector3.ZERO, 0.6)
 	w.marks.add(w.marks.RING, at, Vector2.ONE * radius * 3.4, 0.6, 0.0, w.puffs.tone)
-	if boss >= 0 and w.swarm.defs[w.swarm.kind[boss]].has("tas_dusmez"): # Açık sokağın üstünde düşecek taş yoktur.
-		return
-	if w.rng.randf() < float(w.cfg["boss"]["darbe_tas_sans"]):
+	if (boss < 0 or not w.swarm.defs[w.swarm.kind[boss]].has("tas_dusmez")) and w.rng.randf() < float(w.cfg["boss"]["darbe_tas_sans"]):
 		w.fallers.drop_near(at, [2.0, 5.0])
 
 ## 2. evre: kenardaki fenerler ve sütunlar sırayla yıkılır. 3. evre: daralan arenaya taş yağar.
@@ -104,8 +102,7 @@ func _stage(stage: int) -> void:
 	w.breakables.strike(center, 3.0, w.cfg["guc"]["boss"])
 	w.puffs.dust(center, 8, 2.2, Vector3.ZERO, 0.6)
 	if stage == 2:
-		var own: Dictionary = w.swarm.defs[w.swarm.kind[w.swarm.boss_index()]]
-		var lamps: Array = _props(func(p: Dictionary) -> bool: return p["tur"] == "fener" and not p.has("kirik") and not own.has("isik_zaaf") and not own.has("tas_dusmez")) # Sokağın fenerini map/mechanics/lost_street.gd söndürür. Işıktan zayıflayan boss'un lambaları devrilmez, söner: yeniden yakılacak.
+		var lamps: Array = _props(func(p: Dictionary) -> bool: return p["tur"] == "fener" and not p.has("kirik") and not ["isik_zaaf", "tas_dusmez"].any(func(key: String) -> bool: return w.swarm.defs[w.swarm.kind[w.swarm.boss_index()]].has(key))) # Sokağın fenerini map/mechanics/lost_street.gd söndürür. Işıktan zayıflayan boss'un lambaları devrilmez, söner: yeniden yakılacak.
 		var pillars: Array = _rim().slice(0, int(cfg["evre2_sutun"]))
 		for n in mini(int(cfg["evre2_fener"]), lamps.size()):
 			# Birer atlayarak: arena büsbütün karanlık kalmaz.

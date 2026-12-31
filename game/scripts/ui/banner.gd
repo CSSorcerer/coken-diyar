@@ -56,7 +56,7 @@ func _draw_level() -> void:
 	var t := LEVEL_TIME - _level_left
 	var a := fade(_level_left, LEVEL_TIME)
 	var press := 1.0 + pow(maxf(1.0 - t / 0.28, 0.0), 2.0) * 1.6
-	var mid := Vector2(size.x * 0.5, size.y * (0.46 if main.town.talk_button.visible else 0.2))
+	var mid := Vector2(size.x * 0.5, size.y * (0.46 if main.town.talk_button.visible else 0.2) - (Kit.Legible.zoom - 1.0) * 40.0) # Büyüyen alt satır hikâye satırına inmesin.
 	Kit.draw(self, "serit", Rect2(mid + Vector2(-300, 24), Vector2(600, 88)), Color(1, 1, 1, a))
 	Kit.draw_turned(self, "muhur_ust", mid - Vector2(0, 26), Vector2(118, 118) * press, -0.12, Color(1, 1, 1, a))
 	Kit.write(self, mid + Vector2(-60, -10), str(_level), 120, 48, Color(1, 0.9, 0.7, a if t > 0.2 else 0.0), HORIZONTAL_ALIGNMENT_CENTER, true)

@@ -16,7 +16,7 @@ func _ready() -> void:
 func add(at: Vector3, amount: float) -> void:
 	if numbers.size() >= MAX_NUMBERS:
 		numbers.pop_front()
-	numbers.append({"pos": at + Vector3(0, 1.1, 0), "text": str(roundi(amount)), "left": LIFE, "renk": next.get("renk", Color(1.0, 0.88, 0.58)), "boy": next.get("boy", 26)})
+	numbers.append({"pos": at + Vector3(0, 1.1, 0), "text": str(roundi(amount)), "left": LIFE, "renk": next.get("renk", Color(1.0, 0.88, 0.58)), "boy": roundi(next.get("boy", 26) * Kit.Legible.zoom)})
 	next = {}
 
 func _process(delta: float) -> void:

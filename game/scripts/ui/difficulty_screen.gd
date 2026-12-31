@@ -156,16 +156,16 @@ func _write(ci: Control, n: int, pass_: int) -> void:
 	var at := _slip(n).position
 	var ink := Color(Kit.INK, 1.0 if is_open(n) else 0.8)
 	match pass_:
-		0: Kit.write(ci, at + Vector2(30, 158), tr(rules_name(id)), 330, 38, Kit.WAX if is_open(n) else ink, HORIZONTAL_ALIGNMENT_LEFT, true, false)
-		1: Kit.write(ci, at + Vector2(30, 190), tr(rules_name(id) + "_SUB"), 330, 20, Color(ink, 0.75), HORIZONTAL_ALIGNMENT_LEFT, false, false)
+		0: Kit.write(ci, at + Vector2(30, 158), tr(rules_name(id)), 330, 38, Kit.WAX if is_open(n) else ink, HORIZONTAL_ALIGNMENT_LEFT, true, false, 1.0)
+		1: Kit.write(ci, at + Vector2(30, 190), tr(rules_name(id) + "_SUB"), 330, 20, Color(ink, 0.75), HORIZONTAL_ALIGNMENT_LEFT, false, false, 33.0)
 		2:
 			for k in TAKES.size():
 				var y := 232.0 + k * 33
-				Kit.write(ci, at + Vector2(32, y), tr(TAKES[k]), 230, 18, Color(ink, 0.85), HORIZONTAL_ALIGNMENT_LEFT, false, false)
+				Kit.write(ci, at + Vector2(32, y), tr(TAKES[k]), 230 if Kit.Legible.zoom == 1.0 else 196, 18, Color(ink, 0.85), HORIZONTAL_ALIGNMENT_LEFT, false, false)
 				Kit.write(ci, at + Vector2(230, y), _value(TAKES[k], id), 122, 18, Kit.WAX if n > 0 and is_open(n) else ink, HORIZONTAL_ALIGNMENT_RIGHT, false, false)
 		3:
 			var told := _new_traits(n)
-			Kit.write_lines(ci, at + Vector2(32, 406 if Kit.phone else 397), (tr("UI_DIFF_ROW_TRAITS") % told) if told != "" else tr("UI_DIFF_FIRST"), 322, 15, 4 if Kit.phone else 2, Color(ink, 0.85))
+			Kit.write_lines(ci, at + Vector2(32, 406 if Kit.phone else 397), (tr("UI_DIFF_ROW_TRAITS") % told) if told != "" else tr("UI_DIFF_FIRST"), 322, 15, 4 if Kit.phone else 2, Color(ink, 0.85), "", 116.0 if Kit.phone else 46.0)
 
 static func rules_name(id: String) -> String:
 	return Difficulty.rules()[id]["ad"]

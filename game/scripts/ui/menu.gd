@@ -4,6 +4,7 @@ extends Control
 const Settings := preload("res://game/scripts/core/settings.gd")
 const KeysScreen := preload("res://game/scripts/ui/keys_screen.gd")
 const HeroSelect := preload("res://game/scripts/ui/hero_select.gd")
+const CareScreen := preload("res://game/scripts/ui/care_screen.gd")
 const CreditsScreen := preload("res://game/scripts/ui/credits_screen.gd")
 const DifficultyScreen := preload("res://game/scripts/ui/difficulty_screen.gd")
 const Save := preload("res://game/scripts/core/save.gd")
@@ -21,6 +22,7 @@ var _letter := false ## Ayar mektubu açık mı.
 var _row := 0
 var _keys := KeysScreen.new()
 var _heroes := HeroSelect.new()
+var _care := CareScreen.new() ## Kaydı dosyaya verme, dosyadan alma, hata bildirimi.
 var _credits := CreditsScreen.new()
 var _scene := MenuScene.new()
 var tiers := DifficultyScreen.new() ## Zorluk seçimi; geçit haritası da bunu açar.
@@ -32,6 +34,7 @@ func _ready() -> void:
 	open_button = Kit.button(self, "", Rect2(24, 192, 72, 72), open.bind(false), "Duz")
 	get_parent().add_child.call_deferred(_keys)
 	get_parent().add_child.call_deferred(_heroes)
+	get_parent().add_child.call_deferred(_care)
 	get_parent().add_child.call_deferred(_credits)
 	_heroes.tiers = tiers
 	tiers.name = "Zorluk"
@@ -83,7 +86,8 @@ func on_title() -> bool:
 
 func _quit() -> void:
 	get_tree().call_group("kayit", "save_game")
-	get_tree().quit()
+	if not preload("res://game/scripts/ui/save_notice.gd").hold_quit(): # Yazılamadıysa ilk basış uyarır.
+		get_tree().quit()
 
 func open(title: bool) -> void:
 	if _panel or get_tree().paused:
@@ -175,6 +179,15 @@ func _build_letter(stage: Control) -> void:
 			Settings.change("tam_ekran", not Settings.is_full()))
 	if Settings.has_window():
 		Kit.button(stage, tr("UI_KEYS"), _next_row(), _open_keys, "Satir", 22)
+	Kit.button(stage, tr("UI_CARE"), _next_row(), _open_care, "Satir", 22)
+
+func _open_care() -> void:
+	close()
+	_care.on_close = open.bind(_title)
+	_care.on_lost = func() -> void:
+		skip = false
+		Packs.open_hero(Save.active_class(), get_tree().reload_current_scene, true)
+	_care.open()
 
 func _open_keys() -> void:
 	close()

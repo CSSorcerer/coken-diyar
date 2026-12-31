@@ -46,7 +46,7 @@ Sınır: ana paket inerken ≤ 18 MB (`index.pck.bin`, gzip), her perde paketi �
 - Sürüm 2 (`core/roster.gd`): `save_version`, `game_version`, `secili`, `sonraki`, `sandik` (ortak), `kahramanlar` (no, ad, oynama süresi, sınıf, seviye, tecrübe, nitelik, yetenek, envanter, kuşanılan, altın, görevler, geçitler). Ayarlar ayrı dosyadadır. Sürüm 1 (tek kahraman) açılırken çevrilir, eski dosya `save_v1.json` olarak da durur.
 - Kasabaya girişte, seviye atlayınca ve çıkışta kaydedilir. Geçici dosyaya yaz → eskisini `save.bak` yap → adını değiştir. Bozuksa yedeği aç.
 - Format değişince `migrations.gd` + `tests/kayitlar/vN.json` testi.
-- Bilinmeyen kimlik: atla, logla. `deprecated`: `replaced_by`ye çevir.
+- Bilinmeyen eşya, ek ve taş: `kenar`da sakla, tanınınca geri koy (0.23.0). Bilinmeyen yetenek: atla. `deprecated`: `replaced_by`ye çevir.
 
 ## Test ve derleme (hazır ve denendi)
 - `tests/run.gd`: `test_` ile başlayan her fonksiyon çalışır. Autoload adlarına değil, script'i `load()` ederek eriş.

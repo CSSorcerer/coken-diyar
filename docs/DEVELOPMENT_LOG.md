@@ -29,6 +29,7 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 - Neden: kademe ve tehlike yalnız renkle anlatılıyordu, yazı boyu ayarı yoktu.
 - Dokunulan sistemler: arayüz yazısı, ayarlar, eşya tahtası, yerdeki ad ve tehlike işareti (`leke.gdshader`).
 - Sınama ve sonucu: birim sınamaları ve kilit, klavye, eski, degis, durus, boss2 yürüyüşleri hatasız. `ekran_duzen` dört en-boyda, üç boyda: fare 0 kusur, dokunma 1 (haritada iki ad birbirine değer).
+- Ayrıca: `yol4_oyun.gd` rastlantıyla düşüp 0.22.2'nin yayınını durdurdu; sınama düzeltildi (sebebi SYSTEM_INVENTORY'de). 0.22.2 bu sürümle birlikte yayınlandı.
 - Açık kalan: gerçek telefon ve ekran kartında ölçülmedi. Bir düzen koşusunda motor bir kez çöktü (signal 11), 20 tekrarda dönmedi, sebebi bulunmadı.
 
 ### 2026-12-31, 0.22.2: Eşya kilidi, geri alma, klavye odağı, lisans ekranı

@@ -24,7 +24,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 | H5 | Saatçi'nin "basılı tut" yeteneği (SKL_236) sağ tıkla erken bırakılamaz | `S/player/mouse_control.gd`, `S/skills/kinds/saatci.gd` | Sağ tuş da izlenir; kısa tık zayıf vurur |
 | H6 | Web: sayfa açıkken yeni sürüm yayınlanır ve kahraman paketi inmemişse açılış beklemede kalır | `S/core/boot.gd _hero_here`, `S/core/packs.gd` | Yenileme düğmesi çıkar; yeni dosya daha kısaysa da (416) hemen anlaşılır |
 
-**Sınama notu:** `yol4_oyun.gd` (hızlı sınamada `test_konak4_yuruyusu`) ara sıra rastlantıyla düşer: 0.21.2 kodunda 14 koşuda 3, 0.21.3'te 14 koşuda 1. Sebebi bulunmadı, düzeltilmedi.
+**Sınama notu:** `yol4_oyun.gd` rastlantıyla düşüyordu, sebebi sınamaydı ve 0.22.3'te düzeldi: bazı haritada közler emir yığınını kâğıt dönmeden yakıyordu, bir de aynı karede gelen ikinci söz ilkini siliyordu. Düşüren haritada eski sınama 6/6 düştü, yenisi 6/6 geçti; rastgele 60 koşu temiz.
 
 **Sınama notu:** `dunya_oyun.gd` bir hata verir (`köyün yazıları: ["SIGN_01"]`); 0.22.0'da da aynı. Oyunun mu sınamanın mı yanlış olduğu bilinmiyor, düzeltilmedi.
 

@@ -1,0 +1,32 @@
+{
+ "id": "ITM_234",
+ "ad": "Paspas",
+ "yuva": "ayakkabi",
+ "seviye": 32,
+ "gerekli_seviye": 24,
+ "temel": {
+  "stat": "hiz",
+  "artis": 0.15
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "simge": {
+  "tur": "slippers",
+  "renk": "a07848",
+  "malzeme": "coir"
+ },
+ "sabit": {
+  "direnc_buz": 0.25,
+  "savunma": 7,
+  "can": 0.1
+ },
+ "resim": "ESYA",
+ "yalniz_boss": "BOS_006",
+ "etki": {
+  "tur": "atilma_kolisi",
+  "hasar": 60,
+  "yaricap": 2.4
+ }
+}

@@ -174,5 +174,14 @@
   "halka_sn": 0.45,
   "kasnak_m": 9.6,
   "gobek_m": 5.8
+ },
+ "tasnif": {"cokme_ara_sn": 0.13},
+ "sokak": {
+  "kalan_fener": 4,
+  "yakma_sn": 1.0,
+  "fener_ara_sn": 0.3,
+  "halka": 2,
+  "parsel_sn": 0.32,
+  "karart": 0.68
  }
 }

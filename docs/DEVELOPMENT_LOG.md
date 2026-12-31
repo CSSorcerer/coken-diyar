@@ -24,6 +24,13 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
+### 2026-12-31, 0.24.0: İki ek boss
+- Ne: BOS_005 The Sorting Engine (Dead Letter Office, her 5. kat; MAP_030, QST_030, ITM_230-232) ve BOS_006 No Fixed Address (Nightmare/Hell; MAP_031, QST_031, ENM_045, ITM_233-235). Kendi modelleri (MDL_130-132), 40 ses, 4 müzik, ölüm sahneleri, paket 6.
+- Neden: kullanıcı planlı iki boss'un yapılmasını istedi; tasarım geliştirmenindir (K-25).
+- Sınama: `hizli.sh`, `boss5_oyun` (beş kahraman, üç zorluk), `boss6_oyun` (beş kahraman Nightmare ve Hell; birleştirmeden sonra beşi), `boss2`, `boss3`, `sonrasi`, `son`, `eski`, `degis`. Bot süreleri: makine Normal 106-144, Nightmare 59-170, Hell 50-107 sn; ev Nightmare 59-158, Hell 57-189 sn. En ağır tek darbe canın %34'ü.
+- İş sırasında düzeltilen: ayıklama hamlesindeki `kez` motorun dövüş boyu hakkıyla karışıyordu, asıl hamle dövüşte en çok 3 kez geliyordu (`dalga` oldu).
+- Açık kalan: insan oynamadı; sesler kulakla dinlenmedi; gerçek telefon ve zayıf bilgisayarda denenmedi. `boss4_oyun` ana dalda da düşüyor.
+
 ### 2026-12-31, 0.23.3: Yazı boyu ve renk körlüğü işaretleri
 - Yapılan: Ayarlar'a Readability sayfası: üç yazı boyu ve renk körlüğü işaretleri (nadirlik baklavaları ve sözcüğü, ▲▼ karşılaştırma, can artı / mana baklava, taralı ve çift konturlu tehlike).
 - Neden: kademe ve tehlike yalnız renkle anlatılıyordu, yazı boyu ayarı yoktu.

@@ -1,0 +1,15 @@
+{
+ "id": "QST_030",
+ "ad": "Eksik Mektup",
+ "veren": "NPC_012",
+ "tur": "oldur",
+ "hedef": "BOS_005",
+ "sayi": 1,
+ "odul": {
+  "altin": 4000,
+  "esya": "benzersiz"
+ },
+ "harita": "MAP_020",
+ "en_az_kat": 1,
+ "sonra_boss": "BOS_004"
+}

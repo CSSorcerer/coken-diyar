@@ -34,6 +34,10 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 
 **Sınama notu:** `dunya_oyun.gd` bir hata verir (`köyün yazıları: ["SIGN_01"]`); 0.22.0'da da aynı. Oyunun mu sınamanın mı yanlış olduğu bilinmiyor, düzeltilmedi.
 
+**Düzeltildi (0.24.0):** Ice Mine makası haritaların ~%2'sinde çıkışın 1,35 m dibine düşüyordu ve kullanılamıyordu (`S/town/reach.gd find`); artık yakın olanın düğmesi çıkar. Sınama: `yol3_oyun.gd`.
+
+**Sınama notu:** `boss4_oyun.gd` 0.23.0 ana dalında da "okunan sayfa: 5" diye düşüyor (2026-12-31, 2 koşuda 2). Sınama 4 sayfa bekliyor; sebebi araştırılmadı, düzeltilmedi.
+
 ## 1. Açılış ve sahneler: çalışıyor
 - **Dosyalar:** `S/core/boot.gd`, `main.gd`, `warm.gd`, `packs.gd`, `tools/web/kabuk.html`.
 - **Bağlı olduğu:** paketler, kayıt, modeller, bütün sistemler.
@@ -74,7 +78,8 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 - **Koru:** Toslayan (ENM_003) arada kalıcı delik varken hücum etmez, yerinde duran kahramanın önünde kıyıda frenler, arkadaşını deliğe savurmaz; kıyıda çekilen kahraman onu yine düşürür (`bolum_bosluk.gd`). 2-4. perdenin hücumcuları ölçülmedi.
 - **Hız:** ekran dışında uyuyan canavar 4 karede bir yürür ve canlandırılmaz, uyanması her karede sınanır (`denge.json: akil.uyku_aralik, uyku_adim_sn`).
 - **Borç:** yol bulma yok. Durum anahtarları düz yazı. `s.packs`ta gizli sayılar. Canavar hücumları (`brain.gd`, `act2_log.gd`, `act3_beast.gd`, `act4_brass.gd`, `moves/hamle.gd`) yalnız varılan noktaya bakar; düşük karede sütundan geçip geçmedikleri denenmedi. BOS_001 ayrı beyin kullanır.
-- **Sınama:** `boss2_oyun.gd`, `boss3_oyun.gd`, `boss4_oyun.gd`.
+- **Ek bosslar (BOS_005, BOS_006, K-25):** kuralları `S/enemies/sorting_engine.gd`, `stray_house.gd` (`boss_moves.gd OWN`), görüntüleri `*_view.gd`, ölümleri `S/fx/deaths_engine.gd`, `deaths_house.gd`, yerleri `S/map/mechanics/sorting_floor.gd`, `lost_street.gd`, dairedeki salon `S/endgame/office_hall.gd`, liste `data/perdeler.json ek_bosslar`. **Koru:** güvenli yerin yürüyerek yetişilir olması, ana yolu kapatmamaları.
+- **Sınama:** `boss2_oyun.gd`, `boss3_oyun.gd`, `boss4_oyun.gd`, `boss5_oyun.gd`, `boss6_oyun.gd`; `tests/bolum_ekboss.gd`, `bolum_makine.gd`, `bolum_ev.gd`.
 
 ## 7. Envanter ve eşya: çalışıyor
 - **Dosyalar:** `S/items/`, `S/ui/inventory_screen.gd`, `town_screen.gd`, `bench_screen.gd`, `data/items`, `data/run_sozleri.json`.
@@ -168,7 +173,6 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 |---|---|---|
 | Hata günlüğü (`Log`) | Yok, planda var | gdd/11, gdd/13 |
 | Olay yolu (`Events`) | Yok, planda var | gdd/11 |
-| BOS_005, BOS_006 | Yok, kayıtta "planlı" | `data/id_registry.json` |
 | Bulut kaydı (dosyaya alma 0.23.0'da var) | Yok, planda bulunamadı | kod ve belge araması |
 | Başarımlar, oynanış istatistiği | Yok, planda bulunamadı | kod ve belge araması |
 | Tarifle üretim, oyuncu takası | Yok, planda bulunamadı | kod ve belge araması |
@@ -178,4 +182,4 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 
 ## Sayılar
 
-5 kahraman · 126 etkin yetenek · 215 eşya · 28 düşman dosyası · 60 oda · 2.058 yazı · 991 kimlik (946 etkin, 43 kaldırılmış, 2 planlı) · 376 birim sınaması · 15 betikte tam yürüyüş.
+5 kahraman · 126 etkin yetenek · 221 eşya · 29 düşman dosyası · 60 oda · 2.199 yazı · 1.049 kimlik (1.006 etkin, 43 kaldırılmış) · 452 birim sınaması · 22 betikte tam yürüyüş.

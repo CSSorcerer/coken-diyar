@@ -1,0 +1,32 @@
+{
+ "id": "ITM_233",
+ "ad": "Boş Kapı Numarası",
+ "yuva": "muska",
+ "seviye": 32,
+ "gerekli_seviye": 24,
+ "temel": {
+  "stat": "can",
+  "artis": 0.2
+ },
+ "boyut": [
+  1,
+  1
+ ],
+ "simge": {
+  "tur": "amulet",
+  "renk": "c8d0c0",
+  "malzeme": "enamel"
+ },
+ "sabit": {
+  "direnc_hepsi": 0.1,
+  "toparlanma": 0.15,
+  "savunma": 8
+ },
+ "resim": "ESYA",
+ "yalniz_boss": "BOS_006",
+ "etki": {
+  "tur": "son_nefes",
+  "bekleme": 90,
+  "can": 0.3
+ }
+}

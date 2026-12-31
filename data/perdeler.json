@@ -1,5 +1,9 @@
 {
  "not": "Perdelerin yolu (GDD 17). konak: perdenin güvenli yeri, boşsa Fenerli Köy. gecitler: taşı olan bölgeler, sırayla. ilk: konağın kapısından çıkılan bölge. ayrac: açılış ve kapanış ekranının resmi (tools/arayuz/yol.py).",
+ "ek_bosslar": [
+  {"boss": "BOS_005", "harita": "MAP_030", "gorev": "QST_030"},
+  {"boss": "BOS_006", "harita": "MAP_031", "gorev": "QST_031", "perde": 2, "konak": "MAP_011", "sessizlik_sn": 9.0}
+ ],
  "perdeler": [
   {"perde": 1, "konak": "", "ilk": "MAP_009", "gecitler": ["MAP_009", "MAP_001", "MAP_007"], "arena": "MAP_008", "boss": "BOS_001"},
   {"perde": 2, "konak": "MAP_011", "ilk": "MAP_012", "gecitler": ["MAP_002", "MAP_013"], "arena": "MAP_014", "boss": "BOS_002", "sessizlik_sn": 9.6},

@@ -6,6 +6,13 @@ Kalıcı kararlar ve sebepleri. En yeni üstte. Bir karar değişirse eskisi sil
 
 **Yeni kayıt biçimi:** numara ve başlık, tarih, kim, karar, sebep, etkilediği sistemler.
 
+## K-25 İki ek boss ana yolun dışındadır
+- **Tarih:** 2026-12-31, 0.24.0. **Kim:** Kullanıcı ikisinin yapılmasını istedi, ayrıntı vermedi; tasarımın tamamı Geliştirme.
+- **Karar:** BOS_005 The Sorting Engine, Dead Letter Office'in her beşinci katındadır (görev QST_030). BOS_006 No Fixed Address yalnız Nightmare ve Hell'dedir: Mother Vellum yenilince Edric'in QST_031'i MAP_031'in taşını uyandırır. İkisi de yenilmeden oyun biter; hikâyeyi, perdeleri ve sonları değiştirmez.
+- **Sebep:** kimlikler planlıydı ama bütün perdeler doluydu. Biri oyun sonunu, öteki tekrar oynayışı zenginleştirir.
+- **Kurallar:** güvenli yer altın yanar ve yürüyerek yetişilir. Ek boss köyün nüfusuna sayılmaz (`core/world.gd`). Benzersizleri yalnız kendilerinden düşer (`yalniz_boss`). MAP_031 ayrı web paketidir (paket 6).
+- **Etkiler:** boss, oyun sonu, görev, ganimet, seyahat, paketler.
+
 ## K-24 Oyuncunun kaydı hiçbir durumda sessizce kaybolmaz
 - **Tarih:** 2026-12-31, 0.23.0. **Kim:** Kullanıcı istedi (eksik listesi), ayrıntıyı geliştirme seçti.
 - **Karar:** Açılamayan ya da daha yeni sürümlü dosya `save_kept_<neden>_<özet>.json` adıyla saklanır; saklanamazsa üstüne yazılmaz. Tanınmayan eşya kayıtta kenarda durur. Yazma hatası oyuncuya söylenir. Saklanan dosyalar kendiliğinden silinmez.

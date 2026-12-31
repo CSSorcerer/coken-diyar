@@ -17,6 +17,5 @@ Notlar:
 - Bütün sahneli yürüyüşler: tests/{yol3,yol4,son,boss2,boss3,boss4,durus}_oyun.gd (--fixed-fps 60, temiz kayıt).
 - `s.packs` anahtarları: act4 -7 ve -9, son boss -11; yeni kural başka sayı alsın.
 - Denge botla ölçüldü, insan denemedi. Gerçek telefonda ve zayıf bilgisayarda ölçüm yok. BOS_005 yalnız planlıdır.
-- MAP_001'e girişten 3 sn sonra bir kez 1,4 sn'lik takılma görüldü, sebebi bulunmadı (tools/takilma.sh).
 - Web sesi: yollar `default_bus_layout.tres`te durur, kodda `add_bus` çağrılmaz (motor hatası sesi keser). Ölçüm: yayın adresi + `?ses=1`.
 - `yol4_oyun.gd`nin ara sıra düşmesi 0.23.0'da çözüldü (sınamanın hatasıydı, bak SYSTEM_INVENTORY "Sınama notu").

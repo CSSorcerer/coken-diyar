@@ -58,8 +58,8 @@ func _process(_delta: float) -> bool:
 		_since = n
 	if left > first * 0.05 and (n - _since < 2700 or first < 5) and n < int(float(args[5]) if args.size() > 5 else 8.0) * 3600:
 		return false
-	print("BOT %s %s %s sv%s eşya%s: %d canavardan %d kaldı, %.1f dk, ölüm %d, iksir %d, giden can %%%d, en kötü saniye %%%d, sonunda sv%d, altın %d, eşya %d" % [
-		args[0], args[1], main.class_id, args[2], args[3], first, left, n / 3600.0, deaths, drunk, roundi(lost * 100), roundi(worst * 100), main.hero.level, main.inventory.gold, main.inventory.bag.size()] + (" güçler %s kemer %d" % [rang, main.inventory.belt_size] if not rang.is_empty() else ""))
+	print("BOT %s %s %s sv%s eşya%s: %d canavardan %d kaldı, %.1f dk (son ölen %.1f), ölüm %d, iksir %d, giden can %%%d, en kötü saniye %%%d, sonunda sv%d, altın %d, eşya %d" % [
+		args[0], args[1], main.class_id, args[2], args[3], first, left, n / 3600.0, _since / 3600.0, deaths, drunk, roundi(lost * 100), roundi(worst * 100), main.hero.level, main.inventory.gold, main.inventory.bag.size()] + (" güçler %s kemer %d" % [rang, main.inventory.belt_size] if not rang.is_empty() else ""))
 	quit()
 	return true
 
@@ -152,7 +152,7 @@ func _play() -> void:
 		way = _toward(near[0])
 	p.steer = way
 	if OS.has_environment("ATIL") and p.cooldown_left <= 0.0 and gap < 3.6 and n % 12 == 0:
-		var goal := p.position - Vector3(out.x, 0, out.y) * p.dash_distance
+		var goal: Vector3 = p.position - Vector3(out.x, 0, out.y) * p.dash_distance
 		if main.room.is_solid(goal) and not main.room.is_blocked(goal):
 			p.face(-out)
 			p.step(0.0, Vector2.ZERO, true)

@@ -60,13 +60,13 @@ TP, TR, TY, TZ_ = .2042, .26, -.66, .315; TL = TP * 6 # Palet: adım, yarıçap,
 HK, HA, HB = V((0, -1.04, 1.02)), V((0, -.915, .83)), V((0, -.690, .83)) # Kapak menteşesi, merdaneler
 MM = V((0, -.80, .955)); MN = V((0, -.22, 1)).normalized() # Haznedeki son mektup
 SH, EL, WR = V((-.90, -.05, 1.95)), V((-1.55, .15, 2.46)), V((-1.30, -.78, 1.50)); TD = V((.05, -.40, -.92)).normalized() # Tırmık kolu
-PB, PX_ = V((.86, -.16, 1.62)), V((1.36, -.18, 0)) # Pres kolu ve ekseni
+PB, PX_ = V((.86, -.30, 1.62)), V((1.40, -.44, 0)) # Pres kolu ve ekseni
 DC = V((0, -2.0, 1.75)) # Yelpaze destesinin yayı
 
-def derin(m, taban=.16, y0=-.21, y1=.03):
+def derin(m, taban=.10, y0=-.17, y1=.03):
     """Gözün dibi karanlık, ağzı aydınlık: yatık düzleme olan derinlik boyaya işlenir."""
     golgesiz(m); d = Dugum(m); c, h = d.boya(); geo = d.nt.nodes.new("ShaderNodeNewGeometry"); rel = d.n("ShaderNodeVectorMath", "SUBTRACT", i0=geo.outputs["Position"], i1=P0).outputs[0]
-    q = d.n("ShaderNodeVectorMath", "DOT_PRODUCT", i0=rel, i1=EN).outputs["Value"]; k = d.M("ADD", taban, d.M("MULTIPLY", d.S(q, y0, y1), 1 - taban)); return d.bitir(d.n("ShaderNodeVectorMath", "SCALE", i0=c).outputs[0] if False else d.X(k, (0.004, .003, .006), c), h)
+    q = d.n("ShaderNodeVectorMath", "DOT_PRODUCT", i0=rel, i1=EN).outputs["Value"]; k = d.M("ADD", taban, d.M("MULTIPLY", d.S(q, y0, y1), 1 - taban)); return d.bitir(d.X(k, (0.004, .003, .006), c), h)
 
 def band(yol_, w, kal, mat):
     """Kapalı kayış: yol_ (x, z) noktaları; dış, iç ve ön yüz."""
@@ -84,16 +84,15 @@ def makine():
     WOOD = paint("a_ceviz", "1c0c07", "5c311b", "b06e3c", scale=1.5, stroke=(2.6, 2.6, .30), bump=.7, edge=1.0, crack=.25, stain="3a1c2a"); WOODX = paint("a_ceviz_yatay", "1c0c07", "643720", "bc7844", scale=1.5, stroke=(.30, 2.6, 2.6), bump=.7, edge=1.0, crack=.2); PANEL = paint("a_ayna", "120806", "3c2016", "7c4a2c", scale=1.6, stroke=(2.4, 2.4, .35), bump=.5, edge=.9)
     BRASS = paint("a_pirinc", "3a200a", "aa7628", "ffd880", scale=1.9, edge=1.0, bump=.35, crack=.1, stain="2a6a5a"); OLD = paint("a_pirinc_eski", "2a1a0c", "7e5a28", "dcae62", scale=2.2, edge=1.0, bump=.5, stain="1a5a50"); IRON = paint("a_demir", "0a0c12", "2e323e", "8e98ac", scale=1.7, edge=1.0, bump=.5, stain="6a3a1c"); COPPER = paint("a_bakir", "2a0e08", "8a4426", "e89a66", scale=2, edge=1.0, bump=.4, stain="1a6a5a")
     BELT = paint("a_kayis", "140c0a", "48332a", "8e6e58", scale=2.6, stroke=(1, 1, 1), edge=1.0, bump=.6, crack=.3); PAD = paint("a_palet", "120d0c", "3e3230", "8c7870", scale=2.0, edge=1.0, bump=.7, crack=.3); DARK = paint("a_kara", "020204", "07070c", "12121a", edge=.1); GLASS = paint("a_cam", "04100e", "0c2824", "3c7468", scale=1.4, edge=.6, bump=.1)
-    RAF = derin(paint("a_raf", "2a140a", "7a4526", "cc8a50", scale=1.8, stroke=(1.6, 1.6, .5), edge=1.0, bump=.5)); DIP = derin(paint("a_dip", "0c0708", "241614", "3c2620", scale=1.6, edge=.2, bump=.4), .12)
+    RAF = derin(paint("a_raf", "2a140a", "6a3a20", "c08048", scale=1.8, stroke=(1.6, 1.6, .5), edge=1.0, bump=.5)); DIP = derin(paint("a_dip", "0c0708", "241614", "3c2620", scale=1.6, edge=.2, bump=.4), .12)
     ENV = derin(paint("a_zarf", "9a8a68", "e2d4ac", "fdf4d6", scale=2.2, edge=.7, bump=.25), .42); DESTE = derin(cizgili(paint("a_deste", "8a7a58", "d8c89c", "f8ecc8", scale=3, edge=.4, bump=.6), "4a3a28", .021, 2, .30, .85), .38); PAPER = paint("a_kagit", "a8987a", "ece0ba", "fff8e0", scale=2, edge=.5, bump=.2); SON = golgesiz(paint("a_son", "e8dcb8", "fbf3d6", "fffdf0", scale=2, edge=.2, bump=.1))
-    LID = paint("a_kepenk", "5a3812", "b8842e", "f4cc78", scale=2.2, edge=.7, bump=.25); INK_ = paint("a_murekkep", "3a0e12", "963a34", "e08a78", scale=2.4, edge=.9, bump=.3); BOARD = paint("a_tahta", "0a0c10", "1a1e26", "4a5260", scale=1.6, edge=.8, bump=.2); ROL = golgesiz(paint("a_merdane", "1a1008", "7a5426", "e0b060", scale=2.4, edge=1.0, bump=.5))
+    LID = paint("a_kepenk", "5a3812", "b8842e", "f4cc78", scale=2.2, edge=.7, bump=.25); YENI = golgesiz(paint("a_tasan", "a89878", "f0e4bc", "fffbe6", scale=2, edge=.8, bump=.2)); INK_ = paint("a_murekkep", "3a0e12", "963a34", "e08a78", scale=2.4, edge=.9, bump=.3); BOARD = paint("a_tahta", "0a0c10", "1a1e26", "4a5260", scale=1.6, edge=.8, bump=.2); ROL = golgesiz(paint("a_merdane", "1a1008", "7a5426", "e0b060", scale=2.4, edge=1.0, bump=.5))
     EYE, EYE2, GL1, GL2, FIRE, CORE, SEAL, NUR_ = light("goz", "3dff9a"), light("goz_ic", "b4ffd6"), light("altin", "ffc04a"), light("altin_ic", "fff0b8"), light("kor", "ff7a2e"), light("oz", "ffc860"), light("muhur", "ff8a34"), light("nur", "ffd672")
     # Yazılar
-    SC, SN_ = V((0, -.46, 2.42)), V((0, -.80, .60)).normalized(); damga(BOARD, SAYAC, SC, SN_, (0, 0, 1), 1.24, .33, .1, yuz=.6); nf = goz_yer(YOK_R, YOK_C, .05, 0, -.118); damga(BRASS, YOK, nf, EN, EU, .35, .085, .03, yuz=.7)
+    SC, SN_ = V((0, -.46, 2.42)), V((0, -.80, .60)).normalized(); damga(BOARD, SAYAC, SC, SN_, (0, 0, 1), 1.24, .33, .1, yuz=.6); nf = goz_yer(YOK_R, YOK_C, .085, .0, -.155); damga(BRASS, YOK, nf, EN, EU, .42, .125, .03, yuz=.7, don=.06)
     damga(LID, KIRPIK, goz_yer(0, 0), EN, EU, CP * 8, RP * 8, .06, tekrar=8, yuz=.7, guc=.8); damga(SON, SON_ZARF, MM, MN, (0, 1, 0), .46, .31, .05, yuz=.5); damga(PAPER, ZARF_, DC, (0, -1, 0), (0, 0, 1), .30, .20, .01)
-    damga(OLD, YUZU, (PX_.x, PX_.y - .36, .80), (0, -1, 0), (0, 0, 1), .36, .30, .16, yuz=.35); damga(INK_, YUZU, (PX_.x, PX_.y, .55), (0, 0, -1), (0, -1, 0), .60, .60, .06); damga(BRASS, CAN_, (0, .02, 3.20), (0, -1, 0), (0, 0, 1), .30, .22, .14, yuz=.35)
+    damga(OLD, YOK, (PX_.x - .10, PX_.y - .33, .92), (-.3, -1, .75), (0, 0, 1), .50, .20, .26, yuz=.35); damga(INK_, YUZU, (PX_.x, PX_.y, .55), (0, 0, -1), (0, -1, 0), .60, .60, .06); damga(BRASS, CAN_, (0, .02, 3.20), (0, -1, 0), (0, 0, 1), .30, .22, .14, yuz=.35)
     damga(PANEL, ARMA_, (.89, .02, 1.72), (1, 0, 0), (0, 0, 1), .56, .56, .12); damga(PANEL, ARMA_, (-.89, .02, 1.36), (-1, 0, 0), (0, 0, 1), .50, .50, .12); damga(PAPER, NOT_, (.93, -.36, 1.06), (1, 0, 0), (0, 0, 1), .30, .30, .05); damga(BOARD, BAKIM, (0, .55, 1.95), (0, 1, 0), (0, 0, 1), .44, .44, .08, yuz=.6)
-    damga(BELT, OK_, (0, MY, 2.6), (0, -1, 0), (1, 0, 0), .01, .01, .001)
     for r in (0, 4): damga(RAF, YONLER, YUZ_ @ V((0, V0 + (r + (0 if r == 0 else 1)) * RP + (-.012 if r == 0 else .012), .03)), EN, EU, CP * 8, .06, .02, yuz=.8)
     bones = {"kok": (None, (0, 0, 0)), "govde": ("kok", (0, 0, .66)), "teker_on": ("kok", (0, TY, TZ_)), "teker_ark": ("kok", (0, TY + TL, TZ_)), "palet": ("kok", (0, 0, TZ_ + TR)),
         "boyun1": ("govde", (0, -.20, 2.32)), "boyun2": ("boyun1", (0, -.10, 2.90)), "mercek": ("boyun2", (0, -.70, 3.08)), "goz": ("mercek", tuple(LC - LN * .02)), "altin": ("mercek", tuple(LC - LN * .02)), "can": ("govde", (0, .16, 3.50)),
@@ -127,9 +126,9 @@ def makine():
         if n > 1: h_ = .045 * n; K(tr(put(block((.135, h_, .15), DESTE, 0, 0, 0), (0, -.09 + h_ / 2, 0), (0, 0, R(-.05, .05))), Matrix.Translation(goz_yer(r, c, -.10)) @ YUZ_.to_3x3().to_4x4()))
         if n != 2: K(tr(zarf_(ENV, .145, .115, .003), Matrix.Translation(goz_yer(r, c, -.05, R(-.01, .01), -.03)) @ YUZ_.to_3x3().to_4x4() @ Euler((-.35, 0, R(-.2, .2))).to_matrix().to_4x4()))
     # "Not Found": taşmış göz, eğri çakılmış levhası, altına dökülenler
-    for k in range(7): a = R(-.35, .35); K(tr(zarf_(PAPER, .19, .13, .004), Matrix.Translation(goz_yer(YOK_R, YOK_C, .01 + k * .014, R(-.03, .03), -.055 + k * .022)) @ YUZ_.to_3x3().to_4x4() @ Euler((-.95 + k * .10, R(-.15, .15), a)).to_matrix().to_4x4()))
-    K(tr(put(block((.36, .095, .016), BRASS, 0, 0, 0), (0, 0, 0)), Matrix.Translation(nf - EN * .008) @ YUZ_.to_3x3().to_4x4() @ Matrix.Rotation(-.06, 4, 'Z')))
-    for x, y, z, a in ((.30, -.66, 1.155, .4), (.52, -.665, 1.15, -.5), (.62, -.67, 1.16, 1.2)): K(put(zarf_(PAPER, .20, .14), (x, y - .02, z), (.25, R(-.1, .1), a)))
+    for k in range(7): a = R(-.35, .35); K(tr(zarf_(YENI, .19, .13, .004), Matrix.Translation(goz_yer(YOK_R, YOK_C, .01 + k * .014, R(-.03, .03), -.030 + k * .024)) @ YUZ_.to_3x3().to_4x4() @ Euler((-.95 + k * .10, R(-.15, .15), a)).to_matrix().to_4x4()))
+    K(tr(put(block((.43, .135, .018), BRASS, 0, 0, 0), (0, 0, 0)), Matrix.Translation(nf - EN * .008) @ YUZ_.to_3x3().to_4x4() @ Matrix.Rotation(.06, 4, 'Z')))
+    for x, y, z, a in ((.30, -.66, 1.155, .4), (.52, -.665, 1.15, -.5), (.62, -.67, 1.16, 1.2)): K(put(zarf_(YENI, .20, .14), (x, y - .02, z), (.25, R(-.1, .1), a)))
     K(put(block((1.72, .17, .05), WOODX, 0, 0, .012), (0, -.675, 1.115))) # Tezgâh kenarı
     # Alın levhası: sayaç
     m = yonel(SC, SN_); K(tr(put(block((1.34, .40, .05), WOODX, 0, 0, .012), (0, 0, -.035)), m)); K(tr(put(block((1.24, .33, .02), BOARD, 0, 0, 0), (0, 0, -.005)), m))
@@ -143,8 +142,8 @@ def makine():
         for k in range(16): bm.faces.new((S[0][k], S[0][(k + 1) % 16], S[1][(k + 1) % 16], S[1][k]))
         K(make(bm, ROL, 0, sharp=30), bn)
     K(tr(zarf_(SON, .46, .31, .006), yonel(MM, MN, (0, 1, 0))), "mektup")
-    b.isi(quad4([(-.46, -.90, .68), (.46, -.90, .68), (.46, -.64, .68), (-.46, -.64, .68)], FIRE), "kor"); b.isi(quad4([(-.34, -.84, .70), (.34, -.84, .70), (.34, -.72, .70), (-.34, -.72, .70)], CORE), "kor")
-    for k in range(5): x = -.36 + k * .18; b.isi(tube([(V((x, -.80, .70)), .06), (V((x + .01, -.80, .80)), .045), (V((x - .01, -.80, .95 + .05 * (k % 2))), .003)], FIRE if k % 2 else CORE, 4), "kor")
+    b.isi(quad4([(-.46, -.90, .68), (.46, -.90, .68), (.46, -.64, .68), (-.46, -.64, .68)], FIRE), "kor"); b.isi(quad4([(-.48, -.632, .80), (.48, -.632, .80), (.48, -.632, 1.00), (-.48, -.632, 1.00)], FIRE), "kor"); b.isi(quad4([(-.40, -.636, .80), (.40, -.636, .80), (.34, -.636, .94), (-.34, -.636, .94)], CORE), "kor")
+    for k in range(5): x = -.36 + k * .18; b.isi(diken((x, -.80 + .11 * (-1) ** k, .86), (x + .02, -.80 + .11 * (-1) ** k, 1.10 + .07 * (k % 2)), .075, FIRE if k % 2 else CORE, 4), "kor")
     # Parmaklık kapak: alt çene; dişleri arkada tezgâha değer
     KE = V((0, -.625, 1.125)); kd = KE - HK
     for x in (-.45, -.225, 0, .225, .45): K(tube([(V((x, HK.y, HK.z + .03)), .016), (V((x, HK.y, HK.z + .03)) + kd * .5 + V((0, 0, .035)), .017), (V((x, KE.y, KE.z + .02)), .016)], BRASS, 4), "kapak")
@@ -166,8 +165,8 @@ def makine():
     for a, c_ in zip(N_, N_[1:]): pt += [(a, .060), (a.lerp(c_, .5), .084)]
     K(tube(pt + [(N_[-1], .06)], BRASS, 6), chain(["boyun1", "boyun2", "mercek"], .16)); K(put(lathe([(.17, 0), (.17, .05), (.09, .12)], OLD, 9, 0), (0, -.20, 2.345)), "boyun1")
     m = yonel(LC, LN); K(tr(lathe([(.07, -.20), (.25, -.07), (.328, -.03), (.330, .05), (.298, .078), (.265, .06)], BRASS, 15, 0), m), "mercek"); K(tr(kase([(.268, .061), (.0, .062)], GLASS, 14, True), m), "mercek")
-    def cam(m1, m2, bn): b.isi(tr(kase([(.262, .054), (.215, .105), (.135, .138)], m1, 14, False), m), bn); b.isi(tr(kase([(.135, .138), (.085, .150)], m2, 14, False), m), bn); b.isi(tr(put(orb(.030, m2, 1, 0, scale=(1.5, .8, .4)), (-.12, .125, .128), (0, 0, .7)), m), bn)
-    cam(EYE, EYE2, "goz"); cam(GL1, GL2, "altin"); K(tr(kase([(.088, .149), (.05, .158), (.0, .160)], DARK, 12, True), m), "mercek")
+    def cam(m0, m1, m2, bn): b.isi(tr(kase([(.262, .054), (.222, .100)], m0, 14, False), m), bn); b.isi(tr(kase([(.222, .100), (.135, .138)], m1, 14, False), m), bn); b.isi(tr(kase([(.135, .138), (.085, .150)], m2, 14, False), m), bn); b.isi(tr(put(orb(.030, m2, 1, 0, scale=(1.5, .8, .4)), (-.12, .125, .128), (0, 0, .7)), m), bn)
+    cam(light("goz_dis", "18b468"), EYE, EYE2, "goz"); cam(light("altin_dis", "e08a1c"), GL1, GL2, "altin"); K(tr(kase([(.088, .149), (.05, .158), (.0, .160)], DARK, 12, True), m), "mercek")
     K(tr(tube([(V((0, -.32, .01)), .035), (V((0, -.37, .01)), .028)], BRASS, 6), m), "mercek"); K(tr(tube([(V((0, -.37, .01)), .034), (V((0, -.46, .01)), .044), (V((0, -.58, .01)), .036), (V((0, -.60, .01)), .016)], WOOD, 6), m), "mercek") # Sapı: bir zamanlar bir elin tuttuğu mercek
     K(tr(cember([(.085, -.012), (.110, -.012), (.110, .012), (.085, .012)], COPPER, 9), m @ Matrix.Translation((.36, .20, .06)) @ Matrix.Rotation(-.5, 4, 'Y')), "mercek"); K(tr(cubuk((.26, .14, .03), (.31, .17, .05), .03, .02, COPPER), m), "mercek")
     # ---- Tırmık (sağ): iki çubuklu üst kol, ceviz ön kol, altı pirinç parmak
@@ -189,8 +188,8 @@ def makine():
     K(put(cember([(.215, -.03), (.265, -.03), (.265, .03), (.215, .03)], BRASS, 12), (X, Y, 2.66)), "pres"); K(put(cember([(.215, .03), (.215, -.03)], OLD, 12), (X, Y, 2.66)), "pres"); K(put(lathe([(.09, -.05), (.06, .10)], BRASS, 7, 0), (X, Y, 2.66)), "pres")
     for k in range(4): a = math.tau * k / 4 + .4; e = V((math.cos(a), math.sin(a), 0)); K(cubuk(V((X, Y, 2.66)) + e * .06, V((X, Y, 2.66)) + e * .23, .045, .035, BRASS), "pres")
     K(put(orb(.045, WOOD, 1, 0), (X + math.cos(-2.0) * .24, Y + math.sin(-2.0) * .24, 2.74)), "pres")
-    K(put(lathe([(.35, .60), (.36, .89), (.31, .94), (.12, 1.05)], OLD, 14, 0), (X, Y, 0)), "pres"); K(put(lathe([(.33, .54), (.345, .60)], INK_, 14, 0), (X, Y, 0)), "pres")
-    for z in (.885,): K(put(cember([(.350, -.025), (.385, -.025), (.385, .025), (.350, .025)], BRASS, 14), (X, Y, z)), "pres")
+    K(put(lathe([(.385, .62), (.40, .86), (.27, 1.02), (.13, 1.16)], OLD, 14, 0), (X, Y, 0)), "pres"); K(put(lathe([(.36, .53), (.40, .64)], INK_, 14, 0), (X, Y, 0)), "pres")
+    for z in (.655,): K(put(cember([(.38, -.025), (.42, -.025), (.42, .025), (.38, .025)], BRASS, 14), (X, Y, z)), "pres")
     # ---- Paletler: kendi bandı; üst sıra kayar, ön ve arka teker döner
     for s in (-1, 1):
         x = s * .80; K(put(block((.30, TL, .46), BELT, 0, 0, 0), (x, TY + TL / 2, TZ_)), "kok")
@@ -259,12 +258,12 @@ def klipler(b):
     def idle(t):
         """Boşta çalışır: makaralar döner, sıradaki mektubu bekler. Mercek salona bakar, sonra eğilip parmaklığın arkasındaki mektuba: adres yazılmış mı? Yazılmamış. Tırmığı parmaklığa iki kez dokunur, geri çekilir."""
         h = key(t, (.34, 0), (.46, 1), (.70, 1), (.82, 0)); y = key(t, (.04, 0), (.14, 1), (.22, 1), (.32, 0)); ta = max(0, 1 - abs(t - .53) / .025) + max(0, 1 - abs(t - .60) / .025); r = key(t, (.38, 0), (.49, 1), (.63, 1), (.76, 0)); n = key(t, (.63, 0), (.66, 1), (.70, 0))
-        p = ekle(soluk(t, 2), BAS, BO(.34 * h, .45 * y, .42 * h, .10 * y, .30 * h + .10 * n, .12 * y - .10 * h, .16 * y - .22 * n), {"pres_kol": (0, 0, .04 * wave(t)), "goz.s": (1, (1 - .85 * (1 - goz_kirp(t, .27)) - .5 * (1 - goz_kirp(t, .66))),) * 1 + (1,) if False else 1.0})
+        p = ekle(soluk(t, 2), BAS, BO(.34 * h, .45 * y, .42 * h, .10 * y, .30 * h + .10 * n, .12 * y - .10 * h, .16 * y - .22 * n), {"pres_kol": (0, 0, .04 * wave(t))})
         donen(p, 4 * t, m=0); kur(p, WR + V((.02 * wave(t), .02 * wave(t, 1, .2), .025 * wave(t, 2, .1))) + (V((-.42, -1.22, 1.62)) - WR) * r + V((0, 0, -.10)) * ta, TD.lerp(V((.35, .10, -1)), r), goz=kirp(t, .16, .86)); return p
     def run(t):
         """Yürümez, kayar: palet tam bir tur döner, dolap ağır ağır yaylanır, çan ve mercek geride kalıp yetişir, gözlerdeki mektuplar titrer."""
         s = wave(t, 2); r = .008 * wave(t, 8); p = ekle(BAS, BO(.10 + .03 * s, .05 * wave(t), .06 * wave(t, 2, -.15), 0, .02 * wave(t, 2, -.3)), {"govde.p": (0, 0, .014 * s + r), "govde": (.035 + .012 * wave(t, 2, .2), .010 * wave(t), 0), "can": (.10 * wave(t, 2, -.2), .05 * wave(t), 0), "pres_kol": (0, 0, .05 * wave(t, 1, .3)), "pres.p": (0, 0, .03 * wave(t, 2, -.25)), "kapak": (-.03 * max(0, wave(t, 4)), 0, 0)})
-        donen(p, 5 * t if False else 4 * t, m=0); palet(p, 8 * t); return kur(p, WR + V((-.02, -.10 + .05 * wave(t, 1, .1), .05 + .04 * wave(t, 2, -.2))), TD + V((0, .15 * wave(t, 1, -.1), 0)))
+        donen(p, 4 * t); palet(p, 8 * t); return kur(p, WR + V((-.02, -.10 + .05 * wave(t, 1, .1), .05 + .04 * wave(t, 2, -.2))), TD + V((0, .15 * wave(t, 1, -.1), 0)))
     def fan(t):
         """1.0 sn, .7'de: makaralar hızlanır, gözlerden dokuz mektup süzülüp dolabın önünde yelpaze olur, mühürleri yanar (uyarı). Dolap geri yaslanır ve hepsini birden öksürür; tırmık yelpazeyi iter."""
         u = key(t, (.04, 0), (.48, 1), (.62, 1.06), (.70, 1)); d = key(t, (.62, 0), (.70, 1), (.84, .85), (1, 0)); r = key(t, (.20, 0), (.58, 1), (.64, 1), (.70, 0)); j = yay((t - .7) * 2.4, 2, 4) if t > .7 else 0
@@ -283,9 +282,9 @@ def klipler(b):
         donen(p, 8 * key(t, (0, 0), (.6, .5), (1, 1))); return kur(p, yol(t, (0, WR), (.20, (-1.70, -.50, 1.95)), (.46, (-1.35, -.55, 3.00)), (.62, (-1.30, -.50, 3.05)), (.66, (-1.05, -1.25, 2.20)), (.70, (-.95, -1.52, .58)), (.76, (-.95, -1.52, .60)), (.88, (-1.05, -1.05, .60)), (1, WR)), yol(t, (0, TD), (.20, (-.3, -.6, .1)), (.46, (0, -.35, .95)), (.62, (0, -.25, 1)), (.66, (0, -1, .1)), (.70, (0, -.35, -1)), (.88, (0, -.15, -1)), (1, TD)), goz=[1 - .85 * max(0, 1 - abs(t - .20 - .06 * k) / .05) for k in range(6)])
     def belts(t):
         """1.43 sn, 1.0'da: kol boşa alınır, makaralar inleyerek hızlanır; dolap titrer, çan zangırdar. Paletler yerinde patinaj yapar: salonun bantları uyanır."""
-        w = key(t, (0, 0), (.70, 1)); g = key(t, (.05, 0), (.60, 1), (.84, 1), (1, 0)); d = key(t, (.64, 0), (.70, 1), (.90, .6), (1, 0)); sh = .014 * wave(t, 20) * g; N = 15 * t ** 2.2
-        p = ekle(soluk(t, 1, .3), BAS, BO(-.14 * g, .12 * wave(t, 4) * g, -.20 * g + .15 * d, 0, .16 * g, 0, .10 * wave(t, 5) * g), {"govde.p": (sh, 0, .012 * wave(t, 23) * g + .03 * d), "govde": (-.03 * g, .010 * wave(t, 9) * g, 0), "can": (.12 * wave(t, 9) * g, .10 * wave(t, 7) * g, 0), "kapak": (-.10 * abs(wave(t, 10)) * g, 0, 0), "pres.p": (0, 0, .10 * g + .02 * wave(t, 12) * g), "pres": (0, 0, 2 * w * T if False else 0), "goz.s": 1 + .12 * g})
-        donen(p, round(N * 4) / 4 if False else N, m=N); palet(p, 4 * t * t); return kur(p, yol(t, (0, WR), (.30, (-1.55, -.55, 2.10)), (.62, (-1.60, -.45, 2.45)), (.70, (-1.70, -.60, 1.75)), (.90, (-1.65, -.60, 1.75)), (1, WR)) + V((sh, 0, 0)), yol(t, (0, TD), (.50, (-.5, -.4, .7)), (.62, (-.5, -.4, .8)), (.70, (-.7, -.5, -.6)), (.90, (-.6, -.5, -.6)), (1, TD)), goz=[1 - .5 * g * (.5 + .5 * wave(t, 6, k / 6)) for k in range(6)])
+        g = key(t, (.05, 0), (.60, 1), (.84, 1), (1, 0)); d = key(t, (.64, 0), (.70, 1), (.90, .6), (1, 0)); sh = .014 * wave(t, 20) * g; N = 15 * t ** 2.2
+        p = ekle(soluk(t, 1, .3), BAS, BO(-.14 * g, .12 * wave(t, 4) * g, -.20 * g + .15 * d, 0, .16 * g, 0, .10 * wave(t, 5) * g), {"govde.p": (sh, 0, .012 * wave(t, 23) * g + .03 * d), "govde": (-.03 * g, .010 * wave(t, 9) * g, 0), "can": (.12 * wave(t, 9) * g, .10 * wave(t, 7) * g, 0), "kapak": (-.10 * abs(wave(t, 10)) * g, 0, 0), "pres.p": (0, 0, .10 * g + .02 * wave(t, 12) * g), "goz.s": 1 + .12 * g})
+        donen(p, N, m=N); palet(p, 4 * t * t); return kur(p, yol(t, (0, WR), (.30, (-1.55, -.55, 2.10)), (.62, (-1.60, -.45, 2.45)), (.70, (-1.70, -.60, 1.75)), (.90, (-1.65, -.60, 1.75)), (1, WR)) + V((sh, 0, 0)), yol(t, (0, TD), (.50, (-.5, -.4, .7)), (.62, (-.5, -.4, .8)), (.70, (-.7, -.5, -.6)), (.90, (-.6, -.5, -.6)), (1, TD)), goz=[1 - .5 * g * (.5 + .5 * wave(t, 6, k / 6)) for k in range(6)])
     def cast(t):
         """1.43 sn, 1.0'da: tırmığını çana uzatır, çan üç kez sallanır (mesai zili); mercek yukarı, kapılara bakar. İmzasızlar gelir."""
         g = key(t, (.04, 0), (.30, 1), (.84, 1), (1, 0)); d = key(t, (.62, 0), (.70, 1), (.88, .8), (1, 0)); c = key(t, (.28, 0), (.36, 1), (.86, .8), (1, 0)); sw = math.sin(T * (t - .30) / .20) * c

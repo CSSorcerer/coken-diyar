@@ -110,7 +110,7 @@ func _adopt(node: Node3D, at: Vector3) -> void:
 
 ## Kaşık kalkar, döner, ters yana bırakılır. `k`: 0..1.
 func _stir(k: float) -> void:
-	var lift := sin(k * PI) * 0.1
+	var lift := sin(k * PI) * 0.26
 	var turn := Basis(Vector3.UP, 2.5 * smoothstep(0.1, 0.9, k)) * Basis(Vector3.BACK, 0.25 * sin(k * TAU * 3.0) * (1.0 - k))
 	table["kasik"].transform = Transform3D(turn, SPOON + Vector3(0.12 * k, lift, 0.03 * k)) * Transform3D(Basis.IDENTITY, -SPOON)
 

@@ -49,6 +49,7 @@ func tales() -> RefCounted:
 	return main.traps.land.by["hikaye"]
 
 func enter(id: String) -> void:
+	main.player.health.hp = main.player.health.max_hp # Boşluğa düşmek canın beşte birini alır: uzun yürüyüşte ölüp kasabaya dönmesin.
 	main.load_map(id)
 	main.town.return_at = Vector3.INF
 	main.town._set_zone(false)
@@ -114,7 +115,7 @@ func _frost_road() -> void:
 		check(tale.hands[0]["catlak"] == 2 and tale.hands[0]["t"] == 1.0, "parmaklar değmedi")
 		said("TALE_ELLER")
 	for lamp: Dictionary in tale.lamps.slice(0, 1): # Makas çevrilmeden lamba buz bırakmaz.
-		await walk(lamp["sus"]["at"] + Vector3(0, 0, 1.6), 1.0, "donmuş lamba")
+		await walk(main.room.nearest_safe(lamp["sus"]["at"] + Vector3(0, 0, 1.6)), 2.0, "donmuş lamba")
 		main.traps.land.blow(lamp["sus"]["at"], 0.5)
 		await frames(5)
 		check(lamp["hal"] == "donuk", "lamba makassız salındı")
@@ -159,7 +160,7 @@ func _mine() -> void:
 		var lamp: Dictionary = tale.lamps[0]
 		var frozen: Vector3 = lamp["isik"]["yer"] if lamp.has("isik") else Vector3.ZERO
 		check(lamp.has("isik") and lamp.has("hale"), "lambanın ışığı bulunamadı")
-		await walk(lamp["sus"]["at"] + Vector3(0.6, 0, 1.8), 1.0, "lamba")
+		await walk(main.room.nearest_safe(lamp["sus"]["at"] + Vector3(0.6, 0, 1.8)), 2.0, "lamba")
 		await frames(10)
 		check(lamp["hal"] != "donuk", "makas lambayı çözmedi")
 		await frames(60 * 9)

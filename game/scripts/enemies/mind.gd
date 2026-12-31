@@ -169,8 +169,14 @@ static func sleep(s: RefCounted, i: int, delta: float, distance: float) -> void:
 	var data: Dictionary = s.defs[s.kind[i]]
 	if distance <= float(data.get("uyanma_m", s.WAKE)):
 		wake(s, s.pack[i])
-	elif data.get("davranis", "") != "gomulu" and not s.Act2.rests(s, i, delta):
-		s.walk(i, delta, s.home[i], 0.6)
+	elif data.get("davranis", "") != "gomulu":
+		if s.look[i].get("gorunmez", false): # Ekran dışında uyuyan seyrek yürür; uyanma her karede sınanır.
+			var gap := int(rules()["uyku_aralik"])
+			if (s.beat + i) % gap != 0:
+				return
+			delta *= gap
+		if not s.Act2.rests(s, i, delta):
+			s.walk(i, minf(delta, float(rules()["uyku_adim_sn"])), s.home[i], 0.6)
 
 ## Öbek uyanır. `loud`: sesi yakın öbekler de duyar; zincir bir halkadan öteye gitmez.
 static func wake(s: RefCounted, id: int, loud := true) -> void:

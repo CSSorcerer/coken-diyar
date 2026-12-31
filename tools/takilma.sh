@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Önbellek doluysa takılma görünmez: ilk açılışı ölçmek için başına MESA_SHADER_CACHE_DISABLE=true yaz.
 # Açılış süresi ve takılma: bash tools/takilma.sh [kalite 0-2] [paket klasörü]. Klasör verilirse yalnız oradaki index.pck'ten açılır (proje dosyası yok),
 # öteki paketler ancak ilk bölge oynandıktan sonra görünür: ana paketin tek başına yettiği böyle sınanır. YOL=MAP_009,MAP_001: yalnız o bölgeler.
 cd "$(dirname "$0")/.."

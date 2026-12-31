@@ -34,7 +34,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 - **Dosyalar:** `S/core/boot.gd`, `main.gd`, `warm.gd`, `packs.gd`, `tools/web/kabuk.html`.
 - **Bağlı olduğu:** paketler, kayıt, modeller, bütün sistemler.
 - **Koru:** kare kare açılış, yarım indirmenin sürmesi, kahraman kaydı koruması.
-- **Borç:** `_ready` sırası elle dizili. Ön ısıtma yalnız ilk açılışta çalışır.
+- **Borç:** `_ready` sırası elle dizili. Ön ısıtma yalnız ilk açılışta çalışır. Düşük kalitenin küçültülmüş görüntüsü menüde (yavaş aygıtta kasabada da) arkada ısınır, orada kısa duraklama yapar; oyun ortasında kalite inerse yine toplu derleme olur.
 - **Sınama:** `eski_oyun.gd`, `degis_oyun.gd`, `bayat_oyun.gd`, `tools/web/dene.mjs`.
 
 ## 2. Hareket ve kontrol: çalışıyor
@@ -54,7 +54,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 - **Dosyalar:** `S/map/`, `S/map/mechanics/`, `data/maps`, `data/rooms`.
 - **Bağlı olduğu:** veri, model paketleri. Hareket, canavar ve yetenek ona bağlı.
 - **Koru:** tek parça sağlam zemin, yolu tıkayan süsün kaldırılması, tohumla üretim.
-- **Borç:** yol ağı her aramada yeniden kurulur (`path_finder.gd`).
+- **Koru:** saklanan yol ağı her aramada karo durumuyla karşılaştırılır (`path_finder.gd _net`), bayatlamaz; sınaması `bolum_hiz.gd`.
 - **Sınama:** birim sınamaları harita betiklerinin hepsine ulaşır; `yol3_oyun.gd`, `yol4_oyun.gd`.
 
 ## 5. Savaş ve hasar: çalışıyor
@@ -67,6 +67,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 - **Dosyalar:** `S/enemies/`, `S/enemies/moves/`, `data/enemies`, `data/bosses`.
 - **Bağlı olduğu:** karo, etki, zorluk. Savaş, ganimet, görev, ses ve oyun sonu ona bağlı.
 - **Koru:** saldırı sırası, önceden gösterilen darbeler, özellik çakışma tablosu, çağrılanın ganimet vermemesi.
+- **Hız:** ekran dışında uyuyan canavar 4 karede bir yürür ve canlandırılmaz, uyanması her karede sınanır (`denge.json: akil.uyku_aralik, uyku_adim_sn`).
 - **Borç:** yol bulma yok. Durum anahtarları düz yazı. `s.packs`ta gizli sayılar. Canavar hücumları (`brain.gd`, `act2_log.gd`, `act3_beast.gd`, `act4_brass.gd`, `moves/hamle.gd`) yalnız varılan noktaya bakar; düşük karede sütundan geçip geçmedikleri denenmedi. BOS_001 ayrı beyin kullanır.
 - **Ek bosslar (BOS_005, BOS_006, K-25):** kuralları `S/enemies/sorting_engine.gd`, `stray_house.gd` (`boss_moves.gd OWN`), görüntüleri `*_view.gd`, ölümleri `S/fx/deaths_engine.gd`, `deaths_house.gd`, yerleri `S/map/mechanics/sorting_floor.gd`, `lost_street.gd`, dairedeki salon `S/endgame/office_hall.gd`, liste `data/perdeler.json ek_bosslar`. **Koru:** güvenli yerin yürüyerek yetişilir olması, ana yolu kapatmamaları.
 - **Sınama:** `boss2_oyun.gd`, `boss3_oyun.gd`, `boss4_oyun.gd`, `boss5_oyun.gd`, `boss6_oyun.gd`; `tests/bolum_ekboss.gd`, `bolum_makine.gd`, `bolum_ev.gd`.

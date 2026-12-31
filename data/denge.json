@@ -374,7 +374,9 @@
   "tuzak_gorme_m": 9.0,
   "kayma_sn": 0.9,
   "siper_can": 0.4,
-  "siper_sn": 3.0
+  "siper_sn": 3.0,
+  "uyku_aralik": 4,
+  "uyku_adim_sn": 0.15
  },
  "bulut": {
   "en_cok": 14,

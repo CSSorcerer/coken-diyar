@@ -70,6 +70,7 @@ var power := 1.0 ## Bölge gücü: can, hasar, tecrübe çarpanı.
 var damage_power := 1.0 ## Bölge hasar gücü: 2. perdeden sonra güç^0,66 (GDD 19).
 var tough := 1.0 ## Bölgenin ek can çarpanı (`dayanim`): eşya güçlendikçe vuruş sayısı aynı kalsın.
 
+var beat := 0 ## Kare sayacı: ekran dışında uyuyanlar sırayla işlenir (mind.gd sleep).
 var _cells := {} ## Uzaysal ızgara (steps.gd).
 
 func count() -> int: return pos.size()
@@ -124,6 +125,7 @@ func _think(i: int, delta: float, player_pos: Vector3) -> void:
 ## Yürütür, düşürür; oyuncuya değenlerin en yüksek hasarını döndürür.
 func tick(delta: float, player_pos: Vector3, _minutes: float) -> float:
 	_cells = Steps.cells(self)
+	beat += 1
 	Mind.survey(self, delta, player_pos)
 	tug = Vector3.ZERO
 	Moves.tick_signs(self, delta)

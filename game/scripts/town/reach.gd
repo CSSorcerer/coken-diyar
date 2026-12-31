@@ -10,7 +10,8 @@ var main: Node3D
 ## En yakın iş: NPC kimliği, "gecit", "cikis", "nesne"; yoksa "".
 func find() -> String:
 	var at: Vector3 = main.player.position
-	if at.distance_to(town.settlement.gate_at if town.inside else main.exit_at) <= 2.0:
+	var gate: float = at.distance_to(town.settlement.gate_at if town.inside else main.exit_at)
+	if gate <= 2.0 and (tale().is_empty() or gate <= at.distance_to(tale()["at"])): # Çıkışın dibindeki hikâyeye de dokunulabilsin: yakın olan kazanır.
 		return "cikis"
 	if not town.inside and main.has_node("Emanetler") and not main.get_node("Emanetler").close.is_empty():
 		return "nesne"

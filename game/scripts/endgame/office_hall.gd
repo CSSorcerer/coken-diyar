@@ -44,4 +44,4 @@ static func quiet(swarm: RefCounted) -> bool:
 
 ## Boss'un adı ekranın üstündeyken şerit onun altına iner.
 func shift(swarm: RefCounted) -> float:
-	return 76.0 if here and swarm.boss_index() >= 0 else 0.0
+	return 112.0 if here and swarm.boss_index() >= 0 else 0.0

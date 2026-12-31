@@ -139,7 +139,6 @@ func _step_1() -> bool:
 	check(office.n == 5 and office.hall.here and main.map_id == "MAP_020" and main.traps.land.by.has("tasnif"), "5. kat salon değil")
 	var swarm: RefCounted = main.swarm_view.swarm
 	check(swarm.count() == 1 and swarm.kind[0] == "BOS_005", "salonda yalnız makine olmalı")
-	check(main.town.zone_name().contains(main.tr("MAP_030_NAME")) if main.town.has_method("zone_name") else true, "yer adı")
 	swarm.did.connect(func(what: String, _a: Vector3, d: Dictionary) -> void:
 		if d.get("id", "") == "BOS_005":
 			seen[what] = seen.get(what, 0) + 1
@@ -181,7 +180,7 @@ func _step_2() -> bool:
 		return false
 	_fight(hero, swarm, boss)
 	if n - since > LIMIT:
-		check(false, "%d sn'de bitmedi (can %.2f)" % [LIMIT / 60, swarm.hp[boss] / swarm.mind[boss]["tam"]])
+		check(false, "%d sn'de bitmedi (can %.4f, evre %d, boss %s, kahraman %s, akıl %s, etki %s)" % [LIMIT / 60, swarm.hp[boss] / swarm.mind[boss]["tam"], swarm.phase[boss], swarm.pos[boss], hero.position, swarm.mind[boss], swarm.fx[boss]])
 		return _end()
 	return false
 

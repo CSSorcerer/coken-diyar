@@ -70,4 +70,4 @@ func _stamp_box(k: int) -> Rect2:
 	return Rect2(size.x * 0.5 + (k - all * 0.5) * (WIDE + 8.0) + 4.0, _top() + 37, WIDE, 28)
 
 func _slip_box() -> Rect2:
-	return Rect2(size.x * 0.5 - 300, 148 + _top() * 0.1, 600, 34 + office.active.size() * 54)
+	return Rect2(size.x * 0.5 - 300, 148.0 if _top() == 0.0 else _top() + 82.0, 600, 34 + office.active.size() * 54)

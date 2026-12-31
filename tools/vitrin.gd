@@ -170,6 +170,8 @@ func _process(_delta: float) -> bool:
 	var cam: Camera3D = main.camera
 	if not args[1] in ["dovus", "olum"] and not args[1].begins_with("gez") and not args[1].begins_with("yikim") and not args[1].begins_with("olay") and not args[1].begins_with("mekanik") and not args[1].begins_with("perde2") and not args[1].begins_with("son:") and not args[1].begins_with("ozellik"):
 		var back := 7.4 if args[1] == "boss" else (4.4 if args[1].begins_with("kurye") else 6.6)
+		if OS.has_environment("UZAK"): # UZAK=10: kamera uzaklığı (m), büyük boss kareye sığsın.
+			back = float(OS.get_environment("UZAK"))
 		cam.set_process(false)
 		cam.global_position = hero.position + Vector3(0, 0.62, 0.78).normalized() * back + Vector3(0, 0.7, -0.6)
 		cam.look_at(hero.position + Vector3(0, 1.0 if args[1] != "boss" else 1.6, -0.6 if args[1] != "boss" else -2.0))

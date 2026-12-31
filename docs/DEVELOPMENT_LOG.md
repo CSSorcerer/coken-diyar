@@ -24,12 +24,19 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
-### 2026-12-31, 0.22.1: Eşya kilidi, geri alma, klavye odağı, lisans ekranı
+### 2026-12-31, 0.22.2: Eşya kilidi, geri alma, klavye odağı, lisans ekranı
 - Yapılan: eşya kilidi; satıcıda son sekiz satışı geri alma; değerli eşya yerde kalınca bölge silinmeden önce soru; menülerde klavye odağı ve kolla kaydırma; emeği geçenler ve lisanslar ekranı; `assets/KAYNAKLAR.md` tamamlandı, denetimi `tools/kaynak_denetle.py`.
 - Neden: kullanıcı oyundaki eksiklerin hepsinin yapılmasını istedi.
 - Dokunulan sistemler: eşya, tezgâh, satıcı, geçit, menüler. Kayda yalnız isteğe bağlı `kilit` anahtarı eklendi. Son seçimde oklar artık hemen seçmez, Enter onaylar.
 - Sınama ve sonucu: 389 birim sınaması, `kilit_oyun`, `klavye_oyun`, `dokunus`, `durus`, `eski`, `degis`, `boss2`, `son` hatasız. `dunya_oyun` 1 hata verir, 0.22.0'da da aynı.
 - Açık kalan: gerçek kol ve telefonda denenmedi. Oyunu kapatırken yerdeki eşya için uyarı yok.
+
+### 2026-12-30, 0.22.1: Atılma ve dinlenme kare hızından bağımsız
+- Yapılan: atılmanın bir karedeki yolu 0,5 m'lik parçalarla denetlenir. Evine dönemeyen canavar her kare hızında 12,5 saniyede yerleşir (`denge.json: akil.donus_sn`).
+- Neden: 30 karede CHR_005 60 denemede 15, 15 karede 58 kez duvardan geçiyordu; 10 karede CHR_001 de 15 kez. `rests` sayacı her karede sabit 0,016 artıyordu.
+- Dokunulan sistemler: hareket, canavar aklı.
+- Sınama ve sonucu: `bolum_atilma.gd` ve `bolum_dinlenme.gd` (düzeltmeden önce düştü, sonra geçti); dokunus, maymun, boss2, yetenek (CHR_001, CHR_005) yürüyüşleri 0 hata.
+- Açık kalan: canavar hücumlarında aynı hata olabilir, denenmedi. Gerçek aygıtta denenmedi.
 
 ### 2026-12-30: Derlemeye dört tam yürüyüş, tam kimlik kilidi
 - Yapılan: `tests/yuruyus.sh` (boss2, eski, degis, durus) derlemeye eklendi. Kimlik kilidi 120'den 989'a çıktı (946 etkin, 43 kaldırılmış; 2 planlı dışarıda). Python kitaplıklarının sürümü `tools/requirements.txt`te.

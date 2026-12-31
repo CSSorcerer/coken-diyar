@@ -38,8 +38,8 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 ## 2. Hareket ve kontrol: çalışıyor
 - **Dosyalar:** `S/player/player.gd`, `mouse_control.gd`, `S/core/input_setup.gd`, `S/ui/touch_controls.gd`, `pad.gd`.
 - **Bağlı olduğu:** karolar, zemin, nitelikler, etkiler.
-- **Koru:** boşluk aşan atılma, duvarda kayma, sahte fare koruması, parmakların odak kaybında bırakılması, tuş değiştirme.
-- **Borç:** Atılma yalnız varılan noktayı denetler; hesapla, düşük kare hızında CHR_005 sütundan geçebilir (oyunda denenmedi). Tuşlar birkaç dosyada okunur.
+- **Koru:** boşluk aşan atılma, her kare hızında duvarda duran atılma (yol en çok `carpisma.json: adim` kadar parçalarla denetlenir, K-23), duvarda kayma, sahte fare koruması, parmakların odak kaybında bırakılması, tuş değiştirme.
+- **Borç:** Tuşlar birkaç dosyada okunur.
 - **Sınama:** `dokunus_oyun.gd`, `maymun_oyun.gd`.
 
 ## 3. Kamera: çalışıyor
@@ -65,21 +65,21 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 - **Dosyalar:** `S/enemies/`, `S/enemies/moves/`, `data/enemies`, `data/bosses`.
 - **Bağlı olduğu:** karo, etki, zorluk. Savaş, ganimet, görev, ses ve oyun sonu ona bağlı.
 - **Koru:** saldırı sırası, önceden gösterilen darbeler, özellik çakışma tablosu, çağrılanın ganimet vermemesi.
-- **Borç:** yol bulma yok. Durum anahtarları düz yazı. `s.packs`ta gizli sayılar. `S/enemies/act2.gd rests` kare hızına bağlı. BOS_001 ayrı beyin kullanır.
+- **Borç:** yol bulma yok. Durum anahtarları düz yazı. `s.packs`ta gizli sayılar. Canavar hücumları (`brain.gd`, `act2_log.gd`, `act3_beast.gd`, `act4_brass.gd`, `moves/hamle.gd`) yalnız varılan noktaya bakar; düşük karede sütundan geçip geçmedikleri denenmedi. BOS_001 ayrı beyin kullanır.
 - **Sınama:** `boss2_oyun.gd`, `boss3_oyun.gd`, `boss4_oyun.gd`.
 
 ## 7. Envanter ve eşya: çalışıyor
 - **Dosyalar:** `S/items/`, `S/ui/inventory_screen.gd`, `town_screen.gd`, `bench_screen.gd`, `data/items`, `data/run_sozleri.json`.
 - **Bağlı olduğu:** kahraman, denge. Nitelik, savaş, kayıt, görev ve arayüz ona bağlı.
 - **Koru:** kuşanma geri alması, sınıf sınırı, çanta doluyken ödülün kalması.
-- **Kilit ve geri alma (0.22.1):** `S/items/item_lock.gd` (eşyada isteğe bağlı `kilit` anahtarı; satılmaz, atılmaz, tezgâhta harcanmaz), `S/items/buyback.gd` (son sekiz satış, satıldığı fiyata; kayda yazılmaz).
+- **Kilit ve geri alma (0.22.2):** `S/items/item_lock.gd` (eşyada isteğe bağlı `kilit` anahtarı; satılmaz, atılmaz, tezgâhta harcanmaz), `S/items/buyback.gd` (son sekiz satış, satıldığı fiyata; kayda yazılmaz).
 - **Borç:** Eşya sözlüğü birkaç yerde elle kuruluyor.
 
 ## 8. Ganimet: çalışıyor
 - **Dosyalar:** `S/items/loot.gd`, `ground_loot.gd`, `S/fx/loot_fx.gd`, `denge.json: ganimet`.
 - **Bağlı olduğu:** canavar ölümü, zorluk, şans.
 - **Koru:** ilk boss ödülü, çöken karodaki eşyanın kurtarılması.
-- **Uyarı (0.22.1):** değerli eşya yerde kaldıysa ve bölge silinecekse `S/ui/leave_screen.gd` bir kez sorar (`denge.json: geride`, karar `S/town/reach.gd abandons`). Ekransız sınamada kapalıdır, `kilit_oyun.gd` açar.
+- **Uyarı (0.22.2):** değerli eşya yerde kaldıysa ve bölge silinecekse `S/ui/leave_screen.gd` bir kez sorar (`denge.json: geride`, karar `S/town/reach.gd abandons`). Ekransız sınamada kapalıdır, `kilit_oyun.gd` açar.
 - **Borç:** oyun kapanınca yerdeki eşya hâlâ uyarısız silinir. Eklerin en yükseği 25. seviyede.
 
 ## 9. Gelişim ve nitelikler: çalışıyor
@@ -120,8 +120,8 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 - **Bağlı olduğu:** neredeyse bütün sistemleri okur.
 - **Koru:** telefonda önce seçme, iki basışla silme, 2.058 yazının tam ve Türkçesiz olması (tek dil, K-22).
 - **Borç:** ekranları yöneten tek yer yok, 18 dosya oyunu durdurup başlatıyor. Bekleme ekranında klavye çerçevesi çizilmez.
-- **Odak ve kaydırma (0.22.1):** çerçeve `menu_focus.gd`, komşular `focus_map.gd`, klavye `menu_keys.gd`, kaydırma `menu_scroll.gd`; kol `pad.gd`. İlk basış yalnız çerçeveyi gösterir.
-- **Emeği geçenler (0.22.1):** `credits_screen.gd`; lisanslar motorun kendi işlevlerinden ve `assets/arayuz/*_OFL.txt`ten okunur.
+- **Odak ve kaydırma (0.22.2):** çerçeve `menu_focus.gd`, komşular `focus_map.gd`, klavye `menu_keys.gd`, kaydırma `menu_scroll.gd`; kol `pad.gd`. İlk basış yalnız çerçeveyi gösterir.
+- **Emeği geçenler (0.22.2):** `credits_screen.gd`; lisanslar motorun kendi işlevlerinden ve `assets/arayuz/*_OFL.txt`ten okunur.
 - **Sınama:** `durus_oyun.gd`, `klavye_oyun.gd`, `kilit_oyun.gd`, `tests/ekran_duzen.gd`.
 
 ## 15. Efekt ve yıkım: çalışıyor

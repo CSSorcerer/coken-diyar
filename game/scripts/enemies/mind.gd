@@ -169,7 +169,7 @@ static func sleep(s: RefCounted, i: int, delta: float, distance: float) -> void:
 	var data: Dictionary = s.defs[s.kind[i]]
 	if distance <= float(data.get("uyanma_m", s.WAKE)):
 		wake(s, s.pack[i])
-	elif data.get("davranis", "") != "gomulu" and not s.Act2.rests(s, i):
+	elif data.get("davranis", "") != "gomulu" and not s.Act2.rests(s, i, delta):
 		s.walk(i, delta, s.home[i], 0.6)
 
 ## Öbek uyanır. `loud`: sesi yakın öbekler de duyar; zincir bir halkadan öteye gitmez.

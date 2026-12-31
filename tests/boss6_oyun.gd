@@ -30,6 +30,8 @@ var last_hp := 0.0
 var bells := [0, 0] ## [korunan, üşüyen] davet.
 var house_at := Vector3.INF
 var kept_hp := 0.0
+var last_fall := 0
+var falls := 0
 var step := 0
 
 func check(ok: bool, text: String) -> void:
@@ -136,9 +138,15 @@ func _go() -> void:
 	last_hp = main.player.health.max_hp
 
 func _count_harm() -> void:
+	last_fall = 30 if not main.room.is_walkable(main.player.position) else last_fall - 1
 	var health: RefCounted = main.player.health
 	var blow: float = (last_hp - health.hp) / health.max_hp
 	if blow > 0.0:
+		if not main.room.is_walkable(main.player.position) or last_fall > 0: # Boşluğa düşüş: darbe değildir.
+			falls += 1
+			last_hp = health.max_hp
+			health.hp = health.max_hp
+			return
 		taken += blow
 		by[last] = by.get(last, 0.0) + blow
 		if blow > worst:
@@ -258,8 +266,21 @@ func _check_fight() -> void:
 	var parts: Array = by.keys().map(func(k: String) -> String: return "%s %%%d" % [k if k != "" else "-", roundi(by[k] * 100)])
 	var time := (over - began) / 60.0
 	check(worst <= 0.5, "tek darbe canın yarısını geçti: %.2f (%s)" % [worst, worst_by])
-	print("EV %s %s %s sv%d: %.0f sn (evreler %s), alınan hasar canın %.1f katı, en ağır darbe %%%d (%s), davet %d korundu %d üşüdü, sersem %d" % [main.class_id, main.hero.difficulty, args[2] if args.size() > 2 else TREES[main.class_id], main.hero.level, time, str(at_stage), taken, roundi(worst * 100), worst_by, bells[0], bells[1], seen.get("sersemledi", 0)])
+	print("EV %s %s %s sv%d: %.0f sn (evreler %s), alınan hasar canın %.1f katı, en ağır darbe %%%d (%s), davet %d korundu %d üşüdü, sersem %d, düşme %d" % [main.class_id, main.hero.difficulty, args[2] if args.size() > 2 else TREES[main.class_id], main.hero.level, time, str(at_stage), taken, roundi(worst * 100), worst_by, bells[0], bells[1], seen.get("sersemledi", 0), falls])
 	print("     hasar: %s" % ", ".join(parts))
+	var health: RefCounted = main.player.health
+	var swarm: RefCounted = main.swarm_view.swarm
+	var full: Array = [] # Tam değen darbe canın kaçta kaçı: bot kaçtığı için ölçemediği hamle de görünsün.
+	for id: String in [House.ID, "BOS_002"]:
+		var row: Array = []
+		for move: Dictionary in swarm.defs[id]["hamleler"]:
+			var kind: String = move.get("vurus", {}).get("tur", "fiziksel")
+			var raw: float = float(swarm.defs[id]["hasar"]) * swarm.damage_power * float(move.get("hasar", 0.0))
+			var hit: float = raw * (1.0 - clampf(float(health.resist.get(kind, 0.0)), -1.0, 0.75))
+			hit = maxf(hit - health.armor * (1.0 if kind == "fiziksel" else 0.5), hit * 0.25)
+			row.append("%s %%%d" % [move["tur"], roundi(100.0 * hit / health.max_hp)])
+		full.append("%s: %s" % [id, ", ".join(row)])
+	print("     can %d zırh %d; değerse %s" % [health.max_hp, health.armor, " | ".join(full)])
 
 func _end() -> bool:
 	print("SONUC: %d hata" % fails)

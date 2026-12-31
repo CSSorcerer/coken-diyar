@@ -450,7 +450,7 @@
     46
    ],
    "boss_bekleme": 0.9, "boss_can": 0.45,
-   "boss_perde": {"BOS_002": {"can": 0.75, "hasar": 0.5}, "BOS_003": {"can": 0.9, "hasar": 0.5}, "BOS_004": {"can": 0.82, "hasar": 0.55}, "BOS_006": {"can": 0.8, "hasar": 0.5}},
+   "boss_perde": {"BOS_002": {"can": 0.75, "hasar": 0.5}, "BOS_003": {"can": 0.9, "hasar": 0.5}, "BOS_004": {"can": 0.82, "hasar": 0.55}, "BOS_006": {"can": 0.85, "hasar": 1.5}},
    "boss_tekrar": 0.35
   },
   "cehennem": {
@@ -475,7 +475,7 @@
    ],
    "boss_bekleme": 0.8, "boss_hasar": 0.75,
    "hasar_kat": 0.72,
-   "boss_perde": {"BOS_002": {"can": 0.8, "hasar": 0.22}, "BOS_003": {"can": 1.05, "hasar": 0.35}, "BOS_004": {"can": 0.88, "hasar": 0.36}, "BOS_006": {"can": 0.85, "hasar": 0.24}},
+   "boss_perde": {"BOS_002": {"can": 0.8, "hasar": 0.22}, "BOS_003": {"can": 1.05, "hasar": 0.35}, "BOS_004": {"can": 0.88, "hasar": 0.36}, "BOS_006": {"can": 1.1, "hasar": 1.35}},
    "siradan_ozel": 0.12,
    "boss_tekrar": 0.35
   },

@@ -74,12 +74,12 @@ static func heavier(s: RefCounted, best: float, amount: float, how: Dictionary, 
 	s.blow = {"tur": how.get("tur", "fiziksel"), "etki": how.get("etki", {}), "kim": who}
 	return amount
 
-## Değme hasarı.
+## Değme hasarı. `degme`: ağır vuran boss'un gövdesine sürtünmenin payı.
 static func touch(s: RefCounted, i: int, best: float) -> float:
 	if s.mind[i].has("gizli") or s.mind[i].has("heykel") or s.mind[i].has("durur") or Status.stopped(s.fx[i]):
 		return best
 	s.mind[i]["degdi"] = true
-	return heavier(s, best, s.damage_of(i), s.Late.bite(s, i, s.defs[s.kind[i]].get("vurus", {})), s.mind[i])
+	return heavier(s, best, s.damage_of(i) * float(s.defs[s.kind[i]].get("degme", 1.0)), s.Late.bite(s, i, s.defs[s.kind[i]].get("vurus", {})), s.mind[i])
 
 ## Darbe kahramana işler: hasar türüyle, etki torbasına, vampir geri beslenir.
 static func strike_hero(player: Node3D, s: RefCounted, amount: float, invuln: float) -> void:

@@ -3646,6 +3646,22 @@
   "ad": "son: ezgi ilk kez tamamlanır",
   "status": "active"
  },
+ "MUS_030": {
+  "ad": "Ayıklama Makinesi: kamış orgu ve dişli, ezgi son mektubu bulamaz",
+  "status": "active"
+ },
+ "MUS_031": {
+  "ad": "Ayıklama Makinesi 3. evre katmanı: iki bant ters yönde, çanlar",
+  "status": "active"
+ },
+ "MUS_032": {
+  "ad": "Adressiz Ev: tel ve baca ıslığı, ezgi eşikte kalır",
+  "status": "active"
+ },
+ "MUS_033": {
+  "ad": "Adressiz Ev 3. evre katmanı: taşınma günü, dörtnala kazıklar",
+  "status": "active"
+ },
  "SFX_237": {
   "ad": "Müdür konuşur: kısık, kâğıt hışırtılı",
   "status": "active"
@@ -3820,6 +3836,166 @@
  },
  "SFX_276": {
   "ad": "yeni deneme damgası: tok basış, ip gerilir, zil uzakta",
+  "status": "active"
+ },
+ "SFX_320": {
+  "ad": "Makine konuşur: harf çarkı döner, kamış üzgün öter",
+  "status": "active"
+ },
+ "SFX_321": {
+  "ad": "Makine yaralanır: diş atlar, pirinç inler",
+  "status": "active"
+ },
+ "SFX_322": {
+  "ad": "Makineye vuruş: ceviz dolap, pirinç kapak, içeride mektuplar",
+  "status": "active"
+ },
+ "SFX_323": {
+  "ad": "Makine kayar: palet, makara",
+  "status": "active"
+ },
+ "SFX_324": {
+  "ad": "Uyarı, yelpaze: tırmık mektupları tarar, hızlanır, fırlatır",
+  "status": "active"
+ },
+ "SFX_325": {
+  "ad": "Uyarı, pres: kol mandal mandal kalkar, yay gerilir",
+  "status": "active"
+ },
+ "SFX_326": {
+  "ad": "Damga presi iner: ağır pirinç, ıslak mürekkep, sıçrayan kâğıt",
+  "status": "active"
+ },
+ "SFX_327": {
+  "ad": "Uyarı, ayıklama: mercek döner, gözler sırayla açılır, çan sesleri yürür",
+  "status": "active"
+ },
+ "SFX_328": {
+  "ad": "Baskı bir şeride iner: boydan boya merdane, ezilen kâğıt",
+  "status": "active"
+ },
+ "SFX_329": {
+  "ad": "Uyarı, bant: makaralar kalkar, kayış gerilir",
+  "status": "active"
+ },
+ "SFX_330": {
+  "ad": "Bant uyanır: kayış şaklar, zincir akar, mektuplar kayar",
+  "status": "active"
+ },
+ "SFX_331": {
+  "ad": "Bant durur: dönen her şey ağırlaşır, son diş geçmez",
+  "status": "active"
+ },
+ "SFX_332": {
+  "ad": "Makinenin çanı: bir kez çalar, kâğıtlar ayaklanır",
+  "status": "active"
+ },
+ "SFX_333": {
+  "ad": "Uyarı, yutma: hazne kapağı kalkar, salonun havası çekilir",
+  "status": "active"
+ },
+ "SFX_334": {
+  "ad": "Makine sıkışır: dişliler birbirini yer, kapak açık titrer",
+  "status": "active"
+ },
+ "SFX_335": {
+  "ad": "Sıkışma biter: diş kurtulur, buhar kaçar, kapak çarpar",
+  "status": "active"
+ },
+ "SFX_336": {
+  "ad": "Uyarı, halka: yay sonuna dek kurulur, bütün gözler titrer",
+  "status": "active"
+ },
+ "SFX_337": {
+  "ad": "Şerit çöker: merdaneler kopar, döşeme boşluğa gider",
+  "status": "active"
+ },
+ "SFX_338": {
+  "ad": "Bir göz kapanır: küçük pirinç kapak, içi boş ceviz",
+  "status": "active"
+ },
+ "SFX_339": {
+  "ad": "Son mektup göze konur: kâğıt kayar, çan ezginin eksik sesini fısıldar",
+  "status": "active"
+ },
+ "SFX_340": {
+  "ad": "Ev konuşur: baca uğuldar, döşeme kelimeyi gıcırdatır",
+  "status": "active"
+ },
+ "SFX_341": {
+  "ad": "Ev sersemler: kepenkler çarpar, sofra şangırdar, zil kendi kendine sallanır",
+  "status": "active"
+ },
+ "SFX_342": {
+  "ad": "Eve vuruş: kaplama tahtası, içeride tabak, camda tıngırtı",
+  "status": "active"
+ },
+ "SFX_343": {
+  "ad": "Evin adımı: kazık toprağa oturur, kat gıcırdar",
+  "status": "active"
+ },
+ "SFX_344": {
+  "ad": "Uyarı, temel vuruşu: kazık topraktan sökülür, ev geriye yaslanır",
+  "status": "active"
+ },
+ "SFX_345": {
+  "ad": "Kazık iner: dört duvar birden yere vurur",
+  "status": "active"
+ },
+ "SFX_346": {
+  "ad": "Uyarı, ocak nefesi: ev soluğunu içine çeker, korlar canlanır",
+  "status": "active"
+ },
+ "SFX_347": {
+  "ad": "Kapıdan ocak boşalır: alev dili, kül",
+  "status": "active"
+ },
+ "SFX_348": {
+  "ad": "Kapı açılır: sürgü, uzun menteşe",
+  "status": "active"
+ },
+ "SFX_349": {
+  "ad": "Kapı çarpar: çerçeve titrer, posta kutusu tıkırdar",
+  "status": "active"
+ },
+ "SFX_350": {
+  "ad": "Uyarı, kiremit yağmuru: çatı silkelenir, kiremitler yerinden oynar",
+  "status": "active"
+ },
+ "SFX_351": {
+  "ad": "Kiremit yere düşer: kırılır, parçaları seker",
+  "status": "active"
+ },
+ "SFX_352": {
+  "ad": "Uyarı, davet: sokak susar, ayaz iner, zilin teli ağır ağır gerilir",
+  "status": "active"
+ },
+ "SFX_353": {
+  "ad": "Pencere yanar: fitil tutuşur, cam ısınır, tek sıcak nota",
+  "status": "active"
+ },
+ "SFX_354": {
+  "ad": "Kapı zili çalar, ayaz iner: ışığın dışında her şey donar",
+  "status": "active"
+ },
+ "SFX_355": {
+  "ad": "Uyarı, çağrı: sofra devrilir, sandalyeler ayaklanır",
+  "status": "active"
+ },
+ "SFX_356": {
+  "ad": "Uyarı, taşınma: ev dört ayağını sırayla vurur, hızlanır",
+  "status": "active"
+ },
+ "SFX_357": {
+  "ad": "Ev çite toslar: tahta yarılır, camlar iner, zil bir kez öter",
+  "status": "active"
+ },
+ "SFX_358": {
+  "ad": "Sokak çöker: kaldırım yarılır, taşlar boşluğa yuvarlanır",
+  "status": "active"
+ },
+ "SFX_359": {
+  "ad": "Kaçak Sandalye: dört ayak tıkırdar, sırtlık gıcırdar",
   "status": "active"
  },
  "ITM_181": {

@@ -57,10 +57,14 @@ static func examine(text: String) -> Dictionary:
 		return {"durum": "yeni", "surum": int(version)}
 	var ok := false
 	if int(version) < 2:
-		ok = data.get("kahraman") is Dictionary
+		ok = data.get("kahraman") is Dictionary and _old_ok(data["kahraman"])
 	elif data.get("kahramanlar") is Array and data.get("sandik") is Array:
-		ok = data.has("secili") and data.has("sonraki") and (data["kahramanlar"] as Array).all(func(h: Variant) -> bool: return h is Dictionary and h.has("no") and h.get("sinif") is String)
+		ok = data.has("secili") and data.has("sonraki") and (data["kahramanlar"] as Array).all(func(h: Variant) -> bool: return h is Dictionary and h.has("no") and h.get("sinif") is String and (int(version) > 2 or _old_ok(h)))
 	return {"durum": "iyi", "surum": int(version), "veri": data} if ok else {"durum": "bozuk", "surum": int(version)}
+
+## Eski biçimi çeviren kod (migrations.gd, attempts.gd) bu alanları sormadan okur.
+static func _old_ok(hero: Dictionary) -> bool:
+	return hero.get("sinif") is String and hero.get("sandik", []) is Array and hero.get("yolculuk", {}) is Dictionary and hero.get("zorluk", "normal") is String
 
 ## Saklanan dosyanın adı içeriğinden gelir: aynı dosya ikinci kez saklanmaz, farklısı öncekini ezmez.
 static func kept_name(path: String, reason: String, md5: String) -> String:

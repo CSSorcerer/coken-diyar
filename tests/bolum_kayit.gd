@@ -70,7 +70,8 @@ func test_yeni_surumlu_kayit_saklanir() -> void:
 
 func test_bicimi_bozuk_kayit_oyunu_dusurmez() -> void:
 	_wipe()
-	for text: String in ["[]", "{\"save_version\": 3, \"kahramanlar\": 5}", "{\"save_version\": 3, \"kahramanlar\": [5], \"secili\": 1, \"sonraki\": 2, \"sandik\": []}", "{\"kahraman\": []}", "{\"save_version\": \"x\", \"kahraman\": {}}"]:
+	for text: String in ["[]", "{\"save_version\": 3, \"kahramanlar\": 5}", "{\"save_version\": 3, \"kahramanlar\": [5], \"secili\": 1, \"sonraki\": 2, \"sandik\": []}", "{\"kahraman\": []}", "{\"save_version\": \"x\", \"kahraman\": {}}",
+			"{\"kahraman\": {}}", "{\"kahraman\": {\"sinif\": \"CHR_001\", \"sandik\": 3}}", "{\"save_version\": 2, \"kahramanlar\": [{\"no\": 1, \"sinif\": \"CHR_001\", \"yolculuk\": 4}], \"secili\": 1, \"sonraki\": 2, \"sandik\": []}"]:
 		t.check(Roster.examine(text)["durum"] == "bozuk", "bozuk sayılmalı: " + text)
 	for old: String in ["v1", "v2", "v3"]:
 		t.check(Roster.examine(FileAccess.get_file_as_string("res://tests/kayitlar/%s.json" % old))["durum"] == "iyi", old + " okunmalı")

@@ -43,7 +43,7 @@ func _rich() -> Dictionary:
 	var data: Dictionary = JSON.parse_string(_old("v3"))
 	var hero: Dictionary = data["kahramanlar"][0]
 	hero.merge({"canta": [{"esya": item, "x": 1, "y": 0}, {"esya": {"item": "ITM_999", "nadirlik": "siradan", "ekler": [], "tanimli": true}, "x": 5, "y": 0}],
-		"kusanilan": {"silah": item}, "oynama_sn": 512.5, "son": 1.7e9, "kenar": {"canta": [{"esya": {"item": "ITM_998", "nadirlik": "siradan", "ekler": [], "tanimli": true}, "x": 0, "y": 0}]}, "bilinmeyen": [1, {"a": null}]}, true)
+		"kusanilan": {"silah": item}, "oynama_sn": 512.5, "son": 1.7e9, "kenar": [{"esya": {"item": "ITM_998", "nadirlik": "siradan", "ekler": [], "tanimli": true}, "yer": "canta", "x": 0, "y": 0}], "bilinmeyen": [1, {"a": null}]}, true)
 	hero["gorevler"]["kabus"]["QST_018"] = {"durum": "aktif", "sayi": 0, "kalan": 31.5, "yer": ["MAP_017"], "bos": true}
 	hero["yolculuk"].merge({"son": "teslim", "deneme": 1, "kat": {"normal": 3}, "emanet": [item], "emanet_altin": 40, "koli": {"altin": 12, "esyalar": [item], "mektup": "LETTER_02"}}, true)
 	var other := hero.duplicate(true)
@@ -52,7 +52,7 @@ func _rich() -> Dictionary:
 	data["kahramanlar"].append({"no": 5, "ad": "Thea", "sinif": "CHR_002", "yeni": true})
 	data["sonraki"] = 6
 	data["sandik"] = [{"esya": item, "x": 0, "y": 7}]
-	data["sandik_kenar"] = [{"esya": {"item": "ITM_997", "nadirlik": "siradan", "ekler": [], "tanimli": true}, "x": 0, "y": 0}]
+	data["sandik_kenar"] = [{"esya": {"item": "ITM_997", "nadirlik": "siradan", "ekler": [], "tanimli": true}, "yer": "canta", "x": 0, "y": 0}]
 	return JSON.parse_string(JSON.stringify(data))
 
 func test_gercek_kayitlar_gecer() -> void:
@@ -268,3 +268,25 @@ func test_yedekten_acilan_da_saklanir() -> void:
 
 func test_dosya_adi() -> void:
 	t.check(RegEx.create_from_string("^coken-diyar-save-\\d{4}-\\d\\d-\\d\\d\\.json$").search(Transfer.file_name()) != null, "ad: " + Transfer.file_name())
+
+## Kenarda duran eşyanın (items/parked.gd) biçimi de denetlenir: bozuğu açılışta çantanın kurulmasını yarıda keserdi.
+func test_kenardaki_esya_denetlenir() -> void:
+	var base := FileAccess.get_file_as_string("res://tests/kayitlar/v3.json")
+	var item := {"item": "ITM_999", "nadirlik": "siradan", "ekler": [], "tanimli": true}
+	var part := item.duplicate()
+	part["kenar"] = {"ekler": [[0, ["AFX_999", 3]]], "yuvalar": [[1, "ITM_998"]]}
+	for good: Array in [[], [{"esya": item, "yer": "canta", "x": 0, "y": 1}], [{"esya": part, "yer": "silah"}]]:
+		t.check(_with_parked(base, good) == "", "düzgün kenar geri çevrildi: %s" % str(good))
+	var torn := item.duplicate()
+	torn["kenar"] = {"ekler": [[0]]}
+	for bad: Variant in [{}, [3], [item], [{"esya": item}], [{"esya": item, "yer": "canta"}], [{"esya": 5, "yer": "silah"}], [{"esya": torn, "yer": "silah"}]]:
+		t.check(_with_parked(base, bad) != "", "bozuk kenar geçti: %s" % str(bad))
+
+func _with_parked(base: String, parked: Variant) -> String:
+	var said := []
+	for shared in 2: # Kahramanda ve ortak sandıkta aynı karar verilmeli.
+		var data: Dictionary = JSON.parse_string(base)
+		(data if shared == 1 else data["kahramanlar"][0])["sandik_kenar" if shared == 1 else "kenar"] = parked
+		said.append(Transfer.check(JSON.stringify(data))["hata"])
+	t.check(said[0] == said[1], "iki yerde ayrı karar: %s" % str(parked))
+	return said[0]

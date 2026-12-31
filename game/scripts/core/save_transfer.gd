@@ -5,6 +5,7 @@ extends RefCounted
 
 const Roster := preload("res://game/scripts/core/roster.gd")
 const Inventory := preload("res://game/scripts/items/inventory.gd")
+const Parked := preload("res://game/scripts/items/parked.gd")
 const ItemText := preload("res://game/scripts/items/item_text.gd")
 const World := preload("res://game/scripts/core/world.gd")
 const PATH := "user://save.json"
@@ -24,10 +25,9 @@ static func check(text: String) -> Dictionary:
 		return {"hata": "UI_CARE_ERR_NEWER" if seen["durum"] == "yeni" else "UI_CARE_ERR_BROKEN"}
 	_where = ""
 	var data: Dictionary = seen["veri"]
-	if _old_ok(data):
-		data = Roster.Migrations.upgrade(data)
-		data["save_version"] = Roster.Migrations.VERSION
-		_all(data)
+	data = Roster.Migrations.upgrade(data)
+	data["save_version"] = Roster.Migrations.VERSION
+	_all(data)
 	if _where != "":
 		return {"hata": "UI_CARE_ERR_BROKEN", "yer": _where}
 	return {"hata": "", "veri": data, "ozet": summary(data)}
@@ -78,15 +78,6 @@ static func _content(folder: String, id: String) -> Dictionary:
 	if not id.is_valid_ascii_identifier() or not FileAccess.file_exists(path):
 		return {}
 	return JSON.parse_string(FileAccess.get_file_as_string(path))
-
-## Eski biçimi çeviren kod (migrations.gd, attempts.gd) bu alanları sormadan okur.
-static func _old_ok(data: Dictionary) -> bool:
-	if int(data.get("save_version", 1)) >= 3:
-		return true
-	for hero: Dictionary in ([data["kahraman"]] if int(data.get("save_version", 1)) < 2 else data["kahramanlar"]):
-		if not _ok(hero.get("sinif") is String and hero.get("sandik", []) is Array and hero.get("yolculuk", {}) is Dictionary and hero.get("zorluk", "normal") is String, "eski_bicim"):
-			return false
-	return true
 
 static func _all(data: Dictionary) -> void:
 	if not data.get("game_version") is String:
@@ -141,7 +132,7 @@ static func _hero(hero: Dictionary) -> void:
 	for slot: String in hero.get("kusanilan", {}):
 		if _ok(Inventory.SLOTS.has(slot), "kusanilan"):
 			_item(hero["kusanilan"][slot], "kusanilan")
-	_parked(hero.get("kenar", {}), "kenar")
+	_parked(hero.get("kenar", []), "kenar")
 	_tiers(hero)
 
 ## Denemesi ayrı tutulan alanlar (attempts.gd) ve yolculuk (journey.gd).
@@ -203,7 +194,7 @@ static func _items(list: Variant, where: String) -> void:
 static func _item(item: Variant, where: String) -> void:
 	if not _ok(item is Dictionary and item.get("item") is String and item.get("nadirlik") is String and ItemText.INKS.has(item["nadirlik"]) and item.get("tanimli") is bool and item.get("ekler") is Array, where + ": esya"):
 		return
-	_ok((item["ekler"] as Array).all(func(e: Variant) -> bool: return e is Array and e.size() >= 2 and e[0] is String and _num(e[1], -1e6, 1e6)), where + ": ek")
+	_ok((item["ekler"] as Array).all(_affix) and _parts_ok(item.get("kenar", {})), where + ": ek")
 	_ok(_num(item.get("seviye", 1), 0, 1000) and item.get("soz", "") is String, where + ": esya_seviyesi")
 	var name: Variant = item.get("ad", [1, 1])
 	_ok(name is Array and name.size() == 2 and _num(name[0], 0, 1000) and _num(name[1], 0, 1000), where + ": esya_adi")
@@ -212,13 +203,21 @@ static func _item(item: Variant, where: String) -> void:
 			var data := _content("items", id)
 			return id if data.is_empty() or data.has("yuvada") else "")
 
-## Bu sürümün tanımadığı içeriğin ayrıldığı yer: kutu olmalı, içindeki eşyalar düzgün olmalı.
-static func _parked(what: Variant, where: String, deep := 0) -> void:
-	if not _ok((what is Array or what is Dictionary) and deep < 12, where):
+## Kenarda duran eşyalar (items/parked.gd): [{"esya", "yer", "x", "y"}]; yeri çanta değilse x ve y aranmaz.
+static func _parked(list: Variant, where: String) -> void:
+	if not _ok(list is Array, where):
 		return
-	if what is Dictionary and what.has("item"):
-		_item(what, where)
-		return
-	for part: Variant in (what if what is Array else what.values()):
-		if part is Array or part is Dictionary:
-			_parked(part, where, deep + 1)
+	for one: Variant in list:
+		if not _ok(one is Dictionary and one.get("yer") is String and (one["yer"] != Parked.GRID or _num(one.get("x"), 0, 1000) and _num(one.get("y"), 0, 1000)), where):
+			return
+		_item(one.get("esya"), where)
+
+## Eşyanın içindeki kenar: tanınmayan ekler [[sıra, ek]] ve taşlar [[sıra, kimlik]].
+static func _parts_ok(aside: Variant) -> bool:
+	if not (aside is Dictionary and aside.get("ekler", []) is Array and aside.get("yuvalar", []) is Array):
+		return false
+	var row := func(r: Variant) -> bool: return r is Array and r.size() == 2 and _num(r[0], 0, 1000)
+	return (aside.get("ekler", []) as Array).all(func(r: Variant) -> bool: return row.call(r) and _affix(r[1])) and (aside.get("yuvalar", []) as Array).all(func(r: Variant) -> bool: return row.call(r) and r[1] is String)
+
+static func _affix(e: Variant) -> bool:
+	return e is Array and e.size() >= 2 and e[0] is String and _num(e[1], -1e6, 1e6)

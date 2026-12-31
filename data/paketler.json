@@ -166,6 +166,7 @@
    "assets/models/MDL_089.glb",
    "assets/textures/ustabasi_renk.jpg",
    "assets/textures/ustabasi_kabartma.png",
+   "assets/models/MDL_161.glb",
    "assets/audio/SFX_127.ogg",
    "assets/audio/SFX_127_2.ogg",
    "assets/audio/SFX_127_3.ogg",
@@ -203,7 +204,9 @@
    "assets/audio/SFX_180.ogg",
    "assets/audio/SFX_180_2.ogg",
    "assets/audio/SFX_181.ogg",
-   "assets/audio/SFX_182.ogg"
+   "assets/audio/SFX_182.ogg",
+   "assets/audio/SFX_377.ogg",
+   "assets/audio/SFX_378.ogg"
   ]
  },
  "4": {

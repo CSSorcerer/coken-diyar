@@ -1530,6 +1530,10 @@
   "ad": "Şövalye'nin kileri: yetenek eşyaları",
   "status": "active"
  },
+ "MDL_161": {
+  "ad": "3. perdenin küçük hikâye parçaları",
+  "status": "active"
+ },
  "MUS_001": {
   "ad": "sakin: mezarlık ağıdı",
   "status": "active"
@@ -3820,6 +3824,14 @@
  },
  "SFX_276": {
   "ad": "yeni deneme damgası: tok basış, ip gerilir, zil uzakta",
+  "status": "active"
+ },
+ "SFX_377": {
+  "ad": "boş kafesten üç nota: şarkının kalan başı",
+  "status": "active"
+ },
+ "SFX_378": {
+  "ad": "kafes kırıldı: iki nota, daha kısa ve alçak",
   "status": "active"
  },
  "ITM_181": {

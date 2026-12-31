@@ -8006,6 +8006,50 @@
    "uzaklik": 40,
    "onem": 9
   },
+  "kafes_nota": {
+   "ses": [
+    "SFX_377"
+   ],
+   "perde": 0.02,
+   "en_cok": 1,
+   "bekleme": 4,
+   "uzaklik": 18,
+   "onem": 4
+  },
+  "kafes_son_nota": {
+   "ses": [
+    "SFX_378"
+   ],
+   "perde": 0,
+   "en_cok": 1,
+   "bekleme": 1,
+   "uzaklik": 18,
+   "onem": 5
+  },
+  "dalga_ugular": {
+   "ses": [
+    "SFX_195"
+   ],
+   "ton": 0.5,
+   "db": 3,
+   "perde": 0.04,
+   "en_cok": 1,
+   "bekleme": 1.5,
+   "uzaklik": 22,
+   "onem": 4
+  },
+  "safak_isinir": {
+   "ses": [
+    "SFX_135"
+   ],
+   "ton": 0.8,
+   "db": 2,
+   "perde": 0.04,
+   "en_cok": 1,
+   "bekleme": 1,
+   "uzaklik": 18,
+   "onem": 4
+  },
   "kafes_cinlar": {
    "ses": [
     "SFX_176"

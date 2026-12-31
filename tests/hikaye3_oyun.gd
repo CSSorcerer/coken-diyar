@@ -26,7 +26,12 @@ func frames(count: int) -> void:
 		if text != "":
 			told[text] = true
 
-func said(key: String) -> void:
+## `waits`: kendiliğinden gelen söz, süren söz bitene dek sırasını bekler.
+func said(key: String, waits := false) -> void:
+	for n in 1200:
+		if not waits or told.has(main.tr(key)):
+			break
+		await frames(1)
 	check(told.has(main.tr(key)) and main.tr(key) != key, "söylenmedi: " + key)
 
 ## Oraya kadar yürür; kare başına altı adım (hızlandırılmış ama aynı adım kuralı).
@@ -161,7 +166,7 @@ func _mine() -> void:
 		await walk(cage["at"] * Vector3(1, 0, 1) + Vector3(0, 0, 1.4), 0.6, "kafes")
 		await frames(5)
 		check(not cage["hazir"] and cage["hal"] == "asili", "kafes ötmedi")
-		said("TALE_KAFES")
+		await said("TALE_KAFES", true)
 		main.traps.land.blow(cage["at"], 0.35)
 		await frames(120)
 		check(cage["hal"] == "kirik", "kafes kırılmadı")
@@ -197,7 +202,7 @@ func _mine() -> void:
 		await frames(60 * 9)
 		check(lamp["hal"] == "durdu" and lamp.get("yanar", false), "salınım bitmedi")
 		check(lamp["isik"]["yer"].distance_to(frozen) > 0.4, "ışık lambayla gitmedi")
-		said("TALE_LAMBA")
+		await said("TALE_LAMBA", true)
 
 func _vein() -> void:
 	main.quests.state.clear()

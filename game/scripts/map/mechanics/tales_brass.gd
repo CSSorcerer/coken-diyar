@@ -165,13 +165,12 @@ func _bell() -> void:
 	var way: Array = t.road()
 	if way.size() < 8:
 		return
-	var at: Vector3 = t.corner(way, 0.42, 0.75)
+	var at: Vector3 = t.corner(way, 0.42, 0.75, [[Vector3(0, 0, -0.3), 0.42]])
 	if at == Vector3.INF:
 		return
 	bell = {"at": at, "sayi": 0, "parla": 0.0, "t": -1.0}
 	t.land.prop("MDL_105:zil_yeri", at + Vector3(0, 0, -0.3), t.rng.randf_range(-0.1, 0.1))
 	t.land.keep(t.land.room.tile_at(at), true)
-	t.land.room.solids.add(at + Vector3(0, 0, -0.3), 0.42)
 	t.add("ZIL", at + Vector3(0, 0, 0.6), _press, func() -> bool: return bell["t"] < 0.0)
 
 ## Basınca ses çıkmaz; uzakta bir zil çalar, bir kapı açılır, ışığı yere düşer, kimse çıkmaz.

@@ -57,3 +57,23 @@ static func clear_of(host: RefCounted, at: Vector3) -> bool:
 
 static func off(land: Node3D, way: Array, at: Vector3) -> float:
 	return way.reduce(func(best: float, spot: Vector3) -> float: return minf(best, land.flat(spot, at)), INF)
+
+## Karoya çarpma daireleri [yer farkı, yarıçap] koyar; kendisi ya da komşusu geçilmez olursa geri alır ve false döner. `shut`: karo sütun gibi kapanır.
+## Yol bulucu her açık karonun içinden geçilebildiğine güvenir (solids.gd _open_ways): tıkanan köşede fareyle yürüyen takılırdı.
+static func seat(land: Node3D, tile: int, rounds: Array, shut := false) -> bool:
+	var grid: RefCounted = land.room.grid
+	var solids: RefCounted = land.room.solids
+	var at: Vector3 = land.room.tile_center(tile)
+	var before: int = grid.state[tile]
+	var made: Array = rounds.map(func(one: Array) -> Dictionary: return solids.add(at + one[0], one[1]))
+	if shut:
+		grid.state[tile] = land.TileGrid.SUTUN
+	for y in [-1, 0, 1]:
+		for x in [-1, 0, 1]:
+			var near: int = tile + x + y * grid.width
+			if near >= 0 and near < grid.state.size() and solids._floor(near) and not solids.passable(near):
+				grid.state[tile] = before
+				for circle: Dictionary in made:
+					solids._erase(circle)
+				return false
+	return true

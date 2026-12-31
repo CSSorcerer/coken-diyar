@@ -55,30 +55,11 @@ func place(share: float, wide: float, flanks := false, rounds: Array = [], shut 
 	for strict: bool in [true, false]:
 		for tile: int in pool:
 			var at: Vector3 = land.room.tile_center(tile)
-			if (not flanks or ways.has(tile + 1)) and _fits(tile, at, wide if strict else wide * 0.6, flanks, strict) and _seat(tile, at, rounds, shut):
+			if (not flanks or ways.has(tile + 1)) and _fits(tile, at, wide if strict else wide * 0.6, flanks, strict) and Parts.seat(land, tile, rounds, shut):
 				_spots.append(at)
 				land.keep(tile, true)
 				return at
 	return Vector3.INF
-
-## Daireleri koyar; komşu karolardan biri geçilmez olursa geri alır. Yol bulucu her açık karonun içinden geçilebildiğine güvenir (solids.gd _open_ways).
-func _seat(tile: int, at: Vector3, rounds: Array, shut: bool) -> bool:
-	var grid: RefCounted = t.land.room.grid
-	var solids: RefCounted = t.land.room.solids
-	var before: int = grid.state[tile]
-	for one: Array in rounds:
-		solids.add(at + one[0], one[1])
-	if shut:
-		grid.state[tile] = t.land.TileGrid.SUTUN
-	for y in [-1, 0, 1]:
-		for x in [-1, 0, 1]:
-			var near: int = tile + x + y * grid.width
-			if near >= 0 and near < grid.state.size() and solids._floor(near) and not solids.passable(near):
-				grid.state[tile] = before
-				for one: Array in rounds:
-					solids._erase(solids.hit(at + one[0]))
-				return false
-	return true
 
 func _fits(tile: int, at: Vector3, wide: float, flanks: bool, strict: bool) -> bool:
 	var land: Node3D = t.land
@@ -86,7 +67,8 @@ func _fits(tile: int, at: Vector3, wide: float, flanks: bool, strict: bool) -> b
 		return false
 	if not land.room.solids.hit(at, wide).is_empty() or not t._open_front(tile) or _spots.any(func(o: Vector3) -> bool: return land.flat(o, at) < 6.0):
 		return false
-	if land.main.get_node("Emanetler").things.any(func(thing: Dictionary) -> bool: return land.flat(thing["at"], at) < 3.0):
+	var hand := at + Vector3(0, 0, 1.45) # Dokunulan yer: başka düğmeden uzak, önü taşsız.
+	if not Parts.clear_of(t, at) or not Parts.clear_of(t, hand) or not land.room.solids.hit(hand, 0.36).is_empty() or (flanks and not land.room.solids.hit(at + THROW * Vector3(1, 0, 1), 0.36).is_empty()):
 		return false
 	for side: float in ([-2.0, 2.0] if flanks else []):
 		if not land.ground(at + Vector3(side, 0, 0)) or not land.free_tile(land.room.tile_at(at + Vector3(side, 0, 0))):
@@ -218,7 +200,7 @@ func _swing(lamp: Dictionary, delta: float) -> void:
 			s.sprites.burst(Sprites.SPARK, Sprites.FACE, lamp["yag"] + Vector3(0, 0.15, 0), 6, 1.2, 0.7, 0.1, GOLD, 1.0, 3.0)
 	if now >= SWING:
 		lamp["hal"] = "durdu"
-		t.tell("TALE_LAMBA")
+		t.tell("TALE_LAMBA", true) # Kendiliğinden: süren sözü kesmez.
 
 # --- 27: kafes ---
 
@@ -326,7 +308,7 @@ func _mail() -> void:
 	var way: Array = t.road()
 	var ways := Parts.reachable(t.land)
 	for prop: Dictionary in t.props("vagon"):
-		if Parts.stand_by(t.land, ways, prop["at"], 1.45) == Vector3.INF or not Parts.clear_of(t, prop["at"]): # Yanına varılmayan ya da başka düğmeye değen vagon cevherli kalır.
+		if Parts.stand_by(t.land, ways, prop["at"], 1.45) == Vector3.INF or not Parts.clear_of(t, prop["at"]) or maxi(_room_for(prop, 1.0), _room_for(prop, -1.0)) < 4: # Yanına varılmayan, başka düğmeye değen ya da iki yanı uçurum olan vagon cevherli kalır.
 			continue
 		if best.is_empty() or _off(way, prop["at"]) < _off(way, best["at"]):
 			best = prop
@@ -352,11 +334,10 @@ func _tip(cart: Dictionary) -> void:
 	var side: Vector3 = (cart["sus"]["durus"] as Basis).z
 	# Kameraya yakın yana devrilir; orası boşluksa öbür yana.
 	cart["yan"] = 1.0 if side.z + side.x * 0.1 >= 0.0 else -1.0
-	if _room_for(cart["sus"], -cart["yan"]) > _room_for(cart["sus"], cart["yan"]) + 2: # Mektuplar boşluğa saçılmasın.
-		cart["yan"] *= -1.0
-	var aim: Vector3 = cart["sus"]["at"] + side * cart["yan"] * 1.7
-	var other: Vector3 = cart["sus"]["at"] - side * cart["yan"] * 1.7
-	if not t.land.ground(aim) or (absf(side.x) > absf(side.z) and _crowded(aim) and t.land.ground(other) and not _crowded(other)): # Dikey hatta yanındaki cevherin üstüne değil, boş yana.
+	var here := _room_for(cart["sus"], cart["yan"])
+	var there := _room_for(cart["sus"], -cart["yan"])
+	var crowd := absf(side.x) > absf(side.z) and _crowded(cart["sus"]["at"] + side * cart["yan"] * 1.7) and not _crowded(cart["sus"]["at"] - side * cart["yan"] * 1.7)
+	if there > here + 2 or (crowd and there >= 4): # Mektuplar boşluğa saçılmasın; dikey hatta yanındaki cevherin üstüne değil, boş yana.
 		cart["yan"] *= -1.0
 	Audio.event("ray_titrer", cart["sus"]["at"], -4.0)
 

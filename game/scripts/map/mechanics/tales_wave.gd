@@ -12,6 +12,7 @@ const CREST := 3.05
 const POOLS := 3 ## Bir dalganın altında en çok bu kadar büyür.
 
 var t: RefCounted ## tales.gd
+var _told := false
 var waves: Array[Dictionary] = [] ## {"sus", "t": uğultu, "damla": kaçıncı, "ayna": {}, "yer", "boy"}
 
 func begin(host: RefCounted) -> void:
@@ -44,7 +45,9 @@ func _hum(wave: Dictionary, at: Vector3) -> void:
 		s.gust(prop["at"], 6.0, 0.5)
 		for n in 3: # Uğultu suyun yüzünde halka halka yayılır.
 			s.later(0.13 * n, func() -> void: s.sprites.fly(Sprites.RIPPLE, Sprites.FACE, prop["at"] + (prop["durus"] as Basis) * Vector3(0, 1.5, 1.25), Vector3.ZERO, 0.9, 0.5, 3.4, Color(FOAM, 0.55), 0.7))
-	t.tell("TALE_DALGA", true)
+	if not _told: # Darbenin karşılığı hemen söylenir; bölgede bir kez.
+		_told = true
+		t.tell("TALE_DALGA")
 
 func tick(delta: float) -> void:
 	for wave in waves:

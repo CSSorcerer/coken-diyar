@@ -73,8 +73,10 @@ func _build() -> Node3D:
 func _lay_table() -> void:
 	var main: Node = t.land.main
 	var at: Vector3 = main.get_node("Emanetler").spots._middle()
-	if at == Vector3.INF or _spots.any(func(o: Vector3) -> bool: return t.land.flat(o, at) < 4.0):
+	var hand := Parts.stand_by(t.land, Parts.reachable(t.land), at, 1.35) if at != Vector3.INF else at
+	if hand == Vector3.INF or not Parts.clear_of(t, hand) or _spots.any(func(o: Vector3) -> bool: return t.land.flat(o, at) < 4.0):
 		at = place(0.5, 1.2, true)
+		hand = at + Vector3(0, 0, 1.35)
 	if at == Vector3.INF:
 		return
 	_spots.append(at)
@@ -91,7 +93,7 @@ func _lay_table() -> void:
 		table["t"] = 99.0
 		_stir(1.0)
 		_open(1.0)
-	t.add("KASIK", at + Vector3(0, 0, 1.3), func(_s: Dictionary) -> void:
+	t.add("KASIK", hand, func(_s: Dictionary) -> void:
 		Audio.event("raf_titrer", at, -6.0)
 		t.tell("TALE_KASIK_SON" if table["hal"] == "icildi" else "TALE_KASIK"), func() -> bool: return not table.is_empty())
 

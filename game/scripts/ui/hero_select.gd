@@ -75,8 +75,8 @@ func _build() -> void:
 		Kit.layer(b, func(ci: Control) -> void:
 			var face := Kit.figure("portre", hero["sinif"])
 			Kit.draw_fit(ci, face if face != "portre" else "karakter", Rect2(14, 8, 50, high - 20))
-			Kit.write(ci, Vector2(76, high * 0.5 - 4), hero["ad"], 290, 22, Kit.INK, HORIZONTAL_ALIGNMENT_LEFT, true, false, 42.0 if Kit.phone else 37.0)
-			Kit.write(ci, Vector2(76, high * 0.5 + (24 if Kit.phone else 18) + (Kit.Legible.zoom - 1.0) * 14.0), "%s · %s %d" % [tr(String(hero["sinif"]) + "_NAME"), tr("UI_LEVEL"), int(hero.get("seviye", 1))], 290, 17, DIM, HORIZONTAL_ALIGNMENT_LEFT, false, false, 31.0 if Kit.phone else 23.0))
+			Kit.write(ci, Vector2(76, high * 0.5 - 4 - (Kit.Legible.zoom - 1.0) * 10.0), hero["ad"], 290, 22, Kit.INK, HORIZONTAL_ALIGNMENT_LEFT, true, false, 42.0 if Kit.phone else 37.0)
+			Kit.write(ci, Vector2(76, high * 0.5 + (24 if Kit.phone else 18) + (Kit.Legible.zoom - 1.0) * 8.0), "%s · %s %d" % [tr(String(hero["sinif"]) + "_NAME"), tr("UI_LEVEL"), int(hero.get("seviye", 1))], 290, 17, DIM, HORIZONTAL_ALIGNMENT_LEFT, false, false, 31.0 if Kit.phone else 23.0))
 	if heroes.size() < Roster.LIMIT:
 		List.pass_(Kit.button(left, "+ " + tr("UI_NEW_HERO"), Rect2(2, 2 + heroes.size() * high, 388 if high * Roster.LIMIT < 600.0 else 376, high - 3.0), _start_making, "", 23)).disabled = _making
 	if _making:
@@ -116,7 +116,14 @@ func _build_hero() -> void:
 		_button(tr("UI_DELETE_SURE" if _sure else "UI_DELETE"), Rect2(744, 576, 440, Kit.tall(72)), _delete, "Satir")
 		return
 
+## Kahraman değişince saha silinir: yerde değerli kaldıysa önce sorulur (leave_screen.gd).
+func _warn(go: Callable) -> bool:
+	var leaving := get_parent().get_node_or_null("Geride")
+	return not _lost and leaving != null and leaving.stop(go)
+
 func _play(no: int, tier := "") -> void:
+	if _warn(_play.bind(no, tier)):
+		return
 	var hero: Array = (Roster.open(Save.PATH)["kahramanlar"] as Array).filter(func(h: Dictionary) -> bool: return int(h["no"]) == no)
 	Packs.open_hero(hero[0]["sinif"], func() -> void: # Dosyaları gelmeden seçim yazılmaz: vazgeçen eski kahramanıyla sürer.
 		Save.hold = false
@@ -214,6 +221,8 @@ func _create() -> void:
 	if clean == "":
 		_name = NAMES.pick_random()
 		_rebuild()
+		return
+	if _warn(_create):
 		return
 	Packs.open_hero(_class, func() -> void:
 		Save.hold = false

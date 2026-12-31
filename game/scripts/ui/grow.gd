@@ -16,11 +16,18 @@ static func ask(label: Label) -> void:
 
 static func _settle() -> void:
 	var rows := []
+	var laid := {}
+	for ref in _waiting: # Kutular henüz dizilmediyse içindeki kâğıtların hepsi aynı yerde görünür: önce dizilsinler.
+		if ref.get_ref() and (ref.get_ref() as Label).is_inside_tree():
+			laid[_top(ref.get_ref())] = true
+	for top: Node in laid:
+		for box in top.find_children("*", "Container", true, false):
+			box.notification(Container.NOTIFICATION_SORT_CHILDREN)
 	for ref in _waiting:
 		var l: Label = ref.get_ref()
-		if l and l.is_inside_tree() and not l.is_queued_for_deletion() and l.text.strip_edges() != "":
+		if l and l.is_inside_tree() and not l.is_queued_for_deletion() and l.text.strip_edges() != "" and l.rotation == 0.0: # Eğik damganın yazısı kendi kutusuna sığdırılmıştır.
 			var size := l.get_theme_font_size("font_size")
-			rows.append({"yazi": l, "boy": size, "ilk": size, "son": Text.Legible.big(size), "yer": l.position, "kutu": measure(l, size), "ust": _top(l)})
+			rows.append({"yazi": l, "boy": size, "ilk": size, "son": Text.Legible.big(size), "yer": l.position, "kutu": measure(l, size), "asil": measure(l, size), "ust": _top(l)})
 	_waiting.clear()
 	var walls := {}
 	for row: Dictionary in rows:
@@ -33,7 +40,7 @@ static func _settle() -> void:
 		var l: Label = row["yazi"]
 		if row["boy"] > row["ilk"]:
 			l.add_theme_font_size_override("font_size", row["boy"])
-			if l.autowrap_mode == TextServer.AUTOWRAP_OFF:
+			if l.autowrap_mode == TextServer.AUTOWRAP_OFF and l.horizontal_alignment == HORIZONTAL_ALIGNMENT_LEFT:
 				l.reset_size()
 			l.position = row["yer"]
 
@@ -74,8 +81,8 @@ static func _walls(top: Node, rows: Array) -> Array:
 static func _step(row: Dictionary, rows: Array, walls: Array) -> bool:
 	var l: Label = row["yazi"]
 	var size: int = row["boy"] + 1
-	var now: Rect2 = row["kutu"]
-	var up := Vector2(0, minf(measure(l, size, row["yer"]).size.y - now.size.y, 3.0) * 0.5)
+	var now: Rect2 = row["asil"] # Hep ilk yerine göre: adım adım komşunun içine kaymasın.
+	var up := Vector2(0, minf(measure(l, size, row["yer"]).size.y - (row["kutu"] as Rect2).size.y, 3.0) * 0.5)
 	for at: Vector2 in [row["yer"] - up, row["yer"]]: # Önce ortasından, olmazsa aşağı doğru.
 		var box := measure(l, size, at)
 		if _free(row, box, now, rows, walls):
@@ -105,4 +112,4 @@ static func _hits(box: Rect2, now: Rect2, wall: Rect2) -> bool:
 	if not both.has_area():
 		return false
 	var before := now.grow_individual(-1.0, -2.0, -1.0, -2.0).intersection(wall)
-	return not before.has_area() or both.size.y > before.size.y + 0.5 or both.size.y > 3.0 and both.size.x > before.size.x + 0.5
+	return not before.has_area() or both.size.y > before.size.y + 0.5 or both.size.y > 5.0 and both.size.x > before.size.x + 0.5

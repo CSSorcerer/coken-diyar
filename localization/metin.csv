@@ -226,7 +226,7 @@ ITM_021_NAME,Night Shift Gloves
 ITM_022_NAME,Night Shift Belt
 SET_001_NAME,Night Shift
 UI_SET_PIECES,pieces
-UI_BAG_HINT,"Click an item to read its tag. Right-click equips, dragging moves it; let go outside the bag and it falls to the ground."
+UI_BAG_HINT,"Click an item to read its tag. Right-click equips, dragging moves it; let go outside the bag and it falls to the ground. Middle-click or L locks it: no selling, no dropping."
 UI_SELL_FOR,Sells for
 MAP_009_NAME,Graveyard Road
 UI_MAP,Map
@@ -256,6 +256,30 @@ UI_PRESS_KEY,Press the new key (Esc: cancel)
 UI_KEYS_DEFAULT,Restore defaults
 UI_KEY_RIGHT_CLICK,RMB
 UI_PAD_HELP,A: select · B: close · X: equip / identify
+UI_CREDITS,Credits & licences
+UI_CREDITS_OPEN,Credits
+UI_CREDITS_GAME,The game
+UI_CREDITS_FONTS,Fonts
+UI_CREDITS_ENGINE,Godot Engine
+UI_CREDITS_PARTS,Components
+UI_CREDITS_TEXTS,Licence texts
+UI_CREDITS_UNDER,Licence: %s
+UI_CREDITS_BEFORE,Previous licence
+UI_CREDITS_AFTER,Next licence
+CREDITS_MODELS,Models and textures
+CREDITS_MODELS_TEXT,"Every creature, wall, tree and parcel was modelled, painted and animated by scripts written for this game, run in Blender. No bought or borrowed models."
+CREDITS_SOUND,Music and sound
+CREDITS_SOUND_TEXT,"Every melody, footstep and scream was computed note by note by the project's own synthesis scripts. No recordings and no sample libraries."
+CREDITS_PICTURES,Pictures and symbols
+CREDITS_PICTURES_TEXT,"The interface, the item pictures, the portraits and the painted story pages were drawn by the project's own scripts."
+CREDITS_LETTERING,Lettering
+CREDITS_LETTERING_TEXT,"Grenze Gotisch and Alegreya Sans, both under the SIL Open Font License 1.1. Their full texts are under Fonts."
+CREDITS_ENGINE,Engine
+CREDITS_ENGINE_TEXT,"Made with Godot Engine %s, free and open source under the MIT licence. Its text, its components and their licences are on the other pages."
+CREDITS_PARTS_TEXT,"Godot Engine contains the work of many other projects. Each is listed with its copyright holders and the name of its licence; the texts are under Licence texts."
+UI_PAD_SCROLL,Right stick: scroll
+UI_KEYS_HELP,Arrows / Tab: move · Enter: select · X: equip / identify · Esc: close
+UI_KEYS_SCROLL,Page Up / Down: scroll
 MAP_010_NAME,Sample Corner
 AFX_009_NAME,Dire
 AFX_010_NAME,Ruinous
@@ -841,7 +865,7 @@ UI_STAT_KIS_YOLU,Slow from Road skills
 UI_ACT_SKILL_3,Skill 3
 UI_ACT_SKILL_4,Skill 4
 UI_FX_BAGLI,Held fast: dash to break free
-UI_BAG_HINT_TOUCH,Tap an item to read its tag.
+UI_BAG_HINT_TOUCH,Tap an item to read its tag. A locked item cannot be sold or dropped.
 UI_LEVEL_UP,Level gained
 UI_GATE,Portal
 UI_BELT,Potions (health + mana)
@@ -2074,3 +2098,13 @@ UI_SELL,Sell
 UI_BELT_FULL,Belt is full
 UI_STASH_FULL,Stash is full
 UI_DROP_TOWN,Not in town
+UI_LOCK,Lock
+UI_UNLOCK,Unlock
+UI_LOCKED,Locked
+UI_LOCKED_SELL,Locked. Unlock it in your bag.
+UI_BUYBACK,Buy back
+UI_GOODS,Goods
+UI_LEFT_TITLE,Left on the ground
+UI_LEFT_TEXT,"There is no coming back for this. Once you go, all that was left at %s is gone for good."
+UI_GO_BACK,Go back
+UI_LEAVE_IT,Leave it

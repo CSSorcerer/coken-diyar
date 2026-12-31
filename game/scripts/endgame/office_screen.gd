@@ -41,6 +41,11 @@ func _act(what: Callable) -> void:
 	close()
 	what.call()
 
+## Kattan ayrılmak: yerde kalan bir daha alınmaz.
+func _leave_floor(what: Callable) -> void:
+	close()
+	office.main.town.travel_screen.leaving.ask(what)
+
 ## Kat bitti.
 func floor_done() -> void:
 	if _panel or get_tree().paused:
@@ -69,8 +74,8 @@ func floor_done() -> void:
 			_icons.append({"ad": "zarf_acik", "kutu": Rect2(LEFT.position.x + 30, y + 6, 62, 52), "murekkep": true})
 	_next_floor(stage)
 	Kit.label(stage, tr("UI_OFFICE_RULE"), Vector2(50, 676), 18, "", Kit.CREAM, 1180.0).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	Kit.button(stage, tr("UI_OFFICE_TAKE"), Rect2(50, 590, 580, 80), _act.bind(office.leave), "", 26, "koli")
-	Kit.button(stage, tr("UI_OFFICE_DOWN") % (office.n + 1), Rect2(650, 590, 580, 80), _act.bind(office.go_down), "", 26, "kapi")
+	Kit.button(stage, tr("UI_OFFICE_TAKE"), Rect2(50, 590, 580, 80), _leave_floor.bind(office.leave), "", 26, "koli")
+	Kit.button(stage, tr("UI_OFFICE_DOWN") % (office.n + 1), Rect2(650, 590, 580, 80), _leave_floor.bind(office.go_down), "", 26, "kapi")
 	Kit.enter(_panel, "SFX_007")
 
 ## Aşağıdaki kat: ne kadar güçlü, hangi şerhlerle.

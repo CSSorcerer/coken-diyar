@@ -100,7 +100,7 @@ func test_duzen_en_buyuk_yazi() -> void:
 		var said := _walk(extra)
 		t.check(said.contains("SONUC: 0"), "%s: " % extra[1] + "\n".join(Array(said.split("\n")).filter(func(l: String) -> bool: return l.contains("  - ") or l.contains("SCRIPT ERROR") or l.contains("SONUC"))))
 
-## Fark göze görünür: gövde yazısı bu ekranlarda en az yedide bir büyür.
+## Fark göze görünür: gövde yazısı bu ekranlarda en az onda bir büyür (satıcının uzun satırları sığmak için daha az).
 func test_yazi_farki_gorunur() -> void:
 	var list := "hud,canta,karakter,satici,mektup,yetenek2,soz"
 	var sizes := [{}, {}]
@@ -110,7 +110,7 @@ func test_yazi_farki_gorunur() -> void:
 				sizes[k][line.get_slice(" ", 1)] = float(line.get_slice(" ", 2))
 	t.check(sizes[0].size() == 7, "ölçü okunmadı")
 	for what: String in sizes[0]:
-		t.check(float(sizes[1].get(what, 0.0)) >= sizes[0][what] * 1.14, "%s: en büyük yazı %.1f, normali %.1f" % [what, sizes[1].get(what, 0.0), sizes[0][what]])
+		t.check(float(sizes[1].get(what, 0.0)) >= sizes[0][what] * 1.1, "%s: en büyük yazı %.1f, normali %.1f" % [what, sizes[1].get(what, 0.0), sizes[0][what]])
 
 func _walk(extra: Array) -> String:
 	var home := OS.get_environment("XDG_DATA_HOME")

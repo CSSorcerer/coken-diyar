@@ -4,6 +4,7 @@ extends Control
 
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const RankMark := preload("res://game/scripts/ui/rank_mark.gd")
+const LockMark := preload("res://game/scripts/ui/lock_mark.gd")
 const SLOP := 26.0
 const EMPTY := {"yuzuk1": "yuzuk", "yuzuk2": "yuzuk"}
 
@@ -85,3 +86,6 @@ func _draw() -> void:
 		RankMark.draw(self, row["esya"], row["dugme"].get_rect(), row["dugme"].modulate.a)
 	for b: Button in unknown:
 		Kit.write(self, b.position + Vector2(0, b.size.y * 0.5 + 12), "?", b.size.x, 34, Kit.GOLD, HORIZONTAL_ALIGNMENT_CENTER, true)
+	for row in _items:
+		if row["esya"].has("kilit"):
+			LockMark.draw(self, (row["dugme"] as Button).get_rect(), (row["dugme"] as Button).modulate.a)

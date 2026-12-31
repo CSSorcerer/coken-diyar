@@ -3,6 +3,7 @@ extends RefCounted
 
 const Legible := preload("res://game/scripts/ui/legible.gd")
 const Sockets := preload("res://game/scripts/items/sockets.gd")
+const Lock := preload("res://game/scripts/items/item_lock.gd")
 const COLORS := {"siradan": Color(0.92, 0.92, 0.92), "buyulu": Color(0.45, 0.62, 1.0), "nadir": Color(1.0, 0.88, 0.3), "set": Color(0.35, 0.9, 0.45), "benzersiz": Color(0.9, 0.62, 0.2),
 	"tas": Color(0.78, 0.55, 0.95), "run": Color(0.95, 0.72, 0.5)}
 const INKS := {"siradan": Color("3a2a1c"), "buyulu": Color("1f3f96"), "nadir": Color("7a5200"), "set": Color("1c6130"), "benzersiz": Color("8a3a08"), "tas": Color("5a2a86"), "run": Color("8a4a1c")} ## Kâğıt üstünde.
@@ -70,10 +71,12 @@ static func named(item: Dictionary) -> String:
 static func color(item: Dictionary) -> Color:
 	return tone(rank(item))
 
-## Taban türü, kalite ve yuva: "Exceptional · Weapon". Adı değişen eşyada taban adı da yazar.
+## Taban türü, kalite ve yuva: "Exceptional · Weapon". Adı değişen eşyada taban adı da yazar; kilitliyse başta söylenir.
 static func kind_line(item: Dictionary, inventory: RefCounted) -> String:
 	var data: Dictionary = inventory.items[item["item"]]
 	var out := PackedStringArray()
+	if Lock.on(item):
+		out.append(_t("UI_LOCKED"))
 	if rank_word(item) != "":
 		out.append(rank_word(item))
 	if data.get("kalite", "normal") != "normal":

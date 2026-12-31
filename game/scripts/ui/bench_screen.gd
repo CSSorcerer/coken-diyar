@@ -141,18 +141,16 @@ func _build_item(item: Dictionary) -> void:
 	if (item.get("yuvalar", []) as Array).has(""):
 		_label(tr("UI_SET_GEM_HINT"), Vector2(466, y), 17, DIM)
 		y += 34.0 if Kit.phone else 26.0
-		var shown := {} # Her cinsten bir taş.
-		for i: int in inventory.bag.size():
-			var id: String = inventory.bag[i]["esya"]["item"]
-			if Sockets.is_gem(inventory.items[id]) and not shown.has(id):
-				shown[id] = i
+		var shown := Sockets.loose(inventory)
 		var across := 1 if Kit.phone else 2
 		var high := Kit.tall(60.0) + 2.0
 		var leaf := List.page(_stage, Rect2(452, y, 396, 666.0 - y), high * ceilf(shown.size() / float(across)) + 2.0, self, "tas")
 		for n in shown.size():
-			var gem: Dictionary = inventory.bag[shown.values()[n]]["esya"]
+			var gem: Dictionary = inventory.bag[shown[n]]["esya"]
 			var gift := ", ".join(ItemText.rows(Sockets.gift(inventory.items[gem["item"]], inventory.items[item["item"]]["yuva"])))
-			_goods(_row(leaf, Rect2(2 + n % across * 191, n / across * high, 380.0 / across - 2.0, high - 2.0), _insert.bind(shown.values()[n])), gem, ItemText.title(gem), gift)
+			var b := _row(leaf, Rect2(2 + n % across * 191, n / across * high, 380.0 / across - 2.0, high - 2.0), _insert.bind(shown[n]))
+			b.disabled = Sockets.Lock.on(gem)
+			_goods(b, gem, ItemText.title(gem), tr("UI_LOCKED") if b.disabled else gift)
 
 ## Sağda: üçü bir araya gelen taşlar, altında eldeki rünlerin sezdirdiği sözler.
 func _build_combine() -> void:

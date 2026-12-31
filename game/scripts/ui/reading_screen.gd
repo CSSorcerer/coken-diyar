@@ -58,8 +58,8 @@ func _build() -> void:
 func _build_choices(stage: Control) -> void:
 	Kit.label(stage, tr("UI_TEXT_SIZE"), Vector2(LEFT, 114), 28, "MurekkepBaslik", Kit.WAX)
 	for n in 3:
-		var b := Kit.button(stage, tr("UI_TEXT_SIZE_%d" % n), Rect2(LEFT + n * 188, 160, 182, 88), _choose.bind("yazi", float(n)), "", 23)
-		b.disabled = Kit.Legible.zoom == Kit.Legible.ZOOMS[n]
+		var mine: bool = Kit.Legible.zoom == Kit.Legible.ZOOMS[n]
+		Kit.button(stage, ("◆ " if mine else "") + tr("UI_TEXT_SIZE_%d" % n), Rect2(LEFT + n * 188, 160, 182, 88), _choose.bind("yazi", float(n)), "", 23)
 	Kit.label(stage, tr("UI_READING_SAMPLE"), Vector2(LEFT, 262), 20, "Murekkep", Color.TRANSPARENT, 556.0)
 	var on: bool = Settings.values["renk_yardimi"]
 	Kit.button(stage, "%s:  %s" % [tr("UI_AID"), tr("UI_ON" if on else "UI_OFF")], Rect2(LEFT, 424, 558, 88), _choose.bind("renk_yardimi", not on), "Satir", 23)

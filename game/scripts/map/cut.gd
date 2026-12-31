@@ -2,6 +2,8 @@ extends RefCounted
 ## Tek ağ olarak pişmiş süsten bir parçayı ayırır (kapının önündeki çizme, arabanın tekeri): oynasın diye yeni model indirilmez.
 ## Birbirine değen üçgenler bir gövdedir; bütünüyle `box` içinde kalan gövdeler ayrılır, yeni ağın sıfırı `pivot` olur.
 
+const BOOTS := [AABB(Vector3(-1.66, -0.05, 0.36), Vector3(0.4, 0.62, 0.66)), AABB(Vector3(-1.37, -0.05, 0.36), Vector3(0.4, 0.62, 0.66))] ## MDL_104 kapısındaki sol ve sağ çizme; eşik taşı ikisinden de geniştir, kalır.
+
 static func out(source: Mesh, box: AABB, pivot: Vector3) -> Dictionary:
 	var rest := ArrayMesh.new()
 	var piece := ArrayMesh.new()

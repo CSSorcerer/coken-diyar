@@ -21,6 +21,7 @@ var parts: Array[RefCounted] = [] ## Seçilen öbekler.
 var boxes: Array[Dictionary] = []
 var windows: Array[Dictionary] = []
 var carts: Array[Dictionary] = []
+var _way: Array = [] ## Girişten varılan karolar.
 
 func begin(host: RefCounted) -> void:
 	t = host
@@ -76,15 +77,34 @@ func _boxes() -> void:
 	while pool.size() > BOXES:
 		pool.remove_at(t.rng.randi_range(0, pool.size() - 1))
 	for prop: Dictionary in pool:
-		var at: Vector3 = prop["at"] + Vector3(0.62 if t.rng.randf() < 0.5 else -0.62, 0, 0.42)
-		if not t.land.ground(at):
+		var side: float = 0.62 if t.rng.randf() < 0.5 else -0.62
+		var at := _open_spot(prop["at"], [Vector3(side, 0, 0.42), Vector3(-side, 0, 0.42), Vector3(0, 0, 0.8)])
+		if at == Vector3.INF:
 			continue
 		var pose := Transform3D((Basis(Vector3.UP, t.rng.randf_range(-0.3, 0.3)) * Basis(Vector3.RIGHT, 0.3)).scaled(Vector3.ONE * 1.25), at)
-		boxes.append({"at": at, "parca": t.lay("MDL_156:muhur_mantar", pose, prop["at"]), "kopuk": false, "guc": 1.0, "yazilan": 1.0, "no": boxes.size()})
-		dim(t, boxes[-1]["parca"], 1.0, WAX)
-		t.add("KUTU", at, _pick.bind(boxes[-1]), func(one: Dictionary = boxes[-1]) -> bool: return not one["kopuk"])
+		var one := {"at": at, "parca": t.lay("MDL_156:muhur_mantar", pose, prop["at"]), "kopuk": false, "guc": 1.0, "yazilan": 1.0, "no": boxes.size()}
+		boxes.append(one)
+		dim(t, one["parca"], 1.0, WAX)
+		t.add("KUTU", at, _pick.bind(one), func() -> bool: return not one["kopuk"])
 	if not boxes.is_empty():
 		told.append("KUTU")
+
+## Kahramanın basabildiği ilk yer: sağlam, süse değmeyen ve girişten karo karo varılan.
+func _open_spot(from: Vector3, offs: Array) -> Vector3:
+	var room: Node3D = t.land.room
+	if _way.is_empty():
+		_way = [room.tile_at(room.nearest_safe(t.land.main.start_at))]
+		var seen := {_way[0]: true}
+		for tile: int in _way: # Liste gezilirken büyür.
+			for next: int in room.grid.neighbors(tile):
+				if not seen.has(next) and room.is_walkable(room.tile_center(next)) and not room.is_blocked(room.tile_center(next)):
+					seen[next] = true
+					_way.append(next)
+	for off: Vector3 in offs:
+		var at := from + off
+		if t.land.ground(at) and room.solids.hit(at, 0.05).is_empty() and _way.has(room.tile_at(at)):
+			return at
+	return Vector3.INF
 
 func _pick(_spot: Dictionary, one: Dictionary) -> void:
 	one["kopuk"] = true
@@ -117,9 +137,12 @@ func _windows() -> void:
 		var glass: Vector3 = prop["at"] + basis * ATTIC
 		var pane := glass + Vector3(0, 0.24, 0.05) ## Lamba pencerenin altında durur, cam üstündedir.
 		var lamps: Array = t.land.room.painted.lanterns.filter(func(l: Dictionary) -> bool: return (l["yer"] as Vector3).distance_to(glass) < 0.6)
-		var door: Vector3 = prop["at"] + basis * Vector3(0.1, 0, 2.35)
-		windows.append({"at": door, "cam": pane, "ev": prop["at"], "yon3": basis.orthonormalized(), "kumas": [], "mavi": prop["at"] + basis * CELLAR, "lamba": {} if lamps.is_empty() else lamps[0], "hale": _halo(glass), "sira": t.rng.randf_range(1.5, 4.0), "golge": -1.0, "yon": 1.0, "perde": -1.0, "parla": 0.0})
-		t.add("PENCERE", door, func(_s: Dictionary, one: Dictionary = windows[-1]) -> void: _shut(one), func(one: Dictionary = windows[-1]) -> bool: return one["perde"] < 0.0)
+		var door := _open_spot(prop["at"], [basis * Vector3(0.1, 0, 2.35), basis * Vector3(-0.8, 0, 2.35), basis * Vector3(0.1, 0, 2.9), basis * Vector3(-1.0, 0, 3.1)])
+		if door == Vector3.INF:
+			continue
+		var one := {"at": door, "cam": pane, "ev": prop["at"], "yon3": basis.orthonormalized(), "kumas": [], "mavi": prop["at"] + basis * CELLAR, "lamba": {} if lamps.is_empty() else lamps[0], "hale": _halo(glass), "sira": t.rng.randf_range(1.5, 4.0), "golge": -1.0, "yon": 1.0, "perde": -1.0, "parla": 0.0}
+		windows.append(one)
+		t.add("PENCERE", door, func(_s: Dictionary) -> void: _shut(one), func() -> bool: return one["perde"] < 0.0)
 	if not windows.is_empty():
 		told.append("PENCERE")
 

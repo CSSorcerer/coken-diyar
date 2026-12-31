@@ -8,8 +8,6 @@ const Cut := preload("res://game/scripts/map/cut.gd")
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
 const DOOR := "MDL_104:konak_kapi"
 const BARE := DOOR + "_bos"
-const LEFT := AABB(Vector3(-1.62, -0.05, 0.38), Vector3(0.33, 0.6, 0.62)) ## Çizmelerin kapı modelindeki yeri (eşik taşı ikisinden de geniştir, kalır).
-const RIGHT := AABB(Vector3(-1.33, -0.05, 0.38), Vector3(0.33, 0.6, 0.62))
 const SPOT := Vector3(-3.05, 0.02, -7.72) ## Duvar dibi: tezgâhın tentesi eski yerlerini örtüyordu.
 const WAY := [Vector3(-3.0, 0, -6.6), Vector3(-2.2, 0, -5.4), Vector3(-1.2, 0, -3.8), Vector3(-0.4, 0, -2.0)] ## Yürüdükleri yol.
 const PACE := 0.42 ## Bir adım (sn).
@@ -28,8 +26,8 @@ func _ready() -> void:
 	_main = home.get_parent().main
 	var layers: Node3D = home.floor_room.painted.layers
 	if _cut.is_empty():
-		var left: Dictionary = Cut.out(Models.mesh(DOOR), LEFT, Vector3(-1.42, 0.01, 0.68))
-		var right: Dictionary = Cut.out(left["kalan"], RIGHT, Vector3(-1.2, 0.01, 0.68))
+		var left: Dictionary = Cut.out(Models.mesh(DOOR), Cut.BOOTS[0], Vector3(-1.42, 0.01, 0.68))
+		var right: Dictionary = Cut.out(left["kalan"], Cut.BOOTS[1], Vector3(-1.2, 0.01, 0.68))
 		_cut = {"kapi": right["kalan"], "cizme": [left["parca"], right["parca"]]}
 	for list: Array in home.floor_room.painted.props.values():
 		for prop: Dictionary in list:

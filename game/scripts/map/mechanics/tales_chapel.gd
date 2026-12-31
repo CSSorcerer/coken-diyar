@@ -27,7 +27,7 @@ func clear() -> void:
 func _bell(at: Vector3) -> void:
 	var body: Dictionary = t.land.prop("MDL_156:can_yosun", at, t.rng.randf_range(-0.3, 0.3), 1.15)
 	t.tale.dim(t, body["parca"], 0.75) # Tunç yosunun içinde donuk durur.
-	t.land.room.solids.add(at, 0.72)
+	t.land.room.solids.add(at, 0.68)
 	var one := {"at": at, "yama": [], "t": -1.0, "sayi": 0}
 	for n in 10:
 		var spot: Vector3 = at + Vector3.RIGHT.rotated(Vector3.UP, TAU * (n + t.rng.randf() * 0.6) / 10.0) * t.rng.randf_range(1.15, 3.0)
@@ -35,7 +35,7 @@ func _bell(at: Vector3) -> void:
 			var pose := Transform3D(Basis(Vector3.UP, t.rng.randf() * TAU).scaled(Vector3.ONE * t.rng.randf_range(0.8, 1.35)), spot)
 			one["yama"].append({"at": spot, "poz": pose, "parca": t.lay("MDL_156:yosun_yama", pose), "kuru": 0.0})
 	bells.append(one)
-	t.add("CAN", at + Vector3(0, 0, 0.95), func(_s: Dictionary) -> void: _knock(one), func() -> bool: return one["t"] < 0.0)
+	t.add("CAN", at + Vector3(0, 0, 1.3), func(_s: Dictionary) -> void: _knock(one), func() -> bool: return one["t"] < 0.0)
 
 ## Ses çıkmaz: yer titrer, sudaki gibi halkalar yayılır, değdiği yosun kurur.
 func _knock(one: Dictionary) -> void:
@@ -112,7 +112,7 @@ func _secret() -> String:
 
 func _listen(one: Dictionary, delta: float) -> void:
 	one["sus"] = maxf(one["sus"] - delta, 0.0)
-	var near: bool = t.land.flat(one["at"], t.land.player.position) < 2.5
+	var near: bool = t.land.flat(one["at"], t.land.player.position) < 3.1
 	one["durus"] = one["durus"] + delta if near else 0.0
 	if one["durus"] > 1.6 and one["sus"] <= 0.0: # Yanında duranın son işini mırıldanır.
 		one["sus"] = 24.0

@@ -18,7 +18,7 @@ static func run(w: Node3D, prop: Dictionary, kind: String, way: Vector3) -> void
 			_swap(w, prop, w.kit.name_of("sutun_alt"), Basis.from_scale(Vector3(0.95, 0.72, 0.95)))
 			_burst(w, prop["at"] + Vector3(0, 1.4, 0), way, 12, 3.4)
 			w.trace("iri_0_kirik", beside(w, prop["at"], way, 1.5), w.rng.randf() * TAU, 0.85)
-			w.stamps.bare(beside(w, prop["at"], way.rotated(Vector3.UP, 1.6), 1.45))
+			w.stamps.bare(w.stamps.spot(prop["at"], way))
 		"lahit":
 			_swap(w, prop, "lahit_kirik", Basis.IDENTITY)
 			_burst(w, prop["at"] + Vector3(0, 0.8, 0), way, 10, 3.0)
@@ -171,7 +171,7 @@ static func _column(w: Node3D, prop: Dictionary, way: Vector3) -> void:
 	w.topple.tip(top, at + Vector3(0, STUMP * size, 0) + way * 0.45 * size, way, FALL, wait, func() -> void:
 		layers.remove(top)
 		_slam(w, at, way, 0.7, length)
-		w.stamps.bare(beside(w, at, way.rotated(Vector3.UP, 1.6), 1.45))
+		w.stamps.bare(w.stamps.spot(at, way))
 		if w.standing(at + way * 1.7):
 			layers.add(w.kit.name_of("sutun_yatik"), at, Basis(Vector3.UP, atan2(-way.z, way.x)).scaled(Vector3.ONE * size), Color.WHITE, layers.cell_of(at + way * 1.7))
 		else:

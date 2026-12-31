@@ -7,6 +7,9 @@ const PAIRS := 12
 const STEP := 0.47 ## İki çift arası (m).
 const FLAT := 1.42 ## Yatan çizmenin açısı.
 const BOOT := 1.05
+const FROM_EXIT := 4.3 ## Çıkışın düğmesi 2,0 m, hikâyeninki 1,9 m tutar: iki daire birbirine değmesin.
+const FROM_START := 3.8 ## Geçit taşı 1,6 m tutar.
+const APART := 3.4 ## Başka hikâyeden ve görev nesnesinden uzaklık.
 
 var t: RefCounted ## tales.gd
 var boots: Array[Dictionary] = [] ## {"parca", "at", "yaw", "aci", "hiz", "yon", "bekle", "titre"}
@@ -35,6 +38,35 @@ func blow(at: Vector3, radius: float) -> void:
 			if boot["yon"] == 0.0 and t.land.flat(at, boot["at"]) < radius + 0.25:
 				_tip(boot, 1.0 if boot["at"].x >= at.x else -1.0)
 
+## Düğme burada çıkabilir mi: çıkıştan, geçit taşından, görev nesnesinden ve öbür hikâyelerden uzak; önünde duracak yer süsle dolu değil.
+static func suits(host: RefCounted, spot: Vector3) -> bool:
+	var land: Node3D = host.land
+	if land.flat(spot, land.main.exit_at) < FROM_EXIT or land.flat(spot, land.main.start_at) < FROM_START:
+		return false
+	if land.main.get_node("Emanetler").things.any(func(thing: Dictionary) -> bool: return land.flat(thing["at"], spot) < APART):
+		return false
+	if host.spots.any(func(other: Dictionary) -> bool: return land.flat(other["at"], spot) < APART):
+		return false
+	return land.ground(spot) and not land.room.is_blocked(spot) and land.room.solids.hit(spot).is_empty()
+
+## `kind` türü sağlam süslerden önü açık, düğmesi (`ahead` m önünde) rahat çıkan, yola en yakını; uygunu yoksa {}.
+static func pick(host: RefCounted, kind: String, ahead: float) -> Dictionary:
+	var land: Node3D = host.land
+	var way: Array = host.road()
+	var best := {}
+	var cost := INF
+	for prop: Dictionary in host.props(kind):
+		var front: Vector3 = prop["at"] + Vector3(0, 0, 2.0)
+		if not land.ground(front) or not host._open_front(land.room.tile_at(front)) or not suits(host, prop["at"] + Vector3(0, 0, ahead)):
+			continue
+		var gap: float = way.reduce(func(low: float, at: Vector3) -> float: return minf(low, land.flat(at, front)), INF)
+		if land.room.painted.lanterns.any(func(lamp: Dictionary) -> bool: return land.flat(lamp["yer"], front) < 2.2): # Fener direği hikâyeyi örtmesin.
+			gap += 8.0
+		if best.is_empty() or gap < cost:
+			cost = gap
+			best = prop
+	return best
+
 ## Yola yakın, yan yana `count` boş karonun ortası: süssüz, önü açık, yolu kesmez. Bulunmazsa INF.
 static func lot(host: RefCounted, share: float, count: int) -> Vector3:
 	var land: Node3D = host.land
@@ -60,7 +92,7 @@ static func lot(host: RefCounted, share: float, count: int) -> Vector3:
 static func _bare(host: RefCounted, tile: int, way: Array) -> bool:
 	var land: Node3D = host.land
 	var at: Vector3 = land.room.tile_center(tile)
-	return land.free_tile(tile) and not way.has(at) and land.flat(at, land.main.start_at) > 8.0 and land.flat(at, land.main.exit_at) > 6.0 \
+	return land.free_tile(tile) and not way.has(at) and suits(host, at) and land.flat(at, land.main.start_at) > 8.0 and land.flat(at, land.main.exit_at) > 6.0 \
 		and land.room.painted.props.get(land.room.painted.cell(tile), []).is_empty() and land.room.solids.hit(at, 0.6).is_empty() and host._open_front(tile) \
 		and land.room.painted.lanterns.all(func(lamp: Dictionary) -> bool: return land.flat(lamp["yer"], at) > 2.7) # Fener direği önünü kapatmasın.
 

@@ -18,9 +18,9 @@ var angel := {} ## {"sus", "kutu", "kapak", "yer", "hal", "t", "zarf"}
 
 func begin(host: RefCounted) -> void:
 	t = host
+	_angel() # Meleğin yeri bellidir; öbürleri ondan uzağa yerleşir.
 	_tea()
 	_rope()
-	_angel()
 
 func blow(at: Vector3, radius: float) -> void:
 	if not rope.is_empty() and not rope["kesik"] and t.land.flat(at, rope["at"] + Vector3(TOP.x, 0, 0)) < radius + 0.35:
@@ -143,21 +143,9 @@ func _hang(delta: float) -> void:
 
 # --- 6: meleğin posta kutusu ---
 
-## Yola en yakın sağlam melek; bölgede yoksa hikâye de yoktur.
+## Yola en yakın uygun melek; bölgede yoksa hikâye de yoktur.
 func _angel() -> void:
-	var best := {}
-	var way: Array = t.road()
-	var cost := INF
-	for prop: Dictionary in t.props("melek"):
-		var front: Vector3 = prop["at"] + Vector3(0, 0, 2.0)
-		if not t.land.ground(front) or not t._open_front(t.land.room.tile_at(front)):
-			continue
-		var gap: float = way.reduce(func(low: float, at: Vector3) -> float: return minf(low, t.land.flat(at, front)), INF)
-		if t.land.room.painted.lanterns.any(func(lamp: Dictionary) -> bool: return t.land.flat(lamp["yer"], front) < 2.2): # Fener direği kutuyu örtmesin.
-			gap += 8.0
-		if gap < cost:
-			cost = gap
-			best = prop
+	var best := Road.pick(t, "melek", 1.55)
 	if best.is_empty():
 		return
 	var pose := Transform3D((best["durus"] as Basis), best["at"] + (best["durus"] as Basis) * BOX)

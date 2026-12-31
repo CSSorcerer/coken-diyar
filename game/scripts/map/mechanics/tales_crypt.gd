@@ -2,6 +2,7 @@ extends RefCounted
 ## Yeraltı Mezarı'nın hikâyesi (GDD 16, satır 5): kapağına içeriden vurulmuş lahit, yanında "Please knock" kartı. İki kez vurana bir vuruşla cevap verilir.
 
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
+const Road := preload("res://game/scripts/map/mechanics/tales_road.gd")
 const LID := 1.0 ## Kapağın boyu (m).
 const WAIT := 1.35 ## Cevaptan önceki sessizlik (sn).
 const HOP := 0.5 ## Kapağın sıçrayışı (sn).
@@ -11,18 +12,10 @@ var tomb := {} ## {"sus", "iz", "kart", "sayi", "ara", "cevap", "sicra", "toz"}
 
 func begin(host: RefCounted) -> void:
 	t = host
-	var way: Array = t.road()
-	var cost := INF
-	for prop: Dictionary in t.props("lahit"): # Yola en yakın, önü açık sağlam lahit.
-		var front: Vector3 = prop["at"] + Vector3(0, 0, 2.0)
-		if not t.land.ground(front) or not t._open_front(t.land.room.tile_at(front)):
-			continue
-		var gap: float = way.reduce(func(low: float, at: Vector3) -> float: return minf(low, t.land.flat(at, front)), INF)
-		if gap < cost:
-			cost = gap
-			tomb["sus"] = prop
-	if tomb.is_empty():
+	var best := Road.pick(t, "lahit", 1.15) # Çıkışın dibindeki lahit seçilmez: vuran bölgeden çıkardı.
+	if best.is_empty():
 		return
+	tomb["sus"] = best
 	var at: Vector3 = tomb["sus"]["at"]
 	var basis: Basis = tomb["sus"]["durus"]
 	var lid := Transform3D(basis * Basis(Vector3.UP, 0.6) * Basis.from_scale(Vector3(0.62, 1.0, 0.42)), at + basis * Vector3(0.45, LID, 0.02))

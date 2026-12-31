@@ -1,8 +1,10 @@
 extends SceneTree
-## 1. perdenin çevre hikâyelerine yürüyüş (GDD 16, satır 1-6, 45, 46): XDG_DATA_HOME=$(mktemp -d) godot --headless --fixed-fps 60 --script tests/hikaye1_oyun.gd
+## 1. perdenin çevre hikâyelerine yürüyüş (GDD 16, satır 1-6, 45, 46): XDG_DATA_HOME=$(mktemp -d) godot --headless --fixed-fps 60 --script tests/hikaye1_oyun.gd [-- tohum]
 ## Gerçek sahnede üç tohum: her hikâyeye karo karo yol aranır, düğmesine basılır ya da vurulur, izi denetlenir. Altın ve mektup defteri şişmez. Kayıt en sonda yeniden okunur.
 
 const ROUNDS := 3
+const GRID := 0.4
+const Road := preload("res://game/scripts/map/mechanics/tales_road.gd")
 const Save := preload("res://game/scripts/core/save.gd")
 
 var main: Node
@@ -14,24 +16,50 @@ var fails := 0
 var told := {}
 var gold := 0
 var held := {}
+var reach := {} ## Yürünen noktalar.
+var skipped: Array = [] ## Uygun yeri olmayan hikâyeler.
 
 func check(ok: bool, text: String) -> void:
 	if not ok:
 		fails += 1
 		print("  - %s tohum %d: %s" % [main.map_id, main.map_seed, text])
 
-func _way_to(goal: Vector3, what: String) -> void:
+## Girişten kahramanın gövdesiyle varılan noktalar (0,4 m ızgara; sütun, boşluk ve süs daireleri sayılır).
+func _reach() -> Dictionary:
 	var room: Node3D = main.room
-	var from: int = room.tile_at(room.nearest_safe(main.start_at))
-	var last: int = room.tile_at(room.nearest_safe(goal))
+	var from := Vector2i.ZERO
+	var free := func(p: Vector2i) -> bool:
+		var at: Vector3 = main.start_at + Vector3(p.x, 0, p.y) * GRID
+		return room.is_walkable(at) and not room.is_blocked(at) and room.solids.hit(at).is_empty()
+	for r in 5: # Giriş süse değiyorsa yanındaki boş nokta.
+		if free.call(Vector2i(r, 0)):
+			from = Vector2i(r, 0)
+			break
 	var seen := {from: true}
-	var open: Array[int] = [from]
-	while not open.is_empty() and not seen.has(last):
-		for next: int in room.grid.neighbors(open.pop_back()):
-			if not seen.has(next) and room.is_walkable(room.tile_center(next)) and not room.is_blocked(room.tile_center(next)):
-				seen[next] = true
-				open.append(next)
-	check(seen.has(last), what + " yanına yol yok")
+	var open: Array[Vector2i] = [from]
+	while not open.is_empty():
+		var p: Vector2i = open.pop_back()
+		for side: Vector2i in [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.DOWN, Vector2i.UP]:
+			if not seen.has(p + side) and free.call(p + side):
+				seen[p + side] = true
+				open.append(p + side)
+	return seen
+
+## O yere yürünüyorsa gövdenin durabildiği en yakın nokta; değilse sınama kalır.
+func _way_to(goal: Vector3, what: String) -> Vector3:
+	var best := Vector3.INF
+	for p: Vector2i in reach:
+		var at: Vector3 = main.start_at + Vector3(p.x, 0, p.y) * GRID
+		if best == Vector3.INF or at.distance_squared_to(goal) < best.distance_squared_to(goal):
+			best = at
+	check(best.distance_to(Vector3(goal.x, best.y, goal.z)) < 0.9, "%s yanına yürünmüyor: %.1f m" % [what, best.distance_to(goal)])
+	return best
+
+## Hikâye yerleşmediyse gerçekten uygun yer olmamalı; atlanan sayılır ve sonda yazılır.
+func _missing(kind: String, ahead: float) -> void:
+	var host: RefCounted = main.traps.land.by["hikaye"]
+	check(Road.pick(host, kind, ahead).is_empty(), kind + " varken hikâyesi konmadı")
+	skipped.append("%s %d" % [kind, main.map_seed])
 
 func _go(at: Vector3) -> void:
 	main.town._place(main.room.nearest_safe(at))
@@ -46,6 +74,9 @@ func _enter(id: String) -> void:
 	main.get_node("Emanetler")._process(0.01)
 	main.traps.land.tick(0.001)
 	check(main.room.grid.is_connected_without([] as Array[int]), "yol kopuk")
+	reach = _reach()
+	for spot: Dictionary in main.traps.land.by["hikaye"].spots:
+		check(main.exit_at.distance_to(spot["at"]) > 3.9 and main.start_at.distance_to(spot["at"]) > 3.5, spot["ad"] + " çıkışın ya da geçit taşının dibinde")
 
 func _tale() -> RefCounted:
 	var tale: RefCounted = main.traps.land.by["hikaye"].tale
@@ -57,8 +88,7 @@ func _touch(tag: String) -> bool:
 	for spot: Dictionary in land.spots:
 		if spot["ad"] != tag or ((spot["hazir"] as Callable).is_valid() and not spot["hazir"].call()):
 			continue
-		_way_to(spot["at"], tag)
-		_go(spot["at"])
+		main.town._place(_way_to(spot["at"], tag))
 		land.tick(0.001)
 		main.town._process(0.0)
 		check(main.town.near == "hikaye" and land.close.get("ad", "") == tag, "%s düğmesi: %s %s" % [tag, main.town.near, land.close.get("ad", "")])
@@ -78,9 +108,24 @@ func _said(key: String) -> void:
 func _land() -> Node3D:
 	return main.traps.land
 
+## Tur bitti: sıradaki tohum ya da son sayım.
+func _round_ends() -> bool:
+	round_ += 1
+	if round_ < ROUNDS:
+		step = 0
+		told.clear()
+		return false
+	main.class_id = "CHR_001"
+	main.save_game()
+	var saved: Dictionary = JSON.parse_string(JSON.stringify(Save.read()))
+	check((saved["kahraman"]["yolculuk"]["mektup"] as Array).size() == ROUNDS and (saved["kahraman"]["yolculuk"]["soz"] as Array).has("TALE_CAY_NINE"), "kayıt")
+	print("SONUC: %d hata, yeri olmayan: %s" % [fails, str(skipped)])
+	quit(1 if fails else 0)
+	return true
+
 func _process(_delta: float) -> bool:
 	if main == null:
-		seed(int(OS.get_environment("TOHUM")) if OS.has_environment("TOHUM") else 11)
+		seed(int(OS.get_cmdline_user_args()[0]) if not OS.get_cmdline_user_args().is_empty() else 11)
 		(load("res://game/scripts/core/settings.gd") as GDScript).values["kalite"] = 0.0
 		(load("res://game/scripts/ui/menu.gd") as GDScript).skip = true
 		main = (load("res://game/scenes/main.tscn") as PackedScene).instantiate()
@@ -130,7 +175,9 @@ func _process(_delta: float) -> bool:
 			main.class_id = "CHR_004" if round_ == 1 else "CHR_001"
 			_enter("MAP_001")
 			tale = _tale()
-			check(not tale.tea.is_empty() and not tale.rope.is_empty() and not tale.angel.is_empty(), "mezarlıkta eksik hikâye")
+			check(not tale.tea.is_empty() and not tale.rope.is_empty(), "mezarlıkta eksik hikâye")
+			if tale.angel.is_empty():
+				_missing("melek", 1.55)
 			held = {"mektup": main.hero.journey.letters.duplicate(), "iz": tale.tea["iz"].size()}
 			_way_to(tale.tea["at"], "çay")
 			if round_ == 1:
@@ -148,16 +195,18 @@ func _process(_delta: float) -> bool:
 			check(_touch("IP"), "ipin düğmesi yok")
 			_said("TALE_IP")
 			_land().blow(tale.rope["at"] + Vector3(0.69, 0, 0), 0.4)
-			check(_touch("MELEK"), "meleğin düğmesi yok")
+			if not tale.angel.is_empty():
+				check(_touch("MELEK"), "meleğin düğmesi yok")
 			wait = 130
 		6:
 			var tale := _tale()
 			check(tale.rope["kesik"] and tale.rope["dugum"].size() == 9 and tale.rope["dugum"].all(func(d: Dictionary) -> bool: return d["t"] == 1.0), "düğümler dizilmedi")
 			check(_touch("IP"), "kesik ipin düğmesi yok")
 			_said("TALE_IP_2")
-			check(tale.angel["zarf"].size() == 6 and tale.angel["zarf"].all(func(z: Dictionary) -> bool: return z["t"] == 1.0 and _land().ground(z["son"])), "zarflar yere inmedi")
-			check(_touch("SURET"), "suret okunmadı")
-			check(range(1, 7).any(func(k: int) -> bool: return told.has(tr("LETTER_0%d" % k))), "suretin sözü")
+			if not tale.angel.is_empty():
+				check(tale.angel["zarf"].size() == 6 and tale.angel["zarf"].all(func(z: Dictionary) -> bool: return z["t"] == 1.0 and _land().ground(z["son"])), "zarflar yere inmedi")
+				check(_touch("SURET"), "suret okunmadı")
+				check(range(1, 7).any(func(k: int) -> bool: return told.has(tr("LETTER_0%d" % k))), "suretin sözü")
 			check(main.hero.journey.letters == held["mektup"], "suret mektup defterine girdi")
 			check(main.inventory.gold == gold, "hikâyeler altın verdi: %d" % (main.inventory.gold - gold))
 			# 45: sütun yıkılır, pul çıkar, vurulur, toplanır.
@@ -172,6 +221,7 @@ func _process(_delta: float) -> bool:
 			var stamps: RefCounted = _land().ruin().stamps
 			check(stamps.list.size() >= 1, "sütunun altından pul çıkmadı")
 			if not stamps.list.is_empty():
+				reach = _reach() # Yıkılan sütun ve kırılan süsler yolu değiştirdi.
 				_way_to(stamps.list[0]["at"], "pul")
 				stamps.poke(stamps.list[0]["at"], 0.3)
 			wait = 60
@@ -206,7 +256,11 @@ func _process(_delta: float) -> bool:
 		12:
 			check(main.get_node("Olaylar").parts["found"]._motes.is_empty(), "zerre altına dönüp koliye girmedi")
 			_enter("MAP_007")
-			check(not _tale().tomb.is_empty() and _touch("LAHIT"), "lahit yok")
+			if _tale().tomb.is_empty():
+				_missing("lahit", 1.15)
+				step = 16
+				return _round_ends()
+			check(_touch("LAHIT"), "lahdin düğmesi yok")
 			_said("SIGN_15")
 			check(_tale().tomb["cevap"] < 0.0, "tek vuruşa cevap geldi")
 			wait = 10
@@ -224,16 +278,5 @@ func _process(_delta: float) -> bool:
 		16:
 			check(_tale().tomb["devrik"] == 1.0, "kırılan lahdin kartı düşmedi")
 			_said("TALE_LAHIT_BOS")
-			round_ += 1
-			if round_ < ROUNDS:
-				step = 0
-				told.clear()
-				return false
-			main.class_id = "CHR_001"
-			main.save_game()
-			var saved: Dictionary = JSON.parse_string(JSON.stringify(Save.read()))
-			check((saved["kahraman"]["yolculuk"]["mektup"] as Array).size() == ROUNDS and (saved["kahraman"]["yolculuk"]["soz"] as Array).has("TALE_CAY_NINE"), "kayıt")
-			print("SONUC: %d hata" % fails)
-			quit(1 if fails else 0)
-			return true
+			return _round_ends()
 	return false

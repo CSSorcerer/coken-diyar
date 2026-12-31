@@ -22,6 +22,15 @@ func clear(seed_value: int) -> void:
 	odds = float(w.cfg["pul"]["sans"])
 	left = int(w.cfg["pul"]["en_cok"])
 
+## Sütunun dibinde, gövdenin düştüğü yanın dışında, süse sıkışmadan durulabilen yer; yoksa INF ve pul çıkmaz.
+func spot(at: Vector3, way: Vector3) -> Vector3:
+	for far: float in [1.45, 1.8]:
+		for turn: float in [1.6, -1.6, 2.3, -2.3, PI, 0.9, -0.9]:
+			var here := at + way.rotated(Vector3.UP, turn) * far
+			if w.inside(here) and w.room.is_walkable(here) and w.room.solids.hit(here).is_empty():
+				return here
+	return Vector3.INF
+
 func bare(at: Vector3) -> void:
 	if at == Vector3.INF or left <= 0 or rng.randf() >= odds:
 		return

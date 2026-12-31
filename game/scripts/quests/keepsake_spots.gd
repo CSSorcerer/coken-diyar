@@ -42,6 +42,10 @@ func find(kind: String, nth := 0, total := 1) -> Vector3:
 			if room.tile_center(i).distance_to(main.start_at) > 22.0:
 				pool.append(room.tile_center(i))
 	pool = pool.filter(func(at: Vector3) -> bool: return _allowed(at))
+	var tales: RefCounted = main.traps.land.by.get("hikaye")
+	if tales: # Hikâyenin düğmesi görev nesnesininkinin altında kalmasın.
+		var clear := pool.filter(func(at: Vector3) -> bool: return tales.spots.all(func(spot: Dictionary) -> bool: return spot["at"].distance_to(at) > 3.4))
+		pool = clear if not clear.is_empty() else pool
 	return pool[rng.randi_range(0, pool.size() - 1)] if not pool.is_empty() else Vector3.INF
 
 ## Bölgenin makaslı ray hatları (map/traps_rail.gd), hep aynı sırayla.

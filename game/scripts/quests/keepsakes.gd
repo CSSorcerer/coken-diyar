@@ -52,6 +52,10 @@ func tell(text: String) -> void:
 	caption.text = text
 	_told = 2.5 + text.length() * 0.055
 
+## Ekrandaki söz hâlâ okunuyor mu? Kendiliğinden gelen söz bitmesini bekler.
+func busy() -> bool:
+	return _told > 0.0
+
 func _process(delta: float) -> void:
 	caption.visible = not get_tree().paused
 	if get_tree().paused:

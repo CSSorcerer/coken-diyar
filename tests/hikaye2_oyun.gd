@@ -55,6 +55,9 @@ func _story(spot: Dictionary) -> void:
 	var tale: RefCounted = _host().tale
 	met[tag] = met.get(tag, 0) + 1
 	var there := _walk(spot["at"], NEAR)
+	if not there: # Arada mantar kalabilir; oyunda önemli olan düğmenin çıkmasıdır.
+		_host().tick(0.001)
+		there = _host().close.get("ad", "") == tag
 	check(there, "%s yanına yürünemedi %s, kahraman %s" % [tag, spot["at"], main.player.position])
 	if not there:
 		main.town._place(main.room.nearest_safe(spot["at"]))

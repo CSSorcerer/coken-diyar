@@ -3,6 +3,7 @@ extends SceneTree
 ## `XDG_DATA_HOME=$(mktemp -d) KAHRAMAN=CHR_003 godot --headless --fixed-fps 60 --script tools/bot_zorluk.gd -- <normal|kabus|cehennem> <harita> <seviye> <eşya seviyesi> [ağaç] [dakika]`
 
 ## ESYA=ITM_181,ITM_189: bu adlı eşyalar da kuşanılır, güçlerinin kaç kez çalıştığı yazılır.
+## ATIL=1: bot atılması hazır oldukça en yakındakinin içinden atılır (atılma isteyen güçler için; kıyas koşusunda da verilir). TOHUM=n: başka bir sefer.
 
 const Difficulty := preload("res://game/scripts/core/difficulty.gd")
 const Outfit := preload("res://tools/kusam.gd")
@@ -27,7 +28,7 @@ var _since := 0 ## 45 sn hiç ölen olmazsa (kopuk adada kalan canavar) biter.
 func _process(_delta: float) -> bool:
 	if main == null:
 		args = OS.get_cmdline_user_args()
-		seed(7)
+		seed(int(OS.get_environment("TOHUM")) if OS.has_environment("TOHUM") else 7)
 		Difficulty.now = args[0]
 		(load("res://game/scripts/core/settings.gd") as GDScript).values["kalite"] = 0.0
 		(load("res://game/scripts/ui/menu.gd") as GDScript).skip = true
@@ -94,6 +95,7 @@ func _ready_hero() -> void:
 		late.whispered.connect(func(_a: Vector3, _n: int) -> void: rang["fisilti"] = rang.get("fisilti", 0) + 1)
 		late.parted.connect(func(_a: Vector3) -> void: rang["su"] = rang.get("su", 0) + 1)
 		late.chimed.connect(func() -> void: rang["ceyrek"] = rang.get("ceyrek", 0) + 1)
+		main.arsenal_view.get_node("Savas").powers.final.did.connect(func(what: String, _a: Vector3, _d: Dictionary) -> void: rang[what] = rang.get(what, 0) + 1)
 		late.grown.connect(func(_s: int) -> void: rang["zarf"] = rang.get("zarf", 0) + 1)
 	main.inventory.belt.assign(["can", "can", "can", "mana"])
 	main.inventory.changed.emit()
@@ -149,6 +151,11 @@ func _play() -> void:
 	if way != Vector2.ZERO and main.room.is_blocked(p.position + Vector3(way.x, 0, way.y) * 0.8):
 		way = _toward(near[0])
 	p.steer = way
+	if OS.has_environment("ATIL") and p.cooldown_left <= 0.0 and gap < 3.6 and n % 12 == 0:
+		var goal := p.position - Vector3(out.x, 0, out.y) * p.dash_distance
+		if main.room.is_solid(goal) and not main.room.is_blocked(goal):
+			p.face(-out)
+			p.step(0.0, Vector2.ZERO, true)
 	if gap < 8.0 and n % 36 == 0:
 		p.face(-out)
 		for slot in 4:

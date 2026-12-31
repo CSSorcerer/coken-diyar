@@ -1,0 +1,35 @@
+{
+ "id": "ITM_245",
+ "ad": "Son Toplama",
+ "yuva": "baslik",
+ "seviye": 47,
+ "gerekli_seviye": 45,
+ "zorluk": "cehennem",
+ "siklik": 0.3,
+ "temel": {
+  "stat": "savunma",
+  "artis": 14
+ },
+ "boyut": [
+  2,
+  2
+ ],
+ "simge": {
+  "tur": "cap",
+  "renk": "2a2f45",
+  "malzeme": "felt,brass"
+ },
+ "sabit": {
+  "kritik": 0.05,
+  "can": 0.1
+ },
+ "resim": "SON",
+ "etki": {
+  "tur": "son_sefer",
+  "sure": 12.0,
+  "oran": 0.6,
+  "hiz": 0.15,
+  "gecikme": 6.0,
+  "ceza": 0.35
+ }
+}

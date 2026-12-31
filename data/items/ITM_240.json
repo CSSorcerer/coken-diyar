@@ -1,0 +1,34 @@
+{
+ "id": "ITM_240",
+ "ad": "Son İhtar",
+ "yuva": "silah",
+ "seviye": 46,
+ "gerekli_seviye": 45,
+ "zorluk": "cehennem",
+ "siklik": 0.3,
+ "temel": {
+  "stat": "silah_hasari",
+  "artis": 30
+ },
+ "boyut": [
+  2,
+  3
+ ],
+ "simge": {
+  "tur": "hammer",
+  "renk": "17141c",
+  "malzeme": "iron,black wax"
+ },
+ "sabit": {
+  "kritik": 0.05,
+  "can": 0.1
+ },
+ "resim": "SON",
+ "sinif": "",
+ "silah": "WPN_018",
+ "etki": {
+  "tur": "son_ihtar",
+  "sure": 3.0,
+  "oran": 0.5
+ }
+}

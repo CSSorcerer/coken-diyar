@@ -41,10 +41,10 @@ func _pick(weights: Dictionary) -> String:
 			return key
 	return "" if weights.is_empty() else weights.keys()[-1]
 
-## Sabit özellikli eşyalar: benzersiz (altın) ya da set (yeşil).
+## Sabit özellikli eşyalar: benzersiz (altın) ya da set (yeşil). `zorluk` yazan yalnız o denemede düşer (Final Notice).
 func fixed_items(rarity: String) -> Array:
 	return items.keys().filter(func(id: String) -> bool:
-		return items[id].has("sabit") and items[id].has("set") == (rarity == "set") and _ours(id))
+		return items[id].has("sabit") and items[id].has("set") == (rarity == "set") and items[id].get("zorluk", Difficulty.now) == Difficulty.now and _ours(id))
 
 ## Taban olabilecekler: adlı değil, taş ya da rün değil.
 func base_items(slot := "") -> Array:
@@ -64,7 +64,7 @@ func _by_level(ids: Array, ilvl: int) -> String:
 	for id: String in ids:
 		var q := int(items[id].get("seviye", 1))
 		if q <= ilvl:
-			weights[id] = 1.0 / (1.0 + float(ilvl - q) / float(rules["taban_yayilim"]))
+			weights[id] = float(items[id].get("siklik", 1.0)) / (1.0 + float(ilvl - q) / float(rules["taban_yayilim"]))
 		if q < int(items[lowest].get("seviye", 1)):
 			lowest = id
 	return _pick(weights) if not weights.is_empty() else lowest

@@ -44,7 +44,7 @@ func test_duzen_fare() -> void:
 	_walk("tests/ekran_duzen.gd", ["hepsi", "fare", "1280x720"])
 
 func test_maymun() -> void:
-	_walk("tests/maymun_oyun.gd", ["7", "160"])
+	_walk("tests/maymun_oyun.gd", ["7", "240"])
 
 ## Başka bölümün sahne yürüyüşü.
 func walk_for(tree: SceneTree, script: String, extra: Array) -> void:

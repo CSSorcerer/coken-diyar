@@ -61,6 +61,8 @@ func strike(i: int, shot: Dictionary) -> void:
 		brand(i, element, found[element])
 	if not swarm.mind[i].has("dokunulmaz"): # Canı gitmeyenden can emilmez.
 		_drink(minf(amount, maxf(swarm.hp[i], 0.0)))
+	if powers:
+		powers.final.on_blow(i)
 	landed.emit(at, amount, crit, main_element)
 	swarm.wound(i, amount)
 	if powers:

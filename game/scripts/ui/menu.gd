@@ -3,6 +3,7 @@ extends Control
 
 const Settings := preload("res://game/scripts/core/settings.gd")
 const KeysScreen := preload("res://game/scripts/ui/keys_screen.gd")
+const ReadingScreen := preload("res://game/scripts/ui/reading_screen.gd")
 const HeroSelect := preload("res://game/scripts/ui/hero_select.gd")
 const CareScreen := preload("res://game/scripts/ui/care_screen.gd")
 const CreditsScreen := preload("res://game/scripts/ui/credits_screen.gd")
@@ -21,6 +22,7 @@ var _title := false ## Açılış menüsü mü, duraklatma mı.
 var _letter := false ## Ayar mektubu açık mı.
 var _row := 0
 var _keys := KeysScreen.new()
+var _reading := ReadingScreen.new()
 var _heroes := HeroSelect.new()
 var _care := CareScreen.new() ## Kaydı dosyaya verme, dosyadan alma, hata bildirimi.
 var _credits := CreditsScreen.new()
@@ -33,6 +35,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	open_button = Kit.button(self, "", Rect2(24, 192, 72, 72), open.bind(false), "Duz")
 	get_parent().add_child.call_deferred(_keys)
+	get_parent().add_child.call_deferred(_reading)
 	get_parent().add_child.call_deferred(_heroes)
 	get_parent().add_child.call_deferred(_care)
 	get_parent().add_child.call_deferred(_credits)
@@ -178,8 +181,11 @@ func _build_letter(stage: Control) -> void:
 		_option(stage, "UI_FULLSCREEN", tr("UI_ON" if Settings.is_full() else "UI_OFF"), func() -> void:
 			Settings.change("tam_ekran", not Settings.is_full()))
 	if Settings.has_window():
-		Kit.button(stage, tr("UI_KEYS"), _next_row(), _open_keys, "Satir", 22)
-	Kit.button(stage, tr("UI_CARE"), _next_row(), _open_care, "Satir", 22)
+		Kit.button(stage, tr("UI_KEYS"), _next_row(), _open_page.bind(_keys), "Satir", 22)
+	var row := _next_row() # Mektupta tek satır yer var: iki sayfa yan yana.
+	var half := Vector2(row.size.x * 0.5 - 2.0, row.size.y)
+	Kit.button(stage, tr("UI_READING"), Rect2(row.position, half), _open_page.bind(_reading), "Satir", 22)
+	Kit.button(stage, tr("UI_CARE"), Rect2(row.position + Vector2(half.x + 4.0, 0), half), _open_care, "Satir", 22)
 
 func _open_care() -> void:
 	close()
@@ -189,10 +195,11 @@ func _open_care() -> void:
 		Packs.open_hero(Save.active_class(), get_tree().reload_current_scene, true)
 	_care.open()
 
-func _open_keys() -> void:
+## Ayarın kendi sayfası (tuşlar, okunurluk); kapanınca menüye döner.
+func _open_page(page: Control) -> void:
 	close()
-	_keys.on_close = open.bind(_title)
-	_keys.open()
+	page.on_close = open.bind(_title)
+	page.open()
 
 func _open_credits() -> void:
 	close()

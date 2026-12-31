@@ -3710,6 +3710,10 @@
   "ad": "Mezarlığın küçük hikâyeleri: çay, ölçü ipi, melek kutusu, kart",
   "status": "active"
  },
+ "MDL_161": {
+  "ad": "3. perdenin küçük hikâye parçaları",
+  "status": "active"
+ },
  "MUS_023": {
   "ad": "Gelgit Konağı: ezgi kayık gibi sallanır, son notası eksik",
   "status": "active"
@@ -3962,6 +3966,14 @@
   "ad": "lahdin içinden tek vuruş: boğuk, ağır, tozlu",
   "status": "active"
  },
+ "SFX_377": {
+  "ad": "boş kafesten üç nota: şarkının kalan başı",
+  "status": "active"
+ },
+ "SFX_378": {
+  "ad": "kafes kırıldı: iki nota, daha kısa ve alçak",
+  "status": "active"
+ },
  "ITM_181": {
   "ad": "Gönderilmemiş",
   "status": "active"
@@ -4100,6 +4112,30 @@
  },
  "ITM_215": {
   "ad": "Yedek Zemberek",
+  "status": "active"
+ },
+ "ITM_240": {
+  "ad": "Son İhtar",
+  "status": "active"
+ },
+ "ITM_241": {
+  "ad": "İmzasız Kaput",
+  "status": "active"
+ },
+ "ITM_242": {
+  "ad": "Böyle Bir Adres Yok",
+  "status": "active"
+ },
+ "ITM_243": {
+  "ad": "Üçüncü Deneme",
+  "status": "active"
+ },
+ "ITM_244": {
+  "ad": "Açılmadan Dönen",
+  "status": "active"
+ },
+ "ITM_245": {
+  "ad": "Son Toplama",
   "status": "active"
  },
  "SET_005": {

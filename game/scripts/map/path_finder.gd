@@ -2,7 +2,12 @@ extends RefCounted
 ## Fareyle yürürken boşluk ve sütunların etrafından dolaşan yol. `ground`: TileRoom.
 ## Pahalı karoya (`ground.costly`: spor bulutu, zıplatan şapka) gerek yoksa basılmaz; tıklanan yer orasıysa gidilir.
 
+const TileGrid := preload("res://game/scripts/map/tile_grid.gd")
 const MARGIN := 0.35 ## Gövdenin yarı genişliği.
+
+static var _star: AStarGrid2D ## Son yol ağı. Kurulduğu karolar aşağıdadır; her aramada şimdikilerle karşılaştırılır (_net).
+static var _state := PackedByteArray()
+static var _costly := {}
 
 ## `to` için şimdi yürünecek nokta. Yol yoksa hedefe en yakın yere götürür; önündeki süsün yanından dolaşır.
 static func next_point(ground: Object, from: Vector3, to: Vector3) -> Vector3:
@@ -32,21 +37,41 @@ static func _next_tile(ground: Object, from: Vector3, to: Vector3) -> Vector3:
 
 ## Karo yolu; yol yoksa en yakına kadar.
 static func _cells(ground: Object, from: Vector3, to: Vector3) -> Array[Vector2i]:
-	var costly: Dictionary = {} if ground.get("costly") == null else ground.costly
 	var grid: RefCounted = ground.grid
-	var star := AStarGrid2D.new()
-	star.region = Rect2i(0, 0, grid.width, grid.height)
-	star.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
-	star.update()
-	for i: int in grid.state.size():
-		if not ground.is_walkable(ground.tile_center(i)):
-			star.set_point_solid(Vector2i(i % grid.width, i / grid.width))
-	for tile: int in costly:
-		star.set_point_weight_scale(Vector2i(tile % grid.width, tile / grid.width), 1.0 + float(costly[tile]))
+	var star := _net(grid, {} if ground.get("costly") == null else ground.costly)
 	var a: int = ground.tile_at(from)
 	var b: int = ground.tile_at(to)
-	star.set_point_solid(Vector2i(a % grid.width, a / grid.width), false)
-	return star.get_id_path(Vector2i(a % grid.width, a / grid.width), Vector2i(b % grid.width, b / grid.width), true)
+	var start := Vector2i(a % grid.width, a / grid.width)
+	var shut := star.is_point_solid(start)
+	star.set_point_solid(start, false)
+	var path := star.get_id_path(start, Vector2i(b % grid.width, b / grid.width), true)
+	star.set_point_solid(start, shut)
+	return path
+
+## Karoların yol ağı. Haber beklemez: karo durumu ve pahalı karolar içerikçe karşılaştırılır, yalnız değişen göz yenilenir.
+## Böylece çöken, geri gelen, kasabayla değişen zemin kendiliğinden doğrudur.
+static func _net(grid: RefCounted, costly: Dictionary) -> AStarGrid2D:
+	var region := Rect2i(0, 0, grid.width, grid.height)
+	if _star == null or _star.region != region or _state.size() != grid.state.size():
+		_star = AStarGrid2D.new()
+		_star.region = region
+		_star.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+		_star.update()
+		_state.resize(grid.state.size())
+		_state.fill(TileGrid.SAGLAM)
+		_costly = {}
+	if _state != grid.state:
+		for i: int in _state.size():
+			if _state[i] != grid.state[i]:
+				_star.set_point_solid(Vector2i(i % region.size.x, i / region.size.x), grid.state[i] != TileGrid.SAGLAM and grid.state[i] != TileGrid.UYARI)
+		_state = grid.state.duplicate()
+	if _costly != costly:
+		for tile: int in _costly:
+			_star.set_point_weight_scale(Vector2i(tile % region.size.x, tile / region.size.x), 1.0)
+		for tile: int in costly:
+			_star.set_point_weight_scale(Vector2i(tile % region.size.x, tile / region.size.x), 1.0 + float(costly[tile]))
+		_costly = costly.duplicate()
+	return _star
 
 ## Düz giderken basılmaması gereken pahalı karolar: durulan ve varılan yer sayılmaz.
 static func _shunned(ground: Object, from: Vector3, to: Vector3) -> Dictionary:

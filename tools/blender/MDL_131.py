@@ -24,8 +24,9 @@ ATES = V((.12, .02, 1.16)); GX, GZ = .47, 2.50
 
 def ev():
     M = boyalar(); SIVA, KIRIS, KAPLAMA, ACIK, KAYRAK, TAS, BACA, DEMIR, PIRINC, KUTU, KARA, KOK, TOPRAK, PASPASI, KURU, IP, IC, SOFRA = (M[k] for k in ("SIVA", "KIRIS", "KAPLAMA", "ACIK", "KAYRAK", "TAS", "BACA", "DEMIR", "PIRINC", "KUTU", "KARA", "KOK", "TOPRAK", "PASPAS", "KURU", "IP", "IC", "SOFRA"))
+    ALT = paint("e_alt", "14100f", "3a2a20", "6c5038", scale=1.8, stroke=(2, .6, 2), bump=.6, edge=.6)
     NUM = paint("e_numara", "5a4226", "c09a62", "ecd09c", scale=2.4, edge=.9, bump=.3); LEVHA_ = paint("e_levha", "101c34", "2c4a78", "7a98bc", scale=2.2, edge=1.0, stain="a0582c")
-    YESIL, YESIL2, ALTIN, ALTIN2, ALEV, OZ = light("goz", "2fe88c"), light("goz2", "8dffc4"), light("altin", "ffb03a"), light("altin2", "ffdc8c"), light("alev", "ff8a24"), light("oz", "ffe09a")
+    YESIL, YESIL2, ALTIN, ALTIN2, ALEV, KOR_, OZ = light("goz", "17a862"), light("goz2", "4cec8e"), light("altin", "e8921e"), light("altin2", "ffcf70"), light("alev", "f0641a"), light("kor", "ffa62e"), light("oz", "ffe8a8")
     g = lambda *a: W(a)
     bones = {"kok": (None, (0, 0, 0)), "govde": ("kok", (0, .04, ZT)), "kat": ("govde", g(0, .04, 2.08)), "cati": ("kat", g(0, .04, 2.90)), "baca": ("cati", g(.60, .34, 3.25)), "yon": ("cati", g(0, -1.02, 4.12)), "kir1": ("cati", g(0, 0, 3.3)), "kir2": ("cati", g(0, 0, 3.3)),
         "kas": ("kat", g(0, -.95, 2.84)), "goz": ("kat", g(GX, -.90, GZ)), "goz_sag": ("kat", g(-GX, -.90, GZ)), "altin": ("kat", g(GX, -.90, GZ)), "altin_sag": ("kat", g(-GX, -.90, GZ)), "altin_cati": ("kat", g(0, -.80, 3.25)), "posta": ("kat", g(1.40, -1.02, 2.40)),
@@ -44,17 +45,18 @@ def ev():
     D = lambda m, c, at, n, up, w, h=None, derin=.14, **k: damga(m, c, W(at), n, up, w, h, derin, **k)
     # Yazılar ve izler (üçgen harcamaz)
     D(NUM, NUMARA, (0, -.98, 2.46), (0, -1, 0), (0, 0, 1), .33, .33, .2); D(PASPASI, PASPAS, (0, -.99, 1.13), (0, 0, 1), (0, 1, 0), .56, .38, .10); D(KUTU, POSTA_Y, (1.40, -1.14, 1.93), (0, -1, 0), (0, 0, 1), .27, .27, .2)
-    D(KAPLAMA, ADRES, (.93, .16, 1.60), (1, 0, 0), (0, 0, 1), .95, .80, .2, guc=.9); D(KAPLAMA, ADRES, (-.93, .06, 1.62), (-1, 0, 0), (0, 0, 1), .95, .80, .2, guc=.9); D(KAPLAMA, BOY, (.66, -.76, 1.60), (0, -1, 0), (0, 0, 1), .30, .62, .14)
-    D(SIVA, BILINMIYOR, (.05, .93, 2.50), (0, 1, 0), (0, 0, 1), .95, .72, .2, guc=.85, don=.12); D(SIVA, CATLAK, (.93, -.90, 2.32), (0, -1, 0), (0, 0, 1), .30, .34, .2); D(SIVA, CATLAK, (1.06, .52, 2.46), (1, 0, 0), (0, 0, 1), .50, .46, .2); D(SIVA, CATLAK, (-1.06, -.45, 2.40), (-1, 0, 0), (0, 0, 1), .44, .40, .2); D(SIVA, SU_, (0, -.92, 3.25), (0, -1, 0), (0, 0, 1), 1.9, .9, .2, guc=.45)
+    D(SIVA, ADRES, (.93, .16, 1.60), (1, 0, 0), (0, 0, 1), .95, .80, .2, guc=.9); D(SIVA, ADRES, (-.93, .06, 1.62), (-1, 0, 0), (0, 0, 1), .95, .80, .2, guc=.9); D(SIVA, BOY, (.66, -.76, 1.60), (0, -1, 0), (0, 0, 1), .30, .62, .14)
+    D(KAPLAMA, BILINMIYOR, (.05, .93, 2.50), (0, 1, 0), (0, 0, 1), .95, .72, .2, guc=.85, don=.12); D(SIVA, CATLAK, (-.68, -.78, 1.28), (0, -1, 0), (0, 0, 1), .34, .34, .14); D(SIVA, CATLAK, (.93, .60, 1.32), (1, 0, 0), (0, 0, 1), .42, .40, .2); D(SIVA, CATLAK, (-.93, .60, 1.40), (-1, 0, 0), (0, 0, 1), .46, .42, .2); D(KAPLAMA, SU_, (0, -.92, 3.25), (0, -1, 0), (0, 0, 1), 1.9, .9, .2, guc=.45)
     D(SOFRA, EKOSE, (-.42, -.30, 1.42), (0, 0, 1), (0, 1, 0), .5, .5, .3, tekrar=1); D(ACIK, KALP_, (.05, -.80, 1.80), (0, -1, 0), (0, 0, 1), .16, .16, .2)
     # ---- Alt kat: bindirme tahta, köşe dikmeleri, içi gerçek bir oda
-    kutu((.60, .07, .98), (.62, -.74, 1.59), KAPLAMA, "govde"); kutu((.60, .07, .98), (-.62, -.74, 1.59), KAPLAMA, "govde"); kutu((.66, .07, .12), (0, -.74, 2.02), KAPLAMA, "govde")
-    for s in (-1, 1): kutu((.07, 1.52, .98), (s * .89, .04, 1.59), KAPLAMA, "govde", cuts=0)
-    kutu((1.78, .07, .98), (0, .80, 1.59), KAPLAMA, "govde")
+    kutu((.60, .07, .98), (.62, -.74, 1.59), SIVA, "govde"); kutu((.60, .07, .98), (-.62, -.74, 1.59), SIVA, "govde"); kutu((.66, .07, .12), (0, -.74, 2.02), SIVA, "govde")
+    for s in (-1, 1): kutu((.07, 1.52, .98), (s * .89, .04, 1.59), SIVA, "govde", cuts=0)
+    kutu((1.78, .07, .98), (0, .80, 1.59), SIVA, "govde")
     for s in (-1, 1):
         for y in (-.76, .81): kiris((s * .91, y, 1.06), (s * .93, y, 2.10), .15, .15, KIRIS, "govde", (0, 1, 0))
         kiris((s * .40, -.80, 1.10), (s * .39, -.80, 2.04), .11, .11, KIRIS, "govde", (0, 1, 0)); kiris((s * .92, -.84, 1.08), (s * .92, .88, 1.08), .16, .17, KIRIS, "govde")
         kiris((s * .62, -.80, 1.86), (s * .62, -.98, 2.08), .10, .10, KIRIS, "govde") # Çıkma payandası
+    for s in (-1, 1): kiris((s * .93, -.70, 1.14), (s * .93, -.40, 2.04), .09, .10, KIRIS, "govde", (0, 1, 0)); kiris((s * .93, .36, 1.12), (s * .93, .36, 2.06), .10, .11, KIRIS, "govde", (0, 1, 0))
     kiris((-.52, -.81, 2.00), (.52, -.81, 2.03), .13, .13, KIRIS, "govde"); kiris((-.98, -.80, 1.07), (.98, -.80, 1.07), .16, .17, KIRIS, "govde"); kiris((-.98, .84, 1.08), (.98, .84, 1.08), .14, .17, KIRIS, "govde")
     def duz(a, u, v, n, m): # Odanın içe bakan tek yüzü
         bm = bmesh.new(); G = [[bm.verts.new(V(a) + V(u) * i / n + V(v) * j / m) for j in range(m + 1)] for i in range(n + 1)]
@@ -70,7 +72,7 @@ def ev():
     for o in ic + sofra: egri(o)
     nur(ic + sofra, W(ATES + V((0, -.05, .16))), 1.25, KEHRI, 1.9)
     for o in ic + sofra: b.koy(o, "govde")
-    for dx, dy, r, h, m in ((0, 0, .15, .40, ALEV), (-.11, .03, .09, .27, ALEV), (.12, .02, .09, .30, ALEV), (0, -.075, .085, .26, OZ)): p = ATES + V((dx, dy, 0)); I(tube([(p + V((0, 0, -.02)), r * .6), (p + V((0, -.01, h * .28)), r), (p + V((.015, 0, h * .62)), r * .55), (p + V((-.02, .01, h)), .004)], m, 5), "ates")
+    for dx, dy, r, h, eg, m in ((0, .02, .13, .46, .03, ALEV), (-.13, .03, .085, .30, -.06, ALEV), (.13, .03, .09, .34, .05, ALEV), (-.06, -.05, .07, .22, -.02, KOR_), (.07, -.05, .075, .27, .03, KOR_), (0, -.08, .065, .19, .0, OZ)): p = ATES + V((dx, dy, 0)); I(tube([(p + V((0, 0, -.02)), r * .75), (p + V((-eg * .4, -.01, h * .26)), r), (p + V((eg * .5, 0, h * .60)), r * .50), (p + V((eg, .01, h)), .003)], m, 5), "ates")
     # ---- Kapı: ağız. Aralığından ocak sızar
     for k in range(4): x = -.255 + k * .165; kutu((.158, .05, .86 + .02 * (k % 2)), (x, -.795, 1.55), ACIK, "kapi", (0, .004 * (k - 1.5), 0), .004)
     for z in (1.28, 1.80 - .04): kutu((.58, .025, .055), (-.03, -.832, z), DEMIR, "kapi", rough=0)
@@ -82,7 +84,7 @@ def ev():
     K(yaprak([[(x * .30 + dx, y, z) for x in (-1, -.33, .33, 1)] for dx, y, z in ((0, -.81, 1.122), (0, -1.0, 1.124), (0, -1.19, 1.124), (.01, -1.262, 1.095), (.02, -1.285, .97), (.045, -1.265, .80))], PASPASI, .012), "esik")
     for k in range(6): x = -.25 + .1 * k + .045; K(ikiyuz([(x - .03, -1.268, .80), (x + .03, -1.268, .80), (x + .012, -1.27, .72)], PASPASI), "esik")
     # ---- Üst kat: çıkmalı sıva, kiriş iskelet
-    kutu((2.12, 1.86, .84), (0, 0, 2.50), SIVA, "kat", rough=.006, cuts=1)
+    kutu((2.12, 1.86, .84), (0, 0, 2.50), KAPLAMA, "kat", rough=.004)
     kiris((-1.12, -.95, 2.11), (1.12, -.95, 2.11), .16, .17, KIRIS, "kat"); kiris((-1.12, .95, 2.11), (1.12, .95, 2.11), .12, .16, KIRIS, "kat"); kiris((-1.12, -.96, 2.90), (1.12, -.96, 2.90), .13, .14, KIRIS, "kat")
     for s in (-1, 1):
         kiris((s * 1.08, -1.0, 2.11), (s * 1.08, 1.0, 2.11), .15, .17, KIRIS, "kat")
@@ -90,7 +92,7 @@ def ev():
         kiris((s * .14, -.955, 2.18), (s * .175, -.955, 2.86), .085, .08, KIRIS, "kat", (0, 1, 0)); kiris((s * 1.07, -.30, 2.18), (s * 1.07, .10 - .72, 2.88), .09, .10, KIRIS, "kat", (0, 1, 0)); kiris((s * 1.07, .85, 2.20), (s * 1.07, .46, 2.86), .09, .10, KIRIS, "kat", (0, 1, 0))
     bm = bmesh.new(); A = [bm.verts.new(p) for p in ((-1.10, -.92, 2.88), (1.10, -.92, 2.88), (0, -.92, 4.0), (-1.10, .92, 2.88), (1.10, .92, 2.88), (0, .92, 4.0))]
     for f in ((0, 1, 2), (4, 3, 5)): bm.faces.new([A[i] for i in f])
-    bm.normal_update(); K(kabuk(bm, SIVA), "kat"); kiris((-.62, -.95, 3.34 - .02), (-.05, -.95, 3.86), .10, .09, KIRIS, "kat", (0, 1, 0)); kiris((.62, -.95, 3.32), (.05, -.95, 3.86), .10, .09, KIRIS, "kat", (0, 1, 0)); kiris((0, -.955, 3.46), (0, -.955, 3.92), .10, .09, KIRIS, "kat", (0, 1, 0))
+    bm.normal_update(); K(kabuk(bm, KAPLAMA), "kat"); kiris((-.62, -.95, 3.34 - .02), (-.05, -.95, 3.86), .10, .09, KIRIS, "kat", (0, 1, 0)); kiris((.62, -.95, 3.32), (.05, -.95, 3.86), .10, .09, KIRIS, "kat", (0, 1, 0)); kiris((0, -.955, 3.46), (0, -.955, 3.92), .10, .09, KIRIS, "kat", (0, 1, 0))
     def pencere(cx, w, h, z, y, isik, bone, m1, m2, yan=0, carpi=True):
         """Bölmeli pencere: koyu cam, önünde ışık. yan: 0 ön yüz, ±1 yan yüz."""
         f = (lambda o: o) if not yan else (lambda o: tr(o, Matrix.Rotation(yan * math.pi / 2, 4, 'Z')))
@@ -99,8 +101,8 @@ def ev():
         for s in (-1, 1): P(cubuk((cx + s * (w / 2 + .02), y - .04, z - h / 2 - .02), (cx + s * (w / 2 + .02), y - .04, z + h / 2 + .02), t, .08, ACIK, (0, 1, 0)))
         P(cubuk((cx - w / 2 - .07, y - .045, z + h / 2 + .03), (cx + w / 2 + .07, y - .045, z + h / 2 + .03), .09, t, ACIK)); P(cubuk((cx - w / 2 - .09, y - .06, z - h / 2 - .03), (cx + w / 2 + .09, y - .06, z - h / 2 - .03), .13, t, ACIK))
         if carpi: P(cubuk((cx, y - .045, z - h / 2), (cx, y - .045, z + h / 2), .028, .03, KIRIS, (0, 1, 0))); P(cubuk((cx - w / 2, y - .045, z + h * .06), (cx + w / 2, y - .045, z + h * .06), .03, .028, KIRIS))
-        for bn, a_, c_ in isik: # Dört cam: ikisi açık, ikisi koyu; elle boyanmış cam gibi
-            for x0, x1, z0, z1, q in ((-.5, 0, .06, .5, 0), (0, .5, .06, .5, 1), (-.5, 0, -.5, .06, 1), (0, .5, -.5, .06, 0)): b.isi(egri(f(cam(c_ if q else a_, cx + x0 * w, cx + x1 * w, z + z0 * h, z + z1 * h, y - .03))), bn)
+        for bn, a_, c_ in isik: # Dört cam: üsttekiler koyu (ağır göz kapağı), alttakiler açık
+            for x0, x1, z0, z1, q in ((-.5, 0, .06, .5, 0), (0, .5, .06, .5, 0), (-.5, 0, -.5, .06, 1), (0, .5, -.5, .06, 1)): b.isi(egri(f(cam(c_ if q else a_, cx + x0 * w, cx + x1 * w, z + z0 * h, z + z1 * h, y - .03))), bn)
     pencere(GX, .48, .50, GZ, -.93, (("goz", YESIL, YESIL2), ("altin", ALTIN, ALTIN2)), "kat", 0, 0); pencere(-GX, .48, .50, GZ, -.93, (("goz_sag", YESIL, YESIL2), ("altin_sag", ALTIN, ALTIN2)), "kat", 0, 0)
     pencere(0, .27, .30, 3.22, -.925, (("altin_cati", ALTIN, ALTIN2),), "kat", 0, 0); 
     for s in (-1, 1): pencere(s * .02, .40, .44, 2.52, -1.055, (("altin_cati", ALTIN, ALTIN2),), "kat", 0, 0, s)
@@ -120,7 +122,7 @@ def ev():
     def yuzey(u, v, s, kalk=0.0):
         y = -1.30 + 2.44 * u; zr = 3.99 - .17 * math.sin(math.pi * min(1, u * 1.05)) + .26 * (1 - u) ** 4; zs = 2.62 + .07 * math.sin(u * 5 + s) + .05 * (1 - u) ** 3; xs = 1.47 + .05 * math.sin(u * 4 - s)
         p = V((0, y - .10 * (1 - u) ** 3 * (1 - v), zr)).lerp(V((s * xs, y, zs)), v); n = V((s * .69, 0, .72)); return p + n * (kalk - .13 * math.sin(math.pi * min(v * .95, 1)) + .07 * v ** 4)
-    for s in (-1, 1): K(yaprak([[yuzey(u, v, s, -.045) for v in ((0, .3, .65, 1) if s > 0 else (1, .65, .3, 0))] for u in (0, .33, .66, 1)], KIRIS, .028), "cati")
+    for s in (-1, 1): K(yaprak([[yuzey(u, v, s, -.045) for v in ((0, .3, .65, 1) if s > 0 else (1, .65, .3, 0))] for u in (0, .33, .66, 1)], ALT, .028), "cati")
     SUT, SIR = 8, 8; eksik = {(1, 2, 5), (1, 3, 5), (1, 3, 4), (-1, 6, 3), (-1, 1, 6), (1, 7, 2)}; oynak = {(1, 1, 3): 1, (1, 5, 6): 1, (-1, 2, 2): 1, (-1, 4, 5): 1, (-1, 7, 6): 1, (1, 6, 3): 1, (1, 4, 1): 2, (1, 0, 6): 2, (1, 7, 5): 2, (-1, 0, 4): 2, (-1, 5, 1): 2, (-1, 3, 6): 2, (-1, 6, 5): 2}
     def kiremit(s, c, r):
         off = .5 * (r % 2); u0, u1 = max((c - off) / SUT, 0), min((c + 1 - off) / SUT, 1); v0, v1 = max(r - .3, 0) / SIR, (r + 1 + R(-.06, .16)) / SIR
@@ -168,15 +170,15 @@ def ev():
     # ---- Bacaklar: temel kazıkları; dizlerinde kök düğümü, ayaklarında söktüğü toprak
     for n, (s, f) in YON.items():
         H, Z, A_ = KALCA[n], DIZ[n], AYAK[n]; bt, dz, ay = f"but{n}", f"diz{n}", f"ayak{n}"; T_ = lambda o, h: b.koy(o, h)
-        T_(tube([(H + (H - Z) * .30, .155), (H.lerp(Z, .4), .170), (Z.lerp(H, -.06), .150)], KIRIS, 8, .010), bt); T_(tube([(Z + V((0, 0, .10)), .145), (Z.lerp(A_, .35), .165), (Z.lerp(A_, .7), .155), (A_ + V((0, 0, -.06)), .185)], KIRIS, 8, .010), dz)
-        T_(put(orb(.195, KOK, 1, .02, 4, scale=(1, 1, .85)), Z + V((s * .02, 0, .01))), dz); d = (Z - H).normalized(); p = H.lerp(Z, .40); T_(tube([(p - d * .045, .192), (p + d * .045, .188)], DEMIR, 8), bt); p = Z.lerp(A_, .40); T_(tube([(p + V((0, 0, .04)), .186), (p + V((0, 0, -.04)), .186)], DEMIR, 8), dz)
-        for q in (0, 1): # Kazığa sarılı kökler
-            a0 = R(0, 6); pts = [(Z.lerp(A_, .95 - .22 * k) + V((math.cos(a0 + 1.25 * k) * (.185 + .01 * k), math.sin(a0 + 1.25 * k) * (.185 + .01 * k), 0)), .042 - .009 * k) for k in range(5 - q)]; T_(tube(pts, KOK, 4), dz)
-        T_(put(orb(.31, TOPRAK, 1, .05, 4, scale=(1.0, 1.0, .58)), A_ + V((0, 0, -.02))), ay)
+        T_(tube([(H + (H - Z) * .30, .175), (H.lerp(Z, .4), .195), (Z.lerp(H, -.06), .175)], KIRIS, 8, .010), bt); T_(tube([(Z + V((0, 0, .10)), .165), (Z.lerp(A_, .35), .190), (Z.lerp(A_, .7), .180), (A_ + V((0, 0, -.06)), .215)], KIRIS, 8, .010), dz)
+        T_(put(orb(.225, KOK, 1, .02, 4, scale=(1, 1, .85)), Z + V((s * .02, 0, .01))), dz); d = (Z - H).normalized(); p = H.lerp(Z, .40); T_(tube([(p - d * .045, .217), (p + d * .045, .213)], DEMIR, 8), bt); p = Z.lerp(A_, .40); T_(tube([(p + V((0, 0, .04)), .211), (p + V((0, 0, -.04)), .211)], DEMIR, 8), dz)
+        for q in (0,): # Kazığa sarılı kök
+            a0 = R(0, 6); pts = [(Z.lerp(A_, .95 - .22 * k) + V((math.cos(a0 + 1.25 * k) * (.215 + .01 * k), math.sin(a0 + 1.25 * k) * (.215 + .01 * k), 0)), .042 - .009 * k) for k in range(5 - q)]; T_(tube(pts, KOK, 4), dz)
+        T_(put(orb(.37, TOPRAK, 1, .06, 4, scale=(1.0, 1.0, .55)), A_ + V((0, 0, -.02))), ay)
         for k in range(7): # Ayak parmağı gibi açılan kökler
-            a = math.tau * (k + R(-.2, .2)) / 7 + .4; u = V((math.cos(a), math.sin(a), 0)); l = R(.36, .54); w = u.cross(V((0, 0, 1))) * R(-.10, .10); T_(tube([(A_ + u * .16 + V((0, 0, .08)), .062), (A_ + u * l * .72 + w * .5 + V((0, 0, .0)), .046), (A_ + u * l + w + V((0, 0, -.13)), .010)], KOK, 4), ay)
-        for k in range(3): a = R(0, 6.28); T_(put(block((R(.10, .17), R(.09, .15), R(.07, .12)), TAS, .012, 0, 0), A_ + V((math.cos(a) * .24, math.sin(a) * .24, .08)), (R(-.4, .4), R(-.4, .4), R(0, 3))), ay)
-        for k in range(4): a = R(0, 6.28); p = A_ + V((math.cos(a) * .19, math.sin(a) * .19, .11)); T_(diken(p, p + V((math.cos(a) * .09, math.sin(a) * .09, R(.14, .24))), .025, M["OT"], 3), ay)
+            a = math.tau * (k + R(-.2, .2)) / 7 + .4; u = V((math.cos(a), math.sin(a), 0)); l = R(.44, .66); w = u.cross(V((0, 0, 1))) * R(-.20, .20); T_(tube([(A_ + u * .17 + V((0, 0, .10)), .060), (A_ + u * l * .66 - w * .5 + V((0, 0, -.04)), .044), (A_ + u * l + w + V((0, 0, -.135)), .008)], KOK, 4), ay)
+        for k in range(3): a = R(0, 6.28); T_(put(block((R(.10, .17), R(.09, .15), R(.07, .12)), TAS, .012, 0, 0), A_ + V((math.cos(a) * .28, math.sin(a) * .28, .09)), (R(-.4, .4), R(-.4, .4), R(0, 3))), ay)
+        for k in range(4): a = R(0, 6.28); p = A_ + V((math.cos(a) * .22, math.sin(a) * .22, .12)); T_(diken(p, p + V((math.cos(a) * .09, math.sin(a) * .09, R(.14, .24))), .025, M["OT"], 3), ay)
     # Sol ön bacağa çivili sokak levhası
     c = DIZ[1].lerp(AYAK[1], .30) + V((.02, -.185, 0)); damga(LEVHA_, SOKAK, c, (0, -1, .05), (0, 0, 1), .56, .56, .10, don=.14); o = tr(put(block((.50, .03, .22), LEVHA_, 0, 0, 0), (0, 0, 0), (0, -.14, 0)), Matrix.Translation(c)); b.koy(o, "diz1")
     if "--say" in sys.argv:
@@ -270,7 +272,7 @@ def klipler(b):
         dn = .13 * (G[1] + G[4] + G[2]) + .61 * key(q, (2.55, 0), (3.35, 1)) ** 1.6; ot = q > 3.35; j = yay(q - 3.35, 1.6, 2.6) if ot else 0; eg = 1 - key(q, (2.6, 0), (3.35, 1)); sn = 1 - key(q, (3.3, 0), (4.2, 1)); ic = key(q, (7.0, 0), (7.45, 1), (7.95, 0))
         a = [key(q, (x, .02), (x + .22, 1.15), (x + .45, 1)) for x in (3.9, 4.6, 5.2)]; g1 = 1 - key(q, (.9, 0), (2.4, .45), (3.6, .5), (3.86, 1)); g2 = 1 - key(q, (.9, 0), (2.4, .45), (4.3, .5), (4.56, 1)); kp = key(q, (6.2, 0), (6.9, 1)) + .08 * math.sin(math.pi * key(q, (6.9, 0), (7.3, 1))); fn = key(q, (6.85, .02), (7.15, 1.1), (7.35, 1)); bc = key(q, (5.6, 0), (6.0, 1)); bh = math.sin(math.pi * key(q, (5.6, 0), (6.05, 1))); hf = 1 + .06 * wave(q, 2.5) + .05 * wave(q, 4.1, .2)
         ok = (1 - key(q, (6.4, 0), (7.6, 1))); yn = (.95 * wave(q, .28) + .55 * wave(q, .8, .2)) * ok
-        p = ekle(kat(nefes(t, 5), sn), {"govde.p": (.05 * (G[4] - G[1] + G[2] * 0) * eg, 0, IN * dn + .035 * j), "govde": ((.07 * (G[1] - .3 * G[4])) * eg, (.05 * (G[1] - G[2])) * eg, .02 * lk), "kat": (.05 * eg * G[1] - .02 * ic, .03 * j, .15 * lk), "cati": (.03 * eg * G[1] + .03 * j, .04 * j, .03 * lk), "cati.p": (0, 0, .05 * max(0, -j) + .012 * ic), "kir1.p": (0, 0, .10 * max(0, j)), "kir2.p": (0, 0, .07 * max(0, -j)), "baca": (0, .10 * j - .13 * bc, 0), "baca.s": (1 + .04 * bh, 1 + .04 * bh, 1 - .06 * bh), "yon": (0, 0, yn), "kapi": (0, 0, -.30 * (1 - key(q, (2.4, 0), (3.4, 1))) - .20 * max(0, j) - 1.15 * kp), "posta": (.1 * j, .40 * j, 0), "zil": (.1 * j, .5 * j, 0), "kas.p": (0, 0, -.045 * key(q, (1, 0), (2.4, 1), (3.8, 1), (4.7, 0)) + .03 * bc)}, isiklar(g1, g2, *a))
+        p = ekle(kat(nefes(t, 5), sn), {"govde.p": (.05 * (G[4] - G[1] + G[2] * 0) * eg, 0, IN * dn + .035 * j), "govde": ((.07 * (G[1] - .3 * G[4])) * eg, (.05 * (G[1] - G[2])) * eg, .02 * lk), "kat": (.05 * eg * G[1] - .02 * ic, .03 * j, .15 * lk), "cati": (.03 * eg * G[1] + .03 * j, .04 * j, .03 * lk), "cati.p": (0, 0, .05 * max(0, -j) + .012 * ic), "kir1.p": (0, 0, .10 * max(0, j)), "kir2.p": (0, 0, .07 * max(0, -j)), "baca": (0, .10 * j - .13 * bc, 0), "baca.s": (1 + .04 * bh, 1 + .04 * bh, 1 - .06 * bh), "yon": (0, 0, yn), "kapi": (0, 0, -.30 * (1 - key(q, (2.4, 0), (3.4, 1))) - .20 * max(0, j) - 1.70 * kp), "posta": (.1 * j, .40 * j, 0), "zil": (.1 * j, .5 * j, 0), "kas.p": (0, 0, -.045 * key(q, (1, 0), (2.4, 1), (3.8, 1), (4.7, 0)) + .03 * bc)}, isiklar(g1, g2, *a))
         p["ates.s"] = (hf * (1 - .25 * sn * 0), 1, (1 - .35 * key(q, (1, 0), (3, 1), (5.5, 1), (6.4, 0))) * hf); p["fener.s"] = max(.02, fn); p["fener.p"] = (0, .30 * (1 - key(q, (6.85, 0), (7.3, 1))), 0)
         return bas(p, {n: tuple(V(GOMULU[n]) * G[n] + V((0, 0, .16)) * L[n] * (1 - G[n])) for n in YON})
     def stay(t):
@@ -281,7 +283,7 @@ def klipler(b):
 
 def uret():
     from MDL_132 import sandalye
-    reset(131); pisir("adressiz", [ev(), sandalye()], budget=6000, yogun={"e_numara": 1.5, "e_paspas": 1.5, "e_kutu": 1.5, "e_levha": 1.3, "e_sofra": 1.2, "e_kara": .3, "e_ic": .75, "e_toprak": .7, "s_agac": 1.5, "s_minder": 1.8, "s_bez": 1.6, "s_kara": .5})
+    reset(131); pisir("adressiz", [ev(), sandalye()], budget=6000, yogun={"e_numara": 1.5, "e_paspas": 1.5, "e_kutu": 1.5, "e_levha": 1.3, "e_sofra": 1.2, "e_alt": .45, "e_kayrak": 1.15, "e_kara": .3, "e_ic": .75, "e_toprak": .7, "s_agac": 1.5, "s_minder": 1.8, "s_bez": 1.6, "s_kara": .5})
 if __name__ == "__main__":
     if "--say" in sys.argv: reset(131); ev()
     else: uret()

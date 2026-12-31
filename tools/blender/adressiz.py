@@ -25,8 +25,8 @@ def resimler():
     def adres(d): # Kapı kapı denediği adresler; hepsinin üstü çizik
         T = ("12 ASH LANE", "3 MILL ROW", "9 HIGH ST", "2 WELL END")
         for k, t in enumerate(T):
-            y = 4 + k * 78; d.text((14 + 8 * (k % 2), y), t, font=F(66), fill=KIREC, stroke_width=3, stroke_fill=KIREC); d.line([(6, y + 48 + rnd.uniform(-8, 8)), (372, y + 40 + rnd.uniform(-10, 10))], fill=(206, 84, 48, 255), width=13)
-        d.text((60, 312), "HERE?", font=F(66), fill=KIREC, stroke_width=3, stroke_fill=KIREC)
+            y = 4 + k * 78; d.text((14 + 8 * (k % 2), y), t, font=F(66), fill=KOYU, stroke_width=3, stroke_fill=KOYU); d.line([(6, y + 48 + rnd.uniform(-8, 8)), (372, y + 40 + rnd.uniform(-10, 10))], fill=(170, 48, 30, 255), width=13)
+        d.text((60, 312), "HERE?", font=F(66), fill=KOYU, stroke_width=3, stroke_fill=KOYU)
     def sokak(d): # Sokak levhası: adı pasla gitmiş, yalnız "LANE" kalmış
         d.rectangle([4, 96, 380, 288], fill=(34, 62, 104, 255), outline=(226, 218, 190, 255), width=16); orta(d, 116, "LANE", 118, KIREC, 5, SANS, 252)
         for _ in range(9): x, y = rnd.uniform(26, 118), rnd.uniform(120, 262); r = rnd.uniform(16, 36); d.ellipse([x - r, y - r * .8, x + r, y + r * .8], fill=(132, 66, 30, 255))

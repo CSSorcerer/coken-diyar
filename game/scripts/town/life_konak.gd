@@ -1,8 +1,9 @@
 extends Node3D
-## 2. ve 3. konağın görevle değişen ayrıntıları (GDD 16). Yosunkapı: on üçüncü tabağın buharı yaklaşana döner (9).
+## 2. ve 3. konağın görevle değişen ayrıntıları (GDD 16). Yosunkapı: on üçüncü tabağın buharı yaklaşana döner (9); kapıdaki yedek çizmeler life_boots.gd'dedir (10).
 ## Kuyubaşı: makaslar çevrilince bulunan eldiven Cemal'in tezgâhında durur (25); vardiya bitince yirmi üç lamba söner, dumanı kalır (22).
 
 const Chalk := preload("res://game/scripts/town/chalk.gd")
+const Boots := preload("res://game/scripts/town/life_boots.gd")
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
 const PLATE := Vector3(3.3, 1.0, -6.33) ## Sofranın sağ başındaki dolu tabak.
 const GLOVE := Transform3D(Basis(Vector3(0.9, 0.1, 0.42), Vector3(0.4, 0.28, -0.87), Vector3(-0.2, 0.95, 0.22)), Vector3(-6.75, 1.34, -3.95))
@@ -18,6 +19,10 @@ func _ready() -> void:
 	_main = home.get_parent().main
 	if home.place == "MAP_011":
 		home.signs.append({"anahtar": "SIGN_PLATE", "yer": PLATE * Vector3(1, 0, 1)})
+		var boots := Boots.new()
+		boots.name = "Cizmeler"
+		boots.home = home
+		add_child(boots)
 		return
 	if _main.quests.status("QST_016") == "bitti":
 		var art := Chalk.new()

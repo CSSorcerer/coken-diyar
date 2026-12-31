@@ -42,6 +42,7 @@ func walk(to: Vector3, near: float, what: String) -> void:
 			hero.step(1.0 / 60.0, way.normalized(), false)
 			walked += before.distance_to(hero.position)
 		await frames(1)
+	print("    durum: duraklı %s, kasabada %s, can %s, yakında %s" % [paused, main.town.inside, main.player.health.hp, main.town.near])
 	check(false, "%s yanına yürünemedi: %s, hedef %s" % [what, hero.position, to])
 
 func tales() -> RefCounted:
@@ -62,7 +63,7 @@ func touch(tag: String) -> bool:
 	check(not spots.is_empty(), tag + " bölgede yok")
 	if spots.is_empty():
 		return false
-	await walk(spots[0]["at"], 1.2, tag)
+	await walk(spots[0]["at"], 1.6 if tag.begins_with("CUVAL") else 1.2, tag) # Vagonun kendisi yol kesmez: herhangi bir yanı yeter.
 	await frames(2)
 	check(tales().close.get("ad", "") == tag, "%s düğmesi çıkmadı: %s" % [tag, tales().close.get("ad", "yok")])
 	check(main.town.near == "hikaye" and main.town.reach.text() == main.tr("TALE_%s_DO" % tag), "%s yazısı: %s" % [tag, main.town.reach.text()])

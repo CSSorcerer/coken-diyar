@@ -134,7 +134,9 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 ## 17. Derleme, yayın ve araçlar: çalışıyor
 - **Dosyalar:** `.github/workflows/derle.yml`, `tools/`, `export_presets.cfg`.
 - **Koru:** sabit motor sürümü, boyut sınırları, kimlik denetimi.
-- **Borç:** tam yürüyüşler otomatik koşmuyor. `data/id_lock.json`da 991 kimliğin 120'si var. Python kitaplıklarının sürümü yazılı değil. `assets/KAYNAKLAR.md` eksik.
+- **Otomatik yürüyüşler:** `run.gd` yol3, yol4, dokunus ve maymun'u; `tests/yuruyus.sh` boss2, eski, degis ve durus'u ayrı süreçte koşar. Ötekiler elle.
+- **Kimlik kilidi:** `python3 tools/validate_ids.py --lock`, her yayında yenilenir (planlılar girmez). Python kitaplıkları: `tools/requirements.txt`.
+- **Borç:** `assets/KAYNAKLAR.md` eksik.
 
 ## Olmayan ya da yarım sistemler
 

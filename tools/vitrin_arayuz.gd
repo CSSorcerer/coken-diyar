@@ -252,6 +252,8 @@ func _close(what: String) -> void:
 	if paused and what != "olum":
 		main.menu._letter = false
 		main.menu.back()
+		if what == "bakim2": # İlk geri yalnız sorudan çıkar.
+			main.menu.back()
 
 func _process(_delta: float) -> bool:
 	if main == null:

@@ -84,7 +84,7 @@ static func _old_ok(data: Dictionary) -> bool:
 	if int(data.get("save_version", 1)) >= 3:
 		return true
 	for hero: Dictionary in ([data["kahraman"]] if int(data.get("save_version", 1)) < 2 else data["kahramanlar"]):
-		if not _ok(hero.get("sinif") is String and hero.get("sandik", []) is Array and hero.get("yolculuk", {}) is Dictionary and hero.get("zorluk", "normal") is String, "eski biçim"):
+		if not _ok(hero.get("sinif") is String and hero.get("sandik", []) is Array and hero.get("yolculuk", {}) is Dictionary and hero.get("zorluk", "normal") is String, "eski_bicim"):
 			return false
 	return true
 
@@ -92,7 +92,7 @@ static func _all(data: Dictionary) -> void:
 	if not data.get("game_version") is String:
 		data["game_version"] = ""
 	var heroes: Array = data["kahramanlar"]
-	_ok(heroes.size() <= Roster.LIMIT, "kahraman sayısı")
+	_ok(heroes.size() <= Roster.LIMIT, "kahraman_sayisi")
 	_ok(_num(data["secili"], 0, 1e9) and _num(data["sonraki"], 0, 1e9), "secili/sonraki")
 	_bag(data["sandik"], "sandik")
 	_parked(data.get("sandik_kenar", []), "sandik_kenar")
@@ -201,12 +201,12 @@ static func _items(list: Variant, where: String) -> void:
 			_item(item, where)
 
 static func _item(item: Variant, where: String) -> void:
-	if not _ok(item is Dictionary and item.get("item") is String and item.get("nadirlik") is String and ItemText.INKS.has(item["nadirlik"]) and item.get("tanimli") is bool and item.get("ekler") is Array, where + ": eşya"):
+	if not _ok(item is Dictionary and item.get("item") is String and item.get("nadirlik") is String and ItemText.INKS.has(item["nadirlik"]) and item.get("tanimli") is bool and item.get("ekler") is Array, where + ": esya"):
 		return
 	_ok((item["ekler"] as Array).all(func(e: Variant) -> bool: return e is Array and e.size() >= 2 and e[0] is String and _num(e[1], -1e6, 1e6)), where + ": ek")
-	_ok(_num(item.get("seviye", 1), 0, 1000) and item.get("soz", "") is String, where + ": eşya seviyesi")
+	_ok(_num(item.get("seviye", 1), 0, 1000) and item.get("soz", "") is String, where + ": esya_seviyesi")
 	var name: Variant = item.get("ad", [1, 1])
-	_ok(name is Array and name.size() == 2 and _num(name[0], 0, 1000) and _num(name[1], 0, 1000), where + ": eşya adı")
+	_ok(name is Array and name.size() == 2 and _num(name[0], 0, 1000) and _num(name[1], 0, 1000), where + ": esya_adi")
 	if item.has("yuvalar") and _ok(_words(item["yuvalar"]) and item["yuvalar"].size() <= 10, where + ": yuva"):
 		item["yuvalar"] = (item["yuvalar"] as Array).map(func(id: String) -> String: # Taş olmayan şey yuvada durmaz; bilinmeyene dokunulmaz.
 			var data := _content("items", id)

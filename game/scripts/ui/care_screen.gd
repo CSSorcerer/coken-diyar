@@ -110,7 +110,7 @@ func _build_left() -> void:
 		Kit.label(_stage, tr(row[0] + "_NOTE"), Vector2(x + 8, y + high + 4), 18, "Murekkep", DIM, wide - 16.0)
 		y += high + (62.0 if Kit.phone else 66.0)
 	if _note != "":
-		Kit.label(_stage, tr(_note), Vector2(x + 8, y + 8), 21, "Murekkep", Kit.WAX if _note.begins_with("UI_CARE_ERR") else Kit.INK, wide - 16.0)
+		Kit.label(_stage, tr(_note), Vector2(x + 8, y + 8), 21, "Murekkep", Kit.WAX if _note.begins_with("UI_CARE_ERR_") else Kit.INK, wide - 16.0)
 
 ## Kenardaki dosyalar: neden, tarih, içindekiler; altında iki düğme.
 func _build_kept() -> void:

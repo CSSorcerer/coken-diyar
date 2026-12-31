@@ -25,12 +25,23 @@
  "en_cok_dusman": 150,
  "dokunulmazlik_sn": 0.5,
  "olum_altin_kaybi": 0.2,
+ "geride": {
+  "nadirlik": [
+   "benzersiz",
+   "set",
+   "run",
+   "tas",
+   "nadir"
+  ],
+  "ad_sayisi": 4
+ },
  "fiyat": {
   "can": 30,
   "mana": 30,
   "tomar": 40,
   "donus": 50,
   "satis_orani": 0.25,
+  "geri_al": 8,
   "esya": {
    "siradan": 60,
    "buyulu": 180,

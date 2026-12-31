@@ -115,16 +115,29 @@ static func shoot(s: RefCounted, i: int, direction: Vector3, how := {}, extra :=
 	s.shots.append({"pos": s.pos[i] + Vector3(0, 0.8, 0), "dir": direction, "nasil": s.Late.bite(s, i, s.defs[s.kind[i]].get("mermi", {}) if how.is_empty() else how),
 		"speed": float(s.defs[s.kind[i]].get("mermi_hizi", 6.0)), "damage": s.damage_of(i), "left": SHOT_LIFE, "cizim": s.defs[s.kind[i]].get("mermi_cizim", "")}.merged(extra, true))
 
+## `from`dan `to`ya giden düz yol odanın kalıcı deliğinden geçiyor mu?
+static func over_pit(s: RefCounted, from: Vector3, to: Vector3) -> bool:
+	if not s.ground.has_method("is_pit"): # Yalın sınama zemini.
+		return false
+	var steps := maxi(ceili(from.distance_to(to) / 0.15), 1)
+	for n in range(1, steps + 1):
+		if s.ground.is_pit(from.lerp(to, float(n) / steps)):
+			return true
+	return false
+
+## Kahramanla arasında kalıcı delik varken hücuma kalkmaz, çevresinden dolaşır. Delik kahramanın arkasındaysa: yerinde duranın önünde kıyıda frenler,
+## çekilen kahraman onu düşürür.
 ## Hazırlanır (yön kilitlenir, turuncu çizgi), sonra düz hücum eder. Yönünü değiştiremez:
 ## sütuna, tuzağa ve boşluğa çekilebilir. Toslayınca sersemler.
 static func _charger(s: RefCounted, i: int, delta: float, player_pos: Vector3, data: Dictionary) -> void:
 	match s.phase[i]:
 		YURU:
 			s.walk(i, delta, player_pos, 1.0)
-			if s.timer[i] <= 0.0 and (s.pos[i] as Vector3).distance_to(player_pos) <= float(data["hucum_menzil"]):
+			if s.timer[i] <= 0.0 and (s.pos[i] as Vector3).distance_to(player_pos) <= float(data["hucum_menzil"]) and not over_pit(s, s.pos[i], player_pos):
 				var to := player_pos - s.pos[i] as Vector3
 				to.y = 0.0
 				s.aim[i] = to.normalized()
+				s.mind[i]["hedef"] = player_pos
 				s.phase[i] = HAZIRLIK
 				s.timer[i] = float(data["hazirlik"])
 				s.did.emit("hazirlan", s.pos[i], {"id": s.kind[i]})
@@ -140,21 +153,22 @@ static func _charger(s: RefCounted, i: int, delta: float, player_pos: Vector3, d
 				s.rammed.emit(s.pos[i], s.aim[i])
 				if Harm.afflict(s, i, "sersem", 1.0, float(data.get("carpma_sersem", 2.0))):
 					s.did.emit("carp", s.pos[i], {"id": s.kind[i]})
-			if s.timer[i] <= 0.0 or wall:
+			var edge: bool = player_pos.distance_to(s.mind[i].get("hedef", Vector3.INF)) <= s.TOUCH and over_pit(s, s.pos[i], next)
+			if s.timer[i] <= 0.0 or wall or edge:
 				s.phase[i] = YURU
 				s.timer[i] = float(data["hucum_bekleme"])
 			else:
 				s.pos[i] = next
 				_shove(s, i, delta)
 
-## Yolundaki kendi arkadaşlarını savurur ve kısa süre sersemletir.
+## Yolundaki kendi arkadaşlarını savurur ve kısa süre sersemletir; kalıcı deliğe atmaz.
 static func _shove(s: RefCounted, i: int, _delta: float) -> void:
 	for j: int in s.count():
 		if j == i or s.mind[j].has("gizli") or s.pos[j].distance_to(s.pos[i]) > 0.95 or s.defs[s.kind[j]].has("evre_esikleri"):
 			continue
 		var out: Vector3 = s.pos[j] - s.pos[i]
 		var to: Vector3 = s.pos[j] + Vector3(out.x, 0, out.z).normalized() * 0.5
-		if not s.ground.is_blocked(to):
+		if not s.ground.is_blocked(to) and not over_pit(s, s.pos[j], to):
 			s.pos[j] = to
 		Harm.afflict(s, j, "sersem", 1.0, 0.6)
 

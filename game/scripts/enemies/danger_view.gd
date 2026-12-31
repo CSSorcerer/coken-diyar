@@ -3,6 +3,7 @@ extends Node3D
 
 const Brain := preload("res://game/scripts/enemies/brain.gd")
 const Air := preload("res://game/scripts/map/air.gd")
+const Legible := preload("res://game/scripts/ui/legible.gd")
 const MOST := 96
 const SLAM := 4.0 ## leke.gdshader türleri
 const RUSH := 5.0
@@ -15,7 +16,7 @@ func setup(source: RefCounted) -> void:
 	swarm = source
 	var quad := PlaneMesh.new()
 	quad.size = Vector2.ONE
-	quad.material = Air.shader("leke")
+	quad.material = Legible.ground(Air.shader("leke"))
 	_signs = MultiMesh.new()
 	_signs.transform_format = MultiMesh.TRANSFORM_3D
 	_signs.use_colors = true
@@ -35,6 +36,7 @@ func setup(source: RefCounted) -> void:
 		label.font_size = 60
 		label.outline_size = 18
 		label.pixel_size = 0.007
+		Legible.plate(label)
 		label.modulate = Color(1.0, 0.82, 0.35)
 		add_child(label)
 		_names.append(label)

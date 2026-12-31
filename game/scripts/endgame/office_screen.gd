@@ -65,7 +65,7 @@ func floor_done() -> void:
 			y = _row(stage, y, "altin", "%d %s" % [parcel["altin"], tr("UI_GOLD")], Kit.INK)
 		var items: Array = parcel["esyalar"]
 		for item: Dictionary in items.slice(0, ROWS if items.size() <= ROWS else ROWS - 1):
-			y = _row(stage, y, Kit.item_icon(item["item"], office.main.inventory.items[item["item"]]["yuva"]), ItemText.title(item), ItemText.ink(item))
+			y = _row(stage, y, Kit.item_icon(item["item"], office.main.inventory.items[item["item"]]["yuva"]), ItemText.named(item), ItemText.ink(item))
 		if items.size() > ROWS:
 			y = _row(stage, y, "koli", tr("UI_OFFICE_MORE") % (items.size() - ROWS + 1), Kit.INK)
 		if parcel.has("mektup"):

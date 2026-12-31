@@ -2,6 +2,7 @@ extends Control
 ## Sol yarıda yüzen çubuk, sağ altta saldırı ve atılma düğmeleri. Yalnız dokunmatik ekranda görünür.
 
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
+const RankMark := preload("res://game/scripts/ui/rank_mark.gd")
 const STICK_RADIUS := 110.0
 const BUTTON_RADIUS := 84.0
 const DASH_RADIUS := 56.0
@@ -185,6 +186,7 @@ func _draw() -> void:
 			var held: int = inventory.potions("can" if k == 0 else "mana")
 			_disc("halka_bas" if _busy(POTIONS[k]) else "halka", potion_center(k), POTION_RADIUS)
 			Kit.draw_fit(self, ("iksir_can" if k == 0 else "iksir_mana") if held > 0 else "iksir_bos", Rect2(potion_center(k) - Vector2(24, 30), Vector2(48, 60)))
+			RankMark.vital(self, "can" if k == 0 else "mana", potion_center(k) + Vector2(0, 6), 18.0)
 		for k in 2:
 			Kit.write(self, potion_center(k) + Vector2(4, 32), str(inventory.potions("can" if k == 0 else "mana")), 40, 20)
 	# Dolan ışık halkası: bekleme bitince kapanır.

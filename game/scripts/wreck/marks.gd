@@ -2,6 +2,7 @@ extends Node3D
 ## Yere vuran işaretler: düşen parçanın büyüyen gölgesi, devrilme şeridi, toz halkası, yanık izi. Tek çizim.
 
 const Air := preload("res://game/scripts/map/air.gd")
+const Legible := preload("res://game/scripts/ui/legible.gd")
 enum { SHADOW, SCORCH, RING, STRIP }
 const HEIGHT := 0.11 ## Karoların en yüksek köşesinin üstü.
 const COOL := 7.0 ## Yanığın koru bu sürede söner.
@@ -19,7 +20,7 @@ func setup(tiles: Node3D, most: int) -> void:
 	if _mm == null:
 		var quad := PlaneMesh.new()
 		quad.size = Vector2.ONE
-		quad.material = Air.shader("leke")
+		quad.material = Legible.ground(Air.shader("leke"))
 		_mm = MultiMesh.new()
 		_mm.transform_format = MultiMesh.TRANSFORM_3D
 		_mm.use_colors = true

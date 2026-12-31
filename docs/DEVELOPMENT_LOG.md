@@ -31,6 +31,14 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 - İş sırasında düzeltilen: ayıklama hamlesindeki `kez` motorun dövüş boyu hakkıyla karışıyordu, asıl hamle dövüşte en çok 3 kez geliyordu (`dalga` oldu).
 - Açık kalan: insan oynamadı; sesler kulakla dinlenmedi; gerçek telefon ve zayıf bilgisayarda denenmedi. `boss4_oyun` ana dalda da düşüyor.
 
+### 2026-12-31, 0.23.3: Yazı boyu ve renk körlüğü işaretleri
+- Yapılan: Ayarlar'a Readability sayfası: üç yazı boyu ve renk körlüğü işaretleri (nadirlik baklavaları ve sözcüğü, ▲▼ karşılaştırma, can artı / mana baklava, taralı ve çift konturlu tehlike).
+- Neden: kademe ve tehlike yalnız renkle anlatılıyordu, yazı boyu ayarı yoktu.
+- Dokunulan sistemler: arayüz yazısı, ayarlar, eşya tahtası, yerdeki ad ve tehlike işareti (`leke.gdshader`).
+- Sınama ve sonucu: birim sınamaları ve kilit, klavye, eski, degis, durus, boss2 yürüyüşleri hatasız. `ekran_duzen` dört en-boyda, üç boyda: fare 0 kusur, dokunma 1 (haritada iki ad birbirine değer).
+- Ayrıca: 0.22.2'nin yayınını `yol4_oyun.gd`nin rastlantısı durdurdu; düzeltmesi 0.23.0'da.
+- Açık kalan: gerçek telefon ve ekran kartında ölçülmedi. Bir düzen koşusunda motor bir kez çöktü (signal 11), 20 tekrarda dönmedi, sebebi bulunmadı.
+
 ### 2026-12-31, 0.23.2: Kalıcı delikler ve kesilen sözler
 - Yapılan: Toslayan'ın hücumu kalıcı delikleri tanır. Kendiliğinden gelen hikâye sözü okunanı kesmez, sırasını bekler. Çıkışın dibindeki hikâyeye dokunulabilir. `yol4_oyun.gd` tohumla tekrarlanabilir.
 - Neden: delik notu ROM_001'i suçluyordu; ölçüm sorunun odada değil Toslayan'da olduğunu gösterdi. yol4'ün düşmesinin bir kısmı oyunun hatasıydı.

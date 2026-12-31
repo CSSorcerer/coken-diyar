@@ -2,6 +2,7 @@ extends RefCounted
 ## Kasabanın görsel parçaları: geçit taşı ve kişi etiketi.
 
 const Models := preload("res://game/scripts/map/models.gd")
+const Legible := preload("res://game/scripts/ui/legible.gd")
 const Glow := preload("res://game/scripts/fx/glow.gd")
 
 ## Oyulmuş geçit taşı; oyuklarından mavi ışık sızar.
@@ -19,6 +20,7 @@ static func name_label(text: String, height: float) -> Label3D:
 	label.font_size = 56
 	label.outline_size = 16
 	label.pixel_size = 0.007
+	Legible.plate(label)
 	label.position.y = height
 	return label
 

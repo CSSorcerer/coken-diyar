@@ -1,14 +1,20 @@
 shader_type spatial;
 render_mode unshaded, blend_premul_alpha, depth_draw_never, shadows_disabled, fog_disabled;
 // Yerdeki lekeler tek çizimde: 0 düşen parçanın gölgesi, 1 yanık, 2 toz halkası, 3 devrilme şeridi, 4 boss küreğinin ineceği yer, 5 hücum yolu, 6 okunan satır (beyaz: tehlikeli kelime, renkli: geçilecek boşluk), 7 çağrı: içe çeken halka, 8 koni: soğuk nefes (kırmızı kanal: açı / 360, yeşil: ateş).
+// yardim: renk körlüğü kipi; tehlikenin içine sarı-siyah tarama, kenarına açık ve koyu çift kontur ekler (geçilecek boşluk taranmaz, mavi kalır).
 // INSTANCE_CUSTOM: tür, ilerleme (0-1), tohum, güç.
 uniform sampler2D gurultu : repeat_enable, filter_linear_mipmap;
+uniform float yardim = 0.0;
 varying flat vec4 d;
 varying flat vec3 ton;
+varying vec2 yer;
+varying flat vec2 boy; // İşaretin yarı eni ve boyu (m).
 const vec3 TEHLIKE = vec3(1.0, 0.2, 0.028); // Doğrusal uzayda FF7A2E.
 void vertex() {
 	d = INSTANCE_CUSTOM;
 	ton = COLOR.rgb;
+	boy = vec2(length(MODEL_MATRIX[0].xyz), length(MODEL_MATRIX[2].xyz)) * 0.5;
+	yer = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz;
 }
 void fragment() {
 	vec2 p = UV * 2.0 - 1.0;
@@ -86,6 +92,30 @@ void fragment() {
 		float reach = 1.0 - UV.y;
 		dark = inside * smoothstep(t * 1.15, t * 1.15 - 0.35, reach + n * 0.3) * 0.6;
 		light = TEHLIKE * blink * (rim * (0.35 + 0.65 * t) + inside * 0.13);
+	}
+	if (yardim > 0.5 && (d.x < 0.5 || d.x > 2.5)) {
+		// Kenara uzaklık, metre: dairede yarıçaptan, koni ve şeritte en yakın kıyıdan. Kontur her boyda aynı kalınlıktadır.
+		vec2 q = abs(p);
+		float son = d.x < 0.5 ? 0.92 : 0.98;
+		float ic = d.x < 0.5 || (d.x > 3.5 && d.x < 4.5) || (d.x > 6.5 && d.x < 7.5) ? (son - r) * boy.x : min(((d.x < 3.5 ? 0.86 : 0.98) - q.x) * boy.x, (0.97 - q.y) * boy.y);
+		if (d.x > 7.5) {
+			ic = min(0.98 - r, (ton.r * 3.14159 - abs(atan(p.x, -p.y))) * r) * boy.x;
+		}
+		float incelik = max(fwidth(ic), 0.004);
+		float acik = smoothstep(0.02, 0.02 + incelik, ic) * (1.0 - smoothstep(0.075, 0.075 + incelik, ic));
+		float koyu = smoothstep(-0.02, -0.02 + incelik, ic) * (1.0 - smoothstep(0.11, 0.11 + incelik, ic));
+		light *= step(0.0, ic);
+		dark *= step(-0.02, ic);
+		bool bosluk = d.x > 5.5 && d.x < 6.5 && ton.b < 0.9;
+		if (bosluk) {
+			light = mix(light, vec3(0.1, 0.45, 1.0) * (0.35 + acik), 0.85 * step(0.0, ic));
+		} else {
+			float tarama = smoothstep(0.42, 0.5, abs(fract((yer.x + yer.y) * 1.1) - 0.5) * 2.0) * step(0.0, ic);
+			light = mix(light, vec3(1.0, 0.62, 0.02) * blink * (0.18 + 0.5 * t), tarama * 0.6);
+			dark = max(dark, step(0.0, ic) * mix(0.72, 0.35, tarama));
+			light = mix(light, vec3(0.0), koyu) + vec3(1.0, 0.95, 0.8) * acik * blink;
+			dark = max(dark, koyu);
+		}
 	}
 	ALBEDO = light * d.w;
 	ALPHA = clamp(dark, 0.0, 1.0) * d.w;

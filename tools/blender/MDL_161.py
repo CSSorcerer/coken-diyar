@@ -150,7 +150,7 @@ for halkasi, n, uzun, egim in ((0, 7, .75, .22), (1, 6, .48, .7)):
         a = math.tau * (k + halkasi * .5) / n; bm = bmesh.new(); c, d = math.cos(a), math.sin(a)
         p = [bm.verts.new((c * r - d * w, d * r + c * w, -.1 - r * egim - z)) for r, w, z in ((.06, 0, 0), (uzun * .55, .13, .02), (uzun, 0, .1), (uzun * .55, -.13, .02), (uzun * .5, 0, -.07), (uzun * .5, 0, .06))]
         for a_, b_ in ((0, 1), (1, 2), (2, 3), (3, 0)): bm.faces.new((p[a_], p[b_], p[4])); bm.faces.new((p[b_], p[a_], p[5]))
-        o.append(giy(bm, KAR if halkasi else BUZ, 10))
+        o.append(giy(bm, KAR, 10))
 o += [boru([((0, 0, -.15), .05), ((0, 0, -.62), .004)], BUZ, 5)]
 birles("buz_cicegi", o)
 for q in list(KIT.values()): bpy.data.objects.remove(q)

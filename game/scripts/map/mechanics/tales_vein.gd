@@ -6,7 +6,7 @@ const SOUP := "QST_018"
 const HEN := "CHR_002"
 const CROW := "SKL_103"
 const SUN := Vector3(0, 0.55, 0.6) ## Bloktaki yarım güneş.
-const SPOON := Vector3(0.15, 0.895, 0.4) ## Kıpırdayan kaşık: yirmi üçün biri, oyuncunun durduğu yanda.
+const SPOON := Parts.SPOON
 const BLOOM := Vector3(0.25, 2.9, -0.1) ## Buz çiçeğinin asıldığı yer.
 const POT := Vector3(0.2, 0.88, 0.05)
 
@@ -30,7 +30,7 @@ func _dawn(at: Vector3) -> void:
 		return
 	put("safak_buzu", Transform3D(Basis.IDENTITY, at))
 	t.land.room.solids.add(at + Vector3(0, 0, -0.15), 0.75)
-	t.land.room.painted._light(at + SUN, 2.8, t.land.room.painted.layers.cell_of(at)) # Fener gibi ışıtır: karanlıkta görünür, ayazda ısıtır.
+	t.land.room.painted._light(at + SUN + Vector3(0, 0.1, 0.2), 1.5, t.land.room.painted.layers.cell_of(at)) # Fener gibi ışıtır: karanlıkta görünür, ayazda ısıtır.
 	dawn = {"at": at, "parla": 0.0, "guc": 0.0, "bekler": 0.0}
 	t.add("OTUS" if t.land.main.class_id == HEN else "SAFAK", at + Vector3(0, 0, 1.2), func(_s: Dictionary) -> void:
 		if t.land.main.class_id == HEN:
@@ -55,7 +55,7 @@ func _rise(power: float) -> void:
 	var s := stage()
 	if s == null:
 		return
-	s.flash(at + Vector3(0, 0.6, 0.6), Color(1.0, 0.62, 0.28), 2.4 + 5.0 * power, 1.4 + 1.6 * power, 4.0 + 8.0 * power)
+	s.flash(at + Vector3(0, 0.6, 0.6), Color(1.0, 0.62, 0.28), 1.6 + 3.2 * power, 1.4 + 1.6 * power, 4.0 + 8.0 * power)
 	s.sprites.burst(Sprites.PETAL, Sprites.FACE, at, 4 + int(10 * power), 1.0 + power, 1.8, 0.14, Color(1.0, 0.72, 0.36), 1.0, -0.6)
 	if power >= 1.0: # Yarın bir an içeriden doğrulur: kar savrulur, ışık halka halka gider.
 		s.gust(dawn["at"], 9.0, 0.8, 1.2)
@@ -100,32 +100,13 @@ func _lay_table() -> void:
 func _adopt(node: Node3D, at: Vector3) -> void:
 	var whole: MeshInstance3D = node.get_node("vardiya_masasi")
 	if _halves.is_empty():
-		_halves = split(whole.mesh, AABB(SPOON + Vector3(-0.08, -0.011, -0.12), Vector3(0.16, 0.1, 0.27)))
+		_halves = Parts.split(whole.mesh, Parts.SPOON_BOX)
 	whole.mesh = _halves[0]
 	var spoon := MeshInstance3D.new()
 	spoon.name = "Kasik"
 	spoon.mesh = _halves[1]
 	node.add_child(spoon)
 	table = {"at": at, "dugum": node, "kasik": spoon, "hal": "soguk", "t": 0.0}
-
-## [kutunun dışında kalan üçgenler, bütün köşeleri kutuda olanlar]; köşeler ortaktır.
-static func split(mesh: Mesh, box: AABB) -> Array:
-	var arrays := mesh.surface_get_arrays(0)
-	var spots: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-	var index: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
-	var lists: Array[PackedInt32Array] = [PackedInt32Array(), PackedInt32Array()]
-	for n in range(0, index.size(), 3):
-		var inside: bool = box.has_point(spots[index[n]]) and box.has_point(spots[index[n + 1]]) and box.has_point(spots[index[n + 2]])
-		lists[int(inside)].append_array(index.slice(n, n + 3))
-	var out: Array = []
-	for list in lists:
-		var made := ArrayMesh.new()
-		if not list.is_empty():
-			arrays[Mesh.ARRAY_INDEX] = list
-			made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, mesh.surface_get_format(0) & (Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT))
-			made.surface_set_material(0, mesh.surface_get_material(0))
-		out.append(made)
-	return out
 
 ## Kaşık kalkar, döner, ters yana bırakılır. `k`: 0..1.
 func _stir(k: float) -> void:
@@ -190,7 +171,7 @@ func draw(s: Node3D, delta: float) -> void:
 	super(s, delta)
 	if not dawn.is_empty() and s.seen(dawn["at"], 15.0):
 		var at: Vector3 = dawn["at"] + SUN
-		var glow: float = 0.3 + 0.06 * sin(t.clock * 1.3) + float(dawn["parla"]) * float(dawn["guc"]) * 0.7
+		var glow: float = 0.15 + 0.03 * sin(t.clock * 1.3) + float(dawn["parla"]) * float(dawn["guc"]) * 0.6
 		s.sprites.now(Sprites.GLOW, Sprites.FACE, at, 1.5 + 1.6 * glow, 0.0, Color(1.0, 0.58, 0.22, glow), 1.0)
 		s.sprites.now(Sprites.GLOW, Sprites.FLAT, dawn["at"] + Vector3(0, 0.13, 0.7), 3.0 + 2.0 * glow, 0.0, Color(1.0, 0.55, 0.2, glow * 0.8), 1.0)
 		if dawn["parla"] > 0.0:

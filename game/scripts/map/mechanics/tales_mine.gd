@@ -5,13 +5,14 @@ extends RefCounted
 
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
 const Models := preload("res://game/scripts/map/models.gd")
+const Parts := preload("res://game/scripts/map/mechanics/tales_parts.gd")
 const KIT := "MDL_161:"
 const CART := "MDL_082:vagon" ## Çuvallı vagon: kaçak vagonun kendisi.
 const SWITCHES := "QST_016"
 const ICE := Color(0.82, 0.94, 1.0)
 const GOLD := Color(1.0, 0.78, 0.42)
-const PIVOT := Vector3(0.92, 2.5, 0) ## Lambanın asıldığı yer; alevi FLAME kadar altında.
-const FLAME := Vector3(0.6, -0.92, 0.12)
+const PIVOT := Parts.PIVOT
+const FLAME := Parts.FLAME
 const TILT := 0.577 ## Donduğu açı (33 derece).
 const SWING := 8.4 ## Salınımın bitmesi (sn): dört gidiş geliş.
 const BEAT := 2.1
@@ -336,9 +337,14 @@ func _tip(cart: Dictionary) -> void:
 	var side: Vector3 = (cart["sus"]["durus"] as Basis).z
 	# Kameraya yakın yana devrilir; orası boşluksa öbür yana.
 	cart["yan"] = 1.0 if side.z + side.x * 0.1 >= 0.0 else -1.0
-	if not t.land.ground(cart["sus"]["at"] + side * cart["yan"] * 1.6):
+	var aim: Vector3 = cart["sus"]["at"] + side * cart["yan"] * 1.7
+	var other: Vector3 = cart["sus"]["at"] - side * cart["yan"] * 1.7
+	if not t.land.ground(aim) or (absf(side.x) > absf(side.z) and _crowded(aim) and t.land.ground(other) and not _crowded(other)): # Dikey hatta yanındaki cevherin üstüne değil, boş yana.
 		cart["yan"] *= -1.0
 	Audio.event("ray_titrer", cart["sus"]["at"], -4.0)
+
+func _crowded(at: Vector3) -> bool:
+	return t.land.room.painted.props.values().any(func(list: Array) -> bool: return list.any(func(p: Dictionary) -> bool: return t.land.flat(p["at"], at) < 1.0))
 
 func _topple(cart: Dictionary, delta: float) -> void:
 	cart["t"] += delta
@@ -364,7 +370,7 @@ func _topple(cart: Dictionary, delta: float) -> void:
 	for n in 8: # Saçılan mektuplar yerde kalır; öndeki okunur.
 		var at: Vector3 = prop["at"] + out * (1.5 + 0.28 * (n % 3)) + along * (0.36 * (n - 3.5))
 		if t.land.ground(at):
-			cart["mektup"].append([Vector3(at.x, 0.13, at.z), 0.34 + 0.05 * (n % 3), n * 1.9, Sprites.LETTER if n % 3 == 1 else Sprites.ENVELOPE])
+			cart["mektup"].append([Vector3(at.x, 0.13, at.z), 0.46 + 0.06 * (n % 3), n * 1.9, Sprites.LETTER if n % 3 == 1 else Sprites.ENVELOPE])
 	var read: Vector3 = cart["mektup"][cart["mektup"].size() / 2][0] if not cart["mektup"].is_empty() else prop["at"]
 	t.add("CUVAL_OKU", read * Vector3(1, 0, 1), func(_s: Dictionary) -> void:
 		Audio.event("kagit_doner", read)
@@ -472,7 +478,7 @@ func draw(s: Node3D, _delta: float) -> void:
 		if lamp.get("yanar", false) and s.seen(lamp["yag"], 13.0): # Damlayan yağ yerde küçük bir alevle yanar.
 			var beat := 0.85 + 0.15 * sin(t.clock * 13.0) * sin(t.clock * 7.0)
 			out.now(Sprites.MIST, Sprites.FLAT, lamp["yag"] + Vector3(0, 0.12, 0), 0.75, 0.0, Color(0.03, 0.02, 0.01, 0.85), 0.0)
-			out.now(Sprites.TONGUE + int(t.clock * 7.0) % 2, Sprites.FACE, lamp["yag"] + Vector3(0, 0.27, 0), 0.4 * beat, 0.0, Color(1.0, 0.72, 0.3), 1.0)
+			out.now(Sprites.TONGUE + int(t.clock * 7.0) % 2, Sprites.FACE, lamp["yag"] + Vector3(0, 0.34, 0), 0.6 * beat, 0.0, Color(1.0, 0.72, 0.3), 1.0)
 			out.now(Sprites.GLOW, Sprites.FLAT, lamp["yag"] + Vector3(0, 0.14, 0), 1.8 * beat, 0.0, Color(1.0, 0.6, 0.25, 0.4), 1.0)
 	for pair in hands:
 		if not s.seen(pair["at"], 14.0):
@@ -488,7 +494,7 @@ func draw(s: Node3D, _delta: float) -> void:
 	for cart in carts:
 		if not cart["mektup"].is_empty() and s.seen(cart["sus"]["at"], 14.0):
 			for one: Array in cart["mektup"]:
-				out.now(one[3], Sprites.FLAT, one[0], one[1], 0.0, Color(0.95, 0.9, 0.78), 0.2, one[2])
+				out.now(one[3], Sprites.FLAT, one[0], one[1], 0.0, Color(1.0, 0.95, 0.82), 0.45, one[2])
 
 func clear() -> void:
 	for list: Array in [balls, lamps, cages, hands, carts]:

@@ -24,7 +24,11 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 | H5 | Saatçi'nin "basılı tut" yeteneği (SKL_236) sağ tıkla erken bırakılamaz | `S/player/mouse_control.gd`, `S/skills/kinds/saatci.gd` | Sağ tuş da izlenir; kısa tık zayıf vurur |
 | H6 | Web: sayfa açıkken yeni sürüm yayınlanır ve kahraman paketi inmemişse açılış beklemede kalır | `S/core/boot.gd _hero_here`, `S/core/packs.gd` | Yenileme düğmesi çıkar; yeni dosya daha kısaysa da (416) hemen anlaşılır |
 
-**Sınama notu:** `yol4_oyun.gd` (`test_konak4_yuruyusu`) rastlantıyla düşüyordu. İki sebebi vardı, ikisi de sınamadaydı ve 0.23.0'da düzeldi: söz karede bir kez okunuyordu, aynı karede gelen başka söz onu eziyordu; seçilen mektup yığınını dibindeki tuzak kırabiliyordu. Düzeltmeden sonra 36 koşuda 0 hata.
+**Sınama notu:** `yol4_oyun.gd` (`test_konak4_yuruyusu`) rastlantıyla düşüyordu; hem sınamada (0.23.0) hem oyunda (0.23.2) hata vardı. Oyundaki ikisi: kendiliğinden gelen söz, okunan hikâye sözünü siliyordu; çıkışın dibindeki hikâyede yalnız çıkış düğmesi çıkıyordu. Tohum her koşuda değişir ve düşen satırda yazar, `-- <tohum>` aynı haritaları kurar.
+
+**Ender motor çökmesi:** yol4 yaklaşık 200 koşuda bir kez signal 11 ile çöktü (tohum 233, tekrarlamadı). Öncesinde `The caller thread can't call propagate_notification()` yazdı. Tahmin: `S/core/ahead.gd`nin arka plan yüklemesi. Düzeltilmedi.
+
+**Kesilebilen sözler:** `LETTER_20` ve `traces.gd`nin iz sözleri hâlâ okunan sözün üstüne yazabilir.
 
 **Sınama notu:** `dunya_oyun.gd` bir hata verir (`köyün yazıları: ["SIGN_01"]`); 0.22.0'da da aynı. Oyunun mu sınamanın mı yanlış olduğu bilinmiyor, düzeltilmedi.
 
@@ -65,6 +69,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 - **Dosyalar:** `S/enemies/`, `S/enemies/moves/`, `data/enemies`, `data/bosses`.
 - **Bağlı olduğu:** karo, etki, zorluk. Savaş, ganimet, görev, ses ve oyun sonu ona bağlı.
 - **Koru:** saldırı sırası, önceden gösterilen darbeler, özellik çakışma tablosu, çağrılanın ganimet vermemesi.
+- **Koru:** Toslayan (ENM_003) arada kalıcı delik varken hücum etmez, yerinde duran kahramanın önünde kıyıda frenler, arkadaşını deliğe savurmaz; kıyıda çekilen kahraman onu yine düşürür (`bolum_bosluk.gd`). 2-4. perdenin hücumcuları ölçülmedi.
 - **Hız:** ekran dışında uyuyan canavar 4 karede bir yürür ve canlandırılmaz, uyanması her karede sınanır (`denge.json: akil.uyku_aralik, uyku_adim_sn`).
 - **Borç:** yol bulma yok. Durum anahtarları düz yazı. `s.packs`ta gizli sayılar. Canavar hücumları (`brain.gd`, `act2_log.gd`, `act3_beast.gd`, `act4_brass.gd`, `moves/hamle.gd`) yalnız varılan noktaya bakar; düşük karede sütundan geçip geçmedikleri denenmedi. BOS_001 ayrı beyin kullanır.
 - **Sınama:** `boss2_oyun.gd`, `boss3_oyun.gd`, `boss4_oyun.gd`.

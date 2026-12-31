@@ -90,6 +90,7 @@ func _touch(tag: String) -> int:
 		main.town._process(0.0)
 		check(main.town.near == "hikaye" and main.town.reach.text() != "TALE_%s_DO" % tag, tag + " düğmesi: " + main.town.near)
 		main.town.interact()
+		told.append(main.get_node("Emanetler").caption.text) # Hemen: aynı karede gelen ikinci söz bunu silebilir.
 		used += 1
 	return used
 
@@ -195,10 +196,13 @@ func _process(_delta: float) -> bool:
 			check(tale.orders.size() >= 1 and tale.pictures.size() == 3, "emir %d, resim %d" % [tale.orders.size(), tale.pictures.size()])
 			check(_touch("RESIM") == 1, "düşmüş resim asılmadı")
 			main.town._place(main.room.nearest_safe(tale.orders[0]["sus"]["at"] + Vector3(0, 0, 1.4)))
-			wait = 90
+			for k in 15: # Hikâyenin 1,5 saniyesi tek karede: bazı haritada közler yığını kâğıt dönmeden yakar.
+				tale.tick(0.1)
+				told.append(main.get_node("Emanetler").caption.text)
+			check(tale.orders[0]["t"] == 1.0 and tale.pictures[0]["hal"] == "asili", "emir dönmedi ya da resim asılmadı")
+			wait = 5
 		7:
 			var tale: RefCounted = main.traps.land.by["hikaye"].tale
-			check(tale.orders[0]["t"] == 1.0 and tale.pictures[0]["hal"] == "asili", "emir dönmedi ya da resim asılmadı")
 			tale.orders[0]["sus"]["kirik"] = true
 			tale._ash = false
 			main.traps.land.by["kul_yagmuru"]._left = 3.0

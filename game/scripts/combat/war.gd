@@ -69,6 +69,12 @@ func setup(main_node: Node3D, denge: Dictionary) -> void:
 	_last = main.player.position
 	refresh()
 
+## Sahne kapanırken: güçlerin iki parçası `powers`ı, o da onları tutar; bağ kesilmezse kahraman ve sürü bellekte kalır.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		powers.late.p = null
+		powers.final.p = null
+
 ## Kuşanılan değişince: üst sınırlar burada uygulanır.
 func refresh() -> void:
 	var stats: RefCounted = main.player.stats

@@ -24,7 +24,7 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
-### 2027-01-01, 0.25.11: Bölge girişindeki takılma ve ender motor çökmesi
+### 2027-01-01, 0.25.12: Bölge girişindeki takılma ve ender motor çökmesi
 - Yapılan: süs engellerinin "yol kapanıyor mu" sınaması (`S/map/solids.gd _open_ways`) karo başına 25 bitle yapılır, boş listede hiç yapılmaz; kaldırdığı daireler öncekiyle aynıdır. `S/core/ahead.gd` ekransız çizicide arka planda yüklemez.
 - Neden: sınama her girişte iki kez 76-166 ms sürüyordu (girişte ve ikinci karede, hikâye süsleri dizilince), üstüne boş listeyle bir kez daha bütün harita taranıyordu. Çökme için bak SYSTEM_INVENTORY "Ender motor çökmesi".
 - Dokunulan sistemler: süs çarpması, sıradaki bölgenin ön hazırlığı.
@@ -32,6 +32,14 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 - Sınama ve sonucu: yeni `bolum_hiz.test_hizli_yol_acma_ayni` (beş bölge, 12 rastgele oda: eski yöntemle aynı) ve `bolum_onhazirlik`; `hizli.sh` 538, bütün yürüyüşler, yol3 ve yol4 geçti.
 - Ek düzeltme: derlemede `hikaye3` düştü. Sebep bu iş değil: ana dalda da MAP_004 haritalarının bir kısmında çekmece dolabı (`tales_drawer.gd`) kedinin 1,1 m dibine konuyordu. Dolap artık öteki hikâyelerin düğmesinden en az 3,6 m uzakta yer arar; 41 haritada hep kondu. Sınama: `hikaye3_oyun.gd`, sabit harita 980416.
 - Açık kalan: girişte kalan sürenin çoğu çizimdir; girişten sonra derlenen gölgelendirici programı yok (Mesa dökümü). Motor çökmesinin gittiği kanıtlanamadı. Web, telefon, gerçek ekran kartı, kalite 1-2 ve öbür bölgeler ölçülmedi.
+
+### 2027-01-01, 0.25.11: Kahraman ve zorluk değişiminde bellek geri dönüyor (T27)
+- Yapılan: birbirini tutan altı RefCounted halkası bulundu; sahne kapanırken bağları kesiliyor (`war.gd`, `skill_view.gd`, `view_cast.gd`, `mechanics.gd`), `act3_boss_view.gd` üst nesnesini zayıf tutuyor. Sistemler aynı.
+- Neden: kullanıcı açık sorunların düzeltilmesini istedi.
+- Dokunulan sistemler: özel güçler, yetenek kitabı, sınıf kaynağı, yetenek görüntüsü, bölge hikâyeleri, 3. perde boss görüntüsü; yalnız kapanışları.
+- Sınama ve sonucu: yeni `bellek_oyun.gd` (derlemede koşar). 60 değişim, ilk iki turdan sonraki 40 değişimde: önce +1469 nesne ve +30,43 MB, sonra +13 nesne ve +0,10 MB. Eski kodda düşüyor. Bir kezlik tarama: 24 bölgenin hepsi açılınca da bırakılmayan nesne yok, önbellek dolduktan sonraki 30 değişimde +0,3 MB.
+- Sınama notu: ilk derlemede 40 değişimde bir kez düştü: hikâyenin dibinde dururken kapanan sahnede `tales.gd close` da bağ tutuyordu. Düzeldi; sınama bu durumu artık her seferinde kurar.
+- Açık kalan: ses ve doku önbelleği ilk iki turda dolar, bu sızıntı değildir. Ölçüm ekransız motorda yapıldı; ekran kartı belleği, web ve gerçek aygıt ölçülmedi.
 
 ### 2027-01-01, 0.25.10: Kesilen ve değen yazılar (T38)
 - Yapılan: satıcı rafında uzun özellikler alt alta yazılır, gerekince sayfa kayar; klavye ve kol yardım satırı koyu şeritte, boş kenarda durur; büyük haritada adlar işaretin altına, üstüne ya da yanına yerleşir. Tezgâhtaki taş listesi tek sütun oldu, telefonda uzun ad iki satır.

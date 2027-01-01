@@ -53,7 +53,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 | T24 | Orta | Düşük karede su perdesi mermiyi kaçırıyor, hücum ve atılma sütunun köşesinden geçiyordu (bilinen şüphe: ortasından geçiş hiç yok, köşeden en çok 1,1 m); silah hızı kareye göre ~%13 değişiyordu | `curtain.gd`, `boss_moves.gd sweep`, `S/weapons/arsenal.gd` | 0.25.5'te düzeldi; `bolum_kare.gd` |
 | T25 | Düşük | Sürüklerken sağ tık betik hatası veriyordu; iki donuk perdenin biri çözülünce öbürünün yolu hafifliyordu; boss can çubuğu kareye bağlıydı | `inventory_screen.gd`, `curtain.gd`, `hud.gd` | 0.25.5'te düzeldi |
 | T26 | Karar gerekir | Bölünen canavar tecrübe ve ganimeti çoğaltıyor (ENM_034 2 yerine 6 tecrübe); ARCHITECTURE "çoğaltmaz" der | `S/enemies/traits.gd split`, `act4_ash.gd _halves` | açık: düzeltmek 4. perdenin tecrübesini düşürür |
-| T27 | Düşük | Her kahraman ya da zorluk değişiminde ~1,5 MB bellek geri dönmüyor | birbirini tutan RefCounted'lar | açık |
+| T27 | Düşük | Her kahraman ya da zorluk değişiminde bellek geri dönmüyordu (kısa ölçümde ~1,7 MB, savaşlı uzun ölçümde ~0,75 MB ve ~37 nesne) | birbirini tutan RefCounted'lar: `powers.gd`, `skill_book.gd`, `resource.gd`, `view_<sınıf>.gd`, `act3_view.gd`, `tales.gd` | 0.25.11'te düzeldi: sahne kapanırken bağ kesilir; `bellek_oyun.gd` |
 | T28 | Orta | Aynı set yüzüğünden iki tane iki parça sayılıyordu (yan el olmadan 4 parça gücü) | `S/items/inventory.gd worn_pieces` | 0.25.6'da düzeldi |
 | T29 | Orta | SET_005 ile ITM_124 birlikteyken zayıf güç geçiyordu; zincir, vurulan ölünce bir fazla sıçrıyordu | `inventory.gd _weight`, `S/combat/powers.gd _chain` | 0.25.6'da düzeldi |
 | T30 | Orta | Takılan (ve geri çıkmayan) taş, seviyesi yüksekse eşyayı habersiz güçsüz bırakıyordu | `bench_screen.gd`, `item_text.gd` | 0.25.6'da düzeldi: taş şartını yazar, eşyayı giyilmez yapacaksa takılmaz |
@@ -69,7 +69,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 
 Ölü kod (silinmedi): `S/combat/ailments.gd`; işlevler `last_master.gd angle_of`, `item_text.gd short`, `quests.gd on_pick, on_use`, `skill_text.gd next_lines`; dinlenmeyen sinyaller `game_finished, arrived, pulsed, dodged, gained`. Kaçınılan darbenin ekranda ya da seste karşılığı yok (`health.gd dodged`).
 
-Motor çökmesi (yol4, signal 11): 80 erken çıkış, 2400 yarışan yükleme ve 480 bölge geçişinde üretilemedi. Kuram: `S/core/ahead.gd`nin sürdürdüğü dosyayı ana iş parçacığının `load()` ile beklemesi. Yeni bulgu için bak "Ender motor çökmesi" (0.25.11).
+Motor çökmesi (yol4, signal 11): 80 erken çıkış, 2400 yarışan yükleme ve 480 bölge geçişinde üretilemedi. Kuram: `S/core/ahead.gd`nin sürdürdüğü dosyayı ana iş parçacığının `load()` ile beklemesi. Yeni bulgu için bak "Ender motor çökmesi" (0.25.12).
 
 Yazılar (2375 satır, betikle): boş, çift, Türkçe ya da eksik anahtar yok; sözlük denetiminde yazım hatası çıkmadı; adı eksik içerik yok. Hiç kullanılmayan 11 anahtar duruyor: `UI_COLLAPSE, UI_SCROLLS, UI_DESC_KOLI, UI_WAYPOINT_FIELD, UI_WAYPOINT_TOWN, UI_PORTAL_BACK, UI_NEW_HERO_SURE, UI_BACK, UI_COLD_GAUGE, UI_RES_SOIL, UI_DIFF_RESIST`. Hikâye sözlerinin anlamı tek tek okunmadı.
 
@@ -79,7 +79,7 @@ Zevk ve tasarım (dokunulmadı): kahraman adındaki rakamlar söylenmeden atıl�
 
 **Sınama notu:** `yol4_oyun.gd` (`test_konak4_yuruyusu`) rastlantıyla düşüyordu; hem sınamada (0.23.0) hem oyunda (0.23.2) hata vardı. Oyundaki ikisi: kendiliğinden gelen söz, okunan hikâye sözünü siliyordu; çıkışın dibindeki hikâyede yalnız çıkış düğmesi çıkıyordu. Tohum her koşuda değişir ve düşen satırda yazar, `-- <tohum>` aynı haritaları kurar.
 
-**Ender motor çökmesi:** yol4 yaklaşık 200 koşuda bir kez signal 11 ile çöktü (tohum 233, tekrarlamadı). Öncesinde `The caller thread can't call propagate_notification()` yazdı. Tahmin: `S/core/ahead.gd`nin arka plan yüklemesi. **0.25.11: olası sebep kaldırıldı, düzeldiği doğrulanamadı, kayıt açık.** Bulgular: (1) O satır sebep değil sonuçtur: motor çökerken ağaca haber verir; ana iplik dışındaki bir iş parçacığına elle signal 11 gönderilince aynı satır yazılır, yani çökme ana iplikte değildi. (2) Ekransız çizicinin (sınamalar) ağ kimlikleri iş parçacığına güvenli değil: iki iplik aynı anda `ArrayMesh` kurunca kimlikler bozulur, bir koşuda süreç çöktü; tek iplikte ve opengl3'te hata yok. Oyunun GLB'leri arkada yüklenirken de aynı bozulma yazıldı (dört koşuda çökmeden). `ahead.gd` tam bunu yapıyordu; artık ekransızda ana iplikte, sırayla yükler (`tests/bolum_onhazirlik.gd`). Gerçek oyunda arka plan yüklemesi sürer. Yeniden görülürse bu açıklama eksiktir. `load()` ile bekleme kuramı için kanıt bulunmadı.
+**Ender motor çökmesi:** yol4 yaklaşık 200 koşuda bir kez signal 11 ile çöktü (tohum 233, tekrarlamadı). Öncesinde `The caller thread can't call propagate_notification()` yazdı. Tahmin: `S/core/ahead.gd`nin arka plan yüklemesi. **0.25.12: olası sebep kaldırıldı, düzeldiği doğrulanamadı, kayıt açık.** Bulgular: (1) O satır sebep değil sonuçtur: motor çökerken ağaca haber verir; ana iplik dışındaki bir iş parçacığına elle signal 11 gönderilince aynı satır yazılır, yani çökme ana iplikte değildi. (2) Ekransız çizicinin (sınamalar) ağ kimlikleri iş parçacığına güvenli değil: iki iplik aynı anda `ArrayMesh` kurunca kimlikler bozulur, bir koşuda süreç çöktü; tek iplikte ve opengl3'te hata yok. Oyunun GLB'leri arkada yüklenirken de aynı bozulma yazıldı (dört koşuda çökmeden). `ahead.gd` tam bunu yapıyordu; artık ekransızda ana iplikte, sırayla yükler (`tests/bolum_onhazirlik.gd`). Gerçek oyunda arka plan yüklemesi sürer. Yeniden görülürse bu açıklama eksiktir. `load()` ile bekleme kuramı için kanıt bulunmadı.
 
 **Kesilebilen sözler:** `LETTER_20` ve `traces.gd`nin iz sözleri hâlâ okunan sözün üstüne yazabilir.
 
@@ -87,7 +87,7 @@ Zevk ve tasarım (dokunulmadı): kahraman adındaki rakamlar söylenmeden atıl�
 
 **Sınama notu:** `dunya_oyun.gd`nin `SIGN_01` hatası sınamadaydı: `DUNYA` seçilmeden koşulunca ilk denemenin haklı tabelasını yanlış sayıyordu. Artık seçilmezse `1` sayılır; altı biçimi de geçer.
 
-**Düzeltildi (0.25.11):** MAP_004'ün bazı haritalarında çekmece dolabı ile kedinin düğmeleri üst üste düşüyordu (`S/map/mechanics/tales_drawer.gd _place`). Sınama: `hikaye3_oyun.gd`.
+**Düzeltildi (0.25.12):** MAP_004'ün bazı haritalarında çekmece dolabı ile kedinin düğmeleri üst üste düşüyordu (`S/map/mechanics/tales_drawer.gd _place`). Sınama: `hikaye3_oyun.gd`.
 
 **Düzeltildi (0.24.0):** Ice Mine makası haritaların ~%2'sinde çıkışın 1,35 m dibine düşüyordu ve kullanılamıyordu (`S/town/reach.gd find`); artık yakın olanın düğmesi çıkar. Sınama: `yol3_oyun.gd`.
 
@@ -98,7 +98,7 @@ Zevk ve tasarım (dokunulmadı): kahraman adındaki rakamlar söylenmeden atıl�
 - **Bağlı olduğu:** paketler, kayıt, modeller, bütün sistemler.
 - **Koru:** kare kare açılış, yarım indirmenin sürmesi, kahraman kaydı koruması.
 - **Borç:** `_ready` sırası elle dizili. Ön ısıtma yalnız ilk açılışta çalışır. Düşük kalitenin küçültülmüş görüntüsü menüde (yavaş aygıtta kasabada da) arkada ısınır, orada kısa duraklama yapar; oyun ortasında kalite inerse yine toplu derleme olur.
-- **Sınama:** `eski_oyun.gd`, `degis_oyun.gd`, `bayat_oyun.gd`, `tools/web/dene.mjs`.
+- **Sınama:** `eski_oyun.gd`, `degis_oyun.gd`, `bellek_oyun.gd`, `bayat_oyun.gd`, `tools/web/dene.mjs`.
 
 ## 2. Hareket ve kontrol: çalışıyor
 - **Dosyalar:** `S/player/player.gd`, `mouse_control.gd`, `S/core/input_setup.gd`, `S/ui/touch_controls.gd`, `pad.gd`.
@@ -225,7 +225,7 @@ Zevk ve tasarım (dokunulmadı): kahraman adındaki rakamlar söylenmeden atıl�
 - **Dosyalar:** `.github/workflows/derle.yml`, `tools/`, `export_presets.cfg`.
 - **Koru:** sabit motor sürümü, boyut sınırları, kimlik denetimi.
 - **Denge ölçümü:** `tools/denge_tur.sh` (beş kahraman x üç zorluk, tohumlu, paylar yan yana) ve `tools/denge_tablo.py`; sonuçlar `gdd/19`da.
-- **Otomatik yürüyüşler:** `run.gd` yol3, yol4, dokunus ve maymun'u; `tests/yuruyus.sh` boss2, boss4, son, dunya, eski, degis, durus, uyari ve tasima'yı ayrı süreçte koşar. Ötekiler elle.
+- **Otomatik yürüyüşler:** `run.gd` yol3, yol4, dokunus ve maymun'u; `tests/yuruyus.sh` boss2, boss4, son, dunya, eski, degis, bellek, durus, uyari ve tasima'yı ayrı süreçte koşar. Ötekiler elle.
 - **Kimlik kilidi:** `python3 tools/validate_ids.py --lock`, her yayında yenilenir (planlılar girmez). Python kitaplıkları: `tools/requirements.txt`.
 - **Borç:** `tools/kaynak_denetle.py` (kaynak listesi tam mı) derlemede koşmuyor.
 

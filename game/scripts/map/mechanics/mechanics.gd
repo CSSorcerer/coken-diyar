@@ -22,6 +22,15 @@ var calm: Array[Dictionary] = [] ## Spor bulutunun oluşmadığı yerler: {"at",
 var _settled := false
 var _hooked := false
 
+## Sahne kapanırken: bölgenin hikâyesi ile dosyası birbirini tutar; bağ kesilmezse bellekte kalırlar.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		for kind: RefCounted in by.values():
+			if "tale" in kind:
+				kind.spots.clear()
+				kind.close = {}
+				kind.tale = null
+
 static func rules() -> Dictionary:
 	if _rules.is_empty():
 		_rules = JSON.parse_string(FileAccess.get_file_as_string("res://data/mekanik.json"))

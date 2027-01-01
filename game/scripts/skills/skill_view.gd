@@ -12,6 +12,14 @@ var resource: RefCounted ## Sınıfın kaynak huyu (player/resource.gd).
 var player: Node3D
 var shove := Shove.new() ## Omuz atılışı (player/shove.gd); verisinde yoksa susar.
 
+## Sahne kapanırken: kitap ile motoru birbirini tutar; bağ kesilmezse kahraman ve sürü bellekte kalır.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		book.engine.book = null
+		if resource: # Canın ve sürünün sinyallerine bağlıdır, onları da tutar.
+			resource.vitals = null
+			resource.swarm = null
+
 func use(slot: int) -> void:
 	book.use(slot, player.position, Vector3(player.facing.x, 0, player.facing.y))
 

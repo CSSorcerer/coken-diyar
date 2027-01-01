@@ -34,6 +34,17 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 | T5 | Orta | Oyun iki pencerede açıkken biri ötekinin kaydını uyarısız eziyordu | `S/core/roster.gd _put` | 0.25.2'de ilk ezilen saklanır ve söylenir; iki pencere yine de birbirinin üstüne yazar |
 | T6 | Düşük | Yarım yazılan ayar dosyası bütün ayarları sıfırlıyor, aralık dışı değer sürekli betik hatası veriyordu | `S/core/settings.gd` | 0.25.2'de düzeldi |
 | T7 | Düşük | "Set aside" satırında 7-8 ad okunmayacak kadar küçülüyordu | `S/ui/care_screen.gd _names` | 0.25.2'de düzeldi |
+| T8 | Yüksek | SKL_204 Moth Prayer ve SKL_157 Standing Order öğrenilince kullanılmadan, bedelsiz sürekli işliyordu | `S/skills/skill_book.gd raise` | 0.25.3'te düzeldi; Nine ve Şövalye bu kadar zayıflar |
+| T9 | Yüksek | SKL_191 mumu 5 m'den uzağa boşa ateş ediyordu (kâğıt 7,5 m) | `S/skills/engine.gd shoot` | 0.25.3'te düzeldi |
+| T10 | Yüksek | Menzil artışı 8 yetenekte yalnız kâğıttaki yarıçapı büyütüyordu | `skill_book.gd _throw`, `engine.gd`, `engine_live.gd` | 0.25.3'te düzeldi |
+| T11 | Yüksek | SKL_155 blok, çanta ya da seviye değişene dek işlemiyordu | `skill_book.gd grew`, `S/combat/war.gd` | 0.25.3'te düzeldi |
+| T12 | Orta | SKL_243 ikinci hasarı uzayan damgayı beklemiyordu; SKL_191 ve benzerinde topraksız kullanım, toprakla kurulanı zayıflatıyordu | `kinds/saatci.gd`, `engine.gd damage` | 0.25.3'te düzeldi |
+| T13 | Orta | SKL_052'nin yolu ve ışınların toplam hasarı kare hızına bağlıydı | `engine_live.gd` | 0.25.3'te düzeldi |
+| T14 | Orta, yazı | Kâğıtta yığılma, sersemliğin bu darbeyi büyütmesi, etki süresinin tavanı, SKL_040 altınının bölge payı, SKL_041'in fitili, zarar azaltma ve iz süreleri yoktu ya da yanlıştı; "+-3%", %3,5 yerine "4%" | `S/skills/skill_text.gd` | 0.25.3'te düzeldi: güç değişmedi, yazı gerçeği söyler |
+| T15 | Düşük, yazı | Mermiler yazılan menzilden ~%30 uzağa gider; SKL_034 yanığı ışınla yarım işler; SKL_042, 110, 234'ün yazılan araları gerçekten biraz kısadır | `engine.gd shoot`, `skill_text.gd` | açık |
+| T16 | Orta | Bilgisayarda uzun karşılaştırma (7+ satır) çanta kâğıdında düğmelerin altına giriyordu | `S/ui/ui_list.gd versus` | 0.25.3'te düzeldi: sığmayan kayar |
+
+Denge (dokunulmadı, karar gerekir): duran hedef de "yürüyor" sayılıp 1,5 kat kanar (`S/enemies/harm.gd tick`); 53 yetenek duvarın arkasına, 45'i gömülü canavara vurur; fiziksel olmayan hasar Kâbus'ta %10, Cehennem'de %20 az vurur ve kâğıt söylemez.
 
 Zevk ve tasarım (dokunulmadı): kahraman adındaki rakamlar söylenmeden atılır; Courier'in tanıtım yazısı yok, öbür dördünün var; duraklatma menüsünde satıcının adı başlığın arkasından görünür.
 

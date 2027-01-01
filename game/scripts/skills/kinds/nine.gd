@@ -64,7 +64,7 @@ static func close(w: RefCounted, e: Dictionary, why: String) -> void:
 			at = w.book.room.nearest_safe(at)
 		w.book.player.position = at
 	e["pos"] = at
-	w.strike(e["id"], at, w.book.reach(e["id"]), w.damage(e["id"]))
+	w.strike(e["id"], at, w.book.reach(e["id"]), w.damage(e["id"], e))
 	w.book.acted.emit("cikar", at, {"id": e["id"], "yari": w.book.reach(e["id"])})
 	w.book.landed.emit(at, w.book.reach(e["id"]), "patlama")
 
@@ -100,7 +100,7 @@ static func _once(w: RefCounted, e: Dictionary) -> void:
 		if swarm.falling[i] > 0.0 or gap > w.book.reach(e["id"]) + swarm.girth(i) or struck.any(func(m: Dictionary) -> bool: return is_same(m, swarm.mind[i])):
 			continue
 		struck.append(swarm.mind[i])
-		w.touch(e["id"], i, w.damage(e["id"]), e["pos"])
+		w.touch(e["id"], i, w.damage(e["id"], e), e["pos"])
 		hits += 1
 	if hits > 0:
 		w.book.acted.emit("alan_vur", e["pos"], {"id": e["id"], "yari": w.book.reach(e["id"])})
@@ -149,7 +149,7 @@ static func _named(what: String, _at: Vector3, data: Dictionary, w: RefCounted) 
 	var swarm: RefCounted = w.book.swarm
 	var names: Array = w.get_meta("adlar")
 	for i: int in swarm.count():
-		if swarm.fx[i].has("isaret") and swarm.pos[i].distance_to(data["yer"]) <= w.n(data["id"], "yaricap") + swarm.girth(i):
+		if swarm.fx[i].has("isaret") and swarm.pos[i].distance_to(data["yer"]) <= w.book.reach(data["id"]) + swarm.girth(i):
 			names.append(swarm.mind[i])
 	w.set_meta("ad_veren", data["id"])
 

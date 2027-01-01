@@ -40,7 +40,7 @@ static func step(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> b
 			if e["sonraki"] <= 0.0:
 				e["sonraki"] += w.n(e["id"], "ara")
 				e["vurus"] += 1
-				var hits: int = w.strike(e["id"], e["pos"], w.book.reach(e["id"]), w.damage(e["id"]))
+				var hits: int = w.strike(e["id"], e["pos"], w.book.reach(e["id"]), w.damage(e["id"], e))
 				w.book.acted.emit("salinir", e["pos"], {"id": e["id"], "yari": w.book.reach(e["id"]), "vurulan": hits, "sey": e})
 				w.book.landed.emit(e["pos"], w.book.reach(e["id"]) * 0.6, "koli")
 		"durus":
@@ -233,8 +233,8 @@ static func _acted(what: String, at: Vector3, data: Dictionary, w: RefCounted) -
 	if what == "kullan" and s.has("tekrar"):
 		var swarm: RefCounted = w.book.swarm
 		for i: int in swarm.count():
-			if swarm.fx[i].has("isaret") and swarm.pos[i].distance_to(data["yer"]) <= w.n(data["id"], "yaricap") + swarm.girth(i):
-				w.get_meta("dusunce").append({"kim": swarm.mind[i], "can": swarm.hp[i], "left": w.num(s["etki"]["isaret"], "sure", w.book.rank(data["id"])), "id": data["id"]})
+			if swarm.fx[i].has("isaret") and swarm.pos[i].distance_to(data["yer"]) <= w.book.reach(data["id"]) + swarm.girth(i):
+				w.get_meta("dusunce").append({"kim": swarm.mind[i], "can": swarm.hp[i], "left": swarm.fx[i]["isaret"]["left"], "id": data["id"]})
 	elif what == "isinlan" and s.has("iz_etki"): # Atlanan saniye yerde kalır: üstüne basan ağırlaşır.
 		w.Kinds.trail(w, data["id"], at)
 

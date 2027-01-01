@@ -62,13 +62,18 @@ func cast(id: String, from: Vector3, facing: Vector3) -> void:
 			live.append({"tur": "kanal", "id": id, "pos": from, "yon": way, "left": n(id, "sure"), "sonraki": 0.0, "uzun": 0.0})
 			_slow_hero(n(id, "agir", 0.5))
 		"isaret":
-			strike(id, spot, n(id, "yaricap"), damage(id))
+			strike(id, spot, book.reach(id), damage(id))
 		_:
 			Kinds.cast(self, id, s, from, spot, way)
+	if s.has("toprak_harcar"): # Harcanan toprak o parçanındır: sonraki, topraksız kullanım eskisini zayıflatmaz.
+		for e in live:
+			if e["id"] == id and not e.has("toprak"):
+				e["toprak"] = Kinds.Nine.enrich(self, id)
 	book.acted.emit("kullan", from, {"id": id, "yer": spot, "yon": way})
 
-func damage(id: String) -> float:
-	return book.damage_of(id) * Kinds.Nine.enrich(self, id)
+## `thing`: vuran kurulu parça ya da yandaş; kurulurken harcanan toprağın katını taşır.
+func damage(id: String, thing := {}) -> float:
+	return book.damage_of(id) * float(thing.get("toprak", Kinds.Nine.enrich(self, id)))
 
 ## Nişan yeri: farenin gösterdiği, yoksa en yakın canavar, o da yoksa öne doğru.
 func _spot(from: Vector3, facing: Vector3, reach: float) -> Vector3:
@@ -121,7 +126,7 @@ func shoot(id: String, from: Vector3, way: Vector3, count: int, amount := -1.0) 
 	var fan := n(id, "yay", 0.18)
 	for k in count:
 		live.append({"tur": "ibre" if book.skills[id].has("geri_doner") else "mermi", "id": id, "pos": from, "vel": way.rotated(Vector3.UP, fan * (k - (count - 1) * 0.5)) * n(id, "hiz", 14.0),
-			"left": n(id, "menzil", 8.0) * 1.3 / n(id, "hiz", 14.0), "hasar": damage(id) if amount < 0.0 else amount, "delme": int(n(id, "delme")), "vurulan": []})
+			"left": n(id, "menzil_ates", n(id, "menzil", 8.0)) * 1.3 / n(id, "hiz", 14.0), "hasar": damage(id) if amount < 0.0 else amount, "delme": int(n(id, "delme")), "vurulan": []})
 
 ## Işık bir canavardan ötekine atlar; her sıçrayışta biraz söner.
 func _chain(id: String, from: Vector3, spot: Vector3) -> void:
@@ -221,7 +226,7 @@ func _detour(id: String, from: Vector3, spot: Vector3, way: Vector3) -> void:
 	var to := spot
 	if book.room and (not book.room.is_solid(spot) or book.room.is_blocked(spot)):
 		to = book.room.nearest_safe(spot)
-	strike(id, from, n(id, "yaricap", 2.5), damage(id))
+	strike(id, from, book.reach(id), damage(id))
 	if book.player:
 		book.player.position = to
 		book.player.last_solid = to

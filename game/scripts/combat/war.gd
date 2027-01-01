@@ -65,6 +65,7 @@ func setup(main_node: Node3D, denge: Dictionary) -> void:
 		Audio.event("sayfa_savrulur")
 		_ring(main.player.position, 2.0, Color(0.3, 0.26, 0.4)))
 	main.inventory.changed.connect(refresh)
+	main.skill_view.book.grew.connect(refresh)
 	_last = main.player.position
 	refresh()
 

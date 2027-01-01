@@ -24,6 +24,13 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
+### 2027-01-01, 0.25.3: Yetenek kâğıdı ile gerçek etki (baştan sona test, 2. parça)
+- Yapılan: T8-T14 ve T16 (bak SYSTEM_INVENTORY). 126 yeteneğin hepsi kuklaya karşı ölçüldü; 67'si uyuyordu, 59'unda en az bir fark vardı, çoğu yazı farkı.
+- Neden: kullanıcı baştan sona test istedi. Kod ile kâğıt çeliştiğinde ve kodu değiştirmek dengeyi oynatacaksa kâğıt düzeltildi (K-27).
+- Dokunulan sistemler: yetenek motoru, kitabı ve yazısı, blok, çanta kâğıdı.
+- Sınama ve sonucu: yeni `bolum_yetenek_sayi.gd`; ölçüm aracı `tools/yetenek_sayi.gd`.
+- Açık kalan: T15 ve denge notları. Boss üstünde sayılar ayrıca ölçülmedi, görüntü ve ses bu parçada sınanmadı.
+
 ### 2027-01-01, 0.25.2: Kayıt ve ayar hataları (baştan sona test, 1. parça)
 - Yapılan: T1-T7 (bak SYSTEM_INVENTORY "Baştan sona test"). Derleme betiği, motorun dokuları yeniden işlerken ender çökmesinde ikinci turla sürer.
 - Neden: kullanıcı oyunun baştan sona sınanmasını istedi. T1, 0.25.1'deki sınırsız çantanın getirdiği hataydı.

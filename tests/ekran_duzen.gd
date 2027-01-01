@@ -4,7 +4,7 @@ extends "res://tools/vitrin_arayuz.gd"
 ## yazi: yazı boyu ayarı, renk: renk körlüğü kipi, olcu: her ekranın ortalama yazı boyunu yazar (ayarın farkı ölçülsün).
 
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
-const MORE := ["satici_dolu", "harita_11", "harita_15", "harita_19", "bakim3", "bakim", "bakim2", "acilis3", "kapanis3", "gecit3", "konakgorev3", "soz3", "mektup3", "acilis4", "gecit4", "konakgorev4", "soz4", "memur4", "satici4", "defter4", "zorluk", "zorluk1", "zorluk3", "gecit_z", "kahraman_z", "karakter_z", "bekle", "bekle2", "emek_metin", "emek_parca", "emek_yazi", "baslik2"]
+const MORE := ["canta_uzun", "satici_dolu", "harita_11", "harita_15", "harita_19", "bakim3", "bakim", "bakim2", "acilis3", "kapanis3", "gecit3", "konakgorev3", "soz3", "mektup3", "acilis4", "gecit4", "konakgorev4", "soz4", "memur4", "satici4", "defter4", "zorluk", "zorluk1", "zorluk3", "gecit_z", "kahraman_z", "karakter_z", "bekle", "bekle2", "emek_metin", "emek_parca", "emek_yazi", "baslik2"]
 const WAITS := 26 ## Açılış hareketi bitsin (kare).
 const HUD := ["hud", "bolge", "seviye", "soz", "soz3", "soz4", "memur4", "harita", "harita2", "boss"]
 
@@ -63,6 +63,8 @@ func _texts(top: Node, traced: Array) -> Array:
 			continue
 		var f := Kit.font(row["baslik"])
 		var need := f.get_multiline_string_size(row["yazi"], HORIZONTAL_ALIGNMENT_LEFT, row["en"] if row["satir"] != 1 else -1.0, row["boy"])
+		if top == main.town.screen.get("_panel") and row["a"] < 0.6: # Parası yetmeyen satır da okunur (T39).
+			_note("yazı soluk: \"%s\" (%.2f)" % [row["yazi"].left(40), row["a"]])
 		if row["en"] > 0.0 and row["satir"] == 1 and need.x > row["en"] + 1.0:
 			_note("yazı kesiliyor: \"%s\" (%d > %d)" % [row["yazi"], need.x, row["en"]])
 		if row.get("tam", row["yazi"]) != row["yazi"]:

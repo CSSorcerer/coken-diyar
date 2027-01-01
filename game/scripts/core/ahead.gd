@@ -10,8 +10,8 @@ const Land := preload("res://game/scripts/map/mechanics/mechanics.gd")
 const Tales := preload("res://game/scripts/map/mechanics/tales.gd")
 const Settings := preload("res://game/scripts/core/settings.gd")
 const MORE := {"tales_road": ["tales_yard"], "tales_forest": ["tales_grove", "tales_chapel"]} ## Hikâye betiğinin sonradan açtıkları.
-const TALE_KITS := {"tales_road": ["MDL_153", "MDL_154"], "tales_crypt": ["MDL_154"], "tales_forest": ["MDL_156"], "tales_hollow": ["MDL_156"], "tales_ring": ["MDL_156"],
-	"tales_mine": ["MDL_161"], "tales_vein": ["MDL_104"], "tales_city": ["MDL_105"], "tales_brass": ["MDL_105"], "tales_lost": []} ## Hikâyenin kendi parçaları (bolum_onhazirlik.gd betiklerle karşılaştırır).
+const TALE_KITS := {"tales_road": [153, 154], "tales_crypt": [154], "tales_forest": [156], "tales_hollow": [156], "tales_ring": [156],
+	"tales_mine": [161], "tales_vein": [104], "tales_city": [105], "tales_brass": [105]} ## Hikâyenin kendi takımları, yalnız numara: MDL kimliğiyle yazılsaydı paketler.py hepsini ana pakete koyardı. bolum_onhazirlik.gd betiklerle karşılaştırır.
 const CALM := 14.0 ## Bu kadar yakında canavar yoksa (m) sakin sayılır.
 
 static var _map := ""
@@ -134,8 +134,8 @@ static func kits_of(db: Node, map: Dictionary) -> Array:
 	for id: String in Acts.living(db, map, "tuzaklar"):
 		out[db.get_data(id)["model"]] = true
 	var tale: String = Tales.SETS.get(look.get("duzen", ""), "")
-	for kit: String in TALE_KITS.get(tale, []):
-		out[kit] = true
+	for no: int in TALE_KITS.get(tale, []):
+		out["MDL_%03d" % no] = true
 	out.erase("")
 	return out.keys()
 

@@ -39,3 +39,16 @@ func test_bolge_betikleri_onceden_acilir() -> void:
 		t.check(Ahead._learned.has_all(all) and not Ahead._learned.values().has(null), id + ": betiği açılmadı")
 	t.check(Ahead.scripts_of(db.get_data("MAP_001")).has("res://game/scripts/map/mechanics/tales_yard.gd"), "sonradan açılan hikâye betiği de hazırlanır")
 	db.free()
+
+## Hikâye betiğinin istediği her model, perdenin arkasında yüklenenler arasında olmalı; yoksa kurulum karesinde yüklenir ve takılma geri gelir.
+func test_gecis_hikaye_takimlarini_bilir() -> void:
+	var db: Node = t._db()
+	var find := RegEx.create_from_string("MDL_[0-9]{3}")
+	for id: String in ["MAP_009", "MAP_001", "MAP_007", "MAP_012", "MAP_013", "MAP_002", "MAP_003", "MAP_016", "MAP_004", "MAP_005", "MAP_006", "MAP_017", "MAP_014", "MAP_018", "MAP_021"]:
+		var map: Dictionary = db.get_data(id)
+		var kits: Array = Ahead.kits_of(db, map)
+		for path: String in Ahead.scripts_of(map):
+			if path.contains("tales_") and not path.ends_with("tales_drawer.gd"):
+				for hit in find.search_all(FileAccess.get_file_as_string(path)):
+					t.check(hit.get_string() in kits, "%s: %s, %s istiyor" % [id, path.get_file(), hit.get_string()])
+	db.free()

@@ -44,6 +44,7 @@ func setup(person: Dictionary) -> void:
 				_anim.get_animation(_clips + clip).loop_mode = Animation.LOOP_LINEAR
 	label = Props.name_label(tr(data["id"] + "_NAME"), 1.4 if chest else tall + 0.45)
 	add_child(label)
+	label.add_to_group("kisi_adi")
 
 ## Ortak modelde (MDL_103) herkes tek iskelettedir: yalnız bu kişinin gövdesi kalır.
 func _keep_only(model: Node3D, part: String) -> void:

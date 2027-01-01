@@ -98,6 +98,7 @@ func open(title: bool) -> void:
 	_title = title
 	_letter = false
 	get_tree().paused = true
+	get_tree().call_group("kisi_adi", "hide") # Sahnedeki ad başlığın arkasından okunmasın.
 	_build()
 	Kit.enter(_panel)
 	if title:
@@ -109,6 +110,7 @@ func close() -> void:
 	Kit.leave(_panel)
 	_panel = null
 	get_tree().paused = false
+	get_tree().call_group("kisi_adi", "show")
 
 func _rebuild() -> void:
 	_panel.queue_free()

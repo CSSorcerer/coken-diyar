@@ -87,7 +87,7 @@ func _process(delta: float) -> void:
 			if _left <= 0.0:
 				state = STORY
 				Audio.music_box.sting(Audio.config["son"])
-				screen.tell(attempt(), ending, main.class_id)
+				screen.tell(attempt(), ending, main.class_id, main.hero.title)
 
 # --- Teslim ---
 
@@ -106,7 +106,7 @@ func deliver() -> void:
 func _choose(what: String) -> void:
 	ending = what
 	if what == "iade": # Koli onun eline hiç geçmez.
-		screen.tell(2, what, main.class_id)
+		screen.tell(2, what, main.class_id, main.hero.title)
 	else:
 		_take()
 

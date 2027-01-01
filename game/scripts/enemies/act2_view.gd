@@ -168,6 +168,10 @@ func _speak(at: Vector3) -> void:
 	_said = (_said + 1) % 4
 	_line.text = TranslationServer.translate("ENM_015_CALL_%d" % (_said + 1))
 	_speaker = at + Vector3(0, 2.7, 0)
+	for i: int in swarm.count():
+		if swarm.pos[i].distance_to(at) < 0.1: # Sözü adının üstünde durur.
+			_speaker.y = at.y + preload("res://game/scripts/enemies/danger_view.gd").head(swarm, i) + (0.75 if swarm.title[i] != "" else 0.1)
+			break
 	_line_left = 2.2
 
 func tick(delta: float) -> void:

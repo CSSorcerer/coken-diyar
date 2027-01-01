@@ -163,7 +163,10 @@ func _build_detail(stage: Control) -> void:
 	_row(head, tr(_selected + "_NAME"), 25, "MurekkepBaslik")
 	_row(head, tr("UI_ACTIVE" if active else "UI_PASSIVE"), 17, "Murekkep", Color(Kit.INK, 0.75))
 	var learn_at := (440.0 if ready else 534.0) if Kit.phone else (488.0 if ready else 544.0)
-	var scroll := List.scroll(stage, Rect2(x, 192, 306, learn_at - 6.0 - 192.0))
+	# Büyük yazıda iki satıra inen ad, altındaki metne binmesin.
+	var title_tall := Kit.font(true).get_multiline_string_size(tr(_selected + "_NAME"), HORIZONTAL_ALIGNMENT_LEFT, 212.0, Kit.px(25)).y
+	var top := maxf(192.0, 98.0 + title_tall + Kit.font().get_height(Kit.px(17)) + 4.0)
+	var scroll := List.scroll(stage, Rect2(x, top, 306, learn_at - 6.0 - top))
 	var body := _column(scroll, Rect2(0, 0, 290, 0), 3)
 	var reason: String = book.blocked(_selected)
 	if reason == "seviye":
@@ -187,8 +190,8 @@ func _build_detail(stage: Control) -> void:
 		b.disabled = held == _selected
 		Kit.layer(b, func(ci: Control) -> void:
 			if held != "":
-				Kit.draw(ci, Kit.skill_icon(held), Rect2(9, b.size.y * 0.5 - 19, 38, 38))
-			Kit.write(ci, Vector2(46 if Kit.phone else 42, b.size.y * 0.5 + (9 if Kit.phone else 7)), HudBelt.key_name("skill_%d" % (slot + 1)) if not _touch() else str(slot + 1), 30, 14 if slot == 0 and not _touch() else 18, Kit.WAX if held == _selected else Kit.INK, HORIZONTAL_ALIGNMENT_CENTER, false, false))
+				Kit.draw(ci, Kit.skill_icon(held), Rect2(9 if Kit.phone else 4, b.size.y * 0.5 - 19, 38, 38))
+			Kit.write(ci, Vector2(46 if Kit.phone else 43, b.size.y * 0.5 + (9 if Kit.phone else 7)), HudBelt.key_name("skill_%d" % (slot + 1)) if not _touch() else str(slot + 1), 30, 13 if slot == 0 and not _touch() else 18, Kit.WAX if held == _selected else Kit.INK, HORIZONTAL_ALIGNMENT_CENTER, false, false))
 
 func _touch() -> bool:
 	return Kit.phone

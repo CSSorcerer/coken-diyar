@@ -45,6 +45,18 @@ func test_paket_listesi_tam() -> void:
 	t.check(Models.SETS.has("MDL_070") and PackList.is_late("MDL_070") and PackList.is_late("MDL_081"), "orman ve maden takımı ayrı pakette olmalı")
 	db.free()
 
+## Ana paketteki modelin boyası da ana pakettedir: ileri perdenin modeli aynı atlası paylaşınca köyün geçit taşı ve ganimet webde dokusuz kalıyordu (0.25.0-0.25.3).
+func test_ana_modelin_dokusu_ana_pakettedir() -> void:
+	var late := {}
+	for act: String in PackList.plan():
+		for path: String in PackList.plan()[act]["dosya"]:
+			late[path] = act
+	for model: String in Models.SETS:
+		if FileAccess.file_exists("res://assets/models/%s.glb" % model) and not late.has("assets/models/%s.glb" % model):
+			for end: String in ["_renk.jpg", "_kabartma.png"]:
+				var path: String = "assets/textures/" + Models.SETS[model] + end
+				t.check(not late.has(path), "%s ana pakette, dokusu %s. pakette: %s" % [model, late.get(path, ""), path])
+
 ## Ana paketteki hiçbir sahne ve betik, paketteki dosyayı doğrudan (preload, ExtResource) istemez: paket yokken açılış kırılmaz.
 func test_paketsiz_acilis_kirilmaz() -> void:
 	var late: Array = []

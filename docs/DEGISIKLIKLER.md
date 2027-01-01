@@ -59,3 +59,4 @@
 - 0.25.1: Çanta ve sandık artık dolmaz; satırlar aşağı uzar, ekran kayar, tür süzgeci ve topla düğmesi var.
 - 0.25.2: Uzun çantalı kaydın yedeği geri yüklenebilir; yazılamayan, yarım ya da iki pencerede açık kayıt ilerlemeyi bozmaz; kahraman çift tıkla silinmez; bozuk ayar dosyası oyunu etkilemez.
 - 0.25.3: Yetenek kâğıdındaki sayılar oyundakiyle aynı; menzil artışı, Heavy Hinge bloğu ve Grave Candle yazdığı gibi işler; Moth Prayer ve Standing Order artık yalnız kullanınca işler.
+- 0.25.4: Ölünce yerde bekleyen altın ve yaralı boss geri dönünce yerinde; tarayıcıda geçit taşı ve yerdeki ganimet artık dokusuz kalmaz; görev ekranı ve çan tuzağı düzeldi.

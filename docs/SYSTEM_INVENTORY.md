@@ -46,6 +46,9 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 | T17 | Yüksek, kayıp | Öldürme görevinin hedefi bölgede kalmadıysa, ölüp dönünce bölge sıfırlanıyor, yerde bekleyen altın gidiyor ve boss iyileşiyordu (en sık QST_002 sürerken boss arenasında) | `S/town/reach.gd rebuilds`, `S/quests/quests.gd starved` | 0.25.4'te düzeldi |
 | T18 | Orta | Eşsiz ödüllü görev "Magic item" yazıyordu (QST_024, 030); biten işte kişi bitmemiş gibi konuşuyordu | `S/ui/quest_screen.gd` | 0.25.4'te düzeldi |
 | T19 | Düşük | Görev nesnesi tuzağın üstüne konabiliyor; çan, kaçınan ya da bloklayan kahramanı da savuruyordu; QST_001 "in the graveyard" diyor ama her bölgede sayıyordu | `keepsake_spots.gd`, `traps.gd _swing`, metin | 0.25.4'te düzeldi |
+| T20 | Yüksek, yalnız web | `esya` dokusu 1. pakete taşınmıştı: paket inene kadar köyün geçit taşı ve yerdeki ganimet dokusuzdu (0.25.0'dan beri, gerçek tarayıcıda görüldü) | `tools/paketler.py`, `data/paketler.json` | 0.25.4'te düzeldi; `bolum_paket.gd` her ana modelin dokusuna bakar |
+
+Yazılar (2375 satır, betikle): boş, çift, Türkçe ya da eksik anahtar yok; sözlük denetiminde yazım hatası çıkmadı; adı eksik içerik yok. Hiç kullanılmayan 11 anahtar duruyor: `UI_COLLAPSE, UI_SCROLLS, UI_DESC_KOLI, UI_WAYPOINT_FIELD, UI_WAYPOINT_TOWN, UI_PORTAL_BACK, UI_NEW_HERO_SURE, UI_BACK, UI_COLD_GAUGE, UI_RES_SOIL, UI_DIFF_RESIST`. Hikâye sözlerinin anlamı tek tek okunmadı.
 
 Denge (dokunulmadı, karar gerekir): görev ödülleri üç zorlukta aynı; QST_007'nin yakılan mumları bölge yeniden kurulunca söner (GDD 06 "yanık kalır" der); duran hedef de "yürüyor" sayılıp 1,5 kat kanar (`S/enemies/harm.gd tick`); 53 yetenek duvarın arkasına, 45'i gömülü canavara vurur; fiziksel olmayan hasar Kâbus'ta %10, Cehennem'de %20 az vurur ve kâğıt söylemez.
 

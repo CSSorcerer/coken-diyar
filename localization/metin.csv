@@ -740,6 +740,7 @@ UI_COMBINED,They become
 UI_GAMBLE_HINT,Hobb will not say what is inside. He does not know either.
 UI_GAMBLE_GOT,Out of the bundle
 UI_BLOCKED,Blocked
+UI_DODGED,Dodged
 UI_LAST_BREATH,Not yet.
 UI_WHERE_FELL,Where you fell
 UI_MAGIC_ITEM,Magic item

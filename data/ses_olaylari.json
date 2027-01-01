@@ -4650,6 +4650,7 @@
    "uzaklik": 18,
    "onem": 4
   },
+  "darbe_bosa": {"ses": ["SFX_003"], "ton": 1.7, "db": -5, "perde": 0.08, "en_cok": 2, "bekleme": 0.08, "onem": 4},
   "kalkan_tutar": {
    "ses": [
     "SFX_046"

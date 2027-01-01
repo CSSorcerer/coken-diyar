@@ -1,8 +1,8 @@
 extends SceneTree
 ## Arayüz ekranlarının oyun içi resimleri: `bash tools/vitrin_arayuz.sh <ekran,ekran|hepsi> <klasör> [dokun] [MAP_xxx] [yazi=2] [renk=1]`.
-## Ekranlar: baslik ayar okunur tehlike emek emek_metin (KLAVYE=1: klavye çerçevesiyle) hud borc (KAHRAMAN=CHR_005) canta canta2 karakter yetenek yetenek2 gorev gorev2 satici sandik gecit tus ipucu kol yok (arayüzsüz: çizim farkı için) harita harita2 acilis kapanis gecit2 mektup (4. perde: acilis4 gecit4 konakgorev4 konak4 soz4 memur4 yusuf4 elif4 satici4 defter4) (3. perde: acilis3 kapanis3 gecit3 konakgorev3 soz3 mektup3 corba) konakgorev soz olum seviye bolge boss. Her resimde o andaki çizim çağrısını da yazar.
+## Ekranlar: baslik ayar okunur grafik1-5 tehlike emek emek_metin (KLAVYE=1: klavye çerçevesiyle) hud borc (KAHRAMAN=CHR_005) canta canta2 karakter yetenek yetenek2 gorev gorev2 satici sandik gecit tus ipucu kol yok (arayüzsüz: çizim farkı için) harita harita2 acilis kapanis gecit2 mektup (4. perde: acilis4 gecit4 konakgorev4 konak4 soz4 memur4 yusuf4 elif4 satici4 defter4) (3. perde: acilis3 kapanis3 gecit3 konakgorev3 soz3 mektup3 corba) konakgorev soz olum seviye bolge boss. Her resimde o andaki çizim çağrısını da yazar.
 
-const ALL := ["satici2", "sandik2", "raf2", "hud", "bolge", "seviye", "canta", "canta2", "karakter", "yetenek", "yetenek2", "gorev", "gorev2", "satici", "sandik", "gecit", "dustu", "tus", "ayar", "okunur", "emek", "harita", "harita2", "tezgah", "kumar", "kahraman", "yeni", "yetenek3", "boss", "ipucu", "kol", "acilis", "kapanis", "gecit2", "mektup", "konakgorev", "soz", "olum", "canta_kilit", "satici_kilit", "satici_geri", "geride", "canta_cok", "canta_suz", "satici_cok", "sandik_cok", "tezgah_cok"]
+const ALL := ["satici2", "sandik2", "raf2", "hud", "bolge", "seviye", "canta", "canta2", "karakter", "yetenek", "yetenek2", "gorev", "gorev2", "satici", "sandik", "gecit", "dustu", "tus", "ayar", "okunur", "grafik1", "grafik2", "grafik3", "grafik4", "grafik5", "emek", "harita", "harita2", "tezgah", "kumar", "kahraman", "yeni", "yetenek3", "boss", "ipucu", "kol", "acilis", "kapanis", "gecit2", "mektup", "konakgorev", "soz", "olum", "canta_kilit", "satici_kilit", "satici_geri", "geride", "canta_cok", "canta_suz", "satici_cok", "sandik_cok", "tezgah_cok"]
 
 var main: Node
 var n := 0
@@ -153,6 +153,9 @@ func _open(what: String) -> void:
 				main.menu._heroes._start_making()
 		"tus": main.menu._keys.open()
 		"okunur": main.menu._reading.open()
+		"grafik1", "grafik2", "grafik3", "grafik4", "grafik5": # Grafik sayfasının sekmeleri
+			main.menu._graphics._tab = int(what.right(1)) - 1
+			main.menu._graphics.open()
 		"ayar":
 			main.menu.open(false)
 			main.menu._toggle_letter()

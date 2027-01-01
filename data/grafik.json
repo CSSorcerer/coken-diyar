@@ -1,0 +1,779 @@
+{
+ "_": "Grafik ayarları (core/graphics.gd). onayar: Low, Medium, High, Ultra'nın seçimi; ilk: hazır ayara bağlı olmayanın ilk değeri; deger: seçimin sayıları. iz: yerdeki izin boyası (fx/footprints.gd). su: su birikintisi payı (fx/graphics_view.gd).",
+ "sayfa": [
+  "ekran",
+  "goruntu",
+  "isik",
+  "ayrinti",
+  "kamera"
+ ],
+ "cozunurluk": [
+  0.5,
+  0.6,
+  0.75,
+  0.9,
+  1.0,
+  1.25,
+  1.5
+ ],
+ "secenek": {
+  "pencere": {
+   "sayfa": "ekran",
+   "ad": "UI_GFX_WINDOW",
+   "secim": [
+    "1280 x 720",
+    "1600 x 900",
+    "1920 x 1080",
+    "2560 x 1440"
+   ],
+   "ilk": 0,
+   "deger": [
+    [
+     1280,
+     720
+    ],
+    [
+     1600,
+     900
+    ],
+    [
+     1920,
+     1080
+    ],
+    [
+     2560,
+     1440
+    ]
+   ],
+   "yer": "pencere"
+  },
+  "dikey": {
+   "sayfa": "ekran",
+   "ad": "UI_GFX_VSYNC",
+   "secim": [
+    "UI_OFF",
+    "UI_ON",
+    "UI_GFX_ADAPTIVE"
+   ],
+   "ilk": 1,
+   "yer": "bilgisayar"
+  },
+  "kare": {
+   "sayfa": "ekran",
+   "ad": "UI_GFX_FPS",
+   "secim": [
+    "UI_GFX_UNLIMITED",
+    "30",
+    "60",
+    "90",
+    "120",
+    "144",
+    "240"
+   ],
+   "ilk": 0,
+   "deger": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    144,
+    240
+   ]
+  },
+  "sayac": {
+   "sayfa": "ekran",
+   "ad": "UI_GFX_COUNTER",
+   "secim": [
+    "UI_OFF",
+    "UI_ON"
+   ],
+   "ilk": 0
+  },
+  "kenar": {
+   "sayfa": "goruntu",
+   "ad": "UI_GFX_AA",
+   "secim": [
+    "UI_OFF",
+    "FXAA",
+    "MSAA 2x",
+    "MSAA 4x",
+    "MSAA 8x",
+    "UI_GFX_AA_BOTH"
+   ],
+   "onayar": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  "keskin": {
+   "sayfa": "goruntu",
+   "ad": "UI_GFX_SHARP",
+   "secim": [
+    "UI_OFF",
+    "UI_QUALITY_0",
+    "UI_QUALITY_1",
+    "UI_QUALITY_2"
+   ],
+   "onayar": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "deger": [
+    0,
+    0.25,
+    0.5,
+    0.9
+   ]
+  },
+  "parlaklik": {
+   "sayfa": "goruntu",
+   "ad": "UI_GFX_BRIGHT",
+   "secim": [
+    "70%",
+    "80%",
+    "90%",
+    "100%",
+    "110%",
+    "120%",
+    "130%",
+    "140%"
+   ],
+   "ilk": 3,
+   "deger": [
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2,
+    1.3,
+    1.4
+   ]
+  },
+  "karsitlik": {
+   "sayfa": "goruntu",
+   "ad": "UI_GFX_CONTRAST",
+   "secim": [
+    "80%",
+    "90%",
+    "100%",
+    "110%",
+    "120%"
+   ],
+   "ilk": 2,
+   "deger": [
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2
+   ]
+  },
+  "doygunluk": {
+   "sayfa": "goruntu",
+   "ad": "UI_GFX_COLOUR",
+   "secim": [
+    "0%",
+    "50%",
+    "80%",
+    "100%",
+    "115%",
+    "130%"
+   ],
+   "ilk": 3,
+   "deger": [
+    0.0,
+    0.5,
+    0.8,
+    1.0,
+    1.15,
+    1.3
+   ]
+  },
+  "golge": {
+   "sayfa": "isik",
+   "ad": "UI_GFX_SHADOW",
+   "secim": [
+    "UI_OFF",
+    "UI_QUALITY_0",
+    "UI_QUALITY_1",
+    "UI_QUALITY_2",
+    "UI_QUALITY_3"
+   ],
+   "onayar": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "deger": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     2048,
+     0,
+     1
+    ],
+    [
+     4096,
+     0,
+     2
+    ],
+    [
+     4096,
+     1,
+     2
+    ],
+    [
+     8192,
+     1,
+     4
+    ]
+   ]
+  },
+  "fener_golge": {
+   "sayfa": "isik",
+   "ad": "UI_GFX_LANTERN",
+   "secim": [
+    "UI_OFF",
+    "UI_GFX_MINE",
+    "UI_GFX_ALL"
+   ],
+   "onayar": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "deger": [
+    0,
+    1,
+    3
+   ]
+  },
+  "ao": {
+   "sayfa": "isik",
+   "ad": "UI_GFX_AO",
+   "secim": [
+    "UI_OFF",
+    "UI_QUALITY_0",
+    "UI_QUALITY_1",
+    "UI_QUALITY_2"
+   ],
+   "onayar": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "deger": [
+    [
+     0,
+     0
+    ],
+    [
+     0.9,
+     1.6
+    ],
+    [
+     1.2,
+     2.2
+    ],
+    [
+     1.6,
+     2.8
+    ]
+   ]
+  },
+  "parlama": {
+   "sayfa": "isik",
+   "ad": "UI_GFX_BLOOM",
+   "secim": [
+    "UI_OFF",
+    "UI_QUALITY_0",
+    "UI_QUALITY_1",
+    "UI_QUALITY_2"
+   ],
+   "onayar": [
+    0,
+    2,
+    2,
+    3
+   ],
+   "deger": [
+    [
+     0,
+     0
+    ],
+    [
+     0.4,
+     0.02
+    ],
+    [
+     0.7,
+     0.04
+    ],
+    [
+     0.85,
+     0.06
+    ]
+   ]
+  },
+  "hacim": {
+   "sayfa": "isik",
+   "ad": "UI_GFX_VOLUME",
+   "secim": [
+    "UI_OFF",
+    "UI_QUALITY_0",
+    "UI_QUALITY_1",
+    "UI_QUALITY_2"
+   ],
+   "onayar": [
+    0,
+    0,
+    2,
+    3
+   ],
+   "deger": [
+    0,
+    0.6,
+    1.0,
+    1.4
+   ]
+  },
+  "yansima": {
+   "sayfa": "isik",
+   "ad": "UI_GFX_REFLECT",
+   "secim": [
+    "UI_OFF",
+    "UI_QUALITY_0",
+    "UI_QUALITY_1",
+    "UI_QUALITY_2"
+   ],
+   "onayar": [
+    0,
+    0,
+    2,
+    3
+   ],
+   "deger": [
+    0,
+    0,
+    14,
+    28
+   ]
+  },
+  "doku": {
+   "sayfa": "ayrinti",
+   "ad": "UI_GFX_TEXTURE",
+   "secim": [
+    "UI_GFX_TRILINEAR",
+    "2x",
+    "4x",
+    "8x",
+    "16x"
+   ],
+   "onayar": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "model": {
+   "sayfa": "ayrinti",
+   "ad": "UI_GFX_MODEL",
+   "secim": [
+    "UI_QUALITY_0",
+    "UI_QUALITY_1",
+    "UI_QUALITY_2"
+   ],
+   "onayar": [
+    1,
+    1,
+    1,
+    2
+   ],
+   "deger": [
+    3.0,
+    1.0,
+    0.35
+   ]
+  },
+  "ot": {
+   "sayfa": "ayrinti",
+   "ad": "UI_GFX_GRASS",
+   "secim": [
+    "UI_OFF",
+    "UI_QUALITY_0",
+    "UI_QUALITY_1",
+    "UI_QUALITY_2",
+    "UI_QUALITY_3"
+   ],
+   "onayar": [
+    1,
+    2,
+    2,
+    4
+   ],
+   "deger": [
+    0.0,
+    0.55,
+    1.0,
+    1.5,
+    2.1
+   ]
+  },
+  "parca": {
+   "sayfa": "ayrinti",
+   "ad": "UI_GFX_EFFECTS",
+   "secim": [
+    "UI_QUALITY_0",
+    "UI_QUALITY_1",
+    "UI_QUALITY_2"
+   ],
+   "onayar": [
+    0,
+    1,
+    2,
+    2
+   ]
+  },
+  "iz": {
+   "sayfa": "ayrinti",
+   "ad": "UI_GFX_PRINTS",
+   "secim": [
+    "UI_OFF",
+    "UI_GFX_SIMPLE",
+    "UI_GFX_DETAILED",
+    "UI_GFX_LASTING"
+   ],
+   "onayar": [
+    1,
+    2,
+    3,
+    3
+   ],
+   "deger": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     160,
+     30.0
+    ],
+    [
+     480,
+     120.0
+    ]
+   ]
+  },
+  "odak": {
+   "sayfa": "kamera",
+   "ad": "UI_GFX_DOF",
+   "secim": [
+    "UI_OFF",
+    "UI_QUALITY_0",
+    "UI_QUALITY_1",
+    "UI_QUALITY_2"
+   ],
+   "onayar": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "deger": [
+    0,
+    1.6,
+    3.0,
+    4.6
+   ]
+  },
+  "hareket": {
+   "sayfa": "kamera",
+   "ad": "UI_GFX_MOTION",
+   "secim": [
+    "UI_OFF",
+    "UI_QUALITY_0",
+    "UI_QUALITY_1",
+    "UI_QUALITY_2"
+   ],
+   "onayar": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "deger": [
+    0,
+    0.3,
+    0.6,
+    1.0
+   ]
+  },
+  "gren": {
+   "sayfa": "kamera",
+   "ad": "UI_GFX_GRAIN",
+   "secim": [
+    "UI_OFF",
+    "UI_QUALITY_0",
+    "UI_QUALITY_1",
+    "UI_QUALITY_2"
+   ],
+   "onayar": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "deger": [
+    0,
+    0.025,
+    0.05,
+    0.09
+   ]
+  },
+  "vinyet": {
+   "sayfa": "kamera",
+   "ad": "UI_GFX_VIGNETTE",
+   "secim": [
+    "UI_OFF",
+    "UI_QUALITY_0",
+    "UI_QUALITY_1",
+    "UI_QUALITY_2"
+   ],
+   "onayar": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "deger": [
+    0,
+    0.55,
+    1.0,
+    1.5
+   ]
+  },
+  "sapma": {
+   "sayfa": "kamera",
+   "ad": "UI_GFX_FRINGE",
+   "secim": [
+    "UI_OFF",
+    "UI_QUALITY_0",
+    "UI_QUALITY_1",
+    "UI_QUALITY_2"
+   ],
+   "onayar": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "deger": [
+    0,
+    0.8,
+    1.6,
+    3.0
+   ]
+  }
+ },
+ "iz": {
+  "": {
+   "ic": "17171b",
+   "kenar": "8c8478",
+   "derin": 0.5,
+   "islak": 0.1
+  },
+  "mezarlik_yolu": {
+   "ic": "15130f",
+   "kenar": "7c7460",
+   "derin": 0.75,
+   "islak": 0.25
+  },
+  "mezarlik": {
+   "ic": "15130f",
+   "kenar": "7c7460",
+   "derin": 0.75,
+   "islak": 0.2
+  },
+  "arena": {
+   "ic": "17141c",
+   "kenar": "857a92",
+   "derin": 0.55,
+   "islak": 0.1
+  },
+  "zindan": {
+   "ic": "08110f",
+   "kenar": "5f7a74",
+   "derin": 0.45,
+   "islak": 0.85
+  },
+  "kasaba": {
+   "ic": "241608",
+   "kenar": "a98c58",
+   "derin": 0.9,
+   "islak": 0.1
+  },
+  "dusen_sokak": {
+   "ic": "241608",
+   "kenar": "a08458",
+   "derin": 0.8,
+   "islak": 0.1
+  },
+  "orman": {
+   "ic": "16101a",
+   "kenar": "83789c",
+   "derin": 0.9,
+   "islak": 0.3
+  },
+  "mantar_ormani": {
+   "ic": "16101a",
+   "kenar": "83789c",
+   "derin": 0.9,
+   "islak": 0.3
+  },
+  "spor_patikasi": {
+   "ic": "101812",
+   "kenar": "7f9a8c",
+   "derin": 0.9,
+   "islak": 0.3
+  },
+  "konak_orman": {
+   "ic": "141810",
+   "kenar": "8a9a78",
+   "derin": 0.9,
+   "islak": 0.3
+  },
+  "kovuk": {
+   "ic": "20140c",
+   "kenar": "9a7c58",
+   "derin": 0.8,
+   "islak": 0.1
+  },
+  "okuma_halkasi": {
+   "ic": "1a1420",
+   "kenar": "a8987c",
+   "derin": 0.5,
+   "islak": 0.1
+  },
+  "maden": {
+   "ic": "3a5068",
+   "kenar": "cfe0f0",
+   "derin": 1.0,
+   "islak": 0.35
+  },
+  "ayaz_yolu": {
+   "ic": "46607c",
+   "kenar": "e4f0fc",
+   "derin": 1.25,
+   "islak": 0.3
+  },
+  "buz_madeni": {
+   "ic": "34506c",
+   "kenar": "cde4f6",
+   "derin": 1.0,
+   "islak": 0.45
+  },
+  "durgun_damar": {
+   "ic": "38467a",
+   "kenar": "c6ccf2",
+   "derin": 0.9,
+   "islak": 0.45
+  },
+  "lamba_golu": {
+   "ic": "34506c",
+   "kenar": "d2e8f8",
+   "derin": 0.9,
+   "islak": 0.55
+  },
+  "konak_maden": {
+   "ic": "3a4c60",
+   "kenar": "d0dce8",
+   "derin": 1.0,
+   "islak": 0.3
+  },
+  "konak_gelgit": {
+   "ic": "061416",
+   "kenar": "6c9490",
+   "derin": 0.6,
+   "islak": 0.95
+  },
+  "batik_sehir": {
+   "ic": "061416",
+   "kenar": "6c9490",
+   "derin": 0.6,
+   "islak": 1.0
+  },
+  "kayip_esya": {
+   "ic": "1c1416",
+   "kenar": "a08a84",
+   "derin": 0.5,
+   "islak": 0.1
+  },
+  "kul_ocagi": {
+   "ic": "0c0a0a",
+   "kenar": "9a8e8a",
+   "derin": 1.2,
+   "islak": 0.0
+  },
+  "saat_kulesi": {
+   "ic": "161208",
+   "kenar": "a08c60",
+   "derin": 0.45,
+   "islak": 0.05
+  },
+  "bir_dakika_kala": {
+   "ic": "14121c",
+   "kenar": "a09070",
+   "derin": 0.35,
+   "islak": 0.1
+  },
+  "olu_mektuplar": {
+   "ic": "12121a",
+   "kenar": "a09a88",
+   "derin": 0.6,
+   "islak": 0.0
+  },
+  "tasnif_salonu": {
+   "ic": "12121a",
+   "kenar": "a09a88",
+   "derin": 0.6,
+   "islak": 0.0
+  }
+ },
+ "su": {
+  "": 0.0,
+  "mezarlik_yolu": 0.5,
+  "mezarlik": 0.4,
+  "arena": 0.3,
+  "zindan": 1.0,
+  "kasaba": 0.25,
+  "orman": 0.3,
+  "mantar_ormani": 0.35,
+  "spor_patikasi": 0.35,
+  "konak_orman": 0.3,
+  "maden": 0.6,
+  "ayaz_yolu": 0.5,
+  "buz_madeni": 0.8,
+  "durgun_damar": 0.8,
+  "lamba_golu": 0.9,
+  "konak_maden": 0.5,
+  "konak_gelgit": 0.8,
+  "batik_sehir": 1.0
+ }
+}

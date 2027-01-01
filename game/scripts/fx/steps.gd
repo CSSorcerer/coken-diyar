@@ -4,6 +4,8 @@ extends RefCounted
 
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
 const Act4 := preload("res://game/scripts/fx/deaths_act4.gd") ## `kit`: gövdenin perdesi.
+const Footprints := preload("res://game/scripts/fx/footprints.gd")
+const HEFT := {"CHR_002": 0.6, "CHR_003": 1.35, "CHR_004": 0.9} ## Ağır olan derin basar.
 const CONTACTS := [0.3, 0.8] ## Koşu klibinde ayağın yere bastığı anlar (0-1).
 const BEATS := {"kabuk": 4, "plaka": 2, "kefen": 1, "mezar": 2, "toprak": 2, "yas": 1, "kagit": 1} ## Koşu klibinde kaç basış.
 
@@ -20,13 +22,29 @@ func start() -> void:
 	if _rig.body_word("iz") == "pence":
 		_print = Sprites.CLAW
 
+	s.sprites.prints.hero_sole = Footprints.SOLES.get(s.main.class_id, Footprints.BOOT)
+
 func enter() -> void:
 	_wet = 0.0
+	s.sprites.prints.enter(s.ground().painted.look)
 
 func tick(delta: float) -> void:
+	s.sprites.walking = true
 	_walk(delta)
 	if s.field():
 		_monsters()
+	s.sprites.walking = false
+
+## Kahramanın izi: ayara göre kabartmalı taban ya da düz leke. `wet`: ıslak basış.
+func _press(at: Vector3, yaw: float, life: float, color: Color, wet := 0.0) -> void:
+	var prints: Footprints = s.sprites.prints
+	if not prints.on():
+		s.sprites.mark(_print, at, 0.5, life, color, yaw)
+		return
+	prints.side = _foot
+	prints.wet = wet
+	prints.stamp(prints.hero_sole, at, 0.56, yaw + 0.09 * _foot, HEFT.get(s.main.class_id, 1.0) * (0.55 if wet > 0.0 else 1.0), life if wet > 0.0 else 0.0)
+	prints.wet = 0.0
 
 func surface(at: Vector3) -> String:
 	return s.cfg["yurume"]["zemin"].get(s.ground().painted.look, "tas")
@@ -74,17 +92,17 @@ func _step() -> void:
 			s.say("adim_tas")
 			if _wet > 0.0:
 				_wet -= 1.0
-				out.mark(_print, at, 0.5, life * 0.6, Color(0.01, 0.05, 0.06, 0.18 * _wet), yaw)
+				_press(at, yaw, life * 0.6, Color(0.01, 0.05, 0.06, 0.18 * _wet), 0.2 * _wet)
 				return
 			s.puff(at, 1, 0.3, 0.2)
 		"saman":
-			out.mark(_print, at, 0.5, life, Color(0.1, 0.06, 0.03, 0.75), yaw)
+			_press(at, yaw, life, Color(0.1, 0.06, 0.03, 0.75))
 			s.puff(at, 2, 0.45, 0.38, Color.TRANSPARENT, -way * 0.4)
 			if out.rng.randf() < 0.4:
 				out.fly(Sprites.STRAW, Sprites.TUMBLE, at, -way * 0.8 + Vector3(out.rng.randf_range(-0.5, 0.5), 1.3, 0), 2.6, 0.2, 0.2, Color.WHITE, 0.0, 7.0, 1.0, 6.0)
 			s.say("adim_saman")
 		_:
-			out.mark(_print, at, 0.5, life, Color(0.02, 0.025, 0.04, 0.8), yaw)
+			_press(at, yaw, life, Color(0.02, 0.025, 0.04, 0.8))
 			s.puff(at, 2, 0.45, 0.42, Color.TRANSPARENT, -way * 0.5)
 			var green: bool = float(s.ground().painted.theme["ot"]["oran"]) > 0.0
 			if green and out.rng.randf() < 0.18: # Basılan ot kopar.

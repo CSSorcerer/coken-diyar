@@ -10,6 +10,11 @@ enum { FACE, FLAT, STREAK, TUMBLE, STAND } ## Kameraya bakar, yerde yatar, hız�
 const LOOSE := 512 ## Altı boş: düşen parça yere takılmaz.
 const HIDDEN := Transform3D(Basis(Vector3.ZERO, Vector3.ZERO, Vector3.ZERO), Vector3.ZERO)
 
+const Footprints := preload("res://game/scripts/fx/footprints.gd")
+const SOLES := {SOLE: Footprints.BARE, CLAW: Footprints.CLAW, HOOF: Footprints.HOOF} ## Yürüyenin izi kabartmalı çizilir; öteki işaretler düz kalır.
+
+var prints := Footprints.new()
+var walking := false ## steps.gd adım atarken: izler ayara uyar (Off, Simple, Detailed).
 var clock := 0.0
 var live := 0 ## Havadaki parça sayısı (yıkımla ortak bütçe).
 var budget := 150 ## Yıkımın ve olayların toplam uçan parçası (GDD 11).
@@ -49,10 +54,13 @@ func setup(limits: Dictionary, level: int, total: int) -> void:
 		node.custom_aabb = AABB(Vector3(-400, -60, -400), Vector3(800, 120, 800))
 		node.sorting_offset = 6.0
 		add_child(node)
+		add_child(prints)
+	prints.setup()
 	_mm.instance_count = ground_cap + now_cap + fly_cap
 	clear()
 
 func clear() -> void:
+	prints.clear()
 	_ends.resize(fly_cap)
 	_ends.fill(-1.0)
 	_spots.resize(ground_cap)
@@ -72,6 +80,7 @@ func ambient(color: Color) -> void:
 ## Kare başı: anlıklar silinir, biten uçanlar sayımdan düşer.
 func begin(delta: float) -> void:
 	clock += delta
+	prints.tick(delta)
 	_mat.set_shader_parameter("an", clock)
 	_now = 0
 	live = 0
@@ -92,12 +101,20 @@ func _write(slot: int, cell: int, mode: int, at: Vector3, speed: Vector3, life: 
 
 ## Yere iz bırakır; dolunca en eskisinin yerini alır.
 func mark(cell: int, at: Vector3, size: float, life: float, color: Color, yaw := 0.0, light := 0.0, grow := 1.0) -> void:
+	if walking and SOLES.has(cell):
+		if Footprints.Graphics.level("iz") == 0:
+			return
+		if prints.on() and light == 0.0: # Işıyan iz (buz, pirinç) kendi resmiyle kalır.
+			prints.side = -prints.side
+			prints.stamp(SOLES[cell], at, size * 1.25, yaw, clampf(color.a * 1.5, 0.3, 1.3))
+			return
 	_write(_next_ground, cell, FLAT, Vector3(at.x, 0.11, at.z), Vector3.ZERO, life, size, size * grow, yaw, color, light, 0.0, 0.0, 0.0)
 	_spots[_next_ground] = at
 	_next_ground = (_next_ground + 1) % ground_cap
 
 ## Karo düştü: üstündeki izler onunla gider, boşlukta asılı kalmaz.
 func lose(tile: Vector3, half: float) -> void:
+	prints.lose(tile, half)
 	for n in _spots.size():
 		if absf(_spots[n].x - tile.x) <= half and absf(_spots[n].z - tile.z) <= half:
 			_mm.set_instance_transform(n, HIDDEN)

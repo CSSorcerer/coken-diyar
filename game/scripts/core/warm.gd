@@ -66,7 +66,8 @@ static func run(main: Node, tell := Callable()) -> void:
 	view.scaling_3d_scale = size
 	camera.cull_mask = sight
 	await tree.process_frame
-	if size == 1.0 and not camera.get_world_3d().environment.glow_enabled:
+	var env := camera.get_world_3d().environment
+	if size == 1.0 and not (env.glow_enabled or env.ssao_enabled or env.adjustment_enabled): # Üçü de görüntüyü ayrı dokuya çizdirir: derleme zaten aynıdır.
 		_shrunk(main, side, all, hero)
 	else:
 		side.queue_free()

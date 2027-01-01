@@ -29,7 +29,7 @@ func _process(delta: float) -> void:
 	if _time < WINDOW:
 		return
 	var mean := _time / _frames
-	_bad = _bad + 1 if mean > SLOW else 0
+	_bad = _bad + 1 if slow(mean) else 0
 	_time = 0.0
 	_frames = 0
 	if _bad >= 2 and Warm.busy: # Isınmadan inerse her çizim dövüşün ortasında yeniden derlenir.
@@ -45,6 +45,10 @@ func _process(delta: float) -> void:
 			if level != before: # Sonraki açılış ağır başlamasın.
 				Settings.change("oto_kalite", float(level))
 			get_tree().call_group("goruntu", "apply_quality")
+
+## Ortalama kare süresi yavaş mı? Oyuncunun koyduğu kare sınırı yavaşlık sayılmaz.
+static func slow(mean: float) -> bool:
+	return mean > maxf(SLOW, 1.25 / Engine.max_fps if Engine.max_fps > 0 else 0.0)
 
 ## Açılışta bir kez: aygıtın tahmini; önceki oyunda daha aşağı inildiyse oradan (boot.gd).
 static func begin() -> void:

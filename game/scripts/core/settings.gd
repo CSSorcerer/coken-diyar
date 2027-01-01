@@ -5,9 +5,9 @@ const Legible := preload("res://game/scripts/ui/legible.gd")
 const PATH := "user://settings.json"
 const LANGUAGE := "en" ## Oyunun tek dili (K-22); aygıtın diline bakılmaz, eski kayıttaki `language` ve `dil` ayarı okunmaz.
 
-static var values := {"muzik": 0.7, "efekt": 0.8, "sarsinti": true, "tam_ekran": true, "kalite": -1.0, "oto_kalite": -1.0, "cozunurluk": 1.0, "tuslar": {}, "yazi": 0.0, "renk_yardimi": false}
+static var values := {"muzik": 0.7, "efekt": 0.8, "sarsinti": true, "tam_ekran": true, "kalite": -1.0, "oto_kalite": -1.0, "cozunurluk": 1.0, "grafik": {}, "tuslar": {}, "yazi": 0.0, "renk_yardimi": false}
 
-const RANGE := {"muzik": [0.0, 1.0], "efekt": [0.0, 1.0], "kalite": [-1.0, 2.0], "oto_kalite": [-1.0, 2.0], "cozunurluk": [0.5, 1.0], "yazi": [0.0, 2.0]} ## Dosyada bunun dışında kalan sayı içeri çekilir.
+const RANGE := {"muzik": [0.0, 1.0], "efekt": [0.0, 1.0], "kalite": [-1.0, 3.0], "oto_kalite": [-1.0, 2.0], "cozunurluk": [0.5, 1.5], "yazi": [0.0, 2.0]} ## Dosyada bunun dışında kalan sayı içeri çekilir.
 
 static var as_phone := false ## Sınama: telefon tarayıcısı gibi davran.
 
@@ -21,15 +21,16 @@ static func restore() -> void:
 			for action: String in values["tuslar"].keys():
 				if not (values["tuslar"][action] is float and values["tuslar"][action] > 0.0):
 					values["tuslar"].erase(action)
+			values["grafik"] = load("res://game/scripts/core/graphics.gd").clean(values["grafik"])
 	# Tarayıcı tam ekranı yalnız bir dokunuşla açar.
 	if OS.has_feature("web") and not on_phone():
 		values["tam_ekran"] = false
 	apply()
 
-## 0 düşük, 1 orta, 2 yüksek. Seçilmediyse aygıta göre (core/device.gd, açılışta); yavaşsa kendiliğinden iner ve sonraki açılışta oradan başlar (`oto_kalite`).
+## 0 düşük, 1 orta, 2 yüksek (Ultra da 2'dir; farkı core/graphics.gd'nin seçenekleridir). Seçilmediyse aygıta göre (core/device.gd, açılışta); yavaşsa kendiliğinden iner ve sonraki açılışta oradan başlar (`oto_kalite`).
 static func quality() -> int:
 	if values["kalite"] >= 0.0:
-		return int(values["kalite"])
+		return mini(int(values["kalite"]), 2)
 	var auto: int = load("res://game/scripts/fx/auto_quality.gd").level
 	return auto if auto >= 0 else (2 if OS.has_feature("pc") else 1)
 

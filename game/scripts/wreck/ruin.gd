@@ -16,6 +16,7 @@ const Breakables := preload("res://game/scripts/wreck/breakables.gd")
 const Links := preload("res://game/scripts/wreck/ruin_links.gd")
 const Stamps := preload("res://game/scripts/wreck/stamps.gd")
 const Settings := preload("res://game/scripts/core/settings.gd")
+const Graphics := preload("res://game/scripts/core/graphics.gd")
 const FADE := 1.6 ## Eski iz bu sürede yere batar.
 
 var cfg: Dictionary ## denge.json `yikim`.
@@ -63,8 +64,12 @@ func setup(settings: Dictionary, tiles: Node3D, hero: Node3D, monsters: RefCount
 	add_to_group("goruntu")
 	reset(0)
 
+## Parçanın ağı kaliteye, sayısı `Effects density` ayarına bağlıdır.
+func _tier() -> int:
+	return Settings.quality() * 10 + Graphics.level("parca")
+
 func limit(what: String) -> int:
-	return int(cfg["sinir"][what][Settings.quality()])
+	return int(cfg["sinir"][what][Graphics.level("parca")])
 
 ## Bölge baştan kuruldu: hiçbir yıkıntı kalmaz.
 func reset(seed_value: int) -> void:
@@ -77,7 +82,7 @@ func reset(seed_value: int) -> void:
 	alive = room.painted != null and room.painted.theme.has("yikim")
 	if not alive:
 		return
-	_level = Settings.quality()
+	_level = _tier()
 	var look: Dictionary = room.painted.theme["yikim"]
 	if kit == null or kit.id != look["takim"]:
 		kit = Kit.new(look["takim"])
@@ -93,9 +98,9 @@ func reset(seed_value: int) -> void:
 
 ## Kalite değişince yalnız uçuşan ve yatan ufaklar yenilenir; yıkılan yerler durur.
 func apply_quality() -> void:
-	if not alive or _level == Settings.quality():
+	if not alive or _level == _tier():
 		return
-	_level = Settings.quality()
+	_level = _tier()
 	restock()
 
 func restock() -> void:

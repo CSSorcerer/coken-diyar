@@ -69,10 +69,10 @@ func test_yarim_kayit_saklanir() -> void:
 func test_bozuk_ayar_dosyasi() -> void:
 	var was: Dictionary = Settings.values.duplicate(true)
 	var had := FileAccess.get_file_as_string(Settings.PATH) if FileAccess.file_exists(Settings.PATH) else ""
-	_put(Settings.PATH, JSON.stringify({"kalite": 77.0, "muzik": -3.0, "yazi": 9.0, "cozunurluk": 0.0, "tuslar": {"attack": "J", "dash": [], "interact": 70.0}}))
+	_put(Settings.PATH, JSON.stringify({"kalite": 77.0, "muzik": -3.0, "yazi": 9.0, "cozunurluk": 0.0, "grafik": {"golge": 2.0, "ao": 99.0, "yok": 1.0, "ot": "x"}, "tuslar": {"attack": "J", "dash": [], "interact": 70.0}}))
 	Settings.restore()
 	var v: Dictionary = Settings.values
-	t.check(v["kalite"] == 2.0 and v["muzik"] == 0.0 and v["yazi"] == 2.0 and v["cozunurluk"] == 0.5 and v["tuslar"] == {"interact": 70.0}, "aralık dışı ayar: %s" % v)
+	t.check(v["kalite"] == 3.0 and v["grafik"] == {"golge": 2.0} and v["muzik"] == 0.0 and v["yazi"] == 2.0 and v["cozunurluk"] == 0.5 and v["tuslar"] == {"interact": 70.0}, "aralık dışı ayar: %s" % v)
 	Settings.change("muzik", 0.4)
 	t.check(JSON.parse_string(FileAccess.get_file_as_string(Settings.PATH))["muzik"] == 0.4 and not FileAccess.file_exists(Settings.PATH + ".tmp"), "ayar yazılmalı")
 	Settings.values = was

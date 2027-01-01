@@ -66,6 +66,10 @@ goz_altin={
 "type": "float",
 "value": 0.0
 }
+kenar_karart={
+"type": "float",
+"value": 1.0
+}
 kahraman_yer={
 "type": "vec3",
 "value": Vector3(0, 0, 0)

@@ -18,6 +18,7 @@ var lanterns: Array[Dictionary] = [] ## {"yer": alev, "acik": bool, "hucre": kar
 var props := {} ## Hücre -> süs kayıtları (yıkım: wreck/breakables.gd).
 var rng := RandomNumberGenerator.new()
 var _air := Air.new()
+var _grass := 0 ## Ekili otun sıklığı (ayar).
 var _lamp_at := {} ## Hücre -> o karodaki fenerler.
 
 func setup(owner_room: Node3D, look_id: String) -> void:
@@ -50,7 +51,15 @@ func setup(owner_room: Node3D, look_id: String) -> void:
 	_build_towers()
 	if theme["ot"]["oran"] > 0.0:
 		layers.define("ot", Grass.tuft(), Air.shader("ot"))
+		_grass = Grass.Graphics.level("ot")
 		Grass.plant(self)
+		add_to_group("goruntu")
+
+## Yalnız ot sıklığı değişince: ot yeniden ekilir.
+func apply_quality() -> void:
+	if _grass != Grass.Graphics.level("ot"):
+		_grass = Grass.Graphics.level("ot")
+		Grass.replant(self)
 
 func cell(i: int) -> Vector2i:
 	return Vector2i(i % room.grid.width, i / room.grid.width)

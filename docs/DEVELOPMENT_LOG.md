@@ -24,6 +24,16 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
+### 2027-01-01, 0.25.13: Ender çökme, bölge girişi ve küçük kusurlar
+- Yapılan: (1) ses ipliğinin silinmiş belleği okuması önlendi (`audio.gd _wait_mixer`); (2) sonradan konan süs bütün bölgeyi yeniden sınamaz (`solids.gd grow`), bölge betikleri kasabada açılır (`ahead.gd _learn`); (3) T39, Courier'ın tanıtımı, "Dodged" yazısı ve sesi, QST_007 mumları, görev ödülleri (K-30).
+- Neden: kullanıcı açık hata listesinin hepsini istedi.
+- Dokunulan sistemler: ses, süs çarpması, ön hazırlık, görevler, çanta ve satıcı kâğıdı, darbe yazıları. Kayıt biçimi değişmedi.
+- Çökme: ayrıntı ve kanıt SYSTEM_INVENTORY "Ender motor çökmesi, sebep bulundu".
+- Ölçüm (bulut, yazılım çizici, `MESA_SHADER_CACHE_DISABLE=true`, kalite 0, üçer koşu, önce → sonra; gerçek aygıt değildir): giriş karesi MAP_009 265-336 → 159-290 ms; MAP_001 159-227 → 171-240 ms, yani bu bölgede kısalmadı. Giriş karesinin betik payı (`load_map` dışında) MAP_009 26-32 → 10-11 ms. Ardından gelen takılmanın betik payı MAP_009 50-59 → 18-20, MAP_001 61-67 → 15-23 ms; `load_map` MAP_009 ~65, MAP_001 ~82-108 ms, belirgin değişmedi.
+- Bulgu: ilk çizimin sonrakilerden 60-90 ms uzun olması yazılım çizicinin kendi derlemesidir (yığın örneğinde LLVM); girişten sonra derlenen gölgelendirici programı yok. Gerçek ekran kartında bu payın olup olmadığı ölçülmedi.
+- Sınama ve sonucu: yeni `bolum_kusur.gd`, `mum_oyun.gd`, `bolum_hiz.test_sonradan_konan_sus_yolu_kapatmaz`, `bolum_onhazirlik.test_bolge_betikleri_onceden_acilir`, `ekran_duzen.gd` `canta_uzun` ve soluk yazı; `hizli.sh`, `yuruyus.sh` (17) ve yol4, pencere döngüsü (sayısı aşağıda).
+- Açık kalan: giriş karesinin kendisi (bölgeyi kurma ve çizim). Yakılan mumlar yeni kurulan haritada başka taşların başındadır. Web, telefon, gerçek ekran kartı, kalite 1-2 ve öbür bölgeler ölçülmedi; ses kilidinin webde karşılığı yoktur.
+
 ### 2027-01-01, 0.25.12: Bölge girişindeki takılma ve ender motor çökmesi
 - Yapılan: süs engellerinin "yol kapanıyor mu" sınaması (`S/map/solids.gd _open_ways`) karo başına 25 bitle yapılır, boş listede hiç yapılmaz; kaldırdığı daireler öncekiyle aynıdır. `S/core/ahead.gd` ekransız çizicide arka planda yüklemez.
 - Neden: sınama her girişte iki kez 76-166 ms sürüyordu (girişte ve ikinci karede, hikâye süsleri dizilince), üstüne boş listeyle bir kez daha bütün harita taranıyordu. Çökme için bak SYSTEM_INVENTORY "Ender motor çökmesi".

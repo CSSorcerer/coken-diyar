@@ -31,7 +31,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 | T2 | Yüksek, seyrek | Kayıt diske yazılamazken kahraman ya da zorluk değişince eski kahramanın sınıfı ve ilerlemesi bozuluyordu | `S/core/roster.gd read` | 0.25.2'de düzeldi |
 | T3 | Orta | "Delete hero"ya çift tık kahramanı siliyordu | `S/ui/hero_select.gd _delete` | 0.25.2'de düzeldi: onay 0,6 sn sonra sayılır |
 | T4 | Orta, çok seyrek | Alanı eksik kayıt uyarısız silinip ortak sandığı da boşaltıyordu | `S/core/main.gd`, `roster.gd keep_partial` | 0.25.2'de düzeldi: dosya saklanır, söylenir |
-| T5 | Orta | Oyun iki pencerede açıkken biri ötekinin kaydını uyarısız eziyordu | `S/core/roster.gd _put` | 0.25.2'de ilk ezilen saklanır ve söylenir; iki pencere yine de birbirinin üstüne yazar |
+| T5 | Orta | Oyun iki pencerede açıkken biri ötekinin kaydını uyarısız eziyordu | `S/core/roster.gd _put` | 0.25.9'da düzeldi: son açılan pencere kazanır, eskisi kaydedip durur ve söyler (K-29) |
 | T6 | Düşük | Yarım yazılan ayar dosyası bütün ayarları sıfırlıyor, aralık dışı değer sürekli betik hatası veriyordu | `S/core/settings.gd` | 0.25.2'de düzeldi |
 | T7 | Düşük | "Set aside" satırında 7-8 ad okunmayacak kadar küçülüyordu | `S/ui/care_screen.gd _names` | 0.25.2'de düzeldi |
 | T8 | Yüksek | SKL_204 Moth Prayer ve SKL_157 Standing Order öğrenilince kullanılmadan, bedelsiz sürekli işliyordu | `S/skills/skill_book.gd raise` | 0.25.3'te düzeldi; Nine ve Şövalye bu kadar zayıflar |
@@ -68,7 +68,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 
 Ölü kod (silinmedi): `S/combat/ailments.gd`; işlevler `last_master.gd angle_of`, `item_text.gd short`, `quests.gd on_pick, on_use`, `skill_text.gd next_lines`; dinlenmeyen sinyaller `game_finished, arrived, pulsed, dodged, gained`. Kaçınılan darbenin ekranda ya da seste karşılığı yok (`health.gd dodged`).
 
-Motor çökmesi (yol4, signal 11): 80 erken çıkış, 2400 yarışan yükleme ve 480 bölge geçişinde üretilemedi. Kuram: `S/core/ahead.gd`nin sürdürdüğü dosyayı ana iş parçacığının `load()` ile beklemesi. Yeni bulgu için bak "Ender motor çökmesi" (0.25.9).
+Motor çökmesi (yol4, signal 11): 80 erken çıkış, 2400 yarışan yükleme ve 480 bölge geçişinde üretilemedi. Kuram: `S/core/ahead.gd`nin sürdürdüğü dosyayı ana iş parçacığının `load()` ile beklemesi. Yeni bulgu için bak "Ender motor çökmesi" (0.25.10).
 
 Yazılar (2375 satır, betikle): boş, çift, Türkçe ya da eksik anahtar yok; sözlük denetiminde yazım hatası çıkmadı; adı eksik içerik yok. Hiç kullanılmayan 11 anahtar duruyor: `UI_COLLAPSE, UI_SCROLLS, UI_DESC_KOLI, UI_WAYPOINT_FIELD, UI_WAYPOINT_TOWN, UI_PORTAL_BACK, UI_NEW_HERO_SURE, UI_BACK, UI_COLD_GAUGE, UI_RES_SOIL, UI_DIFF_RESIST`. Hikâye sözlerinin anlamı tek tek okunmadı.
 
@@ -78,7 +78,7 @@ Zevk ve tasarım (dokunulmadı): kahraman adındaki rakamlar söylenmeden atıl�
 
 **Sınama notu:** `yol4_oyun.gd` (`test_konak4_yuruyusu`) rastlantıyla düşüyordu; hem sınamada (0.23.0) hem oyunda (0.23.2) hata vardı. Oyundaki ikisi: kendiliğinden gelen söz, okunan hikâye sözünü siliyordu; çıkışın dibindeki hikâyede yalnız çıkış düğmesi çıkıyordu. Tohum her koşuda değişir ve düşen satırda yazar, `-- <tohum>` aynı haritaları kurar.
 
-**Ender motor çökmesi:** yol4 yaklaşık 200 koşuda bir kez signal 11 ile çöktü (tohum 233, tekrarlamadı). Öncesinde `The caller thread can't call propagate_notification()` yazdı. Tahmin: `S/core/ahead.gd`nin arka plan yüklemesi. **0.25.9: olası sebep kaldırıldı, düzeldiği doğrulanamadı, kayıt açık.** Bulgular: (1) O satır sebep değil sonuçtur: motor çökerken ağaca haber verir; ana iplik dışındaki bir iş parçacığına elle signal 11 gönderilince aynı satır yazılır, yani çökme ana iplikte değildi. (2) Ekransız çizicinin (sınamalar) ağ kimlikleri iş parçacığına güvenli değil: iki iplik aynı anda `ArrayMesh` kurunca kimlikler bozulur, bir koşuda süreç çöktü; tek iplikte ve opengl3'te hata yok. Oyunun GLB'leri arkada yüklenirken de aynı bozulma yazıldı (dört koşuda çökmeden). `ahead.gd` tam bunu yapıyordu; artık ekransızda ana iplikte, sırayla yükler (`tests/bolum_onhazirlik.gd`). Gerçek oyunda arka plan yüklemesi sürer. Yeniden görülürse bu açıklama eksiktir. `load()` ile bekleme kuramı için kanıt bulunmadı.
+**Ender motor çökmesi:** yol4 yaklaşık 200 koşuda bir kez signal 11 ile çöktü (tohum 233, tekrarlamadı). Öncesinde `The caller thread can't call propagate_notification()` yazdı. Tahmin: `S/core/ahead.gd`nin arka plan yüklemesi. **0.25.10: olası sebep kaldırıldı, düzeldiği doğrulanamadı, kayıt açık.** Bulgular: (1) O satır sebep değil sonuçtur: motor çökerken ağaca haber verir; ana iplik dışındaki bir iş parçacığına elle signal 11 gönderilince aynı satır yazılır, yani çökme ana iplikte değildi. (2) Ekransız çizicinin (sınamalar) ağ kimlikleri iş parçacığına güvenli değil: iki iplik aynı anda `ArrayMesh` kurunca kimlikler bozulur, bir koşuda süreç çöktü; tek iplikte ve opengl3'te hata yok. Oyunun GLB'leri arkada yüklenirken de aynı bozulma yazıldı (dört koşuda çökmeden). `ahead.gd` tam bunu yapıyordu; artık ekransızda ana iplikte, sırayla yükler (`tests/bolum_onhazirlik.gd`). Gerçek oyunda arka plan yüklemesi sürer. Yeniden görülürse bu açıklama eksiktir. `load()` ile bekleme kuramı için kanıt bulunmadı.
 
 **Kesilebilen sözler:** `LETTER_20` ve `traces.gd`nin iz sözleri hâlâ okunan sözün üstüne yazabilir.
 
@@ -166,10 +166,11 @@ Zevk ve tasarım (dokunulmadı): kahraman adındaki rakamlar söylenmeden atıl�
 - **Dosyalar:** `S/core/save.gd`, `roster.gd`, `migrations.gd`, `attempts.gd`, `journey.gd`.
 - **Bağlı olduğu:** kahraman, eşya, yetenek, görev, yolculuk.
 - **Koru:** yedekli yazma, dönüşümler, `bind` ve `hold`.
+- **Tek pencere (0.25.9, K-29):** bilgisayarda `S/core/one_window.gd` (127.0.0.1 kapısı, `boot.gd` kayıttan önce alır), webde `kabuk.html` `tekPencere` (Web Locks, motor başlamadan alınır). Duran pencerede `Roster.closed` açıktır, `store` yazmaz. Kilit kurulamazsa (bütün kapılar dolu, Web Locks bilmeyen tarayıcı, eski sürümün açık penceresi) 0.25.2'nin ezileni saklaması sürer. Webde motor her yazışta bütün dosyaları depoya koyar: kaybeden sekmenin motoru bu yüzden tamamen durur.
 - **Güvenlik (0.23.0):** `Roster.fault` son yazmanın sonucu, `Roster.keep` ve `kept` saklanan dosyalar. Uyarı `S/ui/save_notice.gd`; dosyaya alma ve yükleme `S/core/save_transfer.gd`, `S/ui/care_screen.gd`, `kabuk.html` `diyarDosya`; tanınmayan eşya `S/items/parked.gd` (`kenar`, `sandik_kenar`).
 - **Koru:** kayda yeni alan eklenince `save_transfer.gd` denetimi de bilmeli; yanlış denetim sağlam kaydı geri çevirir.
 - **Borç:** webde tarayıcı deposunun geç hatası yakalanmaz. Tanınmayan yetenek ve görev atlanır. Kenardaki eşya ekranda görünmez.
-- **Sınama:** `eski_oyun.gd`, `uyari_oyun.gd`, `tasima_oyun.gd`, `tests/kayitlar/`, `bolum_kayit`, `bolum_kenar`, `bolum_uyari`, `bolum_tasima`, `tools/web/dosya.mjs` (elle, Playwright ister).
+- **Sınama:** `pencere_oyun.gd` (`-- devir`, `-- dolu`, `-- donmus`), `tools/web/pencere.mjs` (elle, derlenmiş weble), `eski_oyun.gd`, `uyari_oyun.gd`, `tasima_oyun.gd`, `tests/kayitlar/`, `bolum_kayit`, `bolum_kenar`, `bolum_uyari`, `bolum_tasima`, `tools/web/dosya.mjs` (elle, Playwright ister).
 
 ## 12. Kasaba, görevler ve hikâye: çalışıyor
 - **Dosyalar:** `S/town/`, `S/quests/`, `S/core/road.gd`, `last_post.gd`, `S/endgame/letters_close.gd`, `data/quests`, `data/npcs`.

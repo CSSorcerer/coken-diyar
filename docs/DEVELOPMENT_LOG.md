@@ -24,13 +24,21 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
-### 2027-01-01, 0.25.9: Bölge girişindeki takılma ve ender motor çökmesi
+### 2027-01-01, 0.25.10: Bölge girişindeki takılma ve ender motor çökmesi
 - Yapılan: süs engellerinin "yol kapanıyor mu" sınaması (`S/map/solids.gd _open_ways`) karo başına 25 bitle yapılır, boş listede hiç yapılmaz; kaldırdığı daireler öncekiyle aynıdır. `S/core/ahead.gd` ekransız çizicide arka planda yüklemez.
 - Neden: sınama her girişte iki kez 76-166 ms sürüyordu (girişte ve ikinci karede, hikâye süsleri dizilince), üstüne boş listeyle bir kez daha bütün harita taranıyordu. Çökme için bak SYSTEM_INVENTORY "Ender motor çökmesi".
 - Dokunulan sistemler: süs çarpması, sıradaki bölgenin ön hazırlığı.
 - Ölçüm (bulut, yazılım çizici, `MESA_SHADER_CACHE_DISABLE=true`, kalite 0; gerçek aygıt değildir; önce iki, sonra üç koşu): giriş karesi MAP_009 367-370 ms'den 202-278 ms'ye, MAP_001 322-350 ms'den 166-253 ms'ye. Ardından gelen karenin betik payı MAP_009'da 105-110'dan 53-56'ya, MAP_001'de 182-202'den 63-67 ms'ye. `load_map` 151'den 68'e, 292'den 104 ms'ye (birer koşu). Oynanan ilk kare 24,6 sn'den 23,4-24,0 sn'ye: uzamadı.
-- Sınama ve sonucu: yeni `bolum_hiz.test_hizli_yol_acma_ayni` (beş bölge, 12 rastgele oda: eski yöntemle aynı) ve `bolum_onhazirlik`; `hizli.sh` 537, bütün yürüyüşler, yol3 ve yol4 geçti.
+- Sınama ve sonucu: yeni `bolum_hiz.test_hizli_yol_acma_ayni` (beş bölge, 12 rastgele oda: eski yöntemle aynı) ve `bolum_onhazirlik`; `hizli.sh` 538, bütün yürüyüşler, yol3 ve yol4 geçti.
 - Açık kalan: girişte kalan sürenin çoğu çizimdir; girişten sonra derlenen gölgelendirici programı yok (Mesa dökümü). Motor çökmesinin gittiği kanıtlanamadı. Web, telefon, gerçek ekran kartı, kalite 1-2 ve öbür bölgeler ölçülmedi.
+
+### 2027-01-01, 0.25.9: İki pencere birbirinin kaydını ezmiyor (T5)
+- Yapılan: tek pencere kilidi ve devir (K-29). Webde arkaya giden sekme kaydı hemen tarayıcının deposuna indirir; eskiden arkada kare çizilmediği için bekleyebiliyordu.
+- Neden: kullanıcı bilinen açık sorunların düzeltilmesini istedi.
+- Dokunulan sistemler: açılış, kayıt, web sayfası.
+- Sınama ve sonucu: `pencere_oyun.gd` gerçek süreçlerle devir, çökme, dolu disk ve donma; devir payı eski kodda düşüyor, şimdi üçü de geçiyor. `tools/web/pencere.mjs` Chromium'da, yayındaki 0.25.7 motoru ve yeni sayfayla: devir, kapanan ve donan sekme geçiyor.
+- Sınama notu: `pencere_oyun.gd` bir toplu koşuda motor çökmesiyle düştü (açılan ikinci pencere); yığın izi alınamadı. Ardından 140 açılışta ve 20 koşuda yinelenmedi; bilinen ender ekransız çökme olabilir, tahmindir.
+- Açık kalan: Windows'ta, Safari ve Firefox'ta, gerçek telefonda denenmedi. Eski sürümü hâlâ açık duran sekme kilidi bilmez; yenilenince düzelir. Donmuş pencerenin son kayıttan sonraki ilerlemesi kurtarılamaz, yazı bunu söyler.
 
 ### 2027-01-01, 0.25.8: Yetenek kâğıdında menzil, ara ve Slow Wick (T15)
 - Yapılan: on yeteneğin yazılan menzili merminin değdiği yere, yandaş ve güvercin araları gerçeğe uyduruldu; SKL_034 yazılan payı tam yakar (K-28).

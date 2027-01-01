@@ -8,6 +8,7 @@ const NAME_LIMIT := 14
 static var _cache := {} ## Yol -> en son yazılan içerik: her kayıtta dosya yeniden okunmasın.
 static var _last := {} ## Yol -> bu oturumda son yazılan metin: dosya hâlâ buysa yeniden denetlenmez.
 static var _rival := {} ## Yol -> bu oturumda başka pencerenin kaydı saklandı mı.
+static var closed := false ## Oyun başka pencerede sürüyor (one_window.gd): bu pencere bir daha yazmaz.
 static var fault := "" ## Son yazma: "" oldu, "yazma" diske yazılamadı, "kenar" açılamayan eski dosya saklanamadığı için yazılmadı. Kasıtlı atlama (Save.hold, bind) buraya girmez.
 static var aside: Array[Dictionary] = [] ## Bu oturumda saklanan, oyuncuya henüz söylenmemiş dosyalar: {"dosya", "neden": "broken" | "newer" | "partial" (bir kısmı okunamadı) | "other" (başka pencere yazmış)}.
 
@@ -119,6 +120,8 @@ static func open(path: String) -> Dictionary:
 
 ## Yazılamazsa eski kayıt yerinde kalır, `fault` dolar; sonraki kayıtta yeniden denenir.
 static func store(data: Dictionary, path: String) -> bool:
+	if closed:
+		return false
 	_cache[path] = data
 	fault = _put(JSON.stringify(data), path)
 	return fault == ""

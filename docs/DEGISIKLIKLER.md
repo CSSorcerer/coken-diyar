@@ -64,4 +64,5 @@
 - 0.25.6: Aynı set yüzüğü iki kez sayılmaz; taş ve rün seviye şartını yazar ve eşyayı giyilmez yapacaksa takılmaz; karakter kartındaki sayılar gerçekle aynı; Parcel damage eki yalnız Courier'a düşer.
 - 0.25.7: Donan canavar bembeyaz değil buz mavisi; gömülü canavarın adı pusuyu ele vermiyor; büyük yazıda kaynak adı küredeki sayıya binmiyor.
 - 0.25.8: Yetenek kâğıdı merminin gerçekten değdiği menzili ve yandaşların gerçek vuruş arasını yazar; Slow Wick her ışık yeteneğinde yazdığı kadar yakar.
-- 0.25.9: Bölgeye girerkenki takılma kısaldı; sınamalarda görülen ender motor çökmesinin olası sebebi kaldırıldı.
+- 0.25.9: Oyun iki pencerede ya da sekmede açılınca kayıtlar birbirini ezmiyor: eski pencere kaydedip durur, yenisi oradan sürer.
+- 0.25.10: Bölgeye girerkenki takılma kısaldı; sınamalarda görülen ender motor çökmesinin olası sebebi kaldırıldı.

@@ -214,6 +214,8 @@ func forget_missing() -> void:
 			_streams.erase(path)
 
 func _process(_delta: float) -> void:
+	if not web:
+		_wait_mixer()
 	if not _cold.is_empty():
 		for path: String in files_of(_cold.pop_back()):
 			load_file(path)
@@ -225,3 +227,9 @@ func _process(_delta: float) -> void:
 				_start(job["is"])
 			else:
 				event(job["olay"], job["yer"], job["db"])
+
+## Motor hatasına karşı (4.7.2): sesin gücü ya da yanı değişince eski ayarı iki kare sonra silinir, ama ses ipliği onu hâlâ okuyor olabilir; o zaman
+## oyun signal 11 ile çökerdi. Karede bir kez kilidi almak, süren karıştırmanın bitmesini bekler; sonraki karıştırma zaten yeni ayarı okur.
+func _wait_mixer() -> void:
+	AudioServer.lock()
+	AudioServer.unlock()

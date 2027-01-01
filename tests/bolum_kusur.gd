@@ -94,3 +94,21 @@ func test_gorev_odulu_zorlukla_buyur() -> void:
 
 func test_mumlar_yanik_kalir() -> void:
 	Ekran.new().walk_for(t, "tests/mum_oyun.gd", [])
+
+## Ender motor çökmesi: motor, çalan sesin ayarını iki kare sonra siler; ses ipliği o an okuyorsa silinmiş belleğe değer. Her karede ses kilidi bir kez beklenir.
+func test_ses_ipligi_her_karede_beklenir() -> void:
+	var audio: Node = (load("res://game/scripts/core/audio.gd") as GDScript).new()
+	var held := [false]
+	var mixer := Thread.new() # Karıştırmanın ortasındaki ses ipliği.
+	mixer.start(func() -> void:
+		AudioServer.lock()
+		held[0] = true
+		OS.delay_msec(120)
+		AudioServer.unlock())
+	while not held[0]:
+		OS.delay_msec(1)
+	var from := Time.get_ticks_msec()
+	audio._process(0.016)
+	t.check(Time.get_ticks_msec() - from >= 80, "kare, ses ipliğinin işini beklemedi (%d ms)" % (Time.get_ticks_msec() - from))
+	mixer.wait_to_finish()
+	audio.free()

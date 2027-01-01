@@ -100,7 +100,8 @@ static func lines(item: Dictionary, inventory: RefCounted) -> String:
 		return _t("UI_UNKNOWN")
 	var data: Dictionary = inventory.items[item["item"]]
 	if data.has("yuvada"):
-		return "\n".join(gem_lines(data))
+		var level: int = inventory.gem_level(item["item"])
+		return "\n".join(gem_lines(data) + PackedStringArray(["%s %d" % [_t("UI_NEEDS_LEVEL"), level]] if level > 1 else []))
 	var out := rows(inventory.stats_of(item))
 	var at := int(item.get("seviye", 1))
 	for effect: Dictionary in [inventory.Growth.effect(data.get("etki", {}), at), Sockets.word_of(item, inventory.items, inventory.words).get("etki", {})]:
@@ -161,7 +162,7 @@ static func effect_line(effect: Dictionary) -> String:
 		if key == "tur":
 			continue
 		var v := float(effect[key])
-		values[key] = "%d%%" % roundi(v * 100.0) if key in ["sans", "oran", "basamak", "esik", "yavas", "hiz", "pay", "ceza", "silinen"] or (key == "hasar" and v < 1.0) or (key == "can" and v < 1.0) else String.num(v, 1).trim_suffix(".0")
+		values[key] = "%s%%" % String.num(v * 100.0, 1).trim_suffix(".0") if key in ["sans", "oran", "basamak", "esik", "yavas", "hiz", "pay", "ceza", "silinen"] or (key == "hasar" and v < 1.0) or (key == "can" and v < 1.0) else String.num(v, 1).trim_suffix(".0")
 	return _t("UI_POWER_" + String(effect["tur"]).to_upper()).format(values)
 
 static func value_text(stat: String, value: float) -> String:
@@ -185,7 +186,7 @@ static func compare(item: Dictionary, worn: Dictionary, inventory: RefCounted) -
 	if not item["tanimli"] or not inventory.items[item["item"]].has("temel"):
 		return out
 	var mine: Dictionary = inventory.stats_of(item)
-	var other: Dictionary = {} if worn.is_empty() or not worn["tanimli"] else inventory.stats_of(worn)
+	var other: Dictionary = {} if worn.is_empty() or not worn["tanimli"] or not inventory.usable(worn) else inventory.stats_of(worn)
 	var all := mine.duplicate()
 	all.merge(other)
 	for stat: String in all:

@@ -24,6 +24,13 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
+### 2027-01-01, 0.25.6: Eşya sayıları (baştan sona test, 5. parça)
+- Yapılan: T28-T32 (bak SYSTEM_INVENTORY).
+- Neden: kullanıcı baştan sona test istedi.
+- Dokunulan sistemler: eşya, set, tezgâh, ganimet, karakter kartı, özel güçler.
+- Sınama ve sonucu: yeni `bolum_esya_sayi.gd`. Alt ajan 227 eşyayı beş sınıfta 7250 kez takıp çıkardı, 1,5 milyon düşüş ve 12.000 rastgele işlem denedi: kaybolan ya da çoğalan eşya yok.
+- Açık kalan: T33 (karar). 13 özel güç için yalnız var olan sınamalara güvenildi.
+
 ### 2027-01-01, 0.25.5: Kod incelemesi ve 3.-4. perde (baştan sona test, 4. parça)
 - Yapılan: T21-T25 (bak SYSTEM_INVENTORY). Lost Property 0.23.4'ten beri kapalıydı.
 - Neden: kullanıcı baştan sona test istedi.

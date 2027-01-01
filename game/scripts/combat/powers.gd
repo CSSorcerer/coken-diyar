@@ -64,12 +64,16 @@ func after_hit(at: Vector3, amount: float) -> void:
 func _chain(from: Vector3, amount: float) -> void:
 	var near: Array[Vector3] = swarm.nearest(from, _num("zincir", "menzil"), int(_num("zincir", "adet")) + 1)
 	var at := from
+	var left := int(_num("zincir", "adet")) # Vurulan öldüyse listede yoktur: fazladan birine sıçramasın.
 	for spot in near:
+		if left <= 0:
+			return
 		if spot.distance_to(from) < 0.3:
 			continue
 		var i: int = swarm.first_within(spot, 0.2)
 		if i < 0:
 			continue
+		left -= 1
 		arc.emit(at, spot)
 		at = spot
 		swarm.hit(i, amount)

@@ -27,6 +27,11 @@ func _process(delta: float) -> void:
 		_slip -= delta
 		queue_redraw()
 
+## Üstüne ekran açılınca yarım ve soluk görünmesin.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED:
+		visible = false
+
 func _draw() -> void:
 	if office.main == null or office.n == 0:
 		return

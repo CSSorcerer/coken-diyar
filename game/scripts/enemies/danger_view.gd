@@ -12,6 +12,16 @@ var swarm: RefCounted
 var _signs: MultiMesh
 var _names: Array[Label3D] = []
 
+const PoseBank := preload("res://game/scripts/enemies/pose_bank.gd")
+static var _tall := {} ## Model -> ağının boyu.
+
+## Adın duracağı yükseklik: iri canavarda başının üstü, küçükte en az 2,6 m.
+static func head(swarm: RefCounted, i: int) -> float:
+	var model: String = swarm.defs[swarm.kind[i]].get("model", "")
+	if not _tall.has(model):
+		_tall[model] = PoseBank.body(model, 0).get_aabb().end.y if model != "" else 0.0
+	return clampf(float(_tall[model]) * float(swarm.look[i].get("size", 1.0)) + 0.35, 2.6, 7.0)
+
 func setup(source: RefCounted) -> void:
 	swarm = source
 	var quad := PlaneMesh.new()
@@ -80,7 +90,7 @@ func _process(_delta: float) -> void:
 			used += 1
 		if swarm.title[i] != "" and named < _names.size():
 			_names[named].visible = true
-			_names[named].position = swarm.pos[i] + Vector3(0, 2.6, 0)
+			_names[named].position = swarm.pos[i] + Vector3(0, head(swarm, i), 0)
 			var covered: bool = swarm.Late.hidden(swarm, i) # Karartılmış: adının yerinde siyah şerit.
 			_names[named].text = "_".repeat(swarm.title[i].length()) if covered else swarm.title[i]
 			_names[named].outline_modulate = Color.BLACK

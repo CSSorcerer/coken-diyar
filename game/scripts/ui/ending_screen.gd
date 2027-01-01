@@ -45,6 +45,7 @@ var _t := 0.0
 var _choosing := false
 var _shut := -1 ## Son sayfayı kapatan basışın fizik adımı: aynı tuş oyunda atılma olmasın.
 var _hero := ""
+var _signed := "" ## Kahramanın adı: kapıya yazılan.
 var _now: Texture2D
 var _old: Texture2D
 var _was := "" ## Eriyen sayfanın resmi.
@@ -55,8 +56,9 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 ## Hikâyeyi baştan anlatır; bitince `finished`.
-func tell(attempt: int, ending: String, hero: String) -> void:
+func tell(attempt: int, ending: String, hero: String, signed := "") -> void:
 	_hero = hero
+	_signed = signed
 	pages = (TALES[ending if attempt == 2 else str(attempt)] as Array).duplicate()
 	pages.append([pages[-1][0], OWN[ending if attempt == 2 else str(attempt)] + hero]) # Her hikâye kahramanın kendi satırıyla biter.
 	_choosing = false
@@ -197,7 +199,7 @@ func _plate(ci: Control, picture: Texture2D, name: String, alpha: float, time: f
 		var wide := float(lamp[2]) * (0.96 + 0.05 * beat)
 		Kit.draw(ci, "isik", Rect2(float(lamp[0]) - wide * 0.5, float(lamp[1]) - wide * 0.5, wide, wide), Color(Color(lamp[3] as String), 0.30 * beat * alpha))
 	for print_: Array in PRINTS.get(name, []):
-		var word: String = tr(print_[0]) if print_[0] != "" else tr(_hero + "_NAME")
+		var word: String = tr(print_[0]) if print_[0] != "" else (_signed if _signed != "" else tr(_hero + "_NAME"))
 		ci.draw_set_transform(from + Vector2(print_[1], print_[2]) * zoom, print_[5], Vector2.ONE * zoom)
 		Kit.write(ci, Vector2(-float(print_[3]) * 0.5, 0), word, print_[3], print_[4], Color(Color(print_[6] as String), 0.9 * alpha), HORIZONTAL_ALIGNMENT_CENTER, print_[7], false)
 	ci.draw_set_transform(Vector2.ZERO)

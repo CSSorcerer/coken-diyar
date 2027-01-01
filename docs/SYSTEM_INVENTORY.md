@@ -54,6 +54,13 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 | T25 | Düşük | Sürüklerken sağ tık betik hatası veriyordu; iki donuk perdenin biri çözülünce öbürünün yolu hafifliyordu; boss can çubuğu kareye bağlıydı | `inventory_screen.gd`, `curtain.gd`, `hud.gd` | 0.25.5'te düzeldi |
 | T26 | Karar gerekir | Bölünen canavar tecrübe ve ganimeti çoğaltıyor (ENM_034 2 yerine 6 tecrübe); ARCHITECTURE "çoğaltmaz" der | `S/enemies/traits.gd split`, `act4_ash.gd _halves` | açık: düzeltmek 4. perdenin tecrübesini düşürür |
 | T27 | Düşük | Her kahraman ya da zorluk değişiminde ~1,5 MB bellek geri dönmüyor | birbirini tutan RefCounted'lar | açık |
+| T28 | Orta | Aynı set yüzüğünden iki tane iki parça sayılıyordu (yan el olmadan 4 parça gücü) | `S/items/inventory.gd worn_pieces` | 0.25.6'da düzeldi |
+| T29 | Orta | SET_005 ile ITM_124 birlikteyken zayıf güç geçiyordu; zincir, vurulan ölünce bir fazla sıçrıyordu | `inventory.gd _weight`, `S/combat/powers.gd _chain` | 0.25.6'da düzeldi |
+| T30 | Orta | Takılan (ve geri çıkmayan) taş, seviyesi yüksekse eşyayı habersiz güçsüz bırakıyordu | `bench_screen.gd`, `item_text.gd` | 0.25.6'da düzeldi: taş şartını yazar, eşyayı giyilmez yapacaksa takılmaz |
+| T31 | Orta | Parcel damage eki, koli yeteneği olmayan dört sınıfa da düşüyordu | AFX_030, AFX_098 `kahraman`, `loot.gd` | 0.25.6'da düzeldi: yeni düşen eşyada; eskiler değişmez |
+| T32 | Orta | Kart: Saatçi'nin hasarı fazla (11, gerçek 6,6), can ve mana bazen 1 eksik, altın zırhı sayılmıyordu; "%2,5" "3%" yazıyordu; kıyas güç vermeyen eşyayı sayıyordu; patlama güçleri bonusla çarpıldığını söylemiyordu | `main.gd`, `character_screen.gd`, `item_text.gd`, metin | 0.25.6'da düzeldi |
+| T33 | Karar gerekir | SET_002 ve SET_003'ün silahı yalnız Kurye'nin, öbür parçaları herkese düşer: dört sınıf seti tamamlayamaz | `data/items` ITM_131, ITM_136 | açık |
+| T34 | Düşük, görüntü | İri benzersiz canavarın adı gövdesinin ortasında, Ödünç Ses'in sözü adının üstündeydi; duraklatma menüsünde köylü adı başlığın arkasından, kat ekranlarında daire şeridi yarım görünüyordu; büyük yazıda iki satırlı yetenek adı metne biniyordu; tezgâhta rünün sayısı kesiliyordu; MAP_030 ağzında moloz boşlukta duruyordu; iade sonunda kapıda kahramanın adı yerine sınıfı yazıyordu | `danger_view.gd head`, `act2_view.gd`, `menu.gd`, `office_strip.gd`, `skill_screen.gd`, `bench_screen.gd`, `arena_groups.gd`, `ending_screen.gd` | 0.25.6'da düzeldi |
 
 Ölü kod (silinmedi): `S/combat/ailments.gd`; işlevler `last_master.gd angle_of`, `item_text.gd short`, `quests.gd on_pick, on_use`, `skill_text.gd next_lines`; dinlenmeyen sinyaller `game_finished, arrived, pulsed, dodged, gained`. Kaçınılan darbenin ekranda ya da seste karşılığı yok (`health.gd dodged`).
 

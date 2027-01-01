@@ -24,6 +24,14 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
+### 2027-01-01, 0.26.0: Grafik ayarları ve kabartmalı ayak izleri
+- Yapılan: (1) Ayarlar > Graphics sayfası, beş sekme, 27 seçenek, hazır ayar Low/Medium/High/Ultra; (2) `graphics_view.gd` ve gölgelendiriciler `hacim`, `yansima`, `son_kat`; motorun SSAO'su; fener gölgesi; (3) `footprints.gd`, `iz.gdshader`: yedi taban, bölgeye göre renk, derinlik, ıslaklık; (4) ot sıklığı oyunda değişir; (5) kare sınırı "yavaş aygıt" sayılmaz.
+- Neden: kullanıcı AA oyunlardaki grafik ayarlarının hepsini ve ayak izlerini istedi (K-37).
+- Dokunulan sistemler: ayarlar, menü, ışık, olay resimleri, ot, yıkım parça sayısı, rapor, kendiliğinden kalite. Oyun kaydı değişmedi; ayar dosyasına `grafik` eklendi.
+- Ölçüm (bulut, yazılım çizici, MAP_009; yalnız sayım, hız değildir), 0.25.14 → 0.26.0: orta 181 → 180 çizim, 242 → 246 bin üçgen; yüksek 194 → 193 çizim, 364 → 359 bin üçgen; düşük şimdi 105 çizim, 92 bin üçgen (eskisi bu işte ölçülmedi). Ultra 577 çizim, 1,23 milyon üçgen: farkı fener gölgesidir.
+- Sınama ve sonucu: yeni `bolum_grafik.gd`, `grafik_oyun.gd` (ekransız ve opengl3 ile; gölgelendirici hatası yok); `klavye`, `dokunus`, `ekran_duzen` (`grafik1-5`, fare ve dokunmatik, en büyük yazı) genişledi. `test_sampiyon_ve_yerlesim` rastgele "bölünen" özelliğinde düşüyordu (0.25.14'ten beri), sınama düzeldi.
+- Açık kalan: yeni seçeneklerin kare hızına etkisi gerçek ekran kartında ve telefonda ölçülmedi. Orta ayar artık ortam gölgesi de çizer. Ay ve fener gölgesinin parlaklığı resim karşılaştırılarak dengelendi, birebir değildir. Yansıma yalnız ekranda görüneni yansıtır. V-sync, pencere boyu Windows'ta denenmedi.
+
 ### 2027-01-01, 0.25.14: İlk girişteki donma, kapanışta eşya uyarısı ve onaylanan kararlar
 - Yapılan: (1) yeni bölgeye geçiş perdesi (`passage.gd`, `ahead.gd jobs`, `models.gd let_go`); (2) kapanışta "yerde eşya kaldı" sorusu, webde tarayıcının kendi sorusu; (3) `LETTER_20` ve iz sözleri sırasını bekler; (4) adda rakam kalır; (5) T40, "Please wait." ile "Wren"; (6) kararlar K-31, K-32, K-33, K-35.
 - Neden: kullanıcı ilk girişteki donmayı kendi denemesinde gördü, kalan hataların düzeltilmesini ve önerilerin uygulanmasını istedi.

@@ -34,8 +34,8 @@ static func snapshot(hero: RefCounted, inventory: RefCounted, book: RefCounted, 
 		out["kahraman"]["sandik_kenar"] = stash.parked
 	return out
 
-## Kaydı yeni kurulmuş nesnelere uygular. Bilinmeyen yetenek atlanır, bilinmeyen eşya kenarda saklanır (parked.gd).
-static func apply(data: Dictionary, hero: RefCounted, inventory: RefCounted, book: RefCounted, stash: RefCounted = null) -> void:
+## Kaydı yeni kurulmuş nesnelere uygular; sonuna varırsa true. Alanı eksik kayıtta yarıda kesilir ve true dönmez. Bilinmeyen yetenek atlanır, bilinmeyen eşya kenarda saklanır (parked.gd).
+static func apply(data: Dictionary, hero: RefCounted, inventory: RefCounted, book: RefCounted, stash: RefCounted = null) -> bool:
 	var k: Dictionary = data["kahraman"]
 	hero.title = k.get("ad", "")
 	hero.level = int(k["seviye"])
@@ -75,6 +75,7 @@ static func apply(data: Dictionary, hero: RefCounted, inventory: RefCounted, boo
 	hero.refresh()
 	hero.health.hp = hero.health.max_hp
 	hero.health.mana = hero.health.max_mana
+	return true
 
 ## Ortak sandık: dosyanın üst düzeyindeki `sandik` ve `sandik_kenar`. Yeni kahraman da buradan bulur; dolu sandığa ikinci kez konmaz.
 static func fill_stash(stash: RefCounted, all: Dictionary) -> void:

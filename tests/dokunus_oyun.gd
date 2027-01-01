@@ -628,7 +628,9 @@ func _heroes() -> void:
 	list = main.menu._heroes
 	await press("Delete")
 	check((Save.Roster.open(Save.PATH)["kahramanlar"] as Array).size() == 2, "tek basış silmemeli")
-	await wait(2)
+	list._delete()
+	check((Save.Roster.open(Save.PATH)["kahramanlar"] as Array).size() == 2, "çift tık silmemeli")
+	await wait(45) # Onay düğmesi biraz sonra açılır.
 	for b: Button in list._panel.find_children("*", "Button", true, false):
 		if b.text == tr("UI_DELETE_SURE"):
 			await tap(b.get_global_rect().get_center())

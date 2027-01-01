@@ -182,7 +182,7 @@ static func _bag(list: Variant, where: String) -> void:
 	if not _ok(list is Array, where):
 		return
 	for entry: Variant in list:
-		if not _ok(entry is Dictionary and _num(entry.get("x"), 0, Inventory.WIDTH - 1) and _num(entry.get("y"), 0, 7), where):
+		if not _ok(entry is Dictionary and _num(entry.get("x"), 0, Inventory.WIDTH - 1) and _num(entry.get("y"), 0, Parked.DEEPEST), where):
 			return
 		_item(entry.get("esya"), where)
 
@@ -208,7 +208,7 @@ static func _parked(list: Variant, where: String) -> void:
 	if not _ok(list is Array, where):
 		return
 	for one: Variant in list:
-		if not _ok(one is Dictionary and one.get("yer") is String and (one["yer"] != Parked.GRID or _num(one.get("x"), 0, 1000) and _num(one.get("y"), 0, 1000)), where):
+		if not _ok(one is Dictionary and one.get("yer") is String and (one["yer"] != Parked.GRID or _num(one.get("x"), 0, 1000) and _num(one.get("y"), 0, Parked.DEEPEST)), where):
 			return
 		_item(one.get("esya"), where)
 

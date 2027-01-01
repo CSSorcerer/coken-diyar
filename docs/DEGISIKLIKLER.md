@@ -57,3 +57,4 @@
 - 0.24.2: The Sorting Engine'in gövdesine değmek artık hafif yaralar (uyarısı yoktu, tam darbe sayılıyordu).
 - 0.25.0: Dört perdede dokunulan otuz yeni küçük hikâye; yalnız Hell'den düşen altı Final Notice eşyası; Kâbus ve Cehennem'e 30 yeni eşya eki; yetenek ve nitelik puanları ilk ücretsiz haktan sonra altınla yeniden sıfırlanır.
 - 0.25.1: Çanta ve sandık artık dolmaz; satırlar aşağı uzar, ekran kayar, tür süzgeci ve topla düğmesi var.
+- 0.25.2: Uzun çantalı kaydın yedeği geri yüklenebilir; yazılamayan, yarım ya da iki pencerede açık kayıt ilerlemeyi bozmaz; kahraman çift tıkla silinmez; bozuk ayar dosyası oyunu etkilemez.

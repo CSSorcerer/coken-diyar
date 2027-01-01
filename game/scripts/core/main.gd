@@ -228,7 +228,10 @@ func _setup_belt_and_save(denge: Dictionary) -> void:
 	if data.is_empty():
 		Inventory.ClassGear.start(inventory, Db.get_data(class_id).get("baslangic", {"iksir": {"can": potion["baslangic"]}}))
 	else:
-		Save.apply(data, hero, inventory, skill_view.book, stash)
+		var whole: Variant = Save.apply(data, hero, inventory, skill_view.book, stash)
+		if whole != true: # Yarım kurulan kahraman dosyanın üstüne yazılmadan dosya saklanır, ortak sandık yine açılır.
+			Save.hold = Save.hold or not Save.Roster.keep_partial(Save.PATH)
+			Save.fill_stash(stash, Save.Roster.open(Save.PATH))
 	hero.leveled.connect(save_game)
 	var timer := Timer.new()
 	timer.wait_time = 10.0

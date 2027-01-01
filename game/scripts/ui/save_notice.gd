@@ -86,6 +86,9 @@ static func look(path := PATH) -> void:
 	_fault = Roster.fault
 
 static func _aside_text(path: String) -> String:
+	match Roster.aside[0]["neden"]:
+		"partial": return "UI_SAVE_PARTIAL UI_SAVE_KEPT"
+		"other": return "UI_SAVE_OTHER UI_SAVE_KEPT"
 	if _read:
 		return "UI_SAVE_SPARE UI_SAVE_KEPT"
 	var fresh := (Roster.open(path)["kahramanlar"] as Array).is_empty()

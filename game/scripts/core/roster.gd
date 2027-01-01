@@ -7,14 +7,17 @@ const NAME_LIMIT := 14
 
 static var _cache := {} ## Yol -> en son yazılan içerik: her kayıtta dosya yeniden okunmasın.
 static var _last := {} ## Yol -> bu oturumda son yazılan metin: dosya hâlâ buysa yeniden denetlenmez.
+static var _rival := {} ## Yol -> bu oturumda başka pencerenin kaydı saklandı mı.
 static var fault := "" ## Son yazma: "" oldu, "yazma" diske yazılamadı, "kenar" açılamayan eski dosya saklanamadığı için yazılmadı. Kasıtlı atlama (Save.hold, bind) buraya girmez.
-static var aside: Array[Dictionary] = [] ## Bu oturumda saklanan, oyuncuya henüz söylenmemiş dosyalar: {"dosya", "neden": "broken" | "newer"}.
+static var aside: Array[Dictionary] = [] ## Bu oturumda saklanan, oyuncuya henüz söylenmemiş dosyalar: {"dosya", "neden": "broken" | "newer" | "partial" (bir kısmı okunamadı) | "other" (başka pencere yazmış)}.
 
 static func blank() -> Dictionary:
 	return {"save_version": Migrations.VERSION, "game_version": "", "secili": 0, "sonraki": 1, "kahramanlar": [], "sandik": []}
 
 ## Bozuksa yedek açılır; ikisi de yoksa {}. Açılamayan dosya `keep` ile ayrı adda saklanır.
 static func read(path: String) -> Dictionary:
+	if fault != "" and _cache.has(path): # Diske yazılamadı: dosya eskidir, doğrusu bellektekidir. Eskisi okunsaydı kahramanların sınıfı ve ilerlemesi karışırdı.
+		return _cache[path]
 	var data := {}
 	var from := path
 	for place: String in [path, path + ".bak"]:
@@ -70,7 +73,7 @@ static func _old_ok(hero: Dictionary) -> bool:
 static func kept_name(path: String, reason: String, md5: String) -> String:
 	return "%s_kept_%s_%s.json" % [path.get_basename(), reason, md5.left(10)]
 
-## Dosyayı olduğu gibi ayrı adla saklar. `reason`: "broken", "newer", "import". Saklanan yolu döner, olmazsa "".
+## Dosyayı olduğu gibi ayrı adla saklar. `reason`: "broken", "newer", "import", "other". Saklanan yolu döner, olmazsa "".
 static func keep(from: String, reason: String, path: String) -> String:
 	var bytes := FileAccess.get_file_as_bytes(from)
 	var spot := kept_name(path, reason, FileAccess.get_md5(from))
@@ -100,6 +103,14 @@ static func _set_aside(from: String, seen: Dictionary, path: String) -> bool:
 		aside.append({"dosya": spot, "neden": reason})
 	return spot != ""
 
+## Dosya açıldı ama kahraman yarım kuruldu (eksik ya da yanlış alan): üstüne yazılmadan önce olduğu gibi saklanır. Saklanamazsa false.
+static func keep_partial(path: String) -> bool:
+	var from := path if look(path)["durum"] == "iyi" else path + ".bak" # Oyun yedekten açılmış olabilir.
+	if keep(from, "broken", path) == "":
+		return false
+	aside.append({"dosya": path, "neden": "partial"})
+	return true
+
 static func open(path: String) -> Dictionary:
 	if not _cache.has(path):
 		var data := read(path)
@@ -127,6 +138,11 @@ static func _put(text: String, path: String) -> String:
 	if held["durum"] in ["bozuk", "yeni"] and not _set_aside(path, held, path):
 		return "kenar"
 	if held["durum"] == "iyi":
+		if _last.has(path) and held.has("veri") and not _rival.has(path): # Oyun iki pencerede açık: öbürünün yazdığı ilk kez ezilirken saklanır.
+			if keep(path, "other", path) == "":
+				return "kenar"
+			_rival[path] = true
+			aside.append({"dosya": path, "neden": "other"})
 		if not _last.has(path):
 			var spare := look(path + ".bak")
 			if spare["durum"] in ["bozuk", "yeni"] and not _set_aside(path + ".bak", spare, path):

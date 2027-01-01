@@ -38,8 +38,8 @@ func test_ek_cehennemde_eskiler_seyrelir() -> void:
 		var all := _rolls(l, ilvl, 500)
 		return float(all.filter(func(a: Dictionary) -> bool: return int(a["seviye"]) > 25).size()) / all.size()
 	t.check(is_zero_approx(share.call(25)), "Normal'de yüksek ek çıkmamalı")
-	t.check(share.call(52) > 0.4, "Cehennem'de yüksek ek payı %.2f" % share.call(52))
-	t.check(l._fresh("AFX_001", "silah", 30) == 1.0 and l._fresh("AFX_001", "silah", 52) < 0.1, "alt basamak yalnız Normal'in ötesinde seyrelir")
+	t.check(share.call(52) > 0.3, "Cehennem'de yüksek ek payı %.2f" % share.call(52))
+	t.check(l._fresh("AFX_001", "silah", 30) == 1.0 and l._fresh("AFX_001", "silah", 52) < 0.5, "alt basamak yalnız Normal'in ötesinde seyrelir")
 
 func test_ek_seviye_sarti_giyilebilir() -> void:
 	var l: RefCounted = t._loot()

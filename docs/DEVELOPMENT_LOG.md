@@ -29,7 +29,7 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 - Neden: kullanıcı eksiklerin hepsini istedi. 25. seviyeden sonra yeni ek yoktu, Cehennem'de düşen nadir eşyanın eklerinin %71'i ilk bölgelerin ekiydi.
 - Dokunulan sistemler: bölge mekaniği (`tales*.gd`), 2. konak, yıkım (pul), mektup, ganimet, özel güçler, yetenek ekranı, denge verisi. Kayda yeni alan yok, `journey.heard` kullanılır.
 - Yolda düzelen eski hatalar: duvara yaslı kahraman aynı karonun içine tıklanınca yerinde sayıyordu (`path_finder.gd`); sonradan konan süs engeli geçidi kapatabiliyordu (`solids.place`); görev nesnesi başka düğmenin üstüne konabiliyordu.
-- Sınama ve sonucu: `tests/run.gd` üç pay 0 hata; `hikaye1_oyun` 42, `hikaye2_oyun` 40 tohumda 0 hata; `hikaye3_oyun` SONUC3. Ekran resimlerine bakıldı.
+- Sınama ve sonucu: `tests/run.gd` üç pay 0 hata; `hikaye1_oyun` 42, `hikaye2_oyun` 40 tohumda 0 hata; `hikaye3_oyun` 24 tohumda 0 hata. Ekran resimlerine bakıldı.
 - Denge (bot; insan denemesi değil; beş kahraman, ikişer tohum, `tools/denge_tur.sh`, ekler kapalı → açık): Cehennem ilk boss 1,8 → 1,4 dk, son boss 1,3 → 1,0 dk, alınan hasar son bossta yarıya iner; Kâbus ilk boss 1,3 → 1,15 dk, son boss 1,4 → 1,05 dk. İlk sayılar daha güçlüydü, kısıldı ve seyreltildi. Final Notice: hesapla bir Hell turunda ortalama 2,3 tane; botta eski benzersizlerle aynı düzeyde, ölçüm gürültülü.
 - Açık kalan: son boss Cehennem'de hedefin (1,5-3 dk) altında kalabilir, boss sayılarına dokunulmadı. Telefon ve zayıf bilgisayarda denenmedi, yeni sesler kulakla dinlenmedi.
 

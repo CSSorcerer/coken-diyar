@@ -10,7 +10,7 @@ const Settings := preload("res://game/scripts/core/settings.gd")
 const CALM := 14.0 ## Bu kadar yakında canavar yoksa (m) sakin sayılır.
 
 static var _map := ""
-static var _files: Array = [] ## Arka iş parçacığında yüklenecek dosyalar (yalnız bilgisayar).
+static var _files: Array = [] ## Önceden yüklenecek dosyalar (yalnız bilgisayar).
 static var _beasts: Array = []
 static var _kept: Array = []
 
@@ -37,14 +37,23 @@ static func _plan(db: Node, next: String) -> void:
 			for path: String in ["models/%s.glb" % kit, "models/%s_sade.glb" % kit, "textures/%s_renk.jpg" % Models.SETS[kit], "textures/%s_kabartma.png" % Models.SETS[kit]]:
 				if ResourceLoader.exists("res://assets/" + path):
 					_files.append("res://assets/" + path)
-					ResourceLoader.load_threaded_request(_files[-1])
+					if _behind():
+						ResourceLoader.load_threaded_request(_files[-1])
 	_beasts = []
 	for id: String in map.get("dusmanlar", []) + [map.get("boss", "")]:
 		if db.has_id(id) and not _beasts.has(db.get_data(id)["model"]) and ResourceLoader.exists("res://assets/models/%s.glb" % db.get_data(id)["model"]):
 			_beasts.append(db.get_data(id)["model"])
 
+## Arka iş parçacığında yüklenebilir mi? Ekransız çizicinin (sınamalar) ağ kimlikleri iş parçacığına güvenli değildir: iki iplik aynı anda
+## ağ kurunca bellek bozulur, motor signal 11 ile çöker. Gerçek çizicide (opengl3) böyle bir bozulma yok.
+static func _behind() -> bool:
+	return DisplayServer.get_name() != "headless"
+
 ## Her çağrıda en çok bir ağır iş.
 static func _work() -> void:
+	if not _behind() and not _files.is_empty():
+		_kept.append(load(_files.pop_front()))
+		return
 	for path: String in _files.duplicate():
 		if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 			_kept.append(ResourceLoader.load_threaded_get(path))

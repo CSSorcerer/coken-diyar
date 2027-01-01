@@ -67,3 +67,4 @@
 - 0.25.9: Oyun iki pencerede ya da sekmede açılınca kayıtlar birbirini ezmiyor: eski pencere kaydedip durur, yenisi oradan sürer.
 - 0.25.10: Satıcı rafında uzun özellikler kesilmeden alt alta yazıyor; klavye ve kol yardım satırı okunur şeritte; büyük haritada adlar birbirine değmiyor.
 - 0.25.11: Kahraman ya da zorluk değiştirdikçe bellek artmıyor.
+- 0.25.12: Bölgeye girerkenki takılma kısaldı; sınamalarda görülen ender motor çökmesinin olası sebebi kaldırıldı.

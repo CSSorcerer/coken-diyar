@@ -408,19 +408,17 @@ func test_esya_uretimi_ve_oranlar() -> void:
 func test_canta_kusanma_ve_tanimlama() -> void:
 	var inv := _inventory(_loot())
 	var staff := {"item": "ITM_009", "nadirlik": "buyulu", "ekler": [["AFX_001", 0.1]], "tanimli": false}
-	check(inv.add(staff) and not inv.equip(0), "tanımlanmamış kuşanıldı")
+	inv.add(staff)
+	check(not inv.equip(0), "tanımlanmamış kuşanıldı")
 	check(not inv.identify(staff), "tomarsız tanımlandı")
 	inv.scrolls = 1
 	check(inv.identify(staff) and inv.equip(0) and inv.equipped["silah"] == staff and inv.bag.is_empty(), "kuşanma")
 	var totals: Dictionary = inv.totals()
 	check(is_equal_approx(totals["silah_hasari"], 3.0) and is_equal_approx(totals["hasar"], 0.1), "toplam: %s" % str(totals))
-	var added := 0
-	while inv.add({"item": "ITM_003", "nadirlik": "siradan", "ekler": [], "tanimli": true}):
-		added += 1
-	check(added == 5, "10x4 çantaya 2x3'ten 5 sığar: %d" % added)
-	check(not inv.unequip("silah") and inv.equipped.has("silah"), "sığmayan eşya çıkarılıp kaybolmamalı")
-	inv.take(0)
-	check(inv.unequip("silah") and not inv.equipped.has("silah"), "yer açılınca çıkmalı")
+	for n in 30: # Çanta dolmaz: satırlar aşağı uzar.
+		inv.add({"item": "ITM_003", "nadirlik": "siradan", "ekler": [], "tanimli": true})
+	check(inv.bag.size() == 30 and inv.rows_used() == 18, "30 adet 2x3 eşya 18 satır tutar: %d" % inv.rows_used())
+	check(inv.unequip("silah") and not inv.equipped.has("silah") and inv.bag.size() == 31, "çantada çok eşya varken de çıkmalı")
 
 func test_esya_gucu_degistirir() -> void:
 	var h := _hero()
@@ -531,13 +529,15 @@ func test_alisveris_ve_sandik() -> void:
 	var prices: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/denge.json"))["fiyat"]
 	var inv := _inventory(l)
 	var stash := _inventory(l)
-	stash.height = 8
 	check(not trade.buy(inv, "can", prices), "parasız alındı")
 	inv.gold = 300
 	check(trade.buy(inv, "can", prices) and trade.buy(inv, "donus", prices) and inv.gold == 220 and inv.potions("can") == 1 and inv.portals == 1, "alım: %d" % inv.gold)
 	var stock: Array[Dictionary] = [{"item": "ITM_007", "nadirlik": "buyulu", "ekler": [], "tanimli": true}]
 	check(trade.buy_item(inv, stock, 0, prices) and stock.is_empty() and inv.gold == 40, "eşya alımı")
-	check(trade.move(inv, 0, stash) and inv.bag.is_empty() and stash.bag.size() == 1 and trade.move(stash, 0, inv), "sandık")
+	trade.move(inv, 0, stash)
+	check(inv.bag.is_empty() and stash.bag.size() == 1, "sandığa")
+	trade.move(stash, 0, inv)
+	check(inv.bag.size() == 1 and stash.bag.is_empty(), "sandıktan")
 	trade.sell(inv, 0, prices)
 	check(inv.gold == 85 and inv.bag.is_empty(), "satış: %d" % inv.gold)
 	inv.add({"item": "ITM_009", "nadirlik": "nadir", "ekler": [], "tanimli": false})
@@ -860,7 +860,8 @@ func test_canta_tasima() -> void:
 	inv.add({"item": "ITM_009", "nadirlik": "siradan", "ekler": [], "tanimli": true})
 	inv.add({"item": "ITM_001", "nadirlik": "siradan", "ekler": [], "tanimli": true})
 	check(inv.place(0, 5, 1) and inv.bag[0]["x"] == 5, "boş yere taşınmalı")
-	check(not inv.place(0, 5, 2) and inv.bag[0]["y"] == 1, "taşan yere konmamalı")
+	check(not inv.place(0, 10, 1) and inv.bag[0]["x"] == 5, "sağdan taşan yere konmamalı")
+	check(inv.place(0, 5, 20) and inv.bag[0]["y"] == 20 and inv.place(0, 5, 1), "aşağıdaki satıra konmalı")
 	check(not inv.place(1, 5, 2) and not inv.place(1, -1, 0) and inv.bag.size() == 2, "dolu yere konmamalı")
 	check(not inv.equip(1, "silah") and inv.equip(0, "silah"), "yanlış yuvaya kuşanılmamalı")
 

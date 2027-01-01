@@ -2,7 +2,7 @@ extends SceneTree
 ## Arayüz ekranlarının oyun içi resimleri: `bash tools/vitrin_arayuz.sh <ekran,ekran|hepsi> <klasör> [dokun] [MAP_xxx] [yazi=2] [renk=1]`.
 ## Ekranlar: baslik ayar okunur tehlike emek emek_metin (KLAVYE=1: klavye çerçevesiyle) hud borc (KAHRAMAN=CHR_005) canta canta2 karakter yetenek yetenek2 gorev gorev2 satici sandik gecit tus ipucu kol yok (arayüzsüz: çizim farkı için) harita harita2 acilis kapanis gecit2 mektup (4. perde: acilis4 gecit4 konakgorev4 konak4 soz4 memur4 yusuf4 elif4 satici4 defter4) (3. perde: acilis3 kapanis3 gecit3 konakgorev3 soz3 mektup3 corba) konakgorev soz olum seviye bolge boss. Her resimde o andaki çizim çağrısını da yazar.
 
-const ALL := ["satici2", "sandik2", "raf2", "hud", "bolge", "seviye", "canta", "canta2", "karakter", "yetenek", "yetenek2", "gorev", "gorev2", "satici", "sandik", "gecit", "dustu", "tus", "ayar", "okunur", "emek", "harita", "harita2", "tezgah", "kumar", "kahraman", "yeni", "yetenek3", "boss", "ipucu", "kol", "acilis", "kapanis", "gecit2", "mektup", "konakgorev", "soz", "olum", "canta_kilit", "satici_kilit", "satici_geri", "geride"]
+const ALL := ["satici2", "sandik2", "raf2", "hud", "bolge", "seviye", "canta", "canta2", "karakter", "yetenek", "yetenek2", "gorev", "gorev2", "satici", "sandik", "gecit", "dustu", "tus", "ayar", "okunur", "emek", "harita", "harita2", "tezgah", "kumar", "kahraman", "yeni", "yetenek3", "boss", "ipucu", "kol", "acilis", "kapanis", "gecit2", "mektup", "konakgorev", "soz", "olum", "canta_kilit", "satici_kilit", "satici_geri", "geride", "canta_cok", "canta_suz", "satici_cok", "sandik_cok", "tezgah_cok"]
 
 var main: Node
 var n := 0
@@ -57,6 +57,31 @@ func _fill() -> void:
 func _open(what: String) -> void:
 	var ui: Node = main.get_node("Ui")
 	match what:
+		"canta_cok", "canta_suz", "satici_cok", "sandik_cok", "tezgah_cok": # Yüzlerce eşya: kaydırılmış, süzülmüş ızgara.
+			for bag: RefCounted in [main.inventory, main.stash]:
+				for k in 300:
+					var item: Dictionary = main.loot.make_item(["siradan", "buyulu", "nadir", "set", "benzersiz"][k % 5], 10 + k % 40)
+					item["tanimli"] = k % 9 != 0
+					bag.add(item)
+				for k in 20:
+					bag.add(main.loot.make_gem("tas"))
+			if what.begins_with("canta"):
+				ui.get_node("Envanter").toggle()
+				ui.get_node("Envanter").set_meta("canta", 1000.0)
+				ui.get_node("Envanter").select({"sira": 60})
+				if what == "canta_suz":
+					ui.get_node("Envanter")._filter("taki")
+			elif what == "tezgah_cok":
+				main.town.screen.bench.set_meta("esya", 3000.0)
+				main.town.screen.bench._page = "yuva"
+				main.town.screen.bench.open()
+				main.town.screen.bench.set_meta("esya", 3000.0)
+				main.town.screen.bench._rebuild()
+			else:
+				main.town.screen.open(what.get_slice("_", 0))
+				main.town.screen.set_meta("canta", 800.0)
+				main.town.screen.set_meta("sandik", 2000.0)
+				main.town.screen._refresh()
 		"canta", "canta2":
 			ui.get_node("Envanter").toggle()
 			if what == "canta2":

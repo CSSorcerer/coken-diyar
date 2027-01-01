@@ -84,7 +84,8 @@ func test_final_yazi_ve_kayit() -> void:
 		item = JSON.parse_string(JSON.stringify(item)) # Kayıttan geri gelen eşya.
 		item["seviye"] = int(item["seviye"])
 		bag.scrolls = 1
-		t.check(bag.add(item) and bag.identify(item), id + " tanımlanamadı")
+		bag.add(item)
+		t.check(bag.identify(item), id + " tanımlanamadı")
 		var told := ItemText.lines(item, bag)
 		t.check(not told.contains("UI_") and not told.contains("{") and told.contains(ItemText._t("UI_FINAL_NOTICE")), "%s ham: %s" % [id, told])
 		t.check(ItemText.lore(item) != "" and ItemText.title(item) != id + "_NAME" and Kit.has(id), id + " adı, sözü ya da simgesi yok")

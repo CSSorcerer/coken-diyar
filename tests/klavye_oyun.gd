@@ -284,6 +284,25 @@ func _screens() -> void:
 	check(panel(main.get_node("Ui/Envanter")) and pad.frame().has_area(), "çantada çerçeve yok")
 	await key(KEY_I)
 	check(not paused, "ekranı açan tuş kapatmalı")
+	# Uzun çanta: aşağı ok görünmeyen satırlara iner, End dibe gider, odak hep görünen bir eşyadadır.
+	for n in 200:
+		bag.add({"item": ["ITM_005", "ITM_013", "ITM_007"][n % 3], "nadirlik": "siradan", "ekler": [], "tanimli": true})
+	await key(KEY_I)
+	await wait(14)
+	var grid: Control = main.get_node("Ui/Envanter")._grid
+	await key(KEY_END)
+	await wait(90)
+	check(grid._bar.value >= grid._bar.max_value - grid._bar.page - 1.0, "End dibe inmedi: %d" % grid._bar.value)
+	await key(KEY_HOME)
+	await wait(90)
+	check(grid._bar.value <= 1.0, "Home başa dönmedi: %d" % grid._bar.value)
+	pad.enter(grid.board._items[0]["dugme"])
+	for k in 30:
+		await key(KEY_DOWN)
+		check(pad.valid() and pad.frame().has_area() and grid.is_ancestor_of(pad.focus), "aşağı okla odak kayboldu (%d)" % k)
+	check(grid._bar.value > 600.0, "aşağı ok çantayı kaydırmadı: %d" % grid._bar.value)
+	await key(KEY_I)
+	bag.bag = bag.bag.slice(0, 26)
 	for row: Array in [["satıcı", func() -> void: main.town.screen.open("satici")], ["sandık", func() -> void: main.town.screen.open("sandik")], ["geçit", main.town.travel_screen.open], ["mektup", main.road.letters.open], ["tezgâh", main.town.screen.bench.open]]:
 		row[1].call()
 		await wait(14)

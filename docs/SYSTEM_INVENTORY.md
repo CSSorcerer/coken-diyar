@@ -82,9 +82,10 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 - **Sınama:** `boss2_oyun.gd`, `boss3_oyun.gd`, `boss4_oyun.gd`, `boss5_oyun.gd`, `boss6_oyun.gd`; `tests/bolum_ekboss.gd`, `bolum_makine.gd`, `bolum_ev.gd`.
 
 ## 7. Envanter ve eşya: çalışıyor
-- **Dosyalar:** `S/items/`, `S/ui/inventory_screen.gd`, `town_screen.gd`, `bench_screen.gd`, `data/items`, `data/run_sozleri.json`.
+- **Dosyalar:** `S/items/`, `S/ui/inventory_screen.gd`, `bag_grid.gd`, `lazy_leaf.gd`, `town_screen.gd`, `bench_screen.gd`, `data/items`, `data/run_sozleri.json`.
 - **Bağlı olduğu:** kahraman, denge. Nitelik, savaş, kayıt, görev ve arayüz ona bağlı.
-- **Koru:** kuşanma geri alması, sınıf sınırı, çanta doluyken ödülün kalması.
+- **Koru:** kuşanma geri alması, sınıf sınırı.
+- **Sınırsız çanta (0.25.1, K-26):** yer bulma `inventory.gd seat` (satır başına bit maskesi); çok eşya `add_all` ile tek seferde konur. `bag_grid.gd` çanta, satıcı ve sandık ızgarasıdır; süzgeç yalnız görünüşü değiştirir. `lazy_leaf.gd` yalnız görünen satırları kurar: bir satırın düğmesi her zaman var sayılmaz. Hız ölçümü `tools/canta_olcum.gd`. **Sınama:** `tests/bolum_canta.gd`, `dokunus_oyun.gd _deep`.
 - **Kilit ve geri alma (0.22.2):** `S/items/item_lock.gd` (eşyada isteğe bağlı `kilit` anahtarı; satılmaz, atılmaz, tezgâhta harcanmaz), `S/items/buyback.gd` (son sekiz satış, satıldığı fiyata; kayda yazılmaz).
 - **Borç:** Eşya sözlüğü birkaç yerde elle kuruluyor.
 
@@ -121,7 +122,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 ## 12. Kasaba, görevler ve hikâye: çalışıyor
 - **Dosyalar:** `S/town/`, `S/quests/`, `S/core/road.gd`, `last_post.gd`, `S/endgame/letters_close.gd`, `data/quests`, `data/npcs`.
 - **Bağlı olduğu:** canavar, bölge, yazılar, kayıt.
-- **Koru:** ödülün çanta doluyken beklemesi, denemeye göre değişen dünya.
+- **Koru:** denemeye göre değişen dünya.
 - **Not:** bu bölüm analizde ayrı bir başlık olarak incelenmedi, bağlantılarıyla görüldü. `quests.gd on_pick` ve `on_use` hiç çağrılmıyor.
 - **Çevre hikâyeleri (GDD 16):** barındıran `S/map/mechanics/tales.gd` (`SETS`: düzen -> dosya). 1. perde `tales_road` (1, 2), `tales_yard` (3, 4, 6), `tales_crypt` (5); 2. perde `tales_forest` (11-13), `tales_grove` (14, 17, 18), `tales_chapel` (15, 16), `tales_hollow` (19, 20), `tales_ring` (21), `S/town/life_boots.gd` (10); 3. perde `tales_mine` (24, 26-29), `tales_vein` (30, 31); 4. perde `tales_wave` (34), `tales_desk` (44), `tales_brass` (38-43). Her yerde: pul `S/wreck/stamps.gd`, `S/fx/found.gd` (45, 46; `denge.json: yikim.pul`). `S/map/cut.gd` pişmiş ağdan oynayan parçayı ayırır.
 - **Koru (hikâye):** oyunu değiştirmez, yolu kesmez; meleğin suretleri `journey.letters`e girmez; sonradan konan engel `solids.place` ile konur (`solids.add` geçidi sınamaz); QST_018 sofrası sürerken görevin nesnesidir.

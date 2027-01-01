@@ -31,8 +31,9 @@ static func buy(inventory: RefCounted, kind: String, prices: Dictionary) -> bool
 
 static func buy_item(inventory: RefCounted, stock: Array[Dictionary], i: int, prices: Dictionary) -> bool:
 	var price := buy_price(stock[i], prices)
-	if inventory.gold < price or not inventory.add(stock[i]):
+	if inventory.gold < price:
 		return false
+	inventory.add(stock[i])
 	inventory.gold -= price
 	stock.remove_at(i)
 	inventory.changed.emit()
@@ -47,12 +48,9 @@ static func sell(inventory: RefCounted, index: int, prices: Dictionary) -> bool:
 	inventory.changed.emit()
 	return true
 
-## Bir çantadan diğerine; sığmazsa yerinde kalır.
-static func move(from: RefCounted, index: int, to: RefCounted) -> bool:
-	if not to.add(from.bag[index]["esya"]):
-		return false
-	from.take(index)
-	return true
+## Bir çantadan diğerine.
+static func move(from: RefCounted, index: int, to: RefCounted) -> void:
+	to.add(from.take(index))
 
 ## Bilge: tanımlanmamış her şeyi ücretsiz açar.
 static func identify_all(inventory: RefCounted) -> int:
@@ -77,14 +75,13 @@ static func restock(loot: RefCounted, prices: Dictionary, hero_level: int) -> Ar
 static func gamble_price(slot: String, prices: Dictionary, hero_level: int) -> int:
 	return int(float(prices["kumar"][slot]) * (1.0 + float(prices["seviye_artisi"]) * 2.0 * hero_level))
 
-## Kumar: yuvası bellidir, ne çıkacağı değil. Tanımsız gelir; boşa giderse {}.
+## Kumar: yuvası bellidir, ne çıkacağı değil. Tanımsız gelir; para yetmezse {}.
 static func gamble(inventory: RefCounted, loot: RefCounted, slot: String, prices: Dictionary, hero_level: int) -> Dictionary:
 	var price := gamble_price(slot, prices, hero_level)
 	if inventory.gold < price:
 		return {}
 	var item: Dictionary = loot.make_item(loot._pick(prices["kumar_oran"]), hero_level + int(prices["stok_pay"]), slot)
-	if not inventory.add(item):
-		return {}
+	inventory.add(item)
 	inventory.gold -= price
 	inventory.changed.emit()
 	return item

@@ -6,9 +6,12 @@ const ItemText := preload("res://game/scripts/items/item_text.gd")
 const ItemTip := preload("res://game/scripts/ui/item_tip.gd")
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const ItemBoard := preload("res://game/scripts/ui/item_board.gd")
+const BagGrid := preload("res://game/scripts/ui/bag_grid.gd")
 const Lock := preload("res://game/scripts/items/item_lock.gd")
 const Detail := preload("res://game/scripts/ui/bag_detail.gd")
 const DRAG_START := 10.0 ## Parmakta üç katı: dokunan parmak birkaç birim kayar.
+const HOLD_MS := 300 ## Uzun çantada parmak dikey kayınca çanta kayar; önce bu kadar bekleyen parmak eşyayı taşır.
+const ROWS := 4 ## Bir bakışta görünen satır.
 const CELL := 68.0
 const BAG_AT := Vector2(522, 96)
 ## Kurye'nin bedeni üstünde yuvalar: baş başa, ayak ayağa denk gelir.
@@ -21,11 +24,15 @@ var can_drop := func() -> bool: return true ## Güvenli yerde yere eşya atılma
 var open_button: Button
 var _panel: Control
 var _tip := ItemTip.new()
-var _board: ItemBoard
+var _board: ItemBoard ## Bedendeki yuvalar.
+var _grid: BagGrid
+var _kind := BagGrid.ALL ## Süzgeç.
 var _slot_rects := {} ## yuva -> Rect2
 var _press := Vector2.INF
+var _press_ms := 0
 var _drag := {} ## Sürüklenen: {"yuva"} ya da {"sira"}
-var _ghost: Button
+var _ghost: Button ## İmleci izleyen eşya; asılı durduğu kutunun dışına da çıkar.
+var _lift: ItemBoard
 var _over := {} ## Farenin üstünde durduğu; L onu kilitler.
 var _selected := {} ## {"yuva": ad} ya da {"sira": i}
 
@@ -49,6 +56,10 @@ func _notification(what: int) -> void:
 		_press = Vector2.INF
 		_rebuild.call_deferred() # Bildirim dağılırken düğüm eklenmez.
 
+func _process(delta: float) -> void:
+	if _panel and not _drag.is_empty() and is_instance_valid(_ghost) and is_instance_valid(_grid):
+		_grid.nudge(_ghost.position + _ghost.size * 0.5, delta)
+
 func toggle() -> void:
 	_tip.close()
 	_drag = {}
@@ -61,6 +72,8 @@ func toggle() -> void:
 	elif not get_tree().paused:
 		get_tree().paused = true
 		_selected = {}
+		_kind = BagGrid.ALL
+		set_meta("canta", 0.0)
 		_build()
 		Kit.enter(_panel)
 
@@ -86,6 +99,7 @@ func _build() -> void:
 	Kit.closer(stage, toggle)
 	Kit.label(stage, tr("UI_BAG"), Vector2(BAG_AT.x + 4, 32), 38, "Baslik")
 	Kit.button(stage, tr("UI_SORT"), Rect2(1036, 6 if Kit.phone else 30, 142, Kit.tall(60)), _act.bind("topla"), "Satir", 20)
+	_tabs(stage)
 	_board = ItemBoard.new(inventory)
 	stage.add_child(_board)
 	for slot: String in Inventory.SLOTS:
@@ -96,13 +110,10 @@ func _build() -> void:
 			var b := _board.add(item, BODY[slot].grow(-5), select.bind({"yuva": slot}))
 			_mark(b, {"yuva": slot})
 			_hook(b, item, {"yuva": slot})
-	_board.grid(BAG_AT, Inventory.WIDTH, Inventory.HEIGHT, CELL)
-	for i in inventory.bag.size():
-		var entry: Dictionary = inventory.bag[i]
-		var item: Dictionary = entry["esya"]
-		var b := _board.add(item, Rect2(BAG_AT + Vector2(entry["x"], entry["y"]) * CELL, Vector2(inventory.size_of(item)) * CELL - Vector2(1, 1)), select.bind({"sira": i}))
-		_mark(b, {"sira": i})
-		_hook(b, item, {"sira": i})
+	_grid = BagGrid.put(stage, inventory, BAG_AT, ROWS, CELL, self, "canta", _kind, func(i: int) -> void: select({"sira": i}), func(b: Button, item: Dictionary, i: int) -> void:
+		if _selected == {"sira": i}:
+			(b.get_parent() as ItemBoard).selected = b
+		_hook(b, item, {"sira": i}))
 	var purse := [inventory.gold, inventory.scrolls, inventory.portals]
 	for k in 3:
 		Kit.label(stage, str(purse[k]), Vector2(98 + k * 142, 592), 24)
@@ -112,6 +123,24 @@ func _build() -> void:
 func _mark(b: Button, what: Dictionary) -> void:
 	if what == _selected:
 		_board.selected = b
+
+## Tür süzgeci: hepsi, silah, zırh, takı, taş ve rün.
+func _tabs(stage: Control) -> void:
+	var n := 0
+	for kind: String in BagGrid.KINDS:
+		var b := Kit.button(stage, "", Rect2(606 + n * 84, 6 if Kit.phone else 30, 82, Kit.tall(60)), _filter.bind(kind), "Satir")
+		b.tooltip_text = tr(BagGrid.KINDS[kind]["ad"])
+		Kit.layer(b, func(ci: Control) -> void:
+			if kind == _kind:
+				Kit.nine(ci, "odak", Rect2(Vector2.ZERO, b.size).grow(1.0))
+			Kit.draw_fit(ci, BagGrid.KINDS[kind]["simge"], Rect2(Vector2.ZERO, b.size).grow(-12.0), Color.WHITE if kind == "hepsi" else Color(Kit.INK, 0.9)))
+		n += 1
+
+func _filter(kind: String) -> void:
+	_kind = kind
+	_selected = {}
+	set_meta("canta", 0.0)
+	_rebuild()
 
 ## Zemin: solda Kurye'nin asılı durduğu deri, sağda çanta ve eşyanın etiketi.
 func _paint(ci: Control) -> void:
@@ -148,20 +177,41 @@ func _on_item_input(event: InputEvent, b: Button, what: Dictionary) -> void:
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			_press = event.global_position
+			_press_ms = Time.get_ticks_msec()
 		else:
 			_press = Vector2.INF
 			if not _drag.is_empty():
+				b.accept_event()
 				_finish_drag.call_deferred()
 	elif event is InputEventMouseMotion and _press != Vector2.INF:
-		if _drag.is_empty() and event.global_position.distance_to(_press) > DRAG_START * (3.0 if Kit.phone else 1.0):
+		var way: Vector2 = event.global_position - _press
+		if _drag.is_empty() and _scrolls(way, what):
+			_press = Vector2.INF # Kutu kayar, eşya yerinde kalır.
+			return
+		if _drag.is_empty() and way.length() > DRAG_START * (3.0 if Kit.phone else 1.0):
 			_drag = what
-			_ghost = b
 			_tip.close()
-			b.z_index = 5
-			b.modulate.a = 0.8
+			_pick_up(b, what)
 		if not _drag.is_empty():
-			b.global_position = event.global_position - b.size * 0.5
-			_board.queue_redraw()
+			_ghost.global_position = event.global_position - _ghost.size * 0.5
+			_lift.queue_redraw()
+		if not _drag.is_empty() or Kit.phone and way.length() > BagGrid.SWIPE * 0.8:
+			b.accept_event() # Eşya taşınırken altındaki çanta kaymasın.
+
+## Dikey kayan parmak çantayı mı kaydırıyor?
+func _scrolls(way: Vector2, what: Dictionary) -> bool:
+	return Kit.phone and what.has("sira") and _grid.can_scroll() and way.length() > BagGrid.SWIPE * 0.8 and absf(way.y) > absf(way.x) and Time.get_ticks_msec() - _press_ms < HOLD_MS
+
+func _pick_up(b: Button, what: Dictionary) -> void:
+	_lift = ItemBoard.new(inventory)
+	_lift.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_lift.z_index = 5
+	Kit.stage(_panel).add_child(_lift)
+	_ghost = _lift.add(_item_of(what), Rect2(Vector2.ZERO, b.size), func() -> void: pass)
+	_ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ghost.modulate.a = 0.85
+	b.modulate.a = 0.25
+	(b.get_parent() as Control).queue_redraw()
 
 ## Bırakılan yere göre: yuva -> kuşan, çanta -> taşı, dışarısı -> yere at.
 func _finish_drag() -> void:
@@ -170,17 +220,18 @@ func _finish_drag() -> void:
 	if _panel == null or what.is_empty() or not is_instance_valid(_ghost):
 		return
 	var center := _ghost.position + _ghost.size * 0.5
-	var corner := (_ghost.position - BAG_AT) / CELL
+	var corner := _grid.cell_of(_ghost.position)
 	if what.has("yuva"):
 		# Kuşanma düğmesi eşyadan büyüktür: imlecin altındaki hücre esas alınır.
-		corner = (center - BAG_AT) / CELL - Vector2(0.5, 0.5)
+		corner = _grid.cell_of(center) - Vector2(0.5, 0.5)
 	var cell := Vector2i(corner.round())
+	var free := _kind == BagGrid.ALL # Süzülmüş görünüşte kareler eşyanın gerçek yeri değildir.
 	_selected = {}
-	if Rect2(BAG_AT, Vector2(Inventory.WIDTH, Inventory.HEIGHT) * CELL).has_point(center):
-		if what.has("sira"):
+	if _grid.view().has_point(center):
+		if what.has("yuva") and inventory.unequip(what["yuva"]):
+			what = {"sira": inventory.bag.size() - 1}
+		if free and what.has("sira"):
 			inventory.place(what["sira"], cell.x, cell.y)
-		elif inventory.unequip(what["yuva"]):
-			inventory.place(inventory.bag.size() - 1, cell.x, cell.y)
 	elif center.x > BAG_AT.x:
 		if what.has("sira") and can_drop.call():
 			_selected = what
@@ -213,6 +264,7 @@ func _act(what: String) -> void:
 	match what:
 		"topla":
 			_selected = {}
+			set_meta("canta", 0.0)
 			inventory.sort()
 		"cikar":
 			inventory.unequip(_selected["yuva"])

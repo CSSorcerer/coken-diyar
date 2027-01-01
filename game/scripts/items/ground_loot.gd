@@ -2,7 +2,6 @@ extends Node3D
 ## Yerdeki ganimet: altın ve tomar yaklaşınca alınır; eşyaya dokunulur (ya da F). Düşüşü, ışığı ve çantaya akışı fx/loot_fx.gd çizer.
 
 signal picked(kind: String)
-signal full
 signal precious ## Benzersiz ya da set eşya düştü.
 signal taken(drop: Dictionary) ## Alındı (silinmeden hemen önce).
 
@@ -100,14 +99,11 @@ func collect_near() -> void:
 			picked.emit(kind)
 		i -= 1
 
-func pick(i: int) -> bool:
-	if not inventory.add(drops[i]["veri"]["esya"]):
-		full.emit()
-		return false
+func pick(i: int) -> void:
+	inventory.add(drops[i]["veri"]["esya"])
 	taken.emit(drops[i])
 	_remove(i)
 	picked.emit("esya")
-	return true
 
 func nearest_item(reach: float) -> int:
 	var best := -1

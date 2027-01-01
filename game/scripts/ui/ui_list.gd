@@ -16,8 +16,7 @@ static func scroll(parent: Control, rect: Rect2) -> ScrollContainer:
 
 ## Elle dizilen satırlar için kayan sayfa: `tall` boyunda boş bir yaprak döner.
 ## Ekran yeniden kurulunca kaldığı yerden sürer (`host`: ekran, `key`: hangi liste).
-static func page(parent: Control, rect: Rect2, tall: float, host: Node, key: String) -> Control:
-	var leaf := Control.new()
+static func page(parent: Control, rect: Rect2, tall: float, host: Node, key: String, leaf := Control.new()) -> Control:
 	leaf.custom_minimum_size = Vector2(rect.size.x - 14.0, tall)
 	leaf.mouse_filter = Control.MOUSE_FILTER_PASS
 	var s := scroll(parent, rect)
@@ -26,6 +25,12 @@ static func page(parent: Control, rect: Rect2, tall: float, host: Node, key: Str
 	bar.max_value = maxf(tall, rect.size.y)
 	bar.page = rect.size.y
 	bar.value = float(host.get_meta(key, 0.0))
+	if tall > rect.size.y * 8.0: # Çok uzun listede tutamaç incelip yakalanmaz olmasın.
+		for state: String in ["grabber", "grabber_highlight", "grabber_pressed"]:
+			var skin: StyleBox = bar.get_theme_stylebox(state).duplicate()
+			skin.content_margin_top = 24.0
+			skin.content_margin_bottom = 24.0
+			bar.add_theme_stylebox_override(state, skin)
 	bar.value_changed.connect(func(v: float) -> void: host.set_meta(key, v))
 	return leaf
 

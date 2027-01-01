@@ -17,7 +17,6 @@ var said := {}
 var restarts := 0
 var next_quit := 0
 var count_deaths := 0
-var full_tried := {}
 var _where := ""
 var _stood := Vector3.ZERO
 var _stuck := 0
@@ -423,18 +422,6 @@ func _talk(id: String) -> void:
 	if main.town.journal._panel == null:
 		return
 	var turning: bool = q.status(id) == "hazir"
-	var gives: bool = turning and ["esya", "tas", "esya_kimlik"].any(func(k: String) -> bool: return q.defs[id]["odul"].has(k))
-	if gives and not full_tried.has(id): # Dolu çantayla ödül: hiçbir şey değişmemeli.
-		full_tried[id] = true
-		var kept: Array = main.inventory.bag.duplicate(true)
-		while main.inventory.add({"item": "ITM_080", "nadirlik": "tas", "ekler": [], "tanimli": true} if main.inventory.items.has("ITM_080") else main.loot.make_gem("tas")):
-			pass
-		var was := [main.inventory.gold, main.hero.skill_points, main.hero.points]
-		main.town.journal.act()
-		if was != [main.inventory.gold, main.hero.skill_points, main.hero.points] or q.status(id) != "hazir" or main.town.journal._panel == null:
-			_bad("dolu çanta ödülü: " + id)
-		main.inventory.bag.assign(kept)
-		main.inventory.changed.emit()
 	main.town.journal.act()
 	if turning and q.status(id) != ("yok" if q.defs[id].has("tekrar") else "bitti"):
 		_bad("görev teslim edilemedi: %s çanta %d" % [id, main.inventory.bag.size()])
@@ -449,9 +436,7 @@ func _in_field() -> void:
 	var at: int = ROUTE.find(main.map_id)
 	if t % 20 == 0:
 		while main.ground_loot.nearest_item(2.4) >= 0 and main.inventory.bag.size() < 24:
-			if not main.ground_loot.pick(main.ground_loot.nearest_item(2.4)):
-				_wear(true)
-				break
+			main.ground_loot.pick(main.ground_loot.nearest_item(2.4))
 		_wear(main.inventory.bag.size() > 14)
 	if t % 60 == 1:
 		wit.survey()

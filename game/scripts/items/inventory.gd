@@ -1,5 +1,6 @@
 extends RefCounted
 ## Çanta (ızgara), kuşanılanlar, altın ve tanıma tomarı.
+## Çanta dolmaz: genişliği sabittir, satırları gerektikçe aşağı uzar. Sandık da aynı sınıftır.
 
 signal changed
 
@@ -9,7 +10,7 @@ const ClassGear := preload("res://game/scripts/items/class_gear.gd")
 const Parked := preload("res://game/scripts/items/parked.gd")
 const AFFIX_LEVEL := 0.75 ## Ekin istediği seviye, çıktığı seviyenin bu kadarıdır.
 const WIDTH := 10
-const HEIGHT := 4
+const FULL_ROW := (1 << WIDTH) - 1
 const SLOTS := ["silah", "yan_el", "baslik", "zirh", "eldiven", "kemer", "ayakkabi", "yuzuk1", "yuzuk2", "muska"]
 
 var items := {} ## ITM kimliği -> veri.
@@ -17,11 +18,10 @@ var affixes := {}
 var sets := {} ## SET kimliği -> veri.
 var bag: Array[Dictionary] = [] ## {"esya": örnek, "x": int, "y": int}
 var equipped := {} ## yuva -> örnek
-var parked: Array = [] ## Kayıtta olup bu sürümün tanımadığı ya da sığmayan eşyalar (parked.gd); oyunda görünmez, kayda geri yazılır.
+var parked: Array = [] ## Kayıtta olup bu sürümün tanımadığı eşyalar (parked.gd); oyunda görünmez, kayda geri yazılır.
 var gold := 0
 var scrolls := 0
 var portals := 0 ## Dönüş tomarı.
-var height := HEIGHT ## Sandık daha yüksek.
 var belt: Array[String] = [] ## "can" / "mana"
 var belt_size := 4
 var words: Array = [] ## Rün sözleri (data/run_sozleri.json).
@@ -32,30 +32,63 @@ func size_of(item: Dictionary) -> Vector2i:
 	var s: Array = items[item["item"]]["boyut"]
 	return Vector2i(int(s[0]), int(s[1]))
 
-func _fits(at: Vector2i, size: Vector2i) -> bool:
-	if at.x + size.x > WIDTH or at.y + size.y > height:
+## Satır satır dolu kareler: her satır WIDTH bitlik bir maske. `skip`: sayılmayan eşyanın sırası.
+func _taken(skip := -1) -> PackedInt32Array:
+	var rows := PackedInt32Array()
+	for i in bag.size():
+		if i != skip:
+			_mark(rows, Vector2i(bag[i]["x"], bag[i]["y"]), size_of(bag[i]["esya"]))
+	return rows
+
+static func _mark(rows: PackedInt32Array, at: Vector2i, size: Vector2i) -> void:
+	if rows.size() < at.y + size.y:
+		rows.resize(at.y + size.y)
+	for y in range(at.y, at.y + size.y):
+		rows[y] |= ((1 << size.x) - 1) << at.x
+
+static func _open_at(rows: PackedInt32Array, at: Vector2i, size: Vector2i) -> bool:
+	if at.x < 0 or at.y < 0 or at.x + size.x > WIDTH:
 		return false
-	var rect := Rect2i(at, size)
-	for entry in bag:
-		if rect.intersects(Rect2i(Vector2i(entry["x"], entry["y"]), size_of(entry["esya"]))):
+	var mask := ((1 << size.x) - 1) << at.x
+	for y in range(at.y, mini(at.y + size.y, rows.size())):
+		if rows[y] & mask:
 			return false
 	return true
 
-## İlk uyan yere koyar.
-func add(item: Dictionary) -> bool:
-	var ok := _put(item)
-	if ok:
-		changed.emit()
-	return ok
+## İlk uyan yeri bulur ve doldurur; yer yoksa yeni satır açılır. Çok eşya art arda konurken `hints` (boy -> ilk bakılacak satır) baştan aramayı önler.
+static func seat(rows: PackedInt32Array, size: Vector2i, hints := {}) -> Vector2i:
+	var y: int = hints.get(size, 0)
+	while true:
+		if y >= rows.size() or rows[y] & FULL_ROW != FULL_ROW:
+			for x in WIDTH - size.x + 1:
+				if _open_at(rows, Vector2i(x, y), size):
+					_mark(rows, Vector2i(x, y), size)
+					hints[size] = y
+					return Vector2i(x, y)
+		y += 1
+	return Vector2i.ZERO
 
-func _put(item: Dictionary) -> bool:
-	var size := size_of(item)
-	for y in height:
-		for x in WIDTH:
-			if _fits(Vector2i(x, y), size):
-				bag.append({"esya": item, "x": x, "y": y})
-				return true
-	return false
+## Eşyaların kapladığı satır sayısı.
+func rows_used() -> int:
+	var used := 0
+	for entry in bag:
+		used = maxi(used, int(entry["y"]) + size_of(entry["esya"]).y)
+	return used
+
+## İlk uyan yere koyar; her zaman yer vardır.
+func add(item: Dictionary) -> void:
+	add_all([item])
+
+func add_all(list: Array) -> void:
+	_put_all(list)
+	changed.emit()
+
+func _put_all(list: Array) -> void:
+	var rows := _taken()
+	var hints := {}
+	for item: Dictionary in list:
+		var at := seat(rows, size_of(item), hints)
+		bag.append({"esya": item, "x": at.x, "y": at.y})
 
 func take(index: int) -> Dictionary:
 	var item: Dictionary = bag.pop_at(index)["esya"]
@@ -82,35 +115,31 @@ func accepts(slot: String, item: Dictionary) -> bool:
 ## Çantadaki eşyayı başka hücreye taşır; yer doluysa yerinde kalır.
 func place(index: int, x: int, y: int) -> bool:
 	var entry: Dictionary = bag[index]
-	bag.remove_at(index)
-	var ok := x >= 0 and y >= 0 and _fits(Vector2i(x, y), size_of(entry["esya"]))
+	var ok := _open_at(_taken(index), Vector2i(x, y), size_of(entry["esya"]))
 	if ok:
 		entry["x"] = x
 		entry["y"] = y
-	bag.insert(index, entry)
 	return ok
 
-## Çantadakini kuşanır; yuvadaki eşya çantaya döner. Sığmazsa hiçbir şey değişmez.
+## Çantadakini kuşanır; yuvadaki eşya çantaya döner.
 func equip(index: int, wanted := "") -> bool:
-	var entry: Dictionary = bag[index]
-	var item: Dictionary = entry["esya"]
+	var item: Dictionary = bag[index]["esya"]
 	if not item["tanimli"]:
 		return false
 	var slot := slot_for(item) if wanted == "" else wanted
 	if not SLOTS.has(slot) or not accepts(slot, item) or not usable(item):
 		return false
-	var old: Dictionary = equipped.get(slot, {})
 	bag.remove_at(index)
-	if not old.is_empty() and not add(old):
-		bag.insert(index, entry)
-		return false
+	if equipped.has(slot):
+		_put_all([equipped[slot]])
 	equipped[slot] = item
 	changed.emit()
 	return true
 
 func unequip(slot: String) -> bool:
-	if not equipped.has(slot) or not add(equipped[slot]):
+	if not equipped.has(slot):
 		return false
+	_put_all([equipped[slot]])
 	equipped.erase(slot)
 	changed.emit()
 	return true
@@ -197,19 +226,12 @@ func worn_pieces(set_id: String) -> int:
 	return equipped.values().filter(func(item: Dictionary) -> bool:
 		return items[item["item"]].get("set", "") == set_id and usable(item)).size()
 
-## Çantayı toplar: büyükten küçüğe, aynı yuvadakiler yan yana. Sığmazsa eski hâli kalır.
-func sort() -> bool:
-	var before := bag.duplicate(true)
-	var order: Array = bag.map(func(e: Dictionary) -> Dictionary: return e["esya"])
-	order.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return _rank(a) < _rank(b))
+## Çantayı toplar: büyükten küçüğe, aynı yuvadakiler yan yana.
+func sort() -> void:
+	var order: Array = bag.map(func(e: Dictionary) -> Array: return [_rank(e["esya"]), e["esya"]])
+	order.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
 	bag.clear()
-	for item: Dictionary in order:
-		if not _put(item):
-			bag.assign(before)
-			changed.emit()
-			return false
-	changed.emit()
-	return true
+	add_all(order.map(func(row: Array) -> Dictionary: return row[1]))
 
 func _rank(item: Dictionary) -> String:
 	var size := size_of(item)

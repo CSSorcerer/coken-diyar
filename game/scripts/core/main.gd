@@ -180,7 +180,6 @@ func _setup_loot(denge: Dictionary) -> void:
 	stash.items = loot.items
 	stash.affixes = loot.affixes
 	stash.sets = inventory.sets
-	stash.height = 8
 	ground_loot.player = player
 	ground_loot.camera = camera
 	ground_loot.inventory = inventory

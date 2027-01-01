@@ -86,7 +86,6 @@ UI_IDENTIFY,Identify
 UI_UNKNOWN,Unidentified
 UI_SCROLLS,Scrolls
 UI_GOLD,Gold
-UI_BAG_FULL,Bag is full
 UI_EQUIPPED,Equipped
 UI_SLOT_SILAH,Weapon
 UI_SLOT_YAN_EL,Off hand
@@ -226,7 +225,7 @@ ITM_021_NAME,Night Shift Gloves
 ITM_022_NAME,Night Shift Belt
 SET_001_NAME,Night Shift
 UI_SET_PIECES,pieces
-UI_BAG_HINT,"Click an item to read its tag. Right-click equips, dragging moves it; let go outside the bag and it falls to the ground. Middle-click or L locks it: no selling, no dropping."
+UI_BAG_HINT,"Click an item to read its tag. Right-click equips, dragging moves it; let go outside the bag and it falls to the ground. The bag never fills; scroll down for the rest. Middle-click or L locks it: no selling, no dropping."
 UI_SELL_FOR,Sells for
 MAP_009_NAME,Graveyard Road
 UI_MAP,Map
@@ -716,6 +715,11 @@ UI_SOCKETS,Sockets
 UI_SOCKET_EMPTY,empty
 UI_IF_WORN,If equipped:
 UI_SORT,Sort
+UI_FILTER_ALL,All items
+UI_FILTER_ARMS,Arms
+UI_FILTER_ARMOUR,Armour
+UI_FILTER_JEWELLERY,Jewellery
+UI_FILTER_GEMS,Gems & runes
 UI_BENCH,Workbench
 UI_GAMBLE,Sealed bundles
 UI_BENCH_HINT,What is set into a socket stays there.
@@ -899,7 +903,7 @@ UI_STAT_KIS_YOLU,Slow from Road skills
 UI_ACT_SKILL_3,Skill 3
 UI_ACT_SKILL_4,Skill 4
 UI_FX_BAGLI,Held fast: dash to break free
-UI_BAG_HINT_TOUCH,Tap an item to read its tag. A locked item cannot be sold or dropped.
+UI_BAG_HINT_TOUCH,Tap an item to read its tag. Swipe to look deeper into the bag; hold an item for a moment to carry it. A locked item cannot be sold or dropped.
 UI_LEVEL_UP,Level gained
 UI_GATE,Portal
 UI_BELT,Potions (health + mana)
@@ -2111,7 +2115,6 @@ UI_OFFICE_WHICH,Which floor?
 UI_OFFICE_DEEPEST,Deepest floor: %d
 UI_OFFICE_NOTES,annotations: %d
 UI_OFFICE_HANDED,"The Night Clerk slides your parcel across: %d items, %d gold."
-UI_OFFICE_KEPT,%d would not fit. The Clerk is holding them; make room and come back to the desk.
 QST_026_WAIT,"The stone lies beyond the tower. When a floor is done, go down or take your parcel and leave. Both are in order."
 LETTERS_CLOSE_TITLE,All Delivered
 LETTERS_CLOSE,"Twenty-four letters. Every one late, and every one read. The Night Clerk turns the register round to face you. The last column has always been empty. It is headed: Arrived. The Clerk holds out the pen, and for once has nothing to add."
@@ -2205,7 +2208,6 @@ TALE_K_FOTO,Three family portraits. The same person is missing from each: the on
 UI_MOVE,Move
 UI_SELL,Sell
 UI_BELT_FULL,Belt is full
-UI_STASH_FULL,Stash is full
 UI_DROP_TOWN,Not in town
 UI_CARE,Saves & report
 UI_CARE_EXPORT,Save to a file

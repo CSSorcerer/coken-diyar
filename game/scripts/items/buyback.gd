@@ -16,10 +16,11 @@ func sell(inventory: RefCounted, index: int, prices: Dictionary) -> bool:
 	goods.resize(mini(goods.size(), int(prices["geri_al"])))
 	return true
 
-## Para ya da yer yoksa hiçbir şey değişmez.
+## Para yoksa hiçbir şey değişmez.
 func buy(inventory: RefCounted, i: int) -> bool:
-	if i < 0 or i >= goods.size() or inventory.gold < goods[i]["fiyat"] or not inventory.add(goods[i]["esya"]):
+	if i < 0 or i >= goods.size() or inventory.gold < goods[i]["fiyat"]:
 		return false
+	inventory.add(goods[i]["esya"])
 	inventory.gold -= goods[i]["fiyat"]
 	goods.remove_at(i)
 	inventory.changed.emit()

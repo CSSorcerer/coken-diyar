@@ -24,6 +24,14 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
+### 2027-01-01, 0.25.1: Sınırsız çanta ve sandık
+- Yapılan: çanta ve sandık dolmaz, satırlar aşağı uzar, ekran kaydırılır; tür süzgeci ve topla düğmesi (çanta, satıcı, sandık). "Bag is full" yolları kalktı. Sığmadığı için kayıtta bekleyen eşyalar çantaya döner.
+- Neden: kullanıcı oyuncuların çanta sıkıntısı çekmemesini istedi. Sandık ve süzgeç Geliştirme'nin yorumu.
+- Dokunulan sistemler: eşya, satıcı, geri alma, kumar, görev ödülü, Dead Letter Office kolisi, yerden toplama, çanta, satıcı, sandık ve tezgâh ekranları.
+- Sınama ve sonucu: yeni `tests/bolum_canta.gd`; `dokunus_oyun.gd`ye parmakla kaydırma, bekleyip taşıma ve süzgeç eklendi. "Dolu çantada bir şey değişmez" diyen eski sınamalar yeni kurala çevrildi (dolu çanta artık yok). Sonuçlar PR'da.
+- Ölçüm (bu makine, `tools/canta_olcum.gd`): 500 eşyada çanta 9 ms, kayıt 4 ms / 58 KB; 2000 eşyada 12 ms, 16 ms / 233 KB.
+- Açık kalan: gerçek telefonda ve zayıf bilgisayarda denenmedi.
+
 ### 2027-01-01, 0.25.0: Yazılı olup yapılmamış içerik: çevre hikâyeleri, Final Notice, yüksek ekler, altınla sıfırlama
 - Yapılan: GDD 16 tablosunun eksik satırları (1-6, 10-21, 24, 26-31, 34, 40, 44-46) süsü, tepkisi, izi ve sesiyle oyunda. Yalnız Hell'den düşen altı Final Notice eşyası (ITM_240-245). 30 yeni ek (AFX_070-099, seviye 32-49). Puan sıfırlamanın ilki ücretsiz, sonrakiler altınla. GAME_DESIGN bölüm 16'daki eskimiş hata satırı düzeldi.
 - Neden: kullanıcı eksiklerin hepsini istedi. 25. seviyeden sonra yeni ek yoktu, Cehennem'de düşen nadir eşyanın eklerinin %71'i ilk bölgelerin ekiydi.

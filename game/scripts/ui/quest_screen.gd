@@ -38,7 +38,6 @@ func act() -> void:
 	elif quests.turn_in(offered, main.hero, main.inventory, main.loot):
 		_thanks = offered
 	else:
-		Kit.label(Kit.stage(_panel), tr("UI_BAG_FULL"), Vector2(420, 654), 26, "Baslik")
 		return
 	get_node("/root/Audio").play("SFX_006", 0.9)
 	var story := offered + ("_DONE" if _thanks != "" else "_TOLD")

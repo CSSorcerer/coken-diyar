@@ -142,7 +142,8 @@ func _odd(what: int, p: Node3D, s: RefCounted) -> void:
 			var kinds: Array = main.loot.base_items()
 			var item: Dictionary = main.loot.make_item(["siradan", "buyulu", "nadir", "set", "benzersiz"][rng.randi() % 5], rng.randi_range(1, 60))
 			item["tanimli"] = true
-			if not kinds.is_empty() and main.inventory.add(item):
+			if not kinds.is_empty() and rng.randf() < 0.9:
+				main.inventory.add(item)
 				main.inventory.equip(main.inventory.bag.size() - 1)
 			elif not main.inventory.bag.is_empty():
 				main.inventory.take(0)

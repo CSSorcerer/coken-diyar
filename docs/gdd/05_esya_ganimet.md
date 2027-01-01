@@ -9,7 +9,8 @@ Veri: `data/items/` (taban), `data/affixes/` (ek), oranlar `data/denge.json: gan
 | set | yeşil | parça bonusları |
 | benzersiz | altın | sabit adlı özellikler |
 
-- **Envanter:** 10x4 ızgara; eşyalar 1x1, 1x3, 2x2, 2x3 yer kaplar. **Sandık:** kasabada, 10x8.
+- **Envanter:** 10 kare geniş, aşağı doğru sınırsız ızgara (K-26); bir bakışta 4 satır görünür, kaydırılır. Eşyalar 1x1 ile 2x3 arası yer kaplar. **Sandık:** kasabada, aynı kural, 8 satır görünür. Süzgeç: hepsi, silah, zırh, takı, taş ve rün.
+- Kaydırma: tekerlek, çubuk, parmak, kolun sağ çubuğu, Page Up / Down. Telefonda dikey kayan parmak çantayı kaydırır, yana çeken ya da önce biraz bekleyen parmak eşyayı taşır.
 - Mavi ve üstü **tanımlanmamış** düşer; Tanıma Tomarı veya kasabadaki bilge açar.
 - **Altın:** yerden kendiliğinden toplanır. Satıcıdan iksir, tomar, eşya alınır; eşya satılır.
 - **İksir kemeri:** 4 yuva (can, mana).

@@ -100,7 +100,8 @@ func _draw_front() -> void:
 	_draw_exit_arrow()
 	var h: RefCounted = player.health
 	for k in 2:
-		Kit.write(_front, _center(k * 2 - 1) + Vector2(-60, 8), str(ceili(h.hp) if k == 0 else floori(h.mana)), 120, 20, Color(1, 0.95, 0.88, 0.92))
+		var low := minf(8.0, 23.0 - Kit.px(14) * 0.8) if k == 1 and _res.has("renk") else 8.0 # Büyük yazıda kaynağın adı sayıya değmez.
+		Kit.write(_front, _center(k * 2 - 1) + Vector2(-60, low), str(ceili(h.hp) if k == 0 else floori(h.mana)), 120, 20, Color(1, 0.95, 0.88, 0.92))
 	if _res.has("renk"): # Mana değilse adı da yazar.
 		Kit.write(_front, _center(1) + Vector2(-60, 26), tr(_res["ad"]), 120, 14, Color(Color(_res["renk"][2] as String), 0.95))
 	_belt.write_on(_front)

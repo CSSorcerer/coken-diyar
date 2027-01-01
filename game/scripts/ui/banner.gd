@@ -38,10 +38,15 @@ func _process(delta: float) -> void:
 static func fade(left: float, whole: float) -> float:
 	return clampf(minf((whole - left) / 0.35, left / 0.7), 0.0, 1.0)
 
+## Ortadaki büyük haritanın üstüne bölge adı yazılmaz.
+func _map_open() -> bool:
+	var map: Control = get_tree().get_first_node_in_group("harita")
+	return map != null and map.visible and map.big
+
 func _draw() -> void:
 	if _level_left > 0.0:
 		_draw_level()
-	elif _place_left > 0.0:
+	elif _place_left > 0.0 and not _map_open():
 		var a := fade(_place_left, PLACE_TIME)
 		var grow := (PLACE_TIME - _place_left) * 5.0
 		var y := size.y * (0.42 if main.town.quest_button.visible else 0.3) # Konuşma düğmelerinin altında.

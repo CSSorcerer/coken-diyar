@@ -62,3 +62,4 @@
 - 0.25.4: Ölünce yerde bekleyen altın ve yaralı boss geri dönünce yerinde; tarayıcıda geçit taşı ve yerdeki ganimet artık dokusuz kalmaz; görev ekranı ve çan tuzağı düzeldi.
 - 0.25.5: Lost Property yeniden açık; kapanış yazısı oyun kapansa da kaybolmaz; su perdesi, hücum, silah ve süreli yetenekler yavaş aygıtta da aynı işler.
 - 0.25.6: Aynı set yüzüğü iki kez sayılmaz; taş ve rün seviye şartını yazar ve eşyayı giyilmez yapacaksa takılmaz; karakter kartındaki sayılar gerçekle aynı; Parcel damage eki yalnız Courier'a düşer.
+- 0.25.7: Donan canavar bembeyaz değil buz mavisi; gömülü canavarın adı pusuyu ele vermiyor; büyük yazıda kaynak adı küredeki sayıya binmiyor.

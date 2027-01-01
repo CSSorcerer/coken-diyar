@@ -24,6 +24,14 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
+### 2027-01-01, 0.25.7: Görüntü ve tarayıcı (baştan sona test, son parça)
+- Yapılan: T35-T37 (bak SYSTEM_INVENTORY).
+- Neden: kullanıcı baştan sona test istedi.
+- Dokunulan sistemler: canavar renkleri, adlar, küre yazısı.
+- Sınama ve sonucu: `bolum_kare.gd`ye iki sınama; ikisi de eski kodda düşüyor, şimdi geçiyor. Canlı 0.25.4 masaüstü Chromium'da 2000 eşyalık kayıtla açıldı: köy, çanta, kaydırma, kapama ve tarayıcıdaki kayıt (239 KB) çalışıyor, konsolda hata yok.
+- Sınama notu: `ekran_duzen.gd` söz ekranlarında "SECOND ATTEMPT" etiketini ekran dışında sayar; eğik çizimin yerini bilmediği için, önceki sürümde de aynı.
+- Açık kalan: T38. Resmine bakılmayanlar: orta ve düşük kalitede bölgeler, dövüş anındaki bosslar, tuzak ve yıkım sahneleri, Kâbus ve Cehennem özellikleri. Çizim kartı olmayan makinede kare hızı ölçülemedi; gerçek telefon ve bilgisayar denenmedi.
+
 ### 2027-01-01, 0.25.6: Eşya sayıları (baştan sona test, 5. parça)
 - Yapılan: T28-T32 (bak SYSTEM_INVENTORY).
 - Neden: kullanıcı baştan sona test istedi.

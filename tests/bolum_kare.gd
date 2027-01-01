@@ -120,3 +120,35 @@ func test_silah_hizi_her_karede_ayni() -> void:
 		count[fps] = a.fired
 	t.check(absi(count[144.0] - count[15.0]) <= 2 and count[60.0] > 10, "20 sn'de atış sayısı: %s" % count)
 	db.free()
+
+## 0.95'i aşan parlaklığı gölgelendirici "darbe" sayıp gövdeyi düz beyaza boyar: kalıcı renkler bunun altında kalmalı.
+func test_kalici_renk_govdeyi_beyaz_yapmaz() -> void:
+	var view: GDScript = load("res://game/scripts/enemies/swarm_view.gd")
+	var paint := FileAccess.get_file_as_string("res://game/shaders/boya.gdshaderinc")
+	t.check("(top - 1.0) / 13.0" in paint and "step(0.95, event)" in paint, "gölgelendiricinin darbe eşiği değişti, bu sınama da değişmeli")
+	var all := {"heykel": view.STATUE_TINT, "sampiyon": view.CHAMPION_TINT}
+	all.merge(view.FX_TINTS)
+	all.merge(view.UNIQUE_TINTS)
+	for kind: String in all:
+		var c: Color = all[kind]
+		t.check((maxf(c.r, maxf(c.g, c.b)) - 1.0) / 13.0 < 0.95, "%s rengi gövdeyi bembeyaz yapıyor: %s" % [kind, c])
+
+## Toprakta bekleyen adlı canavar pususunu adıyla ele vermez; çıkınca adı görünür.
+func test_gomulu_canavarin_adi_gorunmez() -> void:
+	var db: Node = t._db()
+	var s: RefCounted = load("res://game/scripts/enemies/swarm.gd").new()
+	s.defs = db.all("ENM_")
+	s.ground = (load("res://tests/bolum_yetenek.gd") as GDScript).Yard.new()
+	s.limit = 9
+	s.spawn("ENM_001", Vector3.ZERO, 0.0)
+	s.title[0] = "Stone Eater"
+	var view: Node3D = load("res://game/scripts/enemies/danger_view.gd").new()
+	view.setup(s)
+	s.mind[0]["gizli"] = true
+	view._process(0.016)
+	t.check(not view._names[0].visible, "gömülü canavarın adı toprağın üstünde yazıyor")
+	s.mind[0].erase("gizli")
+	view._process(0.016)
+	t.check(view._names[0].visible and view._names[0].text == "Stone Eater", "çıkan canavarın adı görünmüyor")
+	view.free()
+	db.free()

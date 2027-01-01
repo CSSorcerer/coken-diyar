@@ -3,6 +3,7 @@ extends Control
 
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const TileGrid := preload("res://game/scripts/map/tile_grid.gd")
+const GAP := 10.0 ## Yan yana iki adın arası.
 const SEE := 7 ## Kaç karo öteden görülür.
 const SIDES := [[Vector2i(0, -1), 0.0], [Vector2i(0, 1), 0.0], [Vector2i(-1, 0), PI * 0.5], [Vector2i(1, 0), PI * 0.5]]
 
@@ -115,15 +116,19 @@ func _draw() -> void:
 
 func _draw_marks(ground: Node3D, to_map: Callable, area: Rect2) -> void:
 	var names := []
+	var marks: Array[Rect2] = [] ## Adların üstüne binmeyeceği işaretler.
 	if main.town.inside:
 		_mark("gecit", to_map.call(main.town.waypoint_at), 26, area)
+		marks.append(_around(to_map.call(main.town.waypoint_at), 26))
 		if main.town.settlement.gate_at != Vector3.INF:
 			_mark("yer_yol", to_map.call(main.town.settlement.gate_at), 40, area, Kit.WAX)
+			marks.append(_around(to_map.call(main.town.settlement.gate_at), 40))
 		for person: Dictionary in main.town.people:
 			var at: Vector2 = to_map.call(person["konum"])
 			_mark("terazi" if person["veri"]["gorev"] == "satici" else {"sandik": "sandik", "sifaci": "iksir_can", "bilge": "tomar"}.get(person["veri"]["gorev"], "karakter"), at, 26, area)
 			if big:
-				names.append([at + Vector2(-90, 30), tr(person["veri"]["id"] + "_NAME")])
+				names.append([at, tr(person["veri"]["id"] + "_NAME")])
+				marks.append(_around(at, 26))
 	else:
 		for thing: Dictionary in main.get_node("Emanetler").things: # Aranan görev nesnesi.
 			_mark("anahtar", to_map.call(thing["at"]), 30, area)
@@ -132,8 +137,44 @@ func _draw_marks(ground: Node3D, to_map: Callable, area: Rect2) -> void:
 		if main.exit_at != Vector3.INF and seen.has(ground.tile_at(main.exit_at)):
 			_mark("yer_zindan", to_map.call(main.exit_at), 40, area, Kit.WAX)
 	_mark("karakter", to_map.call(main.player.position), 30 if big else 26, area)
+	for row: Array in place_names(names, marks + _thumbs(), area.grow(8)):
+		Kit.write(self, row[0].position + Vector2(0, Kit.font().get_ascent(row[2])), row[1], row[0].size.x + 1.0, 18, Kit.INK, HORIZONTAL_ALIGNMENT_LEFT, false, false, row[3])
+
+static func _around(at: Vector2, edge: float) -> Rect2:
+	return Rect2(at - Vector2(edge, edge) * 0.5, Vector2(edge, edge))
+
+## Telefonda parmağın altındaki düğmeler: ad onların altına yazılmaz.
+func _thumbs() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	if main.touch.visible:
+		for at: Vector2 in main.touch.SKILL_OFFSETS:
+			out.append(_around(main.touch.button_center() + at, main.touch.SKILL_RADIUS * 2.0))
+	return out
+
+## Her ada boş yer: işaretin altı, üstü, yanları; hiçbiri boş değilse yazı biraz küçülür. `names`: [işaretin yeri, ad] -> [kutu, ad, boy, tavan].
+## Kurye'nin işareti hesaba katılmaz: o yürürken adlar yer değiştirmesin.
+static func place_names(names: Array, taken: Array[Rect2], room: Rect2) -> Array:
+	var out := []
 	for row: Array in names:
-		Kit.write(self, row[0], row[1], 180, 18, Kit.INK, HORIZONTAL_ALIGNMENT_CENTER, false, false)
+		var best := []
+		var least := INF
+		for size in range(Kit.px(18), Kit.base(18) - 1, -2):
+			var box := Kit.font().get_string_size(row[1], HORIZONTAL_ALIGNMENT_LEFT, -1, size)
+			for way: Vector2 in [Vector2(0, 1), Vector2(0, -1), Vector2(1, 0), Vector2(-1, 0), Vector2(0.5, 1), Vector2(-0.5, 1), Vector2(0.5, -1), Vector2(-0.5, -1)]:
+				var rect := Rect2(row[0] + way * (box * Vector2(1.0 if way.y == 0.0 else 0.8, 1.0) * 0.5 + Vector2(17, 15)) - box * 0.5, box)
+				var bad := (rect.get_area() - rect.intersection(room).get_area()) * 4.0
+				for other in taken:
+					bad += rect.grow_individual(GAP, 0, GAP, 0).intersection(other).get_area()
+				if bad < least:
+					least = bad
+					best = [rect, row[1], size, box.y + 0.5]
+				if bad <= 0.0:
+					break
+			if least <= 0.0:
+				break
+		out.append(best)
+		taken.append(best[0])
+	return out
 
 func _mark(name: String, at: Vector2, edge: float, area: Rect2, tint := Color.WHITE) -> void:
 	if area.has_point(at):

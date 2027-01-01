@@ -149,14 +149,13 @@ func _build_item(item: Dictionary) -> void:
 		_label(tr("UI_SET_GEM_HINT"), Vector2(466, y), 17, DIM)
 		y += 34.0 if Kit.phone else 26.0
 		var shown := Sockets.loose(inventory)
-		var across := 1 if Kit.phone else 2
 		var high := Kit.tall(60.0) + 2.0
-		var leaf := List.page(_stage, Rect2(452, y, 396, 666.0 - y), high * ceilf(shown.size() / float(across)) + 2.0, self, "tas")
+		var leaf := List.page(_stage, Rect2(452, y, 396, 666.0 - y), high * shown.size() + 2.0, self, "tas")
 		for n in shown.size():
 			var gem: Dictionary = inventory.bag[shown[n]]["esya"]
-			# Sayı başta: dar satır kısalırsa adın sonu gider, değeri okunur.
+			# Sayı başta: göz önce değeri okur.
 			var gift := ", ".join(Array(ItemText.rows(Sockets.gift(inventory.items[gem["item"]], inventory.items[item["item"]]["yuva"]))).map(func(row: String) -> String: return "%s %s" % [row.get_slice(" ", row.get_slice_count(" ") - 1), row.left(row.rfind(" "))]))
-			var b := _row(leaf, Rect2(2 + n % across * 191, n / across * high, 380.0 / across - 2.0, high - 2.0), _insert.bind(shown[n]))
+			var b := _row(leaf, Rect2(2, n * high, 378.0, high - 2.0), _insert.bind(shown[n]))
 			var early: bool = inventory.locks_out(item, gem["item"]) # Takılan taş çıkmaz: eşyayı giyilmez yapacaksa takılmaz.
 			b.disabled = Sockets.Lock.on(gem) or early
 			_goods(b, gem, ItemText.title(gem), tr("UI_LOCKED") if Sockets.Lock.on(gem) else "%s %d" % [tr("UI_NEEDS_LEVEL"), inventory.gem_level(gem["item"])] if early else gift)

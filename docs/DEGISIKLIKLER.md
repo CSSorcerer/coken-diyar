@@ -65,3 +65,4 @@
 - 0.25.7: Donan canavar bembeyaz değil buz mavisi; gömülü canavarın adı pusuyu ele vermiyor; büyük yazıda kaynak adı küredeki sayıya binmiyor.
 - 0.25.8: Yetenek kâğıdı merminin gerçekten değdiği menzili ve yandaşların gerçek vuruş arasını yazar; Slow Wick her ışık yeteneğinde yazdığı kadar yakar.
 - 0.25.9: Oyun iki pencerede ya da sekmede açılınca kayıtlar birbirini ezmiyor: eski pencere kaydedip durur, yenisi oradan sürer.
+- 0.25.10: Satıcı rafında uzun özellikler kesilmeden alt alta yazıyor; klavye ve kol yardım satırı okunur şeritte; büyük haritada adlar birbirine değmiyor.

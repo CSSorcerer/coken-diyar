@@ -89,11 +89,14 @@ static func goods(ci: Control, rows: Array) -> void:
 		var r: Rect2 = row[0].get_rect()
 		var mid := r.position + Vector2(60, r.size.y * 0.5)
 		var wide := r.size.x - 74.0 - (66.0 if row[5] != "" else 0.0)
+		if Kit.phone and Kit.font().get_string_size(row[3], HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x > wide: # Uzun ad iki satır: kesilmez.
+			Kit.write_lines(ci, r.position + Vector2(60, 3.0 + Kit.font().get_ascent(20)), row[3], wide, 18, 2, row[2], "", 50.0, 20)
+			continue
 		Kit.write(ci, mid + Vector2(0, 6 if row[4] == "" else (-5 if Kit.phone else -2)), row[3], wide, 18, row[2], HORIZONTAL_ALIGNMENT_LEFT, false, false)
-		if row[5] != "":
-			Kit.write(ci, r.position + Vector2(r.size.x - 104, r.size.y * 0.5 + 6), row[5], 60, 18, Kit.INK, HORIZONTAL_ALIGNMENT_RIGHT, false, false)
 	for row: Array in rows:
 		var r: Rect2 = row[0].get_rect()
+		if row[5] != "":
+			Kit.write(ci, r.position + Vector2(r.size.x - 104, r.size.y * 0.5 + 6), row[5], 60, 18, Kit.INK, HORIZONTAL_ALIGNMENT_RIGHT, false, false)
 		if row[4] != "":
 			Kit.write(ci, r.position + Vector2(60, r.size.y * 0.5 + (25 if Kit.phone else 17)), row[4], r.size.x - 74.0 - (66.0 if row[5] != "" else 0.0), 14, Color(Kit.INK, 0.72), HORIZONTAL_ALIGNMENT_LEFT, false, false)
 

@@ -47,7 +47,12 @@ func _exit_tree() -> void:
 ## Pencere kapatılırken önce main.gd kaydeder (üst düğüm önce duyar); yazılamadıysa ilk kapatış tutulur.
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		get_tree().auto_accept_quit = not hold_quit()
+		get_tree().auto_accept_quit = not hold_quit() and not _loot_left()
+
+## Yerde değerli eşya kaldıysa sorar; "bırak" denince oyun kapanır.
+func _loot_left() -> bool:
+	var ask := get_tree().current_scene.get_node_or_null("Ui/Geride") if get_tree().current_scene else null
+	return ask != null and ask.hold_quit(get_tree().quit)
 
 ## Yazılamayan kayıt varken ilk çıkışı tutar ve uyarıyı büyütür; uyarı açıkken ikincisi geçer.
 static func hold_quit() -> bool:

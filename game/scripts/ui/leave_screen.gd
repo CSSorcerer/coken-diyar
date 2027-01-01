@@ -1,5 +1,5 @@
 extends Control
-## "Yerde ganimet kaldı": bölge silinmeden (ya da dönülmez olmadan) önce bir kez sorar. Kendiliğinden olan geçişler sormaz.
+## "Yerde ganimet kaldı": bölge silinmeden (ya da dönülmez olmadan), oyun kapanmadan önce bir kez sorar. Kendiliğinden olan geçişler sormaz.
 ## Ne zaman kaybolur: town/reach.gd `abandons`. Hangi nadirlik sayılır, kaç ad yazılır: denge.json `geride`.
 
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
@@ -12,6 +12,8 @@ var main: Node
 var rules := {}
 var _panel: Control
 var _go := Callable()
+var _page := false ## Sayfaya en son söylenen: yerde değerli eşya var mı (web).
+var _look := 0.0
 var _passed := false ## Cevap "bırak" oldu, iş sürüyor: aynı karar yeniden sorulmaz.
 
 func _ready() -> void:
@@ -44,6 +46,26 @@ func stop(go: Callable) -> bool:
 	_build(left)
 	Kit.enter(_panel, "SFX_007")
 	return true
+
+## Oyun kapanırken sorar: yerdeki eşya kayda girmez. Soru açıkken ikinci kapatış geçer, oyuncu hapsolmaz.
+func hold_quit(go: Callable) -> bool:
+	return is_inside_tree() and _panel == null and not main.town.passage.busy and stop(go)
+
+## Web: sekme kapanırken oyun soramaz, soruyu tarayıcı sorar (tools/web/kabuk.html, diyarYerde). Telefon tarayıcıları sormayabilir.
+func _process(delta: float) -> void:
+	_look -= delta
+	if _look > 0.0 or not OS.has_feature("web"):
+		return
+	_look = 0.5
+	_tell_page(not valuables().is_empty())
+
+func _exit_tree() -> void:
+	_tell_page(false)
+
+func _tell_page(left: bool) -> void:
+	if left != _page:
+		_page = left
+		JavaScriptBridge.eval("window.diyarYerde = %s" % str(left), true)
 
 ## Yerde kalan değerliler, en değerlisi başta. Kurye'nin kendi attığı sayılmaz.
 func valuables() -> Array:

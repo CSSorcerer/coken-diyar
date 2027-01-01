@@ -72,6 +72,7 @@ func _run() -> void:
 	await _arena()
 	await _others()
 	await _bag()
+	await _closing()
 	await _shop()
 	print("SONUC: %d hata, %d bakış" % [fails, seen])
 	quit(1 if fails > 0 else 0)
@@ -190,6 +191,37 @@ func _bag() -> void:
 	check(not bag.equipped["silah"].has("kilit"), "kuşanılanın kilidi açılmadı")
 	screen.toggle()
 	await wait()
+
+## Oyun kapanırken: pencerenin çarpısı ve menünün Quit düğmesi. Yerdeki eşya kayda girmez, bir kez sorulur.
+func _closing() -> void:
+	await _field("MAP_009")
+	main.ground_loot.clear()
+	root.propagate_notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
+	check(auto_accept_quit and ask._panel == null, "yerde bir şey yokken kapanış tutuldu")
+	auto_accept_quit = false # Sınama kapanmasın.
+	_drop()
+	root.propagate_notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
+	check(not auto_accept_quit and ask._panel != null and paused, "yerde nadir eşya varken oyun sormadan kapanıyor")
+	root.propagate_notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
+	check(auto_accept_quit, "soru açıkken ikinci kapatış geçmeli")
+	auto_accept_quit = false
+	await _press("Go back", ask)
+	check(ask._panel == null and not paused and main.ground_loot.drops.size() == 1, "geri dönünce oyun sürmeli")
+	# Köydeyken de sahadaki eşya kaybolur.
+	main.town.enter(main.player.position)
+	await wait()
+	main.menu.open(false)
+	await wait()
+	main.menu._quit()
+	check(ask._panel != null and main.menu._panel == null and paused, "menüden çıkarken sorulmadı")
+	await _press("Go back", ask)
+	check(not paused, "menüden çıkış geri alınınca oyun sürmeli")
+	# "Bırak" denince verilen iş çalışır.
+	var went := [0]
+	check(ask.hold_quit(func() -> void: went[0] += 1), "soru açılmadı")
+	await _press("Leave it", ask)
+	check(went[0] == 1 and ask._panel == null, "bırakınca kapanmadı")
+	main.ground_loot.clear()
 
 func _shop() -> void:
 	var bag: RefCounted = main.inventory

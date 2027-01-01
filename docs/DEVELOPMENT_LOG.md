@@ -24,6 +24,13 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
+### 2027-01-01, 0.25.8: Yetenek kâğıdında menzil, ara ve Slow Wick (T15)
+- Yapılan: on yeteneğin yazılan menzili merminin değdiği yere, yandaş ve güvercin araları gerçeğe uyduruldu; SKL_034 yazılan payı tam yakar (K-28).
+- Neden: kullanıcı bilinen açık sorunların tek tek düzeltilmesini istedi.
+- Dokunulan sistemler: yetenek motoru, durum etkileri, yetenek kâğıdı.
+- Sınama ve sonucu: `bolum_yetenek_sayi.gd`ye dört sınama; menzil, ara ve yanık sınamaları eski kodda düşüyor, şimdi geçiyor. `hizli.sh` 535 sınama 0 hata, `yetenek_oyun.gd` geçti. Ölçüm: `tools/yetenek_sayi.gd -- ozel o_t15`.
+- Açık kalan: denge botla yeniden ölçülmedi, boss üstünde ayrıca ölçülmedi; kâğıt gerçek aygıtta görülmedi.
+
 ### 2027-01-01, 0.25.7: Görüntü ve tarayıcı (baştan sona test, son parça)
 - Yapılan: T35-T37 (bak SYSTEM_INVENTORY).
 - Neden: kullanıcı baştan sona test istedi.

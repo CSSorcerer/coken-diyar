@@ -8,6 +8,7 @@ const GUESTS := 8 ## Bunun en çok kadarı geçicidir.
 const BIRTH := 0.55
 const DEATH := 0.9
 const SWING := 0.45 ## Vuruş klibi (MDL_114: attack); darbe %45'inde iner.
+const TEMPO := [0.9, 1.15] ## Her vuruşun arası `ara`nın bu iki katı arasında değişir; kâğıt ortasını yazar.
 const FAR := 11.0 ## Bundan uzak kalan kahramanın yanına uçar.
 
 static func _new(id: String, unit: String, at: Vector3, full: float, left: float, turn: int, guest: bool) -> Dictionary:
@@ -140,7 +141,7 @@ static func _walk(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> 
 			e["yaw"] = lerp_angle(e["yaw"], atan2(goal.x - at.x, goal.z - at.z), minf(delta * 14.0, 1.0))
 			e["yuru"] = 0.0
 			if e["bekle"] <= 0.0:
-				e["bekle"] = w.n(e["id"], "ara", 0.9) * randf_range(0.9, 1.15)
+				e["bekle"] = w.n(e["id"], "ara", 0.9) * randf_range(TEMPO[0], TEMPO[1])
 				_turn(e, "vur")
 			return
 	else: # Kahramanın arkasında, her biri kendi köşesinde; arada durup eşinir.

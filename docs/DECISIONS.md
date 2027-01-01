@@ -6,6 +6,14 @@ Kalıcı kararlar ve sebepleri. En yeni üstte. Bir karar değişirse eskisi sil
 
 **Yeni kayıt biçimi:** numara ve başlık, tarih, kim, karar, sebep, etkilediği sistemler.
 
+## K-28 Slow Wick'in yanığı bir borçtur, yığın değildir
+- **Tarih:** 2027-01-01, 0.25.8. **Kim:** Geliştirme (kullanıcı T15'in düzeltilmesini istedi).
+- **Karar:** SKL_034 ışık hasarının yazılan payını 3 saniyeye yayılan bir toplam olarak ekler (`status.gd apply`, `owed`). Üç yığın sınırına takılmaz, ödenmeden silinmez, başka yanıkları büyütmez ve uzatmaz.
+- **Sebep:** yığın kuralı payı bozuyordu: ışın ve hale payın yaklaşık yarısını, sık atılan Light Chain iki katını yakıyordu. K-27'ye göre yazılan davranış işlemediği için kod düzeldi.
+- **Ölçü (tek kukla, SKL_034 10. seviye, darbe + yanık toplamı):** SKL_030 ışını +%38, SKL_035 halesi +%34, SKL_033 feneri +%7, SKL_019 +%2, beklemesi doldukça atılan SKL_032 −%36. 1. seviyede ışın +%6, SKL_032 −%9.
+- **Menzil ve aralar:** oynanış değişmedi, kâğıt düzeldi. Yazılan menzil merminin değdiği en uzak yerdir (yol ve merminin kalınlığı). Yandaşın arası ortalamadır. Güvercinde yazan, iki dalış arası dinlenmedir; dalışın yolu hedefe göre eklenir.
+- **Etkiler:** Kurye'nin fener ağacı, yetenek kâğıdı. Yeniden denge ölçümü yapılmadı.
+
 ## K-27 Kâğıt ile oyun çelişince güç korunur
 - **Tarih:** 2027-01-01, 0.25.3. **Kim:** Geliştirme (kullanıcı hataların bulunmasını istedi, denge değişikliği istemedi).
 - **Karar:** Yazılan davranış hiç işlemiyorsa (menzil, blok, mum) ya da bedelsiz işliyorsa kod düzelir. Kod bilinçli bir kuralı uyguluyor ve kâğıt onu söylemiyorsa (yığılma, sersemliğin kendi darbesini büyütmesi) kâğıt düzelir.

@@ -68,7 +68,7 @@ func _allowed(at: Vector3) -> bool:
 		return false
 	if not room.is_solid(at) or not room.solids.hit(at, 0.05).is_empty() or at.distance_to(main.start_at) < APART or at.distance_to(main.exit_at) < 4.0:
 		return false
-	if _by_tale(at):
+	if _by_tale(at) or main.traps.danger(at): # Mantarın ya da çanın dibindeki nesne hem görünmez hem can yakar.
 		return false
 	# Bulunanların izi de yer tutar: aynı mezara iki kez gidilmez.
 	return host.get_children().all(func(n: Node3D) -> bool: return n.position.distance_to(at) > APART or n.is_queued_for_deletion())

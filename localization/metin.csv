@@ -151,7 +151,7 @@ UI_SCROLL_TP,Portal scroll
 UI_STASH,Stash
 UI_PORTAL_BACK,Back to the field
 QST_001_NAME,Clear the Graveyard
-QST_001_DESC,Slay 15 monsters in the graveyard.
+QST_001_DESC,Slay 15 monsters beyond the village.
 QST_002_NAME,The Shining Ones
 QST_002_DESC,Slay 3 champion monsters.
 QST_003_NAME,Silence the Watchers
@@ -743,6 +743,8 @@ UI_BLOCKED,Blocked
 UI_LAST_BREATH,Not yet.
 UI_WHERE_FELL,Where you fell
 UI_MAGIC_ITEM,Magic item
+UI_SET_ITEM,Set item
+UI_UNIQUE_ITEM,Unique item
 UI_HEROES,Heroes
 UI_BACK,Back
 UI_TIME_PLAYED,Time played

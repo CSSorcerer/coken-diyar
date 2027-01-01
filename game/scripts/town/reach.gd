@@ -71,9 +71,9 @@ func text() -> String:
 
 # --- Sahada kalan ganimet ---
 
-## Oraya gidilince saha yeniden mi kurulur? (town.travel)
+## Oraya gidilince saha yeniden mi kurulur? (town.travel) Düştüğü yere dönen, yerdeki altınını ve yaraladığı boss'u bulur: hedefi kalmamış görev orada bölgeyi sıfırlamaz.
 func rebuilds(map: String) -> bool:
-	return map != main.map_id or not Acts.extra_of(Db, map).is_empty() and main.swarm_view.swarm.boss_index() < 0 or main.road.office.waiting and map == main.road.office.MAP or main.quests.starved(map, Db.get_data(map).get("dusmanlar", []), main.swarm_view.swarm)
+	return map != main.map_id or not Acts.extra_of(Db, map).is_empty() and main.swarm_view.swarm.boss_index() < 0 or main.road.office.waiting and map == main.road.office.MAP or map != town.fallen and main.quests.starved(map, Db.get_data(map).get("dusmanlar", []), main.swarm_view.swarm)
 
 func at_office_door() -> bool:
 	return not town.inside and main.road.office.n > 0 and main.road.office.cleared

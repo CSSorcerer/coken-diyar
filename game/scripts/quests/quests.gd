@@ -105,6 +105,8 @@ func starved(map: String, types: Array, swarm: RefCounted) -> bool:
 			continue
 		if not maps_of(id).is_empty() and not maps_of(id).has(map):
 			continue
+		if goal == "sampiyon" and swarm.boss_index() >= 0: # Arenada şampiyon hiç doğmaz: yaralı boss boşuna iyileşmesin.
+			continue
 		if not range(swarm.count()).any(func(i: int) -> bool: return goal == "" or swarm.kind[i] == goal or goal == "sampiyon" and swarm.champion[i] > 0):
 			return true
 	return false

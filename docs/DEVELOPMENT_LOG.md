@@ -24,6 +24,13 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
+### 2027-01-01, 0.25.8: Kahraman ve zorluk değişiminde bellek geri dönüyor (T27)
+- Yapılan: birbirini tutan altı RefCounted halkası bulundu; sahne kapanırken bağları kesiliyor (`war.gd`, `skill_view.gd`, `view_cast.gd`, `mechanics.gd`), `act3_boss_view.gd` üst nesnesini zayıf tutuyor. Sistemler aynı.
+- Neden: kullanıcı açık sorunların düzeltilmesini istedi.
+- Dokunulan sistemler: özel güçler, yetenek kitabı, sınıf kaynağı, yetenek görüntüsü, bölge hikâyeleri, 3. perde boss görüntüsü; yalnız kapanışları.
+- Sınama ve sonucu: yeni `bellek_oyun.gd` (derlemede koşar). 60 değişim, ilk iki turdan sonraki 40 değişimde: önce +1469 nesne ve +30,43 MB, sonra +13 nesne ve +0,10 MB. Eski kodda düşüyor. Bir kezlik tarama: 24 bölgenin hepsi açılınca da bırakılmayan nesne yok, önbellek dolduktan sonraki 30 değişimde +0,3 MB.
+- Açık kalan: ses ve doku önbelleği ilk iki turda dolar, bu sızıntı değildir. Ölçüm ekransız motorda yapıldı; ekran kartı belleği, web ve gerçek aygıt ölçülmedi.
+
 ### 2027-01-01, 0.25.7: Görüntü ve tarayıcı (baştan sona test, son parça)
 - Yapılan: T35-T37 (bak SYSTEM_INVENTORY).
 - Neden: kullanıcı baştan sona test istedi.

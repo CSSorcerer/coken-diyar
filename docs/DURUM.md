@@ -7,7 +7,7 @@ Son yapılan: baştan sona test (0.25.2-0.25.7): bulgular T1-T38, SYSTEM_INVENTO
 Önceki: baştan sona denge ölçümü (0.24.1, sonuçlar gdd/19); ondan önce iki ek boss (0.24.0, K-25).
 Önceki: arayüz kolaylığı (0.22.2, 0.23.3): eşya kilidi, geri alma, yerde ganimet uyarısı, klavye odağı, lisans ekranı, yazı boyu, renk körlüğü işaretleri.
 Yarım kalan: yok
-Açık hatalar: T15, T27, T38 (küçük); ender motor çökmesi (yol4'te ~200 koşuda 1), sebebi bilinmiyor; bak SYSTEM_INVENTORY.
+Açık hatalar: T15, T38 (küçük); ender motor çökmesi (yol4'te ~200 koşuda 1), sebebi bilinmiyor; bak SYSTEM_INVENTORY.
 Kararlar: Godot 4.7.2 + Blender. Hedef Windows (en zayıfında da akıcı), kontrol fare + klavye (kullanıcı, 2026-12-27). Kullanıcı telefondan web linkiyle dener; dokunmatik deneme için kalır.
 Notlar:
 - İş bölümü (kullanıcı, 2026-12-27): her kart alt ajanlara bölünür, her ajan kendi kopyasında çalışır.

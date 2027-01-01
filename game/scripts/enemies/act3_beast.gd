@@ -28,6 +28,7 @@ static func tub(s: RefCounted, i: int, delta: float, hero: Vector3, data: Dictio
 				s.did.emit("hucum", s.pos[i], {"id": s.kind[i], "ray": m["hizli"] > 1.0})
 		HUCUM:
 			var next: Vector3 = s.pos[i] + s.aim[i] * float(data["hucum_hizi"]) * float(m["hizli"]) * delta * (s.land.drag(s.pos[i]) if s.land else 1.0)
+			next = s.Moves.sweep(s.ground, s.pos[i], next)
 			if s.ground.is_blocked(next):
 				s.rammed.emit(s.pos[i], s.aim[i])
 				s.did.emit("carp", s.pos[i], {"id": s.kind[i]})

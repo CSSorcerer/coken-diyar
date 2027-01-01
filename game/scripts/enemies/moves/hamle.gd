@@ -17,7 +17,7 @@ static func run(s: RefCounted, i: int, now: Dictionary, delta: float, hero: Vect
 	var way: Vector3 = now["yon"]
 	var step := minf(float(move["hiz"]) * delta * (s.land.drag(s.pos[i]) if s.land else 1.0), now["kalan"])
 	var next: Vector3 = s.pos[i] + way * step
-	if s.ground.is_blocked(next + way * 0.8) or not s.ground.is_walkable(next + way * 0.8):
+	if s.ground.is_blocked(s.Moves.sweep(s.ground, s.pos[i], next + way * 0.8)) or not s.ground.is_walkable(next + way * 0.8):
 		s.rammed.emit(s.pos[i], way)
 		s.Act3.Carts.daze(s, i, float(move["duvarda_sersem"]))
 		return false

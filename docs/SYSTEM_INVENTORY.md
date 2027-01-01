@@ -47,6 +47,17 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 | T18 | Orta | Eşsiz ödüllü görev "Magic item" yazıyordu (QST_024, 030); biten işte kişi bitmemiş gibi konuşuyordu | `S/ui/quest_screen.gd` | 0.25.4'te düzeldi |
 | T19 | Düşük | Görev nesnesi tuzağın üstüne konabiliyor; çan, kaçınan ya da bloklayan kahramanı da savuruyordu; QST_001 "in the graveyard" diyor ama her bölgede sayıyordu | `keepsake_spots.gd`, `traps.gd _swing`, metin | 0.25.4'te düzeldi |
 | T20 | Yüksek, yalnız web | `esya` dokusu 1. pakete taşınmıştı: paket inene kadar köyün geçit taşı ve yerdeki ganimet dokusuzdu (0.25.0'dan beri, gerçek tarayıcıda görüldü) | `tools/paketler.py`, `data/paketler.json` | 0.25.4'te düzeldi; `bolum_paket.gd` her ana modelin dokusuna bakar |
+| T21 | Yüksek | Lost Property'ye hiç girilemiyordu: çekmecesi 0.23.4'ten beri hiçbir haritada konmuyordu | `S/map/mechanics/tales_drawer.gd _place` | 0.25.5'te düzeldi; `giris_oyun.gd` ve artık derlemede de koşan `sonrasi_oyun.gd` bakar |
+| T22 | Orta | Boss ölünce kapanış yazısı açılmadan (9-10 sn) oyun kapanırsa yazı bir daha çıkmıyordu | `S/core/road.gd _cue` | 0.25.5'te düzeldi: `journey.heard`da `BEKLER_` ile bekler |
+| T23 | Düşük | MAP_016'da hikâye karosu canavarın üstüne kapanınca canavar ölüyordu; MAP_004'te giriş tuzağın içine düşebiliyordu | `tales_parts.gd seat`, `S/map/traps.gd build` | 0.25.5'te düzeldi |
+| T24 | Orta | Düşük karede su perdesi mermiyi kaçırıyor, hücum ve atılma sütunun köşesinden geçiyordu (bilinen şüphe: ortasından geçiş hiç yok, köşeden en çok 1,1 m); silah hızı kareye göre ~%13 değişiyordu | `curtain.gd`, `boss_moves.gd sweep`, `S/weapons/arsenal.gd` | 0.25.5'te düzeldi; `bolum_kare.gd` |
+| T25 | Düşük | Sürüklerken sağ tık betik hatası veriyordu; iki donuk perdenin biri çözülünce öbürünün yolu hafifliyordu; boss can çubuğu kareye bağlıydı | `inventory_screen.gd`, `curtain.gd`, `hud.gd` | 0.25.5'te düzeldi |
+| T26 | Karar gerekir | Bölünen canavar tecrübe ve ganimeti çoğaltıyor (ENM_034 2 yerine 6 tecrübe); ARCHITECTURE "çoğaltmaz" der | `S/enemies/traits.gd split`, `act4_ash.gd _halves` | açık: düzeltmek 4. perdenin tecrübesini düşürür |
+| T27 | Düşük | Her kahraman ya da zorluk değişiminde ~1,5 MB bellek geri dönmüyor | birbirini tutan RefCounted'lar | açık |
+
+Ölü kod (silinmedi): `S/combat/ailments.gd`; işlevler `last_master.gd angle_of`, `item_text.gd short`, `quests.gd on_pick, on_use`, `skill_text.gd next_lines`; dinlenmeyen sinyaller `game_finished, arrived, pulsed, dodged, gained`. Kaçınılan darbenin ekranda ya da seste karşılığı yok (`health.gd dodged`).
+
+Motor çökmesi (yol4, signal 11): 80 erken çıkış, 2400 yarışan yükleme ve 480 bölge geçişinde üretilemedi. Kuram: `S/core/ahead.gd`nin sürdürdüğü dosyayı ana iş parçacığının `load()` ile beklemesi.
 
 Yazılar (2375 satır, betikle): boş, çift, Türkçe ya da eksik anahtar yok; sözlük denetiminde yazım hatası çıkmadı; adı eksik içerik yok. Hiç kullanılmayan 11 anahtar duruyor: `UI_COLLAPSE, UI_SCROLLS, UI_DESC_KOLI, UI_WAYPOINT_FIELD, UI_WAYPOINT_TOWN, UI_PORTAL_BACK, UI_NEW_HERO_SURE, UI_BACK, UI_COLD_GAUGE, UI_RES_SOIL, UI_DIFF_RESIST`. Hikâye sözlerinin anlamı tek tek okunmadı.
 

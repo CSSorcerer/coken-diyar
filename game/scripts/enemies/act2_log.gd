@@ -28,7 +28,7 @@ static func roll(s: RefCounted, i: int, delta: float, hero: Vector3, data: Dicti
 				s.timer[i] = float(data["hucum_sure"])
 				s.did.emit("hucum", s.pos[i], {"id": s.kind[i]})
 		HUCUM:
-			var next: Vector3 = s.pos[i] + s.aim[i] * float(data["hucum_hizi"]) * delta
+			var next: Vector3 = s.Moves.sweep(s.ground, s.pos[i], s.pos[i] + s.aim[i] * float(data["hucum_hizi"]) * delta)
 			var turned := bounce(s, s.pos[i], next, s.aim[i])
 			if turned != Vector3.ZERO:
 				s.rammed.emit(s.pos[i], s.aim[i])

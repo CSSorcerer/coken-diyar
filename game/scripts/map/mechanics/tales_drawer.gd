@@ -28,11 +28,11 @@ func _place() -> Vector3:
 	var land: Node3D = t.land
 	for wide: float in [1.0, 0.5]: # Kalabalık tohumda daha dar yere razı olunur.
 		var pool: Array = range(land.room.grid.state.size()).filter(func(tile: int) -> bool: return land.free_tile(tile) and land.room.solids.hit(land.room.tile_center(tile), wide).is_empty() and t._open_front(tile))
-		var best: Vector3 = t.seated(pool, func(spot: Vector3) -> float: return spot.length(), [[Vector3(0, 0, -0.25), 0.55]])
+		var best: Vector3 = t.seated(pool, func(spot: Vector3) -> float: return spot.length(), [[Vector3(0, 0, -0.25), 0.5]])
 		if best != Vector3.INF:
 			land.keep(land.room.tile_at(best))
 			return best
-	return Vector3.INF
+	return Vector3.INF # 0.5: daha genişi karonun arka köşelerini tıkar, hiçbir karo uymaz (0.23.4-0.25.4'te çekmece hiç konmuyordu).
 
 func _read() -> void:
 	t.land.say("kagit_doner", at)

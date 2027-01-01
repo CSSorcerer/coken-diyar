@@ -18,7 +18,7 @@ static func step(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> b
 	e["sonraki"] -= delta
 	if e["sonraki"] <= 0.0:
 		var beat: float = w.n(e["id"], "ara", 0.5)
-		e["sonraki"] = beat
+		e["sonraki"] = maxf(e["sonraki"], -delta) + beat
 		if w.strike(e["id"], hero, w.book.reach(e["id"]), w.damage(e["id"], e) * beat) > 0:
 			w.book.acted.emit("aura", hero, {"id": e["id"], "yari": w.book.reach(e["id"])})
 	return true

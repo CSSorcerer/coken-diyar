@@ -41,9 +41,9 @@ func tick(delta: float, from: Vector3, attacking := true, facing := Vector3.ZERO
 	var aimed := Vector3.ZERO
 	for id: String in levels:
 		var w := weapon(id)
-		_cooldowns[id] = maxf(float(_cooldowns.get(id, 0.0)) - delta, 0.0)
+		_cooldowns[id] = maxf(float(_cooldowns.get(id, 0.0)) - delta, -delta) # Karenin artanı sonraki vuruştan düşer: atış hızı kare hızına bağlı değildir.
 		if attacking and _cooldowns[id] <= 0.0 and w.get("tur", "") == "savurma":
-			_cooldowns[id] = stats.value("bekleme", w["bekleme"])
+			_cooldowns[id] += stats.value("bekleme", w["bekleme"])
 			aimed = swings.begin(w, self, from, facing, _cooldowns[id])
 			fired += 1
 			continue
@@ -53,7 +53,7 @@ func tick(delta: float, from: Vector3, attacking := true, facing := Vector3.ZERO
 		if direction != Vector3.ZERO:
 			aimed = direction
 			fired += 1
-			_cooldowns[id] = stats.value("bekleme", w["bekleme"])
+			_cooldowns[id] += stats.value("bekleme", w["bekleme"])
 	swings.tick(delta, self, from)
 	_move_shots(delta, from)
 	return aimed

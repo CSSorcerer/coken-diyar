@@ -92,7 +92,7 @@ func _draw_front() -> void:
 		Kit.draw(_front, "kure_el" if k == 0 else "kure_kok", Rect2(_center(k * 2 - 1) - Vector2(HOLD * 0.5, HOLD_UP) * r, Vector2(HOLD, HOLD) * r))
 	if boss >= 0:
 		var full: float = swarm.mind[boss]["tam"]
-		_boss_shown = lerpf(_boss_shown, clampf(swarm.hp[boss] / full, 0.0, 1.0), 0.12)
+		_boss_shown = lerpf(_boss_shown, clampf(swarm.hp[boss] / full, 0.0, 1.0), 1.0 - exp(-7.7 * get_process_delta_time()))
 		Kit.draw(_front, "cubuk_dolgu", Rect2(bar.position + Vector2(39, 12), Vector2((bar.size.x - 78) * _boss_shown, 16)))
 		Kit.draw(_front, "kurukafa", Rect2(bar.position + Vector2(6, -2), Vector2(42, 42)))
 	for k in 2:

@@ -24,7 +24,7 @@ static func _step(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> 
 		"yagmur":
 			e["sonraki"] -= delta
 			if e["sonraki"] <= 0.0:
-				e["sonraki"] = w.n(e["id"], "ara", 0.25)
+				e["sonraki"] = maxf(e["sonraki"], -delta) + w.n(e["id"], "ara", 0.25)
 				var at: Vector3 = e["pos"] + Vector3.RIGHT.rotated(Vector3.UP, randf() * TAU) * sqrt(randf()) * w.n(e["id"], "alan_m")
 				w.live.append({"tur": "dusen", "id": e["id"], "pos": at, "left": 9.0, "y": 9.0, "sure": 0.55})
 				w.book.acted.emit("birak", at, {"id": e["id"]})
@@ -56,7 +56,7 @@ static func _step(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> 
 			if e["sonraki"] <= 0.0:
 				var near: Array[Vector3] = w.book.swarm.nearest(e["pos"], w.n(e["id"], "menzil_ates"), 1)
 				if not near.is_empty():
-					e["sonraki"] = w.n(e["id"], "ara")
+					e["sonraki"] = maxf(e["sonraki"], -delta) + w.n(e["id"], "ara")
 					var way := Vector3(near[0].x - e["pos"].x, 0, near[0].z - e["pos"].z).normalized()
 					w.shoot(e["id"], e["pos"] + Vector3(0, 1.1, 0), way, 1, w.damage(e["id"], e))
 					w.book.acted.emit("taret", e["pos"], {"id": e["id"]})
@@ -140,6 +140,8 @@ static func _bird(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> 
 
 static func _rush(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> bool:
 	var next: Vector3 = hero + e["yon"] * w.n(e["id"], "hiz") * delta
+	if w.book.room:
+		next = w.book.swarm.Moves.sweep(w.book.room, hero, next)
 	if w.book.room and w.book.room.is_blocked(next):
 		w.book.acted.emit("tosla", hero, {"id": e["id"], "yon": e["yon"]})
 		return false

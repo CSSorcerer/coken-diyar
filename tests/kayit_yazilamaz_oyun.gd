@@ -46,7 +46,7 @@ func _process(_d: float) -> bool:
 				"zorluk":
 					main.town.travel_screen.open(); main.town.travel_screen._open_tiers(); main.menu.tiers._go(1)
 				"sil":
-					s.open(); s._show_hero(2); s._delete(); s._delete(); print("listede: ", Save.Roster.open(P)["kahramanlar"].map(func(h): return h["ad"])); s.close()
+					s.open(); s._show_hero(2); s._delete(); s._process(s.PAUSE); s._delete(); print("listede: ", Save.Roster.open(P)["kahramanlar"].map(func(h): return h["ad"])); s.close()
 		1:
 			say("iş bittikten sonra (%s)" % way)
 			DirAccess.remove_absolute(P + ".tmp")

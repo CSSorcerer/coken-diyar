@@ -92,6 +92,9 @@ func _process(_delta: float) -> bool:
 			select._shown = 1
 			select._delete()
 			select._delete()
+			_check((Save.Roster.open(Save.PATH)["kahramanlar"] as Array).size() == 2, "aynı anda iki basış silmemeli")
+			select._process(select.PAUSE)
+			select._delete()
 			_late_saves(main)
 			_check((Save.Roster.open(Save.PATH)["kahramanlar"] as Array).size() == 1, "silinen kahraman geri yazıldı")
 			select._play(2)

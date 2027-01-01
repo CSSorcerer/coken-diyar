@@ -9,6 +9,7 @@ var defs := {} ## QST kimliği -> veri.
 var place := "" ## Kahramanın bulunduğu bölge; `bolge` yazan görevler yalnız orada sayar.
 var beaten: Array = [] ## Yenilmiş bosslar (journey.bosses): boss görevi sonradan alınırsa hazır başlar.
 var tier := 0 ## Kaçıncı deneme (0-2): `en_az_deneme` yazan görev ondan önce verilmez.
+var gold_rate := 1.0 ## Ödül altınının çarpanı: canavarın altınıyla aynı (denge.json: zorluk.ganimet).
 var depth := 0 ## Dairede bitirilen en derin kat (journey.kat): `en_az_kat` yazan görev ondan önce verilmez.
 var state := {} ## QST kimliği -> {"durum": String, "sayi": int, "yer": [bölge], "kalan": sn, "bos": kap boşaldı}
 
@@ -189,11 +190,20 @@ func wanted(map: String) -> Dictionary:
 			out[id] = int(defs[id]["sayi"]) - progress(id)
 	return out
 
+## Bu denemedeki ödül (GDD 19): altın zorluğun altınıyla büyür, taş her denemede bir kademe artar; puanlar aynıdır, eşya zaten kahramanın seviyesindendir.
+func reward_of(id: String) -> Dictionary:
+	var out: Dictionary = (defs[id]["odul"] as Dictionary).duplicate()
+	if out.has("altin"):
+		out["altin"] = roundi(float(out["altin"]) * gold_rate)
+	if out.has("tas"):
+		out["tas"] = int(out["tas"]) + tier
+	return out
+
 ## Ödülü verir.
 func turn_in(id: String, hero: RefCounted, inventory: RefCounted, loot: RefCounted) -> bool:
 	if status(id) != "hazir":
 		return false
-	var reward: Dictionary = defs[id]["odul"]
+	var reward := reward_of(id)
 	var gift := {}
 	if reward.has("esya"):
 		gift = loot.make_item(reward["esya"], hero.level + 2)

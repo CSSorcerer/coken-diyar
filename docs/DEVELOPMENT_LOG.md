@@ -24,6 +24,13 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
+### 2027-01-01, 0.25.5: Kod incelemesi ve 3.-4. perde (baştan sona test, 4. parça)
+- Yapılan: T21-T25 (bak SYSTEM_INVENTORY). Lost Property 0.23.4'ten beri kapalıydı.
+- Neden: kullanıcı baştan sona test istedi.
+- Dokunulan sistemler: 4. perde hikâyeleri, tuzak, perde ekranı, su perdesi, hücum, silah ve süreli yeteneklerin sayacı, çanta.
+- Sınama ve sonucu: yeni `bolum_kare.gd`, `giris_oyun.gd`; `sonrasi_oyun.gd`, `olum_oyun.gd` ve `giris_oyun.gd` derlemede koşar. Lost Property satırı eski kodda düşüyor, şimdi geçiyor. MAP_016 ve MAP_004 girişi test ajanının tohumlarıyla ayrıca doğrulandı; `giris_oyun.gd` bu ikisini eski kodda yakalamıyor.
+- Açık kalan: T26 (bölünen canavarın ödülü, karar), T27 (küçük bellek artışı), yol4 motor çökmesi. Kare hızı değerleri büyütülmüş `delta` ile ölçüldü, zayıf bilgisayarda değil.
+
 ### 2027-01-01, 0.25.4: 1. ve 2. perde, web paketleri, yazılar (baştan sona test, 3. parça)
 - Yapılan: T17-T20 (bak SYSTEM_INVENTORY).
 - Neden: kullanıcı baştan sona test istedi.

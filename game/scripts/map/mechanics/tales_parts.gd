@@ -78,4 +78,9 @@ static func seat(land: Node3D, tile: int, rounds: Array, shut := false) -> bool:
 				for circle: Dictionary in made:
 					solids._erase(circle)
 				return false
+	if shut: # Karo kapandı: üstünde duran canavar boşlukta sayılıp ölmesin.
+		var swarm: RefCounted = land.swarm
+		for i: int in swarm.count() if swarm else 0:
+			if land.room.tile_at(swarm.pos[i]) == tile:
+				swarm.pos[i] = land.room.nearest_safe(swarm.pos[i])
 	return true

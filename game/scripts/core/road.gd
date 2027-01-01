@@ -12,6 +12,7 @@ const Soup := preload("res://game/scripts/quests/soup.gd")
 const LastPost := preload("res://game/scripts/core/last_post.gd")
 const Traces := preload("res://game/scripts/map/traces.gd")
 const HUSH := 3.0 ## Boss öldükten sonraki sessizlik (sn).
+const WAITS := "BEKLER_" ## Bu ekran sıradaydı ama açılamadan oyun kapandı (`journey.heard`): sonraki açılışta gösterilir.
 const CHAT_EVERY := 14.0 ## Aynı kişi bu süre geçmeden kendiliğinden yeniden konuşmaz.
 const OLD_BOSS := {"QST_004": "BOS_001", "QST_014": "BOS_002", "QST_019": "BOS_003", "QST_024": "BOS_004"} ## Bosslar kayda girmeden önceki kayıtlar görevden anlaşılır.
 
@@ -54,6 +55,9 @@ func setup(main_node: Node3D) -> void:
 	for quest: String in OLD_BOSS:
 		if main.quests.status(quest) in ["hazir", "bitti"]:
 			journey.mark(journey.bosses, OLD_BOSS[quest])
+	for left: String in journey.heard.duplicate():
+		if left.begins_with(WAITS):
+			_cues.append([0.8, left.trim_prefix(WAITS)])
 	if Save.Roster.current(Save.Roster.open(Save.PATH)).has("yeni"): # Yeni açılan kahraman: koli kapıda.
 		_cue(0.4, "ACT_1_OPEN")
 	elif main.Hero.World.tier > 0 and journey.bosses.is_empty(): # Yeni deneme: koli yine kapıda (GDD 19).
@@ -79,6 +83,7 @@ func _cue(wait: float, key: String) -> void:
 	var journey: RefCounted = main.hero.journey
 	if journey.mark(journey.seen, key):
 		_cues.append([wait, key])
+		journey.mark(journey.heard, WAITS + key)
 
 func _fell(at: Vector3, data: Dictionary, _dropped: bool) -> void:
 	_check_clear.call_deferred()
@@ -217,7 +222,9 @@ func _process(delta: float) -> void:
 	if not _cues.is_empty():
 		_cues[0][0] -= delta
 		if _cues[0][0] <= 0.0 and not get_tree().paused:
-			act_screen.open(_cues.pop_front()[1])
+			var page: String = _cues.pop_front()[1]
+			main.hero.journey.heard.erase(WAITS + page)
+			act_screen.open(page)
 	if not main.town.inside:
 		speech.hush()
 		return

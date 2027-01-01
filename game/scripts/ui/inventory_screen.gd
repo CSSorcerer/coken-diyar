@@ -167,6 +167,8 @@ func _hook(b: Button, item: Dictionary, what: Dictionary) -> void:
 
 func _on_item_input(event: InputEvent, b: Button, what: Dictionary) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+		if not _drag.is_empty(): # Elde eşya varken kuşanılmaz.
+			return
 		_selected = what
 		if what.has("yuva"):
 			_act("cikar")

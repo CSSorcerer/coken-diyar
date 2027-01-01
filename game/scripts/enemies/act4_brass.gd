@@ -193,6 +193,7 @@ static func _rush(s: RefCounted, i: int, delta: float, hero: Vector3, rule: Dict
 	var m: Dictionary = s.mind[i]
 	m["atilir"] -= delta
 	var next: Vector3 = s.pos[i] + s.aim[i] * float(rule["hiz"]) * delta * (s.land.drag(s.pos[i]) if s.land else 1.0)
+	next = s.Moves.sweep(s.ground, s.pos[i], next)
 	var reach: bool = Vector2(hero.x - next.x, hero.z - next.z).length() <= s.TOUCH + 0.2
 	if reach:
 		s.Act3.strike(s, hero, s.damage_of(i) * float(rule["hasar"]), {"tur": "fiziksel", "etki": rule["etki"]})

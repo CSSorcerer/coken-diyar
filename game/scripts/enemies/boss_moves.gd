@@ -68,6 +68,15 @@ static func tick_signs(s: RefCounted, delta: float) -> void:
 
 # --- Tek hamle ---
 
+## Bir adımın yolu: 25 cm'de bir bakılır, ilk tıkalı noktayı ya da varılan yeri döner. Düşük karede uzun adım sütunun köşesinden geçmesin.
+static func sweep(ground: Variant, from: Vector3, to: Vector3) -> Vector3:
+	var parts := ceili(Vector2(to.x - from.x, to.z - from.z).length() / 0.25)
+	for n in range(1, parts):
+		var at := from.lerp(to, n / float(parts))
+		if ground.is_blocked(at):
+			return at
+	return to
+
 static func flat_way(from: Vector3, to: Vector3) -> Vector3:
 	var way := Vector3(to.x - from.x, 0, to.z - from.z)
 	return way.normalized() if way.length() > 0.01 else Vector3(0, 0, 1)

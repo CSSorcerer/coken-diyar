@@ -140,6 +140,8 @@ static func _bird(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> 
 
 static func _rush(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> bool:
 	var next: Vector3 = hero + e["yon"] * w.n(e["id"], "hiz") * delta
+	if w.book.room:
+		next = w.book.swarm.Moves.sweep(w.book.room, hero, next)
 	if w.book.room and w.book.room.is_blocked(next):
 		w.book.acted.emit("tosla", hero, {"id": e["id"], "yon": e["yon"]})
 		return false

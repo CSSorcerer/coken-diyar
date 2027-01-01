@@ -57,7 +57,7 @@ func build(rows: Array, kinds: Array, seed_value: int) -> void:
 			var tile: int = y * (rows[y] as String).length() + x
 			var id: String = tiles[rng.randi_range(0, tiles.size() - 1)]
 			var turned := rng.randf() < 0.5
-			if room.grid.protected.has(tile):
+			if room.grid.protected.has(tile) or land.main and _flat(room.tile_center(tile), land.main.start_at) < float(defs[id].get("yaricap", HALF)) + 1.0: # Bölgeye tuzağın içinde girilmez.
 				continue
 			add(id, tile, turned, rng.randf_range(0.0, 3.0))
 

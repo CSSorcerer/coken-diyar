@@ -81,9 +81,9 @@ func tick(delta: float) -> void:
 		if before > 0.0 and not frozen(c):
 			_thaw(c)
 		c["dondu"] = move_toward(c["dondu"], c["bas"], delta * 5.0)
-		_shots(c, land.swarm.shots, "dir")
+		_shots(c, land.swarm.shots, "dir", delta)
 		if land.main:
-			_shots(c, land.main.arsenal_view.arsenal.shots, "vel")
+			_shots(c, land.main.arsenal_view.arsenal.shots, "vel", delta)
 		for k in range(c["saplanan"].size() - 1, -1, -1):
 			c["saplanan"][k]["t"] -= delta if not frozen(c) else 0.0
 			if c["saplanan"][k]["t"] <= 0.0:
@@ -92,13 +92,17 @@ func tick(delta: float) -> void:
 		_pose(c)
 
 ## Perdeye değen mermi içinde kalır; donmuş perdede parçalanır.
-func _shots(c: Dictionary, list: Array, key: String) -> void:
+func _shots(c: Dictionary, list: Array, key: String, delta: float) -> void:
 	for n in range(list.size() - 1, -1, -1):
 		var shot: Dictionary = list[n]
 		var at: Vector3 = shot["pos"]
+		var was: Vector3 = at - (shot[key] as Vector3) * float(shot.get("speed", 1.0)) * delta
+		var crossed := _off(c, at) * _off(c, was) < 0.0
+		if crossed: # Düşük karede bir adımda öte yana geçen de perdede kalır.
+			at = was.lerp(at, _off(c, was) / (_off(c, was) - _off(c, at)))
 		if absf(_off(c, at)) > THICK or _along(c, at) > c["yari"]:
 			continue
-		if (shot[key] as Vector3).dot(c["dik"]) * _off(c, at) > 0.0 and absf(_off(c, at)) > 0.1: # İçinden doğan mermi çıkıp gider.
+		if not crossed and (shot[key] as Vector3).dot(c["dik"]) * _off(c, at) > 0.0 and absf(_off(c, at)) > 0.1: # İçinden doğan mermi çıkıp gider.
 			continue
 		list.remove_at(n)
 		_ripple(c, 0.7)
@@ -147,11 +151,16 @@ func chill(at: Vector3, radius: float) -> void:
 		if not frozen(c):
 			land.say("perde_donar", c["at"])
 			_chips(c["at"] + Vector3(0, 1.2, 0), 8)
-			var tiles := {}
-			for tile: int in c["karo"]:
-				tiles[tile] = float(cfg["yol_agirlik"])
-			land.cost(self, tiles)
 		c["don"] = float(cfg["don_sn"])
+	_costs()
+
+## Donmuş perdelerin hepsi yolu ağırlaştırır.
+func _costs() -> void:
+	var tiles := {}
+	for c in sites:
+		for tile: int in c["karo"] if frozen(c) else []:
+			tiles[tile] = float(cfg["yol_agirlik"])
+	land.cost(self, tiles)
 
 func heat(at: Vector3, radius: float) -> void:
 	for c in sites:
@@ -160,7 +169,7 @@ func heat(at: Vector3, radius: float) -> void:
 			_thaw(c)
 
 func _thaw(c: Dictionary) -> void:
-	land.cost(self, {})
+	_costs()
 	_ripple(c, 1.0)
 	land.say("perde_cozulur", c["at"])
 

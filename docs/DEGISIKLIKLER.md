@@ -63,4 +63,4 @@
 - 0.25.5: Lost Property yeniden açık; kapanış yazısı oyun kapansa da kaybolmaz; su perdesi, hücum, silah ve süreli yetenekler yavaş aygıtta da aynı işler.
 - 0.25.6: Aynı set yüzüğü iki kez sayılmaz; taş ve rün seviye şartını yazar ve eşyayı giyilmez yapacaksa takılmaz; karakter kartındaki sayılar gerçekle aynı; Parcel damage eki yalnız Courier'a düşer.
 - 0.25.7: Donan canavar bembeyaz değil buz mavisi; gömülü canavarın adı pusuyu ele vermiyor; büyük yazıda kaynak adı küredeki sayıya binmiyor.
-- @V@: Satıcı rafında uzun özellikler kesilmeden alt alta yazıyor; klavye ve kol yardım satırı okunur şeritte; büyük haritada adlar birbirine değmiyor.
+- 0.25.9: Satıcı rafında uzun özellikler kesilmeden alt alta yazıyor; klavye ve kol yardım satırı okunur şeritte; büyük haritada adlar birbirine değmiyor.

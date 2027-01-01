@@ -24,7 +24,7 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
-### 2027-01-01, @V@: Kesilen ve değen yazılar (T38)
+### 2027-01-01, 0.25.9: Kesilen ve değen yazılar (T38)
 - Yapılan: satıcı rafında uzun özellikler alt alta yazılır, gerekince sayfa kayar; klavye ve kol yardım satırı koyu şeritte, boş kenarda durur; büyük haritada adlar işaretin altına, üstüne ya da yanına yerleşir. Tezgâhtaki taş listesi tek sütun oldu, telefonda uzun ad iki satır.
 - Neden: kullanıcı bilinen açık sorunların düzeltilmesini istedi.
 - Dokunulan sistemler: satıcı, tezgâh, menü çerçevesi, büyük harita. Kayıt biçimi değişmedi.

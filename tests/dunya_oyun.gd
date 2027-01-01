@@ -77,6 +77,11 @@ func _process(_d: float) -> bool:
 			var trace: Node = main.road.get_children().filter(func(x: Node) -> bool: return x.get("_print") != null)[0]
 			check(trace._print != Vector3.INF, "gölde fener izi bulunmalı")
 			main.town._place(trace._print)
+			main.get_node("Emanetler").tell("A line that is still being read.")
+			main.get_node("Emanetler")._told = 60.0
+		322:
+			check(not main.hero.journey.heard.has("TRACE_LAKE"), "izin sözü okunan sözün üstüne yazdı")
+			main.get_node("Emanetler")._told = 0.0
 		330:
 			check(main.hero.journey.heard.has("TRACE_LAKE"), "izin üstünde koli ısınmalı")
 			main.hero.journey.bosses = []
@@ -86,6 +91,7 @@ func _process(_d: float) -> bool:
 			main.town._set_zone(false)
 			set_meta("once", before)
 		334:
+			main.get_node("Emanetler")._told = 0.0 # Gölün sözü bitmiş olsun.
 			main.swarm_view.swarm.hit(main.swarm_view.swarm.boss_index(), 1e12)
 		800:
 			check(world.bosses == 1, "yenilen boss dünyaya sayılmalı")

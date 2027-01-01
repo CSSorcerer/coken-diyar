@@ -6,11 +6,19 @@ Kalıcı kararlar ve sebepleri. En yeni üstte. Bir karar değişirse eskisi sil
 
 **Yeni kayıt biçimi:** numara ve başlık, tarih, kim, karar, sebep, etkilediği sistemler.
 
-## K-28 Son açılan pencere kazanır
-- **Tarih:** 2027-01-01, 0.25.10. **Kim:** Kullanıcı T5'in düzeltilmesini istedi; yolu Geliştirme seçti.
+## K-29 Son açılan pencere kazanır
+- **Tarih:** 2027-01-01, 0.25.9. **Kim:** Kullanıcı T5'in düzeltilmesini istedi; yolu Geliştirme seçti.
 - **Karar:** Oyun ikinci kez açılınca eski pencere kaydeder, durur ve "Play here" düğmeli bir yazı gösterir; yenisi o kayıtla açılır. Oyuncuya önceden sorulmaz. Kaydedemeyen pencere kapatılmaz, yenisi bekler. Cevap vermeyen pencere bilgisayarda 10, webde 9 saniye beklenir, sonra yazması kapatılır.
 - **Sebep:** telefonda arkada unutulan sekme yüzünden her açılışta soru çıkmasın. Dosya kilidi çöküşte kalır; kapıyı işletim sistemi, web kilidini tarayıcı kendisi bırakır. Kayıt biçimi değişmedi.
 - **Etkiler:** açılış, kayıt, web sayfası.
+
+## K-28 Slow Wick'in yanığı bir borçtur, yığın değildir
+- **Tarih:** 2027-01-01, 0.25.8. **Kim:** Geliştirme (kullanıcı T15'in düzeltilmesini istedi).
+- **Karar:** SKL_034 ışık hasarının yazılan payını 3 saniyeye yayılan bir toplam olarak ekler (`status.gd apply`, `owed`). Üç yığın sınırına takılmaz, ödenmeden silinmez, başka yanıkları büyütmez ve uzatmaz.
+- **Sebep:** yığın kuralı payı bozuyordu: ışın ve hale payın yaklaşık yarısını, sık atılan Light Chain iki katını yakıyordu. K-27'ye göre yazılan davranış işlemediği için kod düzeldi.
+- **Ölçü (tek kukla, SKL_034 10. seviye, darbe + yanık toplamı):** SKL_030 ışını +%38, SKL_035 halesi +%34, SKL_033 feneri +%7, SKL_019 +%2, beklemesi doldukça atılan SKL_032 −%36. 1. seviyede ışın +%6, SKL_032 −%9.
+- **Menzil ve aralar:** oynanış değişmedi, kâğıt düzeldi. Yazılan menzil merminin değdiği en uzak yerdir (yol ve merminin kalınlığı). Yandaşın arası ortalamadır. Güvercinde yazan, iki dalış arası dinlenmedir; dalışın yolu hedefe göre eklenir.
+- **Etkiler:** Kurye'nin fener ağacı, yetenek kâğıdı. Yeniden denge ölçümü yapılmadı.
 
 ## K-27 Kâğıt ile oyun çelişince güç korunur
 - **Tarih:** 2027-01-01, 0.25.3. **Kim:** Geliştirme (kullanıcı hataların bulunmasını istedi, denge değişikliği istemedi).

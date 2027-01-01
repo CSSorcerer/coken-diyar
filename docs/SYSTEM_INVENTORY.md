@@ -31,7 +31,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 | T2 | Yüksek, seyrek | Kayıt diske yazılamazken kahraman ya da zorluk değişince eski kahramanın sınıfı ve ilerlemesi bozuluyordu | `S/core/roster.gd read` | 0.25.2'de düzeldi |
 | T3 | Orta | "Delete hero"ya çift tık kahramanı siliyordu | `S/ui/hero_select.gd _delete` | 0.25.2'de düzeldi: onay 0,6 sn sonra sayılır |
 | T4 | Orta, çok seyrek | Alanı eksik kayıt uyarısız silinip ortak sandığı da boşaltıyordu | `S/core/main.gd`, `roster.gd keep_partial` | 0.25.2'de düzeldi: dosya saklanır, söylenir |
-| T5 | Orta | Oyun iki pencerede açıkken biri ötekinin kaydını uyarısız eziyordu | `S/core/roster.gd _put` | 0.25.10'da düzeldi: son açılan pencere kazanır, eskisi kaydedip durur ve söyler (K-28) |
+| T5 | Orta | Oyun iki pencerede açıkken biri ötekinin kaydını uyarısız eziyordu | `S/core/roster.gd _put` | 0.25.9'da düzeldi: son açılan pencere kazanır, eskisi kaydedip durur ve söyler (K-29) |
 | T6 | Düşük | Yarım yazılan ayar dosyası bütün ayarları sıfırlıyor, aralık dışı değer sürekli betik hatası veriyordu | `S/core/settings.gd` | 0.25.2'de düzeldi |
 | T7 | Düşük | "Set aside" satırında 7-8 ad okunmayacak kadar küçülüyordu | `S/ui/care_screen.gd _names` | 0.25.2'de düzeldi |
 | T8 | Yüksek | SKL_204 Moth Prayer ve SKL_157 Standing Order öğrenilince kullanılmadan, bedelsiz sürekli işliyordu | `S/skills/skill_book.gd raise` | 0.25.3'te düzeldi; Nine ve Şövalye bu kadar zayıflar |
@@ -41,7 +41,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 | T12 | Orta | SKL_243 ikinci hasarı uzayan damgayı beklemiyordu; SKL_191 ve benzerinde topraksız kullanım, toprakla kurulanı zayıflatıyordu | `kinds/saatci.gd`, `engine.gd damage` | 0.25.3'te düzeldi |
 | T13 | Orta | SKL_052'nin yolu ve ışınların toplam hasarı kare hızına bağlıydı | `engine_live.gd` | 0.25.3'te düzeldi |
 | T14 | Orta, yazı | Kâğıtta yığılma, sersemliğin bu darbeyi büyütmesi, etki süresinin tavanı, SKL_040 altınının bölge payı, SKL_041'in fitili, zarar azaltma ve iz süreleri yoktu ya da yanlıştı; "+-3%", %3,5 yerine "4%" | `S/skills/skill_text.gd` | 0.25.3'te düzeldi: güç değişmedi, yazı gerçeği söyler |
-| T15 | Düşük, yazı | Mermiler yazılan menzilden ~%30 uzağa gider; SKL_034 yanığı ışınla yarım işler; SKL_042, 110, 234'ün yazılan araları gerçekten biraz kısadır | `engine.gd shoot`, `skill_text.gd` | açık |
+| T15 | Düşük, yazı | Mermiler yazılan menzilden ~%30 uzağa gider; SKL_034 yanığı ışınla yarım işler; SKL_042, 110, 234'ün yazılan araları gerçekten biraz kısadır | `engine.gd shoot`, `skill_text.gd`, `status.gd` | 0.25.8'de düzeldi: menzil ve aralar kâğıtta; SKL_034 her ışık yeteneğinde yazılan payı yakar (K-28). Pay yeteneğin yazılan hasarındandır: damgalı ya da sersem hedefin ek zararı (SKL_031'in kendi sersemliği de) yanığa katılmaz |
 | T16 | Orta | Bilgisayarda uzun karşılaştırma (7+ satır) çanta kâğıdında düğmelerin altına giriyordu | `S/ui/ui_list.gd versus` | 0.25.3'te düzeldi: sığmayan kayar |
 | T17 | Yüksek, kayıp | Öldürme görevinin hedefi bölgede kalmadıysa, ölüp dönünce bölge sıfırlanıyor, yerde bekleyen altın gidiyor ve boss iyileşiyordu (en sık QST_002 sürerken boss arenasında) | `S/town/reach.gd rebuilds`, `S/quests/quests.gd starved` | 0.25.4'te düzeldi |
 | T18 | Orta | Eşsiz ödüllü görev "Magic item" yazıyordu (QST_024, 030); biten işte kişi bitmemiş gibi konuşuyordu | `S/ui/quest_screen.gd` | 0.25.4'te düzeldi |
@@ -166,7 +166,7 @@ Zevk ve tasarım (dokunulmadı): kahraman adındaki rakamlar söylenmeden atıl�
 - **Dosyalar:** `S/core/save.gd`, `roster.gd`, `migrations.gd`, `attempts.gd`, `journey.gd`.
 - **Bağlı olduğu:** kahraman, eşya, yetenek, görev, yolculuk.
 - **Koru:** yedekli yazma, dönüşümler, `bind` ve `hold`.
-- **Tek pencere (0.25.10, K-28):** bilgisayarda `S/core/one_window.gd` (127.0.0.1 kapısı, `boot.gd` kayıttan önce alır), webde `kabuk.html` `tekPencere` (Web Locks, motor başlamadan alınır). Duran pencerede `Roster.closed` açıktır, `store` yazmaz. Kilit kurulamazsa (bütün kapılar dolu, Web Locks bilmeyen tarayıcı, eski sürümün açık penceresi) 0.25.2'nin ezileni saklaması sürer. Webde motor her yazışta bütün dosyaları depoya koyar: kaybeden sekmenin motoru bu yüzden tamamen durur.
+- **Tek pencere (0.25.9, K-29):** bilgisayarda `S/core/one_window.gd` (127.0.0.1 kapısı, `boot.gd` kayıttan önce alır), webde `kabuk.html` `tekPencere` (Web Locks, motor başlamadan alınır). Duran pencerede `Roster.closed` açıktır, `store` yazmaz. Kilit kurulamazsa (bütün kapılar dolu, Web Locks bilmeyen tarayıcı, eski sürümün açık penceresi) 0.25.2'nin ezileni saklaması sürer. Webde motor her yazışta bütün dosyaları depoya koyar: kaybeden sekmenin motoru bu yüzden tamamen durur.
 - **Güvenlik (0.23.0):** `Roster.fault` son yazmanın sonucu, `Roster.keep` ve `kept` saklanan dosyalar. Uyarı `S/ui/save_notice.gd`; dosyaya alma ve yükleme `S/core/save_transfer.gd`, `S/ui/care_screen.gd`, `kabuk.html` `diyarDosya`; tanınmayan eşya `S/items/parked.gd` (`kenar`, `sandik_kenar`).
 - **Koru:** kayda yeni alan eklenince `save_transfer.gd` denetimi de bilmeli; yanlış denetim sağlam kaydı geri çevirir.
 - **Borç:** webde tarayıcı deposunun geç hatası yakalanmaz. Tanınmayan yetenek ve görev atlanır. Kenardaki eşya ekranda görünmez.

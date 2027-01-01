@@ -24,12 +24,19 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
-### 2027-01-01, 0.25.10: İki pencere birbirinin kaydını ezmiyor (T5)
-- Yapılan: tek pencere kilidi ve devir (K-28). Webde arkaya giden sekme kaydı hemen tarayıcının deposuna indirir; eskiden arkada kare çizilmediği için bekleyebiliyordu.
+### 2027-01-01, 0.25.9: İki pencere birbirinin kaydını ezmiyor (T5)
+- Yapılan: tek pencere kilidi ve devir (K-29). Webde arkaya giden sekme kaydı hemen tarayıcının deposuna indirir; eskiden arkada kare çizilmediği için bekleyebiliyordu.
 - Neden: kullanıcı bilinen açık sorunların düzeltilmesini istedi.
 - Dokunulan sistemler: açılış, kayıt, web sayfası.
 - Sınama ve sonucu: `pencere_oyun.gd` gerçek süreçlerle devir, çökme, dolu disk ve donma; devir payı eski kodda düşüyor, şimdi üçü de geçiyor. `tools/web/pencere.mjs` Chromium'da, yayındaki 0.25.7 motoru ve yeni sayfayla: devir, kapanan ve donan sekme geçiyor.
 - Açık kalan: Windows'ta, Safari ve Firefox'ta, gerçek telefonda denenmedi. Eski sürümü hâlâ açık duran sekme kilidi bilmez; yenilenince düzelir. Donmuş pencerenin son kayıttan sonraki ilerlemesi kurtarılamaz, yazı bunu söyler.
+
+### 2027-01-01, 0.25.8: Yetenek kâğıdında menzil, ara ve Slow Wick (T15)
+- Yapılan: on yeteneğin yazılan menzili merminin değdiği yere, yandaş ve güvercin araları gerçeğe uyduruldu; SKL_034 yazılan payı tam yakar (K-28).
+- Neden: kullanıcı bilinen açık sorunların tek tek düzeltilmesini istedi.
+- Dokunulan sistemler: yetenek motoru, durum etkileri, yetenek kâğıdı.
+- Sınama ve sonucu: `bolum_yetenek_sayi.gd`ye dört sınama; menzil, ara ve yanık sınamaları eski kodda düşüyor, şimdi geçiyor. `hizli.sh` 535 sınama 0 hata, `yetenek_oyun.gd` geçti. Ölçüm: `tools/yetenek_sayi.gd -- ozel o_t15`.
+- Açık kalan: denge botla yeniden ölçülmedi, boss üstünde ayrıca ölçülmedi; kâğıt gerçek aygıtta görülmedi.
 
 ### 2027-01-01, 0.25.7: Görüntü ve tarayıcı (baştan sona test, son parça)
 - Yapılan: T35-T37 (bak SYSTEM_INVENTORY).

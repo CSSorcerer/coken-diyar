@@ -7,6 +7,8 @@ const Harm := preload("res://game/scripts/enemies/harm.gd")
 const Live := preload("res://game/scripts/skills/engine_live.gd")
 const Kinds := preload("res://game/scripts/skills/kinds/kinds.gd") ## alan, yoldas, aura ve ek alanlar.
 const PLACED := ["mayin", "kapan", "taret"]
+const OVER := 1.3 ## Mermi verideki menzilin bu katını uçar; kâğıt uçtuğunu yazar (span).
+const SMOULDER := 3.0 ## SKL_034: ışığın yanığı bu kadar saniyeye yayılır.
 
 var book: RefCounted
 var live: Array[Dictionary] = []
@@ -21,6 +23,18 @@ static func num(s: Dictionary, key: String, rank: int, otherwise := 0.0) -> floa
 	if s.has(key + "_tavan"):
 		out = minf(out, s[key + "_tavan"]) if step > 0.0 else maxf(out, s[key + "_tavan"])
 	return out
+
+## Merminin uçtuğu yol.
+static func flight(s: Dictionary, rank: int) -> float:
+	return num(s, "menzil_ates", rank, num(s, "menzil", rank, 8.0)) * OVER
+
+## `menzil`i nişan değil merminin yolu olan yetenek: mermi atanlar ve geleni geri yollayanlar.
+static func flies(s: Dictionary) -> bool:
+	return s.get("davranis", "") == "mermi" or s.has("geri") and s.has("hiz")
+
+## Merminin değdiği en uzak yer: yolu ve kendi kalınlığı. Dönen ibre yolun sonuna az kala döner (saatci.gd).
+static func span(s: Dictionary, rank: int) -> float:
+	return flight(s, rank) + Live.BOLT - (Kinds.Clock.TURN * num(s, "hiz", rank, 14.0) if s.has("geri_doner") else 0.0)
 
 func n(id: String, key: String, otherwise := 0.0) -> float:
 	return num(book.skills[id], key, maxi(book.rank(id), 1), otherwise)
@@ -111,7 +125,7 @@ func touch(id: String, i: int, amount: float, from: Vector3) -> void:
 	if amount <= 0.0:
 		return
 	if type == "isik" and stats.total("isik_yak") > 0.0:
-		Harm.afflict(swarm, i, "yanik", amount * stats.total("isik_yak") / 3.0, 3.0)
+		Harm.afflict(swarm, i, "yanik", 0.0, SMOULDER, amount * stats.total("isik_yak"))
 	if s.get("etiket", "") == "koli" and stats.total("sicim") > 0.0:
 		Harm.afflict(swarm, i, "kanama", amount * stats.total("sicim") / 4.0, 4.0)
 	if s.get("agac", "") == "yol" and stats.total("kis_yolu") > 0.0:
@@ -126,7 +140,7 @@ func shoot(id: String, from: Vector3, way: Vector3, count: int, amount := -1.0) 
 	var fan := n(id, "yay", 0.18)
 	for k in count:
 		live.append({"tur": "ibre" if book.skills[id].has("geri_doner") else "mermi", "id": id, "pos": from, "vel": way.rotated(Vector3.UP, fan * (k - (count - 1) * 0.5)) * n(id, "hiz", 14.0),
-			"left": n(id, "menzil_ates", n(id, "menzil", 8.0)) * 1.3 / n(id, "hiz", 14.0), "hasar": damage(id) if amount < 0.0 else amount, "delme": int(n(id, "delme")), "vurulan": []})
+			"left": flight(book.skills[id], maxi(book.rank(id), 1)) / n(id, "hiz", 14.0), "hasar": damage(id) if amount < 0.0 else amount, "delme": int(n(id, "delme")), "vurulan": []})
 
 ## Işık bir canavardan ötekine atlar; her sıçrayışta biraz söner.
 func _chain(id: String, from: Vector3, spot: Vector3) -> void:

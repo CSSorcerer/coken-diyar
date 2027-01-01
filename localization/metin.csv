@@ -876,6 +876,7 @@ UI_SK_IZ_YAVAS,The trail slows
 UI_SK_FENER,Damage for each lit lamp nearby
 UI_SK_KUS,Pigeons
 UI_SK_ARA,Time between hits
+UI_SK_ARA_KUS,Rest between dives
 UI_SK_KALKAN,Blows returned
 UI_SK_HAK,Hits before breaking
 UI_SK_KURULU,At once

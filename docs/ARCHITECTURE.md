@@ -114,7 +114,7 @@ Süreli hasar dokunulmazlığı aşar. Düşmek azami canın %20'sini götürür
 - Tek dosya: `user://save.json`, sürüm 3. En çok 8 kahraman ve ortak sandık.
 - Yazma sırası: `.tmp`, eski dosya `.bak`, ad değiştirme. Okunamazsa `.bak` denenir; açılamayan dosya önce `save_kept_*` adıyla saklanır (0.23.0).
 - `S/core/save.gd` dönüştürür, `roster.gd` dosyayı tutar, `migrations.gd` eski sürümü çevirir, `attempts.gd` zorluğa özel alanları ayırır, `journey.gd` hikâye ilerlemesini tutar.
-- Aynı anda tek pencere yazar (0.25.10): son açılan eskisine sorar, eskisi kaydedip durur (`one_window.gd`, webde `kabuk.html` `tekPencere`).
+- Aynı anda tek pencere yazar (0.25.9): son açılan eskisine sorar, eskisi kaydedip durur (`one_window.gd`, webde `kabuk.html` `tekPencere`).
 - Kayıt anları: 10 saniyede bir, seviye atlama, ölüm, bölge değişimi, bazı ekranların kapanması, oyunun arkaya atılması.
 - Yerdeki eşya kayda girmez.
 - Alınmamış Dead Letter Office kolisi `yolculuk.koli`dedir (0.21.2).

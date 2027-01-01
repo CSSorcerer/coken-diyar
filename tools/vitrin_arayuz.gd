@@ -193,6 +193,26 @@ func _open(what: String) -> void:
 				if map.get("seen") != null:
 					map.visible = true
 					map.big = what == "harita2"
+		"harita_11", "harita_15", "harita_19": # Öbür konakların büyük haritası: kişilerin adları birbirine değmesin.
+			main.hero.journey.bosses = ["BOS_001", "BOS_002", "BOS_003"]
+			main.hero.journey.seen = ["ACT_2_OPEN", "ACT_3_OPEN", "ACT_4_OPEN"]
+			main.town.enter(Vector3.INF, "MAP_0" + what.right(2))
+			for map in ui.get_children():
+				if map.get("seen") != null:
+					map.visible = true
+					map.big = true
+		"satici_dolu": # Rafın her satırı çok özellikli eşya.
+			var full: Array[Dictionary] = []
+			for k in 8:
+				var best := {"ekler": []}
+				for t in 40:
+					var item: Dictionary = main.loot.make_item("nadir", 50)
+					if item["ekler"].size() > best["ekler"].size():
+						best = item
+				best["tanimli"] = true
+				full.append(best)
+			main.town.screen.stock = full
+			main.town.screen.open("satici")
 		"sayfa1", "sayfa4": # Denemenin sayfası: DUNYA=1 ya da 2 ile.
 			main.road.act_screen.open(main.Hero.World.page("ACT_%s_OPEN" % what.right(1)))
 			main.road.act_screen._t = 9.0

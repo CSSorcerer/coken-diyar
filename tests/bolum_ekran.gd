@@ -43,6 +43,10 @@ func test_duzen_telefon() -> void:
 func test_duzen_fare() -> void:
 	_walk("tests/ekran_duzen.gd", ["hepsi", "fare", "1280x720"])
 
+## T38: klavyenin yardım satırı en büyük yazıda da boş yerde durur; rafta ve haritada yazı kesilmez, birbirine değmez.
+func test_duzen_yardim() -> void:
+	_walk("tests/ekran_duzen.gd", ["satici_dolu,satici,harita2,harita_11,harita_15,harita_19,tezgah,zorluk,gorev2,canta2,baslik2", "fare", "1280x720,960x720", "yazi=2", "klavye"])
+
 func test_maymun() -> void:
 	_walk("tests/maymun_oyun.gd", ["7", "240"])
 

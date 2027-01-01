@@ -53,7 +53,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 | T24 | Orta | Düşük karede su perdesi mermiyi kaçırıyor, hücum ve atılma sütunun köşesinden geçiyordu (bilinen şüphe: ortasından geçiş hiç yok, köşeden en çok 1,1 m); silah hızı kareye göre ~%13 değişiyordu | `curtain.gd`, `boss_moves.gd sweep`, `S/weapons/arsenal.gd` | 0.25.5'te düzeldi; `bolum_kare.gd` |
 | T25 | Düşük | Sürüklerken sağ tık betik hatası veriyordu; iki donuk perdenin biri çözülünce öbürünün yolu hafifliyordu; boss can çubuğu kareye bağlıydı | `inventory_screen.gd`, `curtain.gd`, `hud.gd` | 0.25.5'te düzeldi |
 | T26 | Karar gerekir | Bölünen canavar tecrübe ve ganimeti çoğaltıyor (ENM_034 2 yerine 6 tecrübe); ARCHITECTURE "çoğaltmaz" der | `S/enemies/traits.gd split`, `act4_ash.gd _halves` | açık: düzeltmek 4. perdenin tecrübesini düşürür |
-| T27 | Düşük | Her kahraman ya da zorluk değişiminde bellek geri dönmüyordu (kısa ölçümde ~1,7 MB, savaşlı uzun ölçümde ~0,75 MB ve ~37 nesne) | birbirini tutan RefCounted'lar: `powers.gd`, `skill_book.gd`, `resource.gd`, `view_<sınıf>.gd`, `act3_view.gd`, `tales.gd` | 0.25.10'te düzeldi: sahne kapanırken bağ kesilir; `bellek_oyun.gd` |
+| T27 | Düşük | Her kahraman ya da zorluk değişiminde bellek geri dönmüyordu (kısa ölçümde ~1,7 MB, savaşlı uzun ölçümde ~0,75 MB ve ~37 nesne) | birbirini tutan RefCounted'lar: `powers.gd`, `skill_book.gd`, `resource.gd`, `view_<sınıf>.gd`, `act3_view.gd`, `tales.gd` | 0.25.11'te düzeldi: sahne kapanırken bağ kesilir; `bellek_oyun.gd` |
 | T28 | Orta | Aynı set yüzüğünden iki tane iki parça sayılıyordu (yan el olmadan 4 parça gücü) | `S/items/inventory.gd worn_pieces` | 0.25.6'da düzeldi |
 | T29 | Orta | SET_005 ile ITM_124 birlikteyken zayıf güç geçiyordu; zincir, vurulan ölünce bir fazla sıçrıyordu | `inventory.gd _weight`, `S/combat/powers.gd _chain` | 0.25.6'da düzeldi |
 | T30 | Orta | Takılan (ve geri çıkmayan) taş, seviyesi yüksekse eşyayı habersiz güçsüz bırakıyordu | `bench_screen.gd`, `item_text.gd` | 0.25.6'da düzeldi: taş şartını yazar, eşyayı giyilmez yapacaksa takılmaz |
@@ -64,7 +64,8 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 | T35 | Orta, görüntü | Donan canavar bembeyaz, yüzsüz bir siluete dönüyordu (rengi darbe eşiğini aşıyordu); büyük yazıda Cold, Warmth gibi kaynak adı küredeki sayının üstüne biniyordu | `swarm_view.gd FX_TINTS`, `hud.gd` | 0.25.7'de düzeldi |
 | T36 | Orta, görüntü | Toprakta bekleyen adlı canavarın adı havada yazıp pusuyu ele veriyordu | `danger_view.gd` | 0.25.7'de düzeldi |
 | T37 | Düşük, görüntü | Dar telefonda söz kâğıdı kenar düğmelerinin adına, büyük yazıda tomar adı çantanın dikişine, karakter kâğıdında kat satırı Health/Mana'ya biniyordu; yeni bölgede hemen açılan büyük haritanın üstüne bölge adı yazılıyordu | `speech.gd`, `inventory_screen.gd`, `character_screen.gd`, `banner.gd` | 0.25.7'de düzeldi |
-| T38 | Düşük, görüntü | Satıcı rafında çok özellikli eşyanın satırı 13 piksele inip "…" ile kesilir; oyun kolu yardım satırı pencere kenarına değer; büyük haritada yakın iki yer adı birbirine değer | `ui_text.gd`, `menu_focus.gd`, `automap.gd` | açık |
+| T38 | Düşük, görüntü | Satıcı rafında çok özellikli eşyanın satırı 13 piksele inip "…" ile kesilir; oyun kolu yardım satırı pencere kenarına değer; büyük haritada yakın iki yer adı birbirine değer. Aynı türden: tezgâhta taşın verdiği ve telefonda uzun eşya adı da kesiliyordu | `town_screen.gd`, `ui_list.gd`, `bench_screen.gd`, `ui_text.gd`, `menu_focus.gd`, `automap.gd` | 0.25.10'de düzeldi |
+| T39 | Düşük, görüntü | Farede çantada, yanında karşılaştırma varken çok uzun eşya adı "Equipped" sütununa binebilir (rastgele eşyayla ara sıra, `canta_cok`); satıcıda parası yetmeyen satırın yazısı gri zeminde soluk | `ui_list.gd describe`, `town_screen.gd _line` | açık |
 
 Ölü kod (silinmedi): `S/combat/ailments.gd`; işlevler `last_master.gd angle_of`, `item_text.gd short`, `quests.gd on_pick, on_use`, `skill_text.gd next_lines`; dinlenmeyen sinyaller `game_finished, arrived, pulsed, dodged, gained`. Kaçınılan darbenin ekranda ya da seste karşılığı yok (`health.gd dodged`).
 
@@ -192,7 +193,8 @@ Zevk ve tasarım (dokunulmadı): kahraman adındaki rakamlar söylenmeden atıl�
 - **Bağlı olduğu:** neredeyse bütün sistemleri okur.
 - **Koru:** telefonda önce seçme, iki basışla silme, 2.058 yazının tam ve Türkçesiz olması (tek dil, K-22).
 - **Borç:** ekranları yöneten tek yer yok, 18 dosya oyunu durdurup başlatıyor. Bekleme ekranında klavye çerçevesi çizilmez.
-- **Odak ve kaydırma (0.22.2):** çerçeve `menu_focus.gd`, komşular `focus_map.gd`, klavye `menu_keys.gd`, kaydırma `menu_scroll.gd`; kol `pad.gd`. İlk basış yalnız çerçeveyi gösterir.
+- **Odak ve kaydırma (0.22.2):** çerçeve `menu_focus.gd`, komşular `focus_map.gd`, klavye `menu_keys.gd`, kaydırma `menu_scroll.gd`; kol `pad.gd`. İlk basış yalnız çerçeveyi gösterir. Yardım satırı (0.25.10) koyu şerittedir; `help_box` alt ve üst kenarda düğme ve yazıya değmeyen yeri seçer, yoksa yazıyı küçültür.
+- **Sığmayan yazı (0.25.10):** raf satırı özellikleri sığmıyorsa birkaç satıra açılır, sayfa kayar (`town_screen.gd _deep`). Büyük haritada adların yerini `automap.gd place_names` seçer.
 - **Emeği geçenler (0.22.2):** `credits_screen.gd`; lisanslar motorun kendi işlevlerinden ve `assets/arayuz/*_OFL.txt`ten okunur.
 - **Okunurluk (0.23.3):** `legible.gd` (boy katsayısı, renkler, yer işareti), `grow.gd` (elle konan yazıyı komşusuna değmeden büyütür), `rank_mark.gd` (nadirlik baklavaları), `reading_screen.gd` (Ayarlar > Readability). Yeri dar yazı normal boyunda kalır.
 - **Bilinen küçük kusur:** 1560x720 dokunmatikte büyük haritada "Please wait." tabelası ara sıra "Wren" adına değer (7-12 birim).

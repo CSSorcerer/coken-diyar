@@ -39,6 +39,13 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 - Ayrıca: `yol4_oyun.gd` kahramanı artık hikâyenin tam yanına koyar (0.23.0 düzeltmesine ek; benzer düzeltmeyle 24 koşuda 0 hata).
 - Açık kalan: bosslar benzetimde %15-40 hızlı ölüyor, boss çarpanlarına dokunulmadı. İnsan denemesi yok.
 
+### 2026-12-31, 0.24.2: The Sorting Engine'de haksız hasar
+- Yapılan: BOS_005 `degme` 0,3 (gövdeye değmek darbesinin %30'u; BOS_006 ile aynı).
+- Neden: 5. oturum Saatçi'nin 3. evrede canının 2-9 katı yaralandığını ölçtü. Hasarın çoğu işaretli darbeden değil gövdeye değmektendi: uyarısı yok, yutma da kahramanı oraya çekiyor.
+- "9 kat"ın sebebi sınamaydı: dövüş sürerken eşya olayı botun kuşamını siliyor, zırhsız ölçülüyordu. Her koşuda bir kez görülen %28'lik "darbe" de azami canın o anda düşmesiydi. `boss5_oyun.gd` kuşamı her karede geri koyar. 0.24.0 kaydındaki "%34" ve %28 değerleri bu yüzden geçersizdir.
+- Ölçüm (bot, Saatçi, Normal, 3 tohum): 3. evre toplamı 1,7-2,6 candan 1,0'a indi. Beş kahraman, üç zorluk, 20 koşu: 0 hata; en ağır darbe %9 (düşmek %20), iki saniyede en çok %36; süre Normal 99-150, Nightmare 49-113, Hell 47-121 sn.
+- Açık kalan: insan denemedi. İşaretli darbeler zırhla %2-9'a iniyor; boss kolay gelebilir, karar insan denemesiyle verilmeli.
+
 ### 2026-12-31, 0.24.1: Baştan sona denge ölçümü
 - Yapılan: MAP_006 canavarlarının dayanıklılığı (4,3 → 3,0) ve Cehennem'de BOS_001'in canı ile hasarı düşürüldü. Sayılar ve ölçüm `gdd/19`da. Ölçüm araçları: `tools/denge_tur.sh`, `denge_tablo.py`; `denge_sefer.gd` tohumla tekrarlanabilir oldu, beklenen kuşam giyilemeyen eşyayı saymaz.
 - Neden: beş kahraman üç zorlukta botla yürütüldü. MAP_006 komşularının iki katından çok öldürüyordu; BOS_001 Cehennem'de iki kahramanda 3 dakikalık hedefi aşıyordu.

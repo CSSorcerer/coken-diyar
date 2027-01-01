@@ -245,3 +245,11 @@ func test_ayiklama_tukenmez() -> void:
 		m["bek"][at] = -5.0
 		t.check(choose.call(m, moves, stage, 5.0) == at, "%d. evrede ayıklama on ikinci kezden sonra da gelmeli" % stage)
 	t.check(moves.filter(func(v: Dictionary) -> bool: return v["tur"] == "tasnif").map(func(v: Dictionary) -> int: return int(v.get("dalga", 0))) == [2, 3], "baskı sayısı 2, son evrede 3")
+
+## Gövdeye değmenin uyarısı yoktur ve yutma kahramanı oraya çeker: işaretli darbe kadar yakmamalı.
+func test_govdeye_degmek_hafif() -> void:
+	var w := _hall()
+	var s: RefCounted = w["swarm"]
+	var touch: float = s.Harm.touch(s, 0, 0.0)
+	t.check(touch > 0.0 and touch <= s.damage_of(0) * 0.31, "değme %.1f, darbe %.1f" % [touch, s.damage_of(0)])
+	_field._free(w)

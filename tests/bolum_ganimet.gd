@@ -189,7 +189,7 @@ func test_cok_kahraman_birbirine_karismaz() -> void:
 	var save: GDScript = load("res://game/scripts/core/save.gd")
 	var roster: GDScript = load("res://game/scripts/core/roster.gd")
 	t.check(save.read(PATH).is_empty(), "kayıt yokken boş dönmeli")
-	t.check(roster.clean_name("  M4aren!! O'Dell uzun ad ") == "Maren O'Dell u", "ad temizliği: '%s'" % roster.clean_name("  M4aren!! O'Dell uzun ad "))
+	t.check(roster.clean_name("  M4aren!! O'Dell uzun ad ") == "M4aren O'Dell", "ad temizliği: '%s'" % roster.clean_name("  M4aren!! O'Dell uzun ad "))
 	var first: int = roster.create("Maren", "CHR_001", PATH)
 	t.check(save.read(PATH).is_empty() and save.active_name(PATH) == "Maren", "yeni kahraman boş başlar")
 	var b: RefCounted = t._book()

@@ -139,10 +139,39 @@ static func dying(s: RefCounted, i: int, fell: bool) -> Dictionary:
 	if s.traits[i].has("atesli"):
 		Brain.burst(s, i)
 	if s.traits[i].has("bolunen"):
-		return {"id": s.kind[i], "yer": s.pos[i], "obek": s.pack[i], "can": s.mind[i]["tam"] * float(rules()["bolunme_can"])}
+		return {"id": s.kind[i], "yer": s.pos[i], "obek": s.pack[i], "can": s.mind[i]["tam"] * float(rules()["bolunme_can"]), "pay": estate(s, i)}
 	return {}
 
-static func split(s: RefCounted, heir: Dictionary) -> void:
+## Bölünenin ödülü: tecrübesi parçalara eşit bölünür, ganimeti en son ölen parçadan bir kez düşer (K-31). Parça doğdukça `adet` artar.
+static func estate(s: RefCounted, i: int) -> Dictionary:
+	var m: Dictionary = s.mind[i]
+	var empty: bool = m.has("kopya") or m.has("gitti") or m.has("bos")
+	return {"adet": 0, "kalan": 0, "bos": empty, "tecrube": 0.0 if empty else float(s.defs[s.kind[i]]["tecrube"]) * float(s.RANKS[s.champion[i]]["tecrube"]) * s.power, "rutbe": s.champion[i]}
+
+static func inherit(s: RefCounted, j: int, pay: Dictionary) -> void:
+	pay["adet"] += 1
+	pay["kalan"] += 1
+	s.mind[j]["pay"] = pay
+
+## Ölenin ödülüne payı işler. `bolundu`: ödülü parçalarında. `ganimet`: son parçanın bıraktığı, bölünmemiş canavarınki gibi.
+static func portion(s: RefCounted, i: int, data: Dictionary) -> void:
+	if s.mind[i].has("dagitti"):
+		data.merge({"bolundu": true, "tecrube": 0.0}, true)
+	var pay: Dictionary = s.mind[i].get("pay", {})
+	if pay.is_empty():
+		return
+	pay["kalan"] -= 1
+	data["tecrube"] = pay["tecrube"] / pay["adet"]
+	if pay["bos"]:
+		data["ganimetsiz"] = true
+	elif pay["kalan"] > 0:
+		data["bolundu"] = true
+	else:
+		data["ganimet"] = {"tecrube": pay["tecrube"]}
+		if pay["rutbe"] > 0:
+			data["ganimet"].merge({"sampiyon": true, "benzersiz": pay["rutbe"] == 2})
+
+static func split(s: RefCounted, heir: Dictionary, data: Dictionary) -> void:
 	if heir.is_empty():
 		return
 	for side: float in [-0.7, 0.7]:
@@ -154,4 +183,7 @@ static func split(s: RefCounted, heir: Dictionary) -> void:
 			s.awake[j] = 1
 			s.hp[j] = heir["can"]
 			s.mind[j].merge({"tam": heir["can"], "boy": 0.72, "cesur": true}, true)
+			inherit(s, j, heir["pay"])
+	if heir["pay"]["adet"] > 0:
+		data.merge({"bolundu": true, "tecrube": 0.0}, true)
 	s.did.emit("bolun", heir["yer"], {"id": heir["id"]})

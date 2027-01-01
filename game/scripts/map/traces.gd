@@ -15,6 +15,7 @@ var _grave: MeshInstance3D
 var _ring: MeshInstance3D ## Buzda kalan yuvarlak iz.
 var _wait := -1.0
 var _stood := 0.0
+var _later: Array[String] = [] ## Okunan söz bitince söylenecekler.
 
 func _ready() -> void:
 	_main = (get_parent() as Node).main
@@ -26,6 +27,7 @@ func _fell(at: Vector3, data: Dictionary, _dropped: bool) -> void:
 		_print = at
 
 func _process(delta: float) -> void:
+	_speak()
 	var place := "%s%d" % [_main.map_id, _main.map_seed]
 	if place != _place:
 		_place = place
@@ -46,6 +48,7 @@ func _process(delta: float) -> void:
 
 func _leave() -> void:
 	_print = Vector3.INF
+	_later.clear()
 	_wait = -1.0
 	_stood = 0.0
 	if _grave:
@@ -96,7 +99,16 @@ func _light_grave() -> void:
 	fx.sprites.fly(Sprites.GHOST, Sprites.FACE, _print + Vector3(0, 3.6, 0), Vector3(0, -1.6, 0), 2.2, 0.9, 0.3, Color(1.0, 0.82, 0.5, 0.9), 1.0)
 	_tell("TRACE_GRAVE_CHR_004" if _main.class_id == "CHR_004" else "TRACE_GRAVE")
 
+## Kendiliğinden söylenir: ekranda okunan söz varsa bitmesini bekler. Bölgeden çıkılınca söylenmemiş söz düşer, işaretlenmez.
 func _tell(key: String) -> void:
+	if not _later.has(key):
+		_later.append(key)
+	_speak()
+
+func _speak() -> void:
+	if _later.is_empty() or _main.get_node("Emanetler").busy():
+		return
+	var key: String = _later.pop_front()
 	var journey: RefCounted = _main.hero.journey
 	if journey.mark(journey.heard, key):
 		_main.get_node("Emanetler").tell(tr(key))

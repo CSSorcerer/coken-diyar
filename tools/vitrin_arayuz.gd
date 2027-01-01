@@ -193,10 +193,10 @@ func _open(what: String) -> void:
 				if map.get("seen") != null:
 					map.visible = true
 					map.big = what == "harita2"
-		"harita_11", "harita_15", "harita_19": # Öbür konakların büyük haritası: kişilerin adları birbirine değmesin.
+		"harita_11", "harita_15", "harita_19", "harita_19_tabela": # Öbür konakların büyük haritası: kişilerin adları birbirine değmesin.
 			main.hero.journey.bosses = ["BOS_001", "BOS_002", "BOS_003"]
 			main.hero.journey.seen = ["ACT_2_OPEN", "ACT_3_OPEN", "ACT_4_OPEN"]
-			main.town.enter(Vector3.INF, "MAP_0" + what.right(2))
+			main.town.enter(Vector3.INF, "MAP_0" + what.substr(7, 2))
 			for map in ui.get_children():
 				if map.get("seen") != null:
 					map.visible = true

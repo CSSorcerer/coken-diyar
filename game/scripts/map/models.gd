@@ -154,6 +154,9 @@ static func instance(id: String) -> Node3D:
 	var scene: Node3D = (load("res://assets/models/%s.glb" % id) as PackedScene).instantiate()
 	for part: MeshInstance3D in scene.find_children("*", "MeshInstance3D", true, false):
 		for i in part.mesh.get_surface_count():
+			var own := part.mesh.surface_get_material(i) as ShaderMaterial
+			if own and own.get_shader_parameter("renk") == null: # Dosyası hâlâ bellekte ama atlası bırakılmış (let_go): yeniden boyanır.
+				part.mesh.surface_set_material(i, paint(SETS[id.trim_suffix(THIN)]))
 			var mat := part.mesh.surface_get_material(i) as StandardMaterial3D
 			if mat and mat.resource_name.begins_with("boya"):
 				part.mesh.surface_set_material(i, paint(SETS[id.trim_suffix(THIN)]))
@@ -174,6 +177,25 @@ static func hold(kits: Array) -> void:
 	for id: String in SETS:
 		if id != TOWN_KIT and not kits.has(id) and not kept.has(id) and (SETS[id] in KITS or PackList.is_late(id)):
 			drop(id)
+
+## Birazdan silinecek bölgenin atlasları kurulumdan önce bırakılır: iki bölgenin dokusu telefonun belleğinde üst üste binmesin.
+## Yalnız eski bölge bir daha çizilmeyecekken (kapalı perdenin arkasında) çağrılır. `next`: yeni bölgenin takımları.
+static func let_go(next: Array) -> void:
+	var stay := (next + kept + [TOWN_KIT]).map(func(id: String) -> String: return SETS.get(id, ""))
+	for id: String in SETS:
+		if SETS[id] in KITS and not SETS[id] in stay:
+			var mats: Array = [_paints.get(SETS[id])]
+			for key: String in _lit:
+				if key.begins_with(id + ":"):
+					for s in (_lit[key] as Mesh).get_surface_count():
+						mats.append((_lit[key] as Mesh).surface_get_material(s))
+			for mat: Material in mats:
+				if mat is ShaderMaterial:
+					mat.set_shader_parameter("renk", null)
+					mat.set_shader_parameter("kabartma", null)
+	for atlas: String in _paints.keys():
+		if atlas in KITS and not atlas in stay:
+			_paints.erase(atlas)
 
 static func drop(id: String) -> void:
 	_kits.erase(id)

@@ -202,7 +202,7 @@ async function akit(ad, p, ver, say = (n) => { inen[ad] = n; indirmeYaz(); }) {
 }
 
 // Adres değişince ara bellekteki eski sayfa gelmez.
-function tazeSayfa() { location.replace(location.pathname + '?t=' + Date.now() + (diyarSes.deney ? '&ses=1' : '')); }
+function tazeSayfa() { window.diyarYerde = false; location.replace(location.pathname + '?t=' + Date.now() + (diyarSes.deney ? '&ses=1' : '')); }
 
 function tazele() {
  let once = true;
@@ -500,7 +500,7 @@ window.diyarHazir = () => {
 
  function dur(kaydetti) {
   if (durdu) return;
-  durdu = true; sahip = false;
+  durdu = true; sahip = false; window.diyarYerde = false;
   window.diyarOlay = null;
   if (window.diyarSes && diyarSes.sus) diyarSes.sus();
   if (birak) birak();
@@ -565,6 +565,8 @@ window.diyarHazir = () => {
  };
  const olay = (ad) => { if (window.diyarOlay) window.diyarOlay(ad); };
  document.addEventListener('visibilitychange', () => { if (!document.hidden) return; olay('gizli'); if (window.diyarTek) window.diyarTek.bosalt(2500, () => !document.hidden); }); // Arkadaki sekme uykuya dalmadan kayıt depoya insin.
+ // Yerde değerli eşya varken sekme kapanıyor: soruyu tarayıcı kendi sözüyle sorar (oyun `diyarYerde` der; ui/leave_screen.gd).
+ window.addEventListener('beforeunload', (e) => { if (window.diyarYerde) { e.preventDefault(); e.returnValue = ''; } });
  // Geri tuşu sayfayı kapatmasın: açık ekranı kapatır, oyunda menüyü açar. Ana menüde (oyun `diyarCik` der) gerçekten çıkar.
  let cik = false;
  window.diyarCik = () => { cik = true; history.back(); };

@@ -54,10 +54,17 @@ static func afflict(s: RefCounted, i: int, kind: String, power: float, time: flo
 		s.did.emit("etki_" + kind, s.pos[i], {"id": s.kind[i]})
 	return true
 
+## Gerçekten yol alıyor mu? Kanama yalnız yürüyeni hızlı tüketir (SKL_045). Ekran dışında uyuyan birkaç karede bir yürür, kısa duraksama sayılmaz.
+static func _walks(s: RefCounted, i: int, delta: float) -> bool:
+	var m: Dictionary = s.mind[i]
+	var step: Vector3 = s.pos[i] - m.get("kan_yer", s.pos[i])
+	m["kan_yer"] = s.pos[i]
+	m["kan_dur"] = 0.0 if Vector2(step.x, step.z).length() > 0.3 * delta else float(m.get("kan_dur", 1.0)) + delta
+	return m["kan_dur"] < 0.15
+
 ## Süreli hasarı işler; canavar ölürse false. Dokunulmaz olanın etkisi sürer, canı gitmez.
 static func tick(s: RefCounted, i: int, delta: float) -> bool:
-	var moving: bool = Status.pace(s.fx[i]) > 0.3
-	var hurt := Status.tick(s.fx[i], delta, moving)
+	var hurt := Status.tick(s.fx[i], delta, s.fx[i].has("kanama") and _walks(s, i, delta))
 	for type: String in hurt if not s.mind[i].has("dokunulmaz") else {}:
 		var amount: float = hurt[type] * (1.0 - resist(s, i, type))
 		s.hp[i] -= amount

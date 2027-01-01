@@ -201,4 +201,4 @@ func _open(pack: int) -> bool:
 func reload() -> void:
 	get_tree().call_group("kayit", "save_game")
 	if OS.has_feature("web"):
-		JavaScriptBridge.eval("window.location.reload()", true)
+		JavaScriptBridge.eval("window.diyarYerde = false; window.location.reload()", true)

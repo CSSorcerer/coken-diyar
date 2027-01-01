@@ -10,6 +10,8 @@ const Land := preload("res://game/scripts/map/mechanics/mechanics.gd")
 const Tales := preload("res://game/scripts/map/mechanics/tales.gd")
 const Settings := preload("res://game/scripts/core/settings.gd")
 const MORE := {"tales_road": ["tales_yard"], "tales_forest": ["tales_grove", "tales_chapel"]} ## Hikâye betiğinin sonradan açtıkları.
+const TALE_KITS := {"tales_road": [153, 154], "tales_crypt": [154], "tales_forest": [156], "tales_hollow": [156], "tales_ring": [156],
+	"tales_mine": [161], "tales_vein": [104], "tales_city": [105], "tales_brass": [105]} ## Hikâyenin kendi takımları, yalnız numara: MDL kimliğiyle yazılsaydı paketler.py hepsini ana pakete koyardı. bolum_onhazirlik.gd betiklerle karşılaştırır.
 const CALM := 14.0 ## Bu kadar yakında canavar yoksa (m) sakin sayılır.
 
 static var _map := ""
@@ -96,3 +98,51 @@ static func _calm(main: Node) -> bool:
 		if swarm.pos[i].distance_squared_to(main.player.position) < CALM * CALM:
 			return false
 	return true
+
+# --- Geçiş perdesinin arkası (core/passage.gd)
+
+## Bölgeyi kurmadan önce yapılacak ağır işler, her biri bir karede: takımların atlası ve ağları, canavarların pozları, betikler. Hazır olan listeye girmez.
+## `keep`: yüklenenler kurulum bitene dek burada durur.
+static func jobs(db: Node, map: Dictionary, kits: Array, keep: Array) -> Array[Callable]:
+	var out: Array[Callable] = []
+	for path: String in scripts_of(map):
+		if not _learned.has(path):
+			out.append(func() -> void: _learned[path] = load(path))
+	for kit: String in kits:
+		for path in files_of(kit):
+			if not ResourceLoader.has_cached(path):
+				out.append(func() -> void: keep.append(load(path)))
+	for id: String in Acts.living(db, map, "dusmanlar") + [Acts.boss_of(db, map) if map.has("boss") else ""]:
+		if id == "" or not db.has_id(id):
+			continue
+		var model: String = db.get_data(id)["model"]
+		if not PoseBank._sets.has(model) and ResourceLoader.exists("res://assets/models/%s.glb" % model):
+			for path in files_of(model):
+				if not ResourceLoader.has_cached(path):
+					out.append(func() -> void: keep.append(load(path)))
+			var level := 2 if db.get_data(id).has("evre_esikleri") else Settings.quality()
+			out.append(func() -> void: PoseBank.body(model, level))
+	return out
+
+## Bölgenin çizimi için gereken bütün takımlar: yer, yıkıntı, tuzak, merdiven ve hikâye parçaları.
+static func kits_of(db: Node, map: Dictionary) -> Array:
+	var look: Dictionary = Theme_.of(map["gorunum"])
+	var out := {look["takim"]: true, look.get("yikim", {}).get("takim", ""): true}
+	for part: String in (look.get("mekanik", {}) as Dictionary).values():
+		if part.contains(":"):
+			out[part.get_slice(":", 0)] = true
+	for id: String in Acts.living(db, map, "tuzaklar"):
+		out[db.get_data(id)["model"]] = true
+	var tale: String = Tales.SETS.get(look.get("duzen", ""), "")
+	for no: int in TALE_KITS.get(tale, []):
+		out["MDL_%03d" % no] = true
+	out.erase("")
+	return out.keys()
+
+static func files_of(kit: String) -> Array:
+	var atlas: String = Models.SETS.get(kit, "")
+	var out := ["textures/%s_renk.jpg" % atlas, "textures/%s_kabartma.png" % atlas] if atlas != "" else []
+	out.append("models/%s.glb" % kit)
+	if Settings.quality() == 0:
+		out.append("models/%s_sade.glb" % kit)
+	return out.map(func(path: String) -> String: return "res://assets/" + path).filter(func(path: String) -> bool: return ResourceLoader.exists(path))

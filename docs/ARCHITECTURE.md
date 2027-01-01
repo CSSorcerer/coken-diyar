@@ -57,6 +57,7 @@ Kahraman ya da zorluk değişince `reload_current_scene()` çağrılır: `main` 
 
 ## 4. Bölge, kasaba ve hareket
 
+- Oyuncu yeni bölgeye `S/core/passage.gd` perdesinin arkasında geçer: yükleme karelere bölünür, `go` çağrısı `main.load_map`i çalıştırır. Geçiş bu yüzden çağrıdan birkaç kare sonra biter; `town.travel` dönünce bölge kurulmuş sayılmaz (ekransızda hemen kurulur).
 - `main.load_map` bölgeyi hazır odalardan rastgele dizer; sonra karolar, çıkış, tuzaklar, süsler ve canavarlar gelir.
 - Kasaba ve bölge sahnede birlikte durur. `S/town/town.gd _set_zone` birini açar, ötekini kapatır.
 - Kahraman fizik gövdesi değildir. `S/player/player.gd` her karede yürütür; X ve Z ayrı denenir, böylece duvarda kayar.
@@ -150,7 +151,7 @@ Süreli hasar dokunulmazlığı aşar. Düşmek azami canın %20'sini götürür
 1. Kimlik değişmez, silinmez, yeniden kullanılmaz ([gdd/12_kimlikler.md](gdd/12_kimlikler.md)).
 2. Can, hasar, süre gibi sayılar `data/`da durur.
 3. Kayıt biçimi değişirse sürüm artar, dönüşüm ve eski kayıt örneği eklenir.
-4. Çağrılan ve bölünen canavar ganimet ve tecrübe çoğaltmaz.
+4. Çağrılan ve bölünen canavar ganimet ve tecrübe çoğaltmaz. Ganimet dinleyicisi veriyi `loot.yield_of`tan geçirir.
 5. Kuşanma sığmazsa eski hâline döner.
 6. Ses yolu kodla eklenmez.
 7. `project.godot`taki kullanıcı klasörü adı değişmez; değişirse eski kayıtlar bulunmaz.

@@ -242,7 +242,8 @@ func _process(_delta: float) -> bool:
 			order["sus"]["kirik"] = true
 			tale._ash = false
 			main.traps.land.by["kul_yagmuru"]._left = 3.0
-			wait = 150
+			until = "LETTER_20" # Yanan emrin sözü, okunan sözün bitmesini bekler.
+			wait = 60 * 20
 		8:
 			var tale: RefCounted = main.traps.land.by["hikaye"].tale
 			check(main.hero.journey.letters.has("LETTER_20") and tale.pictures.any(func(p: Dictionary) -> bool: return p["hal"] == "yerde"), "yanan emir okunmadı ya da külde resim düşmedi")

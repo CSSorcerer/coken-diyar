@@ -24,6 +24,16 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
+### 2027-01-01, 0.25.14: İlk girişteki donma, kapanışta eşya uyarısı ve onaylanan kararlar
+- Yapılan: (1) yeni bölgeye geçiş perdesi (`passage.gd`, `ahead.gd jobs`, `models.gd let_go`); (2) kapanışta "yerde eşya kaldı" sorusu, webde tarayıcının kendi sorusu; (3) `LETTER_20` ve iz sözleri sırasını bekler; (4) adda rakam kalır; (5) T40, "Please wait." ile "Wren"; (6) kararlar K-31, K-32, K-33, K-35.
+- Neden: kullanıcı ilk girişteki donmayı kendi denemesinde gördü, kalan hataların düzeltilmesini ve önerilerin uygulanmasını istedi.
+- Dokunulan sistemler: bölge geçişi, modeller, kapanış, hikâye sözleri, büyük harita, kahraman adı, canavar ödülü, ganimet, kanama, yetenek kâğıdı. Kayıt biçimi değişmedi.
+- Donmanın webdeki sebebi: takımı değişen bölgede atlas ve ağların açılması, kurulum ve ilk çizim aynı kareye düşüyordu (webde `ahead.gd` takımları önceden yüklemez, iş parçacığı yok).
+- Ölçüm (bulut, başsız Chromium, WebGL yazılım çizici, 480x270, kalite 1, yayındaki 0.25.13 motoru ve yerelde çıkarılan paket; birer koşu; gerçek aygıt değildir). Bu çizicide sıradan kare zaten 160-320 ms olduğundan yanında o bölgenin ortancası yazar. Önce, en uzun kare: MAP_001 338 (197), MAP_007 582 (274), MAP_008 371 (161), MAP_012 711 (213), MAP_013 369 (275), MAP_016 884 (220), MAP_011 842 (179) ms. Sonra, perdenin dışında kalan en uzun kare: 229, 331, 320, 227, 286, 399, 222 ms; bunların çoğu önceki ya da yeni bölgenin sıradan karesidir, MAP_016'daki 399'un sebebi aranmadı. Yükleme kareleri perdenin arkasında çoğu 30-80 ms; kurulum karesi 160-280, ilk çizim 260-700 ms ve ikisi de perdenin arkasında.
+- Bedeli: geçiş bu yavaş çizicide 1,5-2,8 sn karanlık sürer (kararma ve açılma hariç). Gerçek telefonda ve ekran kartında ne kadar sürdüğü ölçülmedi.
+- Sınama ve sonucu: yeni `perde_oyun.gd`, `bolum_karar.gd`, `bolum_onhazirlik.test_gecis_hikaye_takimlarini_bilir`; `kilit_oyun.gd`, `dunya_oyun.gd`, `ekran_duzen.gd` (`harita_19_tabela`) ve `telefon.mjs` genişledi. Karar, söz ve T40 sınamaları eski kodda düşüyordu. `hizli.sh` (555), `yuruyus.sh` (18) ve yetenek ekranının düzeni (fare, dokunmatik, iki yazı boyu) geçti.
+- Açık kalan: kurulumun kendisi (`load_map` ~70-130 ms) hâlâ tek karedir, yalnız görünmez. İlk bölge dışında perde paketi inerken bekleme ekranı ayrıca çıkar. Bölünme, kanama ve set değişikliğinden sonra denge yeniden ölçülmedi. Telefonda sekme kapanışı sorulmayabilir; gerçek telefonda denenmedi.
+
 ### 2027-01-01, 0.25.13: Ender çökme, bölge girişi ve küçük kusurlar
 - Yapılan: (1) ses ipliğinin silinmiş belleği okuması önlendi (`audio.gd _wait_mixer`); (2) sonradan konan süs bütün bölgeyi yeniden sınamaz (`solids.gd grow`), bölge betikleri kasabada açılır (`ahead.gd _learn`); (3) T39, Courier'ın tanıtımı, "Dodged" yazısı ve sesi, QST_007 mumları, görev ödülleri (K-30).
 - Neden: kullanıcı açık hata listesinin hepsini istedi.

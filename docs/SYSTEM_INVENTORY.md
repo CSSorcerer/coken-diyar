@@ -52,20 +52,21 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 | T23 | Düşük | MAP_016'da hikâye karosu canavarın üstüne kapanınca canavar ölüyordu; MAP_004'te giriş tuzağın içine düşebiliyordu | `tales_parts.gd seat`, `S/map/traps.gd build` | 0.25.5'te düzeldi |
 | T24 | Orta | Düşük karede su perdesi mermiyi kaçırıyor, hücum ve atılma sütunun köşesinden geçiyordu (bilinen şüphe: ortasından geçiş hiç yok, köşeden en çok 1,1 m); silah hızı kareye göre ~%13 değişiyordu | `curtain.gd`, `boss_moves.gd sweep`, `S/weapons/arsenal.gd` | 0.25.5'te düzeldi; `bolum_kare.gd` |
 | T25 | Düşük | Sürüklerken sağ tık betik hatası veriyordu; iki donuk perdenin biri çözülünce öbürünün yolu hafifliyordu; boss can çubuğu kareye bağlıydı | `inventory_screen.gd`, `curtain.gd`, `hud.gd` | 0.25.5'te düzeldi |
-| T26 | Karar gerekir | Bölünen canavar tecrübe ve ganimeti çoğaltıyor (ENM_034 2 yerine 6 tecrübe); ARCHITECTURE "çoğaltmaz" der | `S/enemies/traits.gd split`, `act4_ash.gd _halves` | açık: düzeltmek 4. perdenin tecrübesini düşürür |
+| T26 | Orta | Bölünen canavar tecrübe ve ganimeti çoğaltıyordu (ENM_034 2 yerine 6 tecrübe) | `S/enemies/traits.gd` `estate, inherit, portion`, `act4_ash.gd _halves`, `loot.gd yield_of` | 0.25.14'te düzeldi (K-31): tecrübe parçalara bölünür, ganimet son parçadan bir kez düşer; `bolum_karar.gd` |
 | T27 | Düşük | Her kahraman ya da zorluk değişiminde bellek geri dönmüyordu (kısa ölçümde ~1,7 MB, savaşlı uzun ölçümde ~0,75 MB ve ~37 nesne) | birbirini tutan RefCounted'lar: `powers.gd`, `skill_book.gd`, `resource.gd`, `view_<sınıf>.gd`, `act3_view.gd`, `tales.gd` | 0.25.11'te düzeldi: sahne kapanırken bağ kesilir; `bellek_oyun.gd` |
 | T28 | Orta | Aynı set yüzüğünden iki tane iki parça sayılıyordu (yan el olmadan 4 parça gücü) | `S/items/inventory.gd worn_pieces` | 0.25.6'da düzeldi |
 | T29 | Orta | SET_005 ile ITM_124 birlikteyken zayıf güç geçiyordu; zincir, vurulan ölünce bir fazla sıçrıyordu | `inventory.gd _weight`, `S/combat/powers.gd _chain` | 0.25.6'da düzeldi |
 | T30 | Orta | Takılan (ve geri çıkmayan) taş, seviyesi yüksekse eşyayı habersiz güçsüz bırakıyordu | `bench_screen.gd`, `item_text.gd` | 0.25.6'da düzeldi: taş şartını yazar, eşyayı giyilmez yapacaksa takılmaz |
 | T31 | Orta | Parcel damage eki, koli yeteneği olmayan dört sınıfa da düşüyordu | AFX_030, AFX_098 `kahraman`, `loot.gd` | 0.25.6'da düzeldi: yeni düşen eşyada; eskiler değişmez |
 | T32 | Orta | Kart: Saatçi'nin hasarı fazla (11, gerçek 6,6), can ve mana bazen 1 eksik, altın zırhı sayılmıyordu; "%2,5" "3%" yazıyordu; kıyas güç vermeyen eşyayı sayıyordu; patlama güçleri bonusla çarpıldığını söylemiyordu | `main.gd`, `character_screen.gd`, `item_text.gd`, metin | 0.25.6'da düzeldi |
-| T33 | Karar gerekir | SET_002 ve SET_003'ün silahı yalnız Kurye'nin, öbür parçaları herkese düşer: dört sınıf seti tamamlayamaz | `data/items` ITM_131, ITM_136 | açık |
+| T33 | Orta | SET_002 ve SET_003'ün silahı yalnız Kurye'nin, öbür parçaları herkese düşüyordu: dört sınıf seti tamamlayamazdı | `data/items` ITM_131-136 `kahraman` | 0.25.14'te düzeldi (K-32): altı parça yalnız Kurye'ye düşer; eldeki eski parçalar çalışır |
 | T34 | Düşük, görüntü | İri benzersiz canavarın adı gövdesinin ortasında, Ödünç Ses'in sözü adının üstündeydi; duraklatma menüsünde köylü adı başlığın arkasından, kat ekranlarında daire şeridi yarım görünüyordu; büyük yazıda iki satırlı yetenek adı metne biniyordu; tezgâhta rünün sayısı kesiliyordu; MAP_030 ağzında moloz boşlukta duruyordu; iade sonunda kapıda kahramanın adı yerine sınıfı yazıyordu | `danger_view.gd head`, `act2_view.gd`, `menu.gd`, `office_strip.gd`, `skill_screen.gd`, `bench_screen.gd`, `arena_groups.gd`, `ending_screen.gd` | 0.25.6'da düzeldi |
 | T35 | Orta, görüntü | Donan canavar bembeyaz, yüzsüz bir siluete dönüyordu (rengi darbe eşiğini aşıyordu); büyük yazıda Cold, Warmth gibi kaynak adı küredeki sayının üstüne biniyordu | `swarm_view.gd FX_TINTS`, `hud.gd` | 0.25.7'de düzeldi |
 | T36 | Orta, görüntü | Toprakta bekleyen adlı canavarın adı havada yazıp pusuyu ele veriyordu | `danger_view.gd` | 0.25.7'de düzeldi |
 | T37 | Düşük, görüntü | Dar telefonda söz kâğıdı kenar düğmelerinin adına, büyük yazıda tomar adı çantanın dikişine, karakter kâğıdında kat satırı Health/Mana'ya biniyordu; yeni bölgede hemen açılan büyük haritanın üstüne bölge adı yazılıyordu | `speech.gd`, `inventory_screen.gd`, `character_screen.gd`, `banner.gd` | 0.25.7'de düzeldi |
 | T38 | Düşük, görüntü | Satıcı rafında çok özellikli eşyanın satırı 13 piksele inip "…" ile kesilir; oyun kolu yardım satırı pencere kenarına değer; büyük haritada yakın iki yer adı birbirine değer. Aynı türden: tezgâhta taşın verdiği ve telefonda uzun eşya adı da kesiliyordu | `town_screen.gd`, `ui_list.gd`, `bench_screen.gd`, `ui_text.gd`, `menu_focus.gd`, `automap.gd` | 0.25.10'de düzeldi |
 | T39 | Düşük, görüntü | Farede çantada, yanında karşılaştırma varken çok uzun eşya adı "Equipped" sütununa binebilir (rastgele eşyayla ara sıra, `canta_cok`); satıcıda parası yetmeyen satırın yazısı gri zeminde soluk | `ui_list.gd describe`, `town_screen.gd _line` | 0.25.13'te düzeldi: uzun ad küçülür, yetmezse iki satır olur; parası yetmeyen satırın kâğıdı ve yazısı solmaz, yalnız resimleri solar ve fiyatı kızarır |
+| T40 | Düşük, görüntü | 1560x720 dokunmatikte, büyük harita açıkken okunan "Please wait." tabelası "Wren" adına biniyordu | `S/ui/automap.gd _caption` | 0.25.14'te düzeldi: adlar okunan söze yer bırakır; `ekran_duzen.gd` `harita_19_tabela` |
 
 Ölü kod (silinmedi): `S/combat/ailments.gd`; işlevler `last_master.gd angle_of`, `item_text.gd short`, `quests.gd on_pick, on_use`, `skill_text.gd next_lines`; dinlenmeyen sinyaller `game_finished, arrived, pulsed, gained`. Kaçınılan darbe 0.25.13'ten beri "Dodged" yazar ve duyulur (`war.gd _dodged`).
 
@@ -73,9 +74,11 @@ Motor çökmesi (yol4, signal 11): 80 erken çıkış, 2400 yarışan yükleme v
 
 Yazılar (2375 satır, betikle): boş, çift, Türkçe ya da eksik anahtar yok; sözlük denetiminde yazım hatası çıkmadı; adı eksik içerik yok. Hiç kullanılmayan 11 anahtar duruyor: `UI_COLLAPSE, UI_SCROLLS, UI_DESC_KOLI, UI_WAYPOINT_FIELD, UI_WAYPOINT_TOWN, UI_PORTAL_BACK, UI_NEW_HERO_SURE, UI_BACK, UI_COLD_GAUGE, UI_RES_SOIL, UI_DIFF_RESIST`. Hikâye sözlerinin anlamı tek tek okunmadı.
 
-Denge (dokunulmadı, karar gerekir): duran hedef de "yürüyor" sayılıp 1,5 kat kanar (`S/enemies/harm.gd tick`); 53 yetenek duvarın arkasına, 45'i gömülü canavara vurur; fiziksel olmayan hasar Kâbus'ta %10, Cehennem'de %20 az vurur ve kâğıt söylemez.
+Denge: 53 yetenek duvarın arkasına, 45'i gömülü canavara vurur; kullanıcı şimdilik böyle kalsın dedi (K-34). Duran hedefin 1,5 kat kanaması (K-33) ve zorlukta azalan öğe hasarının kâğıtta yazmaması (K-35) 0.25.14'te düzeldi.
 
-Zevk ve tasarım (dokunulmadı): kahraman adındaki rakamlar söylenmeden atılır; duraklatma menüsünde satıcının adı başlığın arkasından görünür.
+Bilinen küçük sapma (dokunulmadı): süreli hasarın yarım saniyelik vuruşu kareye yuvarlanır ve artan süre sonraki vuruşa taşınmaz (`S/skills/status.gd tick`); 30 kare/sn'de 3 saniyelik etki ~%6 az yakabilir.
+
+Zevk ve tasarım (dokunulmadı): duraklatma menüsünde satıcının adı başlığın arkasından görünür. Kahraman adındaki rakamlar 0.25.14'ten beri kalır.
 
 **Sınama notu:** `yol4_oyun.gd` (`test_konak4_yuruyusu`) rastlantıyla düşüyordu; hem sınamada (0.23.0) hem oyunda (0.23.2) hata vardı. Oyundaki ikisi: kendiliğinden gelen söz, okunan hikâye sözünü siliyordu; çıkışın dibindeki hikâyede yalnız çıkış düğmesi çıkıyordu. Tohum her koşuda değişir ve düşen satırda yazar, `-- <tohum>` aynı haritaları kurar.
 
@@ -83,7 +86,7 @@ Zevk ve tasarım (dokunulmadı): kahraman adındaki rakamlar söylenmeden atıl�
 
 **Ender motor çökmesi, sebep bulundu (0.25.13):** 0.25.12 üstünde `pencere_oyun.gd`nin açtığı pencere çöktü ve bu kez yığın izi alındı: çöken, ses karıştırma ipliği. Motor (4.7.2) çalan sesin gücü ya da yanı değişince ayar bloğunu iki ana kare sonra siler; ses ipliği bloğu okurken işlemciden düşerse silinmiş belleği okur. Kareleri çok hızlı ve işlemcisi dolu sınamalarda görülür; oyunda kare uzun olduğu için çok daha seyrek beklenir (ölçülmedi). Kanıt: hata ayıklayıcıyla ses ipliği o noktada durdurulup ana iplik koşturulunca aynı hata satırı ve adresleri aynı yığın iziyle çöktü; kilit alınıp bırakılınca 12 durdurmada blok hiç değişmedi, çökme yok. Çare: `S/core/audio.gd _wait_mixer` her karede ses kilidini bir kez alıp bırakır (webde iplik yok, yapılmaz). Maliyet: 24 ses birden çalarken ve işlemci doluyken kare başına ortalama 0,29 ms. Sınama: `bolum_kusur.gd`. **0.25.12'de kaldırılan sebep de gerçekti ama ayrıydı:** ekransızda arkada model yüklerken ana iplik ağ kurunca 24 ağır koşunun 3'ü çöktü, şimdiki yöntemle 24'te 0; opengl3'te arkada yükleme 12 koşuda hata vermedi. **Bilinmeyen:** yol4'ün ilk çökmesinin (tohum 233) yığın izi yok, hangisi olduğu söylenemez.
 
-**Kesilebilen sözler:** `LETTER_20` ve `traces.gd`nin iz sözleri hâlâ okunan sözün üstüne yazabilir.
+**Kesilebilen sözler:** 0.25.14'te düzeldi: `LETTER_20` ve `traces.gd`nin iz sözleri okunan sözün bitmesini bekler. Bölgeden çıkılırsa bekleyen söz düşer.
 
 **Sınama notu:** `maymun_oyun.gd` 8. tohumda "ekrandan çıkılamıyor" der: parmak dosya seçmeye basınca motorun kendi `FileDialog` penceresi açılır (`S/ui/care_screen.gd _ask_path`), ekransız sınamanın tuşu ona ulaşmaz. Windows ve web bu pencereyi kullanmaz. Derlemedeki 7. tohum 240 dokunuşla koşar.
 
@@ -121,6 +124,7 @@ Zevk ve tasarım (dokunulmadı): kahraman adındaki rakamlar söylenmeden atıl�
 - **Koru:** tek parça sağlam zemin, yolu tıkayan süsün kaldırılması, tohumla üretim.
 - **Koru:** saklanan yol ağı her aramada karo durumuyla karşılaştırılır (`path_finder.gd _net`), bayatlamaz; sınaması `bolum_hiz.gd`.
 - **Koru (0.25.13):** kurulu bölgeye sonradan konan süs `solids.gd grow` ile yalnız kendi çevresini sınar, elle konan engeli silmez. Bölgenin mekanik ve hikâye betiklerini `S/core/ahead.gd _learn` oyuncu kasabadayken açar.
+- **Geçiş perdesi (0.25.14):** yeni kurulan bölgeye ve ilk kez varılan konağa `S/core/passage.gd` üstünden geçilir (`town.gd travel, pass_to`). Oyun durur, ekran kararır, `ahead.gd jobs` atlasları, ağları, canavar pozlarını ve betikleri karelere bölerek yükler, sonra `load_map` tek seferde kurar, ilk beş kare de karanlıkta çizilir. **Koru:** hikâye betiğine yeni model takımı eklenince `ahead.gd TALE_KITS`e numarası yazılır (`bolum_onhazirlik.gd` bakar); `models.gd let_go` yalnız kapalı perdenin arkasında çağrılır; ekransız sınamada geçiş hemen olur (`Passage.on`). `load_map`i doğrudan çağıran sınama ve araçlar perdesizdir. Sınama: `perde_oyun.gd`.
 - **Sınama:** birim sınamaları harita betiklerinin hepsine ulaşır; `yol3_oyun.gd`, `yol4_oyun.gd`.
 
 ## 5. Savaş ve hasar: çalışıyor
@@ -153,7 +157,8 @@ Zevk ve tasarım (dokunulmadı): kahraman adındaki rakamlar söylenmeden atıl�
 - **Final Notice (ITM_240-245):** güçler `S/combat/powers_final.gd`, görüntü `S/fx/final_fx.gd`, sınama `tests/bolum_final.gd`, resim `tools/vitrin_final.sh`, düşme payı `tools/ganimet_final.gd`. Koru: `swarm.decoy` doluyken kahramana darbe ulaşmaz; ödünç artışlar `late.lend` ile yazılır.
 - **Koru:** ilk boss ödülü, çöken karodaki eşyanın kurtarılması.
 - **Uyarı (0.22.2):** değerli eşya yerde kaldıysa ve bölge silinecekse `S/ui/leave_screen.gd` bir kez sorar (`denge.json: geride`, karar `S/town/reach.gd abandons`). Ekransız sınamada kapalıdır, `kilit_oyun.gd` açar.
-- **Borç:** oyun kapanınca yerdeki eşya hâlâ uyarısız silinir. Ekler 49. seviyeye kadar çıkar (`_fresh` eskileri seyreltir).
+- **Borç:** yerdeki eşya kayda girmez. Ekler 49. seviyeye kadar çıkar (`_fresh` eskileri seyreltir).
+- **Kapanışta soru (0.25.14):** pencerenin çarpısı (`save_notice.gd`) ve menünün Quit düğmesi `leave_screen.gd hold_quit`ten geçer; soru açıkken ikinci kapatış geçer. Webde soruyu tarayıcı sorar (`kabuk.html` `beforeunload`, bayrak `diyarYerde`); telefon tarayıcısı sormayabilir, çöken ya da öldürülen oyun hiç soramaz.
 
 ## 9. Gelişim ve nitelikler: çalışıyor
 - **Dosyalar:** `S/core/hero.gd`, `S/player/stats.gd`, `S/core/difficulty.gd`.
@@ -203,7 +208,6 @@ Zevk ve tasarım (dokunulmadı): kahraman adındaki rakamlar söylenmeden atıl�
 - **Sığmayan yazı (0.25.10):** raf satırı özellikleri sığmıyorsa birkaç satıra açılır, sayfa kayar (`town_screen.gd _deep`). Büyük haritada adların yerini `automap.gd place_names` seçer.
 - **Emeği geçenler (0.22.2):** `credits_screen.gd`; lisanslar motorun kendi işlevlerinden ve `assets/arayuz/*_OFL.txt`ten okunur.
 - **Okunurluk (0.23.3):** `legible.gd` (boy katsayısı, renkler, yer işareti), `grow.gd` (elle konan yazıyı komşusuna değmeden büyütür), `rank_mark.gd` (nadirlik baklavaları), `reading_screen.gd` (Ayarlar > Readability). Yeri dar yazı normal boyunda kalır.
-- **Bilinen küçük kusur:** 1560x720 dokunmatikte büyük haritada "Please wait." tabelası ara sıra "Wren" adına değer (7-12 birim).
 - **Sınama:** `durus_oyun.gd`, `klavye_oyun.gd`, `kilit_oyun.gd`, `tests/ekran_duzen.gd` (`yazi=0..2 renk=1` olur).
 
 ## 15. Efekt ve yıkım: çalışıyor

@@ -59,7 +59,7 @@ func _turn(order: Dictionary, delta: float) -> void:
 				s.sprites.burst(Sprites.LETTER, Sprites.TUMBLE, order["poz"].origin, 1, 0.9, 1.6, 0.3, Color(0.45, 0.32, 0.26), 0.0, 1.2)
 				s.sprites.burst(Sprites.SPARK, Sprites.FACE, order["poz"].origin, 7, 1.0, 0.9, 0.1, Color(1.0, 0.5, 0.15), 1.0, -0.6)
 			t.land.main.road.read_letter("LETTER_20")
-			t.tell("LETTER_20")
+			t.tell("LETTER_20", true) # Okunan sözü silmez, bitmesini bekler.
 		return
 	if order["t"] == 0.0 and t.land.flat(order["sus"]["at"], t.land.player.position) > 2.7 or order["t"] >= 1.0:
 		return

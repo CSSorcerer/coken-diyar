@@ -103,6 +103,7 @@ static func _halves(s: RefCounted, i: int, rule: Dictionary) -> void:
 	var m: Dictionary = s.mind[i]
 	var side := Vector3.RIGHT.rotated(Vector3.UP, float(s.look[i].get("face", 0.0)))
 	var size: float = float(m.get("boy", 1.0)) * float(rule["olcek"])
+	var pay: Dictionary = s.Traits.estate(s, i)
 	for n in int(rule["adet"]):
 		var at: Vector3 = s.pos[i] + side * float(rule["ara_m"]) * float(s.look[i].get("size", 1.0)) * (2.0 * n / maxf(int(rule["adet"]) - 1, 1.0) - 1.0)
 		if not s.ground.is_walkable(at) or s.ground.is_blocked(at):
@@ -112,8 +113,11 @@ static func _halves(s: RefCounted, i: int, rule: Dictionary) -> void:
 			s.awake[j] = 1
 			s.hp[j] = float(m["tam"]) * float(rule["can"])
 			s.mind[j].merge({"tam": s.hp[j], "boy": size, "nesil": int(m.get("nesil", 0)) + 1, "cesur": true, "vurus_kat": float(rule["hasar"])}, true)
+			s.Traits.inherit(s, j, pay)
 			if s.look[i].has("face"):
 				s.look[j]["face"] = s.look[i]["face"]
+	if pay["adet"] > 0:
+		m["dagitti"] = true
 	s.look[i]["bolundu"] = true
 	s.look[i]["sakla"] = 0.0 # Geriye gövde kalmaz: iki yarısı yürür.
 	m["sil"] = true

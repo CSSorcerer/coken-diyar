@@ -89,8 +89,13 @@ func on_title() -> bool:
 
 func _quit() -> void:
 	get_tree().call_group("kayit", "save_game")
-	if not preload("res://game/scripts/ui/save_notice.gd").hold_quit(): # Yazılamadıysa ilk basış uyarır.
-		get_tree().quit()
+	if preload("res://game/scripts/ui/save_notice.gd").hold_quit(): # Yazılamadıysa ilk basış uyarır.
+		return
+	var left := get_parent().get_node_or_null("Geride")
+	if left and left.hold_quit(get_tree().quit): # Yerde değerli eşya kaldı: soru menünün yerine açıldı.
+		get_tree().call_group("kisi_adi", "show")
+		return
+	get_tree().quit()
 
 func open(title: bool) -> void:
 	if _panel or get_tree().paused:

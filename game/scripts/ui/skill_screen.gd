@@ -175,6 +175,9 @@ func _build_detail(stage: Control) -> void:
 		_row(body, "%s: %s" % [tr("UI_REQUIRES"), tr(book.missing(_selected) + "_NAME")], 19, "Murekkep", Kit.WAX)
 	_row(body, SkillText.summary(_selected), 18, "Murekkep")
 	_row(body, "\n".join(SkillText.steps(book, _selected)), 17, "Murekkep", Color("5a1410"))
+	var aside := SkillText.turned_aside(s)
+	if aside != "":
+		_row(body, aside, 16, "Murekkep", Color(Kit.INK, 0.85))
 	var mates := SkillText.synergies(book, _selected)
 	if not mates.is_empty():
 		_row(body, tr("UI_SK_SINERJI"), 20, "MurekkepBaslik")

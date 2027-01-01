@@ -224,6 +224,7 @@ func _remove(i: int, fell: bool) -> void:
 	if mind[i].has("kopya") or mind[i].has("gitti") or mind[i].has("bos"):
 		data.merge({"ganimetsiz": true, "tecrube": 0.0}, true)
 	if champion[i]: data.merge({"sampiyon": true, "benzersiz": champion[i] == 2}, true)
+	Traits.portion(self, i, data)
 	Moves.forget(self, i)
 	var heirs := Traits.dying(self, i, fell)
 	var last := count() - 1
@@ -232,7 +233,7 @@ func _remove(i: int, fell: bool) -> void:
 		values[i] = values[last]
 		values.resize(last)
 		set(field, values)
-	Traits.split(self, heirs)
+	Traits.split(self, heirs, data)
 	removed.emit(Vector3(at.x, 0.0, at.z), data, fell)
 
 ## Bölge değişince her şey silinir.

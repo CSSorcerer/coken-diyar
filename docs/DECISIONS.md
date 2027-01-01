@@ -6,6 +6,33 @@ Kalıcı kararlar ve sebepleri. En yeni üstte. Bir karar değişirse eskisi sil
 
 **Yeni kayıt biçimi:** numara ve başlık, tarih, kim, karar, sebep, etkilediği sistemler.
 
+## K-36 Şimdilik yapılmayacaklar
+- **Tarih:** 2027-01-01. **Kim:** Kullanıcı (rapordaki önerileri onayladı).
+- **Karar:** Başarımlar, bulut kaydı, yeni bölüm ve altıncı kahraman şimdilik yok. Gerçek aygıt, oyun kolu, insanla denge, ses dinleme ve kalite turu denemelerini kullanıcı zamanı gelince kendisi ister.
+
+## K-35 Zorlukta azalan öğe hasarı yazılır
+- **Tarih:** 2027-01-01, 0.25.14. **Kim:** Kullanıcı önerimizi onayladı.
+- **Karar:** Ateş, buz, ışık ve zehrin Nightmare'de %10, Hell'de %20 az vurması yetenek kâğıdında yazar. Güç değişmedi. Sayılar `denge.json: canavar_direnc`ten okunur.
+
+## K-34 Duvar arkasına ve gömülüye vuran yetenekler kalır
+- **Tarih:** 2027-01-01. **Kim:** Kullanıcı ("şimdilik kalsın" önerisini onayladı).
+- **Karar:** 53 yeteneğin duvar arkasına, 45'inin gömülü canavara vurması hata sayılmaz, dokunulmaz.
+
+## K-33 Yalnız yürüyen hızlı kanar
+- **Tarih:** 2027-01-01, 0.25.14. **Kim:** Kullanıcı önerimizi onayladı.
+- **Karar:** 1,5 kat kanama, canavar gerçekten yol alırken işler (son 0,15 saniyede kıpırdadıysa). Duran düz kanar; yavaşlatılmış ama yürüyen de hızlı kanar.
+- **Etkiler:** Kurye'nin sicimi (SKL_045), Chicken Mage'in diken yelpazesi (SKL_120) duran hedefte zayıflar. Denge yeniden ölçülmedi.
+
+## K-32 SET_002 ve SET_003 Kurye'nindir
+- **Tarih:** 2027-01-01, 0.25.14. **Kim:** Kullanıcı önerimizi onayladı.
+- **Karar:** İki setin altı parçası yalnız CHR_001'e düşer. Kimlikler değişmedi; başka kahramanların elindeki parçalar silinmez, takılır ve sayılır.
+
+## K-31 Bölünenin ödülü paylaşılır
+- **Tarih:** 2027-01-01, 0.25.14. **Kim:** Kullanıcı önerimizi onayladı; paylaşma biçimini Geliştirme seçti.
+- **Karar:** Tecrübe parçalara eşit bölünür. Ganimet bölünmez, son ölen parçadan, bölünmemiş canavarınki gibi (rütbesiyle) bir kez düşer. Parça doğacak yer yoksa ödülü bölünen verir.
+- **Sebep:** yarım eşya olmaz; şampiyonun kesin ganimeti de ikiye katlanmaz.
+- **Etkiler:** 4. perdenin tecrübesi bir parça düşer; denge yeniden ölçülmedi.
+
 ## K-30 Görev altını zorlukla canavar altını kadar büyür
 - **Tarih:** 2027-01-01, 0.25.13. **Kim:** Kullanıcı düzeltilmesini istedi; ölçüyü Geliştirme seçti.
 - **Karar:** görev altını Nightmare'de 3, Hell'de 7 katıdır (GDD 19'un altın çarpanı, `denge.json: zorluk.ganimet`). Taş ödülü her denemede bir kademe artar (en çok 3). Yetenek ve nitelik puanı aynı kalır, GDD 19 gereği her denemede yeniden verilir. Eşya ödülü zaten kahramanın seviyesindendir.

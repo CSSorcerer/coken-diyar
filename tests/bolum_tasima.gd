@@ -98,7 +98,7 @@ func test_onarilanlar() -> void:
 	data["secili"] = 77
 	data["sonraki"] = 1
 	data["kahramanlar"][1]["ad"] = "<b>Ada\n  uzun uzun uzun bir ad</b>"
-	data["kahramanlar"][0]["ad"] = "123"
+	data["kahramanlar"][0]["ad"] = "?!<>"
 	data["kahramanlar"][1]["son"] = 1.8e9
 	data["kahramanlar"][0]["gecitler"]["kabus"] = []
 	data["kahramanlar"][0]["yuvalar"][0] = "SKL_024" # Edilgen yetenek yuvaya konmaz.

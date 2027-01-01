@@ -69,3 +69,4 @@
 - 0.25.11: Kahraman ya da zorluk değiştirdikçe bellek artmıyor.
 - 0.25.12: Bölgeye girerkenki takılma kısaldı; sınamalarda görülen ender motor çökmesinin olası sebebi kaldırıldı.
 - 0.25.13: Ender çökmenin sebebi bulundu ve düzeldi; bölge girişinde ikinci takılma kısaldı; kaçınılan darbe yazar ve duyulur; mumlar yanık kalır; görev altını zorlukla büyür; uzun eşya adı, soluk satıcı satırı ve Courier'ın tanıtımı düzeldi.
+- 0.25.14: Yeni bölgeye girişteki donma kalktı: yol kararır, Courier'ın izleri yürür, bölge hazır olunca açılır; oyun kapanırken yerdeki değerli eşya sorulur; bölünen canavarın ödülü çoğalmaz; iki eski set yalnız Courier'a düşer; kanama yalnız yürüyeni hızlı yorar; zorlukta azalan öğe hasarı yetenek kâğıdında yazar; adda rakam kalır; sözler birbirinin üstüne yazmaz.

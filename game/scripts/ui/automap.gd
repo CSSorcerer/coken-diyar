@@ -137,11 +137,21 @@ func _draw_marks(ground: Node3D, to_map: Callable, area: Rect2) -> void:
 		if main.exit_at != Vector3.INF and seen.has(ground.tile_at(main.exit_at)):
 			_mark("yer_zindan", to_map.call(main.exit_at), 40, area, Kit.WAX)
 	_mark("karakter", to_map.call(main.player.position), 30 if big else 26, area)
-	for row: Array in place_names(names, marks + _thumbs(), area.grow(8)):
+	for row: Array in place_names(names, marks + _thumbs() + _caption(), area.grow(8)):
 		Kit.write(self, row[0].position + Vector2(0, Kit.font().get_ascent(row[2])), row[1], row[0].size.x + 1.0, 18, Kit.INK, HORIZONTAL_ALIGNMENT_LEFT, false, false, row[3])
 
 static func _around(at: Vector2, edge: float) -> Rect2:
 	return Rect2(at - Vector2(edge, edge) * 0.5, Vector2(edge, edge))
+
+## Haritanın üstünde okunan söz (tabela, hikâye): ad onun altına yazılmaz.
+func _caption() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	var said: Label = main.get_node("Emanetler").caption
+	if said.visible and said.text != "" and said.modulate.a > 0.0:
+		var box := said.get_rect()
+		var wide := said.get_theme_font("font").get_multiline_string_size(said.text, HORIZONTAL_ALIGNMENT_CENTER, box.size.x, said.get_theme_font_size("font_size")).x
+		out.append(Rect2(box.get_center().x - wide * 0.5, box.position.y, wide, box.size.y).grow_individual(0, 4, 0, 4))
+	return out
 
 ## Telefonda parmağın altındaki düğmeler: ad onların altına yazılmaz.
 func _thumbs() -> Array[Rect2]:

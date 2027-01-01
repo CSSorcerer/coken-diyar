@@ -173,12 +173,13 @@ static func current(data: Dictionary) -> Dictionary:
 			return hero
 	return {}
 
+## Harf, rakam, boşluk, kesme ve tire kalır.
 static func clean_name(raw: String) -> String:
 	var out := ""
 	for letter in raw.strip_edges():
-		if letter.to_upper() != letter.to_lower() or letter in [" ", "'", "-"]:
+		if letter.to_upper() != letter.to_lower() or letter in [" ", "'", "-"] or letter >= "0" and letter <= "9":
 			out += letter
-	return out.strip_edges().left(NAME_LIMIT)
+	return out.strip_edges().left(NAME_LIMIT).strip_edges()
 
 ## Yeni kahramanı ekler ve seçer; yer yoksa 0. Kahramanın geri kalanı ilk kayıtta yazılır.
 static func create(name: String, hero_class: String, path: String) -> int:

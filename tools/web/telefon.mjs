@@ -36,6 +36,12 @@ bak('ad kutusu açılır', o.yazi.style.display === 'flex' && o.yaziKutu.value =
 o.yaziKutu.value = 'Wilda';
 s.history.back();
 bak('geri tuşu ad kutusunu kapatır, adı yazar', o.yazi.style.display === 'none' && ad === 'Wilda' && olaylar.length === 2);
+let soru = 0;
+const kapat = () => { soru = 0; dinle.beforeunload({ preventDefault() { soru = 1; } }); return soru; };
+bak('yerde bir şey yokken sekme sormadan kapanır', kapat() === 0);
+s.diyarYerde = true;
+bak('yerde değerli eşya varken tarayıcı sorar', kapat() === 1);
+s.diyarYerde = false;
 s.diyarCik();
 bak('ana menüde geri sayfadan çıkar', yigin.length <= 1);
 process.exit(bozuk ? 1 : 0);

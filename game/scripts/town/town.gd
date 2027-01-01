@@ -12,6 +12,7 @@ const Props := preload("res://game/scripts/town/town_props.gd")
 const Settlement := preload("res://game/scripts/town/settlement.gd")
 const Reach := preload("res://game/scripts/town/reach.gd")
 const Acts := preload("res://game/scripts/core/acts.gd")
+const Passage := preload("res://game/scripts/core/passage.gd")
 const Theme_ := preload("res://game/scripts/map/theme.gd")
 const FIRST_MAP := "MAP_009"
 const EDGE := 0.15 ## Haritanın kenarına kalan pay; 0,2'den az olmalı: süslerin arasından geçit karonun kenar noktasından sayılır (solids.gd SUB).
@@ -27,6 +28,8 @@ var people: Array[Dictionary]:
 var waypoint_at: Vector3: ## İçerideki geçit taşı.
 	get: return settlement.waypoint_at
 var reach := Reach.new()
+var passage := Passage.new() ## Yeni bölge bu perdenin arkasında kurulur.
+var _seen := -1 ## Sahada en son görülen haritanın tohumu: ilk görünüşü de perdeyledir.
 var screen := TownScreen.new()
 var journal := QuestScreen.new()
 var travel_screen := TravelScreen.new()
@@ -44,6 +47,8 @@ func setup(main_node: Node3D, denge: Dictionary) -> void:
 	main = main_node
 	reach.town = self
 	reach.main = main
+	passage.main = main
+	add_child(passage)
 	add_child(settlement)
 	settlement.chest_open = func() -> bool: return screen._panel != null and screen.mode == "sandik"
 	settlement.setup(main.player, denge["karo"])
@@ -85,6 +90,8 @@ func _field_nodes() -> Array:
 func _set_zone(town: bool) -> void:
 	inside = town
 	visible = town
+	if not town:
+		_seen = main.map_seed
 	settlement.floor_room.process_mode = Node.PROCESS_MODE_INHERIT if town else Node.PROCESS_MODE_DISABLED
 	for node: Node in _field_nodes():
 		node.process_mode = Node.PROCESS_MODE_DISABLED if town else Node.PROCESS_MODE_INHERIT
@@ -137,8 +144,16 @@ func travel(map: String) -> void:
 	if map != "" and not Packs.open_road(map, travel.bind(map)) or main.road.office.gate(map):
 		return
 	if Acts.is_hub(map):
-		enter(Vector3.INF, map)
-		return
+		if settlement.place == map:
+			enter(Vector3.INF, map)
+		else:
+			passage.cross(map, enter.bind(Vector3.INF, map))
+	elif reach.rebuilds(map) or _seen != main.map_seed:
+		passage.cross(map, _arrive.bind(map))
+	else:
+		_arrive(map)
+
+func _arrive(map: String) -> void:
 	return_at = Vector3.INF
 	if reach.rebuilds(map):
 		main.load_map(map)
@@ -168,6 +183,9 @@ func descend() -> void:
 
 ## Yürüyerek geçilen yeni bölge.
 func pass_to(next: String) -> void:
+	passage.cross(next, _walk_in.bind(next))
+
+func _walk_in(next: String) -> void:
 	main.load_map(next)
 	return_at = Vector3.INF
 	_set_zone(false)

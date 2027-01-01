@@ -4,6 +4,8 @@ extends RefCounted
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const ItemText := preload("res://game/scripts/items/item_text.gd")
 
+const ROOM := 6 ## Karşılaştırmada düğmelere değmeden sığan satır.
+
 ## Dikey kayan kutu. İçine konan düğmeler `pass_` ile kaydırmayı engellemez.
 static func scroll(parent: Control, rect: Rect2) -> ScrollContainer:
 	var s := ScrollContainer.new()
@@ -124,6 +126,11 @@ static func versus(stage: Control, item: Dictionary, worn: Dictionary, inventory
 	if rows.is_empty():
 		return
 	Kit.label(stage, stage.tr("UI_IF_WORN"), at + Vector2(0, 54), 17, "Murekkep", Color(Kit.INK, 0.7))
-	var size := 18 if rows.size() <= 9 else 15
-	for n in mini(rows.size(), 12):
-		Kit.label(stage, rows[n]["yazi"], at + Vector2(0, 78 + n * (size + 5)), size, "Murekkep", ItemText.verdict(rows[n]["iyi"], true))
+	var size := 18 if rows.size() <= 5 else 15
+	if rows.size() <= ROOM: # Altında düğmeler var: daha uzunu kendi kutusunda kayar.
+		for n in rows.size():
+			Kit.label(stage, rows[n]["yazi"], at + Vector2(0, 78 + n * (size + 5)), size, "Murekkep", ItemText.verdict(rows[n]["iyi"], true))
+		return
+	var body := column(scroll(stage, Rect2(at + Vector2(0, 78), Vector2(300, 130))), Vector2.ZERO, 280.0, 0)
+	for one in rows:
+		row(body, one["yazi"], 15, "Murekkep", ItemText.verdict(one["iyi"], true))

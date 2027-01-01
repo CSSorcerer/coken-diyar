@@ -58,3 +58,4 @@
 - 0.25.0: Dört perdede dokunulan otuz yeni küçük hikâye; yalnız Hell'den düşen altı Final Notice eşyası; Kâbus ve Cehennem'e 30 yeni eşya eki; yetenek ve nitelik puanları ilk ücretsiz haktan sonra altınla yeniden sıfırlanır.
 - 0.25.1: Çanta ve sandık artık dolmaz; satırlar aşağı uzar, ekran kayar, tür süzgeci ve topla düğmesi var.
 - 0.25.2: Uzun çantalı kaydın yedeği geri yüklenebilir; yazılamayan, yarım ya da iki pencerede açık kayıt ilerlemeyi bozmaz; kahraman çift tıkla silinmez; bozuk ayar dosyası oyunu etkilemez.
+- 0.25.3: Yetenek kâğıdındaki sayılar oyundakiyle aynı; menzil artışı, Heavy Hinge bloğu ve Grave Candle yazdığı gibi işler; Moth Prayer ve Standing Order artık yalnız kullanınca işler.

@@ -41,7 +41,7 @@ static func step(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> b
 	var beat: float = w.n(e["id"], "ara", 0.5)
 	e["sonraki"] = beat
 	w.Kinds.Larder.feast(w, e, hero, beat)
-	if w.strike(e["id"], e["pos"], w.book.reach(e["id"]), w.damage(e["id"]) * beat) > 0:
+	if w.strike(e["id"], e["pos"], w.book.reach(e["id"]), w.damage(e["id"], e) * beat) > 0:
 		w.book.acted.emit("alan_vur", e["pos"], {"id": e["id"], "yari": w.book.reach(e["id"])})
 	return true
 

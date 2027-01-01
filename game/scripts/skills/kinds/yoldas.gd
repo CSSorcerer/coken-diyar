@@ -181,7 +181,7 @@ static func _bite(w: RefCounted, e: Dictionary) -> void:
 		var gap: float = Vector2(swarm.pos[i].x - e["pos"].x, swarm.pos[i].z - e["pos"].z).length() - swarm.girth(i)
 		if gap > maxf(wide, 1.15) or (wide <= 0.0 and not is_same(swarm.mind[i], e["hedef"])):
 			continue
-		w.touch(e["id"], i, w.damage(e["id"]), e["pos"])
+		w.touch(e["id"], i, w.damage(e["id"], e), e["pos"])
 		hits += 1
 	if hits > 0:
 		w.book.acted.emit("gagalar", e["pos"] + Vector3(sin(e["yaw"]), 0, cos(e["yaw"])) * 0.5, {"id": e["id"], "birim": e["birim"]})

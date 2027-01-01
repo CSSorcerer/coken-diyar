@@ -6,6 +6,11 @@ Kalıcı kararlar ve sebepleri. En yeni üstte. Bir karar değişirse eskisi sil
 
 **Yeni kayıt biçimi:** numara ve başlık, tarih, kim, karar, sebep, etkilediği sistemler.
 
+## K-27 Kâğıt ile oyun çelişince güç korunur
+- **Tarih:** 2027-01-01, 0.25.3. **Kim:** Geliştirme (kullanıcı hataların bulunmasını istedi, denge değişikliği istemedi).
+- **Karar:** Yazılan davranış hiç işlemiyorsa (menzil, blok, mum) ya da bedelsiz işliyorsa kod düzelir. Kod bilinçli bir kuralı uyguluyor ve kâğıt onu söylemiyorsa (yığılma, sersemliğin kendi darbesini büyütmesi) kâğıt düzelir.
+- **Etkiler:** yetenek, denge. Moth Prayer ve Standing Order'ın sürekli bedelsiz işlemesi bittiği için Nine ve Şövalye bir parça zayıflar; yeniden denge ölçümü yapılmadı.
+
 ## K-26 Çanta ve sandık dolmaz
 - **Tarih:** 2027-01-01, 0.25.1. **Kim:** Kullanıcı ("inventory'yi sınırsız yap, oyuncular sıkıntı çekmesin"). Sandığın da sınırsız olması, süzgeç ve topla düğmeleri Geliştirme'nin yorumu.
 - **Karar:** Genişlik 10 kare kalır, satırlar gerektikçe aşağı uzar, ekran kaydırılır. "Çanta dolu" diye bir durum yoktur: satın alma, kumar, geri alma, görev ödülü, koli, yerden toplama ve eşya çıkarma yer yüzünden takılmaz.

@@ -6,7 +6,10 @@ const BEAM_STEP := 0.15 ## Işın bu aralıkla vurur.
 static func tick(w: RefCounted, delta: float, hero: Vector3) -> void:
 	for k in range(w.live.size() - 1, -1, -1):
 		var e: Dictionary = w.live[k]
+		var rest: float = e["left"]
 		e["left"] -= delta
+		if e["left"] <= 0.0 and e["tur"] == "atil" and rest > 0.0: # Son karenin payı da koşulur: yol her kare hızında aynı.
+			_rush(w, e, rest, hero)
 		if e["left"] <= 0.0 or not _step(w, e, delta, hero):
 			w.live.remove_at(k) # Yeni parçalar hep sona eklenir: sıra kaymaz.
 			close(w, e, "bit" if e["left"] <= 0.0 else "")
@@ -55,7 +58,7 @@ static func _step(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> 
 				if not near.is_empty():
 					e["sonraki"] = w.n(e["id"], "ara")
 					var way := Vector3(near[0].x - e["pos"].x, 0, near[0].z - e["pos"].z).normalized()
-					w.shoot(e["id"], e["pos"] + Vector3(0, 1.1, 0), way, 1)
+					w.shoot(e["id"], e["pos"] + Vector3(0, 1.1, 0), way, 1, w.damage(e["id"], e))
 					w.book.acted.emit("taret", e["pos"], {"id": e["id"]})
 		"cagir":
 			_bird(w, e, delta, hero)
@@ -73,7 +76,7 @@ static func _step(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> 
 
 static func _blast(w: RefCounted, e: Dictionary, what: String) -> void:
 	var radius: float = w.book.reach(e["id"])
-	w.strike(e["id"], e["pos"], radius, w.damage(e["id"]))
+	w.strike(e["id"], e["pos"], radius, w.damage(e["id"], e))
 	w.book.acted.emit(what, e["pos"], {"id": e["id"], "yari": radius})
 	w.book.landed.emit(e["pos"], radius, "koli")
 
@@ -128,7 +131,7 @@ static func _bird(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> 
 			if goal.distance_to(e["pos"]) < 0.75:
 				var i: int = w.book.swarm.first_within(e["pos"], 0.9)
 				if i >= 0:
-					w.touch(e["id"], i, w.damage(e["id"]), e["pos"])
+					w.touch(e["id"], i, w.damage(e["id"], e), e["pos"])
 				w.book.acted.emit("gaga", e["pos"], {"id": e["id"]})
 				e["bekle"] = w.n(e["id"], "ara")
 				e["dalis"] = false
@@ -148,7 +151,7 @@ static func _rush(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> 
 		if swarm.falling[i] > 0.0 or swarm.pos[i].distance_to(next) > w.n(e["id"], "genislik", 1.2) + swarm.girth(i) or (e["vurulan"] as Array).any(func(m: Dictionary) -> bool: return is_same(m, swarm.mind[i])):
 			continue
 		e["vurulan"].append(swarm.mind[i])
-		w.touch(e["id"], i, w.damage(e["id"]), next - e["yon"])
+		w.touch(e["id"], i, w.damage(e["id"], e), next - e["yon"])
 		w.book.acted.emit("carpma", next, {"id": e["id"]})
 	e["iz"] -= delta
 	if e["iz"] <= 0.0:
@@ -183,7 +186,7 @@ static func _hop(w: RefCounted, e: Dictionary, delta: float) -> bool:
 	e["pos"] = at
 	if w.book.player and swarm.ground.is_walkable(at):
 		w.book.player.position = at
-	w.strike(e["id"], at, w.n(e["id"], "yaricap", 1.2), w.damage(e["id"]))
+	w.strike(e["id"], at, w.book.reach(e["id"]), w.damage(e["id"], e))
 	return true
 
 ## Işın: önündeki çizgiyi yakar, sütunda durur; nişan döndükçe ağır ağır döner.
@@ -196,7 +199,7 @@ static func _beam(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> 
 	e["sonraki"] -= delta
 	if e["sonraki"] > 0.0:
 		return
-	e["sonraki"] = BEAM_STEP
+	e["sonraki"] += BEAM_STEP # Artan süre kaybolmaz: toplam hasar kare hızına bağlı değildir.
 	var reach: float = w.book.reach(e["id"], "menzil")
 	var long := 0.0
 	while long < reach and not (w.book.room and w.book.room.is_blocked(hero + e["yon"] * (long + 0.5))):
@@ -208,7 +211,7 @@ static func _beam(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> 
 		var along := to.dot(e["yon"])
 		if swarm.falling[i] <= 0.0 and along > 0.0 and along < long + 0.4 and (to - e["yon"] * along).length() < w.n(e["id"], "genislik", 0.6) + swarm.girth(i):
 			var who: Dictionary = swarm.mind[i]
-			w.touch(e["id"], i, w.damage(e["id"]) * BEAM_STEP, hero)
+			w.touch(e["id"], i, w.damage(e["id"], e) * BEAM_STEP, hero)
 			if i < swarm.count() and is_same(who, swarm.mind[i]):
 				swarm.flash[i] = 0.02 # Sürekli ışıkta ak ak yanmasın.
 	w.book.acted.emit("isin", hero + e["yon"] * long, {"id": e["id"], "bas": hero})

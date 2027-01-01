@@ -4,6 +4,7 @@ extends RefCounted
 signal cast(behavior: String)
 signal landed(at: Vector3, radius: float, behavior: String) ## Yetenek yere vurdu: çevre kırılır.
 signal burned(at: Vector3) ## Fren İzi yeni bir yeri yaktı.
+signal grew ## Edilgen öğrenildi ya da hepsi sıfırlandı: blok gibi üst sınırlı nitelikler yeniden hesaplanır (combat/war.gd).
 signal acted(what: String, at: Vector3, data: Dictionary) ## Motorun olayları: görüntü ve ses bunları dinler (view_cast.gd).
 
 const Engine_ := preload("res://game/scripts/skills/engine.gd")
@@ -63,6 +64,7 @@ func learn(id: String) -> bool:
 	raise(id, 1)
 	if skills[id]["tur"] == "pasif":
 		hero.refresh()
+		grew.emit()
 	elif not slots.has(id) and slots.has(""):
 		slots[slots.find("")] = id
 	return true
@@ -73,7 +75,7 @@ func raise(id: String, by: int) -> void:
 	var s: Dictionary = skills[id]
 	if s["tur"] == "pasif" and s.has("stat"):
 		stats.add(s["stat"], float(s["artis"]) * by)
-	if s.get("davranis", "") == "aura" and rank(id) > 0:
+	if s["tur"] == "pasif" and s.get("davranis", "") == "aura" and rank(id) > 0: # Kullanılan haleler (Standing Order, Moth Prayer) süresini kinds/aura.gd sayar.
 		auras[id] = 0.5
 
 ## Puan sıfırlamanın bedeli: her denemede ilki ücretsiz, sonrakiler seviye x denemenin payı (denge.json: fiyat.sifirlama).
@@ -104,6 +106,7 @@ func reset(purse: RefCounted = null) -> bool:
 	clear()
 	_trail_left = 0.0
 	hero.reset_attributes()
+	grew.emit()
 	return true
 
 func assign(id: String, slot: int) -> void:
@@ -170,9 +173,9 @@ func use(slot: int, from: Vector3, facing: Vector3) -> bool:
 func _throw(id: String, s: Dictionary, from: Vector3, facing: Vector3) -> void:
 	var count := int(s["adet"]) + int(stats.total("koli_adet"))
 	var targets: Array[Vector3] = swarm.nearest(from, stats.value("alan", 10.0), count)
-	var reach: float = stats.value("alan", 10.0)
+	var far: float = stats.value("alan", 10.0)
 	if aim != Vector3.INF:
-		var way := Vector3(aim.x - from.x, 0, aim.z - from.z).limit_length(reach)
+		var way := Vector3(aim.x - from.x, 0, aim.z - from.z).limit_length(far)
 		targets = swarm.nearest(from + way, 2.5, count)
 		if targets.is_empty():
 			targets = [from + way]
@@ -180,10 +183,10 @@ func _throw(id: String, s: Dictionary, from: Vector3, facing: Vector3) -> void:
 		var at := from + facing.rotated(Vector3.UP, 0.5 * (n - (count - 1) * 0.5)) * 5.0
 		if not targets.is_empty():
 			at = targets[n % targets.size()]
-		engine.strike(id, at, s["yaricap"], damage_of(id))
-		landed.emit(at, float(s["yaricap"]), "koli")
+		engine.strike(id, at, reach(id), damage_of(id))
+		landed.emit(at, reach(id), "koli")
 		if room:
-			room.crack(at, s["yaricap"])
+			room.crack(at, reach(id))
 
 ## Bölge değişince izler ve kurulanlar gider.
 func clear() -> void:

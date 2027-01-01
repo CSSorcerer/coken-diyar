@@ -865,6 +865,13 @@ UI_SK_SURE,Duration
 UI_SK_YARICAP,Radius
 UI_SK_MENZIL,Range
 UI_SK_ADET,Targets
+UI_SK_MERMI,Missiles
+UI_SK_FITIL,Fuse
+UI_SK_GERI_MANA,Mana on death
+UI_SK_YIGIN,stacks up to %d
+UI_SK_ZAAF,"Harm taken while it lasts, this blow included"
+UI_SK_IZ_YAVAS,The trail slows
+UI_SK_FENER,Damage for each lit lamp nearby
 UI_SK_KUS,Pigeons
 UI_SK_ARA,Time between hits
 UI_SK_KALKAN,Blows returned
@@ -1525,7 +1532,7 @@ UI_SK_DIRILT,Health when you rise
 UI_SK_MANA_SN,Resource per second
 UI_SK_CATLAT,Weak ground gives way
 UI_SK_BAGLI,Hold
-UI_SK_MENZIL_ATES,Reach of its light
+UI_SK_MENZIL_ATES,Firing range
 CHR_004_BOS_1,"I know, love. It wasn't worth drinking without you. Put the spade down now."
 CHR_004_BOS_2,Who are you digging that one for? They're all asleep. There's only you left.
 CHR_004_BOS_3,That was my father's spade. Mind how you swing it.

@@ -55,7 +55,7 @@ static func after(w: RefCounted, e: Dictionary, why: String) -> void:
 		w.Kinds.Clock.pay(w, e["id"])
 		return
 	var at: Vector3 = w.book.player.position if w.book.player else Vector3.ZERO
-	w.strike(e["id"], at, w.book.reach(e["id"]), w.damage(e["id"]))
+	w.strike(e["id"], at, w.book.reach(e["id"]), w.damage(e["id"], e))
 	w.book.acted.emit("bitince", at, {"id": e["id"], "yari": w.book.reach(e["id"])})
 	w.book.landed.emit(at, w.book.reach(e["id"]), "patlama")
 

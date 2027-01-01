@@ -5,10 +5,12 @@ extends Node
 
 const Roster := preload("res://game/scripts/core/roster.gd")
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
-const PORTS := [47613, 47629, 47653, 47681] ## Biri başka programdaysa sıradaki.
+const FIRST := 46000 ## Her kayıt klasörünün kendi dört kapısı vardır: başka kullanıcının oyunu kapıları doldurmasın.
+const GROUPS := 750
+const DOORS := 4 ## Biri başka programdaysa sıradaki.
 const HOME := "127.0.0.1"
 const PATIENCE := 10000 ## Donmuş pencere bu kadar beklenir (ms), sonra yazması kapatılır.
-const REPLY := 2000 ## Kapıdaki bu sürede (ms) tanışmazsa başka programdır.
+const REPLY := 4000 ## Kapıdaki bu sürede (ms) tanışmazsa başka programdır.
 enum { IDLE, ASKED, GO, STAY }
 
 var _server: TCPServer
@@ -24,6 +26,10 @@ func _init() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_word = "crumbling-realm " + OS.get_user_data_dir().md5_text()
 
+func _doors() -> Array:
+	var from := FIRST + (_word.hash() % GROUPS) * DOORS
+	return range(from, from + DOORS)
+
 static func needed() -> bool:
 	return not (OS.has_feature("web") or OS.has_feature("mobile"))
 
@@ -32,7 +38,7 @@ func enter(tell: Callable) -> void:
 	while is_inside_tree():
 		var answer := ""
 		var server: TCPServer = null
-		for port: int in PORTS: # Kapı alındıktan sonra ötekilere de bakılır: önceki pencere sıradaki kapıda olabilir.
+		for port: int in _doors(): # Kapı alındıktan sonra ötekilere de bakılır: önceki pencere sıradaki kapıda olabilir.
 			var try := TCPServer.new()
 			if try.listen(port, HOME) == OK:
 				if server == null:
@@ -137,7 +143,7 @@ func _listen() -> void:
 
 func _knows(peer: StreamPeerTCP) -> bool:
 	var heard := ""
-	var until := Time.get_ticks_msec() + 1000
+	var until := Time.get_ticks_msec() + REPLY - 1000
 	while Time.get_ticks_msec() < until and not _leaving:
 		peer.poll()
 		if peer.get_status() != StreamPeerTCP.STATUS_CONNECTED:

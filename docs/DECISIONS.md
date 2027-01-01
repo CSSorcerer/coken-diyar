@@ -6,6 +6,12 @@ Kalıcı kararlar ve sebepleri. En yeni üstte. Bir karar değişirse eskisi sil
 
 **Yeni kayıt biçimi:** numara ve başlık, tarih, kim, karar, sebep, etkilediği sistemler.
 
+## K-30 Görev altını zorlukla canavar altını kadar büyür
+- **Tarih:** 2027-01-01, 0.25.13. **Kim:** Kullanıcı düzeltilmesini istedi; ölçüyü Geliştirme seçti.
+- **Karar:** görev altını Nightmare'de 3, Hell'de 7 katıdır (GDD 19'un altın çarpanı, `denge.json: zorluk.ganimet`). Taş ödülü her denemede bir kademe artar (en çok 3). Yetenek ve nitelik puanı aynı kalır, GDD 19 gereği her denemede yeniden verilir. Eşya ödülü zaten kahramanın seviyesindendir.
+- **Sebep:** yeni sayı icat etmeden, görevin canavar altınına oranı Normal'deki gibi kalır. Puanı büyütmek kahramanı hesaplanan yokuşun dışına çıkarırdı.
+- **Etkiler:** görev defteri, ödül, ekonomi. Zorluk dengesi yeniden ölçülmedi.
+
 ## K-29 Son açılan pencere kazanır
 - **Tarih:** 2027-01-01, 0.25.9. **Kim:** Kullanıcı T5'in düzeltilmesini istedi; yolu Geliştirme seçti.
 - **Karar:** Oyun ikinci kez açılınca eski pencere kaydeder, durur ve "Play here" düğmeli bir yazı gösterir; yenisi o kayıtla açılır. Oyuncuya önceden sorulmaz. Kaydedemeyen pencere kapatılmaz, yenisi bekler. Cevap vermeyen pencere bilgisayarda 10, webde 9 saniye beklenir, sonra yazması kapatılır.

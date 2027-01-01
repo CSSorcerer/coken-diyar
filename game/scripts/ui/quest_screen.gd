@@ -112,7 +112,7 @@ func _slip(rows: Control, id: String) -> void:
 		Kit.draw_turned(ci, "damga_kare", Vector2(484, SLIP.y - 50), Vector2(172, 54), -0.13, Color(tint, 0.85)))
 	Kit.label(slip, tr(id + "_NAME"), Vector2(32, 18), 27, "MurekkepBaslik", Color.TRANSPARENT, 520.0)
 	Kit.label(slip, tr(id + "_DESC"), Vector2(32, 54), 19, "Murekkep", Color.TRANSPARENT, 520.0)
-	Kit.label(slip, "%s: %s" % [tr("UI_REWARD"), _reward(quests.defs[id]["odul"])], Vector2(32, 116 if Kit.phone else 100), 18, "Murekkep", Color(Kit.INK, 0.75), 370.0)
+	Kit.label(slip, "%s: %s" % [tr("UI_REWARD"), _reward(quests.reward_of(id))], Vector2(32, 116 if Kit.phone else 100), 18, "Murekkep", Color(Kit.INK, 0.75), 370.0)
 	if status == "aktif":
 		Kit.label(slip, "%d / %d" % [done, goal], Vector2(322, SLIP.y - 50), 20, "Murekkep")
 	elif status == "hazir": # Kime götürülecek?

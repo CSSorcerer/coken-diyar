@@ -4,6 +4,7 @@ extends RefCounted
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const ItemText := preload("res://game/scripts/items/item_text.gd")
 
+const NAME_LEAST := 19 ## Eşya adı tek satırda bundan küçülmez, iki satıra bölünür.
 const ROOM := 6 ## Karşılaştırmada düğmelere değmeden sığan satır.
 
 ## Dikey kayan kutu. İçine konan düğmeler `pass_` ile kaydırmayı engellemez.
@@ -103,10 +104,22 @@ static func goods(ci: Control, rows: Array) -> void:
 # ---------- Fare düzeni (çantanın kâğıdı)
 ## Uzun liste küçülür ki düğmelerin üstünde kalsın; yanında karşılaştırma yoksa bütün kâğıda yayılır.
 static func describe(stage: Control, item: Dictionary, inventory: RefCounted, at: Vector2, wide: float) -> void:
-	Kit.label(stage, ItemText.title(item), at, 26, "MurekkepBaslik", ItemText.ink(item))
-	Kit.label(stage, ItemText.kind_line(item, inventory), at + Vector2(0, 34), 17, "Murekkep", Color(Kit.INK, 0.7))
-	var text := ItemText.lines(item, inventory)
+	var head := ItemText.title(item)
 	var room := 152.0
+	var big := Kit.fit(head, wide, 26, true)
+	if big < NAME_LEAST: # Yanında karşılaştırma varken çok uzun ad iki satıra bölünür, altındakiler iner.
+		big = NAME_LEAST
+		while big > 13 and Kit.font(true).get_multiline_string_size(head, HORIZONTAL_ALIGNMENT_LEFT, wide, big).y > Kit.font(true).get_height(big) * 2.0 + 1.0:
+			big -= 1
+		var more := Kit.font(true).get_height(big) * 2.0 - 36.0
+		Kit.label(stage, head, at - Vector2(0, 4), big, "MurekkepBaslik", ItemText.ink(item), wide).add_theme_constant_override("line_spacing", 0)
+		at.y += more
+		room -= more
+	else:
+		Kit.label(stage, head, at, big, "MurekkepBaslik", ItemText.ink(item))
+	var kind := ItemText.kind_line(item, inventory)
+	Kit.label(stage, kind, at + Vector2(0, 34), Kit.fit(kind, wide, 17), "Murekkep", Color(Kit.INK, 0.7))
+	var text := ItemText.lines(item, inventory)
 	var lore := ItemText.lore(item)
 	var broad := minf(wide, 530.0) # Kâğıdın damgasına değmez.
 	var taken := _tall(lore, broad, 16) + 3.0
@@ -124,12 +137,16 @@ static func _tall(text: String, wide: float, size: int) -> float:
 
 ## Üstündekiyle fark: yeşil kazanç, kırmızı kayıp.
 static func versus(stage: Control, item: Dictionary, worn: Dictionary, inventory: RefCounted, at: Vector2) -> void:
-	Kit.label(stage, "%s · %s" % [stage.tr("UI_EQUIPPED"), ItemText.title(worn)], at, 19, "Murekkep", ItemText.ink(worn), 220.0)
+	var head := "%s · %s" % [stage.tr("UI_EQUIPPED"), ItemText.title(worn)]
+	var size := 19
+	while size > 13 and _tall(head, 220.0, size) > 52.0: # Altındaki satıra binmesin.
+		size -= 1
+	Kit.label(stage, head, at, size, "Murekkep", ItemText.ink(worn), 220.0)
 	var rows := ItemText.compare(item, worn, inventory)
 	if rows.is_empty():
 		return
 	Kit.label(stage, stage.tr("UI_IF_WORN"), at + Vector2(0, 54), 17, "Murekkep", Color(Kit.INK, 0.7))
-	var size := 18 if rows.size() <= 5 else 15
+	size = 18 if rows.size() <= 5 else 15
 	if rows.size() <= ROOM: # Altında düğmeler var: daha uzunu kendi kutusunda kayar.
 		for n in rows.size():
 			Kit.label(stage, rows[n]["yazi"], at + Vector2(0, 78 + n * (size + 5)), size, "Murekkep", ItemText.verdict(rows[n]["iyi"], true))

@@ -22,3 +22,20 @@ func test_ekransizda_arkada_yukleme_yok() -> void:
 	Ahead._map = ""
 	Ahead._kept.clear()
 	db.free()
+
+## Bölgenin betikleri girişte değil, oyuncu kasabadayken birer birer derlenir.
+func test_bolge_betikleri_onceden_acilir() -> void:
+	var db: Node = t._db()
+	for id: String in ["MAP_009", "MAP_001", "MAP_004", "MAP_016"]:
+		var all: Array = Ahead.scripts_of(db.get_data(id))
+		t.check(all.size() >= 2 and all.all(func(path: String) -> bool: return ResourceLoader.exists(path)), "%s: betikleri %s" % [id, all])
+		if id in ["MAP_004", "MAP_016"]: # Bu betikler sesi adıyla çağırır, sahnesiz sınamada derlenmez.
+			continue
+		Ahead._learned.clear()
+		var turns := 0
+		while Ahead._learn([db.get_data(id)]) and turns < 20:
+			turns += 1
+			t.check(Ahead._learned.size() == turns, id + ": her adımda bir betik")
+		t.check(Ahead._learned.has_all(all) and not Ahead._learned.values().has(null), id + ": betiği açılmadı")
+	t.check(Ahead.scripts_of(db.get_data("MAP_001")).has("res://game/scripts/map/mechanics/tales_yard.gd"), "sonradan açılan hikâye betiği de hazırlanır")
+	db.free()

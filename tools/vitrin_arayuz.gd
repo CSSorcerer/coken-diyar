@@ -201,6 +201,17 @@ func _open(what: String) -> void:
 				if map.get("seen") != null:
 					map.visible = true
 					map.big = true
+		"canta_uzun": # Çok uzun adlı eşya, yanında karşılaştırma.
+			for item: Dictionary in [main.inventory.equipped["silah"], main.inventory.bag[0]["esya"]]:
+				item.merge({"item": "ITM_009", "nadirlik": "buyulu", "seviye": 30, "tanimli": true, "ekler": [["AFX_006", 0.1], ["AFX_001", 0.1]]}, true)
+				for id: String in main.loot.affixes:
+					var n_ := item["ekler"] as Array
+					var k := 1 if tr(id + "_NAME").begins_with("of ") else 0
+					if tr(id + "_NAME").length() > tr(String(n_[k][0]) + "_NAME").length() or k == 0 and tr(String(n_[k][0]) + "_NAME").begins_with("of "):
+						n_[k] = [id, 0.1]
+				item.erase("ad")
+			ui.get_node("Envanter").toggle()
+			ui.get_node("Envanter").select({"sira": 0})
 		"satici_dolu": # Rafın her satırı çok özellikli eşya.
 			var full: Array[Dictionary] = []
 			for k in 8:

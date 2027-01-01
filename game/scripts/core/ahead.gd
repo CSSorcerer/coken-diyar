@@ -6,23 +6,46 @@ const Models := preload("res://game/scripts/map/models.gd")
 const Acts := preload("res://game/scripts/core/acts.gd")
 const Theme_ := preload("res://game/scripts/map/theme.gd")
 const PoseBank := preload("res://game/scripts/enemies/pose_bank.gd")
+const Land := preload("res://game/scripts/map/mechanics/mechanics.gd")
+const Tales := preload("res://game/scripts/map/mechanics/tales.gd")
 const Settings := preload("res://game/scripts/core/settings.gd")
+const MORE := {"tales_road": ["tales_yard"], "tales_forest": ["tales_grove", "tales_chapel"]} ## Hikâye betiğinin sonradan açtıkları.
 const CALM := 14.0 ## Bu kadar yakında canavar yoksa (m) sakin sayılır.
 
 static var _map := ""
 static var _files: Array = [] ## Önceden yüklenecek dosyalar (yalnız bilgisayar).
 static var _beasts: Array = []
 static var _kept: Array = []
+static var _learned := {} ## Derlenmiş bölge betikleri: yol -> betik. Hep durur, küçüktür.
 
 static func step(main: Node, packs: Node) -> void:
 	var db: Node = main.get_node("/root/Db")
 	var next: String = Acts.leads(db, db.get_data(main.map_id))
+	if _calm(main) and _learn([main.map_id, next].filter(func(id: String) -> bool: return id != "").map(func(id: String) -> Dictionary: return db.get_data(id))):
+		return
 	if next == "" or not packs.has_act(packs.act_of(next)):
 		return
 	if next != _map:
 		_plan(db, next)
 	elif _calm(main):
 		_work()
+
+## Bölgenin mekanik ve hikâye betikleri ilk girişte derlenirdi (15-30 ms): her çağrıda biri önceden açılır. Hepsi hazırsa false.
+static func _learn(maps: Array) -> bool:
+	for map: Dictionary in maps:
+		for path in scripts_of(map):
+			if not _learned.has(path):
+				_learned[path] = load(path)
+				return true
+	return false
+
+static func scripts_of(map: Dictionary) -> Array:
+	var names := (map.get("mekanik", []) as Array).map(func(row: Dictionary) -> String: return Land.KINDS.get(row["tur"], ""))
+	if map.get("cokme_gorunum", "") == "buz":
+		names.append(Land.KINDS["buz_cokmesi"])
+	var tale: String = Tales.SETS.get(Theme_.of(map["gorunum"]).get("duzen", ""), "")
+	names.append_array(["tales", tale] + MORE.get(tale, []))
+	return names.filter(func(one: String) -> bool: return one != "").map(func(one: String) -> String: return "res://game/scripts/map/mechanics/%s.gd" % one)
 
 static func _plan(db: Node, next: String) -> void:
 	_map = next

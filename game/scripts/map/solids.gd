@@ -22,6 +22,7 @@ var dropped := 0 ## Yolu kapattığı için çarpmaz yapılan daire sayısı.
 var _room: Node3D
 var _near := {} ## Izgara hücresi -> oraya değebilen daireler.
 var _count := 0
+var _whole := false ## Bölgenin süsleri kuruldu: sonra konan yalnız kendi çevresini sınar (`grow`).
 var detour := Detour.new() ## Süslerin arasından kurulu yol.
 
 static func table() -> Dictionary:
@@ -42,16 +43,51 @@ func build(room: Node3D, props: Dictionary) -> void:
 	_count = 0
 	dropped = 0
 	body = table()["govde"]
-	var shapes: Dictionary = table()["parca"]
-	var all: Array[Dictionary] = []
+	_whole = not props.is_empty()
 	for cell: Vector2i in props:
 		for prop: Dictionary in props[cell]:
-			for spot: Array in shapes.get(prop["tur"], []):
-				var at: Vector3 = (prop["durus"] as Basis) * Vector3(spot[0], 0, spot[1]) + prop["at"]
-				all.append({"x": at.x, "z": at.z, "r": float(spot[2]) * (prop["durus"] as Basis).get_scale().x, "prop": prop})
-	for circle in all:
-		_insert(circle)
+			for circle in _rounds_of(prop):
+				_insert(circle)
 	_open_ways()
+
+## Bölge kurulduktan sonra konan süsler (hikâye, görev ışığı): yalnız yenilerin daireleri eklenir ve değdikleri karolarla komşuları sınanır.
+## Bütün bölgeyi yeniden kurmak girişte 20-30 ms takılmaydı ve elle konan engelleri (`add`, `place`) siliyordu.
+func grow(room: Node3D, props: Dictionary) -> void:
+	if not _whole or _room != room:
+		build(room, props)
+		return
+	detour.plan.clear()
+	var tiles := {}
+	for cell: Vector2i in props:
+		for prop: Dictionary in props[cell]:
+			if prop.has("engeli"):
+				continue
+			for circle in _rounds_of(prop):
+				_insert(circle)
+				for dot: Vector2i in _dots(circle):
+					tiles[dot.x] = true
+	for rim in 2: # Önce sınanacak komşular, sonra onların da baktığı karolar.
+		for tile: int in tiles.keys():
+			for next: int in _room.grid.neighbors(tile):
+				tiles[next] = rim == 0 or tiles.has(next) and tiles[next]
+	var free := PackedInt32Array()
+	free.resize(_room.grid.state.size())
+	free.fill(FULL)
+	var order := tiles.keys()
+	order.sort()
+	for tile: int in order:
+		for n in SUB * SUB:
+			if not hit(_spot(tile, n % SUB, n / SUB)).is_empty():
+				free[tile] &= ~(1 << n)
+	_clear_ways(order.filter(func(tile: int) -> bool: return tiles[tile]), free)
+
+func _rounds_of(prop: Dictionary) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	prop["engeli"] = true
+	for spot: Array in (table()["parca"] as Dictionary).get(prop["tur"], []):
+		var at: Vector3 = (prop["durus"] as Basis) * Vector3(spot[0], 0, spot[1]) + prop["at"]
+		out.append({"x": at.x, "z": at.z, "r": float(spot[2]) * (prop["durus"] as Basis).get_scale().x, "prop": prop})
+	return out
 
 ## Süsü olmayan engel (kasabalı, sandık).
 func add(at: Vector3, radius: float) -> Dictionary:
@@ -201,8 +237,10 @@ func _floor(tile: int) -> bool:
 func _open_ways() -> void:
 	if _count == 0:
 		return
-	var free := _free_dots()
-	for tile: int in _room.grid.state.size():
+	_clear_ways(range(_room.grid.state.size()), _free_dots())
+
+func _clear_ways(tiles: Array, free: PackedInt32Array) -> void:
+	for tile: int in tiles:
 		if free[tile] == FULL or not _floor(tile):
 			continue
 		for guard in 12:
@@ -221,15 +259,24 @@ func _free_dots() -> PackedInt32Array:
 	var free := PackedInt32Array()
 	free.resize(_room.grid.state.size())
 	free.fill(FULL)
+	# Nokta hesabı `_dots` ve `_spot`unkidir, açık yazıldı: girişte binden çok daire, on binden çok nokta sınanır.
+	var across: int = _room.grid.width
+	var part: float = _room.tile_size / SUB
+	var wide: int = across * SUB
+	var high: int = _room.grid.height * SUB
 	for cell: Vector2i in _near:
 		for circle: Dictionary in _near[cell]:
 			if circle["prop"].has("kirik") or cell != _corner(circle): # Her daire bir kez, ilk hücresinde.
 				continue
-			var reach: float = circle["r"] + body
-			for dot: Vector2i in _dots(circle):
-				var at := _spot(dot.x, dot.y % SUB, dot.y / SUB)
-				if Vector2(at.x - circle["x"], at.z - circle["z"]).length() < reach:
-					free[dot.x] &= ~(1 << dot.y)
+			var reach: float = (circle["r"] + body) / part
+			var x: float = circle["x"] / part + wide * 0.5 - 0.5
+			var z: float = circle["z"] / part + high * 0.5 - 0.5
+			for j in range(maxi(ceili(z - reach), 0), mini(floori(z + reach), high - 1) + 1):
+				var half := reach * reach - (j - z) * (j - z)
+				for i in range(maxi(ceili(x - reach), 0), mini(floori(x + reach), wide - 1) + 1):
+					if (i - x) * (i - x) < half:
+						@warning_ignore("integer_division")
+						free[j / SUB * across + i / SUB] &= ~(1 << (j % SUB * SUB + i % SUB))
 	return free
 
 ## Dairenin değebileceği noktalar: (karo, bit).

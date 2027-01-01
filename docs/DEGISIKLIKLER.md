@@ -68,3 +68,4 @@
 - 0.25.10: Satıcı rafında uzun özellikler kesilmeden alt alta yazıyor; klavye ve kol yardım satırı okunur şeritte; büyük haritada adlar birbirine değmiyor.
 - 0.25.11: Kahraman ya da zorluk değiştirdikçe bellek artmıyor.
 - 0.25.12: Bölgeye girerkenki takılma kısaldı; sınamalarda görülen ender motor çökmesinin olası sebebi kaldırıldı.
+- 0.25.13: Ender çökmenin sebebi bulundu ve düzeldi; bölge girişinde ikinci takılma kısaldı; kaçınılan darbe yazar ve duyulur; mumlar yanık kalır; görev altını zorlukla büyür; uzun eşya adı, soluk satıcı satırı ve Courier'ın tanıtımı düzeldi.

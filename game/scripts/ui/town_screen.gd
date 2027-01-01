@@ -196,7 +196,9 @@ static func _deep(title: String, note: String, wide: float) -> float:
 func _line(stage: Control, rect: Rect2, icon: String, title: String, note: String, price: int, tint: Color, action: Callable, browse := false) -> Button:
 	var b := List.pass_(Kit.button(stage, "", rect, action, "Satir"))
 	b.disabled = inventory.gold < price and not browse # Parası yetmese de okunur.
-	var fade := 0.55 if inventory.gold < price else 1.0
+	var fade := 0.55 if inventory.gold < price else 1.0 # Yalnız resimler solar, fiyat kızarır: yazı açık kâğıtta hep okunur.
+	if b.disabled:
+		b.add_theme_stylebox_override("disabled", b.get_theme_stylebox("normal"))
 	var deep := _deep(title, note, rect.size.x) > 0.0
 	Kit.layer(b, func(ci: Control) -> void:
 		Kit.draw_fit(ci, icon, Rect2(12, 5, 58, rect.size.y - 12), Color(fade, fade, fade))
@@ -204,17 +206,17 @@ func _line(stage: Control, rect: Rect2, icon: String, title: String, note: Strin
 		if deep:
 			var names := _rows(title, rect.size.x - TITLE_SIDE, 21)
 			if names > 1:
-				Kit.write_lines(ci, Vector2(84, 7.0 + Kit.font().get_ascent(Kit.px(21))), title, rect.size.x - TITLE_SIDE, 21, names, Color(tint, fade))
+				Kit.write_lines(ci, Vector2(84, 7.0 + Kit.font().get_ascent(Kit.px(21))), title, rect.size.x - TITLE_SIDE, 21, names, tint)
 			else:
-				Kit.write(ci, Vector2(84, 7.0 + Kit.font().get_ascent(Kit.px(21))), title, rect.size.x - TITLE_SIDE, 21, Color(tint, fade), HORIZONTAL_ALIGNMENT_LEFT, false, false)
+				Kit.write(ci, Vector2(84, 7.0 + Kit.font().get_ascent(Kit.px(21))), title, rect.size.x - TITLE_SIDE, 21, tint, HORIZONTAL_ALIGNMENT_LEFT, false, false)
 			var low := 7.0 + names * Kit.font().get_height(Kit.px(21)) + Kit.font().get_ascent(Kit.px(16))
-			Kit.write_lines(ci, Vector2(84, low), note, rect.size.x - NOTE_SIDE, 16, _rows(note, rect.size.x - NOTE_SIDE, 16), Color(Kit.INK, 0.72 * fade))
+			Kit.write_lines(ci, Vector2(84, low), note, rect.size.x - NOTE_SIDE, 16, _rows(note, rect.size.x - NOTE_SIDE, 16), Color(Kit.INK, 0.72))
 		var mid := rect.size.y * 0.5 + (-4.0 if note != "" else 6.0)
 		if not deep:
-			Kit.write(ci, Vector2(84, mid), title, rect.size.x - TITLE_SIDE, 21, Color(tint, fade), HORIZONTAL_ALIGNMENT_LEFT, false, false)
+			Kit.write(ci, Vector2(84, mid), title, rect.size.x - TITLE_SIDE, 21, tint, HORIZONTAL_ALIGNMENT_LEFT, false, false)
 		Kit.write(ci, Vector2(rect.size.x - 160, rect.size.y * 0.5 + 7), str(price), 100, 21, Color(Kit.INK if inventory.gold >= price else Kit.WAX, 1), HORIZONTAL_ALIGNMENT_RIGHT, false, false)
 		if note != "" and not deep:
-			Kit.write(ci, Vector2(84, mid + (21.0 * Kit.Legible.zoom if Kit.phone else 21.0)), note, rect.size.x - NOTE_SIDE, 18, Color(Kit.INK, 0.72 * fade), HORIZONTAL_ALIGNMENT_LEFT, false, false))
+			Kit.write(ci, Vector2(84, mid + (21.0 * Kit.Legible.zoom if Kit.phone else 21.0)), note, rect.size.x - NOTE_SIDE, 18, Color(Kit.INK, 0.72), HORIZONTAL_ALIGNMENT_LEFT, false, false))
 	return b
 
 ## Açık sandık: sol yanda çanta, sağda demir kuşaklı sandığın içi.

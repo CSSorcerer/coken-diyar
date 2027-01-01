@@ -36,6 +36,7 @@ func setup(main_node: Node3D, denge: Dictionary) -> void:
 	vitals.cheat = powers.cheat_death
 	vitals.rng.randomize()
 	vitals.blocked.connect(_blocked)
+	vitals.dodged.connect(_dodged)
 	vitals.hurt.connect(func(_amount: float) -> void: blows.thorns(main.player.position, swarm.TOUCH + 0.25))
 	swarm.removed.connect(powers.on_kill)
 	swarm.removed.connect(_died)
@@ -183,6 +184,15 @@ func _blocked(_amount: float) -> void:
 	Audio.event("kalkan_tutar")
 	if ruin.alive:
 		_sparks(main.player.position + Vector3(main.player.facing.x, 1.2, main.player.facing.y) * 0.8, 6, 2.6, TINTS["isik"])
+
+## Darbe boşa gitti: yazısı, ıslığı ve vurulan yerde kalan toz. Kalkandan sessizdir, sarsıntısı yoktur.
+func _dodged(_amount: float) -> void:
+	main.numbers.next = {"renk": TINTS["buz"], "boy": 20}
+	main.numbers.add(main.player.position, 0.0)
+	main.numbers.numbers[-1]["text"] = tr("UI_DODGED")
+	Audio.event("darbe_bosa")
+	if ruin.alive:
+		ruin.puffs.dust(main.player.position, 3, 0.7, Vector3(-main.player.facing.x, 0, -main.player.facing.y) * 1.6, 0.3)
 
 func _saved() -> void:
 	main.player.health.invulnerable = 2.0

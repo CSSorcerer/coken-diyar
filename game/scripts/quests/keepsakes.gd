@@ -136,6 +136,15 @@ func _relight() -> void:
 				var at := spots.find(data["yer"], n, int(main.quests.defs[id]["sayi"]))
 				if at != Vector3.INF:
 					_burn(at, data["yanar"])
+		elif data.has("kalir_yanik") and main.quests.maps_of(id).has(main.map_id): # QST_007: yakılan mumlar yeni kurulan bölgede de taşların başında yanar.
+			for n: int in main.quests.progress(id):
+				var at := spots.find(data["yer"], n, int(main.quests.defs[id]["sayi"]))
+				if at != Vector3.INF:
+					var node := Node3D.new()
+					node.position = at
+					add_child(node)
+					main.room.protect(at)
+					_leave(node, data)
 
 ## Sönük nesne takımın yanan parçasıyla değişir: ışığı bölgenin fenerleri gibi kalıcıdır.
 func _burn(at: Vector3, part: String) -> void:
@@ -220,12 +229,7 @@ func _find(thing: Dictionary) -> void:
 	for child: Node in thing["node"].get_children():
 		if not (data.has("kalir") and child.name == "Parca"):
 			child.queue_free()
-	thing["node"].add_child(Glow.disc(Color(Color(data["renk"] as String), 0.4 if data.has("sonra") else 0.14), 2.0))
-	if data.has("sonra"):
-		var left := Models.build(data["sonra"][0], [data["sonra"][1]])
-		var on: Array = data.get("sonra_yer", [0, 0, 0])
-		left.transform = Transform3D(Basis.from_scale(Vector3.ONE * float(on[3] if on.size() > 3 else 1.0)), Vector3(on[0], on[1], on[2]))
-		thing["node"].add_child(left)
+	_leave(thing["node"], data)
 	if data.has("isik"):
 		var spot: Vector3 = thing["at"] + Vector3(data["isik"][0], 0, data["isik"][2])
 		main.room.painted.furnish([["isik", spot.x, spot.z, 0, 0.8, data["isik"][1]]])
@@ -240,6 +244,16 @@ func _find(thing: Dictionary) -> void:
 		tell(tr(id + "_FIND"))
 	spots.wake_guards(data.get("bekci", {}), thing["at"])
 	get_tree().call_group("kayit", "save_game")
+
+## Bulunanın yerde kalan izi.
+func _leave(node: Node3D, data: Dictionary) -> void:
+	node.add_child(Glow.disc(Color(Color(data["renk"] as String), 0.4 if data.has("sonra") else 0.14), 2.0))
+	if data.has("sonra"):
+		var left := Models.build(data["sonra"][0], [data["sonra"][1]])
+		left.name = "Kalan"
+		var on: Array = data.get("sonra_yer", [0, 0, 0])
+		left.transform = Transform3D(Basis.from_scale(Vector3.ONE * float(on[3] if on.size() > 3 else 1.0)), Vector3(on[0], on[1], on[2]))
+		node.add_child(left)
 
 ## Ulaşan mektup: zarf açılır, yeşil ışığın son zerresi altına döner, sözü okunur ve günlüğe girer.
 func _read(id: String, thing: Dictionary) -> void:

@@ -24,6 +24,14 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
+### 2027-01-01, 0.25.9: İki pencere birbirinin kaydını ezmiyor (T5)
+- Yapılan: tek pencere kilidi ve devir (K-29). Webde arkaya giden sekme kaydı hemen tarayıcının deposuna indirir; eskiden arkada kare çizilmediği için bekleyebiliyordu.
+- Neden: kullanıcı bilinen açık sorunların düzeltilmesini istedi.
+- Dokunulan sistemler: açılış, kayıt, web sayfası.
+- Sınama ve sonucu: `pencere_oyun.gd` gerçek süreçlerle devir, çökme, dolu disk ve donma; devir payı eski kodda düşüyor, şimdi üçü de geçiyor. `tools/web/pencere.mjs` Chromium'da, yayındaki 0.25.7 motoru ve yeni sayfayla: devir, kapanan ve donan sekme geçiyor.
+- Sınama notu: `pencere_oyun.gd` bir toplu koşuda motor çökmesiyle düştü (açılan ikinci pencere); yığın izi alınamadı. Ardından 140 açılışta ve 20 koşuda yinelenmedi; bilinen ender ekransız çökme olabilir, tahmindir.
+- Açık kalan: Windows'ta, Safari ve Firefox'ta, gerçek telefonda denenmedi. Eski sürümü hâlâ açık duran sekme kilidi bilmez; yenilenince düzelir. Donmuş pencerenin son kayıttan sonraki ilerlemesi kurtarılamaz, yazı bunu söyler.
+
 ### 2027-01-01, 0.25.8: Yetenek kâğıdında menzil, ara ve Slow Wick (T15)
 - Yapılan: on yeteneğin yazılan menzili merminin değdiği yere, yandaş ve güvercin araları gerçeğe uyduruldu; SKL_034 yazılan payı tam yakar (K-28).
 - Neden: kullanıcı bilinen açık sorunların tek tek düzeltilmesini istedi.

@@ -12,6 +12,7 @@ const Settings := preload("res://game/scripts/core/settings.gd")
 const AutoQuality := preload("res://game/scripts/fx/auto_quality.gd")
 const Warm := preload("res://game/scripts/core/warm.gd")
 const SoundCheck := preload("res://game/scripts/core/sound_check.gd")
+const OneWindow := preload("res://game/scripts/core/one_window.gd")
 const MAIN := "res://game/scenes/main.tscn"
 ## Sahnenin betikleri ağaç ağaç derlenir: toplam süre aynı, tek karede donma yok.
 const SCRIPTS := ["enemies/swarm", "enemies/swarm_view", "skills/skill_view", "fx/stage", "fx/atmosphere", "ui/hud", "ui/menu", "map/furnisher", "map/traps", "core/main"]
@@ -27,6 +28,7 @@ func _ready() -> void:
 		add_child(SoundCheck.new())
 		return
 	_draw_screen()
+	await _only_one()
 	AutoQuality.begin()
 	await _step(0.0, "UI_BOOT_PAINT")
 	await _hero_here()
@@ -45,6 +47,15 @@ func _ready() -> void:
 		await _step(0.5 + 0.2 * n / beasts.size(), "UI_BOOT_BEASTS")
 	await _step(0.7, "UI_BOOT_TOWN")
 	_open()
+
+## Kayıt okunmadan önce: oyun başka pencerede açıksa o kaydedip durur, sonra burası açılır.
+func _only_one() -> void:
+	if not OneWindow.needed() or get_tree().root.has_node("TekPencere"):
+		return
+	var guard := OneWindow.new()
+	get_tree().root.add_child.call_deferred(guard)
+	await guard.ready
+	await guard.enter(func(key: String) -> void: _line.text = tr(key))
 
 ## Kayıttaki kahramanın dosyaları ayrı pakette olabilir (web): gelmeden sahne kurulmaz.
 ## Sayfa açıkken yeni sürüm yayınlandıysa paket artık inmez: beklenmez, sayfayı yenileme düğmesi çıkar.

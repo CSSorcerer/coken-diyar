@@ -100,3 +100,15 @@ func test_yarim_kayitla_acilis() -> void:
 	OS.set_environment("XDG_DATA_HOME", home)
 	OS.execute("rm", ["-rf", temp])
 	t.check(code == 0 and String(out[0]).contains("SONUC: 0 hata"), "yarım kayıtla açılış: " + String(out[0]).right(600))
+
+## Oyun başka pencereye geçtiyse (one_window.gd) bu pencere dosyaya dokunmaz.
+func test_duran_pencere_yazmaz() -> void:
+	_clean()
+	Roster.create("Ada", "CHR_001", PATH)
+	var before := FileAccess.get_file_as_string(PATH)
+	Roster.closed = true
+	Roster.create("Cem", "CHR_003", PATH)
+	t.check(not Roster.select(1, PATH) and FileAccess.get_file_as_string(PATH) == before, "duran pencere yazdı")
+	Roster.closed = false
+	Roster._cache.erase(PATH)
+	_clean()

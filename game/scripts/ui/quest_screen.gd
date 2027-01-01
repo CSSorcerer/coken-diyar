@@ -83,7 +83,7 @@ func _build() -> void:
 	if offered != "":
 		Kit.button(stage, tr("UI_ACCEPT" if quests.status(offered) == "yok" else "UI_TURN_IN"), Rect2(50, 616, 300, 88), act, "", 28)
 		var said := offered + ("_TALK" if quests.status(offered) == "yok" else "_WAIT")
-		if tr(said) != said: # İşi verenin kendi sözü.
+		if quests.status(offered) != "hazir" and tr(said) != said: # İş bitmişse bekleme sözü yersizdir; teşekkürü teslimden sonra gelir. # İşi verenin kendi sözü.
 			var words := Kit.label(stage, "“%s”" % tr(said) if not tr(said).begins_with("“") else tr(said), Vector2(376, 616), 20, "", Kit.CREAM, 860.0)
 			words.size.y = 84
 			words.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -132,7 +132,7 @@ func _reward(reward: Dictionary) -> String:
 	if reward.has("nitelik_puani"):
 		out.append("%s +%d" % [tr("UI_STAT_POINTS"), int(reward["nitelik_puani"])])
 	if reward.has("esya"):
-		out.append(tr("UI_RARE_ITEM" if reward["esya"] == "nadir" else "UI_MAGIC_ITEM"))
+		out.append(tr({"nadir": "UI_RARE_ITEM", "set": "UI_SET_ITEM", "benzersiz": "UI_UNIQUE_ITEM"}.get(reward["esya"], "UI_MAGIC_ITEM")))
 	if reward.has("esya_kimlik"):
 		out.append(tr(reward["esya_kimlik"] + "_NAME"))
 	if reward.has("tas"):

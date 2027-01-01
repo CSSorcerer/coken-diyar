@@ -24,6 +24,13 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
+### 2027-01-01, 0.25.4: 1. ve 2. perde, web paketleri, yazılar (baştan sona test, 3. parça)
+- Yapılan: T17-T20 (bak SYSTEM_INVENTORY).
+- Neden: kullanıcı baştan sona test istedi.
+- Dokunulan sistemler: seyahat, görev, tuzak, görev ekranı, web paketleri.
+- Sınama ve sonucu: yeni `olum_oyun.gd` ve `bolum_paket.gd` satırı düzeltmeden önce düşüyor, sonra geçiyor. 1-2. perdede bölge başına 60 tohum ve üç zorlukta görevler alt ajanla denendi: ulaşılamayan yer ve çökme yok. Araçlar: `tools/harita_tarama.gd`, `tools/gorev_dene.gd`.
+- Açık kalan: gerçek telefon denenmedi; zor denemelerde harita taraması yapılmadı.
+
 ### 2027-01-01, 0.25.3: Yetenek kâğıdı ile gerçek etki (baştan sona test, 2. parça)
 - Yapılan: T8-T14 ve T16 (bak SYSTEM_INVENTORY). 126 yeteneğin hepsi kuklaya karşı ölçüldü; 67'si uyuyordu, 59'unda en az bir fark vardı, çoğu yazı farkı.
 - Neden: kullanıcı baştan sona test istedi. Kod ile kâğıt çeliştiğinde ve kodu değiştirmek dengeyi oynatacaksa kâğıt düzeltildi (K-27).

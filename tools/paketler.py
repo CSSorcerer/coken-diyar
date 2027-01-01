@@ -106,10 +106,11 @@ def cikar() -> dict:
         dosya += [a for s in SES_KAHRAMAN.get(n, ()) for a in dosyalar(f"SFX_{s}")]
         kahraman[str(KAHRAMAN + n)] = {"gerek": [KAHRAMAN + n], "dosya": [a for a in dosya if (K / a).exists()]}
     ek = {5: sorted(str(p.relative_to(K)) for p in (K / "assets/arayuz").glob("son_*.webp")) + dosyalar("MUS_017")}  # Son ekranının resimleri ve ezgisi: haritadan ulaşılmaz.
-    ilk, cikti = {}, {}  # Ortak atlas ilk geçtiği paketindir; sonraki paket onu `gerek` ile ister.
+    # Ortak atlas ilk geçtiği paketindir; sonraki paket onu `gerek` ile ister. Ana paketteki modelin atlası ana pakettedir (0): başka paketteki model onu paylaşsa da taşınmaz.
+    ilk, cikti = {a: 0 for i in sorted(ana) if i[:3] == "MDL" for a in dosyalar(i)}, {}
     for n in PERDELER:
         dosya = list(dict.fromkeys(a for i in sorted(ev) if ev[i] == n for a in dosyalar(i))) + ek.get(n, [])
-        cikti[str(n)] = {"gerek": sorted({ev[i] for i in perde[n] if i in ev} | {ilk.setdefault(a, n) for a in dosya}), "dosya": [a for a in dosya if ilk.setdefault(a, n) == n]}
+        cikti[str(n)] = {"gerek": sorted({ev[i] for i in perde[n] if i in ev} | {ilk.setdefault(a, n) for a in dosya} - {0}), "dosya": [a for a in dosya if ilk.setdefault(a, n) == n]}
     return cikti | kahraman
 
 

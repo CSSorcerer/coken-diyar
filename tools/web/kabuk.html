@@ -260,7 +260,7 @@ const diyarSes = window.diyarSes = (() => {
  const calisiyor = () => !!s.ctx && s.ctx.state === 'running';
  let karar = 'bekle', sure = 0, saat = 0, tampon = null, bakilan = false;
  const kaynak = new Set();
- const uyandir = () => { if (s.ctx && s.ctx.state !== 'running' && s.ctx.state !== 'closed') { try { const p = s.ctx.resume(); if (p && p.catch) p.catch((e) => yaz('uyanmadı: ' + e)); } catch (e) { yaz('uyanmadı: ' + e); } } };
+ const uyandir = () => { if (s.ctx && !s.sustu && s.ctx.state !== 'running' && s.ctx.state !== 'closed') { try { const p = s.ctx.resume(); if (p && p.catch) p.catch((e) => yaz('uyanmadı: ' + e)); } catch (e) { yaz('uyanmadı: ' + e); } } };
  const dokunus = (e) => {
   if (calisiyor()) { s.dokundu = true; return; }
   uyandir();
@@ -311,6 +311,7 @@ const diyarSes = window.diyarSes = (() => {
  s.olc = olc;
  s.kapali = () => !calisiyor() && !s.dokundu;
  s.karar = () => karar;
+ s.sus = () => { s.sustu = true; if (calisiyor()) s.ctx.suspend().catch(() => {}); }; // Oyun başka sekmeye geçti ("tekPencere").
  s.sayma = () => { sure = 0; };
  return s;
 })();
@@ -439,6 +440,120 @@ window.diyarHazir = () => {
  window.addEventListener('popstate', (e) => { if (!acik()) return; e.stopImmediatePropagation(); history.pushState({ diyar: 1 }, ''); bitir('vazgecti'); });
 })();
 </script>
+<!-- Tek pencere (T5): kaydı yalnız bir sekme yazar. Son açılan kazanır: eskisine sorar, eskisi kaydeder, durur, kilidi bırakır. Kilit tarayıcınındır (Web Locks): sekme kapansa da çökse de kendiliğinden düşer. Bilgisayardaki eşi: game/scripts/core/one_window.gd. -->
+<style>
+#tek{display:none;position:fixed;inset:0;z-index:20;background:#07080f;align-items:center;justify-content:center;box-sizing:border-box;padding:16px;font:20px/1.45 Georgia,"Noto Serif",serif;color:#cbb68f;text-align:center;touch-action:manipulation}
+#tek div{max-width:640px}
+#tek h2{margin:0 0 12px;font-size:28px;font-weight:normal;color:#ffd894}
+#tek button{height:56px;min-width:180px;margin-top:20px;padding:0 24px;font:inherit;color:#ffe9c4;background:#5a2412;border:1px solid #c98a45;border-radius:4px}
+</style>
+<div id="tek" role="alertdialog" aria-labelledby="tekAd"><div><h2 id="tekAd">The road goes on in another window</h2><p></p><button>Play here</button></div></div>
+<script id="tekPencere">
+(() => {
+ // Motor bütün dosyaları açılışta tarayıcının deposundan belleğe alır ve her yazışta hepsini geri koyar: kilit motor başlamadan alınır, kaybeden sekmenin motoru durur.
+ const AD = 'crumbling-realm-save', SABIR = 9000;
+ const ben = Date.now().toString(36) + Math.random().toString(36).slice(2);
+ const kanal = window.BroadcastChannel ? new BroadcastChannel(AD) : null;
+ let sahip = false, durdu = false, birak = null, gidiyor = false;
+ const benim = () => { try { const k = localStorage.getItem(AD); return !k || k === ben; } catch (e) { return true; } };
+
+ // Motorun kareleri buradan geçer. Arkadaki sekmede tarayıcı kare vermez; kaydın depoya inmesi için `bosalt` bekleyen kareyi elle yürütür.
+ const asilKare = window.requestAnimationFrame.bind(window), asilIptal = window.cancelAnimationFrame.bind(window);
+ const kareler = new Map();
+ let elde = false; // Kareleri tarayıcı değil `bosalt` yürütüyor.
+ const yurut = (no, an) => { const f = kareler.get(no); if (!f) return; kareler.delete(no); if (sahip && !benim()) dur(false); if (!durdu) f(an); };
+ window.requestAnimationFrame = (f) => { const no = asilKare((an) => { if (!elde) yurut(no, an); }); kareler.set(no, f); return no; };
+ window.cancelAnimationFrame = (no) => { kareler.delete(no); asilIptal(no); };
+
+ // Son kapı: kilidi kaybeden sekme, yarıda kalmış bir eşitlemeyle bile depoya yazamaz. Ayrıca yazmanın bitişi buradan izlenir.
+ let suren = 0, baslayan = 0;
+ if (window.IDBDatabase) {
+  const islem = IDBDatabase.prototype.transaction;
+  IDBDatabase.prototype.transaction = function (depo, tur, ...a) {
+   if (tur === 'readwrite' && (durdu || (sahip && !benim()))) throw new DOMException('the save belongs to another window', 'InvalidStateError');
+   const t = islem.call(this, depo, tur, ...a);
+   suren++; baslayan++;
+   let bitti = false;
+   const bit = () => { if (!bitti) { bitti = true; suren--; } };
+   t.addEventListener('complete', bit); t.addEventListener('abort', bit);
+   return t;
+  };
+ }
+ // Bellekteki kaydı depoya indirir; sığmazsa false. Depo işi sürerken kare çizilmez: zayıf aygıtta çizim depoyu aç bırakır, kayıt on saniyede iner.
+ // `yarida`: oyuncu dönerse beklemeyi keser.
+ const bosalt = async (sure = 5000, yarida = () => false) => {
+  if (elde) return false;
+  elde = true;
+  const son = performance.now() + sure;
+  let sakin = performance.now(), oldu = false;
+  while (!oldu && performance.now() < son && !durdu && !yarida()) {
+   const once = baslayan;
+   if (suren === 0) for (const no of [...kareler.keys()]) yurut(no, performance.now());
+   await new Promise((t) => setTimeout(t, 50));
+   if (suren > 0 || baslayan !== once) sakin = performance.now();
+   oldu = performance.now() - sakin > 600;
+  }
+  elde = false;
+  for (const no of [...kareler.keys()]) { asilIptal(no); asilKare((an) => yurut(no, an)); } // Tarayıcının bu arada boşa geçen kareleri yeniden istenir.
+  return oldu;
+ };
+
+ function dur(kaydetti) {
+  if (durdu) return;
+  durdu = true; sahip = false;
+  window.diyarOlay = null;
+  if (window.diyarSes && diyarSes.sus) diyarSes.sus();
+  if (birak) birak();
+  const kutu = document.getElementById('tek');
+  kutu.querySelector('p').textContent = kaydetti ? 'Your progress was saved, and the newest window took it over. This one stopped, so the two cannot overwrite each other.' : 'The newest window went on from your last save. This one stopped, so the two cannot overwrite each other.';
+  kutu.style.display = 'flex';
+  const dugme = kutu.querySelector('button');
+  dugme.onclick = () => location.reload();
+  dugme.focus();
+ }
+ for (const ad of ['keydown', 'keyup']) document.getElementById('tek').addEventListener(ad, (e) => e.stopPropagation());
+
+ if (kanal) kanal.addEventListener('message', async (e) => {
+  if (!e.data || !e.data.iste || e.data.iste === ben || !sahip || gidiyor) return;
+  gidiyor = true;
+  let oldu = true;
+  if (window.diyarOlay) { try { window.diyarOlay('gizli'); while (elde) await new Promise((t) => setTimeout(t, 50)); oldu = await bosalt(); } catch (h) { console.error(h); oldu = false; } }
+  dur(oldu);
+ });
+ // Uykudan dönen telefon sekmesi: bu arada kilidi başkası aldıysa ilk kareyi beklemeden durur.
+ for (const ad of ['pageshow', 'focus']) window.addEventListener(ad, () => { if (sahip && !benim()) dur(false); });
+ document.addEventListener('visibilitychange', () => { if (sahip && !benim()) dur(false); });
+
+ // Kilidi alır. Web Locks bilmeyen eski tarayıcıda hemen geçer: orada iki sekme eskisi gibi denetimsizdir.
+ const al = (soyle = () => {}) => new Promise((tamam) => {
+  if (!navigator.locks) { tamam(); return; }
+  let oldu = false;
+  const tut = () => new Promise((b) => {
+   if (oldu) { b(); return; }
+   oldu = sahip = true; birak = b;
+   try { localStorage.setItem(AD, ben); } catch (e) { /* gizli pencere */ }
+   if (kanal) kanal.postMessage({ sahip: ben });
+   tamam();
+  });
+  const gec = (e) => { if (!oldu) { console.warn('kilit:', e); oldu = true; tamam(); } else if (sahip) dur(false); }; // Alınmış kilit elden gittiyse başkası çekip almıştır.
+  navigator.locks.request(AD, { ifAvailable: true }, (k) => {
+   if (k) return tut();
+   soyle();
+   const sira = new AbortController();
+   let saat = 0;
+   const iste = () => {
+    if (kanal) kanal.postMessage({ iste: ben });
+    clearTimeout(saat);
+    saat = setTimeout(() => { if (oldu) return; sira.abort(); navigator.locks.request(AD, { steal: true }, tut).catch(gec); }, SABIR); // Uyuyan ya da donmuş sekme cevap veremez.
+   };
+   if (kanal) kanal.addEventListener('message', (e) => { if (!oldu && e.data && e.data.sahip) iste(); }); // Sıradaki bir başkası aldı: ona da sorulur.
+   navigator.locks.request(AD, { signal: sira.signal }, () => { clearTimeout(saat); return tut(); }).catch((e) => { if (e.name !== 'AbortError' || oldu) gec(e); });
+   iste();
+  }).catch(gec);
+ });
+ window.diyarTek = { al, bosalt };
+})();
+</script>
 <script id="telefon">
 // --- Telefon: tam ekran, geri tuşu, arka plan, ad yazma. Oyun tarafı: game/scripts/core/settings.gd ve ui/web_page.gd.
 (() => {
@@ -449,7 +564,7 @@ window.diyarHazir = () => {
   sayfa.requestFullscreen({ navigationUI: 'hide' }).then(() => screen.orientation.lock('landscape')).catch(() => {});
  };
  const olay = (ad) => { if (window.diyarOlay) window.diyarOlay(ad); };
- document.addEventListener('visibilitychange', () => { if (document.hidden) olay('gizli'); });
+ document.addEventListener('visibilitychange', () => { if (!document.hidden) return; olay('gizli'); if (window.diyarTek) window.diyarTek.bosalt(2500, () => !document.hidden); }); // Arkadaki sekme uykuya dalmadan kayıt depoya insin.
  // Geri tuşu sayfayı kapatmasın: açık ekranı kapatır, oyunda menüyü açar. Ana menüde (oyun `diyarCik` der) gerçekten çıkar.
  let cik = false;
  window.diyarCik = () => { cik = true; history.back(); };
@@ -484,9 +599,10 @@ window.diyarHazir = () => {
 </script>
 <script src="$GODOT_URL"></script>
 <script>
-(() => {
+(async () => {
  const AYAR = $GODOT_CONFIG;
  if (typeof Engine === 'undefined') { coktu(new Error('network')); return; }
+ await diyarTek.al(() => cubuk(0, 'Already open in another window. Saving there and moving here…'));
  if (diyarSes.deney) { // Resimsiz motor + gerçek ses: WebGL istemez.
   document.head.append(Object.assign(document.createElement('script'), { src: 'ses_deney.js?' + Date.now(), onload: () => window.sesDeneyi(AYAR), onerror: () => coktu(new Error('network')) }));
   return;

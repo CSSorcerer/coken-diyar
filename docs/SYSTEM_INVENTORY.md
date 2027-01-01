@@ -31,7 +31,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 | T2 | Yüksek, seyrek | Kayıt diske yazılamazken kahraman ya da zorluk değişince eski kahramanın sınıfı ve ilerlemesi bozuluyordu | `S/core/roster.gd read` | 0.25.2'de düzeldi |
 | T3 | Orta | "Delete hero"ya çift tık kahramanı siliyordu | `S/ui/hero_select.gd _delete` | 0.25.2'de düzeldi: onay 0,6 sn sonra sayılır |
 | T4 | Orta, çok seyrek | Alanı eksik kayıt uyarısız silinip ortak sandığı da boşaltıyordu | `S/core/main.gd`, `roster.gd keep_partial` | 0.25.2'de düzeldi: dosya saklanır, söylenir |
-| T5 | Orta | Oyun iki pencerede açıkken biri ötekinin kaydını uyarısız eziyordu | `S/core/roster.gd _put` | 0.25.2'de ilk ezilen saklanır ve söylenir; iki pencere yine de birbirinin üstüne yazar |
+| T5 | Orta | Oyun iki pencerede açıkken biri ötekinin kaydını uyarısız eziyordu | `S/core/roster.gd _put` | 0.25.9'da düzeldi: son açılan pencere kazanır, eskisi kaydedip durur ve söyler (K-29) |
 | T6 | Düşük | Yarım yazılan ayar dosyası bütün ayarları sıfırlıyor, aralık dışı değer sürekli betik hatası veriyordu | `S/core/settings.gd` | 0.25.2'de düzeldi |
 | T7 | Düşük | "Set aside" satırında 7-8 ad okunmayacak kadar küçülüyordu | `S/ui/care_screen.gd _names` | 0.25.2'de düzeldi |
 | T8 | Yüksek | SKL_204 Moth Prayer ve SKL_157 Standing Order öğrenilince kullanılmadan, bedelsiz sürekli işliyordu | `S/skills/skill_book.gd raise` | 0.25.3'te düzeldi; Nine ve Şövalye bu kadar zayıflar |
@@ -64,7 +64,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 | T35 | Orta, görüntü | Donan canavar bembeyaz, yüzsüz bir siluete dönüyordu (rengi darbe eşiğini aşıyordu); büyük yazıda Cold, Warmth gibi kaynak adı küredeki sayının üstüne biniyordu | `swarm_view.gd FX_TINTS`, `hud.gd` | 0.25.7'de düzeldi |
 | T36 | Orta, görüntü | Toprakta bekleyen adlı canavarın adı havada yazıp pusuyu ele veriyordu | `danger_view.gd` | 0.25.7'de düzeldi |
 | T37 | Düşük, görüntü | Dar telefonda söz kâğıdı kenar düğmelerinin adına, büyük yazıda tomar adı çantanın dikişine, karakter kâğıdında kat satırı Health/Mana'ya biniyordu; yeni bölgede hemen açılan büyük haritanın üstüne bölge adı yazılıyordu | `speech.gd`, `inventory_screen.gd`, `character_screen.gd`, `banner.gd` | 0.25.7'de düzeldi |
-| T38 | Düşük, görüntü | Satıcı rafında çok özellikli eşyanın satırı 13 piksele inip "…" ile kesilir; oyun kolu yardım satırı pencere kenarına değer; büyük haritada yakın iki yer adı birbirine değer. Aynı türden: tezgâhta taşın verdiği ve telefonda uzun eşya adı da kesiliyordu | `town_screen.gd`, `ui_list.gd`, `bench_screen.gd`, `ui_text.gd`, `menu_focus.gd`, `automap.gd` | 0.25.9'de düzeldi |
+| T38 | Düşük, görüntü | Satıcı rafında çok özellikli eşyanın satırı 13 piksele inip "…" ile kesilir; oyun kolu yardım satırı pencere kenarına değer; büyük haritada yakın iki yer adı birbirine değer. Aynı türden: tezgâhta taşın verdiği ve telefonda uzun eşya adı da kesiliyordu | `town_screen.gd`, `ui_list.gd`, `bench_screen.gd`, `ui_text.gd`, `menu_focus.gd`, `automap.gd` | 0.25.10'de düzeldi |
 | T39 | Düşük, görüntü | Farede çantada, yanında karşılaştırma varken çok uzun eşya adı "Equipped" sütununa binebilir (rastgele eşyayla ara sıra, `canta_cok`); satıcıda parası yetmeyen satırın yazısı gri zeminde soluk | `ui_list.gd describe`, `town_screen.gd _line` | açık |
 
 Ölü kod (silinmedi): `S/combat/ailments.gd`; işlevler `last_master.gd angle_of`, `item_text.gd short`, `quests.gd on_pick, on_use`, `skill_text.gd next_lines`; dinlenmeyen sinyaller `game_finished, arrived, pulsed, dodged, gained`. Kaçınılan darbenin ekranda ya da seste karşılığı yok (`health.gd dodged`).
@@ -167,10 +167,11 @@ Zevk ve tasarım (dokunulmadı): kahraman adındaki rakamlar söylenmeden atıl�
 - **Dosyalar:** `S/core/save.gd`, `roster.gd`, `migrations.gd`, `attempts.gd`, `journey.gd`.
 - **Bağlı olduğu:** kahraman, eşya, yetenek, görev, yolculuk.
 - **Koru:** yedekli yazma, dönüşümler, `bind` ve `hold`.
+- **Tek pencere (0.25.9, K-29):** bilgisayarda `S/core/one_window.gd` (127.0.0.1 kapısı, `boot.gd` kayıttan önce alır), webde `kabuk.html` `tekPencere` (Web Locks, motor başlamadan alınır). Duran pencerede `Roster.closed` açıktır, `store` yazmaz. Kilit kurulamazsa (bütün kapılar dolu, Web Locks bilmeyen tarayıcı, eski sürümün açık penceresi) 0.25.2'nin ezileni saklaması sürer. Webde motor her yazışta bütün dosyaları depoya koyar: kaybeden sekmenin motoru bu yüzden tamamen durur.
 - **Güvenlik (0.23.0):** `Roster.fault` son yazmanın sonucu, `Roster.keep` ve `kept` saklanan dosyalar. Uyarı `S/ui/save_notice.gd`; dosyaya alma ve yükleme `S/core/save_transfer.gd`, `S/ui/care_screen.gd`, `kabuk.html` `diyarDosya`; tanınmayan eşya `S/items/parked.gd` (`kenar`, `sandik_kenar`).
 - **Koru:** kayda yeni alan eklenince `save_transfer.gd` denetimi de bilmeli; yanlış denetim sağlam kaydı geri çevirir.
 - **Borç:** webde tarayıcı deposunun geç hatası yakalanmaz. Tanınmayan yetenek ve görev atlanır. Kenardaki eşya ekranda görünmez.
-- **Sınama:** `eski_oyun.gd`, `uyari_oyun.gd`, `tasima_oyun.gd`, `tests/kayitlar/`, `bolum_kayit`, `bolum_kenar`, `bolum_uyari`, `bolum_tasima`, `tools/web/dosya.mjs` (elle, Playwright ister).
+- **Sınama:** `pencere_oyun.gd` (`-- devir`, `-- dolu`, `-- donmus`), `tools/web/pencere.mjs` (elle, derlenmiş weble), `eski_oyun.gd`, `uyari_oyun.gd`, `tasima_oyun.gd`, `tests/kayitlar/`, `bolum_kayit`, `bolum_kenar`, `bolum_uyari`, `bolum_tasima`, `tools/web/dosya.mjs` (elle, Playwright ister).
 
 ## 12. Kasaba, görevler ve hikâye: çalışıyor
 - **Dosyalar:** `S/town/`, `S/quests/`, `S/core/road.gd`, `last_post.gd`, `S/endgame/letters_close.gd`, `data/quests`, `data/npcs`.
@@ -192,8 +193,8 @@ Zevk ve tasarım (dokunulmadı): kahraman adındaki rakamlar söylenmeden atıl�
 - **Bağlı olduğu:** neredeyse bütün sistemleri okur.
 - **Koru:** telefonda önce seçme, iki basışla silme, 2.058 yazının tam ve Türkçesiz olması (tek dil, K-22).
 - **Borç:** ekranları yöneten tek yer yok, 18 dosya oyunu durdurup başlatıyor. Bekleme ekranında klavye çerçevesi çizilmez.
-- **Odak ve kaydırma (0.22.2):** çerçeve `menu_focus.gd`, komşular `focus_map.gd`, klavye `menu_keys.gd`, kaydırma `menu_scroll.gd`; kol `pad.gd`. İlk basış yalnız çerçeveyi gösterir. Yardım satırı (0.25.9) koyu şerittedir; `help_box` alt ve üst kenarda düğme ve yazıya değmeyen yeri seçer, yoksa yazıyı küçültür.
-- **Sığmayan yazı (0.25.9):** raf satırı özellikleri sığmıyorsa birkaç satıra açılır, sayfa kayar (`town_screen.gd _deep`). Büyük haritada adların yerini `automap.gd place_names` seçer.
+- **Odak ve kaydırma (0.22.2):** çerçeve `menu_focus.gd`, komşular `focus_map.gd`, klavye `menu_keys.gd`, kaydırma `menu_scroll.gd`; kol `pad.gd`. İlk basış yalnız çerçeveyi gösterir. Yardım satırı (0.25.10) koyu şerittedir; `help_box` alt ve üst kenarda düğme ve yazıya değmeyen yeri seçer, yoksa yazıyı küçültür.
+- **Sığmayan yazı (0.25.10):** raf satırı özellikleri sığmıyorsa birkaç satıra açılır, sayfa kayar (`town_screen.gd _deep`). Büyük haritada adların yerini `automap.gd place_names` seçer.
 - **Emeği geçenler (0.22.2):** `credits_screen.gd`; lisanslar motorun kendi işlevlerinden ve `assets/arayuz/*_OFL.txt`ten okunur.
 - **Okunurluk (0.23.3):** `legible.gd` (boy katsayısı, renkler, yer işareti), `grow.gd` (elle konan yazıyı komşusuna değmeden büyütür), `rank_mark.gd` (nadirlik baklavaları), `reading_screen.gd` (Ayarlar > Readability). Yeri dar yazı normal boyunda kalır.
 - **Bilinen küçük kusur:** 1560x720 dokunmatikte büyük haritada "Please wait." tabelası ara sıra "Wren" adına değer (7-12 birim).

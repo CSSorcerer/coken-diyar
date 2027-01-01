@@ -6,6 +6,12 @@ Kalıcı kararlar ve sebepleri. En yeni üstte. Bir karar değişirse eskisi sil
 
 **Yeni kayıt biçimi:** numara ve başlık, tarih, kim, karar, sebep, etkilediği sistemler.
 
+## K-29 Son açılan pencere kazanır
+- **Tarih:** 2027-01-01, 0.25.9. **Kim:** Kullanıcı T5'in düzeltilmesini istedi; yolu Geliştirme seçti.
+- **Karar:** Oyun ikinci kez açılınca eski pencere kaydeder, durur ve "Play here" düğmeli bir yazı gösterir; yenisi o kayıtla açılır. Oyuncuya önceden sorulmaz. Kaydedemeyen pencere kapatılmaz, yenisi bekler. Cevap vermeyen pencere bilgisayarda 10, webde 9 saniye beklenir, sonra yazması kapatılır.
+- **Sebep:** telefonda arkada unutulan sekme yüzünden her açılışta soru çıkmasın. Dosya kilidi çöküşte kalır; kapıyı işletim sistemi, web kilidini tarayıcı kendisi bırakır. Kayıt biçimi değişmedi.
+- **Etkiler:** açılış, kayıt, web sayfası.
+
 ## K-28 Slow Wick'in yanığı bir borçtur, yığın değildir
 - **Tarih:** 2027-01-01, 0.25.8. **Kim:** Geliştirme (kullanıcı T15'in düzeltilmesini istedi).
 - **Karar:** SKL_034 ışık hasarının yazılan payını 3 saniyeye yayılan bir toplam olarak ekler (`status.gd apply`, `owed`). Üç yığın sınırına takılmaz, ödenmeden silinmez, başka yanıkları büyütmez ve uzatmaz.

@@ -31,7 +31,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 | T2 | Yüksek, seyrek | Kayıt diske yazılamazken kahraman ya da zorluk değişince eski kahramanın sınıfı ve ilerlemesi bozuluyordu | `S/core/roster.gd read` | 0.25.2'de düzeldi |
 | T3 | Orta | "Delete hero"ya çift tık kahramanı siliyordu | `S/ui/hero_select.gd _delete` | 0.25.2'de düzeldi: onay 0,6 sn sonra sayılır |
 | T4 | Orta, çok seyrek | Alanı eksik kayıt uyarısız silinip ortak sandığı da boşaltıyordu | `S/core/main.gd`, `roster.gd keep_partial` | 0.25.2'de düzeldi: dosya saklanır, söylenir |
-| T5 | Orta | Oyun iki pencerede açıkken biri ötekinin kaydını uyarısız eziyordu | `S/core/roster.gd _put` | 0.25.2'de ilk ezilen saklanır ve söylenir; iki pencere yine de birbirinin üstüne yazar |
+| T5 | Orta | Oyun iki pencerede açıkken biri ötekinin kaydını uyarısız eziyordu | `S/core/roster.gd _put` | 0.25.9'da düzeldi: son açılan pencere kazanır, eskisi kaydedip durur ve söyler (K-29) |
 | T6 | Düşük | Yarım yazılan ayar dosyası bütün ayarları sıfırlıyor, aralık dışı değer sürekli betik hatası veriyordu | `S/core/settings.gd` | 0.25.2'de düzeldi |
 | T7 | Düşük | "Set aside" satırında 7-8 ad okunmayacak kadar küçülüyordu | `S/ui/care_screen.gd _names` | 0.25.2'de düzeldi |
 | T8 | Yüksek | SKL_204 Moth Prayer ve SKL_157 Standing Order öğrenilince kullanılmadan, bedelsiz sürekli işliyordu | `S/skills/skill_book.gd raise` | 0.25.3'te düzeldi; Nine ve Şövalye bu kadar zayıflar |
@@ -53,7 +53,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 | T24 | Orta | Düşük karede su perdesi mermiyi kaçırıyor, hücum ve atılma sütunun köşesinden geçiyordu (bilinen şüphe: ortasından geçiş hiç yok, köşeden en çok 1,1 m); silah hızı kareye göre ~%13 değişiyordu | `curtain.gd`, `boss_moves.gd sweep`, `S/weapons/arsenal.gd` | 0.25.5'te düzeldi; `bolum_kare.gd` |
 | T25 | Düşük | Sürüklerken sağ tık betik hatası veriyordu; iki donuk perdenin biri çözülünce öbürünün yolu hafifliyordu; boss can çubuğu kareye bağlıydı | `inventory_screen.gd`, `curtain.gd`, `hud.gd` | 0.25.5'te düzeldi |
 | T26 | Karar gerekir | Bölünen canavar tecrübe ve ganimeti çoğaltıyor (ENM_034 2 yerine 6 tecrübe); ARCHITECTURE "çoğaltmaz" der | `S/enemies/traits.gd split`, `act4_ash.gd _halves` | açık: düzeltmek 4. perdenin tecrübesini düşürür |
-| T27 | Düşük | Her kahraman ya da zorluk değişiminde bellek geri dönmüyordu (kısa ölçümde ~1,7 MB, savaşlı uzun ölçümde ~0,75 MB ve ~37 nesne) | birbirini tutan RefCounted'lar: `powers.gd`, `skill_book.gd`, `resource.gd`, `view_<sınıf>.gd`, `act3_view.gd`, `tales.gd` | 0.25.9'te düzeldi: sahne kapanırken bağ kesilir; `bellek_oyun.gd` |
+| T27 | Düşük | Her kahraman ya da zorluk değişiminde bellek geri dönmüyordu (kısa ölçümde ~1,7 MB, savaşlı uzun ölçümde ~0,75 MB ve ~37 nesne) | birbirini tutan RefCounted'lar: `powers.gd`, `skill_book.gd`, `resource.gd`, `view_<sınıf>.gd`, `act3_view.gd`, `tales.gd` | 0.25.10'te düzeldi: sahne kapanırken bağ kesilir; `bellek_oyun.gd` |
 | T28 | Orta | Aynı set yüzüğünden iki tane iki parça sayılıyordu (yan el olmadan 4 parça gücü) | `S/items/inventory.gd worn_pieces` | 0.25.6'da düzeldi |
 | T29 | Orta | SET_005 ile ITM_124 birlikteyken zayıf güç geçiyordu; zincir, vurulan ölünce bir fazla sıçrıyordu | `inventory.gd _weight`, `S/combat/powers.gd _chain` | 0.25.6'da düzeldi |
 | T30 | Orta | Takılan (ve geri çıkmayan) taş, seviyesi yüksekse eşyayı habersiz güçsüz bırakıyordu | `bench_screen.gd`, `item_text.gd` | 0.25.6'da düzeldi: taş şartını yazar, eşyayı giyilmez yapacaksa takılmaz |
@@ -166,10 +166,11 @@ Zevk ve tasarım (dokunulmadı): kahraman adındaki rakamlar söylenmeden atıl�
 - **Dosyalar:** `S/core/save.gd`, `roster.gd`, `migrations.gd`, `attempts.gd`, `journey.gd`.
 - **Bağlı olduğu:** kahraman, eşya, yetenek, görev, yolculuk.
 - **Koru:** yedekli yazma, dönüşümler, `bind` ve `hold`.
+- **Tek pencere (0.25.9, K-29):** bilgisayarda `S/core/one_window.gd` (127.0.0.1 kapısı, `boot.gd` kayıttan önce alır), webde `kabuk.html` `tekPencere` (Web Locks, motor başlamadan alınır). Duran pencerede `Roster.closed` açıktır, `store` yazmaz. Kilit kurulamazsa (bütün kapılar dolu, Web Locks bilmeyen tarayıcı, eski sürümün açık penceresi) 0.25.2'nin ezileni saklaması sürer. Webde motor her yazışta bütün dosyaları depoya koyar: kaybeden sekmenin motoru bu yüzden tamamen durur.
 - **Güvenlik (0.23.0):** `Roster.fault` son yazmanın sonucu, `Roster.keep` ve `kept` saklanan dosyalar. Uyarı `S/ui/save_notice.gd`; dosyaya alma ve yükleme `S/core/save_transfer.gd`, `S/ui/care_screen.gd`, `kabuk.html` `diyarDosya`; tanınmayan eşya `S/items/parked.gd` (`kenar`, `sandik_kenar`).
 - **Koru:** kayda yeni alan eklenince `save_transfer.gd` denetimi de bilmeli; yanlış denetim sağlam kaydı geri çevirir.
 - **Borç:** webde tarayıcı deposunun geç hatası yakalanmaz. Tanınmayan yetenek ve görev atlanır. Kenardaki eşya ekranda görünmez.
-- **Sınama:** `eski_oyun.gd`, `uyari_oyun.gd`, `tasima_oyun.gd`, `tests/kayitlar/`, `bolum_kayit`, `bolum_kenar`, `bolum_uyari`, `bolum_tasima`, `tools/web/dosya.mjs` (elle, Playwright ister).
+- **Sınama:** `pencere_oyun.gd` (`-- devir`, `-- dolu`, `-- donmus`), `tools/web/pencere.mjs` (elle, derlenmiş weble), `eski_oyun.gd`, `uyari_oyun.gd`, `tasima_oyun.gd`, `tests/kayitlar/`, `bolum_kayit`, `bolum_kenar`, `bolum_uyari`, `bolum_tasima`, `tools/web/dosya.mjs` (elle, Playwright ister).
 
 ## 12. Kasaba, görevler ve hikâye: çalışıyor
 - **Dosyalar:** `S/town/`, `S/quests/`, `S/core/road.gd`, `last_post.gd`, `S/endgame/letters_close.gd`, `data/quests`, `data/npcs`.

@@ -121,7 +121,8 @@ static func _hall(f: RefCounted) -> void:
 					f.put("numara_makinesi" if y < 5 else "regulator", at, side * 0.5, 0.0, -90.0 * side, 1.0, -0.3)
 	for x: int in [2, 5, 8, 11]: # Salonun ağzı: kopmuş döşeme.
 		if f.chance(0.7):
-			f.put(f.rubble(), Vector2i(x, high), 0.0, -0.4, INF, 0.9, -0.2)
+			f.put("zemin_%d" % f.rng.randi_range(0, 15), Vector2i(x, high), 0.0, -0.1, 90.0 * f.rng.randi_range(0, 3), 1.0, -0.35) # Moloz boşlukta değil, kopan karonun üstünde durur.
+			f.put(f.rubble(), Vector2i(x, high), 0.0, -0.4, INF, 0.9, -0.3)
 
 static func _gallery(f: RefCounted, side: int, far: int, y: int) -> Vector2i:
 	return Vector2i(-far if side < 0 else int(f.grid.width) - 1 + far, y)

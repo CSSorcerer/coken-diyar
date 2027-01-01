@@ -41,7 +41,7 @@ Kod: `skills/engine.gd` (kullanım), `engine_live.gd` (yaşayan parçalar), `sta
 ## Durum etkileri (`denge.json: etki`; canavar ve kahraman aynı kuralı kullanır)
 | Etki | Sonuç |
 |---|---|
-| yanik, zehir, kanama | saniyede hasar, yığılır; kanayan yürürse daha çok kanar |
+| yanik, zehir, kanama | saniyede hasar, yığılır; kanayan gerçekten yürürse 1,5 kat kanar, durursa düz |
 | yavas → donma | soğuk birikince dondurur; donan %25 fazla hasar alır, ölürse buz gibi kırılır |
 | sersem | hiçbir şey yapamaz, %50 fazla hasar alır |
 | korku | kaçar |

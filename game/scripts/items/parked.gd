@@ -4,31 +4,35 @@ extends RefCounted
 ## Eşyanın içinde `kenar`: {"ekler": [[sıra, ek]], "yuvalar": [[sıra, kimlik]]}.
 
 const GRID := "canta"
+const DEEPEST := 20000 ## Bozuk kayıttaki yer bundan aşağıdaysa eşya ilk boş göze alınır.
 
-## Kayıttaki eşyaları çantaya kurar. Sığmayan ve tanınmayan `inventory.parked`da kalır, sonraki açılışta yeniden denenir.
+## Kayıttaki eşyaları çantaya kurar. Tanınmayan `inventory.parked`da kalır, sonraki açılışta yeniden denenir.
 static func fill(inventory: RefCounted, entries: Array, worn: Dictionary, kept: Array) -> void:
 	var unknown := []
+	var homeless := []
+	var rows: PackedInt32Array = inventory._taken()
 	for entry: Dictionary in entries:
 		var item: Dictionary = entry["esya"]
-		if tidy(item, inventory):
-			inventory.bag.append({"esya": item, "x": int(entry["x"]), "y": int(entry["y"])})
-		else:
-			unknown.append({"esya": item, "yer": GRID, "x": int(entry["x"]), "y": int(entry["y"])})
+		var one := {"esya": item, "yer": GRID, "x": int(entry["x"]), "y": int(entry["y"])}
+		if not tidy(item, inventory):
+			unknown.append(one)
+		elif not _home(inventory, one, rows):
+			homeless.append(one)
 	for slot: String in worn:
 		if tidy(worn[slot], inventory):
 			inventory.equipped[slot] = worn[slot]
 		else:
 			unknown.append({"esya": worn[slot], "yer": slot})
 	# Önce herkes kendi yerine, sonra açıkta kalanlar ilk boş göze.
-	var homeless := []
 	for one: Dictionary in kept:
 		if not tidy(one["esya"], inventory):
 			unknown.append(one)
-		elif not _home(inventory, one):
+		elif not _home(inventory, one, rows):
 			homeless.append(one)
-	inventory.parked = unknown + homeless.filter(func(one: Dictionary) -> bool: return not inventory._put(one["esya"]))
+	inventory._put_all(homeless.map(func(one: Dictionary) -> Dictionary: return one["esya"]))
+	inventory.parked = unknown
 
-static func _home(inventory: RefCounted, one: Dictionary) -> bool:
+static func _home(inventory: RefCounted, one: Dictionary, rows: PackedInt32Array) -> bool:
 	var item: Dictionary = one["esya"]
 	var slot: String = one["yer"]
 	if slot != GRID:
@@ -37,8 +41,9 @@ static func _home(inventory: RefCounted, one: Dictionary) -> bool:
 		inventory.equipped[slot] = item
 		return true
 	var at := Vector2i(int(one["x"]), int(one["y"]))
-	if at.x < 0 or at.y < 0 or not inventory._fits(at, inventory.size_of(item)):
+	if at.y > DEEPEST or not inventory._open_at(rows, at, inventory.size_of(item)):
 		return false
+	inventory._mark(rows, at, inventory.size_of(item))
 	inventory.bag.append({"esya": item, "x": at.x, "y": at.y})
 	return true
 
@@ -89,15 +94,10 @@ static func tidy(item: Dictionary, inventory: RefCounted) -> bool:
 		item["seviye"] = int(item["seviye"])
 	return true
 
-## Postalanmış eşyaları çantaya verir: {"verilen": sayı, "bekleyen": sığmayan sayısı, "kalan": postada kalanlar (tanınmayanlar da)}.
+## Postalanmış eşyaları çantaya verir: {"verilen": sayı, "kalan": postada kalanlar (bu sürümün tanımadıkları)}.
 static func hand(post: Array, inventory: RefCounted) -> Dictionary:
-	var out := {"verilen": 0, "bekleyen": 0, "kalan": []}
-	for item: Dictionary in post:
-		if not tidy(item, inventory):
-			out["kalan"].append(item)
-		elif inventory.add(item):
-			out["verilen"] += 1
-		else:
-			out["bekleyen"] += 1
-			out["kalan"].append(item)
-	return out
+	var known := post.filter(func(item: Dictionary) -> bool: return tidy(item, inventory))
+	var left := post.filter(func(item: Dictionary) -> bool: return not inventory.items.has(item.get("item", "")))
+	if not known.is_empty():
+		inventory.add_all(known)
+	return {"verilen": known.size(), "kalan": left}

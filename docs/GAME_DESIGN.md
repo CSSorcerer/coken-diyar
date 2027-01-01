@@ -133,7 +133,7 @@ Etiket: Kodda doğrulandı (`data/enemies/`, `enemies/traits.gd`, `enemies/mind.
 
 ## 9. Eşya ve ekonomi
 Etiket: Kodda doğrulandı (`data/items/`, `items/loot.gd`, `items/sockets.gd`, `items/trade.gd`). Ayrıntı: [05](gdd/05_esya_ganimet.md).  
-**10 yuva:** silah, yan el, başlık, zırh, eldiven, kemer, ayakkabı, iki yüzük, muska. Çanta 10x4, sandık 10x8 karedir.  
+**10 yuva:** silah, yan el, başlık, zırh, eldiven, kemer, ayakkabı, iki yüzük, muska. Çanta ve sandık dolmaz: 10 kare genişliktedir, satırlar eşya geldikçe aşağı uzar (K-26). Tür süzgeci ve topla düğmesi vardır.  
 **Nadirlikler:** sıradan (beyaz), büyülü (mavi, 1-2 ek), nadir (sarı, 3-4 ek), set (yeşil), benzersiz (altın).  
 **215 eşya:** 104 taban, 45 benzersiz, 36 set parçası (10 set), 18 taş (6 tür, 3 kademe), 12 rün.
 

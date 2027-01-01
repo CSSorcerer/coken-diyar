@@ -122,7 +122,6 @@ func _loot() -> void:
 	main.ground_loot.picked.connect(func(kind: String) -> void:
 		audio.event({"altin": "al_altin", "iksir": "al_iksir", "esya": "al_esya"}.get(kind, "al_tomar")))
 	main.ground_loot.precious.connect(func() -> void: audio.event("dus_efsane"))
-	main.ground_loot.full.connect(func() -> void: audio.event("ui_hata"))
 
 # --- Yıkım: wreck/ yerini ve adını `heard` ile söyler ---
 

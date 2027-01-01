@@ -14,14 +14,13 @@ var t: SceneTree
 var _items := {}
 var _affixes := {}
 
-func _bag(missing: Array, high := 4) -> RefCounted:
+func _bag(missing: Array) -> RefCounted:
 	if _items.is_empty():
 		var db: Node = t._db()
 		_items = db.all("ITM_")
 		_affixes = db.all("AFX_")
 		db.free()
 	var bag := Inventory.new()
-	bag.height = high
 	bag.items = _items.duplicate()
 	bag.affixes = _affixes.duplicate()
 	for id: String in missing:
@@ -38,7 +37,7 @@ func _item(id: String, more := {}) -> Dictionary:
 func _open(missing := []) -> Array:
 	Save.Roster._cache.erase(PATH)
 	var book: RefCounted = t._book()
-	var out := [_bag(missing), _bag(missing, 8), book.hero, book]
+	var out := [_bag(missing), _bag(missing), book.hero, book]
 	Save.apply(Save.read(PATH), book.hero, out[0], book, out[1])
 	return out
 
@@ -90,34 +89,40 @@ func test_bilinmeyen_esya_geri_doner() -> void:
 		t.check(_in_file(SWORD) == 2 and _in_file(HELM) == 2, "geri dönen eşya iki kez yazıldı")
 	Save.erase(PATH)
 
-## Yeri dolan eşya başka göze, göz yoksa kenarda kalır; ne kaybolur ne çoğalır.
+## Yeri dolan eşya başka göze gider; ne kaybolur ne çoğalır. Çanta dolmadığı için bekleyen yalnız tanınmayandır.
 func test_yeri_dolan_kaybolmaz() -> void:
 	_write([_at(_item(SWORD), 0, 0)], {"baslik": _item(HELM)})
 	var old := _open([SWORD, HELM])
-	var ring := ""
-	for id: String in _items: # Bir gözlük taşla çanta tam dolar.
-		if _items[id]["boyut"] == [1.0, 1.0] and ring == "" and _items[id]["yuva"] == "tas":
-			ring = id
-	while old[0].add({"item": ring, "nadirlik": "tas", "ekler": [], "tanimli": true}):
-		pass
-	t.check(old[0].bag.size() == 40, "çanta dolmalı: %d" % old[0].bag.size())
+	for n in 40:
+		old[0].add({"item": GEM, "nadirlik": "tas", "ekler": [], "tanimli": true})
 	old[0].equipped["baslik"] = _item("ITM_043", {"seviye": 2})
 	_save(old)
 	for k in 3:
 		var full := _open()
-		t.check(full[0].bag.size() == 40 and full[0].equipped["baslik"]["seviye"] == 2, "dolu çantaya eşya girdi")
+		t.check(full[0].bag.size() == 42 and _count(full[0], SWORD) == 1 and _count(full[0], HELM) == 1 and full[0].equipped["baslik"]["seviye"] == 2, "yeri dolanlar çantada yeni satıra girmeli: %d" % full[0].bag.size())
+		t.check(full[0].parked.is_empty(), "sığmadığı için bekleyen kalmamalı")
 		_no_overlap(full[0], "dolu çanta")
 		_save(full)
-		t.check(_in_file(SWORD) == 1, "tur %d: sığmayan kılıç dosyada %d" % [k, _in_file(SWORD)])
-	var some := _open()
-	for n in 25: # Alt sıralardan yer açılır, kılıcın eski yeri dolu kalır.
-		some[0].bag.pop_back()
-	_save(some)
-	var roomy := _open()
-	t.check(_count(roomy[0], SWORD) == 1, "yer açılınca kılıç dönmeli")
-	_no_overlap(roomy[0], "yer açılınca")
-	_save(roomy)
-	t.check(_in_file(SWORD) == 1, "kılıç çoğaldı")
+		t.check(_in_file(SWORD) == 1 and _in_file(HELM) == 1, "tur %d: dosyada %d kılıç, %d başlık" % [k, _in_file(SWORD), _in_file(HELM)])
+	Save.erase(PATH)
+
+## 0.25.0 ve öncesinde sığmadığı için kenarda kalan eşya (tanınan) ilk açılışta çantaya ve sandığa döner; tanınmayan beklemeye devam eder.
+func test_sigmayan_bekleyenler_doner() -> void:
+	var gems := []
+	for n in 40:
+		gems.append(_at({"item": GEM, "nadirlik": "tas", "ekler": [], "tanimli": true}, n % 10, n / 10))
+	_write(gems)
+	var all: Dictionary = Save.Roster.open(PATH)
+	Save.Roster.current(all)["kenar"] = [{"esya": _item(HELM), "yer": "canta", "x": 0, "y": 0}, {"esya": _item(HELM, {"seviye": 9}), "yer": "baslik"}, {"esya": {"item": "ITM_9999"}, "yer": "canta", "x": 2, "y": 0}]
+	all["sandik_kenar"] = [{"esya": _item(SWORD), "yer": "canta", "x": 5, "y": 7}]
+	Save.Roster.store(all, PATH)
+	for k in 2:
+		var now := _open()
+		t.check(_count(now[0], HELM) == 2 and now[0].equipped["baslik"]["seviye"] == 9 and now[0].bag.size() == 41, "sığmayan çantaya dönmeli")
+		t.check(now[0].parked.size() == 1 and now[0].parked[0]["esya"]["item"] == "ITM_9999", "tanınmayan beklemeli: %s" % str(now[0].parked))
+		t.check(now[1].parked.is_empty() and now[1].bag.size() == 1, "sandıkta bekleyen dönmeli")
+		_no_overlap(now[0], "bekleyenler")
+		_save(now)
 	Save.erase(PATH)
 
 func test_ek_ve_run_geri_doner() -> void:
@@ -148,8 +153,9 @@ func test_ek_ve_run_geri_doner() -> void:
 		t.check(_in_file(GEM) == 1, "yuvası dolan rün kayboldu")
 	# Parçası kenarda duran eşya satılır, taşınır, dizilir.
 	var sale := _open([GEM])
-	t.check(Trade.move(sale[0], 0, sale[1]) and sale[1].bag[0]["esya"].has("kenar"), "sandığa parçasıyla geçmeli")
-	t.check(sale[1].sort(), "sandık dizilmeli")
+	Trade.move(sale[0], 0, sale[1])
+	t.check(sale[0].bag.is_empty() and sale[1].bag[0]["esya"].has("kenar"), "sandığa parçasıyla geçmeli")
+	sale[1].sort()
 	var prices: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/denge.json"))["fiyat"]
 	var gold: int = sale[1].gold
 	Trade.sell(sale[1], 0, prices)
@@ -164,7 +170,7 @@ func test_sandik_kenari_ortaktir() -> void:
 	Save.Roster.create("Bora", "CHR_001", PATH)
 	t.check(_in_file(SWORD) == 1, "kahraman silinince sandığın kenarı gitti")
 	for k in 2: # İkinci çağrı çoğaltmaz.
-		var stash := _bag([SWORD], 8)
+		var stash := _bag([SWORD])
 		Save.fill_stash(stash, Save.Roster.open(PATH))
 		Save.fill_stash(stash, Save.Roster.open(PATH))
 		var book: RefCounted = t._book()
@@ -191,7 +197,7 @@ func test_postadaki_bilinmeyen_kaybolmaz() -> void:
 	var bag := _bag([SWORD, "AFX_001"])
 	var post := [_item(SWORD), _item(HELM, {"ekler": [["AFX_001", 0.1]]})]
 	var out: Dictionary = bag.Parked.hand(post, bag)
-	t.check(out["verilen"] == 1 and out["bekleyen"] == 0 and out["kalan"].size() == 1 and out["kalan"][0]["item"] == SWORD, "bilinmeyen postada beklemeli: %s" % out)
+	t.check(out["verilen"] == 1 and out["kalan"].size() == 1 and out["kalan"][0]["item"] == SWORD, "bilinmeyen postada beklemeli: %s" % out)
 	t.check(bag.bag.size() == 1 and bag.bag[0]["esya"]["ekler"].is_empty(), "bilinmeyen ek çantada işlememeli")
 	bag.stats_of(bag.bag[0]["esya"])
 	bag.items[SWORD] = _items[SWORD]

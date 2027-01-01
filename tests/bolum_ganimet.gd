@@ -373,7 +373,8 @@ func test_canta_toplama() -> void:
 		inv.add(_item(id))
 	inv.place(0, 9, 3)
 	inv.place(3, 6, 1)
-	t.check(inv.sort() and inv.bag.size() == 6 and inv.bag[0]["esya"]["item"] == "ITM_003" and inv.bag[0]["x"] == 0, "toplama: %s" % str(inv.bag))
+	inv.sort()
+	t.check(inv.bag.size() == 6 and inv.bag[0]["esya"]["item"] == "ITM_003" and inv.bag[0]["x"] == 0, "toplama: %s" % str(inv.bag))
 	var cells := {}
 	for e: Dictionary in inv.bag:
 		var size: Vector2i = inv.size_of(e["esya"])

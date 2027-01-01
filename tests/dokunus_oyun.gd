@@ -244,8 +244,13 @@ func _field() -> void:
 func _give(id: String, rank := "siradan") -> void:
 	main.inventory.add({"item": id, "nadirlik": rank, "ekler": [], "tanimli": true})
 
+## Çantadaki n'inci eşyanın düğmesi (görünür satırdaysa).
 func _item(screen: Node, n: int) -> Button:
-	return screen._board._items[n]["dugme"]
+	var grid: Control = screen._grids["canta"] if screen == main.town.screen else screen._grid
+	for row: Dictionary in grid.board._items:
+		if is_same(row["esya"], main.inventory.bag[n]["esya"]):
+			return row["dugme"]
+	return null
 
 func _screens() -> void:
 	var bag: RefCounted = main.inventory
@@ -257,7 +262,7 @@ func _screens() -> void:
 	await wait(16)
 	var screen: Node = ui("Envanter")
 	var worn: int = bag.equipped.size()
-	var at := _item(screen, worn).get_global_rect().get_center()
+	var at := _item(screen, 0).get_global_rect().get_center()
 	down(at)
 	await wait()
 	slide(at, at + Vector2(14, 8))
@@ -268,7 +273,7 @@ func _screens() -> void:
 	await press("Equip", screen)
 	check(bag.equipped.size() >= worn, "kuşanılmadı")
 	var many: int = bag.bag.size()
-	var last: Button = screen._board._items[-1]["dugme"]
+	var last := _item(screen, bag.bag.size() - 1)
 	at = last.get_global_rect().get_center()
 	down(at)
 	await wait()
@@ -282,7 +287,7 @@ func _screens() -> void:
 	_give("ITM_005")
 	screen._rebuild()
 	await wait(3)
-	at = _item(screen, bag.equipped.size()).get_global_rect().get_center()
+	at = _item(screen, 0).get_global_rect().get_center()
 	down(at)
 	await wait()
 	slide(at, at + Vector2(90, 40))
@@ -295,7 +300,7 @@ func _screens() -> void:
 	check(screen._drag.is_empty() and screen._selected.has("sira"), "odak gidince çanta dondu %s %s" % [screen._drag, screen._selected])
 	# Sürüklerken ekran kapanır.
 	if not bag.bag.is_empty():
-		at = _item(screen, bag.equipped.size()).get_global_rect().get_center()
+		at = _item(screen, 0).get_global_rect().get_center()
 		down(at)
 		await wait()
 		slide(at, at + Vector2(80, 40))
@@ -312,7 +317,7 @@ func _screens() -> void:
 	_give("ITM_005")
 	await key(KEY_I)
 	await wait(16)
-	at = _item(screen, bag.equipped.size()).get_global_rect().get_center()
+	at = _item(screen, 0).get_global_rect().get_center()
 	down(at)
 	await wait()
 	slide(at, at + Vector2(0, 330))
@@ -321,6 +326,7 @@ func _screens() -> void:
 	await wait(4)
 	check(bag.bag.size() == 1, "köyde atılan eşya kayboldu")
 	await key(KEY_I)
+	await _deep(screen, bag)
 	# Satıcı: ilk dokunuş kaydı açar, ikincisi satar; parası yetmeyen alamaz.
 	var shop: Node = main.town.screen
 	main.town.screen.open("satici")
@@ -343,11 +349,12 @@ func _screens() -> void:
 	await tap(shop._panel.find_children("*", "ScrollContainer", true, false)[0].get_global_rect().position + Vector2(200, 40))
 	check(shop._said != "" and bag.gold == 5000, "dolu kemer sebebini söylemeli")
 	var small: Array = bag.items.keys().filter(func(id: String) -> bool: return bag.items[id]["boyut"] == [1.0, 1.0])
-	while bag.add({"item": small[0], "nadirlik": "siradan", "ekler": [], "tanimli": true}):
-		pass
+	for k in 60: # Çanta dolmaz: eski 40 karenin üstünde de satın alınır.
+		_give(small[0])
+	var stocked: int = shop.stock.size()
 	shop._pick(0, "raf", shop._buy_item)
 	shop._pick(0, "raf", shop._buy_item)
-	check(bag.gold == 5000 and shop._said != "", "dolu çanta sebebini söylemeli")
+	check(bag.gold < 5000 and bag.bag.size() == 61 and shop.stock.size() == stocked - 1, "çok eşya varken satın alınamadı")
 	await key(KEY_ESCAPE)
 	check(not paused, "satıcı kapanmadı")
 	# Sandık: taşıma iki yönlü.
@@ -384,6 +391,54 @@ func _screens() -> void:
 		await wait(3)
 		check(main.touch.size.is_equal_approx(root.get_visible_rect().size), "dokunma katmanı %s boyuna uymadı" % s)
 	check(not paused, "boy değişince oyun durdu")
+
+## Çok eşyalı çanta: dikey kayan parmak kaydırır (eşya kıpırdamaz, seçilmez), bekleyip sürükleyen ya da yana çeken taşır; süzgeç ve topla düğmeleri çalışır.
+func _deep(screen: Node, bag: RefCounted) -> void:
+	bag.bag.clear()
+	for n in 120:
+		_give(["ITM_005", "ITM_013", "ITM_007", "ITM_009"][n % 4])
+	var spots := str(bag.bag.map(func(e: Dictionary) -> Array: return [e["x"], e["y"]]))
+	await key(KEY_I)
+	await wait(16)
+	var box: ScrollContainer = screen._grid.get_parent()
+	check(screen._grid.board._items.size() < 60, "görünmeyen eşyalar da kuruldu: %d" % screen._grid.board._items.size())
+	var at := box.get_global_rect().get_center()
+	Input.emulate_touch_from_mouse = true # Kaydırma kutusu parmağı yalnız dokunmatik ekranda dinler; ekransız sürücü bunu böyle söyler.
+	down(at)
+	await wait()
+	for k in 8:
+		slide(at + Vector2(0, -16 * k), at + Vector2(0, -16 * (k + 1)))
+		await wait(1)
+	up(at + Vector2(0, -128))
+	await wait(4)
+	check(box.scroll_vertical > 60, "parmak çantayı kaydırmadı: %d" % box.scroll_vertical)
+	check(screen._selected.is_empty() and screen._drag.is_empty() and spots == str(bag.bag.map(func(e: Dictionary) -> Array: return [e["x"], e["y"]])), "kaydırırken eşya seçildi ya da taşındı")
+	await wait(150) # Savrulan kutu dursun.
+	# Bekleyen parmak eşyayı dikey de taşır: dışarı, kâğıdın üstüne bırakılınca köyde yerinde kalır, çanta kaymaz.
+	var was := box.scroll_vertical
+	at = screen._grid.board._items.filter(func(row: Dictionary) -> bool: return box.get_global_rect().encloses(row["dugme"].get_global_rect()))[0]["dugme"].get_global_rect().get_center()
+	down(at)
+	await wait()
+	OS.delay_msec(screen.HOLD_MS + 40)
+	slide(at, at + Vector2(4, 60))
+	await wait(1)
+	check(not screen._drag.is_empty(), "bekleyen parmak eşyayı almadı")
+	up(at + Vector2(4, 60))
+	await wait(4)
+	check((screen._grid.get_parent() as ScrollContainer).scroll_vertical == was, "taşırken çanta kaydı: %d -> %d" % [was, (screen._grid.get_parent() as ScrollContainer).scroll_vertical])
+	# Süzgeç yalnız o türü gösterir, yerleri bozmaz.
+	spots = str(bag.bag)
+	screen._filter("taki")
+	await wait(3)
+	check(not screen._grid.board._items.is_empty() and screen._grid.board._items.all(func(row: Dictionary) -> bool: return bag.items[row["esya"]["item"]]["yuva"] in ["yuzuk", "muska"]), "süzgeç başka tür gösterdi")
+	check(spots == str(bag.bag), "süzgeç eşyaların yerini değiştirdi")
+	screen._filter("hepsi")
+	screen._act("topla")
+	check(bag.bag.size() == 120, "toplarken eşya kayboldu")
+	Input.emulate_touch_from_mouse = false
+	await key(KEY_I)
+	bag.bag.clear()
+	_give("ITM_005")
 
 func held_goods(shop: Node, bag: RefCounted) -> void:
 	for b: Button in shop._panel.find_children("*", "ScrollContainer", true, false)[0].find_children("*", "Button", true, false).slice(0, 4):
@@ -425,6 +480,13 @@ func _move(at: Vector2) -> void:
 	Input.parse_input_event(e)
 	await wait()
 
+func _mouse_button(at: Vector2, button: MouseButton, on: bool) -> void:
+	var e := InputEventMouseButton.new()
+	e.position = root.get_final_transform() * at
+	e.button_index = button
+	e.pressed = on
+	Input.parse_input_event(e)
+
 func click(at: Vector2, button := MOUSE_BUTTON_LEFT) -> void:
 	await _move(at)
 	for on: bool in [true, false]:
@@ -449,11 +511,46 @@ func _mouse() -> void:
 	await key(KEY_I)
 	await wait(16)
 	var screen: Node = ui("Envanter")
-	var at := _item(screen, bag.equipped.size()).get_global_rect().get_center()
+	var at := _item(screen, 0).get_global_rect().get_center()
 	await _move(at)
 	check(screen._tip.visible and root.get_visible_rect().encloses(screen._tip.get_global_rect()), "bilgi kutusu açılmadı ya da taştı")
 	await click(at, MOUSE_BUTTON_RIGHT)
 	check(bag.bag.is_empty(), "sağ tık kuşanmadı")
+	# Tekerlek uzun çantayı kaydırır, bilgi kutusu imlecin altındakine döner; sürüklenen eşya bırakıldığı kareye konur.
+	for n in 80:
+		_give(["ITM_005", "ITM_007", "ITM_013"][n % 3])
+	screen._rebuild()
+	await wait(3)
+	var box: ScrollContainer = screen._grid.get_parent()
+	at = box.get_global_rect().get_center()
+	await _move(at)
+	for k in 12:
+		await click(at, MOUSE_BUTTON_WHEEL_DOWN)
+	await wait(4)
+	check(box.scroll_vertical > 200, "tekerlek kaydırmadı: %d" % box.scroll_vertical)
+	var under := root.gui_get_hovered_control()
+	check(screen._over.is_empty() or under.get_global_rect().has_point(at) and is_same(screen._item_of(screen._over), screen._grid.board._items.filter(func(r: Dictionary) -> bool: return r["dugme"] == under)[0]["esya"]), "kayınca imlecin altındaki eşya eskide kaldı")
+	_give("ITM_013")
+	bag.place(80, 9, bag.rows_used())
+	screen.set_meta("canta", 1e6)
+	screen._rebuild()
+	await wait(3)
+	box = screen._grid.get_parent()
+	var free: int = bag.rows_used()
+	var moved: Dictionary = bag.bag[80]["esya"]
+	var b := _item(screen, 80)
+	var from := b.get_global_rect().get_center()
+	var to: Vector2 = Vector2(box.get_global_rect().position.x + b.size.x * 0.5 + 2, box.get_global_rect().end.y - 34)
+	_mouse_button(from, MOUSE_BUTTON_LEFT, true)
+	await wait()
+	await _move(from + (to - from) * 0.5)
+	await _move(to)
+	_mouse_button(to, MOUSE_BUTTON_LEFT, false)
+	await wait(4)
+	var spot: Dictionary = bag.bag.filter(func(e: Dictionary) -> bool: return is_same(e["esya"], moved))[0]
+	check(int(spot["x"]) == 0 and int(spot["y"]) == free, "en alttaki boş satıra konmadı: %s, satır %d" % [spot, free])
+	bag.bag.clear()
+	screen._rebuild()
 	await key(KEY_ESCAPE)
 	_give("ITM_005")
 	main.town.screen.open("satici")

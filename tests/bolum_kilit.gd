@@ -12,10 +12,8 @@ const PATH := "user://sinama_kilit.json"
 
 var t: SceneTree
 
-func _bag(height := 4) -> RefCounted:
-	var bag: RefCounted = t._inventory(t._loot())
-	bag.height = height
-	return bag
+func _bag() -> RefCounted:
+	return t._inventory(t._loot())
 
 func _item(id: String, rank := "nadir") -> Dictionary:
 	return {"item": id, "nadirlik": rank, "ekler": [["AFX_001", 0.1]] if rank == "nadir" else [], "tanimli": true}
@@ -34,14 +32,15 @@ func test_kilit_acilir_kapanir() -> void:
 
 func test_kilit_kusanma_sandik_toplama() -> void:
 	var bag := _bag()
-	var stash := _bag(8)
+	var stash := _bag()
 	var item := _item("ITM_009")
 	bag.add(_item("ITM_003"))
 	bag.add(item)
 	Lock.toggle(item)
 	t.check(bag.equip(1) and Lock.on(bag.equipped["silah"]), "kilitli eşya kuşanılmalı, kilidi kalmalı")
 	t.check(bag.unequip("silah") and Lock.on(bag.bag[1]["esya"]), "çıkarınca kilit gitti")
-	t.check(Trade.move(bag, 1, stash) and Lock.on(stash.bag[0]["esya"]), "sandığa koyunca kilit gitti")
+	Trade.move(bag, 1, stash)
+	t.check(Lock.on(stash.bag[0]["esya"]), "sandığa koyunca kilit gitti")
 	stash.add(_item("ITM_003"))
 	stash.sort()
 	t.check(stash.bag.filter(func(e: Dictionary) -> bool: return Lock.on(e["esya"])).size() == 1, "toplayınca kilit gitti")
@@ -49,7 +48,7 @@ func test_kilit_kusanma_sandik_toplama() -> void:
 func test_kilit_kayitta_kalir() -> void:
 	Save.erase(PATH)
 	var bag := _bag()
-	var stash := _bag(8)
+	var stash := _bag()
 	for id: String in ["ITM_009", "ITM_003", "ITM_005"]:
 		bag.add(_item(id))
 	for at: int in [0, 1]:
@@ -59,7 +58,7 @@ func test_kilit_kayitta_kalir() -> void:
 	Lock.toggle(stash.bag[0]["esya"])
 	t.check(Save.write(Save.snapshot(t._hero(), bag, t._book(), "0", stash), PATH), "kayıt yazılmadı")
 	var bag2 := _bag()
-	var stash2 := _bag(8)
+	var stash2 := _bag()
 	Save.apply(Save.read(PATH), t._hero(), bag2, t._book(), stash2)
 	t.check(Lock.on(bag2.equipped["silah"]) and Lock.on(bag2.bag[0]["esya"]) and Lock.on(stash2.bag[0]["esya"]), "kilit kayıttan dönmedi")
 	t.check(not bag2.bag[1]["esya"].has("kilit"), "kilitsiz eşya kilitlendi (eski kayıt da böyledir)")
@@ -99,15 +98,10 @@ func test_geri_alma() -> void:
 	bag.gold = worth - 1
 	t.check(not shop.buy(bag, 0) and bag.gold == worth - 1 and bag.bag.is_empty() and shop.goods.size() == 1, "para yetmezken bir şey değişti")
 	bag.gold = worth
-	while bag.add(_item("ITM_003", "siradan")):
-		pass
-	while bag.add(_item("ITM_013", "siradan")):
-		pass
-	var full: int = bag.bag.size()
-	t.check(not shop.buy(bag, 0) and bag.gold == worth and bag.bag.size() == full and shop.goods.size() == 1, "çanta doluyken bir şey değişti")
-	bag.bag.clear()
-	t.check(shop.buy(bag, 0) and bag.gold == 0 and shop.goods.is_empty() and is_same(bag.bag[0]["esya"], item), "geri alma satıldığı fiyata olmalı")
-	t.check(not shop.buy(bag, 0) and bag.bag.size() == 1, "aynı eşya iki kez alındı")
+	for n in 60: # Çanta dolmaz: eski 10x4 kareden fazlası varken de geri alınır.
+		bag.add(_item("ITM_003", "siradan"))
+	t.check(shop.buy(bag, 0) and bag.gold == 0 and shop.goods.is_empty() and is_same(bag.bag[60]["esya"], item), "geri alma satıldığı fiyata olmalı")
+	t.check(not shop.buy(bag, 0) and bag.bag.size() == 61, "aynı eşya iki kez alındı")
 
 func test_geri_alma_siniri() -> void:
 	var bag := _bag()

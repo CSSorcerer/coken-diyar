@@ -6,6 +6,13 @@ Kalıcı kararlar ve sebepleri. En yeni üstte. Bir karar değişirse eskisi sil
 
 **Yeni kayıt biçimi:** numara ve başlık, tarih, kim, karar, sebep, etkilediği sistemler.
 
+## K-26 Çanta ve sandık dolmaz
+- **Tarih:** 2027-01-01, 0.25.1. **Kim:** Kullanıcı ("inventory'yi sınırsız yap, oyuncular sıkıntı çekmesin"). Sandığın da sınırsız olması, süzgeç ve topla düğmeleri Geliştirme'nin yorumu.
+- **Karar:** Genişlik 10 kare kalır, satırlar gerektikçe aşağı uzar, ekran kaydırılır. "Çanta dolu" diye bir durum yoktur: satın alma, kumar, geri alma, görev ödülü, koli, yerden toplama ve eşya çıkarma yer yüzünden takılmaz.
+- **Kayıt biçimi:** değişmedi (`x`, `y`). Eski kayıtta sığmadığı için `kenar`da bekleyen eşya ilk açılışta çantaya döner; tanınmayan eşya beklemeye devam eder (K-24).
+- **Hız:** ekranda yalnız görünen satırlar kurulur (`S/ui/lazy_leaf.gd`). 2000 eşyada bu makinede çanta 12 ms'de açılır, kayıt 16 ms ve 233 KB'dir; web ve telefonda daha yavaştır.
+- **Etkiler:** eşya, satıcı, sandık, tezgâh, görev, Dead Letter Office, kayıt.
+
 ## K-25 İki ek boss ana yolun dışındadır
 - **Tarih:** 2026-12-31, 0.24.0. **Kim:** Kullanıcı ikisinin yapılmasını istedi, ayrıntı vermedi; tasarımın tamamı Geliştirme.
 - **Karar:** BOS_005 The Sorting Engine, Dead Letter Office'in her beşinci katındadır (görev QST_030). BOS_006 No Fixed Address yalnız Nightmare ve Hell'dedir: Mother Vellum yenilince Edric'in QST_031'i MAP_031'in taşını uyandırır. İkisi de yenilmeden oyun biter; hikâyeyi, perdeleri ve sonları değiştirmez.

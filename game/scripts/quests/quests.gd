@@ -187,7 +187,7 @@ func wanted(map: String) -> Dictionary:
 			out[id] = int(defs[id]["sayi"]) - progress(id)
 	return out
 
-## Ödülü verir. Eşya ödülü çantaya sığmazsa hiçbir şey değişmez.
+## Ödülü verir.
 func turn_in(id: String, hero: RefCounted, inventory: RefCounted, loot: RefCounted) -> bool:
 	if status(id) != "hazir":
 		return false
@@ -199,8 +199,8 @@ func turn_in(id: String, hero: RefCounted, inventory: RefCounted, loot: RefCount
 		gift = {"item": reward["esya_kimlik"], "nadirlik": "benzersiz", "ekler": [], "tanimli": true, "seviye": hero.level}
 	elif reward.has("tas"):
 		gift = loot.make_gem("tas", 11 * (int(reward["tas"]) - 1) + 1)
-	if not gift.is_empty() and not inventory.add(gift):
-		return false
+	if not gift.is_empty():
+		inventory.add(gift)
 	inventory.gold += int(reward.get("altin", 0))
 	hero.skill_points += int(reward.get("yetenek_puani", 0))
 	hero.points += int(reward.get("nitelik_puani", 0))

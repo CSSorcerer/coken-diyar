@@ -1,7 +1,8 @@
 # DURUM
 Aşama: TAM SÜRÜM, Aşama 1 (Diablo 2 tarzı ARPG; 2026-12-27'de GDD çevrildi)
 Sıradaki kart: yok, GDD tamam. Kullanıcı telefonda oynar; bulduğu hatalar ve istekleri sıradaki iştir.
-Son yapılan: çevre hikâyelerinin hepsi, altı Final Notice eşyası, 30 yüksek ek, altınla puan sıfırlama (0.25.0).
+Son yapılan: sınırsız çanta ve sandık (0.25.1, K-26). Sırada baştan sona test.
+Önceki: çevre hikâyelerinin hepsi, altı Final Notice eşyası, 30 yüksek ek, altınla puan sıfırlama (0.25.0).
 Önceki: baştan sona denge ölçümü (0.24.1, sonuçlar gdd/19); ondan önce iki ek boss (0.24.0, K-25).
 Önceki: arayüz kolaylığı (0.22.2, 0.23.3): eşya kilidi, geri alma, yerde ganimet uyarısı, klavye odağı, lisans ekranı, yazı boyu, renk körlüğü işaretleri.
 Yarım kalan: yok

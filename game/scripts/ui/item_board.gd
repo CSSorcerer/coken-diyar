@@ -10,6 +10,7 @@ const EMPTY := {"yuzuk1": "yuzuk", "yuzuk2": "yuzuk"}
 
 var inventory: RefCounted ## Eşya verisi için.
 var _cells: Array[Rect2] = []
+var _touch := Vector2.INF ## Eşyanın yanına değen parmağın yeri.
 var _wells: Array[Dictionary] = [] ## {kutu, yuva, dolu}
 var _items: Array[Dictionary] = [] ## {dugme, esya}
 var selected: Button
@@ -21,9 +22,12 @@ func _init(owner_bag: RefCounted) -> void:
 
 ## Telefonda eşyanın hemen yanına değen parmak onu seçer: küçük eşya parmak ucundan dardır.
 func _gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		var b := _beside(event.position)
-		if b:
+		if event.pressed:
+			_touch = event.global_position if b and not b.get_rect().has_point(event.position) else Vector2.INF # Üstüne değeni düğme kendisi alır.
+		elif b and _touch.distance_to(event.global_position) < SLOP: # Kaydıran parmak seçmez.
+			_touch = Vector2.INF
 			b.pressed.emit()
 
 ## Eşyadan uzakta dokunuş tahtaya değil altındaki satırlara gider.
@@ -45,6 +49,14 @@ func grid(at: Vector2, columns: int, rows: int, cell: float) -> void:
 	for y in rows:
 		for x in columns:
 			_cells.append(Rect2(at + Vector2(x, y) * cell, Vector2(cell - 1, cell - 1)))
+
+func clear_grid() -> void:
+	_cells.clear()
+
+## Listeden çıkan (silinen) düğmeler unutulur.
+func forget() -> void:
+	_items = _items.filter(func(row: Dictionary) -> bool: return is_instance_valid(row["dugme"]) and not row["dugme"].is_queued_for_deletion())
+	queue_redraw()
 
 func well(slot: String, rect: Rect2, filled: bool) -> void:
 	_wells.append({"kutu": rect, "yuva": slot, "dolu": filled})

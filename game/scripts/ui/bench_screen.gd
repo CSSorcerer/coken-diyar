@@ -7,6 +7,7 @@ const ItemText := preload("res://game/scripts/items/item_text.gd")
 const GAMBLE := ["silah", "yan_el", "baslik", "zirh", "eldiven", "kemer", "ayakkabi", "yuzuk", "muska"]
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const List := preload("res://game/scripts/ui/ui_list.gd")
+const LazyLeaf := preload("res://game/scripts/ui/lazy_leaf.gd")
 const DIM := Color(Kit.INK, 0.72)
 const LEFT := Rect2(28, 104, 412, 576) ## Üç kâğıt: üstünde çalışılabilen eşya, seçilen eşya, birleştirme ve sözler.
 const MIDDLE := Rect2(440, 104, 420, 576)
@@ -99,14 +100,16 @@ func _build_bench() -> void:
 	if items.is_empty():
 		_label(tr("UI_BENCH_EMPTY"), LEFT.position + Vector2(28, 60), 20, Kit.INK, "Murekkep", 350.0)
 	var high := Kit.tall(60.0) + 2.0
-	var leaf := List.page(_stage, Rect2(LEFT.position.x + 14, LEFT.position.y + 50, 386, 510), high * items.size() + 4.0, self, "esya")
-	for n in items.size():
+	var leaf := LazyLeaf.new()
+	List.page(_stage, Rect2(LEFT.position.x + 14, LEFT.position.y + 50, 386, 510), high * items.size() + 4.0, self, "esya", leaf)
+	leaf.start(items.size(), high, func(n: int) -> Array:
 		var item: Dictionary = items[n]
 		var holes: Array = item.get("yuvalar", [])
 		var b := _row(leaf, Rect2(4, 3 + n * high, 366, high - 2.0), _pick.bind(item))
 		if is_same(item, _picked):
 			Kit.layer(b, func(ci: Control) -> void: Kit.nine(ci, "odak", Rect2(-3, -3, b.size.x + 6, b.size.y + 6)))
 		_goods(b, item, ItemText.title(item), "◆".repeat(holes.size() - holes.count("")) + "◇".repeat(holes.count("")))
+		return [b])
 	if not _picked.is_empty():
 		_build_item(_picked)
 	_build_combine()
@@ -119,11 +122,15 @@ func _goods(b: Button, item: Dictionary, title: String, note: String, extra := "
 	var leaf := b.get_parent()
 	if not _goods_on.has(leaf):
 		_goods_on[leaf] = []
-		Kit.layer(leaf, _paint_goods.bind(leaf)).z_index = 1 # Sonradan eklenen satırların da üstünde.
+		var ink := Kit.layer(leaf, _paint_goods.bind(leaf))
+		ink.z_index = 1 # Sonradan eklenen satırların da üstünde.
+		if leaf is LazyLeaf:
+			leaf.turned.connect(ink.queue_redraw)
 	_goods_on[leaf].append([b, Kit.item_icon(item["item"], main.inventory.items[item["item"]]["yuva"]), ItemText.ink(item), title, " · ".join(PackedStringArray([ItemText.rank_word(item), note]).slice(0 if ItemText.rank_word(item) != "" else 1)).trim_suffix(" · "), extra])
 
 func _paint_goods(ci: Control, leaf: Node) -> void:
-	List.goods(ci, _goods_on.get(leaf, []))
+	_goods_on[leaf] = (_goods_on.get(leaf, []) as Array).filter(func(row: Array) -> bool: return is_instance_valid(row[0]) and not row[0].is_queued_for_deletion()) # Kayıp giden satırlar.
+	List.goods(ci, _goods_on[leaf])
 
 func _build_item(item: Dictionary) -> void:
 	var inventory: RefCounted = main.inventory
@@ -236,9 +243,7 @@ func _build_gamble() -> void:
 
 func _gamble(slot: String) -> void:
 	var item: Dictionary = Trade.gamble(main.inventory, main.loot, slot, prices, main.hero.level)
-	if item.is_empty():
-		_say(tr("UI_BAG_FULL"), ItemText.verdict(false))
-	else:
+	if not item.is_empty():
 		_say("%s: %s" % [tr("UI_GAMBLE_GOT"), ItemText.title(item)], ItemText.color(item))
 		Audio.play("SFX_008" if item["nadirlik"] in ["benzersiz", "set"] else "SFX_012")
 	_rebuild()

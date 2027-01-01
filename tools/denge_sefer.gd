@@ -243,9 +243,7 @@ func _play() -> void:
 	var s: RefCounted = main.swarm_view.swarm
 	if t % 20 == 0:
 		while main.ground_loot.nearest_item(2.4) >= 0 and main.inventory.bag.size() < 24:
-			if not main.ground_loot.pick(main.ground_loot.nearest_item(2.4)): # Çanta dolu: sat.
-				_wear(true)
-				break
+			main.ground_loot.pick(main.ground_loot.nearest_item(2.4))
 		_wear(main.inventory.bag.size() > 14)
 	if t % 90 == 1:
 		wit.survey()

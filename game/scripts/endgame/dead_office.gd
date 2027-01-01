@@ -217,7 +217,7 @@ func bank() -> void:
 		journey.mark(journey.letters, parcel["mektup"])
 	parcel = {}
 
-## Konakta ya da köyde: bekleyen koliler çantaya. Sığmayan memurda kalır.
+## Konakta ya da köyde: bekleyen koliler çantaya.
 func hand_over() -> void:
 	bank() # Dönüş kapısıyla gelen de, kat bitince oyunu kapatan da biten katın kolisini alır.
 	var journey: RefCounted = main.hero.journey
@@ -229,14 +229,11 @@ func hand_over() -> void:
 	journey.emanet_altin = 0
 	var out: Dictionary = bag.Parked.hand(journey.emanet, bag)
 	var given: int = out["verilen"]
-	var full: int = out["bekleyen"]
 	journey.emanet = out["kalan"] # Bu sürümün tanımadığı da postada kalır, söylenmez.
 	bag.changed.emit()
 	if given > 0 or gold > 0:
-		main.get_node("Emanetler").tell(tr("UI_OFFICE_HANDED") % [given, gold] + ("" if full == 0 else " " + tr("UI_OFFICE_KEPT") % full))
+		main.get_node("Emanetler").tell(tr("UI_OFFICE_HANDED") % [given, gold])
 		Audio.event("al_esya", main.player.position)
-	elif full > 0:
-		main.get_node("Emanetler").tell(tr("UI_OFFICE_KEPT") % full)
 	main.save_game()
 
 ## Görev alınınca dairenin geçit taşı uyanır.

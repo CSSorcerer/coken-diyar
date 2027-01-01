@@ -5,11 +5,11 @@ const Trade := preload("res://game/scripts/items/trade.gd")
 const ItemText := preload("res://game/scripts/items/item_text.gd")
 const ItemTip := preload("res://game/scripts/ui/item_tip.gd")
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
-const ItemBoard := preload("res://game/scripts/ui/item_board.gd")
+const BagGrid := preload("res://game/scripts/ui/bag_grid.gd")
 const List := preload("res://game/scripts/ui/ui_list.gd")
 const Lock := preload("res://game/scripts/items/item_lock.gd")
 const Buyback := preload("res://game/scripts/items/buyback.gd")
-const CELL := 60.0
+const CELL := 59.0
 const GOODS := {"can": "UI_POTION_HP", "mana": "UI_POTION_MP", "tomar": "UI_SCROLL_ID", "donus": "UI_SCROLL_TP"}
 const GOOD_ICONS := {"can": "iksir_can", "mana": "iksir_mana", "tomar": "tomar", "donus": "tomar_donus"}
 
@@ -26,7 +26,8 @@ var _picked := {} ## Telefonda seçilen eşya: {"yer": "raf" | "geri" | "canta" 
 var _said := "" ## Olmayan işin sebebi.
 var _panel: Control
 var _tip := ItemTip.new()
-var _board: ItemBoard
+var _grids := {} ## "canta" / "sandik" -> ızgarası.
+var _kinds := {} ## "canta" / "sandik" -> süzgeci.
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -36,7 +37,9 @@ func _ready() -> void:
 
 func open(job: String) -> void:
 	mode = job
-	set_meta("raf", 0.0)
+	for list: String in ["raf", "geri", "canta", "sandik"]:
+		set_meta(list, 0.0)
+	_kinds = {}
 	_back = false
 	_picked = {}
 	_said = ""
@@ -65,13 +68,11 @@ func _build() -> void:
 	_tip.move_to_front()
 	Kit.layer(stage, _paint_shop if mode == "satici" else _paint_stash)
 	Kit.closer(stage, close)
-	_board = ItemBoard.new(inventory)
+	_grids = {}
 	if mode == "satici":
 		_build_shop(stage)
 	else:
 		_build_stash(stage)
-	if _said != "":
-		Kit.label(stage, _said, Vector2(860, 66) if mode == "satici" else Vector2(300, 46), 24, "MurekkepBaslik" if mode == "satici" else "Baslik", Kit.WAX if mode == "satici" else ItemText.verdict(false))
 
 ## Telefonda seçilen eşyanın kaydı ve tek işi; ikinci dokunuş da aynı işi yapar.
 func _card(stage: Control, rect: Rect2) -> void:
@@ -135,8 +136,11 @@ func _build_shop(stage: Control) -> void:
 		_goods_line(left, Rect2(x, y, 548, pitch - 1.0), stock[i], Trade.buy_price(stock[i], prices), _pick.bind(i, "raf", _buy_item))
 		y += pitch
 	Kit.label(stage, str(inventory.gold), Vector2(708, 60), 34, "MurekkepBaslik")
-	Kit.label(stage, tr("UI_SELL_HINT"), Vector2(652, 112), 19, "Murekkep", Color(Kit.INK, 0.8))
-	stage.add_child(_board)
+	if _said == "":
+		Kit.label(stage, tr("UI_SELL_HINT"), Vector2(652, 112), 19, "Murekkep", Color(Kit.INK, 0.8))
+	else:
+		Kit.label(stage, _said, Vector2(652, 110), 21, "MurekkepBaslik", Kit.WAX)
+	_tools(stage, inventory, Vector2(872, 46), "canta")
 	_grid(inventory, Vector2(640, 146), "canta", _sell)
 	if not _picked.is_empty():
 		_card(stage, Rect2(652, 398, 580, 276))
@@ -186,7 +190,8 @@ func _paint_stash(ci: Control) -> void:
 func _build_stash(stage: Control) -> void:
 	Kit.label(stage, tr("UI_BAG"), Vector2(104, 38), 34, "Baslik")
 	Kit.label(stage, tr("UI_STASH"), Vector2(756, 14), 34, "Baslik")
-	stage.add_child(_board)
+	_tools(stage, inventory, Vector2(300, 22), "canta")
+	_tools(stage, stash, Vector2(872, 2), "sandik")
 	_grid(inventory, Vector2(20, 132), "canta", _move.bind(inventory, stash))
 	_grid(stash, Vector2(650, 126), "sandik", _move.bind(stash, inventory))
 	if not _picked.is_empty():
@@ -195,16 +200,27 @@ func _build_stash(stage: Control) -> void:
 	Kit.label(stage, tr("UI_STASH_HINT"), Vector2(80, 484), 20, "Murekkep", Color.TRANSPARENT, 480.0)
 	Kit.label(stage, tr("UI_STASH_STORY"), Vector2(80, 540), 18, "Murekkep", Color(Kit.INK, 0.7), 480.0)
 
+## Izgaranın süzgeci ve topla düğmesi.
+func _tools(stage: Control, bag: RefCounted, at: Vector2, from: String) -> void:
+	var kind: String = _kinds.get(from, BagGrid.ALL)
+	var y := maxf(at.y - (Kit.tall(56) - 56.0) * 0.7, 2.0)
+	Kit.button(stage, tr(BagGrid.KINDS[kind]["ad"]), Rect2(at.x, y, 190, Kit.tall(56)), func() -> void:
+		_kinds[from] = BagGrid.after(kind)
+		_fresh(from), "Satir", 20)
+	Kit.button(stage, tr("UI_SORT"), Rect2(at.x + 196, y, 122, Kit.tall(56)), func() -> void:
+		bag.sort()
+		_fresh(from), "Satir", 20)
+
+func _fresh(from: String) -> void:
+	set_meta(from, 0.0)
+	_refresh()
+
 ## Çanta ızgarası; eşyaya dokununca action(sıra).
 func _grid(bag: RefCounted, at: Vector2, from: String, action: Callable) -> void:
-	_board.grid(at, bag.WIDTH, bag.height, CELL)
-	for i in bag.bag.size():
-		var entry: Dictionary = bag.bag[i]
-		var item: Dictionary = entry["esya"]
-		var b := _board.add(item, Rect2(at + Vector2(entry["x"], entry["y"]) * CELL, Vector2(bag.size_of(item)) * CELL - Vector2(1, 1)), _pick.bind(i, from, action))
+	_grids[from] = BagGrid.put(Kit.stage(_panel), bag, at, 8 if from == "sandik" else 4, CELL, self, from, _kinds.get(from, BagGrid.ALL), func(i: int) -> void: _pick(i, from, action), func(b: Button, item: Dictionary, i: int) -> void:
 		if _picked == {"yer": from, "sira": i}:
-			_board.selected = b
-		_hook(b, item, "" if mode != "satici" else tr("UI_LOCKED_SELL") if Lock.on(item) else "%s: %d" % [tr("UI_SELL_FOR"), Trade.sell_price(item, prices)])
+			(b.get_parent() as BagGrid.ItemBoard).selected = b
+		_hook(b, item, "" if mode != "satici" else tr("UI_LOCKED_SELL") if Lock.on(item) else "%s: %d" % [tr("UI_SELL_FOR"), Trade.sell_price(item, prices)]))
 
 func _hook(b: Button, item: Dictionary, extra: String) -> void:
 	b.mouse_entered.connect(func() -> void: _tip.open(item, inventory, extra))
@@ -214,14 +230,15 @@ func _buy(kind: String) -> void:
 	_refresh(Trade.buy(inventory, kind, prices), "UI_BELT_FULL")
 
 func _buy_item(i: int) -> void:
-	_refresh(Trade.buy_item(inventory, stock, i, prices), "UI_BAG_FULL")
+	_refresh(Trade.buy_item(inventory, stock, i, prices))
 
 func _sell(i: int) -> void:
 	_refresh(sold.sell(inventory, i, prices), "UI_LOCKED_SELL")
 
 func _buy_back(i: int) -> void:
-	_refresh(sold.buy(inventory, i), "UI_BAG_FULL")
+	_refresh(sold.buy(inventory, i))
 
 ## bind sırası: action.bind(from, to).bind(i) -> (i, from, to)
 func _move(i: int, from: RefCounted, to: RefCounted) -> void:
-	_refresh(Trade.move(from, i, to), "UI_BAG_FULL" if to == inventory else "UI_STASH_FULL")
+	Trade.move(from, i, to)
+	_refresh()

@@ -151,9 +151,14 @@ func make_gem(kind: String, ilvl := 0) -> Dictionary:
 func _entry(item: Dictionary) -> Dictionary:
 	return {"tur": "esya", "esya": item}
 
+## Ganimeti belirleyen veri: bölünen canavarın ganimetini yalnız son parçası, bölünmemiş gibi bırakır (enemies/traits.gd portion).
+static func yield_of(monster: Dictionary) -> Dictionary:
+	return monster.merged({"ganimetsiz": true}) if monster.has("bolundu") else monster.merged(monster.get("ganimet", {}), true)
+
 ## Ölen canavardan düşenler: {"tur": "altin"|"tomar"|"esya", ...}
 func drops(monster: Dictionary, luck: float) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
+	monster = yield_of(monster)
 	if monster.has("ganimetsiz"): # Çağrılan yavru, yankı.
 		return out
 	var champion: bool = monster.get("sampiyon", false)

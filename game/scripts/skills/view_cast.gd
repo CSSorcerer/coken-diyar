@@ -50,6 +50,13 @@ func setup(main_node: Node) -> void:
 		book.acted.connect(_acted)
 	main.room.rebuilt.connect(func(_seed: int) -> void: _signs.clear())
 
+## Sahne kapanırken: sınıfın görüntüsü ile parçaları (`h`) birbirini tutar; bağ kesilmezse bellekte kalırlar.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE and own:
+		for name_: String in ["live", "hits", "loose"]:
+			if own.get(name_):
+				own.get(name_).h = null
+
 func _color(id: String) -> Color:
 	return TREE.get(book.skills[id]["agac"], LIGHT)
 

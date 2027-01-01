@@ -53,7 +53,7 @@ data/ (JSON)  ->  Db (autoload)
 
 **Sıra önemlidir.** `SoundEvents.hook`, `Feedback.connect_all`dan önce gelmelidir. `load_map`, `road.office`i `road.setup`tan önce kullanır.
 
-Kahraman ya da zorluk değişince `reload_current_scene()` çağrılır: `main` yeniden kurulur, `boot` çalışmaz.
+Kahraman ya da zorluk değişince `reload_current_scene()` çağrılır: `main` yeniden kurulur, `boot` çalışmaz. Birbirini tutan sayımlı nesneler (RefCounted) kendiliğinden bırakılmaz: sahibi olan düğüm `NOTIFICATION_PREDELETE`te bağı keser ya da alt nesne üstünü `weakref` ile tutar; `tests/bellek_oyun.gd` bakar.
 
 ## 4. Bölge, kasaba ve hareket
 

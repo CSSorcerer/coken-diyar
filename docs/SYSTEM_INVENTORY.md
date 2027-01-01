@@ -53,7 +53,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 | T24 | Orta | Düşük karede su perdesi mermiyi kaçırıyor, hücum ve atılma sütunun köşesinden geçiyordu (bilinen şüphe: ortasından geçiş hiç yok, köşeden en çok 1,1 m); silah hızı kareye göre ~%13 değişiyordu | `curtain.gd`, `boss_moves.gd sweep`, `S/weapons/arsenal.gd` | 0.25.5'te düzeldi; `bolum_kare.gd` |
 | T25 | Düşük | Sürüklerken sağ tık betik hatası veriyordu; iki donuk perdenin biri çözülünce öbürünün yolu hafifliyordu; boss can çubuğu kareye bağlıydı | `inventory_screen.gd`, `curtain.gd`, `hud.gd` | 0.25.5'te düzeldi |
 | T26 | Karar gerekir | Bölünen canavar tecrübe ve ganimeti çoğaltıyor (ENM_034 2 yerine 6 tecrübe); ARCHITECTURE "çoğaltmaz" der | `S/enemies/traits.gd split`, `act4_ash.gd _halves` | açık: düzeltmek 4. perdenin tecrübesini düşürür |
-| T27 | Düşük | Her kahraman ya da zorluk değişiminde ~1,5 MB bellek geri dönmüyor | birbirini tutan RefCounted'lar | açık |
+| T27 | Düşük | Her kahraman ya da zorluk değişiminde bellek geri dönmüyordu (kısa ölçümde ~1,7 MB, savaşlı uzun ölçümde ~0,75 MB ve ~37 nesne) | birbirini tutan RefCounted'lar: `powers.gd`, `skill_book.gd`, `resource.gd`, `view_<sınıf>.gd`, `act3_view.gd`, `tales.gd` | 0.25.11'te düzeldi: sahne kapanırken bağ kesilir; `bellek_oyun.gd` |
 | T28 | Orta | Aynı set yüzüğünden iki tane iki parça sayılıyordu (yan el olmadan 4 parça gücü) | `S/items/inventory.gd worn_pieces` | 0.25.6'da düzeldi |
 | T29 | Orta | SET_005 ile ITM_124 birlikteyken zayıf güç geçiyordu; zincir, vurulan ölünce bir fazla sıçrıyordu | `inventory.gd _weight`, `S/combat/powers.gd _chain` | 0.25.6'da düzeldi |
 | T30 | Orta | Takılan (ve geri çıkmayan) taş, seviyesi yüksekse eşyayı habersiz güçsüz bırakıyordu | `bench_screen.gd`, `item_text.gd` | 0.25.6'da düzeldi: taş şartını yazar, eşyayı giyilmez yapacaksa takılmaz |
@@ -96,7 +96,7 @@ Zevk ve tasarım (dokunulmadı): kahraman adındaki rakamlar söylenmeden atıl�
 - **Bağlı olduğu:** paketler, kayıt, modeller, bütün sistemler.
 - **Koru:** kare kare açılış, yarım indirmenin sürmesi, kahraman kaydı koruması.
 - **Borç:** `_ready` sırası elle dizili. Ön ısıtma yalnız ilk açılışta çalışır. Düşük kalitenin küçültülmüş görüntüsü menüde (yavaş aygıtta kasabada da) arkada ısınır, orada kısa duraklama yapar; oyun ortasında kalite inerse yine toplu derleme olur.
-- **Sınama:** `eski_oyun.gd`, `degis_oyun.gd`, `bayat_oyun.gd`, `tools/web/dene.mjs`.
+- **Sınama:** `eski_oyun.gd`, `degis_oyun.gd`, `bellek_oyun.gd`, `bayat_oyun.gd`, `tools/web/dene.mjs`.
 
 ## 2. Hareket ve kontrol: çalışıyor
 - **Dosyalar:** `S/player/player.gd`, `mouse_control.gd`, `S/core/input_setup.gd`, `S/ui/touch_controls.gd`, `pad.gd`.
@@ -223,7 +223,7 @@ Zevk ve tasarım (dokunulmadı): kahraman adındaki rakamlar söylenmeden atıl�
 - **Dosyalar:** `.github/workflows/derle.yml`, `tools/`, `export_presets.cfg`.
 - **Koru:** sabit motor sürümü, boyut sınırları, kimlik denetimi.
 - **Denge ölçümü:** `tools/denge_tur.sh` (beş kahraman x üç zorluk, tohumlu, paylar yan yana) ve `tools/denge_tablo.py`; sonuçlar `gdd/19`da.
-- **Otomatik yürüyüşler:** `run.gd` yol3, yol4, dokunus ve maymun'u; `tests/yuruyus.sh` boss2, boss4, son, dunya, eski, degis, durus, uyari ve tasima'yı ayrı süreçte koşar. Ötekiler elle.
+- **Otomatik yürüyüşler:** `run.gd` yol3, yol4, dokunus ve maymun'u; `tests/yuruyus.sh` boss2, boss4, son, dunya, eski, degis, bellek, durus, uyari ve tasima'yı ayrı süreçte koşar. Ötekiler elle.
 - **Kimlik kilidi:** `python3 tools/validate_ids.py --lock`, her yayında yenilenir (planlılar girmez). Python kitaplıkları: `tools/requirements.txt`.
 - **Borç:** `tools/kaynak_denetle.py` (kaynak listesi tam mı) derlemede koşmuyor.
 

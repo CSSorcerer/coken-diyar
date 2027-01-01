@@ -6,6 +6,7 @@ extends RefCounted
 const Past := preload("res://game/scripts/skills/kinds/saatci_iz.gd")
 const ECHO_WAIT := 0.38 ## Gölge bu kadar geriden gelir.
 const CATCH := 0.7 ## Dönen ibre bu yakınlıkta ele gelir.
+const TURN := 0.06 ## Yolun bitmesine bu kadar saniye kala döner.
 const HOME := 1.25 ## Dönüş hızının katı.
 const WEAK := 0.3 ## Hiç kurulmadan bırakılan yayın gücü.
 
@@ -64,7 +65,7 @@ static func close(w: RefCounted, e: Dictionary, why: String) -> void:
 
 static func _hand(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> bool:
 	if not e.has("donus"):
-		if w.Live._bolt(w, e, delta) and e["left"] > maxf(0.06, delta): # Kare uzunsa menzil bir sonraki karede biter: şimdi dön.
+		if w.Live._bolt(w, e, delta) and e["left"] > maxf(TURN, delta): # Kare uzunsa menzil bir sonraki karede biter: şimdi dön.
 			return true
 		e["donus"] = true # Menzil ya da duvar: geri döner, herkese bir kez daha uğrar.
 		e["left"] = 4.0

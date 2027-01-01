@@ -31,6 +31,13 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 - Sınama ve sonucu: `ekran_duzen.gd` artık "…" ile kısalan yazıyı, birbirine değen harita adını ve yardım satırını da yakalar; eski kodda düşüyordu. Yeni ekranlar: `satici_dolu`, `harita_11/15/19`; `kol` ya da `klavye` eki her ekranı yardım satırıyla açar. Bütün ekranlar fare ve dokunmatikte, üç yazı boyunda, 1280, 1560, 1600 ve 960x720'de kusursuz; yardım satırı aynı ölçülerde denendi. Resimlere bakıldı.
 - Açık kalan: T39. Gerçek telefon ve gerçek oyun kolu denenmedi.
 
+### 2027-01-01, 0.25.8: Yetenek kâğıdında menzil, ara ve Slow Wick (T15)
+- Yapılan: on yeteneğin yazılan menzili merminin değdiği yere, yandaş ve güvercin araları gerçeğe uyduruldu; SKL_034 yazılan payı tam yakar (K-28).
+- Neden: kullanıcı bilinen açık sorunların tek tek düzeltilmesini istedi.
+- Dokunulan sistemler: yetenek motoru, durum etkileri, yetenek kâğıdı.
+- Sınama ve sonucu: `bolum_yetenek_sayi.gd`ye dört sınama; menzil, ara ve yanık sınamaları eski kodda düşüyor, şimdi geçiyor. `hizli.sh` 535 sınama 0 hata, `yetenek_oyun.gd` geçti. Ölçüm: `tools/yetenek_sayi.gd -- ozel o_t15`.
+- Açık kalan: denge botla yeniden ölçülmedi, boss üstünde ayrıca ölçülmedi; kâğıt gerçek aygıtta görülmedi.
+
 ### 2027-01-01, 0.25.7: Görüntü ve tarayıcı (baştan sona test, son parça)
 - Yapılan: T35-T37 (bak SYSTEM_INVENTORY).
 - Neden: kullanıcı baştan sona test istedi.

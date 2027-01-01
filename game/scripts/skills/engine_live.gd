@@ -1,6 +1,7 @@
 extends RefCounted
 ## Yaşayan yetenek parçaları: mermi, yağmur, mayın, kapan, taret, çağrılan kuş, atılma, sıçrama, ışın. `w`: engine.gd.
 
+const BOLT := 0.65 ## Merminin kalınlığı: gövdeye bu kadar yaklaşınca değer.
 const BEAM_STEP := 0.15 ## Işın bu aralıkla vurur.
 
 static func tick(w: RefCounted, delta: float, hero: Vector3) -> void:
@@ -94,7 +95,7 @@ static func _bolt(w: RefCounted, e: Dictionary, delta: float) -> bool:
 		return false
 	var swarm: RefCounted = w.book.swarm
 	for i in range(swarm.count() - 1, -1, -1):
-		if swarm.falling[i] > 0.0 or swarm.mind[i].has("gizli") or Vector2(swarm.pos[i].x - e["pos"].x, swarm.pos[i].z - e["pos"].z).length() > 0.65 + swarm.girth(i):
+		if swarm.falling[i] > 0.0 or swarm.mind[i].has("gizli") or Vector2(swarm.pos[i].x - e["pos"].x, swarm.pos[i].z - e["pos"].z).length() > BOLT + swarm.girth(i):
 			continue
 		if (e["vurulan"] as Array).any(func(m: Dictionary) -> bool: return is_same(m, swarm.mind[i])):
 			continue

@@ -990,3 +990,58 @@ func o_civciv() -> void:
 				if up[0] == 0.0 and mates[0]["hal"] == "gez": up[0] = w["t"] - t0)
 			say(id, "Hatches again after: 6 s", "öldükten %s sn sonra yeniden yürüyor" % f(up[0]))
 		end(w)
+
+## T15: merminin uçtuğu yol ve değdiği en uzak kukla.
+func o_t15_menzil() -> void:
+	for id: String in ["SKL_043", "SKL_100", "SKL_111", "SKL_120", "SKL_143", "SKL_161", "SKL_220", "SKL_233", "SKL_244"]:
+		var best := 0.0
+		var fly: Array = [0.0]
+		for k in 60:
+			var at := 6.0 + 0.15 * k
+			var w := world(cls_of(id), id, 1)
+			dummy(w, Vector3(at, 0, 0))
+			w["b"].engine.shoot(id, Vector3(0, 0.8, 0), Vector3.RIGHT, 1, 5.0)
+			run(w, 1.2, func() -> void:
+				for e: Dictionary in w["b"].engine.live:
+					if e["tur"] in ["mermi", "ibre"]: fly[0] = maxf(fly[0], e["pos"].x))
+			if not dir(w).is_empty(): best = at - w["s"].girth(0)
+			end(w)
+		var b := world(cls_of(id), id, 1)
+		say(id, line(b, id), "uçuş %s, en uzak değen (gövde payı düşülmüş) %s" % [f(fly[0]), f(best)])
+		end(b)
+
+## T15: her yandaşın ve kuşun iki vuruşu arası.
+func o_t15_ara() -> void:
+	for id: String in ["SKL_042", "SKL_110", "SKL_116", "SKL_196", "SKL_197", "SKL_234"]:
+		for rank: int in [1, 10]:
+			for at: float in [2.0, 5.0]:
+				var w := one(id, rank, Vector3(at, 0, 0))
+				w["s"].awake[0] = 1
+				cast(w)
+				var was := {}
+				var gaps := []
+				run(w, 40.0, func() -> void:
+					for e: Dictionary in w["b"].engine.live:
+						var key := "%s%d" % [e["tur"], e["sira"]]
+						var old: Array = was.get(key, [e["bekle"], -1.0]) # Doğuş bekleyişi sayılmaz.
+						if float(e["bekle"]) > float(old[0]) + 0.1:
+							if old[1] > 0.0: gaps.append(w["t"] - old[1])
+							old[1] = w["t"]
+						was[key] = [e["bekle"], old[1]])
+				say("%s sv%d %dm" % [id, rank, at], line(w, id, rank), "ara %s (%d ölçüm)" % [f(gaps.reduce(func(x: float, y: float) -> float: return x + y, 0.0) / maxf(gaps.size(), 1)), gaps.size()])
+				end(w)
+
+## T15: SKL_034 yanığının ışık hasarına oranı; her yetenek beklemesi doldukça kullanılır.
+func o_t15_yanik() -> void:
+	for id: String in ["SKL_019", "SKL_030", "SKL_031", "SKL_032", "SKL_033", "SKL_035"]:
+		for loops: bool in [false, true]:
+			var w := one(id, 1)
+			w["b"].raise("SKL_034", 10)
+			cast(w)
+			run(w, 30.0, func() -> void:
+				if loops and w["t"] < 24.0 and float(w["b"].cooldowns.get(id, 0.0)) <= 0.0: cast(w))
+			if id == "SKL_035": w["b"].auras.clear()
+			if id == "SKL_035": w["b"].ranks.erase(id)
+			run(w, 6.0)
+			say("%s %s" % [id, "art arda" if loops else "tek"], Text.lines(w["b"], "SKL_034", 10)[0], "darbe %s, yanık %s, oran %%%s" % [f(sum(dir(w))), f(sum(dir(w, 0, true))), f(100.0 * sum(dir(w, 0, true)) / maxf(sum(dir(w)), 0.01))])
+			end(w)

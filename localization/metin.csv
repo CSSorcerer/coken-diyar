@@ -699,12 +699,12 @@ UI_POWER_HASAT,"Each kill adds +{basamak} weapon damage for {sure} s, up to {en_
 UI_POWER_KAN_BEDELI,"Weapon damage +{hasar}, but every shot costs {can} health"
 UI_POWER_DONDURAN,{sans} chance for hits to freeze for {sure} s
 UI_POWER_SOLGUN_CEVRE,Monsters within {yaricap} m are slowed by {yavas}
-UI_POWER_BLOK_DALGASI,Every blocked blow sends out a shock for {hasar} damage
-UI_POWER_KOLI_YAGMURU,Every {her} kills a parcel falls on a monster for {hasar} damage
+UI_POWER_BLOK_DALGASI,Every blocked blow sends out a shock for {hasar} damage before bonuses
+UI_POWER_KOLI_YAGMURU,Every {her} kills a parcel falls on a monster for {hasar} damage before bonuses
 UI_POWER_SON_NEFES,"A killing blow leaves you standing with {can} health, once every {bekleme} s"
 UI_POWER_MANA_KALKANI,{oran} of damage taken is paid with mana
 UI_POWER_ALTIN_ZIRH,"+{savunma} defence for every {her} gold carried, up to +{en_cok}"
-UI_POWER_ATILMA_KOLISI,Dashing leaves a parcel behind that bursts for {hasar} damage
+UI_POWER_ATILMA_KOLISI,Dashing leaves a parcel behind that bursts for {hasar} damage before bonuses
 UI_SLOT_TAS,Gem
 UI_SLOT_RUN,Rune
 UI_QUALITY_USTUN,Exceptional
@@ -1979,7 +1979,7 @@ UI_FINAL_NOTICE,Final Notice: delivered only in Hell
 UI_POWER_SON_IHTAR,"Your first strike on a monster serves notice. {sure} s later it loses again {oran} of the health it lost since. If it wounds you first, the notice is void. If it dies first, the notice passes to a neighbour"
 UI_POWER_IMZA_BEKLER,"{oran} of every wound waits {sure} s for your signature. Each kill strikes out {silinen} of it. Stand still for {dur} s to sign, and pay only {pay}. Let it lapse, and it falls due at once, {ceza} heavier"
 UI_POWER_ADRESSIZ,"Dashing strikes you off the register: for {sure} s monsters look for you where you stood. Damage +{oran} until your first blow gives you away. Once every {her} s. Your dash returns {ceza} slower"
-UI_POWER_UC_KAPI,"Dash past the same monster three times. The first two calls make it hit {basamak} harder each. The third opens its door, and every door you have called at within {menzil} m: {hasar} damage, a {sersem} s stun, and your dash is ready again"
+UI_POWER_UC_KAPI,"Dash past the same monster three times. The first two calls make it hit {basamak} harder each. The third opens its door, and every door you have called at within {menzil} m: {hasar} damage before bonuses, a {sersem} s stun, and your dash is ready again"
 UI_POWER_GERI_DONER,"Every {her}th kill is returned to sender. It rises again as a champion, and leaves what champions leave"
 UI_POWER_SON_SEFER,"Your first blow starts a round of {sure} s: damage +{oran}, speed +{hiz}. Then the window shuts: damage -{ceza} for {gecikme} s before another round can start"
 UI_WHISPER_1,I will write tomorrow.

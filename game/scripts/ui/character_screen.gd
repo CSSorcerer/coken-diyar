@@ -63,7 +63,7 @@ func _build() -> void:
 	var level := Kit.label(stage, "%s %d   ·   %d / %d" % [tr("UI_LEVEL"), hero.level, int(hero.xp), int(hero.required())], Vector2(200, 474), 19, "Murekkep", Color.TRANSPARENT, 324.0)
 	level.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var h: RefCounted = hero.health
-	var values := [roundi(weapon_damage.call()) if weapon_damage.is_valid() else 0, int(h.armor), int(h.max_hp), int(h.max_mana)]
+	var values := [roundi(weapon_damage.call()) if weapon_damage.is_valid() else 0, roundi(h.armor + h.extra_armor), roundi(h.max_hp), roundi(h.max_mana)]
 	for k in 4:
 		var at := Vector2(266 + (k % 2) * 160, (500 if Kit.phone else 506) + (k / 2) * (66 if Kit.phone else 76))
 		Kit.label(stage, str(values[k]), at, 24, "Murekkep")

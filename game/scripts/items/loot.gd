@@ -109,7 +109,7 @@ func roll_affixes(slot: String, rarity: String, ilvl: int) -> Array:
 		var pool := {}
 		for id: String in affixes:
 			var a: Dictionary = affixes[id]
-			if int(a["seviye"]) > ilvl or groups.has(a["grup"]) or sides[a["tur"]] >= side_limit or not (a["yuvalar"] as Array).has(slot) or (rules["kapali_ekler"] as Array).has(id):
+			if int(a["seviye"]) > ilvl or groups.has(a["grup"]) or sides[a["tur"]] >= side_limit or not (a["yuvalar"] as Array).has(slot) or (rules["kapali_ekler"] as Array).has(id) or class_id != "" and a.get("kahraman", class_id) != class_id:
 				continue
 			pool[id] = float(a["siklik"]) * _fresh(id, slot, ilvl)
 		if pool.is_empty():

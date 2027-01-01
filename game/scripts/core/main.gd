@@ -163,7 +163,8 @@ func _setup_hero(denge: Dictionary) -> void:
 		hero.gain(data["tecrube"]))
 	$Ui/Karakter.hero = hero
 	$Ui/Karakter.weapon_damage = func() -> float:
-		return arsenal.damage(arsenal.weapon(arsenal.levels.keys()[0]))
+		var weapon: Dictionary = arsenal.weapon(arsenal.levels.keys()[0])
+		return arsenal.damage(weapon) * float(weapon.get("pay", 1.0)) # Bir darbenin hasarı.
 
 func _setup_loot(denge: Dictionary) -> void:
 	loot.items = Db.all("ITM_")

@@ -156,8 +156,9 @@ func _build_item(item: Dictionary) -> void:
 			var gem: Dictionary = inventory.bag[shown[n]]["esya"]
 			var gift := ", ".join(ItemText.rows(Sockets.gift(inventory.items[gem["item"]], inventory.items[item["item"]]["yuva"])))
 			var b := _row(leaf, Rect2(2 + n % across * 191, n / across * high, 380.0 / across - 2.0, high - 2.0), _insert.bind(shown[n]))
-			b.disabled = Sockets.Lock.on(gem)
-			_goods(b, gem, ItemText.title(gem), tr("UI_LOCKED") if b.disabled else gift)
+			var early: bool = inventory.locks_out(item, gem["item"]) # Takılan taş çıkmaz: eşyayı giyilmez yapacaksa takılmaz.
+			b.disabled = Sockets.Lock.on(gem) or early
+			_goods(b, gem, ItemText.title(gem), tr("UI_LOCKED") if Sockets.Lock.on(gem) else "%s %d" % [tr("UI_NEEDS_LEVEL"), inventory.gem_level(gem["item"])] if early else gift)
 
 ## Sağda: üçü bir araya gelen taşlar, altında eldeki rünlerin sezdirdiği sözler.
 func _build_combine() -> void:

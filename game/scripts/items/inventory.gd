@@ -152,7 +152,7 @@ func needs(item: Dictionary) -> Dictionary:
 		level = maxi(level, int(int(affixes[rolled[0]].get("seviye", 1)) * AFFIX_LEVEL))
 	for gem: String in item.get("yuvalar", []):
 		if gem != "":
-			level = maxi(level, int(int(items[gem]["seviye"]) * AFFIX_LEVEL))
+			level = maxi(level, gem_level(gem))
 	level = maxi(level, Growth.needs(int(item.get("seviye", 1))))
 	return {"seviye": level, "guc": int(data.get("gerekli_guc", 0))}
 
@@ -220,11 +220,24 @@ func effects() -> Dictionary:
 	return out
 
 static func _weight(effect: Dictionary) -> float:
+	if effect.has("basamak") and effect.has("en_cok"): # Birikerek büyüyen güç: dolunca ne verdiği sayılır.
+		return float(effect["basamak"]) * float(effect["en_cok"])
 	return float(effect.get("sans", 1.0)) / float(effect.get("her", 1.0)) * float(effect.get("oran", effect.get("hasar", effect.get("can", effect.get("kat", effect.get("yavas", 1.0))))))
 
 func worn_pieces(set_id: String) -> int:
-	return equipped.values().filter(func(item: Dictionary) -> bool:
-		return items[item["item"]].get("set", "") == set_id and usable(item)).size()
+	var found := {} # Aynı yüzüğün ikincisi ayrı parça değildir.
+	for item: Dictionary in equipped.values():
+		if items[item["item"]].get("set", "") == set_id and usable(item):
+			found[item["item"]] = true
+	return found.size()
+
+## Taşın ya da rünün takıldığı eşyaya getirdiği seviye şartı.
+func gem_level(id: String) -> int:
+	return int(int(items[id]["seviye"]) * AFFIX_LEVEL)
+
+## Bu taş takılınca şimdi giyilebilen eşya giyilemez mi olur? Takılan taş çıkmaz.
+func locks_out(item: Dictionary, gem: String) -> bool:
+	return wearer != null and usable(item) and wearer.level < gem_level(gem)
 
 ## Çantayı toplar: büyükten küçüğe, aynı yuvadakiler yan yana.
 func sort() -> void:

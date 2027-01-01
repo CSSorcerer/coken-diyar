@@ -36,7 +36,7 @@ static func dealt(s: RefCounted, i: int, amount: float, type: String) -> float:
 		amount *= s.Moves.OWN[s.kind[i]].open(s, i)
 	return amount * (1.0 - resist(s, i, type)) * Status.weakness(s.fx[i])
 
-static func afflict(s: RefCounted, i: int, kind: String, power: float, time: float) -> bool:
+static func afflict(s: RefCounted, i: int, kind: String, power: float, time: float, owed := 0.0) -> bool:
 	if s.mind[i].has("heykel") or s.mind[i].has("bolunur") or (s.mind[i].has("sicrar") and kind in Status.HOLDS): # Heykel zaten buz; ayrılan cüruf yanarsa ayrılması bitmez; havadaki asılı kalmaz.
 		return false
 	time = s.Late.hold(s, i, kind, time)
@@ -44,7 +44,7 @@ static func afflict(s: RefCounted, i: int, kind: String, power: float, time: flo
 	if s.champion[i] == 2 and kind in ["sersem", "korku", "donma"]:
 		guard = maxf(guard, 0.5) # Benzersiz sürüklenmez.
 	var fresh: bool = not s.fx[i].has(kind)
-	if not Status.apply(s.fx[i], kind, power, time, boss(s, i), guard):
+	if not Status.apply(s.fx[i], kind, power, time, boss(s, i), guard, owed):
 		return false
 	if s.mind[i].has("hamle") and Status.stopped(s.fx[i]): # Sersemleyen hamlesini yarıda bırakır.
 		s.Moves.cancel(s, i)

@@ -68,7 +68,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 
 Ölü kod (silinmedi): `S/combat/ailments.gd`; işlevler `last_master.gd angle_of`, `item_text.gd short`, `quests.gd on_pick, on_use`, `skill_text.gd next_lines`; dinlenmeyen sinyaller `game_finished, arrived, pulsed, dodged, gained`. Kaçınılan darbenin ekranda ya da seste karşılığı yok (`health.gd dodged`).
 
-Motor çökmesi (yol4, signal 11): 80 erken çıkış, 2400 yarışan yükleme ve 480 bölge geçişinde üretilemedi. Kuram: `S/core/ahead.gd`nin sürdürdüğü dosyayı ana iş parçacığının `load()` ile beklemesi.
+Motor çökmesi (yol4, signal 11): 80 erken çıkış, 2400 yarışan yükleme ve 480 bölge geçişinde üretilemedi. Kuram: `S/core/ahead.gd`nin sürdürdüğü dosyayı ana iş parçacığının `load()` ile beklemesi. Yeni bulgu için bak "Ender motor çökmesi" (0.25.8).
 
 Yazılar (2375 satır, betikle): boş, çift, Türkçe ya da eksik anahtar yok; sözlük denetiminde yazım hatası çıkmadı; adı eksik içerik yok. Hiç kullanılmayan 11 anahtar duruyor: `UI_COLLAPSE, UI_SCROLLS, UI_DESC_KOLI, UI_WAYPOINT_FIELD, UI_WAYPOINT_TOWN, UI_PORTAL_BACK, UI_NEW_HERO_SURE, UI_BACK, UI_COLD_GAUGE, UI_RES_SOIL, UI_DIFF_RESIST`. Hikâye sözlerinin anlamı tek tek okunmadı.
 
@@ -78,7 +78,7 @@ Zevk ve tasarım (dokunulmadı): kahraman adındaki rakamlar söylenmeden atıl�
 
 **Sınama notu:** `yol4_oyun.gd` (`test_konak4_yuruyusu`) rastlantıyla düşüyordu; hem sınamada (0.23.0) hem oyunda (0.23.2) hata vardı. Oyundaki ikisi: kendiliğinden gelen söz, okunan hikâye sözünü siliyordu; çıkışın dibindeki hikâyede yalnız çıkış düğmesi çıkıyordu. Tohum her koşuda değişir ve düşen satırda yazar, `-- <tohum>` aynı haritaları kurar.
 
-**Ender motor çökmesi:** yol4 yaklaşık 200 koşuda bir kez signal 11 ile çöktü (tohum 233, tekrarlamadı). Öncesinde `The caller thread can't call propagate_notification()` yazdı. Tahmin: `S/core/ahead.gd`nin arka plan yüklemesi. Düzeltilmedi.
+**Ender motor çökmesi:** yol4 yaklaşık 200 koşuda bir kez signal 11 ile çöktü (tohum 233, tekrarlamadı). Öncesinde `The caller thread can't call propagate_notification()` yazdı. Tahmin: `S/core/ahead.gd`nin arka plan yüklemesi. **0.25.8: olası sebep kaldırıldı, düzeldiği doğrulanamadı, kayıt açık.** Bulgular: (1) O satır sebep değil sonuçtur: motor çökerken ağaca haber verir; ana iplik dışındaki bir iş parçacığına elle signal 11 gönderilince aynı satır yazılır, yani çökme ana iplikte değildi. (2) Ekransız çizicinin (sınamalar) ağ kimlikleri iş parçacığına güvenli değil: iki iplik aynı anda `ArrayMesh` kurunca kimlikler bozulur, bir koşuda süreç çöktü; tek iplikte ve opengl3'te hata yok. Oyunun GLB'leri arkada yüklenirken de aynı bozulma yazıldı (dört koşuda çökmeden). `ahead.gd` tam bunu yapıyordu; artık ekransızda ana iplikte, sırayla yükler (`tests/bolum_onhazirlik.gd`). Gerçek oyunda arka plan yüklemesi sürer. Yeniden görülürse bu açıklama eksiktir. `load()` ile bekleme kuramı için kanıt bulunmadı.
 
 **Kesilebilen sözler:** `LETTER_20` ve `traces.gd`nin iz sözleri hâlâ okunan sözün üstüne yazabilir.
 

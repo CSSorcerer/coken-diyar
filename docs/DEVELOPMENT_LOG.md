@@ -24,6 +24,14 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
+### 2027-01-01, 0.25.8: Bölge girişindeki takılma ve ender motor çökmesi
+- Yapılan: süs engellerinin "yol kapanıyor mu" sınaması (`S/map/solids.gd _open_ways`) karo başına 25 bitle yapılır, boş listede hiç yapılmaz; kaldırdığı daireler öncekiyle aynıdır. `S/core/ahead.gd` ekransız çizicide arka planda yüklemez.
+- Neden: sınama her girişte iki kez 76-166 ms sürüyordu (girişte ve ikinci karede, hikâye süsleri dizilince), üstüne boş listeyle bir kez daha bütün harita taranıyordu. Çökme için bak SYSTEM_INVENTORY "Ender motor çökmesi".
+- Dokunulan sistemler: süs çarpması, sıradaki bölgenin ön hazırlığı.
+- Ölçüm (bulut, yazılım çizici, `MESA_SHADER_CACHE_DISABLE=true`, kalite 0; gerçek aygıt değildir; önce iki, sonra üç koşu): giriş karesi MAP_009 367-370 ms'den 202-278 ms'ye, MAP_001 322-350 ms'den 166-253 ms'ye. Ardından gelen karenin betik payı MAP_009'da 105-110'dan 53-56'ya, MAP_001'de 182-202'den 63-67 ms'ye. `load_map` 151'den 68'e, 292'den 104 ms'ye (birer koşu). Oynanan ilk kare 24,6 sn'den 23,4-24,0 sn'ye: uzamadı.
+- Sınama ve sonucu: yeni `bolum_hiz.test_hizli_yol_acma_ayni` (beş bölge, 12 rastgele oda: eski yöntemle aynı) ve `bolum_onhazirlik`; `hizli.sh` 533, bütün yürüyüşler, yol3 ve yol4 geçti.
+- Açık kalan: girişte kalan sürenin çoğu çizimdir; girişten sonra derlenen gölgelendirici programı yok (Mesa dökümü). Motor çökmesinin gittiği kanıtlanamadı. Web, telefon, gerçek ekran kartı, kalite 1-2 ve öbür bölgeler ölçülmedi.
+
 ### 2027-01-01, 0.25.7: Görüntü ve tarayıcı (baştan sona test, son parça)
 - Yapılan: T35-T37 (bak SYSTEM_INVENTORY).
 - Neden: kullanıcı baştan sona test istedi.

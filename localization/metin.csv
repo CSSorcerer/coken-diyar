@@ -1237,6 +1237,7 @@ UI_TREE_SAFAK,Dawn
 UI_TREE_KULUCKA,Brood
 UI_TREE_TUY,Feather
 UI_RES_WARMTH,Warmth
+CHR_001_INTRO,"Found a parcel on the step, still warm, with a name on it. Never asked whose it was, only where it was going."
 CHR_002_INTRO,"Last Magister of the Dawn College. Called up the sun each morning. It no longer comes, so she is going to fetch it."
 CHR_002_HURT,Feathers grow back.
 CHR_002_LOW,It isn't morning yet.

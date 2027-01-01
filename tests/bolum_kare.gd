@@ -132,3 +132,23 @@ func test_kalici_renk_govdeyi_beyaz_yapmaz() -> void:
 	for kind: String in all:
 		var c: Color = all[kind]
 		t.check((maxf(c.r, maxf(c.g, c.b)) - 1.0) / 13.0 < 0.95, "%s rengi gövdeyi bembeyaz yapıyor: %s" % [kind, c])
+
+## Toprakta bekleyen adlı canavar pususunu adıyla ele vermez; çıkınca adı görünür.
+func test_gomulu_canavarin_adi_gorunmez() -> void:
+	var db: Node = t._db()
+	var s: RefCounted = load("res://game/scripts/enemies/swarm.gd").new()
+	s.defs = db.all("ENM_")
+	s.ground = (load("res://tests/bolum_yetenek.gd") as GDScript).Yard.new()
+	s.limit = 9
+	s.spawn("ENM_001", Vector3.ZERO, 0.0)
+	s.title[0] = "Stone Eater"
+	var view: Node3D = load("res://game/scripts/enemies/danger_view.gd").new()
+	view.setup(s)
+	s.mind[0]["gizli"] = true
+	view._process(0.016)
+	t.check(not view._names[0].visible, "gömülü canavarın adı toprağın üstünde yazıyor")
+	s.mind[0].erase("gizli")
+	view._process(0.016)
+	t.check(view._names[0].visible and view._names[0].text == "Stone Eater", "çıkan canavarın adı görünmüyor")
+	view.free()
+	db.free()

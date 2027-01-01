@@ -88,7 +88,8 @@ func _process(_delta: float) -> void:
 			var aim: Vector3 = swarm.aim[i]
 			_sign(used, RUSH, swarm.pos[i] + aim * reach * 0.5, Vector2(1.15, reach), atan2(-aim.x, -aim.z), 1.0 - swarm.timer[i] / float(data["hazirlik"]), float(i) * 0.37)
 			used += 1
-		if swarm.title[i] != "" and named < _names.size():
+		var lurks: bool = swarm.mind[i].has("gizli") and not swarm.mind[i].has("dokunulmaz") # Toprakta ya da tavanda bekleyen pususunu adıyla ele vermez.
+		if swarm.title[i] != "" and not lurks and named < _names.size():
 			_names[named].visible = true
 			_names[named].position = swarm.pos[i] + Vector3(0, head(swarm, i), 0)
 			var covered: bool = swarm.Late.hidden(swarm, i) # Karartılmış: adının yerinde siyah şerit.

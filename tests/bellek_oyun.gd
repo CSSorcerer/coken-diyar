@@ -101,6 +101,9 @@ func _process(_delta: float) -> bool:
 			for i in range(swarm.count() - 1, -1, -1):
 				swarm.hit(i, 1e9)
 		70:
+			for kind: RefCounted in main.traps.land.by.values(): # Kahraman hikâyenin dibinde dururken sahne kapanır.
+				if "close" in kind and kind.get("spots"):
+					kind.close = kind.spots[0]
 			_gather(main)
 			main.hero.attempts = ["normal", "kabus"]
 			main.save_game()

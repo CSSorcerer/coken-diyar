@@ -28,6 +28,7 @@ func _notification(what: int) -> void:
 		for kind: RefCounted in by.values():
 			if "tale" in kind:
 				kind.spots.clear()
+				kind.close = {}
 				kind.tale = null
 
 static func rules() -> Dictionary:

@@ -171,3 +171,11 @@ static func synergies(book: RefCounted, id: String) -> PackedStringArray:
 	for other: String in book.skills[id].get("sinerji", {}):
 		out.append("%s: +%s%% %s" % [_t(other + "_NAME"), _shape(float(book.skills[id]["sinerji"][other]) * 100.0, "ondalik"), _t("UI_SK_HERSEVIYE")])
 	return out
+
+## Ateş, buz, ışık ve zehir ileri denemelerde az vurur (harm.gd resist, denge.json `canavar_direnc`); fiziksel yetenekte boştur.
+static func turned_aside(s: Dictionary) -> String:
+	var type: String = s.get("hasar_turu", "fiziksel")
+	if type == "fiziksel":
+		return ""
+	var less := ["kabus", "cehennem"].map(func(id: String) -> String: return _shape(float(Difficulty.rules()[id]["canavar_direnc"]), "%"))
+	return _t("UI_SK_TURNED") % [_t("UI_TYPE_" + type.to_upper()), less[0], less[1]]

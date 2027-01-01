@@ -873,6 +873,7 @@ UI_SK_FITIL,Fuse
 UI_SK_GERI_MANA,Mana on death
 UI_SK_YIGIN,stacks up to %d
 UI_SK_ZAAF,"Harm taken while it lasts, this blow included"
+UI_SK_TURNED,"%s harms most foes %s less on Nightmare and %s less on Hell. A foe with a weakness to it stays weak."
 UI_SK_IZ_YAVAS,The trail slows
 UI_SK_FENER,Damage for each lit lamp nearby
 UI_SK_KUS,Pigeons

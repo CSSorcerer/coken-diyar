@@ -13,7 +13,7 @@ Her sistemin dosyaları, durumu, bağlantıları ve bilinen hataları.
 
 ## Bilinen hatalar
 
-H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tests/bolum_hata.gd`, H6 `tests/bayat_oyun.gd` ve `tools/web/dene.mjs`. Bugün bilinen açık oyun hatası yok.
+H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tests/bolum_hata.gd`, H6 `tests/bayat_oyun.gd` ve `tools/web/dene.mjs`. Baştan sona testin (2027-01-01) bulguları aşağıda, T ile başlar.
 
 | No | Eski hata | Yer | Şimdi |
 |---|---|---|---|
@@ -23,6 +23,19 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 | H4 | Dokunulmaz boss süreli hasardan can kaybeder; ondan can emilebilir | `S/enemies/harm.gd tick`, `S/combat/blows.gd` | Dokunulmazken etkinin süresi akar, can gitmez, can ve mana emilmez |
 | H5 | Saatçi'nin "basılı tut" yeteneği (SKL_236) sağ tıkla erken bırakılamaz | `S/player/mouse_control.gd`, `S/skills/kinds/saatci.gd` | Sağ tuş da izlenir; kısa tık zayıf vurur |
 | H6 | Web: sayfa açıkken yeni sürüm yayınlanır ve kahraman paketi inmemişse açılış beklemede kalır | `S/core/boot.gd _hero_here`, `S/core/packs.gd` | Yenileme düğmesi çıkar; yeni dosya daha kısaysa da (416) hemen anlaşılır |
+
+### Baştan sona test (2027-01-01, 0.25.1 üstünde)
+| No | Önem | Hata | Yer | Durum |
+|---|---|---|---|---|
+| T1 | Yüksek | 0.25.1'de çantası ya da sandığı 8 satırı geçen oyuncu kendi yedeğini geri yükleyemiyordu | `S/core/save_transfer.gd _bag` | 0.25.2'de düzeldi |
+| T2 | Yüksek, seyrek | Kayıt diske yazılamazken kahraman ya da zorluk değişince eski kahramanın sınıfı ve ilerlemesi bozuluyordu | `S/core/roster.gd read` | 0.25.2'de düzeldi |
+| T3 | Orta | "Delete hero"ya çift tık kahramanı siliyordu | `S/ui/hero_select.gd _delete` | 0.25.2'de düzeldi: onay 0,6 sn sonra sayılır |
+| T4 | Orta, çok seyrek | Alanı eksik kayıt uyarısız silinip ortak sandığı da boşaltıyordu | `S/core/main.gd`, `roster.gd keep_partial` | 0.25.2'de düzeldi: dosya saklanır, söylenir |
+| T5 | Orta | Oyun iki pencerede açıkken biri ötekinin kaydını uyarısız eziyordu | `S/core/roster.gd _put` | 0.25.2'de ilk ezilen saklanır ve söylenir; iki pencere yine de birbirinin üstüne yazar |
+| T6 | Düşük | Yarım yazılan ayar dosyası bütün ayarları sıfırlıyor, aralık dışı değer sürekli betik hatası veriyordu | `S/core/settings.gd` | 0.25.2'de düzeldi |
+| T7 | Düşük | "Set aside" satırında 7-8 ad okunmayacak kadar küçülüyordu | `S/ui/care_screen.gd _names` | 0.25.2'de düzeldi |
+
+Zevk ve tasarım (dokunulmadı): kahraman adındaki rakamlar söylenmeden atılır; Courier'in tanıtım yazısı yok, öbür dördünün var; duraklatma menüsünde satıcının adı başlığın arkasından görünür.
 
 **Sınama notu:** `yol4_oyun.gd` (`test_konak4_yuruyusu`) rastlantıyla düşüyordu; hem sınamada (0.23.0) hem oyunda (0.23.2) hata vardı. Oyundaki ikisi: kendiliğinden gelen söz, okunan hikâye sözünü siliyordu; çıkışın dibindeki hikâyede yalnız çıkış düğmesi çıkıyordu. Tohum her koşuda değişir ve düşen satırda yazar, `-- <tohum>` aynı haritaları kurar.
 
@@ -36,7 +49,7 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 
 **Düzeltildi (0.24.0):** Ice Mine makası haritaların ~%2'sinde çıkışın 1,35 m dibine düşüyordu ve kullanılamıyordu (`S/town/reach.gd find`); artık yakın olanın düğmesi çıkar. Sınama: `yol3_oyun.gd`.
 
-**Sınama notu:** `boss4_oyun.gd` 0.23.0 ana dalında da "okunan sayfa: 5" diye düşüyor (2026-12-31, 2 koşuda 2). Sınama 4 sayfa bekliyor; sebebi araştırılmadı, düzeltilmedi.
+**Sınama notu:** `boss4_oyun.gd` 0.23.0 ana dalında "okunan sayfa: 5" diye düşüyordu (2026-12-31); 0.25.1'de burada ve derlemede geçiyor.
 
 ## 1. Açılış ve sahneler: çalışıyor
 - **Dosyalar:** `S/core/boot.gd`, `main.gd`, `warm.gd`, `packs.gd`, `tools/web/kabuk.html`.

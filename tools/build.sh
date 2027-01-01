@@ -15,7 +15,8 @@ godot --headless --export-release Windows build/windows/CokenDiyar.exe 2>&1 | ta
 K="$(mktemp -d)"; trap 'rm -rf "$K"' EXIT
 tar cf - --exclude=./.git --exclude=./.godot --exclude=./build . | tar xf - -C "$K"
 python3 tools/doku_ayar.py --web "$K"
-godot --headless --path "$K" --import 2>&1 | tail -3
+# İlk tur dokuları yeniden işler; motor bu turda ender olarak çöker (2027-01-01, çıkış 134). İkinci tur kaldığı yerden bitirir ve hatası derlemeyi kırar.
+godot --headless --path "$K" --import 2>&1 | tail -3 || echo "İlk içe aktarma turu yarıda kaldı, ikincisi tamamlayacak"
 godot --headless --path "$K" --import 2>&1 | tail -3
 godot --headless --path "$K" --export-release Web "$PWD/build/web/index.html" 2>&1 | tail -5
 python3 tools/paketler.py --ayir build/web/index.pck # 2-4. perdenin dosyaları ayrı pakete: oyunda sonra iner

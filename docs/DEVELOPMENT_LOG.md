@@ -24,6 +24,13 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
+### 2027-01-01, 0.25.2: Kayıt ve ayar hataları (baştan sona test, 1. parça)
+- Yapılan: T1-T7 (bak SYSTEM_INVENTORY "Baştan sona test"). Derleme betiği, motorun dokuları yeniden işlerken ender çökmesinde ikinci turla sürer.
+- Neden: kullanıcı oyunun baştan sona sınanmasını istedi. T1, 0.25.1'deki sınırsız çantanın getirdiği hataydı.
+- Dokunulan sistemler: kayıt, yedek yükleme, kahraman seçimi, ayarlar, kayıt uyarısı. Kayıt biçimi değişmedi.
+- Sınama ve sonucu: yeni `bolum_kayit_saglam.gd`, `kayit_derin_oyun.gd`, `kayit_yazilamaz_oyun.gd`, `kayit_yarim_oyun.gd`; düzeltmeden önce derin ve yazılamaz yürüyüşleri düşüyordu, şimdi geçiyor.
+- Açık kalan: gerçek Windows, telefon ve gerçekten dolu disk denenmedi.
+
 ### 2027-01-01, 0.25.1: Sınırsız çanta ve sandık
 - Yapılan: çanta ve sandık dolmaz, satırlar aşağı uzar, ekran kaydırılır; tür süzgeci ve topla düğmesi (çanta, satıcı, sandık). "Bag is full" yolları kalktı. Sığmadığı için kayıtta bekleyen eşyalar çantaya döner.
 - Neden: kullanıcı oyuncuların çanta sıkıntısı çekmemesini istedi. Sandık ve süzgeç Geliştirme'nin yorumu.

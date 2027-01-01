@@ -7,6 +7,8 @@ const LANGUAGE := "en" ## Oyunun tek dili (K-22); aygıtın diline bakılmaz, es
 
 static var values := {"muzik": 0.7, "efekt": 0.8, "sarsinti": true, "tam_ekran": true, "kalite": -1.0, "oto_kalite": -1.0, "cozunurluk": 1.0, "tuslar": {}, "yazi": 0.0, "renk_yardimi": false}
 
+const RANGE := {"muzik": [0.0, 1.0], "efekt": [0.0, 1.0], "kalite": [-1.0, 2.0], "oto_kalite": [-1.0, 2.0], "cozunurluk": [0.5, 1.0], "yazi": [0.0, 2.0]} ## Dosyada bunun dışında kalan sayı içeri çekilir.
+
 static var as_phone := false ## Sınama: telefon tarayıcısı gibi davran.
 
 static func restore() -> void:
@@ -15,7 +17,10 @@ static func restore() -> void:
 		if saved is Dictionary:
 			for key: String in values:
 				if saved.has(key) and typeof(saved[key]) == typeof(values[key]):
-					values[key] = saved[key]
+					values[key] = clampf(saved[key], RANGE[key][0], RANGE[key][1]) if RANGE.has(key) else saved[key]
+			for action: String in values["tuslar"].keys():
+				if not (values["tuslar"][action] is float and values["tuslar"][action] > 0.0):
+					values["tuslar"].erase(action)
 	# Tarayıcı tam ekranı yalnız bir dokunuşla açar.
 	if OS.has_feature("web") and not on_phone():
 		values["tam_ekran"] = false
@@ -47,9 +52,13 @@ static func fill_screen() -> void:
 
 static func change(key: String, value: Variant) -> void:
 	values[key] = value
-	var file := FileAccess.open(PATH, FileAccess.WRITE)
+	# Önce geçici dosya: yazarken kapanan oyun ayarları yarım bırakmasın.
+	var file := FileAccess.open(PATH + ".tmp", FileAccess.WRITE)
 	if file:
-		file.store_string(JSON.stringify(values))
+		var ok := file.store_string(JSON.stringify(values))
+		file.close()
+		if ok:
+			DirAccess.rename_absolute(PATH + ".tmp", PATH)
 	if key == "tam_ekran":
 		fill_screen()
 	apply()

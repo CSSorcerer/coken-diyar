@@ -8,6 +8,7 @@ const NAMES := ["Aldric", "Maren", "Tobias", "Ysolde", "Corwin", "Hester", "Emer
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
 const List := preload("res://game/scripts/ui/ui_list.gd")
 const WebPage := preload("res://game/scripts/ui/web_page.gd")
+const PAUSE := 0.6
 const DIM := Color(Kit.INK, 0.7)
 const SHEET := Rect2(428, 88, 824, 604) ## Seçilenin lonca kaydı; sol yanda kahramanların fişleri.
 
@@ -21,6 +22,7 @@ var _making := false
 var _class := "CHR_001"
 var _name := ""
 var _sure := false
+var _armed := 0.0 ## Silme onayı bu kadar saniye sonra basılabilir olur: çift tık silmesin.
 var _lost := false
 
 func _ready() -> void:
@@ -41,6 +43,9 @@ func open() -> void:
 	_sure = false
 	_build()
 	Kit.enter(_panel)
+
+func _process(delta: float) -> void:
+	_armed = maxf(_armed - delta, 0.0)
 
 func close() -> void:
 	Kit.leave(_panel)
@@ -149,7 +154,10 @@ func _reload() -> void:
 func _delete() -> void:
 	if not _sure:
 		_sure = true
+		_armed = PAUSE
 		_rebuild()
+		return
+	if _armed > 0.0:
 		return
 	var was_current := int(Roster.open(Save.PATH)["secili"]) == _shown
 	Roster.remove(_shown, Save.PATH)

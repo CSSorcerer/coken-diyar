@@ -10,6 +10,7 @@ const List := preload("res://game/scripts/ui/ui_list.gd")
 const REPORT := "res://game/scripts/ui/report_screen.gd"
 const LEFT := Rect2(28, 88, 560, 604)
 const RIGHT := Rect2(604, 88, 648, 604)
+const NAMED := 4 ## Kenardaki dosyanın satırında en çok bu kadar ad.
 const DIM := Color(Kit.INK, 0.72)
 
 static var _loaded := false ## Kayıt değişti, sahne yeniden kuruluyor.
@@ -141,7 +142,8 @@ func _names(one: Dictionary) -> String:
 		return tr("UI_CARE_UNREADABLE")
 	if one["ozet"].is_empty():
 		return tr("UI_CARE_NO_HERO")
-	return ", ".join((one["ozet"] as Array).map(func(h: Dictionary) -> String: return "%s %d" % [h["ad"], h["seviye"]]))
+	var names: Array = (one["ozet"] as Array).map(func(h: Dictionary) -> String: return "%s %d" % [h["ad"], h["seviye"]])
+	return ", ".join(names if names.size() <= NAMED else names.slice(0, NAMED - 1) + [tr("UI_CARE_MORE") % (names.size() - NAMED + 1)])
 
 static func _date(unix: int) -> String:
 	return Time.get_datetime_string_from_unix_time(unix + int(Time.get_time_zone_from_system()["bias"]) * 60, true).left(16)

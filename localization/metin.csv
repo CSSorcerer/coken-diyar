@@ -2221,6 +2221,8 @@ UI_CARE_KEPT_NONE,"Nothing here. When a save is damaged, or you load another one
 UI_CARE_WHY_BROKEN,Damaged
 UI_CARE_WHY_NEWER,Newer version
 UI_CARE_WHY_IMPORT,Before loading
+UI_CARE_WHY_OTHER,From another window
+UI_CARE_MORE,and %d more
 UI_CARE_UNREADABLE,This version cannot open it. Keep the file safe.
 UI_CARE_RESTORE,Restore
 UI_CARE_ASK,Load these heroes?
@@ -2256,6 +2258,8 @@ UI_SAVE_NEWER,This save was made by a newer version of the game. It was kept asi
 UI_SAVE_BACKUP,Your last backup was opened instead.
 UI_SAVE_FRESH,A new road starts here.
 UI_SAVE_SPARE,"An old save file could not be opened. It was kept aside; the road you are walking now is safe."
+UI_SAVE_PARTIAL,Part of your save file could not be read. The whole file was kept aside as it is.
+UI_SAVE_OTHER,The game is open in another window too and both are saving. What the other window had saved was kept aside; close one of them.
 UI_SAVE_KEPT,Kept files are listed in Settings > Saves & report.
 UI_SAVE_BROWSER,"This browser will not keep your saves; this may be a private window. Your road is lost when the page closes. Open the game in a normal window to keep it."
 UI_LOCK,Lock

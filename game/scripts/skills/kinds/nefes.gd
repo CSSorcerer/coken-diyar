@@ -21,7 +21,7 @@ static func step(w: RefCounted, e: Dictionary, delta: float, hero: Vector3) -> b
 		return true
 	var id: String = e["id"]
 	var beat: float = w.n(id, "ara", 0.25)
-	e["sonraki"] = beat
+	e["sonraki"] = maxf(e["sonraki"], -delta) + beat
 	var s: Dictionary = w.book.skills[id]
 	var swarm: RefCounted = w.book.swarm
 	var reach: float = w.book.reach(id, "menzil")

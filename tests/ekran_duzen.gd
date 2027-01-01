@@ -4,7 +4,7 @@ extends "res://tools/vitrin_arayuz.gd"
 ## yazi: yazı boyu ayarı, renk: renk körlüğü kipi, olcu: her ekranın ortalama yazı boyunu yazar (ayarın farkı ölçülsün).
 
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
-const MORE := ["canta_uzun", "satici_dolu", "harita_11", "harita_15", "harita_19", "bakim3", "bakim", "bakim2", "acilis3", "kapanis3", "gecit3", "konakgorev3", "soz3", "mektup3", "acilis4", "gecit4", "konakgorev4", "soz4", "memur4", "satici4", "defter4", "zorluk", "zorluk1", "zorluk3", "gecit_z", "kahraman_z", "karakter_z", "bekle", "bekle2", "emek_metin", "emek_parca", "emek_yazi", "baslik2"]
+const MORE := ["canta_uzun", "satici_dolu", "harita_11", "harita_15", "harita_19", "harita_19_tabela", "bakim3", "bakim", "bakim2", "acilis3", "kapanis3", "gecit3", "konakgorev3", "soz3", "mektup3", "acilis4", "gecit4", "konakgorev4", "soz4", "memur4", "satici4", "defter4", "zorluk", "zorluk1", "zorluk3", "gecit_z", "kahraman_z", "karakter_z", "bekle", "bekle2", "emek_metin", "emek_parca", "emek_yazi", "baslik2"]
 const WAITS := 26 ## Açılış hareketi bitsin (kare).
 const HUD := ["hud", "bolge", "seviye", "soz", "soz3", "soz4", "memur4", "harita", "harita2", "boss"]
 
@@ -151,6 +151,10 @@ func _look(what: String, traced: Array) -> void:
 		for i in texts.size():
 			for j in range(i + 1, texts.size()):
 				var both: Rect2 = (texts[i][1] as Rect2).grow_individual(6, -4, 0, -4).intersection((texts[j][1] as Rect2).grow_individual(0, -4, 6, -4))
+				var said: Label = main.get_node("Emanetler").caption # Ekranın altındaki söz haritanın adlarına değmez.
+				if texts[j][3] == said and texts[i][3].get("seen") != null or texts[i][3] == said and texts[j][3].get("seen") != null:
+					if (texts[i][1] as Rect2).intersects(texts[j][1]):
+						_note("söz haritadaki ada değiyor: \"%s\" ve \"%s\"" % [texts[i][0], texts[j][0]])
 				if texts[i][0] != texts[j][0] and texts[i][3] == texts[j][3] and texts[i][3].get("seen") != null and both.has_area():
 					_note("adlar birbirine değiyor: \"%s\" ve \"%s\"" % [texts[i][0], texts[j][0]])
 	_look_help(traced, texts, buttons)
@@ -220,7 +224,10 @@ func _open(what: String) -> void:
 			if screen.get("_level_left") != null: # Geçici duyuru haritanın üstüne düşmesin.
 				screen._level_left = 0.0
 				screen._place_left = 0.0
-			if screen.has_method("hush"): # Yanından geçilen kişinin sözü kendi kâğıdındadır, haritanın adlarıyla ölçülmez.
+			if what.ends_with("_tabela") and screen.has_method("hush"):
+				screen.visible = false
+				main.player.position = Vector3(8.0, 0, 1.6) # "Please wait." okunurken harita açık (T40).
+			elif screen.has_method("hush"): # Yanından geçilen kişinin sözü kendi kâğıdındadır, haritanın adlarıyla ölçülmez.
 				screen.visible = false
 
 func _close(what: String) -> void:

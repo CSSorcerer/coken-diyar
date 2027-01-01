@@ -2,10 +2,12 @@ extends Node3D
 ## Gece ışığı, sis, kahramanın feneri, yakındaki fenerler (en çok 4) ve müzik seçimi.
 
 const LAMPS := 4
-const Settings := preload("res://game/scripts/core/settings.gd")
+const Graphics := preload("res://game/scripts/core/graphics.gd")
+const GraphicsView := preload("res://game/scripts/fx/graphics_view.gd")
 const AutoQuality := preload("res://game/scripts/fx/auto_quality.gd")
 
 var main: Node3D
+var view := GraphicsView.new()
 var _hero_lamp := OmniLight3D.new()
 var _lamps: Array[OmniLight3D] = []
 var _lit: Array = [] ## Işık verilen fenerler; yıkımda titrer, devrilir, söner.
@@ -34,6 +36,8 @@ func setup(main_node: Node3D) -> void:
 		add_child(lamp)
 		_lamps.append(lamp)
 	add_child(AutoQuality.new())
+	view.setup(main, _hero_lamp, _lamps)
+	add_child(view)
 	add_to_group("goruntu")
 	_look(main.town.current_floor().painted)
 
@@ -63,26 +67,21 @@ func _look(painted: Node3D) -> void:
 	RenderingServer.global_shader_parameter_set("bolge_derin", Color(_theme["derin_renk"] as String))
 	apply_quality()
 
-## Ayarlardan görüntü kalitesi: gölge, kenar yumuşatma, parlama, 3B çözünürlük.
+## Ayarlardan görüntü: ayın gölgesi burada, gerisi graphics_view.gd'de.
 func apply_quality() -> void:
-	var level := Settings.quality()
+	var plan: Array = Graphics.value("golge") # [gölge dokusu, uzakta ikinci katman, yumuşaklık]
 	var moon: DirectionalLight3D = main.get_node("Isik")
-	moon.shadow_enabled = level >= 1
-	moon.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL if level < 2 else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	moon.shadow_enabled = Graphics.level("golge") > 0
+	if moon.shadow_enabled:
+		RenderingServer.directional_shadow_atlas_set_size(int(plan[0]), true)
+		RenderingServer.directional_soft_shadow_filter_set_quality(int(plan[2]))
+	moon.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if int(plan[1]) > 0 else DirectionalLight3D.SHADOW_ORTHOGONAL
 	moon.directional_shadow_max_distance = 42.0
 	moon.shadow_opacity = 0.9
 	moon.shadow_bias = 0.12
 	moon.shadow_normal_bias = 2.5
-	# Gölgeli ışık ayrı geçişte eklenir ve daha parlak çıkar; gece havası bozulmasın.
-	moon.light_energy = (0.75 if level < 1 else 0.24) * float(_theme["ay"]["guc"])
-	var env: Environment = (main.get_node("Ortam") as WorldEnvironment).environment
-	env.glow_enabled = level >= 1
-	env.glow_intensity = 0.7
-	env.glow_bloom = 0.04
-	env.glow_hdr_threshold = 0.9
-	var view := get_viewport()
-	view.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][level]
-	view.scaling_3d_scale = Settings.values["cozunurluk"] * AutoQuality.scale
+	moon.light_energy = Graphics.moon_share() * float(_theme["ay"]["guc"])
+	view.apply(_painted)
 
 func _process(delta: float) -> void:
 	if main == null:
@@ -94,7 +93,7 @@ func _process(delta: float) -> void:
 	for n in _lit.size():
 		_lamps[n].position = _lit[n]["yer"]
 		_lamps[n].light_color = _lit[n].get("renk", _color)
-		_lamps[n].light_energy = float(_theme["fener"]["guc"]) * float(_lit[n]["guc"])
+		_lamps[n].light_energy = float(_theme["fener"]["guc"]) * float(_lit[n]["guc"]) * view.share(n + 1)
 	_wait -= delta
 	if _wait > 0.0:
 		return
@@ -112,7 +111,7 @@ func _light_hero() -> void:
 	if _stage:
 		boost = _stage.lamp_boost
 		flicker -= _stage.parts["moments"].pulse * 0.55
-	_hero_lamp.light_energy = maxf(float(_theme["fener"]["elde"]) + flicker + boost, 0.35)
+	_hero_lamp.light_energy = maxf(float(_theme["fener"]["elde"]) + flicker + boost, 0.35) * view.share(0)
 
 ## Işık en yakın yanan fenerlere taşınır.
 func _place_lamps() -> void:

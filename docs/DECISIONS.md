@@ -6,6 +6,13 @@ Kalıcı kararlar ve sebepleri. En yeni üstte. Bir karar değişirse eskisi sil
 
 **Yeni kayıt biçimi:** numara ve başlık, tarih, kim, karar, sebep, etkilediği sistemler.
 
+## K-37 Grafik: hazır ayar her şeyi belirler, elle seçilen üstündür
+- **Tarih:** 2027-01-01, 0.26.0. **Kim:** Kullanıcı bütün AA grafik ayarlarını ve ayak izlerini istedi; hangilerinin nasıl yapılacağını Geliştirme seçti.
+- **Karar:** Dört hazır ayar `data/grafik.json`da her seçeneğin sırasını söyler. Oyuncunun tek tek seçtiği hazır ayarın üstündedir; hazır ayar yeniden seçilince ona bağlı olanlar bırakılır, ekran ve renk ayarları kalır. Model ve canavar ağları yine üç kademelidir (Ultra = High'ın ağları).
+- **Sebep:** Low'un bedeli artmasın: pahalı işlerin hepsi Low'da kapalıdır ve düğümü hiç kurulmaz. Fener gölgesi çizim sayısını üçe katladığı için yalnız Ultra'dadır.
+- **Motorun sınırı:** Compatibility çizicide SSAO, parlama, MSAA ve anizotropik süzme hazırdır; hacimsel sis, ekran yansıması, FXAA, alan derinliği ve hareket bulanıklığı yoktur, kendi gölgelendiricimizle yapıldı. Alan derinliği ekran satırına göredir (kamera sabit eğik). TAA, DLSS, FSR ve ışın izleme bu çizicide yoktur, eklenmedi.
+- **Etkiler:** ayarlar, görüntü, ayak izi. Ayar dosyasına `grafik` alanı eklendi; oyun kaydı değişmedi.
+
 ## K-36 Şimdilik yapılmayacaklar
 - **Tarih:** 2027-01-01. **Kim:** Kullanıcı (rapordaki önerileri onayladı).
 - **Karar:** Başarımlar, bulut kaydı, yeni bölüm ve altıncı kahraman şimdilik yok. Gerçek aygıt, oyun kolu, insanla denge, ses dinleme ve kalite turu denemelerini kullanıcı zamanı gelince kendisi ister.

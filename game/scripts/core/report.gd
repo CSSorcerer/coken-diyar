@@ -279,6 +279,8 @@ static func _device(out: PackedStringArray, tree: SceneTree, page: Dictionary) -
 	var levels := ["low", "medium", "high"]
 	out.append("Quality: %s (%s), auto level %s" % [levels[clampi(settings.quality(), 0, 2)], "chosen by player" if settings.values["kalite"] >= 0.0 else "automatic", levels[clampi(auto.level, 0, 2)] if auto.level >= 0 else "none"])
 	out.append("Resolution scale: %d%% x auto %d%%" % [roundi(settings.values["cozunurluk"] * 100.0), roundi(auto.scale * 100.0)])
+	var graphics: GDScript = load("res://game/scripts/core/graphics.gd")
+	out.append("Graphics options: preset %d%s, %s" % [graphics.preset(), " (custom)" if graphics.custom() else "", ", ".join(PackedStringArray(graphics.data()["secenek"].keys().map(func(key: String) -> String: return "%s %d" % [key, graphics.level(key)])))])
 	out.append("FPS: %d" % roundi(Engine.get_frames_per_second()))
 	if tree and tree.root:
 		out.append("Scene nodes: %d, memory %d MB" % [tree.get_node_count(), roundi(OS.get_static_memory_usage() / 1048576.0)])

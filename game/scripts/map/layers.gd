@@ -121,6 +121,20 @@ func remove(item: Dictionary) -> void:
 				list.remove_at(n)
 				break
 
+## Bir parçanın bütün kopyalarını söker (ot sıklığı değişince).
+func clear_part(part: String) -> void:
+	if not _sets.has(part):
+		return
+	var entry: Dictionary = _sets[part]
+	var gone := func(item: Dictionary) -> bool: return not is_same(item["tur"], entry)
+	for cell: Vector2i in _cells:
+		_cells[cell] = (_cells[cell] as Array).filter(gone)
+	_bulky = _bulky.filter(gone)
+	_live = _live.filter(gone)
+	entry.merge({"dolu": 0, "adet": 0, "var": 0}, true)
+	(entry["mm"] as MultiMesh).visible_instance_count = 0
+	_seen.origin = Vector3.INF
+
 ## Parçayı karosuna göre yeniden durdurur (devrilen sütun, sallanan fener).
 func move(item: Dictionary, to: Transform3D) -> void:
 	item["yer"] = to

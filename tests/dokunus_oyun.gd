@@ -107,16 +107,24 @@ func _menu() -> void:
 	var before: float = Settings.values["muzik"]
 	await press("−")
 	check(Settings.values["muzik"] < before, "ses kısılmadı")
-	await press("Graphics")
 	await press("Screen shake")
-	await press("Resolution")
+	await press("Graphics")
+	await wait(14)
+	for b: Button in main.menu._graphics._panel.find_children("*", "Button", true, false):
+		if b.tooltip_text == "Render scale" and b.text == "<":
+			await tap(b.get_global_rect().get_center())
+			break
 	var kept: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Settings.PATH))
-	check(is_equal_approx(kept["muzik"], Settings.values["muzik"]) and kept["sarsinti"] == false and kept["cozunurluk"] == 0.75, "ayarlar dosyaya yazılmadı")
+	check(is_equal_approx(kept["muzik"], Settings.values["muzik"]) and kept["sarsinti"] == false and kept["cozunurluk"] == 0.9, "ayarlar dosyaya yazılmadı")
 	var now: Dictionary = Settings.values.duplicate(true)
 	Settings.values["muzik"] = 0.3
 	Settings.values["sarsinti"] = true
 	Settings.restore()
 	check(is_equal_approx(Settings.values["muzik"], now["muzik"]) and Settings.values["sarsinti"] == false, "ayarlar geri okunmadı")
+	await key(KEY_ESCAPE)
+	await wait(14)
+	check(main.menu._graphics._panel == null and main.menu._panel != null, "grafik sayfası menüye dönmedi")
+	await press("Settings")
 	await press("Screen shake")
 	await key(KEY_ESCAPE)
 	check(main.menu._panel != null and not main.menu._letter, "geri tuşu yalnız mektubu kapatmalı")

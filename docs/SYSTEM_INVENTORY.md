@@ -217,6 +217,13 @@ Zevk ve tasarım (dokunulmadı): duraklatma menüsünde satıcının adı başl�
 - **Not:** analizde ayrı incelenmedi.
 - **Sınama:** `olay_oyun.gd`.
 
+## 15b. Grafik ayarları ve ayak izi: çalışıyor
+- **Dosyalar:** `data/grafik.json`, `S/core/graphics.gd` (hazır ayar, seçim), `S/fx/graphics_view.gd` (uygular), `S/ui/graphics_screen.gd`, `S/fx/footprints.gd`, `game/shaders/hacim, yansima, son_kat, iz`.
+- **Bağlı olduğu:** `settings.gd` (`grafik` alanı), `atmosphere.gd` (ay, fenerler), `sprites.gd` ve `steps.gd` (iz), `grass.gd`, `ruin.gd`.
+- **Koru:** Low'da hiçbir ek düğüm kurulmaz. Gölgeli ışığın payı tek yerden okunur (`Graphics.moon_share`, `graphics_view.gd share`): gölgeli ışık ayrı geçişte daha parlak çıkar. İz yalnız `sprites.walking` açıkken ayara uyar; hikâyenin izleri hep görünür. Yeni bölge görünümü `iz` ve `su` satırı almazsa "" satırı geçer.
+- **Borç:** yansıma ekranın dışındakini göremez. Kül Ocağı'nın kendi izleri (`ash.gd`) düz kalır.
+- **Sınama:** `bolum_grafik.gd`, `grafik_oyun.gd` (gölgelendirici için opengl3 ile de koşulur), resim: `GRAFIK="ao=3,hacim=2" KALITE=3 bash tools/vitrin.sh MAP_009 iz /tmp/a.png`.
+
 ## 16. Ses ve müzik: çalışıyor
 - **Dosyalar:** `S/core/audio.gd`, `music.gd`, `ambience.gd`, `web_sound.gd`, `default_bus_layout.tres`.
 - **Bağlı olduğu:** savaş, yetenek, bölge olayları.

@@ -255,6 +255,7 @@ func test_sampiyon_ve_yerlesim() -> void:
 	check(s.hp[0] == 30.0, "şampiyon canı: %f" % s.hp[0])
 	var xp := [0.0]
 	s.removed.connect(func(_p: Vector3, d: Dictionary, _f: bool) -> void: xp[0] = d["tecrube"])
+	s.traits[0].clear() # Rastgele gelen "bölünen" ödülü parçalarına bırakır (K-31, bolum_karar.gd).
 	s.hit(0, 100.0)
 	check(xp[0] == 3.0 and s.defs["ENM_001"]["tecrube"] == 1.0, "şampiyon tecrübesi: %f" % xp[0])
 	s.populate({"sayi": 7, "boyut": [3, 8], "sampiyon_sans": 0.0, "en_az_uzaklik": 8}, ["ENM_001"], Vector3.ZERO)

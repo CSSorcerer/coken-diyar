@@ -7,6 +7,7 @@ signal shaken(strength: float)
 
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
 const Settings := preload("res://game/scripts/core/settings.gd")
+const Graphics := preload("res://game/scripts/core/graphics.gd")
 const PARTS := ["steps", "hits", "bolts", "deaths", "skill_fx", "dash_fx", "loot_fx", "moments", "wildlife", "land_fx", "trait_fx", "final_fx", "last_scene", "found"]
 const LIGHTS := 2 ## Olay ışığı; fenerlerle birlikte 6'yı geçmez (GDD 08).
 
@@ -48,7 +49,8 @@ func setup(main_node: Node3D, ruin: Node3D) -> void:
 	add_to_group("olay_sahnesi") # Yıkım buradan mektup savurur (wreck/collapse_brass.gd).
 
 func apply_quality() -> void:
-	sprites.setup(cfg["sinir"], Settings.quality(), int(wreck.cfg["sinir"]["ucan"][Settings.quality()]))
+	var level: int = Graphics.level("parca")
+	sprites.setup(cfg["sinir"], level, int(wreck.cfg["sinir"]["ucan"][level]))
 
 func ground() -> Node3D:
 	return main.town.current_floor()

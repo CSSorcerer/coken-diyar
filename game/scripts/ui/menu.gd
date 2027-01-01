@@ -4,6 +4,7 @@ extends Control
 const Settings := preload("res://game/scripts/core/settings.gd")
 const KeysScreen := preload("res://game/scripts/ui/keys_screen.gd")
 const ReadingScreen := preload("res://game/scripts/ui/reading_screen.gd")
+const GraphicsScreen := preload("res://game/scripts/ui/graphics_screen.gd")
 const HeroSelect := preload("res://game/scripts/ui/hero_select.gd")
 const CareScreen := preload("res://game/scripts/ui/care_screen.gd")
 const CreditsScreen := preload("res://game/scripts/ui/credits_screen.gd")
@@ -23,6 +24,7 @@ var _letter := false ## Ayar mektubu açık mı.
 var _row := 0
 var _keys := KeysScreen.new()
 var _reading := ReadingScreen.new()
+var _graphics := GraphicsScreen.new()
 var _heroes := HeroSelect.new()
 var _care := CareScreen.new() ## Kaydı dosyaya verme, dosyadan alma, hata bildirimi.
 var _credits := CreditsScreen.new()
@@ -36,6 +38,7 @@ func _ready() -> void:
 	open_button = Kit.button(self, "", Rect2(24, 192, 72, 72), open.bind(false), "Duz")
 	get_parent().add_child.call_deferred(_keys)
 	get_parent().add_child.call_deferred(_reading)
+	get_parent().add_child.call_deferred(_graphics)
 	get_parent().add_child.call_deferred(_heroes)
 	get_parent().add_child.call_deferred(_care)
 	get_parent().add_child.call_deferred(_credits)
@@ -178,10 +181,7 @@ func _build_letter(stage: Control) -> void:
 	_row = 0
 	_volume(stage, "muzik", tr("UI_MUSIC"))
 	_volume(stage, "efekt", tr("UI_SFX"))
-	_option(stage, "UI_QUALITY", tr("UI_QUALITY_%d" % Settings.quality()), func() -> void:
-		Settings.change("kalite", float((Settings.quality() + 1) % 3)))
-	_option(stage, "UI_RESOLUTION", "%d%%" % roundi(Settings.values["cozunurluk"] * 100.0), func() -> void:
-		Settings.change("cozunurluk", 1.0 if Settings.values["cozunurluk"] <= 0.5 else Settings.values["cozunurluk"] - 0.25))
+	Kit.button(stage, "%s:  %s" % [tr("UI_QUALITY"), _graphics.summary()], _next_row(), _open_page.bind(_graphics), "Satir", 22)
 	_option(stage, "UI_SHAKE", tr("UI_ON" if Settings.values["sarsinti"] else "UI_OFF"), func() -> void:
 		Settings.change("sarsinti", not Settings.values["sarsinti"]))
 	if Settings.has_window() or Settings.on_phone():
@@ -202,7 +202,7 @@ func _open_care() -> void:
 		Packs.open_hero(Save.active_class(), get_tree().reload_current_scene, true)
 	_care.open()
 
-## Ayarın kendi sayfası (tuşlar, okunurluk); kapanınca menüye döner.
+## Ayarın kendi sayfası (tuşlar, okunurluk, grafik); kapanınca menüye döner.
 func _open_page(page: Control) -> void:
 	close()
 	page.on_close = open.bind(_title)

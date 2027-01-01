@@ -128,7 +128,7 @@ func draw(_s: Node3D, delta: float) -> void:
 		night = lerpf(1.0, float(dark.cfg["ortam_kat"]), dark.gloom)
 		moon = lerpf(1.0, float(dark.cfg["ortam_kat"]) * 0.6, dark.gloom)
 	(land.main.get_node("Ortam") as WorldEnvironment).environment.ambient_light_energy = float(theme["ortam"]["guc"]) * night * keep
-	var share: float = 0.75 if preload("res://game/scripts/core/settings.gd").quality() < 1 else 0.24 # atmosphere.gd ile aynı pay.
+	var share: float = preload("res://game/scripts/core/graphics.gd").moon_share() # atmosphere.gd apply_quality ile aynı pay.
 	(land.main.get_node("Isik") as DirectionalLight3D).light_energy = share * float(theme["ay"]["guc"]) * moon * keep
 	for lamp: Dictionary in land.room.painted.lanterns:
 		lamp["guc"] = 1.0 - 0.7 * smoothstep(0.0, 1.0, gloom)

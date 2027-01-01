@@ -199,6 +199,80 @@ UI_QUALITY_0,Low
 UI_QUALITY_1,Medium
 UI_QUALITY_2,High
 UI_RESOLUTION,Resolution
+UI_QUALITY_3,Ultra
+UI_GFX_TITLE,Graphics
+UI_GFX_PRESET,Quality preset
+UI_GFX_CUSTOM,Custom
+UI_GFX_AUTO,Auto: %s
+UI_GFX_TAB_EKRAN,Display
+UI_GFX_TAB_GORUNTU,Image
+UI_GFX_TAB_ISIK,Lighting
+UI_GFX_TAB_AYRINTI,Detail
+UI_GFX_TAB_KAMERA,Camera
+UI_GFX_RESET,Restore defaults
+UI_GFX_HINT,Changes show on the right at once.
+UI_GFX_PRESET_NOTE,Sets every option at once. Auto picks one for this device.
+UI_GFX_SCALE,Render scale
+UI_GFX_SCALE_NOTE,How sharp the world is drawn. Lower is much faster; above 100% is smoother.
+UI_GFX_ADAPTIVE,Adaptive
+UI_GFX_UNLIMITED,Unlimited
+UI_GFX_AA_BOTH,MSAA 4x + FXAA
+UI_GFX_MINE,Yours
+UI_GFX_ALL,All
+UI_GFX_TRILINEAR,Trilinear
+UI_GFX_SIMPLE,Simple
+UI_GFX_DETAILED,Detailed
+UI_GFX_LASTING,Long-lasting
+UI_GFX_WINDOW,Window size
+UI_GFX_WINDOW_NOTE,Size of the game window when it is not full screen.
+UI_GFX_VSYNC,V-sync
+UI_GFX_VSYNC_NOTE,Stops the picture from tearing. Turn it off for the fastest response.
+UI_GFX_FPS,Frame rate limit
+UI_GFX_FPS_NOTE,A lower limit keeps the device cooler and saves battery.
+UI_GFX_COUNTER,Frame rate counter
+UI_GFX_COUNTER_NOTE,Shows frames per second at the top of the screen.
+UI_GFX_AA,Anti-aliasing
+UI_GFX_AA_NOTE,"Smooths jagged edges. MSAA is sharper, FXAA is cheaper."
+UI_GFX_SHARP,Sharpening
+UI_GFX_SHARP_NOTE,"Brings back crisp detail, most useful at a low render scale."
+UI_GFX_BRIGHT,Brightness
+UI_GFX_BRIGHT_NOTE,Raise it if the dark corners are hard to read.
+UI_GFX_CONTRAST,Contrast
+UI_GFX_CONTRAST_NOTE,The distance between light and dark.
+UI_GFX_COLOUR,Colour strength
+UI_GFX_COLOUR_NOTE,0% is black and white.
+UI_GFX_SHADOW,Shadows
+UI_GFX_SHADOW_NOTE,"Moonlight shadows of walls, graves and monsters."
+UI_GFX_LANTERN,Lantern shadows
+UI_GFX_LANTERN_NOTE,Lantern light casts moving shadows. Heavy on old devices.
+UI_GFX_AO,Ambient occlusion
+UI_GFX_AO_NOTE,"Soft darkness in corners, cracks and under objects."
+UI_GFX_BLOOM,Bloom
+UI_GFX_BLOOM_NOTE,"Flames, runes and eyes glow into the air around them."
+UI_GFX_VOLUME,Volumetric light
+UI_GFX_VOLUME_NOTE,Lantern light hangs in the drifting mist.
+UI_GFX_REFLECT,Reflections
+UI_GFX_REFLECT_NOTE,Puddles and wet stone mirror the lights and the world.
+UI_GFX_TEXTURE,Texture filtering
+UI_GFX_TEXTURE_NOTE,Keeps the ground sharp into the distance.
+UI_GFX_MODEL,Model detail
+UI_GFX_MODEL_NOTE,How soon distant models become simpler.
+UI_GFX_GRASS,Grass density
+UI_GFX_GRASS_NOTE,How much grass grows between the stones.
+UI_GFX_EFFECTS,Effects density
+UI_GFX_EFFECTS_NOTE,"The number of sparks, dust and debris."
+UI_GFX_PRINTS,Footprints
+UI_GFX_PRINTS_NOTE,Pressed into the ground by the lantern light. Each hero's sole is different.
+UI_GFX_DOF,Depth of field
+UI_GFX_DOF_NOTE,Softly blurs the far edge of the view.
+UI_GFX_MOTION,Motion blur
+UI_GFX_MOTION_NOTE,Blurs the world while you dash or run.
+UI_GFX_GRAIN,Film grain
+UI_GFX_GRAIN_NOTE,"Fine noise, like an old photograph."
+UI_GFX_VIGNETTE,Vignette
+UI_GFX_VIGNETTE_NOTE,Darkens the corners of the screen.
+UI_GFX_FRINGE,Colour fringing
+UI_GFX_FRINGE_NOTE,"Splits colours near the edges, like an old lens."
 UI_READING,Readability
 UI_TEXT_SIZE,Text size
 UI_TEXT_SIZE_0,Normal

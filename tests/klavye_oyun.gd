@@ -129,6 +129,7 @@ func _run() -> void:
 	await _screens()
 	await _keys()
 	await _reading()
+	await _graphics()
 	await _leak()
 	await _pad()
 	await _ends()
@@ -344,6 +345,33 @@ func _keys() -> void:
 	keys._reset()
 	await key(KEY_ESCAPE)
 	check(not paused, "tuş ekranı kapanmadı")
+
+## Grafik sayfası: ayar mektubundan açılır, sekme ve oklar klavyeyle çalışır, kamera kapanınca yerine döner.
+func _graphics() -> void:
+	var page: Node = main.menu._graphics
+	var Graphics: GDScript = load("res://game/scripts/core/graphics.gd")
+	main.menu.open(false)
+	await wait(14)
+	await press("Settings")
+	await wait(14)
+	await press("Graphics")
+	await wait(14)
+	check(panel(page) and not panel(main.menu), "Grafik sayfası açılmadı")
+	check(main.camera.h_offset < -1.0, "kahraman kâğıdın arkasında kaldı")
+	await press("Lighting")
+	await tour("grafik")
+	check(page._tab == 2, "sekme değişmedi")
+	var was: int = Graphics.level("golge")
+	page._step(1, "golge")
+	await wait(4)
+	check(Graphics.level("golge") == was + 1 and Graphics.custom() and page.summary() == "Custom", "gölge ayarı değişmedi")
+	await press("Restore defaults")
+	check(Graphics.level("golge") == was or Settings.values["grafik"].is_empty(), "varsayılana dönmedi")
+	await key(KEY_ESCAPE)
+	await wait(14)
+	check(not panel(page) and panel(main.menu) and main.camera.h_offset == 0.0, "Esc menüye döndürmeli, kamera yerine dönmeli")
+	await key(KEY_ESCAPE)
+	await wait(14)
 
 ## Okunurluk sayfası: ayar mektubundan açılır, seçince çerçeve yerinde kalır, Esc menüye döner.
 func _reading() -> void:

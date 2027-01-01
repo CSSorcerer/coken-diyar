@@ -206,6 +206,8 @@ Etiket: Yalnız GDD'de (kodda yok ya da yarım).
 - **Çevre hikâyelerinin bir kısmı:** GDD 16'daki 46 satırdan bazılarının tepkisi yazılmamış ya da süsü hiç yok. Listesi o dosyadadır.
 - Eski seviye kartları (UPG, 9 kayıt), dalga sistemi (WAV_001) ve 9 eski yetenek `deprecated` durumundadır. Oyunun parçası değildir.
 
+**Grafik (0.26.0):** Low, Medium, High, Ultra hazır ayarları ve 27 seçenek; kahramanın tabanına ve zemine göre kabartmalı ayak izi. Ayrıntı: [SYSTEM_INVENTORY](SYSTEM_INVENTORY.md) 15b.
+
 ## 15. Bilerek yapılmayanlar
 Etiket: karar GDD'de, yokluğu veri ve kod taramasıyla uyumlu.
 

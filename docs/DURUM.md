@@ -1,15 +1,15 @@
 # DURUM
 Aşama: TAM SÜRÜM, Aşama 1 (Diablo 2 tarzı ARPG; 2026-12-27'de GDD çevrildi)
 Sıradaki kart: yok, GDD tamam. Kullanıcı telefonda oynar; bulduğu hatalar ve istekleri sıradaki iştir.
-Son yapılan: ilk girişteki donma perdenin arkasına alındı, kapanışta yerdeki eşya sorusu, onaylanan kararlar (0.25.14, K-31..K-36).
+Son yapılan: grafik ayarları sayfası (27 seçenek) ve kabartmalı ayak izleri (0.26.0, K-37).
+Önceki: ilk girişteki donma perdenin arkasına alındı, kapanışta yerdeki eşya sorusu, onaylanan kararlar (0.25.14, K-31..K-36).
 Önceki: ender çökme (0.25.13, K-30); bölge girişindeki takılma (0.25.12); kahraman ve zorluk değişiminde bellek geri dönüyor (T27, 0.25.11); T38, rafta, yardım satırında ve büyük haritada kesilen ve değen yazılar (0.25.10).
 Önceki: iki pencere birbirinin kaydını ezmiyor (T5, 0.25.9, K-29); T15, yetenek kâğıdı (0.25.8, K-28).
 Önceki: baştan sona test (0.25.2-0.25.7): bulgular T1-T38, SYSTEM_INVENTORY "Baştan sona test".
-Önceki: sınırsız çanta ve sandık (0.25.1, K-26); çevre hikâyelerinin hepsi, altı Final Notice eşyası, 30 yüksek ek, altınla puan sıfırlama (0.25.0).
 Önceki: baştan sona denge ölçümü (0.24.1, sonuçlar gdd/19); ondan önce iki ek boss (0.24.0, K-25).
 Önceki: arayüz kolaylığı (0.22.2, 0.23.3): eşya kilidi, geri alma, yerde ganimet uyarısı, klavye odağı, lisans ekranı, yazı boyu, renk körlüğü işaretleri.
 Yarım kalan: yok
-Açık hatalar: bilinen yok. Geçiş perdesinin süresi gerçek telefonda ölçülmedi; bak DEVELOPMENT_LOG 0.25.14.
+Açık hatalar: bilinen yok. Yeni grafik seçeneklerinin hızı gerçek ekran kartında ve telefonda ölçülmedi. Geçiş perdesinin süresi gerçek telefonda ölçülmedi; bak DEVELOPMENT_LOG 0.25.14.
 Kararlar: Godot 4.7.2 + Blender. Hedef Windows (en zayıfında da akıcı), kontrol fare + klavye (kullanıcı, 2026-12-27). Kullanıcı telefondan web linkiyle dener; dokunmatik deneme için kalır.
 Notlar:
 - İş bölümü (kullanıcı, 2026-12-27): her kart alt ajanlara bölünür, her ajan kendi kopyasında çalışır.

@@ -49,6 +49,8 @@ func _process(_delta: float) -> bool:
 	if main == null:
 		seed(5)
 		(load("res://game/scripts/core/settings.gd") as GDScript).values["kalite"] = float(OS.get_environment("KALITE")) if OS.has_environment("KALITE") else 2.0
+		for one: String in OS.get_environment("GRAFIK").split(",", false): # GRAFIK="ao=3,hacim=2": tek tek seçenek (data/grafik.json)
+			(load("res://game/scripts/core/settings.gd") as GDScript).values["grafik"][one.get_slice("=", 0)] = float(one.get_slice("=", 1))
 		(load("res://game/scripts/ui/menu.gd") as GDScript).skip = true
 		(load("res://tools/kahraman.gd") as GDScript).pick()
 		main = (load("res://game/scenes/main.tscn") as PackedScene).instantiate()
@@ -161,6 +163,16 @@ func _process(_delta: float) -> bool:
 		Marks.step(main, args[1], n)
 	if args[1] == "olum" and n == 30:
 		swarm.damage_area(hero.position, 30.0, 99999.0)
+	if args[1] == "iz":
+		hero.visible = false
+	if args[1] == "iz" and n == 20: # Yedi taban yan yana ve kahramanın yürüdüğü yol.
+		var prints: Node3D = get_first_node_in_group("olay_sahnesi").sprites.prints
+		for k in 14:
+			prints.side = 1.0 if k % 2 == 0 else -1.0
+			prints.stamp(k / 2, hero.position + Vector3(-2.3 + (k / 2) * 0.76 + 0.15 * prints.side, 0, 0.95 - 0.5 * (k % 2)), 0.56, 0.0)
+		for k in 9:
+			prints.side = 1.0 if k % 2 == 0 else -1.0
+			prints.stamp(prints.hero_sole, hero.position + Vector3(-2.4 + k * 0.5, 0, -1.5 + 0.14 * prints.side), 0.56, PI * 0.5)
 	if args[1] == "sira":
 		# Dursunlar: yalnız duruş görünsün.
 		for i in swarm.count():

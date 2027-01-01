@@ -1,0 +1,36 @@
+{
+ "id": "ITM_241",
+ "ad": "İmzasız Kaput",
+ "yuva": "zirh",
+ "seviye": 50,
+ "gerekli_seviye": 45,
+ "zorluk": "cehennem",
+ "siklik": 0.3,
+ "temel": {
+  "stat": "can",
+  "artis": 0.3
+ },
+ "boyut": [
+  2,
+  3
+ ],
+ "simge": {
+  "tur": "coat",
+  "renk": "3a3440",
+  "malzeme": "wool,paper"
+ },
+ "sabit": {
+  "savunma": 17,
+  "direnc_hepsi": 0.12
+ },
+ "resim": "SON",
+ "etki": {
+  "tur": "imza_bekler",
+  "oran": 0.6,
+  "sure": 5.0,
+  "dur": 1.0,
+  "pay": 0.5,
+  "ceza": 0.4,
+  "silinen": 0.25
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "id": "AFX_071",
+ "ad": "Cevapsız",
+ "tur": "on",
+ "grup": "hasar",
+ "stat": "hasar",
+ "min": 0.5,
+ "max": 0.62,
+ "seviye": 47,
+ "yuvalar": [
+  "silah"
+ ],
+ "siklik": 4
+}

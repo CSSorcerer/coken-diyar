@@ -1,8 +1,9 @@
 extends RefCounted
-## Kül Ocağı ve Saat Kulesi'nin dokunulan hikâyeleri (GDD 16): ters dönen emir (38), külde düşen çocuk resimleri (39), hep iki veren numaratör (41),
+## Kül Ocağı ve Saat Kulesi'nin dokunulan hikâyeleri (GDD 16): ters dönen emir (38), külde düşen çocuk resimleri (39), iki kürek (40: tales_shovels.gd), hep iki veren numaratör (41),
 ## sökülmüş zilin yeri (42), yukarı çıkan ıslak ayak izleri (43).
 
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
+const Parts := preload("res://game/scripts/map/mechanics/tales_parts.gd")
 const PILES := 5
 const WALLS := ["duvar_0", "duvar_3", "duvar_1"]
 const DRAWINGS := 3
@@ -17,6 +18,7 @@ var pictures: Array[Dictionary] = []
 var machines: Array[Dictionary] = []
 var bell := {}
 var prints: Array[Dictionary] = []
+var shovels := preload("res://game/scripts/map/mechanics/tales_shovels.gd").new()
 var _ash := false
 
 func begin(host: RefCounted) -> void:
@@ -24,6 +26,7 @@ func begin(host: RefCounted) -> void:
 	if t.land.room.painted.theme["duzen"] == "ocak":
 		_orders()
 		_pictures()
+		shovels.begin(t, WALLS, pictures.map(func(p: Dictionary) -> Vector3: return p["sus"]["at"]))
 		return
 	for prop: Dictionary in t.props("numara_makinesi"):
 		machines.append({"sus": prop, "sayi": 0, "fis": []})
@@ -33,6 +36,9 @@ func begin(host: RefCounted) -> void:
 
 func struck() -> void:
 	pass
+
+func blow(at: Vector3, radius: float) -> void:
+	shovels.blow(at, radius)
 
 # --- 38: emir ---
 
@@ -73,7 +79,7 @@ func _pictures() -> void:
 	for kind: String in WALLS:
 		pool.append_array(t.props(kind).filter(func(p: Dictionary) -> bool:
 			var front: int = t.land.room.tile_at(p["at"] + Vector3(0, 0, 2))
-			return t.land.inside(p["at"] + Vector3(0, 0, 2)) and t.land.free_tile(front) and t.land.room.solids.hit(p["at"] + Vector3(0, 0, 1.9), 0.0).is_empty()))
+			return t.land.inside(p["at"] + Vector3(0, 0, 2)) and t.land.free_tile(front) and t.land.room.solids.hit(p["at"] + Vector3(0, 0, 1.9), 0.0).is_empty() and Parts.clear_of(t, p["at"] + Vector3(0, 0, 1.75))))
 	for n in DRAWINGS: # Birbirinden uzak üç duvar.
 		var fresh := pool.filter(func(p: Dictionary) -> bool: return pictures.all(func(q: Dictionary) -> bool: return t.land.flat(q["sus"]["at"], p["at"]) > 9.0))
 		if fresh.is_empty():
@@ -159,13 +165,12 @@ func _bell() -> void:
 	var way: Array = t.road()
 	if way.size() < 8:
 		return
-	var at: Vector3 = t.corner(way, 0.42, 0.75)
+	var at: Vector3 = t.corner(way, 0.42, 0.75, [[Vector3(0, 0, -0.3), 0.42]])
 	if at == Vector3.INF:
 		return
 	bell = {"at": at, "sayi": 0, "parla": 0.0, "t": -1.0}
 	t.land.prop("MDL_105:zil_yeri", at + Vector3(0, 0, -0.3), t.rng.randf_range(-0.1, 0.1))
 	t.land.keep(t.land.room.tile_at(at), true)
-	t.land.room.solids.add(at + Vector3(0, 0, -0.3), 0.42)
 	t.add("ZIL", at + Vector3(0, 0, 0.6), _press, func() -> bool: return bell["t"] < 0.0)
 
 ## Basınca ses çıkmaz; uzakta bir zil çalar, bir kapı açılır, ışığı yere düşer, kimse çıkmaz.
@@ -200,6 +205,7 @@ func _prints() -> void:
 				prints.append({"at": at, "yon": atan2(dir.x, -dir.z), "nem": 1.0, "yan": left})
 
 func tick(delta: float) -> void:
+	shovels.tick(delta)
 	for order in orders:
 		_turn(order, delta)
 	if not pictures.is_empty():
@@ -217,6 +223,7 @@ func tick(delta: float) -> void:
 			step["nem"] = maxf(step["nem"] - delta / DRY, 0.0)
 
 func draw(s: Node3D, delta: float) -> void:
+	shovels.draw(s)
 	var here: Vector3 = t.land.player.position
 	var budget := int(t.cfg["iz_en_cok"])
 	for step in prints:

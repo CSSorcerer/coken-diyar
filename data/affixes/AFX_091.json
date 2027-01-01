@@ -1,0 +1,16 @@
+{
+ "id": "AFX_091",
+ "ad": "Titremeyen Elin",
+ "tur": "son",
+ "grup": "kritik",
+ "stat": "kritik",
+ "min": 0.08,
+ "max": 0.1,
+ "seviye": 37,
+ "yuvalar": [
+  "silah",
+  "eldiven",
+  "yuzuk"
+ ],
+ "siklik": 5
+}

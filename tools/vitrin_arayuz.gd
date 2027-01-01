@@ -68,6 +68,15 @@ func _open(what: String) -> void:
 				ui.get_node("Agac").select({"CHR_001": "SKL_001", "CHR_002": "SKL_110", "CHR_004": "SKL_190", "CHR_005": "SKL_221"}.get(main.class_id, "SKL_141"))
 			elif what == "yetenek3":
 				ui.get_node("Agac").select({"CHR_001": "SKL_036", "CHR_002": "SKL_117", "CHR_004": "SKL_196", "CHR_005": "SKL_237"}.get(main.class_id, "SKL_157"))
+		"sifirla", "sifirla2": # Altınla puan sıfırlama: önce bedel, sonra kâğıttan kalkan izler.
+			main.hero.reset_used = true
+			main.inventory.gold = 90000
+			for id: String in ["SKL_019", "SKL_030", "SKL_032", "SKL_001"]:
+				main.skill_view.book.raise(id, 1)
+			ui.get_node("Agac").toggle()
+			if what == "sifirla2":
+				ui.get_node("Agac")._reset()
+				ui.get_node("Agac")._reset()
 		"gorev": main.town.journal.open("")
 		"gorev2": main.town.journal.open("QST_004")
 		"satici", "sandik": main.town.screen.open(what)

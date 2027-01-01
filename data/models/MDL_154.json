@@ -1,0 +1,19 @@
+{
+ "id": "MDL_154",
+ "ad": "Mezarlığın küçük hikâyeleri: çay, ölçü ipi, melek kutusu, kart",
+ "sahip": "MAP_001",
+ "betik": "tools/blender/MDL_154.py",
+ "dosya": "assets/models/MDL_154.glb",
+ "ucgen_butce": 5200,
+ "parcalar": [
+  "bardak",
+  "ip_direk",
+  "ip",
+  "dugum",
+  "kutu",
+  "kapak",
+  "kart",
+  "cukur"
+ ],
+ "not_": "Atlas esya (MDL_035); kendi dokusu yok. Hikâyeler: map/mechanics/tales_road.gd, tales_crypt.gd."
+}

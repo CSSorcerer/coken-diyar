@@ -216,6 +216,7 @@ func _setup_skills() -> void:
 	skill_view.player = player
 	touch.book = book
 	$Ui/Agac.book = book
+	$Ui/Agac.purse = inventory
 	$Ui/Agac.in_town = func() -> bool: return town.inside
 
 func _setup_belt_and_save(denge: Dictionary) -> void:

@@ -1,0 +1,17 @@
+{
+ "id": "AFX_083",
+ "ad": "Son Sözlü",
+ "tur": "on",
+ "grup": "yetenek",
+ "stat": "yetenek_hasar",
+ "min": 0.29,
+ "max": 0.37,
+ "seviye": 48,
+ "yuvalar": [
+  "silah",
+  "yan_el",
+  "baslik",
+  "muska"
+ ],
+ "siklik": 4
+}

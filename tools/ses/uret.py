@@ -10,6 +10,8 @@ import sesler_ocak
 import sesler_gelgit
 import sesler_ocak, sesler_son
 import sesler_zorluk
+import sesler_hikaye1
+import sesler_hikaye3
 import sesler_ekboss
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]

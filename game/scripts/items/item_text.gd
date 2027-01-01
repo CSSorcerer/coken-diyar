@@ -105,7 +105,9 @@ static func lines(item: Dictionary, inventory: RefCounted) -> String:
 	var at := int(item.get("seviye", 1))
 	for effect: Dictionary in [inventory.Growth.effect(data.get("etki", {}), at), Sockets.word_of(item, inventory.items, inventory.words).get("etki", {})]:
 		if not effect.is_empty():
-			out.append(effect_line(effect))
+			out.append(effect_line(effect).replace(". ", ".\n") if data.has("zorluk") else effect_line(effect)) # Uzun kural cümle cümle okunur.
+	if data.has("zorluk"):
+		out.append(_t("UI_FINAL_NOTICE"))
 	if item.has("yuvalar"):
 		out.append(socket_line(item))
 	for need in needs(item, inventory):
@@ -159,7 +161,7 @@ static func effect_line(effect: Dictionary) -> String:
 		if key == "tur":
 			continue
 		var v := float(effect[key])
-		values[key] = "%d%%" % roundi(v * 100.0) if key in ["sans", "oran", "basamak", "esik", "yavas", "hiz"] or (key == "hasar" and v < 1.0) or (key == "can" and v < 1.0) else String.num(v, 1).trim_suffix(".0")
+		values[key] = "%d%%" % roundi(v * 100.0) if key in ["sans", "oran", "basamak", "esik", "yavas", "hiz", "pay", "ceza", "silinen"] or (key == "hasar" and v < 1.0) or (key == "can" and v < 1.0) else String.num(v, 1).trim_suffix(".0")
 	return _t("UI_POWER_" + String(effect["tur"]).to_upper()).format(values)
 
 static func value_text(stat: String, value: float) -> String:

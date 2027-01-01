@@ -10,10 +10,12 @@ signal frozen(at: Vector3)
 
 const Harm := preload("res://game/scripts/enemies/harm.gd")
 const Late := preload("res://game/scripts/combat/powers_late.gd")
+const Final := preload("res://game/scripts/combat/powers_final.gd")
 const AURA_EVERY := 0.25
 
 var active := {}
 var late := Late.new() ## Sonraki perdelerin güçleri.
+var final := Final.new() ## Yalnız Hell'den düşen altı eşyanın güçleri.
 var stats: RefCounted
 var vitals: RefCounted
 var swarm: RefCounted
@@ -29,6 +31,7 @@ var _aura := 0.0
 
 func _init() -> void:
 	late.p = self
+	final.p = self
 
 func has(kind: String) -> bool:
 	return active.has(kind)
@@ -72,7 +75,8 @@ func _chain(from: Vector3, amount: float) -> void:
 		swarm.hit(i, amount)
 
 ## Her atışta: kan bedeli. Öldürmez, 1 canda durur.
-func on_volley() -> void:
+func on_volley(at := Vector3.ZERO) -> void:
+	final.on_act(at)
 	if has("kan_bedeli") and vitals.hp > 1.0:
 		vitals.hp = maxf(vitals.hp - _num("kan_bedeli", "can"), 1.0)
 
@@ -80,6 +84,7 @@ func on_kill(at: Vector3, data: Dictionary, fell: bool) -> void:
 	if vitals.hp > 0.0 and stats.total("oldurme_can") > 0.0:
 		vitals.heal(stats.total("oldurme_can"))
 	late.on_kill(at)
+	final.on_kill(at, data, fell)
 	if has("hasat"):
 		harvest = mini(harvest + 1, int(_num("hasat", "en_cok")))
 		_harvest_left = _num("hasat", "sure")
@@ -101,7 +106,8 @@ func on_block(at: Vector3) -> void:
 	if has("blok_dalgasi"):
 		_blast(at, _num("blok_dalgasi", "yaricap"), stats.value("hasar", _num("blok_dalgasi", "hasar")), "tas", 0.05)
 
-func on_dash(from: Vector3) -> void:
+func on_dash(from: Vector3, to := from) -> void:
+	final.on_dash(from, to)
 	if has("atilma_kolisi"):
 		_blast(from, _num("atilma_kolisi", "yaricap"), stats.value("hasar", _num("atilma_kolisi", "hasar")), "koli", 0.6)
 
@@ -123,10 +129,10 @@ func cheat_death() -> bool:
 ## Hasarın manadan ödenen payı.
 func absorb(amount: float) -> float:
 	if not has("mana_kalkani"):
-		return 0.0
+		return final.absorb(amount)
 	var part := minf(amount * _num("mana_kalkani", "oran"), maxf(vitals.mana, 0.0) * _num("mana_kalkani", "verim")) # Borçtaki mana (Saatçi) kalkan olmaz.
 	vitals.mana -= part / _num("mana_kalkani", "verim")
-	return part
+	return part + final.absorb(amount - part)
 
 func gold_armor() -> float:
 	if not has("altin_zirh") or not purse.is_valid():
@@ -139,12 +145,14 @@ func _later(wait: float, action: Callable) -> void:
 func clear() -> void:
 	_queue.clear()
 	late.clear()
+	final.clear()
 	harvest = 0
 	still = 0.0
 
 func tick(delta: float, at: Vector3, moving: bool) -> void:
 	late.tick(delta, at)
 	still = 0.0 if moving else still + delta
+	final.tick(delta, at)
 	breath_wait = maxf(breath_wait - delta, 0.0)
 	_harvest_left -= delta
 	if _harvest_left <= 0.0:

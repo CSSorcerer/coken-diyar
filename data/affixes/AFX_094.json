@@ -1,0 +1,16 @@
+{
+ "id": "AFX_094",
+ "ad": "Kısa Dakikanın",
+ "tur": "son",
+ "grup": "yetenek_bekleme",
+ "stat": "yetenek_bekleme",
+ "min": -0.18,
+ "max": -0.13,
+ "seviye": 36,
+ "yuvalar": [
+  "yan_el",
+  "baslik",
+  "muska"
+ ],
+ "siklik": 5
+}

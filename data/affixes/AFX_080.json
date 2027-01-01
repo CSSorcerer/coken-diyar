@@ -1,0 +1,17 @@
+{
+ "id": "AFX_080",
+ "ad": "Şafak Değmiş",
+ "tur": "on",
+ "grup": "element",
+ "stat": "isik_hasar",
+ "min": 8,
+ "max": 12,
+ "seviye": 34,
+ "yuvalar": [
+  "silah",
+  "eldiven",
+  "yuzuk",
+  "muska"
+ ],
+ "siklik": 6
+}

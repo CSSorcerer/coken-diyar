@@ -46,8 +46,8 @@ H1-H6 0.21.3'te düzeltildi ([DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md)).
 
 - Eşya kilidi ve satılanı geri alma. (Yapıldı, 0.22.2)
 - Bölgeden çıkarken yerde değerli eşya kaldı uyarısı.
-- 25. seviyenin üstünde yeni ekler.
-- Altınla tekrar yetenek sıfırlama.
+- 25. seviyenin üstünde yeni ekler: yapıldı (AFX_070-099).
+- Altınla tekrar yetenek sıfırlama: yapıldı.
 - Kolla uzun yazı kaydırma, yazı boyu ayarı.
 
 ## Aşama 5: küçük mimari işler

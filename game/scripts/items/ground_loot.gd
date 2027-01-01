@@ -32,6 +32,7 @@ func drop(entry: Dictionary, at: Vector3) -> void:
 	if entry["tur"] == "esya":
 		record["renk"] = ItemText.color(entry["esya"])
 		record["sinif"] = maxi(RANKS.find(entry["esya"]["nadirlik"]), 0)
+		record["damga"] = inventory != null and inventory.items.get(entry["esya"]["item"], {}).has("zorluk") # Final Notice: siyah kenarlı ışık (fx/loot_fx.gd).
 		record["etiket"] = _label(entry["esya"], record["renk"])
 		node.add_child(record["etiket"])
 		if record["sinif"] >= 3:

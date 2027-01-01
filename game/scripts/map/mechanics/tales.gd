@@ -1,9 +1,14 @@
 extends "res://game/scripts/map/mechanics/kind.gd"
-## 4. perdenin dokunulan küçük hikâyeleri (GDD 16: 35-43). Bölge mekaniği gibi çalışır ama oyunu değiştirmez; konağa yakın durunca düğme çıkar.
+## Bölgelerin dokunulan küçük hikâyeleri (GDD 16). Bölge mekaniği gibi çalışır ama oyunu değiştirmez; yanında durunca düğme çıkar.
 ## Hikâyeler iki dosyadadır: tales_city.gd (kedi, çamaşır, heykel), tales_brass.gd (emir, resimler, numara, zil, ayak izleri).
+## Yeni bölge: SETS'e satır, `begin(host) tick(delta) draw(s, delta)` taşıyan dosya; istenirse `blow heat chill clear`. `struck` yazan dosyada (4. perde) saat duyulur.
 ## Büyük Saat da buradan duyulur: vurmaya yeltenir, vuramaz. Kahraman tek cümle söyler, ipteki çamaşır bir an sallanır.
 
-const SETS := {"sehir": "tales_city", "ocak": "tales_brass", "kule": "tales_brass", "kayip": "tales_lost"}
+const SETS := {"mezarlik": "tales_road", "zindan": "tales_crypt",
+	"orman": "tales_forest", "kovuk": "tales_hollow", "okuma_halkasi": "tales_ring",
+	"maden": "tales_mine", "damar": "tales_vein",
+	"sehir": "tales_city", "ocak": "tales_brass", "kule": "tales_brass", "kayip": "tales_lost", "kadran_ustu": "tales_desk"}
+const Parts := preload("res://game/scripts/map/mechanics/tales_parts.gd")
 const Glow := preload("res://game/scripts/fx/glow.gd")
 
 var spots: Array[Dictionary] = [] ## {"ad", "at", "is": Callable, "hazir": Callable?}: dokunulacak yerler.
@@ -24,10 +29,25 @@ func settle() -> void:
 	tale.begin(self)
 
 func clear() -> void:
+	if tale and tale.has_method("clear"):
+		tale.clear()
 	spots.clear()
 	close = {}
 	tale = null
 	_later.clear()
+
+## Darbe, ateş ve soğuk hikâyeye de değer.
+func blow(at: Vector3, radius: float) -> void:
+	if tale and tale.has_method("blow"):
+		tale.blow(at, radius)
+
+func heat(at: Vector3, radius: float) -> void:
+	if tale and tale.has_method("heat"):
+		tale.heat(at, radius)
+
+func chill(at: Vector3, radius: float) -> void:
+	if tale and tale.has_method("chill"):
+		tale.chill(at, radius)
 
 func add(tag: String, at: Vector3, work: Callable, ready := Callable()) -> void:
 	spots.append({"ad": tag, "at": at, "is": work, "hazir": ready})
@@ -44,7 +64,7 @@ func tick(delta: float) -> void:
 			best = gap
 			close = spot
 	_strike -= delta
-	if _strike <= 0.0:
+	if _strike <= 0.0 and tale.has_method("struck"):
 		_strike = rng.randf_range(cfg["saat_ara"][0], cfg["saat_ara"][1])
 		strike()
 	tale.tick(delta)
@@ -108,19 +128,28 @@ func move(item: Dictionary, pose: Transform3D) -> void:
 	land.room.painted.layers.move(item, pose)
 
 ## Yola yakın ama yolun dışında, çevresi boş bir karo; yoksa INF.
-func corner(way: Array, share: float, wide: float) -> Vector3:
-	var best := Vector3.INF
-	var cost := INF
+## `rounds`: kurulacak şeyin çarpma daireleri; komşu karoyu tıkayacak yer seçilmez (tales_parts.gd seat).
+func corner(way: Array, share: float, wide: float, rounds: Array = []) -> Vector3:
 	var aim: Vector3 = way[int((way.size() - 1) * share)]
-	for tile: int in land.room.grid.state.size():
+	var pool: Array = range(land.room.grid.state.size()).filter(func(tile: int) -> bool:
 		var at: Vector3 = land.room.tile_center(tile)
-		if not land.free_tile(tile) or way.has(at) or land.flat(at, land.main.start_at) < 8.0 or land.flat(at, land.main.exit_at) < 6.0 or not land.room.solids.hit(at, wide).is_empty() or not _open_front(tile):
-			continue
-		var gap: float = land.flat(at, aim)
-		if gap < cost:
-			cost = gap
-			best = at
-	return best
+		return land.free_tile(tile) and not way.has(at) and land.flat(at, land.main.start_at) >= 8.0 and land.flat(at, land.main.exit_at) >= 6.0 and land.room.solids.hit(at, wide).is_empty() and _open_front(tile))
+	return seated(pool, func(at: Vector3) -> float: return land.flat(at, aim), rounds)
+
+## Karolardan `cost`u en küçük olup daireleri kimseyi tıkamayan; yoksa INF.
+func seated(pool: Array, cost: Callable, rounds: Array) -> Vector3:
+	while not pool.is_empty():
+		var best: int = pool[0]
+		var least: float = cost.call(land.room.tile_center(best))
+		for tile: int in pool:
+			var price: float = cost.call(land.room.tile_center(tile))
+			if price < least:
+				least = price
+				best = tile
+		if rounds.is_empty() or Parts.seat(land, best, rounds):
+			return land.room.tile_center(best)
+		pool.erase(best)
+	return Vector3.INF
 
 ## Kamera tarafı açık mı: önündeki sütun hikâyeyi örtmesin.
 func _open_front(tile: int) -> bool:

@@ -4217,5 +4217,181 @@
  "SET_010": {
   "ad": "Ayarcı Çırağı",
   "status": "active"
+ },
+ "AFX_070": {
+  "ad": "Kapı Kıran",
+  "status": "active"
+ },
+ "AFX_071": {
+  "ad": "Cevapsız",
+  "status": "active"
+ },
+ "AFX_072": {
+  "ad": "Israrcı",
+  "status": "active"
+ },
+ "AFX_073": {
+  "ad": "Demir Ökçeli",
+  "status": "active"
+ },
+ "AFX_074": {
+  "ad": "Taş Yaran",
+  "status": "active"
+ },
+ "AFX_075": {
+  "ad": "Tonozlu",
+  "status": "active"
+ },
+ "AFX_076": {
+  "ad": "Mühürlü Kapı",
+  "status": "active"
+ },
+ "AFX_077": {
+  "ad": "Kuyu Dibi",
+  "status": "active"
+ },
+ "AFX_078": {
+  "ad": "Ocak Beslemesi",
+  "status": "active"
+ },
+ "AFX_079": {
+  "ad": "Gök Buzu",
+  "status": "active"
+ },
+ "AFX_080": {
+  "ad": "Şafak Değmiş",
+  "status": "active"
+ },
+ "AFX_081": {
+  "ad": "Mezar Rutubeti",
+  "status": "active"
+ },
+ "AFX_082": {
+  "ad": "Çok Okunmuş",
+  "status": "active"
+ },
+ "AFX_083": {
+  "ad": "Son Sözlü",
+  "status": "active"
+ },
+ "AFX_084": {
+  "ad": "Eski Yolun",
+  "status": "active"
+ },
+ "AFX_085": {
+  "ad": "On Üçüncünün",
+  "status": "active"
+ },
+ "AFX_086": {
+  "ad": "Ateşçinin",
+  "status": "active"
+ },
+ "AFX_087": {
+  "ad": "Gece Vardiyasının",
+  "status": "active"
+ },
+ "AFX_088": {
+  "ad": "Lamba Hemşiresinin",
+  "status": "active"
+ },
+ "AFX_089": {
+  "ad": "Toplayıcının",
+  "status": "active"
+ },
+ "AFX_090": {
+  "ad": "Sağ Salim Varışın",
+  "status": "active"
+ },
+ "AFX_091": {
+  "ad": "Titremeyen Elin",
+  "status": "active"
+ },
+ "AFX_092": {
+  "ad": "Son Vuruşun",
+  "status": "active"
+ },
+ "AFX_093": {
+  "ad": "Cenazecinin",
+  "status": "active"
+ },
+ "AFX_094": {
+  "ad": "Kısa Dakikanın",
+  "status": "active"
+ },
+ "AFX_095": {
+  "ad": "Açılmamış",
+  "status": "active"
+ },
+ "AFX_096": {
+  "ad": "Sıcak Tabağın",
+  "status": "active"
+ },
+ "AFX_097": {
+  "ad": "Ölü Mektubun",
+  "status": "active"
+ },
+ "AFX_098": {
+  "ad": "Tıka Basa",
+  "status": "active"
+ },
+ "AFX_099": {
+  "ad": "Son Kilometrenin",
+  "status": "active"
+ },
+ "MDL_156": {
+  "ad": "2. perde çevre hikâyeleri",
+  "status": "active"
+ },
+ "MDL_153": {
+  "ad": "Yol kenarı: on iki çift çizme ve zarf",
+  "status": "active"
+ },
+ "MDL_154": {
+  "ad": "Mezarlığın küçük hikâyeleri: çay, ölçü ipi, melek kutusu, kart",
+  "status": "active"
+ },
+ "MDL_161": {
+  "ad": "3. perdenin küçük hikâye parçaları",
+  "status": "active"
+ },
+ "SFX_366": {
+  "ad": "taşa parmak boğumuyla vuruş",
+  "status": "active"
+ },
+ "SFX_367": {
+  "ad": "lahdin içinden tek vuruş: boğuk, ağır, tozlu",
+  "status": "active"
+ },
+ "SFX_377": {
+  "ad": "boş kafesten üç nota: şarkının kalan başı",
+  "status": "active"
+ },
+ "SFX_378": {
+  "ad": "kafes kırıldı: iki nota, daha kısa ve alçak",
+  "status": "active"
+ },
+ "ITM_240": {
+  "ad": "Son İhtar",
+  "status": "active"
+ },
+ "ITM_241": {
+  "ad": "İmzasız Kaput",
+  "status": "active"
+ },
+ "ITM_242": {
+  "ad": "Böyle Bir Adres Yok",
+  "status": "active"
+ },
+ "ITM_243": {
+  "ad": "Üçüncü Deneme",
+  "status": "active"
+ },
+ "ITM_244": {
+  "ad": "Açılmadan Dönen",
+  "status": "active"
+ },
+ "ITM_245": {
+  "ad": "Son Toplama",
+  "status": "active"
  }
 }

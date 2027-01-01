@@ -55,6 +55,7 @@ var mind: Array[Dictionary] = [] ## Davranış hafızası: tam can, sıra, siper
 var packs := {} ## Öbek -> ortak akıl.
 var omens: Array[Dictionary] = [] ## Önceden belli olan küçük darbeler (mind.gd).
 var blow := {} ## Son karedeki en ağır darbenin türü ve etkisi (harm.gd).
+var decoy := Vector3.INF ## Adressiz: sürü kahramanı burada sanır (combat/powers_final.gd).
 var hero_way := Vector3.ZERO ## Kahramanın hızı.
 var land: Node3D ## Bölge mekaniği (map/mechanics/mechanics.gd); testte boş.
 var world: RefCounted ## Çevre: mezar, fener, tuzak (surroundings.gd); testte boş.
@@ -155,7 +156,7 @@ func tick(delta: float, player_pos: Vector3, _minutes: float) -> float:
 	hit = Harm.heavier(self, hit, BossBrain.move_slams(self, delta, player_pos), {})
 	return Mind.move_omens(self, delta, player_pos, hit)
 
-func damage_of(i: int) -> float: return 0.0 if mind[i].has("kopya") else float(defs[kind[i]]["hasar"]) * float(RANKS[champion[i]]["hasar"]) * damage_power * (1.25 if mind[i].has("cosku") else 1.0) * float(mind[i].get("vurus_kat", 1.0))
+func damage_of(i: int) -> float: return 0.0 if mind[i].has("kopya") else float(defs[kind[i]]["hasar"]) * float(RANKS[champion[i]]["hasar"]) * damage_power * (1.25 if mind[i].has("cosku") else 1.0) * float(mind[i].get("vurus_kat", 1.0)) * float(mind[i].get("kapi_kat", 1.0))
 
 ## Gövdenin sıradan canavardan fazlası (boss).
 func girth(i: int) -> float: return maxf(float(defs[kind[i]].get("yaricap", RADIUS)) - RADIUS, 0.0)
@@ -243,6 +244,7 @@ func clear() -> void:
 	for list: Variant in [shots, slams, omens, packs, clouds, signs, breath, springs]:
 		list.clear()
 	boss_moves = 0
+	decoy = Vector3.INF
 
 ## Boss'un sırası; yoksa -1.
 func boss_index() -> int:

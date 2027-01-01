@@ -1,0 +1,15 @@
+{
+ "id": "AFX_092",
+ "ad": "Son Vuruşun",
+ "tur": "son",
+ "grup": "kritik_hasar",
+ "stat": "kritik_hasar",
+ "min": 0.42,
+ "max": 0.56,
+ "seviye": 42,
+ "yuvalar": [
+  "silah",
+  "muska"
+ ],
+ "siklik": 5
+}

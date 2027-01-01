@@ -1,0 +1,14 @@
+{
+ "id": "AFX_070",
+ "ad": "Kapı Kıran",
+ "tur": "on",
+ "grup": "hasar",
+ "stat": "hasar",
+ "min": 0.42,
+ "max": 0.52,
+ "seviye": 33,
+ "yuvalar": [
+  "silah"
+ ],
+ "siklik": 5
+}

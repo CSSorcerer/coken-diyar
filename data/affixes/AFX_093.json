@@ -1,0 +1,16 @@
+{
+ "id": "AFX_093",
+ "ad": "Cenazecinin",
+ "tur": "son",
+ "grup": "oldurme_can",
+ "stat": "oldurme_can",
+ "min": 5,
+ "max": 7,
+ "seviye": 40,
+ "yuvalar": [
+  "silah",
+  "muska",
+  "kemer"
+ ],
+ "siklik": 5
+}

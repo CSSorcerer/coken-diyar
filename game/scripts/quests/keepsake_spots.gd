@@ -42,6 +42,10 @@ func find(kind: String, nth := 0, total := 1) -> Vector3:
 			if room.tile_center(i).distance_to(main.start_at) > 22.0:
 				pool.append(room.tile_center(i))
 	pool = pool.filter(func(at: Vector3) -> bool: return _allowed(at))
+	var tales: RefCounted = main.traps.land.by.get("hikaye")
+	if tales: # Hikâyenin düğmesi görev nesnesininkinin altında kalmasın.
+		var clear := pool.filter(func(at: Vector3) -> bool: return tales.spots.all(func(spot: Dictionary) -> bool: return spot["at"].distance_to(at) > 3.4))
+		pool = clear if not clear.is_empty() else pool
 	return pool[rng.randi_range(0, pool.size() - 1)] if not pool.is_empty() else Vector3.INF
 
 ## Bölgenin makaslı ray hatları (map/traps_rail.gd), hep aynı sırayla.
@@ -54,11 +58,17 @@ func rail_trap(at: Vector3) -> Dictionary:
 			return trap
 	return {}
 
+## Dokunulan hikâyenin (map/mechanics/tales.gd) yanı mı: iki düğme üst üste binmesin.
+func _by_tale(at: Vector3) -> bool:
+	return main.traps.land.by.has("hikaye") and main.traps.land.by["hikaye"].spots.any(func(s: Dictionary) -> bool: return Vector2(s["at"].x - at.x, s["at"].z - at.z).length() < 3.8)
+
 func _allowed(at: Vector3) -> bool:
 	var room: Node3D = main.room
 	if absf(at.x) >= room.grid.width * room.tile_size * 0.5 - 0.5 or absf(at.z) >= room.grid.height * room.tile_size * 0.5 - 0.5:
 		return false
 	if not room.is_solid(at) or not room.solids.hit(at, 0.05).is_empty() or at.distance_to(main.start_at) < APART or at.distance_to(main.exit_at) < 4.0:
+		return false
+	if _by_tale(at):
 		return false
 	# Bulunanların izi de yer tutar: aynı mezara iki kez gidilmez.
 	return host.get_children().all(func(n: Node3D) -> bool: return n.position.distance_to(at) > APART or n.is_queued_for_deletion())
@@ -144,7 +154,7 @@ func _at_wall(rng: RandomNumberGenerator) -> Vector3:
 				var back: int = i - room.grid.width
 				if back < 0 or room.grid.state[back] != TileGrid.SUTUN or room.grid.state[i] != TileGrid.SAGLAM or at.distance_to(main.start_at) < APART or at.distance_to(main.exit_at) < 4.0:
 					continue
-				if not room.is_solid(at) or strict and (road().has(at) or _crowded(at)) or not room.solids.hit(at, 0.0).is_empty():
+				if not room.is_solid(at) or strict and (road().has(at) or _crowded(at)) or not room.solids.hit(at, 0.0).is_empty() or _by_tale(at):
 					continue
 				if host.get_children().all(func(n: Node3D) -> bool: return n.position.distance_to(at) > apart or n.is_queued_for_deletion()):
 					pool.append(at)

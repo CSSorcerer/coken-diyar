@@ -1,0 +1,15 @@
+{
+ "id": "AFX_072",
+ "ad": "Israrcı",
+ "tur": "on",
+ "grup": "hasar",
+ "stat": "hasar",
+ "min": 0.22,
+ "max": 0.32,
+ "seviye": 36,
+ "yuvalar": [
+  "muska",
+  "yuzuk"
+ ],
+ "siklik": 4
+}

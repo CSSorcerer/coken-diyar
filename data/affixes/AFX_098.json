@@ -1,0 +1,16 @@
+{
+ "id": "AFX_098",
+ "ad": "Tıka Basa",
+ "tur": "on",
+ "grup": "koli",
+ "stat": "koli_hasar",
+ "min": 0.31,
+ "max": 0.5,
+ "seviye": 33,
+ "yuvalar": [
+  "yan_el",
+  "kemer",
+  "eldiven"
+ ],
+ "siklik": 5
+}

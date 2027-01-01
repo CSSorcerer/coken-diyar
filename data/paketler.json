@@ -23,6 +23,9 @@
    "assets/models/MDL_062.glb",
    "assets/textures/guve_renk.jpg",
    "assets/textures/guve_kabartma.png",
+   "assets/models/MDL_154.glb",
+   "assets/textures/esya_renk.jpg",
+   "assets/textures/esya_kabartma.png",
    "assets/audio/MUS_003.ogg",
    "assets/audio/MUS_005.ogg",
    "assets/audio/MUS_008.ogg",
@@ -57,7 +60,12 @@
    "assets/audio/SFX_054.ogg",
    "assets/audio/SFX_054_2.ogg",
    "assets/audio/SFX_054_3.ogg",
-   "assets/audio/SFX_055.ogg"
+   "assets/audio/SFX_055.ogg",
+   "assets/audio/SFX_366.ogg",
+   "assets/audio/SFX_366_2.ogg",
+   "assets/audio/SFX_366_3.ogg",
+   "assets/audio/SFX_367.ogg",
+   "assets/audio/SFX_367_2.ogg"
   ]
  },
  "2": {
@@ -97,6 +105,7 @@
    "assets/models/MDL_104.glb",
    "assets/textures/konak_renk.jpg",
    "assets/textures/konak_kabartma.png",
+   "assets/models/MDL_156.glb",
    "assets/audio/SFX_121.ogg",
    "assets/audio/SFX_121_2.ogg",
    "assets/audio/SFX_122.ogg",
@@ -166,6 +175,7 @@
    "assets/models/MDL_089.glb",
    "assets/textures/ustabasi_renk.jpg",
    "assets/textures/ustabasi_kabartma.png",
+   "assets/models/MDL_161.glb",
    "assets/audio/SFX_127.ogg",
    "assets/audio/SFX_127_2.ogg",
    "assets/audio/SFX_127_3.ogg",
@@ -203,7 +213,9 @@
    "assets/audio/SFX_180.ogg",
    "assets/audio/SFX_180_2.ogg",
    "assets/audio/SFX_181.ogg",
-   "assets/audio/SFX_182.ogg"
+   "assets/audio/SFX_182.ogg",
+   "assets/audio/SFX_377.ogg",
+   "assets/audio/SFX_378.ogg"
   ]
  },
  "4": {

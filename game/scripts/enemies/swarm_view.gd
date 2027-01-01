@@ -135,7 +135,12 @@ func _build_shade() -> void:
 func _process(delta: float) -> void:
 	if player == null:
 		return
-	var hit := swarm.tick(delta, player.position, 0.0)
+	var lost := swarm.decoy != Vector3.INF
+	var hit := swarm.tick(delta, swarm.decoy if lost else player.position, 0.0)
+	if lost: # Darbe eski adrese indi: kahramana hiçbir şey ulaşmaz.
+		hit = 0.0
+		swarm.breath.clear()
+		swarm.tug = Vector3.ZERO
 	Harm.strike_hero(player, swarm, hit, hurt_invuln)
 	_draw_swarm(delta)
 

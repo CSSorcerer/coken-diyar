@@ -1,0 +1,17 @@
+{
+ "id": "AFX_082",
+ "ad": "Çok Okunmuş",
+ "tur": "on",
+ "grup": "yetenek",
+ "stat": "yetenek_hasar",
+ "min": 0.22,
+ "max": 0.29,
+ "seviye": 34,
+ "yuvalar": [
+  "silah",
+  "yan_el",
+  "baslik",
+  "muska"
+ ],
+ "siklik": 5
+}

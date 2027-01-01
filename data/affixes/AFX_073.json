@@ -1,0 +1,14 @@
+{
+ "id": "AFX_073",
+ "ad": "Demir Ökçeli",
+ "tur": "on",
+ "grup": "silah",
+ "stat": "silah_hasari",
+ "min": 9,
+ "max": 12,
+ "seviye": 36,
+ "yuvalar": [
+  "silah"
+ ],
+ "siklik": 5
+}

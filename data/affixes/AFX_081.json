@@ -1,0 +1,17 @@
+{
+ "id": "AFX_081",
+ "ad": "Mezar Rutubeti",
+ "tur": "on",
+ "grup": "element",
+ "stat": "zehir_hasar",
+ "min": 14,
+ "max": 21,
+ "seviye": 36,
+ "yuvalar": [
+  "silah",
+  "eldiven",
+  "yuzuk",
+  "muska"
+ ],
+ "siklik": 6
+}

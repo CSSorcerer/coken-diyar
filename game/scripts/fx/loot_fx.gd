@@ -132,6 +132,11 @@ func _shine(drop: Dictionary, at: Vector3, t: float) -> void:
 		var tall := 4.6 * rise
 		out.now(Sprites.BEAM, Sprites.STAND, at, 1.0, tall, Color(tint, 1.0 * breath), 1.0)
 		out.now(Sprites.BEAM, Sprites.STAND, at, 0.4 + 0.08 * sin(t * 3.1), tall * 0.75, Color(tint.lightened(0.5), 0.8), 1.0)
+		if drop.get("damga", false): # Siyah kenarlı zarf gibi: ışığın iki yanı kara, tabanında ağır dönen damga.
+			for side: float in [-0.42, 0.42]:
+				out.now(Sprites.BEAM, Sprites.STAND, at + Vector3(side, 0, 0.02), 0.34, tall * 0.92, Color(0.01, 0.01, 0.02, 0.95 * breath), 0.0)
+			out.now(Sprites.RING, Sprites.FLAT, at + Vector3(0, 0.15, 0), 2.5, 2.5, Color(0.01, 0.01, 0.02, 0.95 * rise), 0.0, t * -0.2)
+			out.now(Sprites.SIGIL, Sprites.FACE, at + Vector3(0, 1.75 + sin(t * 1.7) * 0.06, 0.05), 0.8, 0.8, Color(1.0, 0.95, 0.85, 0.95 * rise), 1.0, 0.2)
 		if s.rng.randf() < 0.05:
 			out.fly(Sprites.SPARK, Sprites.FACE, at + Vector3(s.rng.randf_range(-0.3, 0.3), 0.2, 0), Vector3(0, 1.1, 0), 1.8, 0.24, 0.06, Color(tint.lightened(0.3), 1.0), 1.0, 0.0, 0.2, 2.0)
 

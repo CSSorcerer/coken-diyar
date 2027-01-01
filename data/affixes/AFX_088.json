@@ -1,0 +1,21 @@
+{
+ "id": "AFX_088",
+ "ad": "Lamba Hemşiresinin",
+ "tur": "son",
+ "grup": "direnc_isik",
+ "stat": "direnc_isik",
+ "min": 0.18,
+ "max": 0.26,
+ "seviye": 32,
+ "yuvalar": [
+  "zirh",
+  "baslik",
+  "yan_el",
+  "eldiven",
+  "kemer",
+  "ayakkabi",
+  "yuzuk",
+  "muska"
+ ],
+ "siklik": 4
+}

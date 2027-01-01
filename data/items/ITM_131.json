@@ -22,5 +22,6 @@
  },
  "gerekli_seviye": 5,
  "gerekli_guc": 10,
- "set": "SET_002"
+ "set": "SET_002",
+ "kahraman": "CHR_001"
 }

@@ -17,6 +17,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
+	add_to_group("harita")
 
 func setup(main_node: Node) -> void:
 	main = main_node

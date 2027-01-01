@@ -116,13 +116,17 @@ func _build() -> void:
 		_hook(b, item, {"sira": i}))
 	var purse := [inventory.gold, inventory.scrolls, inventory.portals]
 	for k in 3:
-		Kit.label(stage, str(purse[k]), Vector2(98 + k * 142, 592), 24)
-		Kit.label(stage, tr(["UI_GOLD", "UI_SCROLL_ID", "UI_SCROLL_TP"][k]), Vector2(42 + k * 142, 636), 18, "Soluk", Kit.FADED, 134.0)
+		Kit.label(stage, str(purse[k]), Vector2(98 + k * 142, 592 - _purse_up()), 24)
+		Kit.label(stage, tr(["UI_GOLD", "UI_SCROLL_ID", "UI_SCROLL_TP"][k]), Vector2(42 + k * 142, 636 - _purse_up()), 18, "Soluk", Kit.FADED, 134.0)
 	Detail.build(self, stage, _item_of(_selected), _selected.has("yuva"))
 
 func _mark(b: Button, what: Dictionary) -> void:
 	if what == _selected:
 		_board.selected = b
+
+## Telefonda büyüyen iki satırlı tomar adı çerçevenin dikişine inmesin diye kese satırı yükselir.
+func _purse_up() -> int:
+	return 20 if Kit.phone and Kit.Legible.zoom > 1.0 else 0
 
 ## Tür süzgeci: hepsi, silah, zırh, takı, taş ve rün.
 func _tabs(stage: Control) -> void:
@@ -149,9 +153,9 @@ func _paint(ci: Control) -> void:
 	Kit.nine(ci, "kagit", Rect2(494, 384, 736, 326))
 	Kit.draw(ci, "boy", Rect2(108, 72, 262, 328), Color(0.66, 0.60, 0.66, 0.85))
 	for k in 6:
-		Kit.draw(ci, "ip", Rect2(48 + k * 66, 552, 66, 14))
+		Kit.draw(ci, "ip", Rect2(48 + k * 66, 552 - _purse_up() / 2, 66, 14))
 	for k in 3:
-		Kit.draw_fit(ci, ["altin", "tomar", "tomar_donus"][k], Rect2(42 + k * 142, 578, 54, 54))
+		Kit.draw_fit(ci, ["altin", "tomar", "tomar_donus"][k], Rect2(42 + k * 142, 578 - _purse_up(), 54, 54))
 	Kit.draw(ci, "damga", Rect2(1084, 404, 116, 116), Color(Kit.WAX, 0.35))
 
 ## Fare: üstüne gelince bilgi, sağ tık kuşan / tanımla / çıkar, orta tık (ya da L) kilitle, sürükle taşı.

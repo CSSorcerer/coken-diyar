@@ -47,11 +47,15 @@ func _paint(ci: Control) -> void:
 	ci.draw_texture_rect_region(Kit.ATLAS, Rect2(212, 446, 300 * part, 22), Rect2(Kit.slice("yol_isik").position, Kit.slice("yol_isik").size * Vector2(part, 1)))
 	Kit.draw(ci, "yuruyen_2", Rect2(212 + 300 * part - 22, 412, 44, 44))
 	for k in 4:
-		Kit.draw_fit(ci, VALUES[k][0], Rect2(208 + (k % 2) * 160, (500 if Kit.phone else 506) + (k / 2) * (66 if Kit.phone else 76), 52, 58))
+		Kit.draw_fit(ci, VALUES[k][0], Rect2(208 + (k % 2) * 160, (500 if Kit.phone or _step() < 76 else 506) + (k / 2) * _step(), 52, 58))
 	for k in 4:
 		Kit.draw_fit(ci, Hero.ATTRIBUTES[k], Rect2(580, 158 + k * 118, 76, 84))
 	for k in 5:
 		Kit.draw(ci, "murekkep_%d" % (k % 4), Rect2(580 + k * 96, 138, 100, 10), Color(Kit.INK, 0.55))
+
+## Altta hem kat hem zorluk satırı varsa dört değer sıkışır.
+func _step() -> int:
+	return 66 if Kit.phone or (hero.journey.kat > 0 and hero.difficulty != "normal") else 76
 
 func _build() -> void:
 	_panel = Kit.screen(self)
@@ -65,7 +69,7 @@ func _build() -> void:
 	var h: RefCounted = hero.health
 	var values := [roundi(weapon_damage.call()) if weapon_damage.is_valid() else 0, roundi(h.armor + h.extra_armor), roundi(h.max_hp), roundi(h.max_mana)]
 	for k in 4:
-		var at := Vector2(266 + (k % 2) * 160, (500 if Kit.phone else 506) + (k / 2) * (66 if Kit.phone else 76))
+		var at := Vector2(266 + (k % 2) * 160, (500 if Kit.phone or _step() < 76 else 506) + (k / 2) * _step())
 		Kit.label(stage, str(values[k]), at, 24, "Murekkep")
 		Kit.bound(Kit.label(stage, tr(VALUES[k][1] if k < 3 else hero.base.get("kaynak", {}).get("ad", VALUES[k][1])), at + Vector2(0, 28), 18, "Murekkep", Color(Kit.INK, 0.7)), at.x + 100.0)
 	if hero.difficulty != "normal": # Kaçıncı deneme olduğu ve dirence bindirdiği ceza.

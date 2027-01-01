@@ -68,6 +68,7 @@ func setup(main_node: Node3D) -> void:
 
 func _dodge() -> void:
 	speech.dodge = main.town.talk_button
+	speech.below = main.town.quest_button
 
 func _setup_quests() -> void:
 	var quests: RefCounted = main.quests

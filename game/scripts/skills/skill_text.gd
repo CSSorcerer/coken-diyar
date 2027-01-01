@@ -3,11 +3,12 @@ extends RefCounted
 ## summary() açıklama, lines() satırlar, synergies() güç aldıkları.
 
 const Engine_ := preload("res://game/scripts/skills/engine.gd")
+const Mates := preload("res://game/scripts/skills/kinds/yoldas.gd")
 const Status := preload("res://game/scripts/skills/status.gd")
 const Difficulty := preload("res://game/scripts/core/difficulty.gd")
 ## Veri alanı -> [metin anahtarı, biçim]. m: metre, sn: saniye, %: yüzde, "": sayı.
 const ROWS := [["mana", "MANA", ""], ["bekleme", "BEKLEME", "sn"], ["sure", "SURE", "sn"], ["yaricap", "YARICAP", "m"], ["mesafe", "MESAFE", "m"],
-	["menzil", "MENZIL", "m"], ["adet", "ADET", "tam"], ["ara", "ARA", "sn"], ["kalkan", "KALKAN", "tam"], ["geri", "GERI", "%"], ["hak", "HAK", "tam"],
+	["menzil", "MENZIL", "m"], ["adet", "ADET", "tam"], ["ara", "ARA", "sn2"], ["kalkan", "KALKAN", "tam"], ["geri", "GERI", "%"], ["hak", "HAK", "tam"],
 	["en_cok_kurulu", "KURULU", "tam"], ["hizlanma", "HIZLANMA", "%"], ["sifa", "SIFA", "%"], ["odeme", "ODEME", "tam"], ["geri_mana", "GERI_MANA", "ondalik"], ["sayac", "FITIL", "sn"],
 	["can", "CAN", "tam"], ["dogus_sn", "DOGUS", "sn"], ["patla_yaricap", "PATLA", "m"], ["kalkan_oran", "PERDE", "%"], ["iyilestir", "SIFA", "%"], ["kor", "KOR", "%"], ["pay", "PAY", "%"],
 	["azalt", "AZALT", "%"], ["seker", "SEKER", "tam"], ["donmusa_carpan", "KIRIK", "%"], ["biriktir", "BIRIKTIR", "tam"], ["iyilestir_sn", "SIFA_SN", "%"],
@@ -25,6 +26,8 @@ static func _shape(value: float, form: String) -> String:
 	match form:
 		"sn":
 			return "%s %s" % [String.num(value, 1).trim_suffix(".0"), _t("UI_SK_SN")]
+		"sn2":
+			return "%s %s" % [String.num(snappedf(value, 0.01)), _t("UI_SK_SN")]
 		"m":
 			return "%s %s" % [String.num(value, 1).trim_suffix(".0"), _t("UI_SK_M")]
 		"%":
@@ -36,12 +39,16 @@ static func _shape(value: float, form: String) -> String:
 	return str(roundi(value))
 
 ## Kuşanılanın yeteneğe kattığı: yazıdaki sayı, kullanınca olanla aynı olsun (skill_book.gd: reach, wait_of, _throw; yoldas.gd, engine.gd).
-static func _worn(book: RefCounted, s: Dictionary, key: String, value: float) -> float:
+static func _worn(book: RefCounted, s: Dictionary, key: String, value: float, rank: int) -> float:
 	var stats: RefCounted = book.stats
 	var kind: String = s.get("davranis", "")
 	if key in SCALED or key == "menzil" and kind in ["kanal", "nefes"]:
 		return stats.value("alan", value) * (1.0 + (stats.total("nara") if key == "yaricap" and kind in ["nova", "aura", "patlama"] else 0.0))
 	match key:
+		"menzil": # Mermi verideki menzilden uzağa gider; yazılan, değdiği yerdir.
+			return Engine_.span(s, rank) if Engine_.flies(s) else value
+		"ara": # Yandaşın her arası biraz değişir; yazılan ortasıdır.
+			return value * (Mates.TEMPO[0] + Mates.TEMPO[1]) * 0.5 if kind == "yoldas" else value
 		"bekleme":
 			return value * maxf(1.0 + stats.total("yetenek_bekleme"), book.MIN_WAIT)
 		"adet":
@@ -76,11 +83,13 @@ static func lines(book: RefCounted, id: String, rank: int) -> PackedStringArray:
 		var value := Engine_.num(s, row[0], rank)
 		if row[0] == "sure" and value <= 0.0: # Kalıcı yandaş.
 			continue
-		value = _worn(book, s, row[0], value)
+		value = _worn(book, s, row[0], value, rank)
 		if row[0] == "mana" and book.hero.base.get("kaynak", {}).has("ad"): # Kaynağın adı sınıfa göre: Warmth, Cold...
 			out.append("%s: %s" % [_t(book.hero.base["kaynak"]["ad"]), _shape(value, row[2])])
 			continue
 		var name_: String = {"cagir": "KUS", "yoldas": "YANDAS", "mermi": "MERMI"}.get(s["davranis"], row[1]) if row[0] == "adet" else row[1]
+		if row[0] == "ara" and s["davranis"] == "cagir": # Kuşun yazılan süresi dinlenmesidir; dalışın yolu hedefe göre eklenir.
+			name_ = "ARA_KUS"
 		var said := _shape(value, row[2])
 		if row[0] == "azalt" and s.has("kendine"):
 			said += " (%s)" % _shape(Engine_.num(s["kendine"], "sure", rank), "sn")

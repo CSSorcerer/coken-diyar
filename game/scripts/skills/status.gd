@@ -16,8 +16,9 @@ static func rules() -> Dictionary:
 	return _rules
 
 ## Etkiyi ekler. `who`: "canavar", "boss" ya da "kahraman". Bağışıksa ya da etkisizse false.
+## `owed`: süreye yayılacak toplam hasar (borç). Yığılmaz, üst üste eklenir ve ödenmeden silinmez; ötekilerin gücüne ve süresine dokunmaz.
 ## Yanma, zehir ve kanama yığılır; soğuk birikip dondurur; denetim etkileri ardından kısa bağışıklık bırakır.
-static func apply(bag: Dictionary, kind: String, power: float, time: float, who := "canavar", resist := 0.0) -> bool:
+static func apply(bag: Dictionary, kind: String, power: float, time: float, who := "canavar", resist := 0.0, owed := 0.0) -> bool:
 	var rule: Dictionary = rules()[kind]
 	var share: float = float(rule.get(who, 1.0)) * (1.0 - clampf(resist, 0.0, 1.0))
 	if share <= 0.0 or time <= 0.0 or bag.has("_" + kind):
@@ -25,10 +26,15 @@ static func apply(bag: Dictionary, kind: String, power: float, time: float, who 
 	if kind == "yavas" and bag.has("donma"):
 		return false
 	var now: Dictionary = bag.get(kind, {"left": 0.0, "guc": 0.0, "yigin": 0})
-	if rule.has("tur"): # Süreli hasar: her uygulama bir yığın, güç en yükseği.
+	if owed > 0.0:
+		now["borc"] = float(now.get("borc", 0.0)) + owed * share
+		now["borc_sn"] = minf(maxf(float(now.get("borc_sn", 0.0)), time), rule["sure"])
+		if int(now["yigin"]) == 0:
+			now["left"] = now["borc_sn"]
+	elif rule.has("tur"): # Süreli hasar: her uygulama bir yığın, güç en yükseği.
 		now["yigin"] = mini(int(now["yigin"]) + 1, int(rule["en_cok"]))
 		now["guc"] = maxf(now["guc"], power * share)
-		now["left"] = minf(maxf(now["left"], time), rule["sure"])
+		now["left"] = minf(maxf(now["left"] if int(now["yigin"]) > 1 else 0.0, time), rule["sure"])
 	else:
 		now["yigin"] = 1
 		now["guc"] = minf(maxf(now["guc"], power * (share if kind in SLOWS else 1.0)), float(rule.get("tavan", 99.0)))
@@ -67,8 +73,20 @@ static func tick(bag: Dictionary, delta: float, moving := false) -> Dictionary:
 			if moving:
 				amount *= float(rule.get("hareket", 1.0))
 			out[rule["tur"]] = float(out.get(rule["tur"], 0.0)) + amount
+		if now.has("borc"):
+			now["borc_sn"] -= delta
+			var paid: bool = now["borc_sn"] <= 0.0001
+			if beat or paid:
+				var part: float = now["borc"] if paid else now["borc"] * BEAT / (now["borc_sn"] + BEAT)
+				out[rule["tur"]] = float(out.get(rule["tur"], 0.0)) + part
+				now["borc"] -= part
+			if paid:
+				now.erase("borc")
+				now.erase("borc_sn")
 		now["left"] -= delta
-		if last:
+		if last and now.has("borc"): # Yığınlar söndü, borç yanmayı sürdürür.
+			now.merge({"guc": 0.0, "yigin": 0, "left": now["borc_sn"]}, true)
+		elif last:
 			end(bag, kind)
 	if not busy:
 		bag.clear()

@@ -24,7 +24,7 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
-### 2027-01-01, 0.25.10: Bölge girişindeki takılma ve ender motor çökmesi
+### 2027-01-01, 0.25.11: Bölge girişindeki takılma ve ender motor çökmesi
 - Yapılan: süs engellerinin "yol kapanıyor mu" sınaması (`S/map/solids.gd _open_ways`) karo başına 25 bitle yapılır, boş listede hiç yapılmaz; kaldırdığı daireler öncekiyle aynıdır. `S/core/ahead.gd` ekransız çizicide arka planda yüklemez.
 - Neden: sınama her girişte iki kez 76-166 ms sürüyordu (girişte ve ikinci karede, hikâye süsleri dizilince), üstüne boş listeyle bir kez daha bütün harita taranıyordu. Çökme için bak SYSTEM_INVENTORY "Ender motor çökmesi".
 - Dokunulan sistemler: süs çarpması, sıradaki bölgenin ön hazırlığı.
@@ -32,6 +32,13 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 - Sınama ve sonucu: yeni `bolum_hiz.test_hizli_yol_acma_ayni` (beş bölge, 12 rastgele oda: eski yöntemle aynı) ve `bolum_onhazirlik`; `hizli.sh` 538, bütün yürüyüşler, yol3 ve yol4 geçti.
 - Ek düzeltme: derlemede `hikaye3` düştü. Sebep bu iş değil: ana dalda da MAP_004 haritalarının bir kısmında çekmece dolabı (`tales_drawer.gd`) kedinin 1,1 m dibine konuyordu. Dolap artık öteki hikâyelerin düğmesinden en az 3,6 m uzakta yer arar; 41 haritada hep kondu. Sınama: `hikaye3_oyun.gd`, sabit harita 980416.
 - Açık kalan: girişte kalan sürenin çoğu çizimdir; girişten sonra derlenen gölgelendirici programı yok (Mesa dökümü). Motor çökmesinin gittiği kanıtlanamadı. Web, telefon, gerçek ekran kartı, kalite 1-2 ve öbür bölgeler ölçülmedi.
+
+### 2027-01-01, 0.25.10: Kesilen ve değen yazılar (T38)
+- Yapılan: satıcı rafında uzun özellikler alt alta yazılır, gerekince sayfa kayar; klavye ve kol yardım satırı koyu şeritte, boş kenarda durur; büyük haritada adlar işaretin altına, üstüne ya da yanına yerleşir. Tezgâhtaki taş listesi tek sütun oldu, telefonda uzun ad iki satır.
+- Neden: kullanıcı bilinen açık sorunların düzeltilmesini istedi.
+- Dokunulan sistemler: satıcı, tezgâh, menü çerçevesi, büyük harita. Kayıt biçimi değişmedi.
+- Sınama ve sonucu: `ekran_duzen.gd` artık "…" ile kısalan yazıyı, birbirine değen harita adını ve yardım satırını da yakalar; eski kodda düşüyordu. Yeni ekranlar: `satici_dolu`, `harita_11/15/19`; `kol` ya da `klavye` eki her ekranı yardım satırıyla açar. Bütün ekranlar fare ve dokunmatikte, üç yazı boyunda, 1280, 1560, 1600 ve 960x720'de kusursuz; yardım satırı aynı ölçülerde denendi. Resimlere bakıldı.
+- Açık kalan: T39. Gerçek telefon ve gerçek oyun kolu denenmedi.
 
 ### 2027-01-01, 0.25.9: İki pencere birbirinin kaydını ezmiyor (T5)
 - Yapılan: tek pencere kilidi ve devir (K-29). Webde arkaya giden sekme kaydı hemen tarayıcının deposuna indirir; eskiden arkada kare çizilmediği için bekleyebiliyordu.

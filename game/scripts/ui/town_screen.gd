@@ -10,6 +10,8 @@ const List := preload("res://game/scripts/ui/ui_list.gd")
 const Lock := preload("res://game/scripts/items/item_lock.gd")
 const Buyback := preload("res://game/scripts/items/buyback.gd")
 const CELL := 59.0
+const TITLE_SIDE := 232.0 ## Raf satırında simgenin ve fiyatın addan aldığı en.
+const NOTE_SIDE := 216.0 ## Küçük yazıdan aldığı.
 const GOODS := {"can": "UI_POTION_HP", "mana": "UI_POTION_MP", "tomar": "UI_SCROLL_ID", "donus": "UI_SCROLL_TP"}
 const GOOD_ICONS := {"can": "iksir_can", "mana": "iksir_mana", "tomar": "tomar", "donus": "tomar_donus"}
 
@@ -121,20 +123,26 @@ func _build_shop(stage: Control) -> void:
 	var pitch := maxf(Kit.TAP + 2.0 if Kit.phone else 0.0, minf((690.0 - y) / count, 80.0))
 	var left := stage
 	var x := 48.0
-	if Kit.phone: # Satırlar parmak boyunda, sayfa kayar.
-		left = List.page(stage, Rect2(46, y, 562, 574), pitch * count, self, "geri" if _back else "raf")
+	var talls: Array[float] = []
+	var total := 0.0 if _back else pitch * GOODS.size()
+	for i in sold.goods.size() if _back else stock.size():
+		var item: Dictionary = sold.goods[i]["esya"] if _back else stock[i]
+		talls.append(maxf(pitch, _deep(ItemText.title(item), _note(item), 548.0)))
+		total += talls[i]
+	if Kit.phone or total > 690.0 - y + 1.0: # Satırlar parmak boyunda ya da özellikleri birkaç satır: sayfa kayar.
+		left = List.page(stage, Rect2(46, y, 562, 574), total, self, "geri" if _back else "raf")
 		x = 0.0
 		y = 0.0
 	for i in sold.goods.size() if _back else 0:
 		var item: Dictionary = sold.goods[i]["esya"]
-		_goods_line(left, Rect2(x, y, 548, pitch - 1.0), item, sold.goods[i]["fiyat"], _pick.bind(i, "geri", _buy_back))
-		y += pitch
+		_goods_line(left, Rect2(x, y, 548, talls[i] - 1.0), item, sold.goods[i]["fiyat"], _pick.bind(i, "geri", _buy_back))
+		y += talls[i]
 	for kind: String in GOODS if not _back else {}:
 		_line(left, Rect2(x, y, 548, pitch - 1.0), GOOD_ICONS[kind], tr(GOODS[kind]), "", int(prices[kind]), Kit.INK, _buy.bind(kind))
 		y += pitch
 	for i in stock.size() if not _back else 0:
-		_goods_line(left, Rect2(x, y, 548, pitch - 1.0), stock[i], Trade.buy_price(stock[i], prices), _pick.bind(i, "raf", _buy_item))
-		y += pitch
+		_goods_line(left, Rect2(x, y, 548, talls[i] - 1.0), stock[i], Trade.buy_price(stock[i], prices), _pick.bind(i, "raf", _buy_item))
+		y += talls[i]
 	Kit.label(stage, str(inventory.gold), Vector2(708, 60), 34, "MurekkepBaslik")
 	if _said == "":
 		Kit.label(stage, tr("UI_SELL_HINT"), Vector2(652, 112), 19, "Murekkep", Color(Kit.INK, 0.8))
@@ -162,21 +170,51 @@ func _turn() -> void:
 	_refresh()
 
 func _goods_line(left: Control, rect: Rect2, item: Dictionary, price: int, action: Callable) -> void:
-	_hook(_line(left, rect, Kit.item_icon(item["item"], inventory.items[item["item"]]["yuva"]), ItemText.title(item), ItemText.kind_line(item, inventory) if Kit.phone else ((ItemText.rank_word(item) + "\n").lstrip("\n") + ItemText.lines(item, inventory)).replace("\n", ", "), price, ItemText.ink(item), action, Kit.phone), item, "")
+	_hook(_line(left, rect, Kit.item_icon(item["item"], inventory.items[item["item"]]["yuva"]), ItemText.title(item), _note(item), price, ItemText.ink(item), action, Kit.phone), item, "")
+
+## Eşyanın küçük yazısı: telefonda türü, farede bütün özellikleri. Kısa özellik satır sonunda bölünmez ("Max mana" / "+12%" olmaz).
+func _note(item: Dictionary) -> String:
+	if Kit.phone:
+		return ItemText.kind_line(item, inventory)
+	var parts := PackedStringArray()
+	for part in ((ItemText.rank_word(item) + "\n").lstrip("\n") + ItemText.lines(item, inventory)).split("\n"):
+		parts.append(part if part.length() > 34 else part.replace(" ", "\u00a0"))
+	return ", ".join(parts)
+
+## Yazı okunur boyda tek satıra sığmıyorsa kaç satır tutar? 1: sığıyor.
+static func _rows(text: String, wide: float, size: int) -> int:
+	var least := 20 if Kit.phone else 16
+	return 1 if Kit.font().get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, least).x <= wide else Kit.rows(text, wide, Kit.px(size))
+
+## Adı ya da küçük yazısı birkaç satır süren satırın boyu; ikisi de tek satırsa 0 (sıradan boy yeter).
+static func _deep(title: String, note: String, wide: float) -> float:
+	var names := _rows(title, wide - TITLE_SIDE, 21)
+	var notes := _rows(note, wide - NOTE_SIDE, 16)
+	return 0.0 if names + notes < 3 else 18.0 + names * Kit.font().get_height(Kit.px(21)) + notes * Kit.font().get_height(Kit.px(16))
 
 ## Defter satırı: simge, ad, noktalar, fiyat.
 func _line(stage: Control, rect: Rect2, icon: String, title: String, note: String, price: int, tint: Color, action: Callable, browse := false) -> Button:
 	var b := List.pass_(Kit.button(stage, "", rect, action, "Satir"))
 	b.disabled = inventory.gold < price and not browse # Parası yetmese de okunur.
 	var fade := 0.55 if inventory.gold < price else 1.0
+	var deep := _deep(title, note, rect.size.x) > 0.0
 	Kit.layer(b, func(ci: Control) -> void:
 		Kit.draw_fit(ci, icon, Rect2(12, 5, 58, rect.size.y - 12), Color(fade, fade, fade))
 		Kit.draw_fit(ci, "altin", Rect2(rect.size.x - 52, rect.size.y * 0.5 - 18, 34, 34), Color(fade, fade, fade))
+		if deep:
+			var names := _rows(title, rect.size.x - TITLE_SIDE, 21)
+			if names > 1:
+				Kit.write_lines(ci, Vector2(84, 7.0 + Kit.font().get_ascent(Kit.px(21))), title, rect.size.x - TITLE_SIDE, 21, names, Color(tint, fade))
+			else:
+				Kit.write(ci, Vector2(84, 7.0 + Kit.font().get_ascent(Kit.px(21))), title, rect.size.x - TITLE_SIDE, 21, Color(tint, fade), HORIZONTAL_ALIGNMENT_LEFT, false, false)
+			var low := 7.0 + names * Kit.font().get_height(Kit.px(21)) + Kit.font().get_ascent(Kit.px(16))
+			Kit.write_lines(ci, Vector2(84, low), note, rect.size.x - NOTE_SIDE, 16, _rows(note, rect.size.x - NOTE_SIDE, 16), Color(Kit.INK, 0.72 * fade))
 		var mid := rect.size.y * 0.5 + (-4.0 if note != "" else 6.0)
-		Kit.write(ci, Vector2(84, mid), title, rect.size.x - 232, 21, Color(tint, fade), HORIZONTAL_ALIGNMENT_LEFT, false, false)
+		if not deep:
+			Kit.write(ci, Vector2(84, mid), title, rect.size.x - TITLE_SIDE, 21, Color(tint, fade), HORIZONTAL_ALIGNMENT_LEFT, false, false)
 		Kit.write(ci, Vector2(rect.size.x - 160, rect.size.y * 0.5 + 7), str(price), 100, 21, Color(Kit.INK if inventory.gold >= price else Kit.WAX, 1), HORIZONTAL_ALIGNMENT_RIGHT, false, false)
-		if note != "":
-			Kit.write(ci, Vector2(84, mid + (21.0 * Kit.Legible.zoom if Kit.phone else 21.0)), note, rect.size.x - 216, 18, Color(Kit.INK, 0.72 * fade), HORIZONTAL_ALIGNMENT_LEFT, false, false))
+		if note != "" and not deep:
+			Kit.write(ci, Vector2(84, mid + (21.0 * Kit.Legible.zoom if Kit.phone else 21.0)), note, rect.size.x - NOTE_SIDE, 18, Color(Kit.INK, 0.72 * fade), HORIZONTAL_ALIGNMENT_LEFT, false, false))
 	return b
 
 ## Açık sandık: sol yanda çanta, sağda demir kuşaklı sandığın içi.

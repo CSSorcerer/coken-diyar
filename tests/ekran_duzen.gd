@@ -1,10 +1,10 @@
 extends "res://tools/vitrin_arayuz.gd"
-## Ekranların düzen sınaması: XDG_DATA_HOME=$(mktemp -d) godot --headless --fixed-fps 60 --script tests/ekran_duzen.gd -- <hepsi|ekran,ekran> <dokun|fare> [1560x720,960x720] [yazi=0..2] [renk=1] [olcu] (KAHRAMAN=CHR_005 olur)
+## Ekranların düzen sınaması: XDG_DATA_HOME=$(mktemp -d) godot --headless --fixed-fps 60 --script tests/ekran_duzen.gd -- <hepsi|ekran,ekran> <dokun|fare> [1560x720,960x720] [yazi=0..2] [renk=1] [olcu] [kol|klavye] (KAHRAMAN=CHR_005 olur)
 ## Her ekranı her en-boyda açar: düğme ve yazı ekranın içinde mi, birbirine biniyor mu, telefonda basılacak ve okunacak kadar büyük mü, yazı kesiliyor mu, ham kimlik ya da Türkçe kalmış mı?
 ## yazi: yazı boyu ayarı, renk: renk körlüğü kipi, olcu: her ekranın ortalama yazı boyunu yazar (ayarın farkı ölçülsün).
 
 const Kit := preload("res://game/scripts/ui/ui_kit.gd")
-const MORE := ["bakim3", "bakim", "bakim2", "acilis3", "kapanis3", "gecit3", "konakgorev3", "soz3", "mektup3", "acilis4", "gecit4", "konakgorev4", "soz4", "memur4", "satici4", "defter4", "zorluk", "zorluk1", "zorluk3", "gecit_z", "kahraman_z", "karakter_z", "bekle", "bekle2", "emek_metin", "emek_parca", "emek_yazi", "baslik2"]
+const MORE := ["satici_dolu", "harita_11", "harita_15", "harita_19", "bakim3", "bakim", "bakim2", "acilis3", "kapanis3", "gecit3", "konakgorev3", "soz3", "mektup3", "acilis4", "gecit4", "konakgorev4", "soz4", "memur4", "satici4", "defter4", "zorluk", "zorluk1", "zorluk3", "gecit_z", "kahraman_z", "karakter_z", "bekle", "bekle2", "emek_metin", "emek_parca", "emek_yazi", "baslik2"]
 const WAITS := 26 ## Açılış hareketi bitsin (kare).
 const HUD := ["hud", "bolge", "seviye", "soz", "soz3", "soz4", "memur4", "harita", "harita2", "boss"]
 
@@ -65,6 +65,8 @@ func _texts(top: Node, traced: Array) -> Array:
 		var need := f.get_multiline_string_size(row["yazi"], HORIZONTAL_ALIGNMENT_LEFT, row["en"] if row["satir"] != 1 else -1.0, row["boy"])
 		if row["en"] > 0.0 and row["satir"] == 1 and need.x > row["en"] + 1.0:
 			_note("yazı kesiliyor: \"%s\" (%d > %d)" % [row["yazi"], need.x, row["en"]])
+		if row.get("tam", row["yazi"]) != row["yazi"]:
+			_note("yazı kısaltılmış: \"%s\"" % row["tam"])
 		if row["satir"] > 1 and Kit.rows(row["yazi"], row["en"], row["boy"]) > row["satir"]:
 			_note("satır kesiliyor: \"%s\"" % row["yazi"])
 		var x := 0.0
@@ -143,6 +145,13 @@ func _look(what: String, traced: Array) -> void:
 			var both: Rect2 = (texts[i][1] as Rect2).grow(-3.0).intersection((row[1] as Rect2).grow(-3.0))
 			if minf(both.size.x, both.size.y) > 3.0:
 				_note("yazı düğmenin altında: \"%s\" / \"%s\" %s" % [texts[i][0].left(40), row[2], both.size])
+	if what.begins_with("harita"): # Yan yana iki ad arasında belirgin boşluk kalsın.
+		for i in texts.size():
+			for j in range(i + 1, texts.size()):
+				var both: Rect2 = (texts[i][1] as Rect2).grow_individual(6, -4, 0, -4).intersection((texts[j][1] as Rect2).grow_individual(0, -4, 6, -4))
+				if texts[i][0] != texts[j][0] and texts[i][3] == texts[j][3] and texts[i][3].get("seen") != null and both.has_area():
+					_note("adlar birbirine değiyor: \"%s\" ve \"%s\"" % [texts[i][0], texts[j][0]])
+	_look_help(traced, texts, buttons)
 	if top == null and touching: # Parmağın altındaki düğmeler: yazı ve köşe düğmesi onların altında kalmasın.
 		var touch: Control = main.touch
 		var pads := [[touch.button_center(), touch.BUTTON_RADIUS], [touch.button_center() + touch.DASH_OFFSET, touch.DASH_RADIUS]]
@@ -158,6 +167,22 @@ func _look(what: String, traced: Array) -> void:
 				var near: Vector2 = (pad[0] as Vector2).clamp(r.position, r.end)
 				if near.distance_to(pad[0]) < float(pad[1]) - 4.0:
 					_note("dokunma düğmesinin altında: \"%s\" %s" % [row[0].left(40), r])
+
+## Kolun ya da klavyenin yardım satırı: pencerenin kenarına, ekranın yazısına ve düğmesine değmez.
+func _look_help(traced: Array, texts: Array, buttons: Array) -> void:
+	var odak: Control = get_first_node_in_group("odak")
+	for row: Dictionary in traced:
+		if row["ci"] != odak:
+			continue
+		looked += 1
+		var f := Kit.font()
+		var r := Rect2(row["at"] - Vector2(0, f.get_ascent(row["boy"])), f.get_string_size(row["yazi"], HORIZONTAL_ALIGNMENT_LEFT, -1, row["boy"]))
+		if not root.get_visible_rect().grow(-8.0).encloses(r):
+			_note("yardım satırı kenara değiyor: %s" % r)
+		for other: Array in texts + buttons.map(func(b: Array) -> Array: return [b[2], b[1]]):
+			var both: Rect2 = r.intersection(other[1])
+			if minf(both.size.x, both.size.y) > 1.0:
+				_note("yardım satırı başka şeyin üstünde: \"%s\" %s" % [String(other[0]).left(40), both])
 
 ## Bütün işi görünmez düğme olan ve üstüne yazısı ayrı katmanda çizilenler.
 func _dull(b: Button) -> bool:
@@ -193,6 +218,8 @@ func _open(what: String) -> void:
 			if screen.get("_level_left") != null: # Geçici duyuru haritanın üstüne düşmesin.
 				screen._level_left = 0.0
 				screen._place_left = 0.0
+			if screen.has_method("hush"): # Yanından geçilen kişinin sözü kendi kâğıdındadır, haritanın adlarıyla ölçülmez.
+				screen.visible = false
 
 func _close(what: String) -> void:
 	if root.has_node("Packs/Yol"):
@@ -278,4 +305,7 @@ func _process(_delta: float) -> bool:
 				return true
 			root.size = sizes[size_at]
 		_open(list[at])
+		if args.has("kol") or args.has("klavye"): # Her ekran çerçeve ve yardım satırıyla.
+			(load("res://game/scripts/ui/pad.gd") as GDScript).active = args.has("kol")
+			get_first_node_in_group("odak").keys.on = args.has("klavye")
 	return false

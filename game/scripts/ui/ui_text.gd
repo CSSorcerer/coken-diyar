@@ -52,9 +52,9 @@ static func write(ci: CanvasItem, at: Vector2, text: String, width: float, size:
 	if trace != null:
 		trace.append({"ci": ci, "at": at, "yazi": text, "tam": whole, "en": width, "boy": size, "hiza": align, "baslik": title, "a": tint.a, "satir": 1})
 
-## Çok satırlı yazı; `lines` satırdan uzunsa küçülür.
-static func write_lines(ci: CanvasItem, at: Vector2, text: String, width: float, size: int, lines: int, tint := INK, shown := "", high := 0.0) -> void:
-	var least := base(size)
+## Çok satırlı yazı; `lines` satırdan uzunsa küçülür. `floor_`: `high` için normal boyun altına da inilebilecek en küçük boy.
+static func write_lines(ci: CanvasItem, at: Vector2, text: String, width: float, size: int, lines: int, tint := INK, shown := "", high := 0.0, floor_ := 0) -> void:
+	var least := floor_ if floor_ > 0 else base(size)
 	size = px(size)
 	while size > least and high > 0.0 and rows(text, width, size) * font().get_height(size) > high:
 		size -= 1

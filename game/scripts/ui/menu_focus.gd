@@ -7,6 +7,10 @@ const Map := preload("res://game/scripts/ui/focus_map.gd")
 const Scroll := preload("res://game/scripts/ui/menu_scroll.gd")
 const Keys := preload("res://game/scripts/ui/menu_keys.gd")
 
+const EDGE := 5.0 ## Yardım şeridinin pencere kenarına uzaklığı; yazısı ondan da içeridedir.
+const BAND := 60.0 ## Şeridin durabileceği kenar payı.
+const LEAST := 15 ## Yardım yazısı farede bundan küçük olmaz.
+
 static var active := false ## En son kol mu kullanıldı?
 
 var main: Node
@@ -16,6 +20,10 @@ var scroll := Scroll.new()
 var _screen: Node
 var _rect := Rect2() ## Ekran yeniden kurulunca aynı yere dönmek için.
 var _rect_of: Node ## `_rect` hangi ekrandaydı?
+var _strip := Rect2() ## Yardım şeridinin yeri.
+var _help_px := 16
+var _busy: Array[Rect2] = [] ## Yer seçilirken dolu olan kutular.
+var _strip_for := "" ## Hangi yazı için?
 var _seek := 0 ## Odağı kutunun görünen yerine getirecek kareler (ekran yeni kurulduysa ölçüler bir kare geç oturur).
 
 ## Çerçeve kullanılıyor mu (fare ve parmakta değil)?
@@ -130,4 +138,50 @@ func _draw() -> void:
 		var help := tr("UI_PAD_HELP" if active else "UI_KEYS_HELP")
 		if Map.scroller(Map.root_of(main, get_parent()), focus):
 			help += " · " + tr("UI_PAD_SCROLL" if active else "UI_KEYS_SCROLL")
-		Kit.write(self, Vector2(24, size.y - 6), help, -1, 16, Kit.FADED, HORIZONTAL_ALIGNMENT_LEFT)
+		if _strip_for != help or Engine.get_process_frames() % 12 == 0: # Ekran kayınca, yeniden kurulunca yer değişebilir.
+			var busy := taken()
+			if _strip_for != help or busy != _busy:
+				_strip_for = help
+				_busy = busy
+				_strip = help_box(help, busy)
+		var strip := _strip
+		Kit.draw(self, "beyaz", strip, Color(0.05, 0.03, 0.06, 0.86))
+		Kit.write(self, strip.position + Vector2(12, 3 + Kit.font().get_ascent(_help_px)), help, strip.size.x - 24.0, 16, Kit.CREAM, HORIZONTAL_ALIGNMENT_LEFT, false, true)
+
+## Açık ekranın alt ve üst kenarında görünen düğmeler ve yazılar: yardım şeridi üstlerine binmesin.
+func taken() -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	var root := Map.root_of(main, get_parent())
+	for c: Control in root.find_children("*", "Control", true, false) if root else []:
+		if (c is Button or (c is Label and c.text != "")) and c.is_visible_in_tree() and not c.is_queued_for_deletion():
+			var r := Map.seen(c)
+			if r.has_area() and (r.position.y < BAND or r.end.y > size.y - BAND):
+				out.append(r)
+	return out
+
+## Yardım satırının koyu şeridi: pencerenin kenarından `EDGE` kadar içeride, alt ve üst kenarın boş yerinde (önce sol alt).
+## Boş yer yoksa yazı `LEAST`e kadar küçülür; yine yoksa en az şeyin üstüne binen yer. Yazının boyu `_help_px`te kalır.
+func help_box(help: String, busy: Array[Rect2] = []) -> Rect2:
+	var best := Rect2()
+	var least := INF
+	var size_ := Kit.fit(help, size.x - EDGE * 2.0 - 24.0, Kit.px(16))
+	while true:
+		var words := Kit.font().get_string_size(help, HORIZONTAL_ALIGNMENT_LEFT, -1, size_)
+		var box := Vector2(ceilf(words.x) + 25.0, ceilf(words.y) + 6.0)
+		var far := size - Vector2(EDGE, EDGE) - box
+		for y: float in [far.y, EDGE]:
+			for n in 25:
+				var strip := Rect2(Vector2(lerpf(EDGE, far.x, n / 24.0), y), box)
+				var bad := 0.0
+				for other in busy:
+					bad += strip.intersection(other).get_area()
+				if bad < least:
+					least = bad
+					best = strip
+					_help_px = size_
+				if least <= 0.0:
+					return best
+		if size_ <= (20 if Kit.phone else LEAST):
+			return best
+		size_ = maxi(size_ - 2, 20 if Kit.phone else LEAST)
+	return best

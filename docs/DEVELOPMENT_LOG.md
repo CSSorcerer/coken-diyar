@@ -24,20 +24,14 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
-### 2026-12-31, 0.25.0: 1. ve 2. perdenin çevre hikâyeleri
-- Yapılan: GDD 16 tablosunun 1-6, 10-21, 45 ve 46. satırları süsü, tepkisi, izi ve sesiyle oyunda.
-- Neden: tabloda yazılıydı, çoğunun süsü ya da tepkisi yoktu.
-- Dokunulan sistemler: bölge mekaniği (`tales.gd`), 2. konak, yıkım (pul), mektup. Kayda yeni alan yok, `journey.heard` kullanılır. Yeni parça MDL_153, 154, 156; ses SFX_366, 367.
-- Sınama ve sonucu: `hikaye1_oyun`, `hikaye2_oyun` birkaç tohumla ve `tests/run.gd` 0 hata. Düşük kalitede girişte çizim 90-115 (sınır 150). Ekran resimlerine bakıldı.
-- Açık kalan: telefon ve zayıf bilgisayarda denenmedi, yeni sesler kulakla dinlenmedi.
-
-### 2026-12-31, 0.25.0: Kâbus ve Cehennem ekleri, altınla puan sıfırlama
-- Yapılan: 30 yeni ek (AFX_070-099, seviye 32-49); 31. seviyenin üstünde eski basamaklar seyrelir. Puan sıfırlamanın ilki ücretsiz kaldı, sonrakiler altınla. GAME_DESIGN bölüm 16'daki eskimiş hata satırı düzeldi.
-- Neden: 25. seviyeden sonra yeni ek yoktu, Cehennem'de düşen nadir eşyanın eklerinin %71'i ilk bölgelerin ekiydi; şimdi %32, yarısı yeni.
-- Dokunulan sistemler: ganimet, yetenek ekranı, denge verisi. Kayıt biçimi değişmedi.
-- Sınama ve sonucu: `tests/run.gd` üç pay 0 hata; yeni `tests/bolum_ekler.gd`. Benzetimle (insan denemesi değil) `tools/denge_dovus.gd`: Cehennem 1. perdede sıradan canavarın ölümü aynı, boss Kurye fenerle 92 → 77 sn, Tavuk Büyücüsü 127 → 104, Şövalye 183 → 110; 4. perde bossu 40 → 32; Kâbus 3. perde bossu 74 → 61.
-- Ayrıca: `yol4_oyun.gd` kahramanı artık hikâyenin tam yanına koyar (0.23.0 düzeltmesine ek; benzer düzeltmeyle 24 koşuda 0 hata).
-- Açık kalan: bosslar benzetimde %15-40 hızlı ölüyor, boss çarpanlarına dokunulmadı. İnsan denemesi yok.
+### 2027-01-01, 0.25.0: Yazılı olup yapılmamış içerik: çevre hikâyeleri, Final Notice, yüksek ekler, altınla sıfırlama
+- Yapılan: GDD 16 tablosunun eksik satırları (1-6, 10-21, 24, 26-31, 34, 40, 44-46) süsü, tepkisi, izi ve sesiyle oyunda. Yalnız Hell'den düşen altı Final Notice eşyası (ITM_240-245). 30 yeni ek (AFX_070-099, seviye 32-49). Puan sıfırlamanın ilki ücretsiz, sonrakiler altınla. GAME_DESIGN bölüm 16'daki eskimiş hata satırı düzeldi.
+- Neden: kullanıcı eksiklerin hepsini istedi. 25. seviyeden sonra yeni ek yoktu, Cehennem'de düşen nadir eşyanın eklerinin %71'i ilk bölgelerin ekiydi.
+- Dokunulan sistemler: bölge mekaniği (`tales*.gd`), 2. konak, yıkım (pul), mektup, ganimet, özel güçler, yetenek ekranı, denge verisi. Kayda yeni alan yok, `journey.heard` kullanılır.
+- Yolda düzelen eski hatalar: duvara yaslı kahraman aynı karonun içine tıklanınca yerinde sayıyordu (`path_finder.gd`); sonradan konan süs engeli geçidi kapatabiliyordu (`solids.place`); görev nesnesi başka düğmenin üstüne konabiliyordu.
+- Sınama ve sonucu: `tests/run.gd` üç pay 0 hata; `hikaye1_oyun` 42, `hikaye2_oyun` 40 tohumda 0 hata; `hikaye3_oyun` SONUC3. Ekran resimlerine bakıldı.
+- Denge (bot; insan denemesi değil; beş kahraman, ikişer tohum, `tools/denge_tur.sh`, ekler kapalı → açık): Cehennem ilk boss 1,8 → 1,4 dk, son boss 1,3 → 1,0 dk, alınan hasar son bossta yarıya iner; Kâbus ilk boss 1,3 → 1,15 dk, son boss 1,4 → 1,05 dk. İlk sayılar daha güçlüydü, kısıldı ve seyreltildi. Final Notice: hesapla bir Hell turunda ortalama 2,3 tane; botta eski benzersizlerle aynı düzeyde, ölçüm gürültülü.
+- Açık kalan: son boss Cehennem'de hedefin (1,5-3 dk) altında kalabilir, boss sayılarına dokunulmadı. Telefon ve zayıf bilgisayarda denenmedi, yeni sesler kulakla dinlenmedi.
 
 ### 2026-12-31, 0.24.2: The Sorting Engine'de haksız hasar
 - Yapılan: BOS_005 `degme` 0,3 (gövdeye değmek darbesinin %30'u; BOS_006 ile aynı).

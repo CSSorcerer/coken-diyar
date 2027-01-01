@@ -55,4 +55,4 @@
 - 0.24.0: İki ek boss: The Sorting Engine (Dead Letter Office'in her 5. katı) ve No Fixed Address (Nightmare ve Hell, Edric'in görevi, The Street That Fell); Kaçak Sandalye, 2 görev, 6 benzersiz, 4 müzik, 40 ses. Ice Mine'da çıkışın dibine düşen makas artık çevrilebilir.
 - 0.24.1: Denge: MAP_006'da canavarlar daha çabuk ölür; Cehennem'de ilk boss'un canı ve hasarı azaldı.
 - 0.24.2: The Sorting Engine'in gövdesine değmek artık hafif yaralar (uyarısı yoktu, tam darbe sayılıyordu).
-- 0.25.0: Kâbus ve Cehennem'e 30 yeni eşya eki; yetenek ve nitelik puanları ilk ücretsiz haktan sonra altınla yeniden sıfırlanır. Yolda, ormanda ve mezarlıkta dokunulan yirmi yeni küçük hikâye.
+- 0.25.0: Dört perdede dokunulan otuz yeni küçük hikâye; yalnız Hell'den düşen altı Final Notice eşyası; Kâbus ve Cehennem'e 30 yeni eşya eki; yetenek ve nitelik puanları ilk ücretsiz haktan sonra altınla yeniden sıfırlanır.

@@ -123,9 +123,9 @@ H1-H6 kullanıcının isteğiyle 0.21.3'te düzeltildi. Sınamaları: H1-H5 `tes
 - **Bağlı olduğu:** canavar, bölge, yazılar, kayıt.
 - **Koru:** ödülün çanta doluyken beklemesi, denemeye göre değişen dünya.
 - **Not:** bu bölüm analizde ayrı bir başlık olarak incelenmedi, bağlantılarıyla görüldü. `quests.gd on_pick` ve `on_use` hiç çağrılmıyor.
-- **Çevre hikâyeleri (GDD 16):** barındıran `S/map/mechanics/tales.gd` (`SETS`: düzen -> dosya). 1. perde `tales_road` (1, 2), `tales_yard` (3, 4, 6), `tales_crypt` (5); 2. perde `tales_forest` (11-13), `tales_grove` (14, 17, 18), `tales_chapel` (15, 16), `tales_hollow` (19, 20), `tales_ring` (21), `S/town/life_boots.gd` (10). Her yerde: pul `S/wreck/stamps.gd`, `S/fx/found.gd` (45, 46; `denge.json: yikim.pul`). `S/map/cut.gd` pişmiş ağdan oynayan parçayı ayırır.
-- **Koru (hikâye):** oyunu değiştirmez, yolu kesmez; meleğin suretleri `journey.letters`e girmez.
-- **Sınama:** `son_oyun.gd`, `dunya_oyun.gd`, `hikaye1_oyun.gd`, `hikaye2_oyun.gd`.
+- **Çevre hikâyeleri (GDD 16):** barındıran `S/map/mechanics/tales.gd` (`SETS`: düzen -> dosya). 1. perde `tales_road` (1, 2), `tales_yard` (3, 4, 6), `tales_crypt` (5); 2. perde `tales_forest` (11-13), `tales_grove` (14, 17, 18), `tales_chapel` (15, 16), `tales_hollow` (19, 20), `tales_ring` (21), `S/town/life_boots.gd` (10); 3. perde `tales_mine` (24, 26-29), `tales_vein` (30, 31); 4. perde `tales_wave` (34), `tales_desk` (44), `tales_brass` (38-43). Her yerde: pul `S/wreck/stamps.gd`, `S/fx/found.gd` (45, 46; `denge.json: yikim.pul`). `S/map/cut.gd` pişmiş ağdan oynayan parçayı ayırır.
+- **Koru (hikâye):** oyunu değiştirmez, yolu kesmez; meleğin suretleri `journey.letters`e girmez; sonradan konan engel `solids.place` ile konur (`solids.add` geçidi sınamaz); QST_018 sofrası sürerken görevin nesnesidir.
+- **Sınama:** `son_oyun.gd`, `dunya_oyun.gd`, `hikaye1_oyun.gd`, `hikaye2_oyun.gd`, `hikaye3_oyun.gd`.
 
 ## 13. Oyun sonu: çalışıyor
 - **Dosyalar:** `S/endgame/dead_office.gd`, `office_floor.gd`, `office_notes.gd`, `office_screen.gd`, `data/maps/MAP_020.json`.

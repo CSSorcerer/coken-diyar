@@ -131,7 +131,7 @@ Her satır bir süs öbeğidir (`prop_groups.gd` ya da benzeri). **Tepki** ve **
 | 45 | her yer | yıkılan sütunun altından çıkan pul | adresler duvarlara işlenmişti | vurunca döner, sahibinin yüzü üstte kalır | toplanır, tek altın |
 | 46 | her yer | kestiğin canavarın yanında bazen ulaşan mektup | *varır* | mektup açılınca yeşil ışığın son zerresi altına döner | okunan mektup günlükte kalır |
 
-**Oyunda çalışan tepkiler:** 1-23, 25, 32, 33, 35-43, 45, 46 (0.23.1). 10: yedek çizmeler kapının sağında durur, QST_013 bitince kendileri yürüyüp gider. 6: meleğin mektupları surettir, deftere yazılmaz (24 sayısı değişmez). 14, 17, 18 aynı ormanda birlikte olmayabilir, tohum seçer. 21: dinleyiciler boss ölünce kalkar, devrik tabureler kalır. Kalanlar (24, 26-31, 34, 44) henüz yazılmadı.
+**Oyunda çalışan tepkiler:** 1-46, hepsi (0.25.0). 10: yedek çizmeler kapının sağında durur, QST_013 bitince kendileri yürüyüp gider. 6: meleğin mektupları surettir, deftere yazılmaz (24 sayısı değişmez). 14, 17, 18 aynı ormanda birlikte olmayabilir, tohum seçer. 21: dinleyiciler boss ölünce kalkar, devrik tabureler kalır.
 
 ## Dünya oyuncuya nasıl tepki verir
 - Boss öldükçe köyde ışık artar, düşen uçtaki ev geri gelmez ama kazıkla tutturulur, nüfus tahtası değişir, Hobb'un sergisine o perdenin malı gelir.

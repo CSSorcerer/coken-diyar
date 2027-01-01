@@ -8,7 +8,7 @@ const WHO := ["CHR_001", "CHR_002", "CHR_003", "CHR_004", "CHR_005"]
 const ARENAS := ["MAP_001", "MAP_008", "MAP_014", "MAP_018", "MAP_021"]
 const WARM := 2 ## Isınma turu.
 const MB := 1.5 ## Isınmadan sonraki turların toplamında izin verilen artış; düzeltmeden önce tek değişimin bıraktığı kadar.
-const NEW_OBJECTS := 60 ## Düzeltmeden önce tek değişim bundan çoğunu bırakıyordu.
+const NEW_OBJECTS := 120 ## Sahnenin o anki süsü ve sesi ±40 oynatır; düzeltmeden önce iki tur 700'den çok bırakıyordu.
 
 var laps := 4
 var visit := -1
@@ -23,17 +23,23 @@ func _check(ok: bool, what: String) -> void:
 		fails += 1
 		print("  - " + what)
 
+## Silinmiş düğüm de gelebilir: `is` onda betik hatası verir, `typeof` vermez.
+func _deep(x: Variant) -> bool:
+	return typeof(x) in [TYPE_OBJECT, TYPE_ARRAY, TYPE_DICTIONARY]
+
 ## Sahneden başlayıp betik alanlarından ulaşılan bütün sayımlı nesneler. Kalıcı düğümlere (Audio, Db) geçilmez.
 func _gather(scene: Node) -> void:
 	old.clear()
 	var seen := {}
-	var todo: Array = [scene]
+	var gone := Node.new()
+	var todo: Array = [scene, [gone]] # Silinmiş düğüm her koşuda denensin.
+	gone.free()
 	while todo:
 		var v: Variant = todo.pop_back()
-		if v is Array:
-			todo.append_array((v as Array).filter(func(x: Variant) -> bool: return x is Object or x is Array or x is Dictionary))
-		elif v is Dictionary:
-			todo.append_array((v as Dictionary).values().filter(func(x: Variant) -> bool: return x is Object or x is Array or x is Dictionary))
+		if typeof(v) == TYPE_ARRAY:
+			todo.append_array((v as Array).filter(_deep))
+		elif typeof(v) == TYPE_DICTIONARY:
+			todo.append_array((v as Dictionary).values().filter(_deep))
 		elif is_instance_valid(v) and not v is Resource and not v is WeakRef and not seen.has(v.get_instance_id()):
 			if v is Node and v != scene and not scene.is_ancestor_of(v):
 				continue

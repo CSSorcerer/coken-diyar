@@ -86,6 +86,8 @@ Zevk ve tasarım (dokunulmadı): kahraman adındaki rakamlar söylenmeden atıl�
 
 **Sınama notu:** `dunya_oyun.gd`nin `SIGN_01` hatası sınamadaydı: `DUNYA` seçilmeden koşulunca ilk denemenin haklı tabelasını yanlış sayıyordu. Artık seçilmezse `1` sayılır; altı biçimi de geçer.
 
+**Düzeltildi (0.25.10):** MAP_004'ün bazı haritalarında çekmece dolabı ile kedinin düğmeleri üst üste düşüyordu (`S/map/mechanics/tales_drawer.gd _place`). Sınama: `hikaye3_oyun.gd`.
+
 **Düzeltildi (0.24.0):** Ice Mine makası haritaların ~%2'sinde çıkışın 1,35 m dibine düşüyordu ve kullanılamıyordu (`S/town/reach.gd find`); artık yakın olanın düğmesi çıkar. Sınama: `yol3_oyun.gd`.
 
 **Sınama notu:** `boss4_oyun.gd` 0.23.0 ana dalında "okunan sayfa: 5" diye düşüyordu (2026-12-31); 0.25.1'de burada ve derlemede geçiyor.

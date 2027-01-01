@@ -5,6 +5,7 @@ extends RefCounted
 const Sprites := preload("res://game/scripts/fx/sprites.gd")
 const SOCK := "TALE_CORAP" ## Kayıttaki iz.
 const FALL := 1.4 ## Düşüş (sn).
+const APART := 3.6 ## Öteki hikâyelerin düğmesinden uzaklık (tales_parts.gd clear_of ile aynı).
 const DRAWER := Vector3(0, 0.95, 0.35) ## Aralık çekmece.
 
 var t: RefCounted ## tales.gd
@@ -27,7 +28,8 @@ func has_sock() -> bool:
 func _place() -> Vector3:
 	var land: Node3D = t.land
 	for wide: float in [1.0, 0.5]: # Kalabalık tohumda daha dar yere razı olunur.
-		var pool: Array = range(land.room.grid.state.size()).filter(func(tile: int) -> bool: return land.free_tile(tile) and land.room.solids.hit(land.room.tile_center(tile), wide).is_empty() and t._open_front(tile))
+		var pool: Array = range(land.room.grid.state.size()).filter(func(tile: int) -> bool: return land.free_tile(tile) and land.room.solids.hit(land.room.tile_center(tile), wide).is_empty() and t._open_front(tile) \
+			and t.spots.all(func(s: Dictionary) -> bool: return land.flat(s["at"], land.room.tile_center(tile)) > APART))
 		var best: Vector3 = t.seated(pool, func(spot: Vector3) -> float: return spot.length(), [[Vector3(0, 0, -0.25), 0.5]])
 		if best != Vector3.INF:
 			land.keep(land.room.tile_at(best))

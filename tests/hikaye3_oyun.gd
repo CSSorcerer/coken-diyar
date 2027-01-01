@@ -121,6 +121,9 @@ func _run() -> void:
 	var seeds: Array = [3, 11, 27]
 	for word in OS.get_cmdline_user_args():
 		seeds = Array(word.split(",")).map(func(s: String) -> int: return int(s))
+	seed(846365) # Harita 980416: çekmece dolabı kedinin 1,1 m dibine konuyordu.
+	await enter("MAP_004")
+	check(main.map_seed == 980416, "beklenen harita kurulmadı: %d" % main.map_seed)
 	for n: int in seeds:
 		seed(n)
 		main.quests.state.clear()

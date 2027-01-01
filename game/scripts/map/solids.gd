@@ -8,6 +8,10 @@ const Detour := preload("res://game/scripts/map/detour.gd")
 const PATH := "res://data/carpisma.json"
 const CELL := 1.0 ## Arama ızgarası (m).
 const SUB := 5 ## Bir karo, kenar başına bu kadar noktayla sınanır.
+const FULL := (1 << SUB * SUB) - 1 ## Karonun bütün noktaları boş.
+const WEST := 1 | 1 << 5 | 1 << 10 | 1 << 15 | 1 << 20 ## Karonun ilk sütunu.
+const EAST := WEST << 4
+const NORTH := 31 ## İlk sırası.
 const LOOK := 3.0 ## Yürürken bu kadar ilerideki süsün yanından dolaşılır.
 const SLIP := 0.015 ## Yol ararken göz yumulan değme; büyürse gövdenin sığmadığı aralık yol sanılır.
 
@@ -77,16 +81,26 @@ func place(list: Array) -> bool:
 
 func _insert(circle: Dictionary) -> void:
 	_count += 1
-	var reach: float = circle["r"] + 0.5
-	for y in range(floori((circle["z"] - reach) / CELL), floori((circle["z"] + reach) / CELL) + 1):
-		for x in range(floori((circle["x"] - reach) / CELL), floori((circle["x"] + reach) / CELL) + 1):
-			_near.get_or_add(Vector2i(x, y), []).append(circle)
+	for cell in _cells(circle):
+		_near.get_or_add(cell, []).append(circle)
+
+func _corner(circle: Dictionary) -> Vector2i:
+	return Vector2i(floori((circle["x"] - circle["r"] - 0.5) / CELL), floori((circle["z"] - circle["r"] - 0.5) / CELL))
+
+## Dairenin kayıtlı olduğu arama hücreleri.
+func _cells(circle: Dictionary) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	var low := _corner(circle)
+	for y in range(low.y, floori((circle["z"] + circle["r"] + 0.5) / CELL) + 1):
+		for x in range(low.x, floori((circle["x"] + circle["r"] + 0.5) / CELL) + 1):
+			out.append(Vector2i(x, y))
+	return out
 
 func _erase(circle: Dictionary) -> void:
 	_count -= 1
 	dropped += 1
 	circle["yok"] = true
-	for cell: Vector2i in _near:
+	for cell in _cells(circle):
 		var list: Array = _near[cell]
 		for n in range(list.size() - 1, -1, -1):
 			if is_same(list[n], circle):
@@ -182,20 +196,87 @@ func _spot(tile: int, x: int, y: int) -> Vector3:
 func _floor(tile: int) -> bool:
 	return not _room.grid.state[tile] in [TileGrid.SUTUN, TileGrid.BOSLUK]
 
-## Kötü karo kalmayana kadar o karonun en büyük dairesi kaldırılır.
+## Kötü karo kalmayana kadar o karonun en büyük dairesi kaldırılır. Her karonun 25 noktası tek sayının bitleridir (1: boş):
+## bölgeye girişte bütün harita sınanır, `passable` ile aynı sonucu çok daha ucuza verir.
 func _open_ways() -> void:
+	if _count == 0:
+		return
+	var free := _free_dots()
 	for tile: int in _room.grid.state.size():
-		if not _floor(tile):
+		if free[tile] == FULL or not _floor(tile):
 			continue
 		for guard in 12:
-			var touching := touching_tile(tile)
-			if touching.is_empty() or passable(tile):
+			if free[tile] == FULL or _passes(tile, free):
 				break
+			var touching := touching_tile(tile)
 			var worst: Dictionary = touching[0]
 			for circle in touching:
 				if circle["r"] > worst["r"]:
 					worst = circle
 			_erase(worst)
+			_refresh(worst, free)
+
+## Karo -> boş noktalarının bitleri (y * SUB + x).
+func _free_dots() -> PackedInt32Array:
+	var free := PackedInt32Array()
+	free.resize(_room.grid.state.size())
+	free.fill(FULL)
+	for cell: Vector2i in _near:
+		for circle: Dictionary in _near[cell]:
+			if circle["prop"].has("kirik") or cell != _corner(circle): # Her daire bir kez, ilk hücresinde.
+				continue
+			var reach: float = circle["r"] + body
+			for dot: Vector2i in _dots(circle):
+				var at := _spot(dot.x, dot.y % SUB, dot.y / SUB)
+				if Vector2(at.x - circle["x"], at.z - circle["z"]).length() < reach:
+					free[dot.x] &= ~(1 << dot.y)
+	return free
+
+## Dairenin değebileceği noktalar: (karo, bit).
+func _dots(circle: Dictionary) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	var part: float = _room.tile_size / SUB
+	var wide: int = _room.grid.width * SUB
+	var high: int = _room.grid.height * SUB
+	var x: float = circle["x"] / part + wide * 0.5 - 0.5 # Nokta sırası: 0 haritanın ilk noktası.
+	var z: float = circle["z"] / part + high * 0.5 - 0.5
+	var reach: float = (circle["r"] + body) / part + 0.01
+	for j in range(maxi(ceili(z - reach), 0), mini(floori(z + reach), high - 1) + 1):
+		for i in range(maxi(ceili(x - reach), 0), mini(floori(x + reach), wide - 1) + 1):
+			@warning_ignore("integer_division")
+			out.append(Vector2i(j / SUB * _room.grid.width + i / SUB, j % SUB * SUB + i % SUB))
+	return out
+
+## Kalkan dairenin noktaları yeniden sınanır: altında başka daire olabilir.
+func _refresh(circle: Dictionary, free: PackedInt32Array) -> void:
+	for dot: Vector2i in _dots(circle):
+		if hit(_spot(dot.x, dot.y % SUB, dot.y / SUB)).is_empty():
+			free[dot.x] |= 1 << dot.y
+
+## `passable`ın bitlerle hâli.
+func _passes(tile: int, free: PackedInt32Array) -> bool:
+	var own := free[tile]
+	if own == 0:
+		return false
+	var part := own & -own
+	while true:
+		var wider := (part | part << SUB | part >> SUB | (part & ~EAST) << 1 | (part & ~WEST) >> 1) & own
+		if wider == part:
+			break
+		part = wider
+	if part != own:
+		return false
+	for next: int in _room.grid.neighbors(tile):
+		if not _floor(next):
+			continue
+		var gate := 0
+		match next - tile:
+			1: gate = own >> (SUB - 1) & free[next] & WEST
+			-1: gate = own & free[next] >> (SUB - 1) & WEST
+			_: gate = (own >> SUB * (SUB - 1) & free[next] if next > tile else own & free[next] >> SUB * (SUB - 1)) & NORTH
+		if gate == 0:
+			return false
+	return true
 
 func touching_tile(tile: int) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []

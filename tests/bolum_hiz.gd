@@ -113,3 +113,68 @@ func test_seyrek_uyuyan_ayni_davranir() -> void:
 		t.check(s.awake.count(1) == s.count(), "öbek birlikte uyanmalı")
 	t.check(absi(woke[0] - woke[1]) <= 3, "uyanma anı kaydı: %s" % str(woke))
 	t.check(rest[1] > 0.5 and absf(rest[0] - rest[1]) < 0.15, "uyuyanların aralığı değişti: %s" % str(rest))
+
+## Süs engellerinin yol sınaması nokta nokta (passable): bitlerle çalışan hızlısının doğrusu.
+class SlowSolids extends "res://game/scripts/map/solids.gd":
+	func _open_ways() -> void:
+		for tile: int in _room.grid.state.size():
+			if not _floor(tile):
+				continue
+			for guard in 12:
+				var touching := touching_tile(tile)
+				if touching.is_empty() or passable(tile):
+					break
+				var worst: Dictionary = touching[0]
+				for circle in touching:
+					if circle["r"] > worst["r"]:
+						worst = circle
+				_erase(worst)
+
+func _rounds(solids: RefCounted) -> Dictionary:
+	var out := {}
+	for cell: Vector2i in solids._near:
+		out[cell] = (solids._near[cell] as Array).map(func(c: Dictionary) -> Array: return [c["x"], c["z"], c["r"]])
+	return out
+
+func _same_ways(room: Node3D, props: Dictionary, what: String) -> int:
+	var slow := SlowSolids.new()
+	slow.build(room, props)
+	room.solids.build(room, props)
+	t.check(room.solids.dropped == slow.dropped and room.solids.count() == slow.count() and _rounds(room.solids) == _rounds(slow), "%s: hızlı yol sınaması başka daireleri kaldırdı (%d, doğrusu %d)" % [what, room.solids.dropped, slow.dropped])
+	return slow.dropped
+
+## Gerçek bölgelerde ve rastgele sık engelli odalarda aynı daireler kalkar.
+func test_hizli_yol_acma_ayni() -> void:
+	var db: Node = t._db()
+	var kinds: Array = (load("res://game/scripts/map/solids.gd") as GDScript).table()["parca"].keys()
+	for id: String in ["MAP_009", "MAP_001", "MAP_007", "MAP_012", "MAP_016"]:
+		var a: Dictionary = t._furnished(db, id, 3)
+		var props := {}
+		for row: Array in a["sus"]: # painted.furnish'in kurduğu kayıtlar.
+			var size: float = row[4] if row.size() > 4 else 1.0
+			var at := Vector3(row[1], 0.0, row[2])
+			var place := Vector2i(roundi(at.x), roundi(at.z))
+			props[place] = props.get(place, []) + [{"tur": (row[0] as String).get_slice(":", (row[0] as String).get_slice_count(":") - 1), "at": at, "durus": Basis(Vector3.UP, deg_to_rad(row[3])).scaled(Vector3.ONE * size)}]
+		_same_ways(a["room"], props, id)
+		a["room"].free()
+	db.free()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	var gone := 0
+	for n in 12:
+		var rows: Array = []
+		for y in 9 + n % 3:
+			var row := ""
+			for x in 12:
+				row += "......_#"[rng.randi_range(0, 7)]
+			rows.append(row)
+		var room := _room(rows)
+		var props := {}
+		for k in 30 + n * 6: # Kırık ve haritanın kenarından taşan da olsun.
+			var prop := {"tur": kinds[rng.randi_range(0, kinds.size() - 1)], "at": Vector3(rng.randf_range(-13, 13), 0, rng.randf_range(-11, 11)), "durus": Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * rng.randf_range(0.6, 1.5))}
+			if k % 9 == 0:
+				prop["kirik"] = true
+			props[Vector2i(k, 0)] = [prop]
+		gone += _same_ways(room, props, "rastgele %d" % n)
+		room.free()
+	t.check(gone > 50, "rastgele odalar yol kapatmadı (%d), sınama boş" % gone)

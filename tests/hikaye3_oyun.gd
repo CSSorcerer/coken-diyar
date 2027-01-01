@@ -26,17 +26,27 @@ func frames(count: int) -> void:
 		if text != "":
 			told[text] = true
 
-func said(key: String) -> void:
+## `waits`: kendiliğinden gelen söz, süren söz bitene dek sırasını bekler.
+func said(key: String, waits := false) -> void:
+	for n in 1200:
+		if not waits or told.has(main.tr(key)):
+			break
+		await frames(1)
 	check(told.has(main.tr(key)) and main.tr(key) != key, "söylenmedi: " + key)
 
-## Oraya kadar yürür; kare başına altı adım (hızlandırılmış ama aynı adım kuralı).
+## Oraya kadar yürür; kare başına altı adım (hızlandırılmış ama aynı adım kuralı; yolu mouse_control.gd _walk gibi 0,15 sn'de bir yeniler).
 func walk(to: Vector3, near: float, what: String) -> void:
 	var hero: Node3D = main.player
+	var next: Vector3 = hero.position
+	var wait := 0.0
 	for n in 1500:
 		if main.traps.land.flat(hero.position, to) <= near:
 			return
 		for k in 6:
-			var next: Vector3 = PathFinder.next_point(main.room, hero.position, to)
+			wait -= 1.0 / 60.0
+			if wait <= 0.0 or main.traps.land.flat(next, hero.position) < 0.2:
+				wait = 0.15
+				next = PathFinder.next_point(main.room, hero.position, to)
 			var way := Vector2(next.x - hero.position.x, next.z - hero.position.z)
 			var before := hero.position
 			hero.step(1.0 / 60.0, way.normalized(), false)
@@ -57,6 +67,22 @@ func enter(id: String) -> void:
 	main.swarm_view.swarm.clear()
 	await frames(4)
 	row = "%s tohum %d" % [id, main.map_seed]
+	_apart()
+
+## Hiçbir hikâyenin düğmesi geçide, çıkışa, görev nesnesine ya da öteki hikâyeye karışmaz.
+func _apart() -> void:
+	var flat: Callable = main.traps.land.flat
+	var spots: Array = tales().spots
+	for n in spots.size():
+		var at: Vector3 = spots[n]["at"]
+		check(flat.call(at, main.start_at) > 3.5, "%s girişe %.1f m" % [spots[n]["ad"], flat.call(at, main.start_at)])
+		check(flat.call(at, main.exit_at) > 3.9 or main.exit_at == Vector3.INF, "%s çıkışa %.1f m" % [spots[n]["ad"], flat.call(at, main.exit_at)])
+		for thing: Dictionary in main.get_node("Emanetler").things:
+			check(not thing["kullan"] or flat.call(at, thing["at"]) > 3.0, "%s görev nesnesine (%s) %.1f m" % [spots[n]["ad"], thing["id"], flat.call(at, thing["at"])])
+		for k in n: # Aynı yerin sırayla çıkan iki düğmesi (kayıp eşya dolabı) karışmaz.
+			if [spots[n], spots[k]].any(func(s: Dictionary) -> bool: return (s["hazir"] as Callable).is_valid() and not s["hazir"].call()):
+				continue
+			check(flat.call(at, spots[k]["at"]) > 2.0, "%s ile %s %.1f m" % [spots[n]["ad"], spots[k]["ad"], flat.call(at, spots[k]["at"])])
 
 ## Yanına yürür, düğmesine basar.
 func touch(tag: String) -> bool:
@@ -64,13 +90,25 @@ func touch(tag: String) -> bool:
 	check(not spots.is_empty(), tag + " bölgede yok")
 	if spots.is_empty():
 		return false
-	await walk(spots[0]["at"], 1.6 if tag.begins_with("CUVAL") else 1.2, tag) # Vagonun kendisi yol kesmez: herhangi bir yanı yeter.
+	await walk(spots[0]["at"], 1.2, tag)
 	await frames(2)
 	check(tales().close.get("ad", "") == tag, "%s düğmesi çıkmadı: %s" % [tag, tales().close.get("ad", "yok")])
 	check(main.town.near == "hikaye" and main.town.reach.text() == main.tr("TALE_%s_DO" % tag), "%s yazısı: %s" % [tag, main.town.reach.text()])
 	main.town.interact()
 	await frames(2)
 	return true
+
+## Lambanın yanında, girişten varılan en yakın yer.
+func beside(lamp: Dictionary) -> Vector3:
+	var land: Node3D = main.traps.land
+	var ways: Dictionary = (load("res://game/scripts/map/mechanics/tales_parts.gd") as GDScript).reachable(land)
+	var best := Vector3.INF
+	for tile: int in ways:
+		var at: Vector3 = main.room.tile_center(tile)
+		if main.room.solids.hit(at, 0.36).is_empty() and (best == Vector3.INF or land.flat(at, lamp["sus"]["at"]) < land.flat(best, lamp["sus"]["at"])):
+			best = at
+	check(land.flat(best, lamp["sus"]["at"]) < 7.5, "lamba yürünen yerden %.1f m uzak: çözülmesi görülmez" % land.flat(best, lamp["sus"]["at"]))
+	return best
 
 func _run() -> void:
 	await process_frame
@@ -92,6 +130,7 @@ func _run() -> void:
 		await _mine()
 		await _vein()
 		await _city()
+		await _forge()
 		print("TOHUM %d bitti, %d hata, %d m yürüdü" % [n, fails, walked])
 	await _summit()
 	print("SONUC: %d hata" % fails)
@@ -110,17 +149,21 @@ func _frost_road() -> void:
 		check(tale.hands[0]["catlak"] == 1, "buz çatlamadı")
 		await frames(40)
 		said("TALE_ELLER_1")
+		await walk(tales().spots.filter(func(s: Dictionary) -> bool: return s["ad"] == "ELLER")[0]["at"], 1.2, "ELLER") # Rüzgâr ve buz bu arada itmiş olabilir.
+		await frames(2)
 		main.town.interact()
 		await frames(120)
 		check(tale.hands[0]["catlak"] == 2 and tale.hands[0]["t"] == 1.0, "parmaklar değmedi")
 		said("TALE_ELLER")
 	for lamp: Dictionary in tale.lamps.slice(0, 1): # Makas çevrilmeden lamba buz bırakmaz.
-		await walk(main.room.nearest_safe(lamp["sus"]["at"] + Vector3(0, 0, 1.6)), 2.0, "donmuş lamba")
+		await walk(beside(lamp), 0.8, "donmuş lamba")
 		main.traps.land.blow(lamp["sus"]["at"], 0.5)
 		await frames(5)
 		check(lamp["hal"] == "donuk", "lamba makassız salındı")
 
 func _mine() -> void:
+	for id: String in (["QST_015", "QST_016", "QST_017"] if main.quests.state.is_empty() else []): # Oyuncu madene görevleriyle gelir: nesneleri de bölgededir.
+		main.quests.accept(id)
 	await enter("MAP_003")
 	var tale: RefCounted = tales().tale
 	check(tale.cages.size() == 1, "kafes yok")
@@ -128,7 +171,7 @@ func _mine() -> void:
 		await walk(cage["at"] * Vector3(1, 0, 1) + Vector3(0, 0, 1.4), 0.6, "kafes")
 		await frames(5)
 		check(not cage["hazir"] and cage["hal"] == "asili", "kafes ötmedi")
-		said("TALE_KAFES")
+		await said("TALE_KAFES", true)
 		main.traps.land.blow(cage["at"], 0.35)
 		await frames(120)
 		check(cage["hal"] == "kirik", "kafes kırılmadı")
@@ -148,8 +191,6 @@ func _mine() -> void:
 		check(not rails.is_empty(), "raylı maden raysız")
 	check(tale.lamps.size() >= 1, "sallanan lamba yok")
 	if not tale.lamps.is_empty(): # Makas gerçekten çevrilir: görev nesnesi.
-		main.quests.accept("QST_016")
-		await frames(3)
 		var things: Node3D = main.get_node("Emanetler")
 		var switch_: Dictionary = things.things.filter(func(x: Dictionary) -> bool: return x["id"] == "QST_016")[0]
 		await walk(switch_["at"] + Vector3(0, 0, 0.4), 1.3, "makas")
@@ -160,13 +201,13 @@ func _mine() -> void:
 		var lamp: Dictionary = tale.lamps[0]
 		var frozen: Vector3 = lamp["isik"]["yer"] if lamp.has("isik") else Vector3.ZERO
 		check(lamp.has("isik") and lamp.has("hale"), "lambanın ışığı bulunamadı")
-		await walk(main.room.nearest_safe(lamp["sus"]["at"] + Vector3(0.6, 0, 1.8)), 2.0, "lamba")
+		await walk(beside(lamp), 0.8, "lamba")
 		await frames(10)
 		check(lamp["hal"] != "donuk", "makas lambayı çözmedi")
 		await frames(60 * 9)
 		check(lamp["hal"] == "durdu" and lamp.get("yanar", false), "salınım bitmedi")
 		check(lamp["isik"]["yer"].distance_to(frozen) > 0.4, "ışık lambayla gitmedi")
-		said("TALE_LAMBA")
+		await said("TALE_LAMBA", true)
 
 func _vein() -> void:
 	main.quests.state.clear()
@@ -212,6 +253,7 @@ func _vein() -> void:
 	main.class_id = was
 
 func _city() -> void:
+	main.quests.accept("QST_020")
 	await enter("MAP_004")
 	var wave: RefCounted = tales().tale.wave
 	check(not wave.waves.is_empty(), "dalga duvarı yok")
@@ -227,6 +269,20 @@ func _city() -> void:
 		check((one["sus"]["parca"]["yer"] as Transform3D).basis.is_equal_approx(one["sus"]["durus"]), "dalga yamuk kaldı")
 		said("TALE_DALGA")
 		said("TALE_DALGA_AYNA")
+
+func _forge() -> void:
+	main.quests.accept("QST_022")
+	await enter("MAP_006")
+	var shovels: RefCounted = tales().tale.shovels
+	check(not shovels.pair.is_empty(), "kürekler için duvar bulunamadı")
+	if await touch("KUREK"):
+		await frames(250)
+		check(shovels.pair["hal"] == "bitti" and shovels.pair.has("tahta") and shovels.pair["adim"].size() >= 8, "küçük kürek yatmadı ya da seksek çıkmadı")
+		var up: Vector3 = (shovels.pair["kucuk"]["yer"] as Transform3D).basis.y.normalized()
+		check(up.y < 0.4, "küçük kürek hâlâ ayakta: %s" % up)
+		check((shovels.pair["buyuk"]["yer"] as Transform3D).basis.y.normalized().y > 0.7, "büyük kürek saplanmadı")
+		said("TALE_KUREK")
+		said("TALE_SEKSEK")
 
 func _summit() -> void:
 	await enter("MAP_021")

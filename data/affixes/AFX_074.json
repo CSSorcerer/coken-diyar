@@ -4,8 +4,8 @@
  "tur": "on",
  "grup": "silah",
  "stat": "silah_hasari",
- "min": 14,
- "max": 18,
+ "min": 12,
+ "max": 15,
  "seviye": 48,
  "yuvalar": [
   "silah"

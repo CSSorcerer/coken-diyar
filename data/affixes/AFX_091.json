@@ -4,8 +4,8 @@
  "tur": "son",
  "grup": "kritik",
  "stat": "kritik",
- "min": 0.09,
- "max": 0.12,
+ "min": 0.08,
+ "max": 0.1,
  "seviye": 37,
  "yuvalar": [
   "silah",

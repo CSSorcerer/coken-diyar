@@ -50,8 +50,10 @@ func build(room: Node3D, props: Dictionary) -> void:
 	_open_ways()
 
 ## Süsü olmayan engel (kasabalı, sandık).
-func add(at: Vector3, radius: float) -> void:
-	_insert({"x": at.x, "z": at.z, "r": radius, "prop": {}})
+func add(at: Vector3, radius: float) -> Dictionary:
+	var circle := {"x": at.x, "z": at.z, "r": radius, "prop": {}}
+	_insert(circle)
+	return circle
 
 ## Sonradan konan süsün engelleri: [[yer, yarıçap], ...]. Karoların boş yeri bölünür ya da komşuya geçit kapanırsa hiçbiri konmaz, false döner:
 ## yol bulma karo düzeyinde geçilir sandığı yere kahramanı sokup bırakırdı.

@@ -4,8 +4,8 @@
  "tur": "on",
  "grup": "hasar",
  "stat": "hasar",
- "min": 0.24,
- "max": 0.36,
+ "min": 0.22,
+ "max": 0.32,
  "seviye": 36,
  "yuvalar": [
   "muska",

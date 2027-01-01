@@ -4,8 +4,8 @@
  "tur": "son",
  "grup": "can",
  "stat": "can",
- "min": 0.37,
- "max": 0.48,
+ "min": 0.33,
+ "max": 0.42,
  "seviye": 35,
  "yuvalar": [
   "yan_el",

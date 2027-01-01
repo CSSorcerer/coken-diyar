@@ -3,7 +3,7 @@ extends SceneTree
 ## Sahneler: SHOTS'takiler. Her biri önce olduğu gibi, sonra dokunulduktan sonra çekilir: <ad>_1.png, <ad>_2.png... OYUN=1: yakın bakış yerine oyunun kendi kamerası.
 
 const SHOTS := {"kartopu": ["MAP_016", [30, 58, 130]], "eller": ["MAP_016", [30, 90, 230]], "lamba": ["MAP_003", [30, 90, 640]], "kafes": ["MAP_003", [30, 60, 190]],
-	"vagon": ["MAP_003", [30, 72, 150]], "safak": ["MAP_017", [30, 62, 200]], "sofra": ["MAP_017", [30, 150, 460]], "dalga": ["MAP_004", [30, 100, 330]], "zarf": ["MAP_021", [30, 62, 400]]}
+	"vagon": ["MAP_003", [30, 72, 150]], "safak": ["MAP_017", [30, 62, 200]], "sofra": ["MAP_017", [30, 150, 460]], "dalga": ["MAP_004", [30, 100, 330]], "kurek": ["MAP_006", [30, 82, 290]], "zarf": ["MAP_021", [30, 62, 400]]}
 
 var main: Node
 var out := ""
@@ -84,6 +84,10 @@ func _shoot(what: String) -> void:
 				tale.wave.blow(at, 1.0)
 				await wait(130)
 				tale.wave.blow(at, 1.0)
+		"kurek":
+			at = tale.shovels.pair["at"] + Vector3(0, 0, 2.6)
+			stand = Vector3(1.9, 0, -0.4)
+			go = func() -> void: tale.shovels.take()
 		"zarf":
 			at = Vector3(0, 0, -10.1)
 			stand = Vector3(1.6, 0, 2.0)

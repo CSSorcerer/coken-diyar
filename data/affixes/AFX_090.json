@@ -4,8 +4,8 @@
  "tur": "son",
  "grup": "direnc_hepsi",
  "stat": "direnc_hepsi",
- "min": 0.11,
- "max": 0.16,
+ "min": 0.1,
+ "max": 0.13,
  "seviye": 40,
  "yuvalar": [
   "zirh",

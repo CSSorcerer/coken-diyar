@@ -4,8 +4,8 @@
  "tur": "son",
  "grup": "direnc_buz",
  "stat": "direnc_buz",
- "min": 0.21,
- "max": 0.32,
+ "min": 0.18,
+ "max": 0.26,
  "seviye": 32,
  "yuvalar": [
   "zirh",

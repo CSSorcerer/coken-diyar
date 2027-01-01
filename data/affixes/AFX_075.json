@@ -4,8 +4,8 @@
  "tur": "on",
  "grup": "savunma",
  "stat": "savunma",
- "min": 9,
- "max": 12,
+ "min": 8,
+ "max": 11,
  "seviye": 35,
  "yuvalar": [
   "zirh",

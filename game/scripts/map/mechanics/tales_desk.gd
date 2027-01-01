@@ -6,6 +6,7 @@ const Post := preload("res://game/scripts/core/last_post.gd")
 const TOP := 0.98
 
 var t: RefCounted ## tales.gd
+var _told := false
 var jolt := 0.0 ## Masanın son sarsılışından kalan (sn).
 
 func begin(host: RefCounted) -> void:
@@ -16,7 +17,9 @@ func blow(at: Vector3, radius: float) -> void:
 		return
 	jolt = 1.1
 	Audio.event("raf_titrer", Post.DESK)
-	t.tell("TALE_ZARF", true)
+	if not _told: # Darbenin karşılığı hemen söylenir; bir kez.
+		_told = true
+		t.tell("TALE_ZARF")
 	var s: Node3D = t.land.stage()
 	if s == null:
 		return

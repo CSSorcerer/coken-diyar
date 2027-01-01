@@ -27,6 +27,8 @@ static func landmarks(f: RefCounted) -> void:
 		if seen.keys().any(func(other: Vector2i) -> bool: return Vector2(other - at).length() < 6.0):
 			continue
 		var part: String = ALONE[seen.size()]
+		if part == "heykel_ulak" and _by_gate(f, at):
+			continue
 		seen[at] = part
 		f.solid[at] = part
 		f.put(part, at, 0, 0, f.rng.randf_range(-FACE, FACE), 1.0)
@@ -57,10 +59,14 @@ static func place(f: RefCounted) -> void:
 	Groups.wreckage(f)
 	_verge(f)
 
+## Geçidin ya da çıkışın dibi: dokunulan süs orada durursa düğmeler karışır.
+static func _by_gate(f: RefCounted, at: Vector2i) -> bool:
+	return not f.walk.is_empty() and [f.walk[0], f.walk[-1]].any(func(end: Vector2i) -> bool: return Vector2(end - at).length() < 3.0)
+
 ## Havada asılı balığın altında bekleyen kedi: her gün gelir, kabı hâlâ boş (16: 35). Bölgede bir tane, yola yakın.
 static func _waiting_cat(f: RefCounted) -> void:
 	for at: Vector2i in f.shuffled(f.open_tiles.keys()):
-		if Groups.roomy(f, at) and Forest.by_road(f, at, 2):
+		if Groups.roomy(f, at) and Forest.by_road(f, at, 2) and not _by_gate(f, at) and not f.solid.keys().any(func(c: Vector2i) -> bool: return f.solid[c] == "heykel_ulak" and Vector2(c - at).length() < 3.0): # Heykelin düğmesi de ayrı kalsın.
 			f.put("asili_balik_1", at, 0, 0, f.rng.randf_range(-FACE, FACE), 1.0)
 			Forest.close_block(f, at - Vector2i.ONE, 3, 3)
 			return

@@ -17,7 +17,7 @@ const TILT := 0.577 ## Donduğu açı (33 derece).
 const SWING := 8.4 ## Salınımın bitmesi (sn): dört gidiş geliş.
 const BEAT := 2.1
 const HOOK := Vector3(0.55, 2.08, 0)
-const THROW := Vector3(0.95, 1.5, 0.35) ## Kartopunun durduğu yer, sipere göre.
+const THROW := Vector3(1.3, 1.5, 0.35) ## Kartopunun durduğu yer, sipere göre.
 const FALL := 0.62
 const GAP := 0.17 ## Parmakların arası (m, yarısı).
 
@@ -34,35 +34,32 @@ func begin(host: RefCounted) -> void:
 	_lamps()
 	_mail()
 	if t.land.by.has("ray"):
-		_cage(place(0.35, 0.5))
+		_cage(place(0.35, 0.5, false, [[Vector3.ZERO, 0.3]]))
 	else:
-		_snowball(place(0.3, 0.9, true))
-		_hands(place(0.62, 1.0, true))
+		_snowball(place(0.3, 0.9, true, [[Vector3(-0.35, 0, 0), 0.7]], true))
+		_hands(place(0.62, 1.0, true, [[Vector3(-0.7, 0, 0), 0.62], [Vector3(0.7, 0, 0), 0.62]], true))
 
 # --- Yer ---
 
-## Yola yakın, yolun dışında, çevresi boş karo. `wide`: çevresinde süs istemediği yarıçap; `flanks`: iki yanındaki karo da boş olmalı. Karo hiç çökmez; bulunmazsa INF.
-func place(share: float, wide: float, flanks := false) -> Vector3:
+## Yola yakın, yolun dışında, çevresi boş karo. `wide`: çevresinde süs istemediği yarıçap; `flanks`: iki yanındaki karo da boş olmalı.
+## `rounds`: çarpma daireleri [yer farkı, yarıçap]; `shut`: karo sütun gibi kapanır (yol bulucu içinden geçirmez). Karo hiç çökmez; bulunmazsa INF.
+func place(share: float, wide: float, flanks := false, rounds: Array = [], shut := false) -> Vector3:
 	var land: Node3D = t.land
 	var way: Array = t.road()
-	var best := Vector3.INF
 	if way.is_empty():
-		return best
+		return Vector3.INF
 	var aim: Vector3 = way[int((way.size() - 1) * share)]
+	var ways := Parts.reachable(land)
+	var pool: Array = ways.keys().filter(func(tile: int) -> bool: return ways.has(tile + land.room.grid.width)) # Önünde de durulur.
+	pool.sort_custom(func(a: int, b: int) -> bool: return land.flat(land.room.tile_center(a), aim) < land.flat(land.room.tile_center(b), aim))
 	for strict: bool in [true, false]:
-		var cost := INF
-		for tile: int in land.room.grid.state.size():
+		for tile: int in pool:
 			var at: Vector3 = land.room.tile_center(tile)
-			if land.flat(at, aim) >= cost or not _fits(tile, at, wide if strict else wide * 0.6, flanks, strict):
-				continue
-			cost = land.flat(at, aim)
-			best = at
-		if best != Vector3.INF:
-			break
-	if best != Vector3.INF:
-		_spots.append(best)
-		land.keep(land.room.tile_at(best), true)
-	return best
+			if (not flanks or ways.has(tile + 1)) and _fits(tile, at, wide if strict else wide * 0.6, flanks, strict) and Parts.seat(land, tile, rounds, shut):
+				_spots.append(at)
+				land.keep(tile, true)
+				return at
+	return Vector3.INF
 
 func _fits(tile: int, at: Vector3, wide: float, flanks: bool, strict: bool) -> bool:
 	var land: Node3D = t.land
@@ -70,7 +67,8 @@ func _fits(tile: int, at: Vector3, wide: float, flanks: bool, strict: bool) -> b
 		return false
 	if not land.room.solids.hit(at, wide).is_empty() or not t._open_front(tile) or _spots.any(func(o: Vector3) -> bool: return land.flat(o, at) < 6.0):
 		return false
-	if land.main.get_node("Emanetler").things.any(func(thing: Dictionary) -> bool: return land.flat(thing["at"], at) < 3.0):
+	var hand := at + Vector3(0, 0, 1.45) # Dokunulan yer: başka düğmeden uzak, önü taşsız.
+	if not Parts.clear_of(t, at) or not Parts.clear_of(t, hand) or not land.room.solids.hit(hand, 0.36).is_empty() or (flanks and not land.room.solids.hit(at + THROW * Vector3(1, 0, 1), 0.36).is_empty()):
 		return false
 	for side: float in ([-2.0, 2.0] if flanks else []):
 		if not land.ground(at + Vector3(side, 0, 0)) or not land.free_tile(land.room.tile_at(at + Vector3(side, 0, 0))):
@@ -103,7 +101,6 @@ func _snowball(at: Vector3) -> void:
 	if at == Vector3.INF:
 		return
 	put("kar_siper", Transform3D(Basis.IDENTITY, at + Vector3(-0.35, 0, 0)))
-	t.land.room.solids.add(at + Vector3(-0.35, 0, 0), 0.7)
 	var ball := {"at": at + THROW, "hal": "asili", "t": 0.0, "parca": put("kartopu", Transform3D(Basis.IDENTITY, at + THROW), at)}
 	balls.append(ball)
 	t.add("KARTOPU", (ball["at"] as Vector3) * Vector3(1, 0, 1), func(_s: Dictionary) -> void: _drop(ball), func() -> bool: return ball["hal"] == "asili")
@@ -203,7 +200,7 @@ func _swing(lamp: Dictionary, delta: float) -> void:
 			s.sprites.burst(Sprites.SPARK, Sprites.FACE, lamp["yag"] + Vector3(0, 0.15, 0), 6, 1.2, 0.7, 0.1, GOLD, 1.0, 3.0)
 	if now >= SWING:
 		lamp["hal"] = "durdu"
-		t.tell("TALE_LAMBA")
+		t.tell("TALE_LAMBA", true) # Kendiliğinden: süren sözü kesmez.
 
 # --- 27: kafes ---
 
@@ -212,7 +209,6 @@ func _cage(at: Vector3) -> void:
 		return
 	var pose := Transform3D(Basis(Vector3.UP, t.rng.randf_range(-0.25, 0.25)), at)
 	put("kafes_aski", pose)
-	t.land.room.solids.add(at, 0.3)
 	var hook := pose * HOOK
 	cages.append({"at": hook, "yaw": pose.basis, "hal": "asili", "t": 0.0, "bekler": 0.0, "hazir": true, "parca": put("kafes", Transform3D(pose.basis, hook), at)})
 
@@ -268,11 +264,9 @@ func _hands(at: Vector3) -> void:
 	if at == Vector3.INF:
 		return
 	put("buz_cukur", Transform3D(Basis.IDENTITY, at))
-	for side: float in [-0.7, 0.7]:
-		t.land.room.solids.add(at + Vector3(side, 0, 0), 0.62)
 	var pair := {"at": at, "catlak": 0, "t": 0.0, "bekler": 0.0, "sol": put("el", _arm(at, -1.0, GAP), at), "sag": put("el", _arm(at, 1.0, GAP), at)}
 	hands.append(pair)
-	t.add("ELLER", at + Vector3(0, 0, 1.0), func(_s: Dictionary) -> void: _knock(pair), func() -> bool: return pair["catlak"] < 2)
+	t.add("ELLER", at + Vector3(0, 0, 1.45), func(_s: Dictionary) -> void: _knock(pair), func() -> bool: return pair["catlak"] < 2)
 
 ## Kolun duruşu: parmak ucu ortadan `gap` kadar uzakta.
 func _arm(at: Vector3, side: float, gap: float) -> Transform3D:
@@ -308,11 +302,15 @@ func _reach(pair: Dictionary, delta: float) -> void:
 
 # --- 29: posta vagonu ---
 
-## Kopuk rayda kalmış vagonlardan yola en yakını (hangi yanından yaklaşılırsa düğmesi çıkar): yükü cevher değil, yukarı hiç çıkmayan mektuplar.
+## Kopuk rayda kalmış vagonlardan yola en yakını: düğmesi varılabilen yanındadır; yükü cevher değil, yukarı hiç çıkmayan mektuplar.
 func _mail() -> void:
 	var best := {}
 	var way: Array = t.road()
+	var ways := Parts.reachable(t.land)
 	for prop: Dictionary in t.props("vagon"):
+		var hand := Parts.stand_by(t.land, ways, prop["at"], 1.45)
+		if hand == Vector3.INF or not Parts.clear_of(t, prop["at"]) or not Parts.clear_of(t, hand) or maxi(_room_for(prop, 1.0), _room_for(prop, -1.0)) < 4: # Yanına varılmayan, başka düğmeye değen ya da iki yanı uçurum olan vagon cevherli kalır.
+			continue
 		if best.is_empty() or _off(way, prop["at"]) < _off(way, best["at"]):
 			best = prop
 	if best.is_empty():
@@ -321,7 +319,11 @@ func _mail() -> void:
 	best["parca"] = put(CART, Transform3D(best["durus"], best["at"]), best["at"])
 	var cart := {"sus": best, "hal": "dik", "t": 0.0, "titrer": 0.0, "darbe": 0, "bekler": 0.0, "mektup": [], "yan": 1.0}
 	carts.append(cart)
-	t.add("CUVAL", best["at"], func(_s: Dictionary) -> void: _tip(cart), func() -> bool: return cart["hal"] == "dik")
+	cart["yan"] = _side_of(best)
+	for n in 8: # Mektupların düşeceği karolar çökmez.
+		if t.land.ground(_letter(best, cart["yan"], n)):
+			t.land.room.protect(_letter(best, cart["yan"], n))
+	t.add("CUVAL", Parts.stand_by(t.land, ways, best["at"], 1.45), func(_s: Dictionary) -> void: _tip(cart), func() -> bool: return cart["hal"] == "dik")
 
 func _off(way: Array, at: Vector3) -> float:
 	var best := INF
@@ -334,14 +336,23 @@ func _tip(cart: Dictionary) -> void:
 		return
 	cart["hal"] = "devrilir"
 	cart["t"] = 0.0
-	var side: Vector3 = (cart["sus"]["durus"] as Basis).z
-	# Kameraya yakın yana devrilir; orası boşluksa öbür yana.
-	cart["yan"] = 1.0 if side.z + side.x * 0.1 >= 0.0 else -1.0
-	var aim: Vector3 = cart["sus"]["at"] + side * cart["yan"] * 1.7
-	var other: Vector3 = cart["sus"]["at"] - side * cart["yan"] * 1.7
-	if not t.land.ground(aim) or (absf(side.x) > absf(side.z) and _crowded(aim) and t.land.ground(other) and not _crowded(other)): # Dikey hatta yanındaki cevherin üstüne değil, boş yana.
-		cart["yan"] *= -1.0
 	Audio.event("ray_titrer", cart["sus"]["at"], -4.0)
+
+## Devrileceği yan: kameraya yakın olan; orası boşluksa ya da dikey hatta cevher yığılıysa öbürü.
+func _side_of(prop: Dictionary) -> float:
+	var side: Vector3 = (prop["durus"] as Basis).z
+	var yan := 1.0 if side.z + side.x * 0.1 >= 0.0 else -1.0
+	var here := _room_for(prop, yan)
+	var there := _room_for(prop, -yan)
+	var crowd := absf(side.x) > absf(side.z) and _crowded(prop["at"] + side * yan * 1.7) and not _crowded(prop["at"] - side * yan * 1.7)
+	return -yan if there > here + 2 or (crowd and there >= 4) else yan
+
+## O yana devrilirse saçılan mektupların kaçı yerde kalır?
+func _room_for(prop: Dictionary, yan: float) -> int:
+	return range(8).filter(func(n: int) -> bool: return t.land.ground(_letter(prop, yan, n))).size()
+
+func _letter(prop: Dictionary, yan: float, n: int) -> Vector3:
+	return prop["at"] + (prop["durus"] as Basis).z * yan * (1.5 + 0.28 * (n % 3)) + (prop["durus"] as Basis).x * (0.36 * (n - 3.5))
 
 func _crowded(at: Vector3) -> bool:
 	return t.land.room.painted.props.values().any(func(list: Array) -> bool: return list.any(func(p: Dictionary) -> bool: return t.land.flat(p["at"], at) < 1.0))
@@ -358,7 +369,6 @@ func _topple(cart: Dictionary, delta: float) -> void:
 		return
 	cart["hal"] = "devrik"
 	var out: Vector3 = (prop["durus"] as Basis).z * side
-	var along: Vector3 = (prop["durus"] as Basis).x
 	var mouth: Vector3 = prop["at"] + out * 1.3 + Vector3(0, 0.4, 0)
 	Audio.event("vagon_durur", prop["at"])
 	Audio.event("mektup_sacilir", mouth)
@@ -368,10 +378,16 @@ func _topple(cart: Dictionary, delta: float) -> void:
 		s.puff(mouth * Vector3(1, 0, 1), 6, 1.2, 0.45, ICE)
 		s.sprites.burst(Sprites.ENVELOPE, Sprites.TUMBLE, mouth, 10, 2.6, 1.8, 0.3, Color(0.95, 0.9, 0.78), 0.1, 4.0, out, 1.0)
 	for n in 8: # Saçılan mektuplar yerde kalır; öndeki okunur.
-		var at: Vector3 = prop["at"] + out * (1.5 + 0.28 * (n % 3)) + along * (0.36 * (n - 3.5))
+		var at: Vector3 = _letter(prop, side, n)
 		if t.land.ground(at):
 			cart["mektup"].append([Vector3(at.x, 0.13, at.z), 0.46 + 0.06 * (n % 3), n * 1.9, Sprites.LETTER if n % 3 == 1 else Sprites.ENVELOPE])
-	var read: Vector3 = cart["mektup"][cart["mektup"].size() / 2][0] if not cart["mektup"].is_empty() else prop["at"]
+	var ways := Parts.reachable(t.land)
+	var read: Vector3 = prop["at"] # Hiçbirinin yanında durulmuyorsa vagonun yanından okunur.
+	for one: Array in cart["mektup"]:
+		if t.land.room.solids.hit(one[0], 0.36).is_empty() and ways.has(t.land.room.tile_at(one[0])):
+			read = one[0]
+			if cart["mektup"].find(one) >= cart["mektup"].size() / 2:
+				break
 	t.add("CUVAL_OKU", read * Vector3(1, 0, 1), func(_s: Dictionary) -> void:
 		Audio.event("kagit_doner", read)
 		t.tell("TALE_CUVAL_OKU"))

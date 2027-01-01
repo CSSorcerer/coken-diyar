@@ -4,8 +4,8 @@
  "tur": "on",
  "grup": "yetenek",
  "stat": "yetenek_hasar",
- "min": 0.25,
- "max": 0.33,
+ "min": 0.22,
+ "max": 0.29,
  "seviye": 34,
  "yuvalar": [
   "silah",

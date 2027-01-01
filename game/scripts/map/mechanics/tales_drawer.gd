@@ -17,7 +17,6 @@ func begin(host: RefCounted) -> void:
 	if at == Vector3.INF:
 		return
 	t.land.prop("MDL_090:cekmece_dolap", at + Vector3(0, 0, -0.25), 0.0, 1.15)
-	t.land.room.solids.add(at + Vector3(0, 0, -0.25), 0.55)
 	t.add("DOLAP", at + Vector3(0, 0, 0.9), func(_s: Dictionary) -> void: _read(), func() -> bool: return not has_sock())
 	t.add("DOLAP_AC", at + Vector3(0, 0, 0.9), func(_s: Dictionary) -> void: t.land.main.road.office.open_drawer(), has_sock)
 
@@ -27,18 +26,13 @@ func has_sock() -> bool:
 ## Saray haritanın ortasındadır: ortaya en yakın, önü açık, boş karo.
 func _place() -> Vector3:
 	var land: Node3D = t.land
-	var best := Vector3.INF
 	for wide: float in [1.0, 0.5]: # Kalabalık tohumda daha dar yere razı olunur.
-		for tile: int in land.room.grid.state.size():
-			var spot: Vector3 = land.room.tile_center(tile)
-			if not land.free_tile(tile) or not land.room.solids.hit(spot, wide).is_empty() or not t._open_front(tile):
-				continue
-			if best == Vector3.INF or spot.length() < best.length():
-				best = spot
+		var pool: Array = range(land.room.grid.state.size()).filter(func(tile: int) -> bool: return land.free_tile(tile) and land.room.solids.hit(land.room.tile_center(tile), wide).is_empty() and t._open_front(tile))
+		var best: Vector3 = t.seated(pool, func(spot: Vector3) -> float: return spot.length(), [[Vector3(0, 0, -0.25), 0.55]])
 		if best != Vector3.INF:
 			land.keep(land.room.tile_at(best))
 			return best
-	return best
+	return Vector3.INF
 
 func _read() -> void:
 	t.land.say("kagit_doner", at)

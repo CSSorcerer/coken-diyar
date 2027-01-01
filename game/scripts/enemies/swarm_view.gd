@@ -18,8 +18,8 @@ const CHAMPION_TINT := Color(7.0, 4.5, 1.0)
 const UNIQUE_TINTS := {"hizli": Color(1.5, 5.0, 9.0), "zirhli": Color(6.0, 6.0, 7.0), "atesli": Color(12.0, 3.0, 1.0),
 	"cagiran": Color(4.0, 9.0, 3.0), "isinlanan": Color(8.0, 3.0, 10.0), "aura": Color(10.0, 7.0, 2.0), "vampir": Color(9.0, 1.2, 2.5), "tas": Color(4.0, 4.2, 4.6), "bolunen": Color(2.0, 9.0, 6.5),
 	"buzlu": Color(3.0, 8.0, 11.0), "zehirli": Color(4.0, 6.5, 1.0), "yansitan": Color(9.0, 10.0, 12.0), "kalkanli": Color(9.0, 1.6, 1.4), "golgeli": Color(0.16, 0.15, 0.2), "zamansiz": Color(8.0, 5.6, 2.2), "ikiz": Color(3.0, 2.8, 9.0)}
-## Durum etkisinin gövdedeki rengi.
-const FX_TINTS := {"donma": Color(4.0, 10.0, 14.0), "yavas": Color(1.6, 3.2, 4.6), "yanik": Color(5.5, 2.4, 1.0), "zehir": Color(2.0, 4.6, 1.2), "zayif": Color(3.0, 2.8, 1.3)}
+## Durum etkisinin gövdedeki rengi. En parlak kanal 13,3 altında kalır: üstünü gölgelendirici darbe sayar, gövde düz beyaza döner.
+const FX_TINTS := {"donma": Color(3.4, 8.6, 12.0), "yavas": Color(1.6, 3.2, 4.6), "yanik": Color(5.5, 2.4, 1.0), "zehir": Color(2.0, 4.6, 1.2), "zayif": Color(3.0, 2.8, 1.3)}
 const STATUE_TINT := Color(0.8, 1.35, 1.75) ## Buz tutmuş vardiyacı: boyası okunur, rengi çekilmiştir.
 const FLASH_TINT := Color(14.0, 14.0, 14.0)
 const FLASH_GAP := 0.28 ## sn

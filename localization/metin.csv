@@ -2270,6 +2270,12 @@ UI_SAVE_SPARE,"An old save file could not be opened. It was kept aside; the road
 UI_SAVE_PARTIAL,Part of your save file could not be read. The whole file was kept aside as it is.
 UI_SAVE_OTHER,The game is open in another window too and both are saving. What the other window had saved was kept aside; close one of them.
 UI_SAVE_KEPT,Kept files are listed in Settings > Saves & report.
+UI_ONE_WAIT,The game is already open in another window. Saving there and moving here…
+UI_ONE_STUCK,The game is open in another window and cannot save there. Free some disk space or close that window; this one goes on by itself.
+UI_ONE_TITLE,The road goes on in another window
+UI_ONE_SAVED,"Your progress was saved, and the newest window took it over. This one stopped, so the two cannot overwrite each other."
+UI_ONE_FORCED,"This window had stopped responding, so the newest one went on from your last save. This one no longer saves."
+UI_ONE_HERE,Play here
 UI_SAVE_BROWSER,"This browser will not keep your saves; this may be a private window. Your road is lost when the page closes. Open the game in a normal window to keep it."
 UI_LOCK,Lock
 UI_UNLOCK,Unlock

@@ -1,7 +1,8 @@
 # DURUM
 Aşama: TAM SÜRÜM, Aşama 1 (Diablo 2 tarzı ARPG; 2026-12-27'de GDD çevrildi)
 Sıradaki kart: yok, GDD tamam. Kullanıcı telefonda oynar; bulduğu hatalar ve istekleri sıradaki iştir.
-Son yapılan: baştan sona test (0.25.2-0.25.7): bulgular T1-T38, SYSTEM_INVENTORY "Baştan sona test". Karar bekleyen: T26 (bölünen canavarın ödülü), T33 (iki setin silahı yalnız Kurye'nin).
+Son yapılan: iki pencere birbirinin kaydını ezmiyor (T5, 0.25.10, K-28).
+Önceki: baştan sona test (0.25.2-0.25.7): bulgular T1-T38, SYSTEM_INVENTORY "Baştan sona test". Karar bekleyen: T26 (bölünen canavarın ödülü), T33 (iki setin silahı yalnız Kurye'nin).
 Önceki: sınırsız çanta ve sandık (0.25.1, K-26).
 Önceki: çevre hikâyelerinin hepsi, altı Final Notice eşyası, 30 yüksek ek, altınla puan sıfırlama (0.25.0).
 Önceki: baştan sona denge ölçümü (0.24.1, sonuçlar gdd/19); ondan önce iki ek boss (0.24.0, K-25).

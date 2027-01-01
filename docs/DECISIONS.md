@@ -6,6 +6,12 @@ Kalıcı kararlar ve sebepleri. En yeni üstte. Bir karar değişirse eskisi sil
 
 **Yeni kayıt biçimi:** numara ve başlık, tarih, kim, karar, sebep, etkilediği sistemler.
 
+## K-28 Son açılan pencere kazanır
+- **Tarih:** 2027-01-01, 0.25.10. **Kim:** Kullanıcı T5'in düzeltilmesini istedi; yolu Geliştirme seçti.
+- **Karar:** Oyun ikinci kez açılınca eski pencere kaydeder, durur ve "Play here" düğmeli bir yazı gösterir; yenisi o kayıtla açılır. Oyuncuya önceden sorulmaz. Kaydedemeyen pencere kapatılmaz, yenisi bekler. Cevap vermeyen pencere bilgisayarda 10, webde 9 saniye beklenir, sonra yazması kapatılır.
+- **Sebep:** telefonda arkada unutulan sekme yüzünden her açılışta soru çıkmasın. Dosya kilidi çöküşte kalır; kapıyı işletim sistemi, web kilidini tarayıcı kendisi bırakır. Kayıt biçimi değişmedi.
+- **Etkiler:** açılış, kayıt, web sayfası.
+
 ## K-27 Kâğıt ile oyun çelişince güç korunur
 - **Tarih:** 2027-01-01, 0.25.3. **Kim:** Geliştirme (kullanıcı hataların bulunmasını istedi, denge değişikliği istemedi).
 - **Karar:** Yazılan davranış hiç işlemiyorsa (menzil, blok, mum) ya da bedelsiz işliyorsa kod düzelir. Kod bilinçli bir kuralı uyguluyor ve kâğıt onu söylemiyorsa (yığılma, sersemliğin kendi darbesini büyütmesi) kâğıt düzelir.

@@ -143,6 +143,48 @@ func _same_ways(room: Node3D, props: Dictionary, what: String) -> int:
 	t.check(room.solids.dropped == slow.dropped and room.solids.count() == slow.count() and _rounds(room.solids) == _rounds(slow), "%s: hızlı yol sınaması başka daireleri kaldırdı (%d, doğrusu %d)" % [what, room.solids.dropped, slow.dropped])
 	return slow.dropped
 
+## Kurulu bölgeye sonradan konan süs: her karo yine geçilir, yalnız yenisi eklenir, elle konan engel silinmez, ortalaması baştan kurmanın yarısından ucuzdur.
+func test_sonradan_konan_sus_yolu_kapatmaz() -> void:
+	var db: Node = t._db()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	for id: String in ["MAP_009", "MAP_001"]:
+		var a: Dictionary = t._furnished(db, id, 3)
+		var room: Node3D = a["room"]
+		var props := {}
+		var put := func(tur: String, at: Vector3, basis: Basis) -> void:
+			var place := Vector2i(roundi(at.x), roundi(at.z))
+			props[place] = props.get(place, []) + [{"tur": tur, "at": at, "durus": basis}]
+		for row: Array in a["sus"]:
+			put.call((row[0] as String).get_slice(":", (row[0] as String).get_slice_count(":") - 1), Vector3(row[1], 0.0, row[2]), Basis(Vector3.UP, deg_to_rad(row[3])).scaled(Vector3.ONE * float(row[4] if row.size() > 4 else 1.0)))
+		var t0 := Time.get_ticks_usec()
+		room.solids.build(room, props)
+		var whole := Time.get_ticks_usec() - t0
+		var spent := 0
+		var grown := 0
+		var gone := 0
+		for n in 40:
+			var tile: int = rng.randi_range(0, room.grid.state.size() - 1)
+			if not room.solids._floor(tile):
+				continue
+			var own: Dictionary = room.solids.add(room.tile_center(tile) + Vector3(0.9, 0, 0.9), 0.05)
+			var before: int = room.solids.dropped
+			put.call(["tezgah", "kuyu", "mezar_3", "sandik"][n % 4], room.tile_center(tile) + Vector3(rng.randf_range(-0.8, 0.8), 0, rng.randf_range(-0.8, 0.8)), Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * 1.4))
+			t0 = Time.get_ticks_usec()
+			room.solids.grow(room, props)
+			spent += Time.get_ticks_usec() - t0
+			grown += 1
+			gone += room.solids.dropped - before
+			t.check(own.has("yok") or not room.solids.hit(Vector3(own["x"], 0, own["z"])).is_empty(), id + ": elle konan engel silindi")
+			if n % 8 == 0 or n > 36:
+				for i in room.grid.state.size():
+					if room.solids._floor(i) and not room.solids.passable(i) and not room.solids.touching_tile(i).is_empty():
+						t.check(false, "%s: %d. süsten sonra %d. karo geçilmiyor" % [id, n, i])
+		t.check(gone > 3, "%s: hiçbir süs yolu kapatmadı (%d), sınama boş" % [id, gone])
+		t.check(spent * 2 < whole * grown, "%s: sonradan konan süs %d us, bütün bölge %d us" % [id, spent / grown, whole])
+		room.free()
+	db.free()
+
 ## Gerçek bölgelerde ve rastgele sık engelli odalarda aynı daireler kalkar.
 func test_hizli_yol_acma_ayni() -> void:
 	var db: Node = t._db()

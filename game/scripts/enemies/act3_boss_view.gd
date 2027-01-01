@@ -8,14 +8,16 @@ const COAL := Color(0.16, 0.15, 0.19)
 const OIL := Color(1.0, 0.66, 0.26)
 const DANGER := Color(1.0, 0.42, 0.12)
 
-var own: RefCounted
+var own: RefCounted: ## Zayıf bağ: o da bunu tutuyor (`works`), yoksa sahne değişince ikisi de bellekte kalır.
+	get: return _own.get_ref() if _own else null
+var _own: WeakRef
 var s: Node3D ## Olay sahnesi (stage.gd).
 var swarm: RefCounted
 var _rails: Array[Dictionary] = [] ## Titreyen hatlar.
 var _carts: Array[Dictionary] = [] ## {"vagon": sürünün sözlüğü, "dugum": Node3D, "iz": m}
 
 func start(view: RefCounted) -> void:
-	own = view
+	_own = weakref(view)
 	s = view.s
 	swarm = view.swarm
 

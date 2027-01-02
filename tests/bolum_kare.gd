@@ -152,3 +152,27 @@ func test_gomulu_canavarin_adi_gorunmez() -> void:
 	t.check(view._names[0].visible and view._names[0].text == "Stone Eater", "çıkan canavarın adı görünmüyor")
 	view.free()
 	db.free()
+
+## Süreli hasar: artan süre sonraki vuruşa taşınır, toplam kare hızına bağlı değildir.
+func test_sureli_hasar_her_karede_esit() -> void:
+	var Status := preload("res://game/scripts/skills/status.gd")
+	for kind: String in ["yanik", "zehir", "kanama"]:
+		for time: float in [0.7, 1.5, 3.0]:
+			for fps: float in SPEEDS + [45.0, 24.0, 7.0, 1.5]:
+				var bag := {}
+				Status.apply(bag, kind, 10.0, time)
+				var due: float = 10.0 * float(bag[kind]["left"])
+				var total := 0.0
+				for k in int(fps * 6.0) + 2:
+					for n: float in Status.tick(bag, 1.0 / fps).values():
+						total += n
+				t.check(absf(total - due) < 0.05 and bag.is_empty(), "%s %.1f sn, %d kare: %.2f olmalı, %.2f" % [kind, time, fps, due, total])
+	# Borç (SKL_034) her karede tam ödenir.
+	for fps: float in SPEEDS + [45.0, 7.0]:
+		var bag := {}
+		Status.apply(bag, "yanik", 0.0, 3.0, "canavar", 0.0, 30.0)
+		var total := 0.0
+		for k in int(fps * 6.0) + 2:
+			for n: float in Status.tick(bag, 1.0 / fps).values():
+				total += n
+		t.check(absf(total - 30.0) < 0.01 and bag.is_empty(), "borç %d kare: %.2f" % [fps, total])

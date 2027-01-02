@@ -76,7 +76,7 @@ Yazılar (2375 satır, betikle): boş, çift, Türkçe ya da eksik anahtar yok; 
 
 Denge: 53 yetenek duvarın arkasına, 45'i gömülü canavara vurur; kullanıcı şimdilik böyle kalsın dedi (K-34). Duran hedefin 1,5 kat kanaması (K-33) ve zorlukta azalan öğe hasarının kâğıtta yazmaması (K-35) 0.25.14'te düzeldi.
 
-Bilinen küçük sapma (dokunulmadı): süreli hasarın yarım saniyelik vuruşu kareye yuvarlanır ve artan süre sonraki vuruşa taşınmaz (`S/skills/status.gd tick`); 30 kare/sn'de 3 saniyelik etki ~%6 az yakabilir.
+Süreli hasarın kareye yuvarlanması (30 kare/sn'de 3 saniyelik etki ~%6, 60'ta ~%3 az yakıyordu) 0.26.1'de düzeldi: artan süre sonraki vuruşa taşınır (`S/skills/status.gd tick`; `bolum_kare.gd`).
 
 Zevk ve tasarım (dokunulmadı): duraklatma menüsünde satıcının adı başlığın arkasından görünür. Kahraman adındaki rakamlar 0.25.14'ten beri kalır.
 
@@ -139,7 +139,7 @@ Zevk ve tasarım (dokunulmadı): duraklatma menüsünde satıcının adı başl�
 - **Koru:** saldırı sırası, önceden gösterilen darbeler, özellik çakışma tablosu, çağrılanın ganimet vermemesi.
 - **Koru:** Toslayan (ENM_003) arada kalıcı delik varken hücum etmez, yerinde duran kahramanın önünde kıyıda frenler, arkadaşını deliğe savurmaz; kıyıda çekilen kahraman onu yine düşürür (`bolum_bosluk.gd`). 2-4. perdenin hücumcuları ölçülmedi.
 - **Hız:** ekran dışında uyuyan canavar 4 karede bir yürür ve canlandırılmaz, uyanması her karede sınanır (`denge.json: akil.uyku_aralik, uyku_adim_sn`).
-- **Borç:** yol bulma yok. Durum anahtarları düz yazı. `s.packs`ta gizli sayılar. Canavar hücumları (`brain.gd`, `act2_log.gd`, `act3_beast.gd`, `act4_brass.gd`, `moves/hamle.gd`) yalnız varılan noktaya bakar; düşük karede sütundan geçip geçmedikleri denenmedi. BOS_001 ayrı beyin kullanır.
+- **Borç:** yol bulma yok. Durum anahtarları düz yazı. `s.packs`ta gizli sayılar. BOS_001 ayrı beyin kullanır.
 - **Ek bosslar (BOS_005, BOS_006, K-25):** kuralları `S/enemies/sorting_engine.gd`, `stray_house.gd` (`boss_moves.gd OWN`), görüntüleri `*_view.gd`, ölümleri `S/fx/deaths_engine.gd`, `deaths_house.gd`, yerleri `S/map/mechanics/sorting_floor.gd`, `lost_street.gd`, dairedeki salon `S/endgame/office_hall.gd`, liste `data/perdeler.json ek_bosslar`. **Koru:** güvenli yerin yürüyerek yetişilir olması, ana yolu kapatmamaları.
 - **Sınama:** `boss2_oyun.gd`, `boss3_oyun.gd`, `boss4_oyun.gd`, `boss5_oyun.gd`, `boss6_oyun.gd`; `tests/bolum_ekboss.gd`, `bolum_makine.gd`, `bolum_ev.gd`.
 
@@ -180,8 +180,9 @@ Zevk ve tasarım (dokunulmadı): duraklatma menüsünde satıcının adı başl�
 - **Tek pencere (0.25.9, K-29):** bilgisayarda `S/core/one_window.gd` (127.0.0.1 kapısı, `boot.gd` kayıttan önce alır), webde `kabuk.html` `tekPencere` (Web Locks, motor başlamadan alınır). Duran pencerede `Roster.closed` açıktır, `store` yazmaz. Kilit kurulamazsa (bütün kapılar dolu, Web Locks bilmeyen tarayıcı, eski sürümün açık penceresi) 0.25.2'nin ezileni saklaması sürer. Webde motor her yazışta bütün dosyaları depoya koyar: kaybeden sekmenin motoru bu yüzden tamamen durur.
 - **Güvenlik (0.23.0):** `Roster.fault` son yazmanın sonucu, `Roster.keep` ve `kept` saklanan dosyalar. Uyarı `S/ui/save_notice.gd`; dosyaya alma ve yükleme `S/core/save_transfer.gd`, `S/ui/care_screen.gd`, `kabuk.html` `diyarDosya`; tanınmayan eşya `S/items/parked.gd` (`kenar`, `sandik_kenar`).
 - **Koru:** kayda yeni alan eklenince `save_transfer.gd` denetimi de bilmeli; yanlış denetim sağlam kaydı geri çevirir.
-- **Borç:** webde tarayıcı deposunun geç hatası yakalanmaz. Tanınmayan yetenek ve görev atlanır. Kenardaki eşya ekranda görünmez.
-- **Sınama:** `pencere_oyun.gd` (`-- devir`, `-- dolu`, `-- donmus`), `tools/web/pencere.mjs` (elle, derlenmiş weble), `eski_oyun.gd`, `uyari_oyun.gd`, `tasima_oyun.gd`, `tests/kayitlar/`, `bolum_kayit`, `bolum_kenar`, `bolum_uyari`, `bolum_tasima`, `tools/web/dosya.mjs` (elle, Playwright ister).
+- **Geç hata, web (0.26.1, K-38):** `kabuk.html` bütün depo işlemlerini izler (`diyarDepo`: dolu depo, kopan bağlantı, 30 sn'de bitmeyen yazma); kopan bağlantıyı yeniden açar. `save_notice.gd late` oyuncuya söyler, 20 sn'de bir yeniden yazdırır; sayfa kapanırken tarayıcı sorar.
+- **Borç:** Tanınmayan yetenek ve görev atlanır. Kenardaki eşya ekranda görünmez.
+- **Sınama:** `pencere_oyun.gd` (`-- devir`, `-- dolu`, `-- donmus`), `tools/web/pencere.mjs` (elle, derlenmiş weble), `eski_oyun.gd`, `uyari_oyun.gd`, `tasima_oyun.gd`, `tests/kayitlar/`, `bolum_kayit`, `bolum_kenar`, `bolum_uyari`, `bolum_tasima`, `tools/web/dosya.mjs`, `tools/web/depo.mjs` (elle, Playwright ister).
 
 ## 12. Kasaba, görevler ve hikâye: çalışıyor
 - **Dosyalar:** `S/town/`, `S/quests/`, `S/core/road.gd`, `last_post.gd`, `S/endgame/letters_close.gd`, `data/quests`, `data/npcs`.
@@ -221,7 +222,7 @@ Zevk ve tasarım (dokunulmadı): duraklatma menüsünde satıcının adı başl�
 - **Dosyalar:** `data/grafik.json`, `S/core/graphics.gd` (hazır ayar, seçim), `S/fx/graphics_view.gd` (uygular), `S/ui/graphics_screen.gd`, `S/fx/footprints.gd`, `game/shaders/hacim, yansima, son_kat, iz`.
 - **Bağlı olduğu:** `settings.gd` (`grafik` alanı), `atmosphere.gd` (ay, fenerler), `sprites.gd` ve `steps.gd` (iz), `grass.gd`, `ruin.gd`.
 - **Koru:** Low'da hiçbir ek düğüm kurulmaz. Gölgeli ışığın payı tek yerden okunur (`Graphics.moon_share`, `graphics_view.gd share`): gölgeli ışık ayrı geçişte daha parlak çıkar. İz yalnız `sprites.walking` açıkken ayara uyar; hikâyenin izleri hep görünür. Yeni bölge görünümü `iz` ve `su` satırı almazsa "" satırı geçer.
-- **Borç:** yansıma ekranın dışındakini göremez. Kül Ocağı'nın kendi izleri (`ash.gd`) düz kalır.
+- **Borç:** yansıma ekranın dışındakini göremez. Kül Ocağı'nda ulağın izini `steps.gd`, canavarınkini `ash.gd` basar; ikisi de kabartmalıdır (0.26.1).
 - **Sınama:** `bolum_grafik.gd`, `grafik_oyun.gd` (gölgelendirici için opengl3 ile de koşulur), resim: `GRAFIK="ao=3,hacim=2" KALITE=3 bash tools/vitrin.sh MAP_009 iz /tmp/a.png`.
 
 ## 16. Ses ve müzik: çalışıyor
@@ -240,7 +241,7 @@ Zevk ve tasarım (dokunulmadı): duraklatma menüsünde satıcının adı başl�
 - **Dosyalar:** `.github/workflows/derle.yml`, `tools/`, `export_presets.cfg`.
 - **Koru:** sabit motor sürümü, boyut sınırları, kimlik denetimi.
 - **Denge ölçümü:** `tools/denge_tur.sh` (beş kahraman x üç zorluk, tohumlu, paylar yan yana) ve `tools/denge_tablo.py`; sonuçlar `gdd/19`da.
-- **Otomatik yürüyüşler:** `run.gd` yol3, yol4, dokunus ve maymun'u; `tests/yuruyus.sh` boss2, boss4, son, dunya, eski, degis, bellek, durus, uyari ve tasima'yı ayrı süreçte koşar. Ötekiler elle.
+- **Otomatik yürüyüşler:** `run.gd` yol3, yol4, dokunus ve maymun'u; `tests/yuruyus.sh` boss2, boss4, son, dunya, eski, degis, bellek, durus, uyari, tasima, hikaye1-3, olum, sonrasi, giris, pencere, perde, grafik, boss3, boss5 ve boss6'yı ayrı süreçte koşar. Ötekiler elle.
 - **Kimlik kilidi:** `python3 tools/validate_ids.py --lock`, her yayında yenilenir (planlılar girmez). Python kitaplıkları: `tools/requirements.txt`.
 - **Borç:** `tools/kaynak_denetle.py` (kaynak listesi tam mı) derlemede koşmuyor.
 

@@ -202,7 +202,7 @@ async function akit(ad, p, ver, say = (n) => { inen[ad] = n; indirmeYaz(); }) {
 }
 
 // Adres değişince ara bellekteki eski sayfa gelmez.
-function tazeSayfa() { window.diyarYerde = false; location.replace(location.pathname + '?t=' + Date.now() + (diyarSes.deney ? '&ses=1' : '')); }
+function tazeSayfa() { window.diyarYerde = false; window.diyarDepo = null; location.replace(location.pathname + '?t=' + Date.now() + (diyarSes.deney ? '&ses=1' : '')); }
 
 function tazele() {
  let once = true;
@@ -467,15 +467,27 @@ window.diyarHazir = () => {
 
  // Son kapı: kilidi kaybeden sekme, yarıda kalmış bir eşitlemeyle bile depoya yazamaz. Ayrıca yazmanın bitişi buradan izlenir.
  let suren = 0, baslayan = 0;
+ // Geç hata: oyun dosyayı belleğe yazar, tarayıcı depoya sonra indirir. Dolu depo, kopan bağlantı ya da hiç bitmeyen yazma yalnız buradan görülür; oyun `diyarDepo` ile sorar (ui/save_notice.gd).
+ const TAKILI = 30000; // Bu kadar süredir bitmeyen yazma (ms) olmamış sayılır; bitince hata kalkar.
+ const yazanlar = new Map();
+ let depoHata = '';
+ const depoBozuk = (h) => { depoHata = (h && h.name) || 'AbortError'; console.warn('depo:', depoHata, (h && h.message) || ''); };
+ window.diyarDepo = () => { if (durdu) return ''; if (depoHata) return depoHata; for (const an of yazanlar.values()) if (performance.now() - an > TAKILI) return 'Timeout'; return ''; };
  if (window.IDBDatabase) {
   const islem = IDBDatabase.prototype.transaction;
+  // Safari arkada kalan sekmenin depo bağlantısını koparabilir; motor onu yeniden açmaz. Yenisi burada açılır, sonraki yazma oradan gider.
+  const taze = new WeakMap();
+  const yenile = (eski) => { try { const i = indexedDB.open(eski.name); i.onsuccess = () => taze.set(eski, i.result); i.onerror = (e) => e.preventDefault(); } catch (h) { /* sonraki denemede */ } };
   IDBDatabase.prototype.transaction = function (depo, tur, ...a) {
    if (tur === 'readwrite' && (durdu || (sahip && !benim()))) throw new DOMException('the save belongs to another window', 'InvalidStateError');
-   const t = islem.call(this, depo, tur, ...a);
+   const yazan = tur === 'readwrite';
+   let t;
+   try { t = islem.call(taze.get(this) || this, depo, tur, ...a); } catch (h) { depoBozuk(h); if (h && h.name === 'InvalidStateError') yenile(this); throw h; }
    suren++; baslayan++;
+   if (yazan) yazanlar.set(t, performance.now());
    let bitti = false;
-   const bit = () => { if (!bitti) { bitti = true; suren--; } };
-   t.addEventListener('complete', bit); t.addEventListener('abort', bit);
+   const bit = (oldu) => { if (bitti) return; bitti = true; suren--; yazanlar.delete(t); if (!oldu) depoBozuk(t.error); else if (yazan) depoHata = ''; };
+   t.addEventListener('complete', () => bit(true)); t.addEventListener('abort', () => bit(false));
    return t;
   };
  }
@@ -565,8 +577,8 @@ window.diyarHazir = () => {
  };
  const olay = (ad) => { if (window.diyarOlay) window.diyarOlay(ad); };
  document.addEventListener('visibilitychange', () => { if (!document.hidden) return; olay('gizli'); if (window.diyarTek) window.diyarTek.bosalt(2500, () => !document.hidden); }); // Arkadaki sekme uykuya dalmadan kayıt depoya insin.
- // Yerde değerli eşya varken sekme kapanıyor: soruyu tarayıcı kendi sözüyle sorar (oyun `diyarYerde` der; ui/leave_screen.gd).
- window.addEventListener('beforeunload', (e) => { if (window.diyarYerde) { e.preventDefault(); e.returnValue = ''; } });
+ // Yerde değerli eşya varken sekme kapanıyor: soruyu tarayıcı kendi sözüyle sorar (oyun `diyarYerde` der; ui/leave_screen.gd). Kayıt depoya inmediyse de sorar.
+ window.addEventListener('beforeunload', (e) => { if (window.diyarYerde || (window.diyarDepo && window.diyarDepo())) { e.preventDefault(); e.returnValue = ''; } });
  // Geri tuşu sayfayı kapatmasın: açık ekranı kapatır, oyunda menüyü açar. Ana menüde (oyun `diyarCik` der) gerçekten çıkar.
  let cik = false;
  window.diyarCik = () => { cik = true; history.back(); };

@@ -296,6 +296,9 @@ static func _game(out: PackedStringArray, main: Node) -> void:
 	var roster: GDScript = load("res://game/scripts/core/roster.gd")
 	var save_path: String = (load("res://game/scripts/core/save.gd") as GDScript).PATH
 	var saved: String = {"yazma": "FAILED, could not write the file", "kenar": "FAILED, an unreadable old save could not be set aside", "": "ok" if roster._last.has(save_path) else "none yet"}.get(roster.fault, "FAILED (%s)" % roster.fault)
+	var late: String = (load("res://game/scripts/ui/save_notice.gd") as GDScript).late
+	if roster.fault == "" and late != "":
+		saved = "FAILED, the browser did not store it (%s)" % late
 	out.append("Last save: %s. Kept old files: %d" % [saved, roster.kept(save_path).size()])
 	# Tarayıcı ve telefon oyunu haber vermeden kapatır: orada iz güvenilir değil.
 	var closed := "unknown"

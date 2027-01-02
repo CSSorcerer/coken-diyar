@@ -3,6 +3,9 @@ extends "res://game/scripts/map/mechanics/kind.gd"
 ## Hazırlık: baca öksürür, iri taneler. An: kül iner, uzak silinir. Çevre: fenerler kızarır. İz: yerde kül tabakası; üstünde herkesin adımı kalır. Ses: boğuk hışırtı.
 
 const EMBER := Color(1.0, 0.45, 0.12)
+const Footprints := preload("res://game/scripts/fx/footprints.gd")
+const SOLES := {"curuf": Footprints.BARE, "memur": Footprints.BARE, "katip": Footprints.BARE, "saniye": Footprints.CLAW, "imzasiz": Footprints.SHOE} ## Külde izi buradan çıkan bedenler (olay.json beden).
+const OWN := ["hamal", "tazi", "sahte_fener"] ## Kendi adımı zaten kabartmalı iz bırakan (fx/deaths_act4.gd).
 const RED := Color(1.0, 0.30, 0.10)
 
 var thick := 0.0 ## 0 açık, 1 kül içinde.
@@ -176,11 +179,16 @@ func draw(s: Node3D, delta: float) -> void:
 		_prints(s, hero)
 
 func _prints(s: Node3D, hero: Vector3) -> void:
+	if Footprints.Graphics.level("iz") == 0:
+		return
 	var stride_: float = cfg["adim"]
-	if _foot == Vector3.INF or land.flat(_foot, hero) > stride_:
+	var deep: bool = s.sprites.prints.on() # Kabartmalı izde ulağın adımını zaten steps.gd basar.
+	if not deep and (_foot == Vector3.INF or land.flat(_foot, hero) > stride_):
 		if _foot != Vector3.INF:
-			_print(s, hero, hero - _foot, 0.34)
+			_print(s, hero, hero - _foot, 0.34, -1)
 		_foot = hero
+	elif deep:
+		_foot = Vector3.INF
 	for i: int in land.swarm.count():
 		if not land.swarm.awake[i] or land.swarm.defs[land.swarm.kind[i]].has("ucar") or not s.seen(land.swarm.pos[i], 9.0):
 			continue
@@ -190,13 +198,22 @@ func _prints(s: Node3D, hero: Vector3) -> void:
 			land.swarm.mind[i]["iz_no"] = who
 		var last: Vector3 = _walked.get(who, land.swarm.pos[i])
 		if land.flat(last, land.swarm.pos[i]) > stride_ * 1.3:
-			_print(s, land.swarm.pos[i], land.swarm.pos[i] - last, 0.3)
+			var body: String = s.cfg["beden"].get(land.swarm.kind[i], "")
+			if not deep or not body in OWN:
+				_print(s, land.swarm.pos[i], land.swarm.pos[i] - last, 0.3, SOLES.get(body, Footprints.BARE) if deep else -1)
 			_walked[who] = land.swarm.pos[i]
 		elif not _walked.has(who):
 			_walked[who] = last
 
-func _print(s: Node3D, at: Vector3, way: Vector3, size: float) -> void:
+## `sole`: kabartmalı taban; -1: eski düz leke.
+func _print(s: Node3D, at: Vector3, way: Vector3, size: float, sole: int) -> void:
 	_side = -_side
 	var out := way.normalized().cross(Vector3.UP) * 0.13 * _side
-	if s.standing(at):
-		s.sprites.mark(Sprites.SOLE, at + out, size, _settled + 4.0, Color(0.02, 0.018, 0.02, 0.75), atan2(way.x, way.z))
+	if not s.standing(at):
+		return
+	var yaw := atan2(way.x, -way.z)
+	if sole < 0:
+		s.sprites.mark(Sprites.SOLE, at + out, size, _settled + 4.0, Color(0.02, 0.018, 0.02, 0.75), yaw)
+		return
+	s.sprites.prints.side = _side
+	s.sprites.prints.stamp(sole, at + out, size * 1.5, yaw, 1.0, _settled + 4.0)

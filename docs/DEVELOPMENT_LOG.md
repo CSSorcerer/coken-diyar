@@ -24,6 +24,14 @@ Bu şablonu kopyala, "Kayıtlar" başlığının hemen altına koy. Çalıştır
 
 # Kayıtlar
 
+### 2027-01-02, 0.26.1: Süreli hasar, son boss, görüntü turu, tarayıcı kaydı
+- Yapılan: (1) süreli hasarın artan süresi sonraki vuruşa taşınır; (2) BOS_004 Kâbus ve Cehennem'de daha dayanıklı; (3) Kül Ocağı'nın izleri kabartmalı, tabanın yönü de düzeldi (ters dönüyordu); (4) su yansımasında ince parçaların bıraktığı kırık şerit ve benek kalktı; (5) tarayıcı deposuna inmeyen kayıt duyulur, söylenir, yeniden denenir; (6) boss3, boss5, boss6 yürüyüşleri derlemede.
+- Neden: kullanıcı incelemede çıkan altı işin hepsini istedi.
+- Dokunulan sistemler: `status.gd`, `denge.json`, `ash.gd`, `yansima.gdshader`, `save_notice.gd`, `report.gd`, `kabuk.html`. Kayıt biçimi değişmedi.
+- Ölçüm: süreli hasar 60 karede ~%3, 30 karede ~%6 az vuruyordu, şimdi tam. Son boss Cehennem 1,1 → 1,7 dk, Kâbus 1,0 → 1,6 dk (bot, 20'şer koşu; `gdd/19`). Yeni üç yürüyüş derlemeyi yaklaşık 25 sn uzatır.
+- Sınama ve sonucu: `bolum_kare`, `bolum_uyari`, `uyari_oyun` genişledi; yeni `tools/web/depo.mjs` derlenmiş gerçek oyunla da geçti. Görüntü turu: bölgelere High ve Ultra'da, beş kahraman yürürken bakıldı; Medium turu sürüyor.
+- Açık kalan: bölgelerin denge turu sürüyor, sonucu henüz yok. Gerçek telefonda ve Windows'ta denenmedi. Cehennem'de BOS_001-003 Kurye ve Chicken Mage'e karşı kısa sürer (0,5-0,8 dk), dokunulmadı.
+
 ### 2027-01-01, 0.26.0: Grafik ayarları ve kabartmalı ayak izleri
 - Yapılan: (1) Ayarlar > Graphics sayfası, beş sekme, 27 seçenek, hazır ayar Low/Medium/High/Ultra; (2) `graphics_view.gd` ve gölgelendiriciler `hacim`, `yansima`, `son_kat`; motorun SSAO'su; fener gölgesi; (3) `footprints.gd`, `iz.gdshader`: yedi taban, bölgeye göre renk, derinlik, ıslaklık; (4) ot sıklığı oyunda değişir; (5) kare sınırı "yavaş aygıt" sayılmaz.
 - Neden: kullanıcı AA oyunlardaki grafik ayarlarının hepsini ve ayak izlerini istedi (K-37).

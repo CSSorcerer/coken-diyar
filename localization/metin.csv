@@ -2354,6 +2354,7 @@ UI_ONE_TITLE,The road goes on in another window
 UI_ONE_SAVED,"Your progress was saved, and the newest window took it over. This one stopped, so the two cannot overwrite each other."
 UI_ONE_FORCED,"This window had stopped responding, so the newest one went on from your last save. This one no longer saves."
 UI_ONE_HERE,Play here
+UI_SAVE_STORE,"The browser could not store your save. Free some space on this device and do not close this page yet. It keeps trying by itself; you can also save to a file in Settings > Saves & report."
 UI_SAVE_BROWSER,"This browser will not keep your saves; this may be a private window. Your road is lost when the page closes. Open the game in a normal window to keep it."
 UI_LOCK,Lock
 UI_UNLOCK,Unlock

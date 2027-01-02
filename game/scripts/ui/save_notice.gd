@@ -10,10 +10,12 @@ const EVERY := 0.5 ## Bakma aralığı (sn).
 const LONG := 25.0 ## Yazılamadı uyarısı bu kadar açık durur, sonra köşede küçük damga kalır.
 const AGAIN := 90.0 ## Düzelip yeniden bozulan kayıt bu süre içinde yalnız küçük damgayı açar.
 const SAVED := 4.0
+const RETRY := 20.0 ## Tarayıcı deposuna inmeyen kayıt bu aralıkla yeniden yazılır (sn).
 
 static var _queue: Array[String] = [] ## Oyuncunun kapatacağı yazılar.
 static var _read := false ## Açılışta kenara alınanlar söylendi mi: sonrakiler yazarken bulunanlardır.
 static var _web := false
+static var late := "" ## Web: kayıt belleğe yazıldı ama tarayıcı depoya indiremedi (kabuk.html `diyarDepo`): hatanın adı.
 static var _fault := ""
 static var _small := false
 static var _warned := false ## Çıkış bir kez tutuldu, büyük uyarı hâlâ açık.
@@ -22,6 +24,7 @@ static var _good := 0.0 ## "Yeniden kaydedildi" yazısının kalan süresi.
 static var _told := -INF ## Büyük uyarının son açıldığı an (sn).
 
 var _wait := 0.0
+var _again := RETRY
 var _shown := ""
 var _box: Control
 
@@ -56,9 +59,9 @@ func _loot_left() -> bool:
 
 ## Yazılamayan kayıt varken ilk çıkışı tutar ve uyarıyı büyütür; uyarı açıkken ikincisi geçer.
 static func hold_quit() -> bool:
-	if Roster.fault == "" or _warned:
+	if trouble() == "" or _warned:
 		return false
-	_fault = Roster.fault
+	_fault = trouble()
 	_enlarge()
 	_warned = true
 	return true
@@ -79,16 +82,20 @@ static func look(path := PATH) -> void:
 		_queue.append(_aside_text(path))
 		Roster.aside.clear()
 	_read = true
-	if Roster.fault == _fault:
+	if trouble() == _fault:
 		return
-	if Roster.fault == "":
+	if trouble() == "":
 		_good = SAVED
 		_warned = false
 	elif _fault == "" and Time.get_ticks_msec() / 1000.0 - _told < AGAIN:
 		_small = true
 	else:
 		_enlarge()
-	_fault = Roster.fault
+	_fault = trouble()
+
+## Son kaydın derdi: dosyaya yazılamadı (roster.gd `fault`) ya da "depo": yazıldı ama tarayıcı saklayamadı.
+static func trouble() -> String:
+	return Roster.fault if Roster.fault != "" else ("depo" if late != "" else "")
 
 static func _aside_text(path: String) -> String:
 	match Roster.aside[0]["neden"]:
@@ -102,7 +109,7 @@ static func _aside_text(path: String) -> String:
 ## Şu an görünecek yazının anahtarları; "" hiçbiri, "UI_SAVE_BADGE" küçük damga.
 static func wanted() -> String:
 	if _fault != "" and not _small:
-		return ("UI_SAVE_HELD" if _fault == "kenar" else "UI_SAVE_FAILED") + (" UI_SAVE_QUIT" if _warned else "")
+		return str({"kenar": "UI_SAVE_HELD", "depo": "UI_SAVE_STORE"}.get(_fault, "UI_SAVE_FAILED")) + (" UI_SAVE_QUIT" if _warned else "")
 	if not _queue.is_empty():
 		return _queue[0]
 	if _fault != "":
@@ -129,7 +136,17 @@ func _process(delta: float) -> void:
 	_wait -= delta
 	if _wait <= 0.0:
 		_wait = EVERY
+		if OS.has_feature("web"):
+			late = str(JavaScriptBridge.eval("window.diyarDepo ? window.diyarDepo() : ''", true))
 		look()
+	_again = _again - delta if late != "" else RETRY
+	if _again <= 0.0:
+		_again = RETRY
+		get_tree().call_group("kayit", "save_game")
+		var nudge := FileAccess.open("user://depo.tmp", FileAccess.WRITE) # Kayıt tutuluyorsa (Save.hold) da motor depoyu yeniden eşitlesin.
+		if nudge:
+			nudge.store_8(1)
+			nudge.close()
 	var now := wanted() + ("+" if Kit.phone else "")
 	if now != _shown:
 		_shown = now

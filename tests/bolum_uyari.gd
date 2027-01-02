@@ -15,6 +15,7 @@ func _reset() -> void:
 	Notice._read = false
 	Notice._web = false
 	Notice._fault = ""
+	Notice.late = ""
 	Notice._small = false
 	Notice._warned = false
 	Notice._good = 0.0
@@ -42,6 +43,19 @@ func test_yazilamayan_kayit_soylenir() -> void:
 	_sees("", "kısa yazıdan sonra")
 	Roster.fault = "yazma"
 	_sees("UI_SAVE_BADGE", "hemen yeniden bozulunca")
+	_reset()
+
+## Web: dosya belleğe yazıldı ama tarayıcı depoya indiremedi.
+func test_tarayici_saklayamazsa_soylenir() -> void:
+	_reset()
+	Notice.late = "QuotaExceededError"
+	_sees("UI_SAVE_STORE", "depo dolunca")
+	t.check(TranslationServer.translate("UI_SAVE_STORE") != "UI_SAVE_STORE" or FileAccess.get_file_as_string("res://localization/metin.csv").contains("UI_SAVE_STORE,"), "yazısı yok")
+	Roster.fault = "yazma"
+	_sees("UI_SAVE_FAILED", "diske de yazılamayınca o söylenir")
+	Roster.fault = ""
+	Notice.late = ""
+	_sees("UI_SAVE_AGAIN", "depo yeniden yazınca")
 	_reset()
 
 func test_cikis_bir_kez_tutulur() -> void:

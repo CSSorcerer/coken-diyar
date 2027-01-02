@@ -6,6 +6,10 @@ Kalıcı kararlar ve sebepleri. En yeni üstte. Bir karar değişirse eskisi sil
 
 **Yeni kayıt biçimi:** numara ve başlık, tarih, kim, karar, sebep, etkilediği sistemler.
 
+## K-38 Tarayıcının geç kayıt hatası sayfada izlenir
+- **Tarih:** 2027-01-02, 0.26.1. **Kim:** Kullanıcı altı işi seçti ("Hepsini yap"); yolu Geliştirme seçti.
+- **Karar:** Motor bu hatayı oyuna vermez; sayfa (`kabuk.html`) depo işlemlerini kendisi izler, oyun sorar. Kayıt biçimi değişmedi. Hata sürerken sekme kapanırsa tarayıcı da sorar. K-24'ün webdeki eksiğini kapatır.
+
 ## K-37 Grafik: hazır ayar her şeyi belirler, elle seçilen üstündür
 - **Tarih:** 2027-01-01, 0.26.0. **Kim:** Kullanıcı bütün AA grafik ayarlarını ve ayak izlerini istedi; hangilerinin nasıl yapılacağını Geliştirme seçti.
 - **Karar:** Dört hazır ayar `data/grafik.json`da her seçeneğin sırasını söyler. Oyuncunun tek tek seçtiği hazır ayarın üstündedir; hazır ayar yeniden seçilince ona bağlı olanlar bırakılır, ekran ve renk ayarları kalır. Model ve canavar ağları yine üç kademelidir (Ultra = High'ın ağları).

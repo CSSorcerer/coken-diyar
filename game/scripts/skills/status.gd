@@ -50,9 +50,11 @@ static func apply(bag: Dictionary, kind: String, power: float, time: float, who 
 static func tick(bag: Dictionary, delta: float, moving := false) -> Dictionary:
 	var out := {}
 	bag["_vur"] = float(bag.get("_vur", BEAT)) - delta
-	var beat: bool = bag["_vur"] <= 0.0
-	if beat:
-		bag["_vur"] = BEAT
+	var beats := 0 # Artan süre sonraki vuruşa taşınır: toplam, kare hızına bağlı kalmaz.
+	while bag["_vur"] <= 0.0:
+		bag["_vur"] += BEAT
+		beats += 1
+	var beat := beats > 0
 	var busy := false
 	for kind: String in bag.keys():
 		if kind == "_vur":
@@ -69,7 +71,10 @@ static func tick(bag: Dictionary, delta: float, moving := false) -> Dictionary:
 		var rule: Dictionary = rules()[kind]
 		var last: bool = now["left"] - delta <= 0.0001
 		if rule.has("tur") and (beat or last): # Biten etki son vuruşunu da öder.
-			var amount: float = now["guc"] * now["yigin"] * (BEAT if beat else BEAT - float(bag["_vur"]))
+			var paid_for := BEAT * beats
+			if last: # Son vuruştan beri geçen süre; etkinin bitişini aşan kısım sayılmaz.
+				paid_for = maxf(paid_for + BEAT - float(bag["_vur"]) + minf(float(now["left"]) - delta, 0.0), 0.0)
+			var amount: float = now["guc"] * now["yigin"] * paid_for
 			if moving:
 				amount *= float(rule.get("hareket", 1.0))
 			out[rule["tur"]] = float(out.get(rule["tur"], 0.0)) + amount

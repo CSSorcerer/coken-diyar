@@ -51,6 +51,14 @@ Zor denemeler (beklenen kuşamla; Kurye, Şövalye, Saatçi): Kâbus boss 1,6-2,
 
 Değişen: `MAP_006.dayanim` 4,3 → 3,0; Cehennem `boss_perde.BOS_001` can 0,6 ve hasar 0,6 (önce 1 ve 0,75). 0.21.3'te dokunulmaz boss'un süreli hasardan can vermemesi BOS_002-004'ün süresini değiştirmedi (45'er koşu, önce ve sonra aynı); BOS_001'in eski hâli ölçülmedi. Bot Hamal'ın yanından dolanmaz: Normal'de özel Hamal'a 90 saniyeden çok vurduğu oldu.
 
+**0.26.1 ölçümü** (bot, beklenen kuşam, beş kahraman; süreli hasarın düzeltilmesinden sonra): BOS_004 `boss_perde` Kâbus can 0,82 → 1,25, hasar 0,55 → 0,48; Cehennem can 0,88 → 1,6, hasar 0,36 → 0,4.
+| BOS_004 | Önce, dk / ölüm | Sonra, dk / ölüm | Koşu (önce, sonra) |
+|---|---|---|---|
+| Kâbus | 1,0 / 0,6 | 1,6 / 0,8 | 8, 20 |
+| Cehennem | 1,1 / 0,0 | 1,7 / 0,3 | 5, 20 |
+
+Kahramana göre Cehennem: Kurye 1,4, Chicken Mage 1,3, Şövalye 1,7, Nine 1,7, Saatçi 2,5 dk. Öteki bosslara dokunulmadı; Cehennem'de BOS_001 1,2, BOS_002 0,9, BOS_003 1,5 dk (beşer koşu), Kurye ve Chicken Mage'de 0,5-0,8 dk'ya iner.
+
 ## Dünyada ne değişir (sayı değil görüntü)
 | | Nightmare | Hell |
 |---|---|---|

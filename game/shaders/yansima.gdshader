@@ -55,7 +55,12 @@ void fragment() {
 					if (bakis(INV_PROJECTION_MATRIX, yuv, texture(derinlik, yuv).r).z > m.z) { cok = o; uv = yuv; } else az = o;
 				}
 				float kenar = smoothstep(0.0, 0.08, min(min(uv.x, 1.0 - uv.x), min(uv.y, 1.0 - uv.y)));
-				gorunen = mix(gorunen, texture(ekran, uv).rgb * 1.7, kenar * (1.0 - t / 9.0));
+				// Işın ince bir parçanın arkasından geçtiyse oradaki renk yansıma değildir: kırık şerit ve benek yerine gök görünür.
+				vec3 son = v + yol * cok;
+				float guven = 1.0 - smoothstep(0.06, 0.30, abs(bakis(INV_PROJECTION_MATRIX, uv, texture(derinlik, uv).r).z - son.z));
+				vec2 pay = (0.6 + cok) * 1.2 / VIEWPORT_SIZE; // Uzaklaştıkça dağılan su görüntüsü
+				vec3 renk = texture(ekran, uv).rgb * 0.36 + (texture(ekran, uv + pay).rgb + texture(ekran, uv - pay).rgb + texture(ekran, uv + vec2(pay.x, -pay.y)).rgb + texture(ekran, uv + vec2(-pay.x, pay.y)).rgb) * 0.16;
+				gorunen = mix(gorunen, renk * 1.7, guven * kenar * (1.0 - t / 9.0));
 				break;
 			}
 			t += boy;

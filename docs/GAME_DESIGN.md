@@ -202,8 +202,7 @@ Etiket: Kodda doğrulandı.
 ## 14. Planlı ama yapılmamış
 Etiket: Yalnız GDD'de (kodda yok ya da yarım).
 
-- **Yalnız Hell'den düşen "Final Notice" benzersizleri:** GDD 19'da altı tane yazılı, eşya verisinde yok.
-- **Çevre hikâyelerinin bir kısmı:** GDD 16'daki 46 satırdan bazılarının tepkisi yazılmamış ya da süsü hiç yok. Listesi o dosyadadır.
+- Bilinen yok. Yalnız Hell'den düşen altı Final Notice eşyası (ITM_240-245) ve çevre hikâyelerinin eksik satırları 0.25.0'da yapıldı.
 - Eski seviye kartları (UPG, 9 kayıt), dalga sistemi (WAV_001) ve 9 eski yetenek `deprecated` durumundadır. Oyunun parçası değildir.
 
 **Grafik (0.26.0):** Low, Medium, High, Ultra hazır ayarları ve 27 seçenek; kahramanın tabanına ve zemine göre kabartmalı ayak izi. Ayrıntı: [SYSTEM_INVENTORY](SYSTEM_INVENTORY.md) 15b.

@@ -108,6 +108,19 @@ func _process(_delta: float) -> bool:
 			wait = 300
 		7:
 			_check(_own()._box == null, "kısa yazı kalktı mı")
+			Notice.late = "QuotaExceededError" # Web: dosya yazıldı, tarayıcı deposuna inmedi (kabuk.html diyarDepo).
+			Notice._told = -INF
+			Roster._last.erase(PATH)
+			wait = 60
+		8:
+			_check(Notice.wanted() == "UI_SAVE_STORE" and _own()._box != null, "depoya inmeyen kayıt söylenmedi: " + Notice.wanted())
+			_shot("depo")
+			wait = 60 * 21
+		9:
+			_check(Roster._last.has(PATH), "kendiliğinden yeniden yazmadı")
+			Notice.late = ""
+		10:
+			_check(Notice.wanted() == "UI_SAVE_AGAIN", "deponun düzeldiği söylenmedi: " + Notice.wanted())
 			print("UYARI: %d hata" % fails)
 			quit(1 if fails else 0)
 			return true

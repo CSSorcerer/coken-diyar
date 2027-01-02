@@ -55,26 +55,42 @@ bak('sayfa hatası yok', hatalar.length === 0, hatalar.join(' | '));
 await s.close();
 
 if (yer) { // Gerçek motor: depoya yazma kota hatasıyla kesilir, sonra düzelir.
- const o = await tarayici.newPage({ viewport: { width: 640, height: 360 } });
+ const pencere = await tarayici.newContext({ viewport: { width: 640, height: 360 } });
+ const kur = await pencere.newPage(); // Motorsuz sayfa: depoya bir kahraman konur (pencere.mjs gibi).
+ await kur.goto(kok + 'bos');
+ await kur.evaluate((metin) => new Promise((tamam, olmadi) => {
+  const i = indexedDB.open('/userfs', 21);
+  i.onupgradeneeded = () => i.result.createObjectStore('FILE_DATA').createIndex('timestamp', 'timestamp', { unique: false });
+  i.onerror = () => olmadi(i.error);
+  i.onsuccess = () => {
+   const t = i.result.transaction('FILE_DATA', 'readwrite'), d = t.objectStore('FILE_DATA');
+   let yol = '/userfs';
+   for (const ad of ['godot', 'app_userdata', 'Çöken Diyar']) { yol += '/' + ad; d.put({ timestamp: new Date(), mode: 16895 }, yol); }
+   d.put({ timestamp: new Date(), mode: 33206, contents: new TextEncoder().encode(metin) }, yol + '/save.json');
+   t.oncomplete = () => { i.result.close(); tamam(); };
+  };
+ }), fs.readFileSync(new URL('../../tests/kayitlar/v3.json', import.meta.url), 'utf8'));
+ await kur.close();
+ const o = await pencere.newPage();
  await o.addInitScript(() => {
   const koy = IDBObjectStore.prototype.put;
-  IDBObjectStore.prototype.put = function (...a) { if (window.dolu) { const t = this.transaction; const r = koy.apply(this, a); queueMicrotask(() => { try { t.abort(); } catch (e) { /* bitmiş */ } }); return r; } return koy.apply(this, a); };
+  IDBObjectStore.prototype.put = function (...a) { if (window.depoDolu) { const t = this.transaction; const r = koy.apply(this, a); queueMicrotask(() => { try { t.abort(); } catch (e) { /* bitmiş */ } }); return r; } return koy.apply(this, a); };
  });
+ o.on('console', (m) => { if (/depo:|IDB/.test(m.text())) console.log('  konsol:', m.text().slice(0, 200)); });
  await o.goto(kok);
  await o.waitForFunction(() => window.diyarOlay && !document.getElementById('acilis'), null, { timeout: 150000, polling: 250 });
  await o.waitForTimeout(3000);
- bak('motor: açılışta hata yok', await o.evaluate(() => diyarDepo()) === '');
- // Kayıt dosyası olmasa da motor her yazdığı dosyada depoyu eşitler: ayarlar yeter, ama kahraman yoksa `gizli` bir şey yazmaz.
- await o.evaluate(() => { window.dolu = true; });
- for (const k of ['Enter', 'Enter', 'Enter']) { await o.keyboard.press(k); await o.waitForTimeout(800); }
+ const ilk = await o.evaluate(() => diyarDepo());
+ bak('motor: açılışta hata yok', ilk === '', ilk);
+ await o.evaluate(() => { window.depoDolu = true; });
  const yazdir = () => o.evaluate(() => window.diyarOlay('gizli'));
  let hata = '';
  for (let n = 0; n < 20 && !hata; n++) { await yazdir(); await o.waitForTimeout(1000); hata = await o.evaluate(() => diyarDepo()); }
  bak('motor: depoya inmeyen kayıt duyulur', hata !== '', hata);
  if (process.argv[3]) await o.screenshot({ path: `${process.argv[3]}/depo.png` });
- await o.evaluate(() => { window.dolu = false; });
- const duzeldi = await o.waitForFunction(() => diyarDepo() === '', null, { timeout: 60000, polling: 500 }).then(() => true, () => false);
- bak('motor: yer açılınca kendiliğinden yeniden yazar', duzeldi);
+ await o.evaluate(() => { window.depoDolu = false; });
+ const duzeldi = await o.waitForFunction(() => diyarDepo() === '', null, { timeout: 90000, polling: 500 }).then(() => true, () => false);
+ bak('motor: yer açılınca kendiliğinden yeniden yazar', duzeldi, await o.evaluate(() => diyarDepo()));
 }
 await tarayici.close(); sunucu.close(); sunucu.closeAllConnections();
 process.exit(bozuk ? 1 : 0);

@@ -143,6 +143,10 @@ func _process(delta: float) -> void:
 	if _again <= 0.0:
 		_again = RETRY
 		get_tree().call_group("kayit", "save_game")
+		var nudge := FileAccess.open("user://depo.tmp", FileAccess.WRITE) # Kayıt tutuluyorsa (Save.hold) da motor depoyu yeniden eşitlesin.
+		if nudge:
+			nudge.store_8(1)
+			nudge.close()
 	var now := wanted() + ("+" if Kit.phone else "")
 	if now != _shown:
 		_shown = now
